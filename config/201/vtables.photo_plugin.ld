@@ -21,3 +21,4 @@ func_00008D6C = _ZN14Class_0002EFC8D0Ev;
 _ZN14Class_0002F1207CleanupEv = func_00004460;
 _ZN14Class_0002F0E07CleanupEv = func_00005100;
 PRX_ZERO_W = 0;
+_ZN10PhHelpPage4OpenEv = func_0001FFA8;

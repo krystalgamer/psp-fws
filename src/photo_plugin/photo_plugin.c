@@ -109,8 +109,8 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
         D_00031B40 = NULL;
     }
     if (__builtin_expect(D_00031B44 != 0, 0)) {
-        func_00020250((void *) D_00031B44);
-        operator delete((void *) D_00031B44);
+        D_00031B44->Close();
+        delete D_00031B44;
         D_00031B44 = 0;
     }
     if (__builtin_expect(D_00031B3C != NULL, 0)) {
@@ -167,8 +167,8 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
 #if FW_VERSION >= 150
         back = true;
 #endif
-        func_00020250((void *) D_00031B44);
-        operator delete((void *) D_00031B44);
+        D_00031B44->Close();
+        delete D_00031B44;
         D_00031B44 = 0;
     }
     if (D_00031B48 != NULL) {
@@ -1312,15 +1312,11 @@ void func_000014D4(s32 arg0, PhotoObj *arg1) {
 
 #if FW_VERSION < 350
 void func_00001518(s32 arg0, PhotoObj *arg1) {
-    s32 temp_v0;
-
     if (((u32) (u32)arg1->unk08 >> 8) & 0x80) {
-
-    } else {
-        temp_v0 = ((s32) operator new((unsigned int) (1)));
-        D_00031B44 = temp_v0;
-        ((void (*)(s32))func_0001FFA8)(temp_v0);
+        return;
     }
+    D_00031B44 = new PhHelpPage;
+    D_00031B44->Open();
 }
 #endif
 
@@ -1844,7 +1840,7 @@ struct Pad27A0 {
     u8 pad0[8];
     u32 buttons;
 };
-extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
+extern "C" void func_0002106C(struct PhSlideshowList *o, s32 on);
 extern "C" void func_000026B4(s32 arg0, Pad27A0 *pad) {
     if (((pad->buttons >> 8) & 0x80) == 0) {
         if (__builtin_expect(D_00031DE0 != NULL, 1)) {
@@ -1881,7 +1877,7 @@ struct Pad27A0 {
     u8 pad0[8];
     u32 buttons;
 };
-extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
+extern "C" void func_0002106C(struct PhSlideshowList *o, s32 on);
 
 extern "C" void func_000027A0(s32 arg0, Pad27A0 *pad) {
     if (((pad->buttons >> 8) & 0x80) == 0) {
@@ -1925,7 +1921,7 @@ void func_00002838(s32 arg0, PhotoObj *arg1) {
     p = (void *)D_00031DE0;
     if (p != NULL) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-        func_00021450((struct PhArrOwner *) p);
+        func_00021450((struct PhSlideshowList *) p);
 #else
         func_00021450((s32)p);
 #endif
@@ -2061,8 +2057,8 @@ void func_00002B54(void) {
 #endif
 
     if (D_00031B44 != 0) {
-        func_00020250((void *)D_00031B44);
-        operator delete((void *)D_00031B44);
+        D_00031B44->Close();
+        delete D_00031B44;
         D_00031B44 = 0;
     }
 #if FW_VERSION < 150
@@ -2828,24 +2824,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004354);
 
 #if FW_VERSION >= 350
 void func_00004354(PhotoObj *arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    temp_v0->unk00 = arg0;
-    arg0->unk30 = Job_Start(0, func_00004ADC, temp_v0, -1, -1, &func_00004B04);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    args->unk0 = (s32) arg0;
+    arg0->unk30 = Job_Start(0, func_00004ADC, args, -1, -1, &func_00004B04);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00004354(PhotoObj *arg0, s32 arg1, s32 arg2) {
-    struct Unk_func_00004354_temp_v0 *temp_v0;
-
-    temp_v0 = ((void *) operator new((unsigned int) (0xC)));
-    temp_v0->unk0 = arg0;
-    temp_v0->unk4 = arg1;
-    temp_v0->unk8 = arg2;
-    Job_Start(0, func_00004ADC, temp_v0, -1, -1, &func_00004B04);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_00004ADC, args, -1, -1, &func_00004B04);
 }
 #endif
 
@@ -3226,27 +3219,23 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00007124);
 
 #if FW_VERSION >= 260
 void func_000071D8(PhotoObj *arg0, s32 arg1, s32 arg2) {
-    struct Unk_func_000071D8_temp_v0 *temp_v0;
-
-    temp_v0 = (struct Unk_func_000071D8_temp_v0 *) operator new((unsigned int) (0x10));
-    temp_v0->unk4 = arg1;
-    temp_v0->unk8 = arg2;
-    temp_v0->unk0 = (s32) arg0;
-    temp_v0->unkC = 0;
-    arg0->unk38 = Job_Start(0, func_0000729C, temp_v0, -1, -1, &func_000076C0);
+    PhJobArgs71D8 *args = new PhJobArgs71D8;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    args->unk0 = (s32) arg0;
+    args->unkC = 0;
+    arg0->unk38 = Job_Start(0, func_0000729C, args, -1, -1, &func_000076C0);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_000071D8(PhotoObj *arg0, s32 arg1, s32 arg2) {
-    struct Unk_func_000071D8_temp_v0 *temp_v0;
-
-    temp_v0 = ((void *) operator new((unsigned int) (0x10)));
-    temp_v0->unk0 = arg0;
-    temp_v0->unk4 = arg1;
-    temp_v0->unk8 = arg2;
-    temp_v0->unkC = 0;
-    Job_Start(0, func_0000729C, temp_v0, -1, -1, &func_0000738C);
+    PhJobArgs71D8 *args = new PhJobArgs71D8;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    args->unkC = 0;
+    Job_Start(0, func_0000729C, args, -1, -1, &func_0000738C);
 }
 #endif
 

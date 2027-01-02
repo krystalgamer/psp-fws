@@ -140,3 +140,7 @@ func_00019258 = _ZN14Unk_D_00031B4010UpdateViewEv;
 func_0001E97C = _ZN9PhScanCtx4ScanEPv;
 func_0001BE64 = _ZN14Class_00024F707ScanDirEPv;
 func_0001C954 = _ZN14Unk_D_00031B4011SwitchPlaneEib;
+func_0001FFA8 = _ZN10PhHelpPage4OpenEv;
+func_00020250 = _ZN10PhHelpPage5CloseEv;
+func_00013350 = _ZN15PhSlideshowListD1Ev;
+func_00014DB8 = _ZN15PhSlideshowListD2Ev;

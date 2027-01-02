@@ -1863,11 +1863,8 @@ extern "C" void func_00005350(s32 status, struct Image67FC *img) {
             paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
             const paf::ImageInfo *info = &img->info2C;
-            paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-            void *pool = D_00031B30->unk1B4;
-            paf::ImageExtent ext = info->ext;
-            new (surf) paf::Surface(
-                (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+            paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                     (ImageOrder) 2, false, img->GetAttr().b);
 
             ImageOrder order = info->order;
             s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -2104,7 +2101,7 @@ void Unk_D_00031B40::UpdateView() {
     Rect5534 rect;
     rect.x = 0; rect.y = 0; rect.w = 0; rect.h = 0;
     paf::ImageExtent decSz;
-    CbArg5534 *cbArg = (CbArg5534 *)operator new(0x20);
+    CbArg5534 *cbArg = new CbArg5534;
     if (scaledSz.w > fitSz.w || scaledSz.h > fitSz.h) {
         s32 cw = min5534((s32)((f32)fitSz.w / scale.x), imgSz.w);
         s32 ch = min5534((s32)((f32)fitSz.h / scale.y), imgSz.h);
@@ -2588,7 +2585,7 @@ void Unk_D_00031B40::UpdateView() {
     vec4 pos = wPlane->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     Rect5534 rect;
     rect.x = 0; rect.y = 0; rect.w = 0; rect.h = 0;
-    CbArg5534 *cbArg = (CbArg5534 *) ::operator new(0x20);
+    CbArg5534 *cbArg = new CbArg5534;
     if (scaledSz.w > fitSz.w || scaledSz.h > fitSz.h) {
         s32 px, py;
         switch (orient) {
@@ -2723,11 +2720,8 @@ extern "C" void func_0000605C(s32 status, Image67FC *img, paf::PhWidget *parent)
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = D_0002556C;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -2782,11 +2776,8 @@ extern "C" void func_00006294(s32 status, struct Image67FC *img, struct Arg67FC 
 
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        paf::SurfacePool *pool = D_0002556C;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -2933,11 +2924,8 @@ extern "C" void func_0001AC60(s32 status, struct Image67FC *img, struct PhOrient
             paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
             const paf::ImageInfo *info = &img->info2C;
-            paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-            paf::SurfacePool *pool = D_0002556C;
-            paf::ImageExtent ext = info->ext;
-            new (surf) paf::Surface(
-                pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+            paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                     (ImageOrder) 2, false, img->GetAttr().b);
 
             ImageOrder order = info->order;
             s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -3056,11 +3044,8 @@ extern "C" void func_000061FC(s32 status, struct Image67FC *img) {
             paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
             const paf::ImageInfo *info = &img->info2C;
-            paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-            void *pool = D_00031B30->unk1B4;
-            paf::ImageExtent ext = info->ext;
-            new (surf) paf::Surface(
-                (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+            paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                     (ImageOrder) 2, false, img->GetAttr().b);
 
             ImageOrder order = info->order;
             s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -3266,11 +3251,8 @@ extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = D_00031B30->unk1B4;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -3316,11 +3298,8 @@ extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC 
 
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = D_00031B30->unk1B4;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -3496,7 +3475,7 @@ void func_0001B674(struct Unk_func_0001B674_0 *arg0) {
 extern "C" s32 func_0001B6D0(Unk_D_00031B40 *obj, float time) {
     obj->unk1D = 1;
     func_0001C5A0(obj);
-    PhArrOwner *p = D_00031DE0;
+    PhSlideshowList *p = D_00031DE0;
     if (p != NULL) {
         if (p->unk18 != 0) {
             func_000183B8(obj, D_0003055C, p->unk19, 1, 0);
@@ -4134,7 +4113,7 @@ void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00021128(PhArrOwner *o, s32 arg1);
+extern "C" s32 func_00021128(PhSlideshowList *o, s32 arg1);
 extern "C" void func_0001BAB4(Unk_D_00031B40 *v, float to, float time);
 
 extern "C" void func_00007EA8(Unk_D_00031B40 *v) {
@@ -4303,7 +4282,7 @@ void Obj7FE0::SetMode(s32 mode, bool dir) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 350
 #if FW_VERSION < 201
-extern "C" s32 func_00021128(PhArrOwner *o, s32 arg1);
+extern "C" s32 func_00021128(PhSlideshowList *o, s32 arg1);
 extern "C" void func_0001BAB4(Unk_D_00031B40 *v, float to, float time);
 
 extern "C" void func_00007EA8(Unk_D_00031B40 *v) {
@@ -4815,7 +4794,7 @@ extern "C" void func_0001D564(Unk_D_00031B40 *obj) {
     } else {
         paf::PhButton *b = PHOTO_WIDGET_CAST(paf::PhButton, D_00031B30->FindWidget(D_000306A4));
         if (b != NULL) {
-            func_0001FCA4((paf::PhWidget *) b, ((PhArrOwner *) slide)->unk18 ^ 1);
+            func_0001FCA4((paf::PhWidget *) b, !((PhSlideshowList *) slide)->unk18);
         }
     }
 }
@@ -6465,11 +6444,8 @@ extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = D_00031B30->unk1B4;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -6557,11 +6533,8 @@ extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        paf::SurfacePool *pool = D_0002556C;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -6873,11 +6846,8 @@ extern "C" void func_0000BDE0(s32 status, struct Image67FC *img, struct SelfBAA4
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        paf::SurfacePool *pool = D_0002556C;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -6990,11 +6960,8 @@ extern "C" void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = D_00031B30->unk1B4;
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
@@ -9414,7 +9381,7 @@ void func_0000F9E0(PhListPage *pg) {
 
 extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
 
-void func_0001FFA8(void) {
+void PhHelpPage::Open() {
     if (D_00031B40 != NULL) {
         func_0001BAB4(D_00031B40, 0.0f, 120.0f);
     }
@@ -9452,7 +9419,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FFA8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00020250(void *p) {
+void PhHelpPage::Close() {
     s32 q;
 
     vsh::Infobar_Close(false);
@@ -9463,7 +9430,7 @@ void func_00020250(void *p) {
     }
     q = (s32) D_00031DE0;
     if (__builtin_expect(q != 0, 1)) {
-        func_000121D8((PhArrOwner *) q);
+        func_000121D8((PhSlideshowList *) q);
     }
 }
 #endif
@@ -10158,13 +10125,17 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020954);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 280
-void func_00020954(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
+/* the slide show's item list of 2.60 (0x34 bytes, layout unknown; func_00021E50 is the constructor) */
+struct PhSlideshowList260 {
+    u8 unk0[0x34];
+    PhSlideshowList260(s32 a, s32 b, s32 c);
+};
 
-    temp_v0 = ((void *) operator new((unsigned int) (0x34)));
-    func_00021E50(temp_v0, arg0, arg1, arg2);
-    D_00031DE0 = (PhArrOwner *) temp_v0;
-    func_00021F20(temp_v0);
+void func_00020954(s32 arg0, s32 arg1, s32 arg2) {
+    PhSlideshowList *list = (PhSlideshowList *) new PhSlideshowList260(arg0, arg1, arg2);
+
+    D_00031DE0 = list;
+    func_00021F20((s32) list);
 }
 #endif
 
@@ -11195,9 +11166,7 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
     }
 }
 
-// symbol: func_0001FFA8
-
-void func_0001FFA8(void) {
+void PhHelpPage::Open() {
     if (D_00031B40 != NULL) {
         func_000072C0(D_00031B40, 0.0f);
     }
@@ -11211,7 +11180,7 @@ void func_0001FFA8(void) {
     vsh::ShowButtonNavigation_Back(true);
 }
 
-void func_00020250(void *p) {
+void PhHelpPage::Close() {
     s32 q;
 
     vsh::Infobar_Close();
@@ -11650,7 +11619,7 @@ PhListView *D_00031B3C;
 
 struct Unk_D_00031B40 *D_00031B40;
 
-s32 D_00031B44;
+PhHelpPage *D_00031B44;
 
 PhotoTask *D_00031B48;
 

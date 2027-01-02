@@ -1480,7 +1480,8 @@ struct Unk_func_0000413C_0 {
     s32 unk18;
 };
 
-struct Unk_func_00004354_temp_v0 {
+/* the arguments of the jobs func_00004354 and func_0001A658 start */
+struct PhJobArgs {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -1496,7 +1497,8 @@ struct Unk_func_00004460_0 {
     s32 unk34;
 };
 
-struct Unk_func_000071D8_temp_v0 {
+/* the arguments of the job func_000071D8 starts */
+struct PhJobArgs71D8 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -2751,7 +2753,6 @@ extern char D_000308A4[];
 extern char D_000308B8[];
 extern "C" void func_000072C0(void *v, float t);
 #if FW_VERSION < 201
-extern "C" void func_0001FFA8(void);
 #endif
 #endif
 
@@ -3717,24 +3718,30 @@ void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
 #endif
 
 #ifdef __cplusplus
-/* the object func_00013074 builds (0x24 bytes): two words and an array */
-struct PhArrOwner {
-    s32 unk0;
+/* (inferred: the constructor's code shows that the member is no plain int) */
+enum PhShowMode { PH_SHOW_MODE_0, PH_SHOW_MODE_1, PH_SHOW_MODE_2 };
+/* the items of a slide show (name inferred) */
+struct PhSlideshowList {
+    struct PhEntryNode *root;
     s32 unk4;
     Arr_0000970C arr;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    s32 mode1C;
+    bool unk18;
+    bool unk19;
+    bool unk1A;                 /* new in 1.03 */
+    PhShowMode mode1C;
     paf::PhXmList *list20;
-#endif
+    PhSlideshowList(struct PhEntryNode *r, bool rec);
+    ~PhSlideshowList();
+};
+/* the help page of the control panel; it has no members (names inferred) */
+struct PhHelpPage {
+    void Open();
+    void Close();
 };
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_000121D8(PhArrOwner *o);
+extern "C" void func_000121D8(PhSlideshowList *o);
 extern "C" void func_0002468C(struct Self136B8 *obj, s32 item);
 #endif
-extern "C" void func_000225C8(PhArrOwner *o);
 #endif
 
 #ifdef __cplusplus
@@ -4640,7 +4647,9 @@ extern void *D_00031B38;
 extern void *D_00031B3C;
 #endif
 extern struct Unk_D_00031B40 *D_00031B40;
-extern s32 D_00031B44;
+#ifdef __cplusplus
+extern struct PhHelpPage *D_00031B44;
+#endif
 extern PhotoTask *D_00031B48;
 extern PhotoTask *D_00031B84;
 #if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
@@ -4657,10 +4666,10 @@ extern vsh::MessageDialog *D_00031C48;
 extern void *D_00031C48;
 #endif
 extern s8 D_00031C5F;
-extern struct PhArrOwner *D_00031DE0;       /* the running slide show */
+extern struct PhSlideshowList *D_00031DE0;       /* the running slide show */
 #ifdef __cplusplus
 /* inline accessor (name is ours) */
-static inline struct PhArrOwner *PhGetSlideShow(void) { return D_00031DE0; }
+static inline struct PhSlideshowList *PhGetSlideShow(void) { return D_00031DE0; }
 #endif
 #ifdef __cplusplus
 extern vsh::MessageDialog *D_00031DEC;
@@ -5263,15 +5272,12 @@ void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
 s32 func_00012E9C(s32 arg0, s32 arg1);
 void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z);
-M2C_UNK func_00013074(s32, s32, M2C_UNK);
 s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
 void func_000132A4(void);
 void func_000132C4(void);
 #if FW_VERSION < 201
-void func_00013350(PhArrOwner *o);
 #else
-s32 func_00013350(s32);
 #endif
 void func_00013380(s32 *arg0, s32 arg1);
 void func_00013464(void);
@@ -5556,7 +5562,6 @@ s32 func_0001FCBC(PhotoVer150M8 *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
 #if FW_VERSION >= 201
-M2C_UNK func_0001FFA8(s32);
 #endif
 void func_00020250(void *p);
 void func_000202FC(void);
@@ -5584,7 +5589,7 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src);
 #endif
 s32 func_00021390(s32 arg0, s32 arg1);
 #if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_00021450(struct PhArrOwner *obj);
+extern "C" void func_00021450(struct PhSlideshowList *obj);
 #else
 void func_00021450(s32 arg0);
 #endif
@@ -5878,6 +5883,15 @@ struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
 #endif
 
 #if defined(__cplusplus) && FW_VERSION < 201
+/* the pool of the decoded pictures' surfaces (inferred: an inline function) */
+static inline paf::SurfacePool *GetSurfacePool() {
+#if FW_VERSION < 103
+    return D_00031B30->unk1B4;
+#else
+    return D_0002556C;
+#endif
+}
+
 /* the scan runs in a job (NULL: none) that can be canceled */
 static inline bool PhJobCanceled(void *job) {
     return job != NULL && Job_isCanceled(job) != 0;

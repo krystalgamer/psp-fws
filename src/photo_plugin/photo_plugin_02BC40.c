@@ -537,12 +537,11 @@ void func_000182F8_v100(PhotoObj *obj) {
 
 #if FW_VERSION < 201
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001AD18, temp_v0, -1, -1, (M2C_UNK *) &func_0001AD40);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001AD18, args, -1, -1, (M2C_UNK *) &func_0001AD40);
 }
 
 Quad func_0001A6C8(void *obj) {
@@ -1985,12 +1984,11 @@ void Obj1CE30::EraseItem(V1CE30 *item) {
 }
 
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001CF54, args, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 extern "C" s32 func_0001CF54(PhNodeList **job) {
@@ -3101,12 +3099,11 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
 
 #if FW_VERSION == 100
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001CF54, args, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 // symbol: func_0001CF54

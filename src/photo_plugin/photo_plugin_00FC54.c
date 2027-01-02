@@ -869,15 +869,8 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
         paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
 
         const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-#if FW_VERSION < 103
-        void *pool = D_00031B30->unk1B4;
-#else
-        paf::SurfacePool *pool = D_0002556C;
-#endif
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+        paf::Surface *surf = ::new paf::Surface(GetSurfacePool(), img->GetSize().w, img->GetSize().h, info->mode,
+                                                 (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);

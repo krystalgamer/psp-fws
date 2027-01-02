@@ -103,3 +103,7 @@ func_00024C4C = _ZN12PhSlideView06AttachEP9Item21B78;
 func_00024CB8 = _ZN12PhSlideView06DetachEv;
 func_0002550C = _ZN12PhSlideView16AttachEP9Item21B78;
 func_00025584 = _ZN12PhSlideView16DetachEv;
+func_0001FFA8 = _ZN10PhHelpPage4OpenEv;
+func_00020250 = _ZN10PhHelpPage5CloseEv;
+func_00013350 = _ZN15PhSlideshowListD1Ev;
+func_000225C8 = _ZN15PhSlideshowListD2Ev;
