@@ -180,7 +180,6 @@ s32 func_00012368(const char *name, s32 chunk) {
     p->unk11C = r;
     return (s32) p;
 }
-
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 250
@@ -381,7 +380,6 @@ out:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-
 extern "C" s32 func_000146E0(SuRdr *p) {
     char path[0xE0];
     if (p == 0) {
@@ -392,55 +390,7 @@ extern "C" s32 func_000146E0(SuRdr *p) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00014738(SuRdr *p) {
-    char dir[0xE0];
-    char path[0x100];
-    const char *name;
-    s32 r;
-
-    if (p == NULL) {
-        return 0x80084002;
-    }
-    if (p->count & 1) {
-        name = p->name2;
-    } else {
-        name = p->dir;
-    }
-    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
-    } else {
-        if (p->count & 1) {
-            sce_paf_private_sprintf(dir, D_00025464, D_00025458, name);
-            r = func_000189DC(dir);
-            if (r != 1) {
-                return -2;
-            }
-            return 1;
-        }
-    }
-    if (p->count & 1) {
-        if (p->unk120 == 1 && p->pos > 0) {
-            sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, p->name2, p->file);
-            r = func_00011FF4(path, p->pos);
-            if (r != 1) {
-                return 0;
-            }
-        }
-    } else {
-        if (p->unk120 == 0 || p->pos == 0) {
-            return 1;
-        }
-        sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, p->dir, p->file);
-        r = func_000189DC(path);
-        if (r != 1) {
-            return 0;
-        }
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00014738(SuRdr *p) {
     char dir[0xE0];
     char path[0x100];

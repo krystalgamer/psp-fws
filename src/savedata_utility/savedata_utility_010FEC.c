@@ -202,7 +202,9 @@ void func_00011CB0(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
         func_0000C784(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011CB0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011DD4);
@@ -218,7 +220,6 @@ void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* set the result of the newest entry, after telling the manager about it (its virtual +8 gets the result as well: that
    keeps it in the first register) */
@@ -233,9 +234,10 @@ void func_0000BE0C(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
         mgr->unk21 = 0;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000BE0C);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000BE0C);
 #endif
 
 #if FW_VERSION == 271
@@ -292,7 +294,9 @@ void func_00011EDC(s32 a, SuPageCtx *ctx) {
     e->result = 0;
     ctx->unk14->unk21 = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011EDC);
 #endif
 
@@ -322,7 +326,9 @@ void func_0000A2E0(SuVec *arg0) {
     arg0->count = 0;
     arg0->capacity = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
@@ -356,7 +362,9 @@ void SuMem_00011F6C::Clear() {
         this->unk8 = 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 #endif
 
@@ -436,7 +444,9 @@ void func_000120E8(SuDialogTimerVec *obj, s32 n) {
     obj->data = p;
     obj->capacity = n;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000120E8);
 #endif
 
@@ -483,7 +493,9 @@ void func_000121F0(VArr121F0 *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000121F0);
 #endif
 
@@ -526,7 +538,9 @@ void func_00012434(SuJobEntry *e, void *job, s32 state) {
     e->cbArg0 = 0;
     e->job = job;
 }
-#else
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012434);
 #endif
 
@@ -727,7 +741,9 @@ void func_000126C0(SuJobMgr *mgr, s32 job) {
     func_00012434(&t, (void *) job, 1);
     func_00012E6C(&mgr->queues.back(), &t);
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000126C0);
 #endif
 
@@ -908,43 +924,23 @@ void func_00012B78(SuList *l) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012B78);
 #endif
 
-#if (FW_VERSION >= 250 && FW_VERSION < 282) || FW_VERSION >= 350
-void func_00012BB4(SuJobList *list) {
-    SuJobNode *end = list->head;
-    SuJobNode *node = end->next;
-    SuJobNode *next;
-
-    if (node != end) {
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            end = list->head;
-            node = next;
-        } while (next != end);
-    }
-    sce_paf_private_free2(end);
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00012BB4(SuJobList *list) {
-    SuJobNode *end = list->head;
-    SuJobNode *node = end->next;
-    SuJobNode *next;
-
-    if (node != end) {
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            end = list->head;
-            node = next;
-        } while (next != end);
-    }
-    sce_paf_private_free2(end);
-}
-#endif
-
 #if FW_VERSION >= 250
+void func_00012BB4(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
+
+    if (node != end) {
+        do {
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
+    }
+    sce_paf_private_free2(end);
+}
+
 void func_00012C0C(SuJobList *list) {
     SuJobNode *end = list->head;
     SuJobNode *node = end->next;
@@ -1004,21 +1000,7 @@ SuJobNode **func_0000CFF0(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
 }
 #endif
 
-#if FW_VERSION >= 350
-SuJobNode **func_00012F10(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
-    SuJobNode *node = *pos;
-    SuJobNode *next = node->next;
-
-    next->prev = node->prev;
-    node->prev->next = next;
-    sce_paf_private_free2(node);
-    *ret = next;
-    l->count--;
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 SuJobNode **func_00012F10(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
     SuJobNode *node = *pos;
     SuJobNode *next = node->next;

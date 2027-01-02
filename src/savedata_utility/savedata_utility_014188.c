@@ -1181,25 +1181,9 @@ extern "C" s32 func_00017538(const char *name, s32 *b, s32 slot) {
     }
     return r;
 }
-
-struct BufEnt163DC {
-    void *ptr;
-    u16 size;
-    u16 pad;
-};
-extern "C" s32 sce_paf_private_snprintf(char *buf, s32 len, const char *fmt, ...);
-struct IoStat163DC {
-    u32 w0, w4;
-    s32 size;
-    u8 pad[0x54];
-};
-struct Param163DC {
-    s32 w0, w4, w8;
-    const char *path;
-};
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct BufEnt163DC {
     void *ptr;
     u16 size;

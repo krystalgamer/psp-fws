@@ -276,15 +276,9 @@ void Class_00024F10::vfunc_last() {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00001C0C(void *, void *);
-#endif
-
-#if FW_VERSION == 102
-extern "C" s32 func_00001C0C(void *, void *);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00001C0C(void *, void *);
+
 void Class_00024F10::vfunc_last() {
     if (func_0000ABD8((SuJobMgr *) unk34) != 0) {
         return;
@@ -347,7 +341,6 @@ extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
 struct WStr573C {
     Str_000015CC s;
 };
-
 
 namespace paf {
 WStr573C FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
@@ -486,11 +479,9 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
                     msg = "msgshare_error_insert_ms";
                 }
                 break;
-#if FW_VERSION >= 150
             case 0x8010100C:
                 msg = "msgshare_sd_error_load_ms_no_access";
                 break;
-#endif
             case 0x80102005:
             case 0x80102101:
                 msg = "msgshare_error_no_data";
@@ -498,17 +489,8 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
             case 0x80102006:
                 msg = "msgshare_sd_error_load_data_corrupted\0\0\0\0\0\0\0\0";
                 break;
-#if FW_VERSION == 102
             case 0x80102000:
             case 0x80102002:
-                msg = "msgshare_error_load";
-                break;
-#else
-            case 0x80102000:
-#if FW_VERSION >= 103
-            case 0x80102002:
-#endif
-#endif
             default:
                 out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_load", -1));
                 sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
@@ -537,13 +519,7 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
                 break;
             case 0x80101008:
             case 0x80101009:
-#if FW_VERSION == 102
-            case 0x80102000:
-            case 0x80102003:
-#endif
-#if FW_VERSION >= 150
             case 0x8010100C:
-#endif
                 msg = "msgshare_sd_error_save_ms_no_access";
                 break;
             case 0x80101081:
@@ -553,10 +529,8 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
             case 0x80101088:
                 msg = "msgshare_error_save_wrong_disc";
                 break;
-#if FW_VERSION >= 103
             case 0x80102000:
             case 0x80102003:
-#endif
             default:
                 out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_save", -1));
                 sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
@@ -578,21 +552,14 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
                 break;
             case 0x80101008:
             case 0x80101009:
-#if FW_VERSION == 102
-            case 0x80102000:
-#endif
-#if FW_VERSION >= 150
             case 0x8010100C:
-#endif
                 msg = "msgshare_error_del_ms_no_access";
                 break;
             case 0x80102005:
             case 0x80102101:
                 msg = "msgshare_error_no_data";
                 break;
-#if FW_VERSION >= 103
             case 0x80102000:
-#endif
             default:
                 out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_del", -1));
                 sceVshCommonUtil_7EEFA381(out, func_00001CA4(func_00001A98(err), func_000008C0(o)));
@@ -642,9 +609,7 @@ extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWSt
                 break;
 #else
             case 0x80102000:
-#if FW_VERSION >= 103
             case 0x80102002:
-#endif
 #endif
             default:
                 out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (M2C_UNK *)"msgshare_error_load", -1));
@@ -1190,9 +1155,6 @@ extern "C" s32 func_00014E0C(s32, const char *, void *, u32, s32, s32);
 extern "C" s32 func_00014064(const char *from, const char *to);
 extern "C" s32 func_00013CEC(const char *dir, const char *name);
 
-
-
-
 /* save PARAM: needs *outNeeded more clusters (0x80101002), else writes to a temporary directory and renames it */
 extern "C" s32 func_000071BC(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
     char tmpDir[0x20];
@@ -1587,7 +1549,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AEE8);
 #if FW_VERSION < 250
 Class_00024FC8::Class_00024FC8(s32 arg1, s32 arg2) : Class_0001FC80((int) (arg1), (int) (arg2)) {
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF30);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000AF60);
@@ -1682,7 +1646,9 @@ s32 func_0000B580(Class_0001FC80 *o, s32 job)
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B580);
 #endif
 
@@ -2062,7 +2028,9 @@ void func_0000BE34(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEC0, (void *) arg0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE34);
 #endif
 
@@ -2090,7 +2058,9 @@ void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d) {
     }
     a->SetInterval(0x70, 16.0f, func_000075A0, d);
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
 #endif
 
@@ -2285,7 +2255,9 @@ s32 func_0000C0F8(SuC0F8Obj *obj, M2C_UNK arg1, s32 arg2) {
     func_0000BBD4((SdPreviewLoader *) w50, (SuPageCtx *) obj->unk38, ((SdSaveEntry *)item->unk1C)->name, item->unk10);
     return r;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C0F8);
 #endif
 
@@ -2350,7 +2322,9 @@ s32 func_0000C370(SuListPage *o, u8 flag) {
     obj->jobId = job;
     return 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C370);
 #endif
 
@@ -2634,8 +2608,7 @@ void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     SuPageCtx *q = self->ctx;
     if (q->unk51 != 0) {
@@ -2662,12 +2635,11 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     }
     self->ctx->QueuePreview((SdPreviewLoader *) obj);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
-#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D038);
 #endif
 
@@ -2755,12 +2727,13 @@ s32 func_0000CBFC(Class_00025348 *o, s32 pos)
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CBFC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 /* restart the half second after which the focused entry's details are loaded */
 void func_000084B0(SuListPage *page, SuWidget *w) {
@@ -2771,9 +2744,10 @@ void func_000084B0(SuListPage *page, SuWidget *w) {
     }
     ((paf::PhWidget *) w)->SetTimeout(0x6E, D_0001F920, func_0000827C, page);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000084B0);
 #endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000084B0);
 #endif
 
 #if FW_VERSION == 271
@@ -3801,11 +3775,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_000117A8(Class_00025348 *o);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000117A8(Class_00025348 *o);
 #endif
 

@@ -143,9 +143,11 @@ get_flag:
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
+#endif
 
+#if FW_VERSION == 152
 extern "C" s32 func_00008D7C(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
@@ -183,8 +185,6 @@ extern "C" s32 func_00008D7C(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
-
 extern "C" s32 func_00005E90(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
@@ -380,11 +380,6 @@ extern "C" s32 func_00015054(const char *oldName, const char *newName);
 extern "C" s32 func_00014CDC(const char *dir, const char *file);
 extern "C" s32 func_000129A0(const char *dirName, s32 title, const char *data, u16 flag);
 extern "C" s32 func_00016CC0(s32 handle, const char *name, void *data, u32 size, s32 a, s32 b);
-
-
-
-
-
 
 /* write the save data `param` describes into directory `dirName` */
 extern "C" s32 func_000093D0(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
@@ -705,10 +700,12 @@ extern "C" s32 func_00009C04(u32 err, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 sceUmdGetDiscInfo(void *info);
 extern "C" s32 sceUmdCheckMedium(void);
+#endif
 
+#if FW_VERSION == 150
 extern "C" s32 func_0000A0B8(void) {
     u32 info[2];
     if (sceUmdCheckMedium() == 0) {
@@ -727,9 +724,6 @@ extern "C" s32 func_0000A0B8(void) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 sceUmdGetDiscInfo(void *info);
-extern "C" s32 sceUmdCheckMedium(void);
-
 extern "C" s32 func_0000A09C(void) {
     u32 info[2];
     if (sceUmdCheckMedium() == 0) {

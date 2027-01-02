@@ -11,7 +11,6 @@
 
 #if FW_VERSION < 250
 extern "C" s32 func_000008C0(void *arg0) __attribute__((pure));
-
 #endif
 
 #if FW_VERSION == 102
@@ -22,15 +21,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0002008C);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00020444);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
+#endif
 
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_000216C4);
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_000216B4);
 #endif
 
@@ -198,11 +197,7 @@ extern "C" void func_00003EAC(SuPageCtx *arg0, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 D_000224E4;
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_000224E4;
 #endif
 
@@ -411,7 +406,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00024784);
 
 #if FW_VERSION < 250
 extern const char D_0001F5DC[];
-
 
 extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, struct SuA720 *o);
 extern "C" void func_00003DF0(SuPageCtx *);
@@ -774,19 +768,12 @@ show_dlg:
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
-#if FW_VERSION >= 150
     if (arg1->unk51 != 0) {
         func_00012714(arg1->jobMgr, (void *) arg2, 3);
         return;
     }
-#endif
     void *j = arg1->jobMgr;
     func_00012714((struct SuJobMgr *) j, (void *) arg2, 3);
-#if FW_VERSION < 150
-    if (arg1->unk51 != 0) {
-        return;
-    }
-#endif
     if (arg0 != 0) {
         return;
     }

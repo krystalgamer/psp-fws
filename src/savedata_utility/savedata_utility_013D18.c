@@ -272,6 +272,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BDC);
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BE0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BE4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* the confirmation dialog is gone: pass its answer on, unless it was about a memory stick that is no longer there */
@@ -294,10 +295,13 @@ extern "C" void func_0000E4D8(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
         dlg->unk150_18(dlg->unk150_14, ctx);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E4D8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
@@ -775,11 +779,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
         WStrCC04 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-#if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
-#else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
-#endif
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -808,11 +808,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
         WStrCC04 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-#if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
-#else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
-#endif
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -977,11 +973,7 @@ stop:
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" const u16 D_0002091C[];
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const u16 D_0002091C[];
 #endif
 
@@ -1163,17 +1155,13 @@ extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" char D_0001FB20[];
 extern "C" char D_0001FB28[];
 extern "C" char D_0001FB30[];
 #endif
 
 #if FW_VERSION == 152
-extern "C" char D_0001FB20[];
-extern "C" char D_0001FB28[];
-extern "C" char D_0001FB30[];
-
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C98);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021CA0);
