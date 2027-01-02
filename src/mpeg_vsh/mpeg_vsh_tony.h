@@ -286,8 +286,17 @@ typedef struct AuList {
 	AuNode nodes[100];
 } AuList;
 
+/* the addresses of the eight parts of a decoded picture; the order of the loads in
+   func_00001874 and sceMpegAvcCsc shows that they are separate fields, not an array */
 typedef struct CscBufs {
-	int p[8];
+	int p0;
+	int p1;
+	int p2;
+	int p3;
+	int p4;
+	int p5;
+	int p6;
+	int p7;
 } CscBufs;
 
 typedef struct Buf694 {
@@ -304,8 +313,7 @@ typedef struct CscAvcParam {
 	unsigned int height;
 	int unk8;
 	int unkC;
-	void *buf[7];
-	int buf7;	/* an int, not a pointer: inferred from the order of the loads in func_00001874 */
+	CscBufs bufs;
 } CscAvcParam;
 
 int sceMpegBaseCscAvc(void *dst, int unk, int width, CscAvcParam *param);
