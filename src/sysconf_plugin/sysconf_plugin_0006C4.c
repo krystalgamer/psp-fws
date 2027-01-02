@@ -51,7 +51,9 @@ s32 func_0000075C(void) {
     }
     return 0;
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 void func_0000075C(void) {
     func_00000A94();
     vsh::RemoveConfig(3);
@@ -68,9 +70,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010940);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010958);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010974);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000770(void)
 {
     struct RegParam param;
@@ -289,16 +289,19 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A804);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A818);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" const char D_00010AE4[];
 extern "C" s32 D_00015004;
 extern "C" s32 D_00015008;
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_00011B34[];
 extern "C" s32 D_00014F44;
 extern "C" s32 D_00016368;
 #endif
+
+#if FW_VERSION < 201
 void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg)
 {
     InputDevice_PspPad_Lock();
@@ -430,16 +433,20 @@ void func_00000C34(void) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00001994(paf::PhWidget *w);
 extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
 #endif
-#if FW_VERSION >= 102
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 sceKernelCancelEventFlag(s32, u32, s32 *);
 #endif
+
+#if FW_VERSION < 201
 void func_00002214(paf::PhWidget *w)
 {
     s32 state = func_000021C4();
@@ -505,9 +512,7 @@ void func_00002214(paf::PhWidget *w)
     }
     D_00014F28 = state;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00002780(void)
 {
     s32 st = sceUsbstorGetStatus();
@@ -523,9 +528,7 @@ void func_00002780(void)
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000283C(void)
 {
     if (D_00012730 == 0) {
@@ -552,14 +555,17 @@ void func_0000283C(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" const char D_00010B04[];
 extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_00011B54[];
 extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 {
     D_00014F50 = 0;
     if (result != 0) {
@@ -781,9 +787,7 @@ void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_00001DF0(w, func_00000AC4, 0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00001C9C(paf::PhWidget *w)
 {
     D_00014F28 = 0;
@@ -833,9 +837,7 @@ void func_00001C9C(paf::PhWidget *w)
     w->SetInterval(4, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002214, 0);
     w->SetCallBack(0x10001, func_00002F34, 0);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
@@ -852,9 +854,7 @@ void func_00003708(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_00001DF0(w, func_00000AC4, 0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00002294(void) {
 
 }
@@ -884,9 +884,7 @@ Str_0000077C &Str_0000077C::Assign(const char *s)
     }
     return Assign(s, len);
 }
-#endif
 
-#if FW_VERSION < 201
 Str_0000077C &Str_0000077C::operator=(const Str_0000077C &o)
 {
     if (buf != &PRX_ZERO) {
@@ -985,12 +983,6 @@ static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-
-
-
-
-
-
 // symbol: func_00002714
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
@@ -1035,9 +1027,7 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     }
     return n;
 }
-#endif
 
-#if FW_VERSION < 201
 void *func_0000294C(void **arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -1181,7 +1171,137 @@ extern "C" void func_00002984(RbTree_00002984 *tree, RbNode_00002984 *x) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100
+#pragma interface
+
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+
+struct RbNode_00002984 {
+    RbNode_00002984 *parent;
+    RbNode_00002984 *left;
+    RbNode_00002984 *right;
+    u8 pad[0x20];
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+
+struct RbTree_00002984 {
+    RbNode_00002984 *root;
+};
+
+// symbol: func_00002984
+extern "C" void func_00002984(RbTree_00002984 *tree, RbNode_00002984 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbNode_00002984 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbNode_00002984 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbNode_00002984 *g = x->parent->parent;
+            RbNode_00002984 *p = x->parent;
+            RbNode_00002984 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbNode_00002984 *g = x->parent->parent;
+            RbNode_00002984 *p = x->parent;
+            RbNode_00002984 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbNode_00002984 *g = x->parent->parent;
+            RbNode_00002984 *p = x->parent;
+            RbNode_00002984 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbNode_00002984 *g = x->parent->parent;
+            RbNode_00002984 *p = x->parent;
+            RbNode_00002984 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A88C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_0001A890);

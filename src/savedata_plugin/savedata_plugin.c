@@ -1097,7 +1097,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
         obj->unk52 = 0;
         func_00003234(obj->pageMgr->unk58, (s32) page);
         func_00004950(obj);
-        sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->unk1C, 200.0f, 0.0f);
+        sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->gui, 200.0f, 0.0f);
         vsh::BusyIcon_Inc();
         {
             void *jm = obj->jobMgr;
@@ -1174,7 +1174,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
 #else
         func_00004BD8(obj);
 #endif
-        sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->unk1C, 200.0f, 0.0f);
+        sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->gui, 200.0f, 0.0f);
 #if FW_VERSION >= 103
         func_0000F778(obj->unk2C, 1);
 #else
@@ -1281,13 +1281,13 @@ void func_00000F20(SuPageCtx *o) {
 #else
     func_00004BD8(o);
 #endif
-    sceVshCommonGui_01B60A5C(o->pageMgr->unk58->unk1C, 200.0f, 0.0f);
+    sceVshCommonGui_01B60A5C(o->pageMgr->unk58->gui, 200.0f, 0.0f);
     void *jm = o->jobMgr;
     func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
 }
 #elif FW_VERSION < 201
 extern "C" void func_0000FE74(SuAskDialog *arg0, paf::PhWidget *arg1);
-static inline SuStateObj *Panel(SuPageCtx *o) { return o->pageMgr->unk58; }
+static inline SuInfoPanel *Panel(SuPageCtx *o) { return o->pageMgr->unk58; }
 /* open the list page again and read the entries in a job */
 void func_00000F20(SuPageCtx *o) {
     paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
@@ -1302,7 +1302,7 @@ void func_00000F20(SuPageCtx *o) {
     if (likely(o->pageMgr->unk58 != 0)) func_000040D0(o->pageMgr->unk58);
     func_00003234(Panel(o), (s32) w);
     func_00005170(o);
-    void *gui = (void *) o->pageMgr->unk58->unk1C;
+    void *gui = (void *) o->pageMgr->unk58->gui;
     if (gui != 0) {
         sceVshCommonGui_01B60A5C((s32) gui, 200.0f, 0.0f);
     }
@@ -1633,7 +1633,6 @@ s32 func_00001340(SuPageCtx *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_000040D0(SuStateObj *);
 extern "C" void func_0000FE74(SuAskDialog *arg0, paf::PhWidget *arg1);
 extern "C" void func_0000FC10(void *, paf::PhWidget *);
 extern "C" void func_000022C8(s32);
@@ -1977,7 +1976,7 @@ void SuPageCtx::ShowError(s32 err) {
         w = (XmListVt1258 *)this->list;
         w->SetTextV(VWStr1258(0), hi | 5);
     }
-    func_000040D0((SuStateObj *)this->pageMgr->unk58);
+    func_000040D0(this->pageMgr->unk58);
     paf::PhWidget *page = (paf::PhWidget *)this->host->GetView24()->PageRoot((const char *)&D_0002197C);
     if (page != 0) {
         func_0000FE74(this->unk2C, page);
@@ -2098,7 +2097,7 @@ extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root);
 void func_00001E90(s32 arg0, SuStateObj *arg1) {
     if (arg1->unk0C != -1) {
         SuPageCtx *ctx = D_00022EE0;
-        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)ctx->host), (const char *) &D_0002197C) == 0) {
+        if (sce_paf_private_strcmp(func_0001351C(ctx->host), (const char *) &D_0002197C) == 0) {
             if (ctx->table->ready == 1) {
                 if (likely(ctx->pageMgr->unk58 != 0)) {
                     func_000040D0(ctx->pageMgr->unk58);
@@ -2126,7 +2125,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
 
     if (arg1->unk0C != -1) {
         temp_s0 = D_00022EE0;
-        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
+        if (sce_paf_private_strcmp(func_0001351C(temp_s0->host), (const char *) &D_0002197C) == 0) {
             if (temp_s0->table->ready == 1) {
                 func_000040D0(temp_s0->pageMgr->unk58);
                 func_0000FD8C(temp_s0->unk2C, arg0, arg1->unk0C);
@@ -2629,7 +2628,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     arg0->unk30 = 0;
     arg0->unk34 = 0;
     arg0->unk38 = 0;
-    func_000040D0((SuStateObj *)arg0);
+    func_000040D0((SuInfoPanel *)arg0);
 }
 #endif
 
@@ -2658,13 +2657,13 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     arg0->unk30 = 0;
     arg0->unk34 = 0;
     arg0->unk38 = 0;
-    func_000040D0((SuStateObj *)arg0);
+    func_000040D0((SuInfoPanel *)arg0);
 }
 
 void func_000040AC(struct Unk_func_000040AC_0 *arg0) {
     arg0->unk34 = 0;
     arg0->unk38 = 0;
-    func_0000F280((Class_00022578*) arg0);
+    func_0000F280((Class_00022578 *) arg0);
 }
 #endif
 
@@ -2673,19 +2672,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000040D0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00003234(SuStateObj *arg0, s32 arg1) {
+void func_00003234(SuInfoPanel *panel, s32 arg1) {
     s32 temp_s1;
 
     temp_s1 = ((s32) operator new((unsigned int) (0x50)));
     vsh_DE027583(temp_s1, arg1, 0, 0, ((s32) ((paf::PhWidget *) (arg1))->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
-    arg0->unk1C = temp_s1;
+    panel->gui = (void *) temp_s1;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     ((SuStateObj *)arg0)->unk18 = arg1;
-    func_0000F298(arg0, arg2, 1);
+    func_0000F298((SuJobSlot *) arg0, arg2, 1);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00004204);

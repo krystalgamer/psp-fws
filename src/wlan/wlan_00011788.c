@@ -1266,9 +1266,7 @@ s32 func_00017E04(SceWlanSoftc *sc, s32 arg) {
 #endif
 
 #if FW_VERSION == 201
-s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
-    SceWlanSoftc *sc = arg0;
-    u32 *out = arg1;
+s32 func_00006458(SceWlanSoftc *sc, SceWlanGPInfo *info) {
     SceWlanMac *mac = sc->mac;
     s32 ret = 0;
     u16 v;
@@ -1277,11 +1275,11 @@ s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
     if ((sc->flags & 0x800) == 0) {
         ret = 0x80410D14;
     } else {
-        out[0] = mac->unk14C;
+        info->unk0 = mac->unk14C;
         v = mac->unk14A;
-        ((u16 *)out)[2] = v;
+        info->unk4 = v;
         if (mac->unk15C == 1)
-            ((u16 *)out)[2] = v | (mac->unk15C << mac->unkD2);
+            info->unk4 = v | (mac->unk15C << mac->unkD2);
     }
     func_000022E4(sc);
     return ret;
@@ -1289,27 +1287,26 @@ s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1) {
-    s32 temp_v1;
-    s32 var_s2;
-    u16 temp_a0;
-    SceWlanMac250 *temp_s1;
-    var_s2 = 0;
-    temp_s1 = (SceWlanMac250 *)(arg0->mac250);
-    func_000022C0(arg0);
-    if ((arg0->flags & 0x3800) != 0x800) {
-        var_s2 = 0x80410D14;
+s32 func_00006458(SceWlanSoftc *sc, SceWlanGPInfo *info) {
+    SceWlanMac250 *mac = (SceWlanMac250 *)(((SceWlanSoftc250 *)sc)->mac250);
+    s32 ret = 0;
+    u16 v;
+    s32 on;
+
+    func_000022C0(sc);
+    if ((((SceWlanSoftc250 *)sc)->flags & 0x3800) != 0x800) {
+        ret = 0x80410D14;
     } else {
-        temp_a0 = temp_s1->unk14A;
-        arg1->unk0 = (s32) temp_s1->unk14C;
-        temp_v1 = temp_s1->unk15C;
-        arg1->unk4 = temp_a0;
-        if (temp_v1 == 1) {
-            arg1->unk4 = (u16) (temp_a0 | (temp_v1 << temp_s1->unkD2));
+        v = mac->unk14A;
+        info->unk0 = mac->unk14C;
+        on = mac->unk15C;
+        info->unk4 = v;
+        if (on == 1) {
+            info->unk4 = v | (on << mac->unkD2);
         }
     }
-    func_000022E4(arg0);
-    return var_s2;
+    func_000022E4(sc);
+    return ret;
 }
 #endif
 

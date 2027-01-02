@@ -96,8 +96,8 @@ Class_00060B08::~Class_00060B08() {
     func_0002DDA8(this->unk18, &this->m20, &this->m28, &this->unk30);
 }
 
-void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk04 = arg1;
+void func_0004FBB8(Class_00060B08 *node, s32 arg1) {
+    ((MusicMainObj *) node)->unk04 = arg1;
 }
 #endif
 
@@ -224,8 +224,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000575F8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057880);
 
-void func_000501CC(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk3C = arg1;
+void func_000501CC(Class_00060B50 *arg0, Class_00060D20 *arg1) {
+    ((MusicMainObj *) arg0)->unk3C = (s32) arg1;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000501D4);
@@ -1773,8 +1773,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000705D8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00070670);
 
-MusicPluginVt **func_00052F94(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk04;
+Class_00060CE8_2 *func_00052F94(Class_00060EB8 *pipeline) {
+    return pipeline->unk4;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000706AC);
@@ -3283,8 +3283,8 @@ Class_00060B08::~Class_00060B08() {
     func_0002DDA8(this->unk18, &this->m20, &this->m28, &this->unk30);
 }
 
-void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk04 = arg1;
+void func_0004FBB8(Class_00060B08 *node, s32 arg1) {
+    node->unk4 = arg1;
 }
 #endif
 
@@ -3301,40 +3301,35 @@ extern "C" s32 func_0004FBC0(Class_00060B08 *arg0) {
     return r;
 }
 
-extern "C" s32 func_0004FC44(s32 *arg0) {
-    s32 *l = arg0 + 4;
-    func_0002DC5C((Class_0005E098 *) l);
-    if (arg0[6] < 0) {
-        func_0002DC98((Class_0005E098 *) l);
+extern "C" s32 func_0004FC44(Class_00060B08 *node) {
+    func_0002DC5C(&node->m10);
+    if (node->unk18 < 0) {
+        func_0002DC98(&node->m10);
         return 4;
     }
-
-    if (arg0[7] == 1) {
-        func_0002DC98((Class_0005E098 *) l);
+    if (node->unk1C == 1) {
+        func_0002DC98(&node->m10);
         return 0;
     }
-    s32 *e = arg0 + 2;
-    arg0[7] = 1;
-    func_0002DA7C((Class_0005E088 *) (e), 1);
-    func_0002DC98((Class_0005E098 *) l);
+    node->unk1C = 1;
+    func_0002DA7C(&node->m08, 1);
+    func_0002DC98(&node->m10);
     return 0;
 }
 
-extern "C" s32 func_0004FCC8(s32 *arg0) {
-    s32 *l = arg0 + 4;
-    func_0002DC5C((Class_0005E098 *) l);
-    if (arg0[6] < 0) {
-        func_0002DC98((Class_0005E098 *) l);
+extern "C" s32 func_0004FCC8(Class_00060B08 *node) {
+    func_0002DC5C(&node->m10);
+    if (node->unk18 < 0) {
+        func_0002DC98(&node->m10);
         return 0;
     }
-    if (arg0[7] == 2) {
-        func_0002DC98((Class_0005E098 *) l);
+    if (node->unk1C == 2) {
+        func_0002DC98(&node->m10);
         return 0;
     }
-    s32 *e = arg0 + 2;
-    arg0[7] = 2;
-    func_0002DA7C((Class_0005E088 *) (e), 1);
-    func_0002DC98((Class_0005E098 *) l);
+    node->unk1C = 2;
+    func_0002DA7C(&node->m08, 1);
+    func_0002DC98(&node->m10);
     return 0;
 }
 #endif

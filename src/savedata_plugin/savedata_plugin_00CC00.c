@@ -13,8 +13,8 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 #if FW_VERSION == 100
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     SdPreviewLoader *self = this;
-    func_0000F298((Class_00022578 *) self, idx, 1);
-    if (func_0000CA78((SuStateObj *)(self)) != 0) {
+    func_0000F298(self, idx, 1);
+    if (func_0000CA78(self) != 0) {
         sce_paf_private_printf("ignore job.\n");
         return;
     }
@@ -25,7 +25,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         void *w;
         self->owner = p;
         self->item = q;
-        func_0000C9A4((SuStateObj *)(self), 2);
+        func_0000C9A4(self, 2);
         w = p->jobMgr;
         self->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
         func_0000E500(w, self->jobId);
@@ -39,19 +39,19 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
     SdPreviewLoader *self = this;
     s32 r;
-    func_0000C9A4((SuStateObj *)(self), 4);
+    func_0000C9A4(self, 4);
     s32 *t = (s32 *) self->owner->unk24;
     self->unk18 = 0;
     r = func_00012694((const char *) x, 0, 0, t[6] * t[3], 1);
     if (r < 0) {
-        func_0000C9A4((SuStateObj *)(self), 0x10);
+        func_0000C9A4(self, 0x10);
         return -1;
     }
 #if FW_VERSION == 100
     sce_paf_private_printf("DIRSIZE : %d\n", r);
 #endif
     self->unk18 = r;
-    func_0000C9A4((SuStateObj *)(self), 8);
+    func_0000C9A4(self, 8);
     return 0;
 }
 
@@ -102,14 +102,14 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
         if (cur == sel) {
             if (arg1->unk14 == -1) {
                 if (arg3 == 0) {
-                    func_0000C9A4((SuStateObj *)(arg1), 8);
+                    func_0000C9A4((SuJobSlot *) (arg1), 8);
                     return;
                 }
                 if (arg3 == -1) {
                     func_0000F280(arg1);
                 }
             }
-            func_0000C9A4((SuStateObj *)(arg1), 0x10);
+            func_0000C9A4((SuJobSlot *) (arg1), 0x10);
             return;
         }
     }
@@ -117,7 +117,7 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
         func_0000F280(arg1);
         return;
     }
-    func_0000C9A4((SuStateObj *)(arg1), 0x10);
+    func_0000C9A4((SuJobSlot *) (arg1), 0x10);
 }
 
 s32 SdPreviewLoader::ClearSlot(s32 unused) {
@@ -131,7 +131,7 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
         this->nextIndex = -1;
     }
     this->item = func_0000A958(this->owner->table, this->curIndex);
-    func_0000C9A4((SuStateObj *)(this), 2);
+    func_0000C9A4(this, 2);
     p = this->owner->jobMgr;
     this->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, this, -1, -1, (M2C_UNK *) func_0000CDFC);
     func_0000E500(p, this->jobId);

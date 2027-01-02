@@ -42,12 +42,12 @@ static inline void reboot_memset(u8 *dst, s32 val, s32 len) {
 
 INCLUDE_ASM("nonmatchings/reboot_003580", func_00004558);
 
-s32 func_00004670(u32 *req, s32 arg1) {
+s32 func_00004670(u32 *req, s32 value) {
     s32 ret = -1;
 
     req[0] = 5;
     req[3] = 0x42;
-    req[4] = arg1;
+    req[4] = value;
     req[1] = 0;
     req[2] = 0;
     D_00014D00 = req;

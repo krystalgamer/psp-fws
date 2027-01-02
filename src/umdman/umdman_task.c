@@ -380,17 +380,17 @@ void sceUmdManSignalSema(void) {
 }
 
 s32 sceUmdManGetProcessingTaskId(void) {
-    s32 var_v0;
+    s32 ret;
 
-    var_v0 = -1;
+    ret = -1;
     if (D_00019B70 != NULL) {
-        var_v0 = *D_00019B70;
+        ret = *D_00019B70;
     }
-    return var_v0;
+    return ret;
 }
 
-s32 sceUmdManTaskIsInQueue(s32 arg0) {
-    return (D_00019C50 & arg0) != 0;
+s32 sceUmdManTaskIsInQueue(s32 mask) {
+    return (D_00019C50 & mask) != 0;
 }
 
 s32 sceUmdManGetQueueingTask(void) {
@@ -426,7 +426,7 @@ void func_0000E430(UmdQueue *q, UmdQItem *item) {
 
 INCLUDE_RODATA("nonmatchings/umdman_task", D_000105AC);
 
-s32 func_0000E464(s32 arg0, s32 arg1) {
+s32 func_0000E464(s32 mask, s32 arg) {
     UmdQItem *item;
 
     item = umdQueuePop(&D_00019B7C);
@@ -434,16 +434,16 @@ s32 func_0000E464(s32 arg0, s32 arg1) {
         Kprintf(D_000105AC, "umdman: ", "EnqueueTail");
         return 0x80000022;
     }
-    item->unk0 = arg0;
-    item->unk4 = arg1;
+    item->unk0 = mask;
+    item->unk4 = arg;
     func_0000E430(&D_00019B68, item);
     if (D_00019C50 == 0)
         sceKernelSetEventFlag(D_00019C60, 1);
-    D_00019C50 |= arg0;
+    D_00019C50 |= mask;
     return 0;
 }
 
-s32 func_0000E53C(s32 arg0, s32 arg1) {
+s32 func_0000E53C(s32 mask, s32 arg) {
     UmdQItem *item;
     UmdQueue *q;
 
@@ -452,8 +452,8 @@ s32 func_0000E53C(s32 arg0, s32 arg1) {
         Kprintf(D_000105AC, "umdman: ", "EnqueueHead");
         return 0x80000022;
     }
-    item->unk0 = arg0;
-    item->unk4 = arg1;
+    item->unk0 = mask;
+    item->unk4 = arg;
     q = &D_00019B68;
     item->next = q->head;
     q->head = item;
@@ -462,7 +462,7 @@ s32 func_0000E53C(s32 arg0, s32 arg1) {
     q->count++;
     if (D_00019C50 == 0)
         sceKernelSetEventFlag(D_00019C60, 1);
-    D_00019C50 |= arg0;
+    D_00019C50 |= mask;
     return 0;
 }
 

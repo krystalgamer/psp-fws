@@ -76,7 +76,7 @@ s32 func_0000BE7C(s32 driveNo) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0000BE7C(s32 driveNo, s32 arg1) {
+s32 func_0000BE7C(s32 driveNo, s32 notify) {
     SceUmdDrive *drive;
     s32 alarm;
     s32 ret;
@@ -100,7 +100,7 @@ s32 func_0000BE7C(s32 driveNo, s32 arg1) {
             ret = 0x8001006E;
             break;
         }
-        ret = func_0000C5D4(drive, arg1);
+        ret = func_0000C5D4(drive, notify);
     } while (ret != 0);
     sceUmdManCancelAlarm(alarm);
     D_0001A344 = 1;
@@ -469,13 +469,13 @@ s32 func_0000C478(void) {
 }
 
 void sceUmdMan_driver_A869CAB3(void) {
-    s32 temp_a0;
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_00019B5C = 0;
     D_00019B60 = 0;
     D_00019B44 = 0;
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_0000C4C0(void) {

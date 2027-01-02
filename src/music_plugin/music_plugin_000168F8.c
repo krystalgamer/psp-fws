@@ -226,7 +226,7 @@ struct Entry17464 {
     u8 *buf4;
     u8 *buf8;
 };
-extern "C" MusicListIter *func_00018F0C(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last);
+extern "C" MusicListIter *func_000182AC(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last);
 extern "C" s32 func_00017464(List17464 *list) {
     Iter17464 it = list->begin();
     while (it != list->end()) {
@@ -239,10 +239,10 @@ extern "C" s32 func_00017464(List17464 *list) {
             delete[] entry->buf8;
             entry->buf8 = 0;
         }
-        func_00018ED4((s32) list->map, (s32) &(*it));
+        func_000186D8((s32) list->map, (s32) &(*it));
         ++it;
     }
-    ((Erase17464Fn) func_00018F0C)(list, list->begin(), list->end());
+    ((Erase17464Fn) func_000182AC)(list, list->begin(), list->end());
     return 0;
 }
 
@@ -757,7 +757,7 @@ s32 S_174E0::Erase(Iter1744C *it) {
         operator delete[](val.text1);
         val.text1 = 0;
     }
-    func_00018ED4((s32) this->mapC, (s32) &(**it));
+    func_000186D8((s32) this->mapC, (s32) &(**it));
     func_00018574((MusicList *) this, *(MusicListIter *) it);
     return 0;
 }

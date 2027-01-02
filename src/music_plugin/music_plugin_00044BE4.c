@@ -586,100 +586,50 @@ M2C_UNK *func_00045C34(void) {
 #endif
 
 #if FW_VERSION < 201
-struct Node45C40 {
-    virtual ~Node45C40();
-    virtual void SetListener(void *p);
-    virtual s32 Start();
-};
-
-struct Base0_45C40 {
-    virtual ~Base0_45C40();
-};
-
-struct Sink45C40 {
-    virtual ~Sink45C40();
-};
-
-struct Reader45C40 : Base0_45C40, Node45C40 {
-    Reader45C40(s32);
-    u8 pad8[0x6C];
-};
-
-struct Dec45C40 : Base0_45C40, Sink45C40, Node45C40 {
-    Dec45C40(s32);
-    u8 padC[0x4128];
-};
-
-struct Dec2_45C40 : Dec45C40 {
-    Dec2_45C40(s32);
-    u8 pad4134[0x4000];
-};
-
-struct Ring45C40 : Node45C40 {
-    Ring45C40(s32, s32, void *, void *);
-    u8 pad4[0x30];
-};
-
-struct Audio45C40 : Node45C40, Sink45C40 {
-    Audio45C40(s32, s32, void *, s32);
-#if FW_VERSION < 150
-    u8 pad8[0x12A8];
-#else
-    u8 pad8[0x12B0];
-#endif
-};
-
-struct Pipe45C40 {
-    Pipe45C40(s32, void *, void *, void *, void *);
-    virtual ~Pipe45C40();
-    u8 pad4[0x154];
-};
-
 struct Factory45C40 {
     u32 w0;
     s32 mode;
     s32 Create(s32 a1, s32 mode);
 };
 
-extern "C" s32 func_00052EF8(void *);
 
 s32 Factory45C40::Create(s32 a1, s32 mode) {
     Factory45C40 *self = this;
     self->mode = mode;
-    Reader45C40 *reader = new Reader45C40(MU_READER_PRIORITY);
-    Ring45C40 *ring = 0;
-    Audio45C40 *aud = 0;
-    Dec45C40 *dec = 0;
+    Class_0005FCC0 *reader = new Class_0005FCC0(MU_READER_PRIORITY);
+    Class_00060CE8_2 *ring = 0;
+    MuAudioOut *aud = 0;
+    Class_00061198 *dec = 0;
 
     switch (self->mode) {
     case 0:
     case 2: {
         if (self->mode == 2) {
-            dec = new Dec2_45C40(MU_DECODER_PRIORITY);
+            dec = new Class_00060FB8(MU_DECODER_PRIORITY);
         } else {
-            dec = new Dec45C40(MU_DECODER_PRIORITY);
+            dec = new Class_00061028(MU_DECODER_PRIORITY);
         }
-        ring = new Ring45C40(MU_RING_SIZE, MU_RING_COUNT, reader, (Sink45C40 *)dec);
-        aud = new Audio45C40(0x2000, MU_AUDIO_COUNT, dec, a1);
+        ring = new Class_00060CE8_2(MU_RING_SIZE, MU_RING_COUNT, reader, dec);
+        aud = new MuAudioOut(0x2000, MU_AUDIO_COUNT, dec, a1);
         if (reader != 0) {
-            func_0005090C((MusicMainObj *)reader, (s32)ring);
+            func_0005090C(reader, ring);
         }
         if (dec != 0) {
-            func_000501CC((MusicMainObj *) dec, (s32)ring);
-            func_000501D4((MusicMainObj *) dec, (s32)(Sink45C40 *)aud);
+            func_000501CC(dec, ring);
+            func_000501D4(dec, aud);
         }
         break;
     }
     case 3: {
-        aud = new Audio45C40(0x1000, 0x10, reader, a1);
+        aud = new MuAudioOut(0x1000, 0x10, reader, a1);
         if (reader != 0) {
-            func_0005090C((MusicMainObj *)reader, (s32)(Sink45C40 *)aud);
+            func_0005090C(reader, aud);
         }
         break;
     }
     }
 
-    Pipe45C40 *pipe = new Pipe45C40(MU_PIPE_PRIORITY, reader, ring, dec, aud);
+    Class_00060EB8 *pipe = new Class_00060EB8(MU_PIPE_PRIORITY, reader, ring, dec, aud);
 
     if (pipe == 0 || reader == 0 || aud == 0 || ((dec == 0 || ring == 0) && self->mode != 3)) {
         delete pipe;
@@ -725,24 +675,24 @@ s32 Self460E0::Destroy(Deletable_45250 *obj) {
     if (obj == 0) {
         return 0xF1;
     }
-    Deletable_45250 *p = (Deletable_45250 *) func_00052F7C((MusicMainObj *) obj);
+    Class_00060D70 *p = func_00052F7C((Class_00060EB8 *) obj);
     if (p != 0) {
         goto L_del;
     }
 L1:
     switch (self->unk4) {
     case 0:
-        delete (Deletable_45250 *) func_00052F84((MusicMainObj *) obj);
+        delete func_00052F84((Class_00060EB8 *) obj);
         break;
     case 2:
-        delete (Deletable_45250 *) func_00052F84((MusicMainObj *) obj);
+        delete func_00052F84((Class_00060EB8 *) obj);
         break;
     case 3:
     case 4:
         break;
     }
-    delete (Deletable_45250 *) func_00052F8C((MusicMainObj *) obj);
-    delete (Deletable_45250 *) func_00052F94((MusicMainObj *) obj);
+    delete func_00052F8C((Class_00060EB8 *) obj);
+    delete func_00052F94((Class_00060EB8 *) obj);
     if (obj == 0) {
         goto L_ret;
     }
@@ -917,44 +867,44 @@ s32 Self44BE4::Method_4681C(const char *path) {
 #endif
 
 #if FW_VERSION < 201
-void func_0004699C(MusicDecCtx *arg0, s32 arg1) {
-    arg0->unk48 = arg1;
+void func_0004699C(Class_0005FCC0 *dec, s32 speed) {
+    dec->speed = speed;
 }
 
-s32 func_000469A4(MusicDecCtx *arg0) {
-    return arg0->unk48;
+s32 func_000469A4(Class_0005FCC0 *dec) {
+    return dec->speed;
 }
 
-extern "C" s32 func_000469AC(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_000469AC(Class_0005FCC0 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x4C) = arg1;
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->startMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-extern "C" s32 func_00046A28(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00046A28(Class_0005FCC0 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x50) = arg1;
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->endMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-s32 func_00046AA4(MusicDecCtx *arg0) {
-    return arg0->unk4C;
+s32 func_00046AA4(Class_0005FCC0 *dec) {
+    return dec->startMs;
 }
 
-s32 func_00046AAC(MusicMainObj *arg0) {
-    return arg0->unk50;
+s32 func_00046AAC(Class_0005FCC0 *dec) {
+    return dec->endMs;
 }
 #endif
 
@@ -996,14 +946,14 @@ extern "C" s32 func_00046AB4(Self46AB4 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00046B68(char *arg0) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00046B68(Class_0005FCC0 *dec) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 

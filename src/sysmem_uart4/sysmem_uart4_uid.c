@@ -14,8 +14,9 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
     }
 }
 
-s32 func_0000435C(SceSysmemObj *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
+/* the free bytes of a low heap */
+s32 func_0000435C(SceSysmemLowheap *lowh) {
+    return (((lowh->size - sizeof(SceSysmemLowheap)) >> 3) - lowh->busyBlocks) * 8 - 8;
 }
 
 void func_0000437C(void) {
@@ -104,7 +105,7 @@ void func_000046D0(void) {
     SYSMEM_DBG_LED(0x01010012);
     _CreateHeap(MpidToCB(1), 0x2000, 1, &heapBlk);
     SYSMEM_DBG_LED(0x01010013);
-    func_00002EC4((s32)MpidToCB(1), (s32)heapBlk);
+    func_00002EC4(MpidToCB(1), (u32)heapBlk);
     EHeap4UID.size = 0x2000;
     EHeap4UID.partId = 1;
     EHeap4UID.firstBlock = heapBlk;
@@ -170,8 +171,8 @@ void *AllocSceUIDtypeCB(void) {
     return buf;
 }
 
-s32 FreeSceUIDtypeCB(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
+s32 FreeSceUIDtypeCB(void *ptr) {
+    _FreeHeapMemory(&EHeap4UID, ptr);
     return 0;
 }
 
@@ -183,8 +184,8 @@ SceSysmemUidCB *AllocSceUIDobjectCB(s32 size) {
     return uid;
 }
 
-s32 FreeSceUIDobjectCB(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
+s32 FreeSceUIDobjectCB(void *ptr) {
+    _FreeHeapMemory(&EHeap4UID, ptr);
     return 0;
 }
 
@@ -204,8 +205,8 @@ char *AllocSceUIDnamestr(const char *str1, const char *str2) {
     return buf;
 }
 
-s32 FreeSceUIDnamestr(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
+s32 FreeSceUIDnamestr(void *ptr) {
+    _FreeHeapMemory(&EHeap4UID, ptr);
     return 0;
 }
 
@@ -217,8 +218,8 @@ SceSysmemHoldHead *AllocSceUIDHoldHead(void) {
     return head;
 }
 
-s32 FreeSceUIDHoldHead(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
+s32 FreeSceUIDHoldHead(void *ptr) {
+    _FreeHeapMemory(&EHeap4UID, ptr);
     return 0;
 }
 
@@ -230,8 +231,8 @@ SceSysmemHoldElement *AllocSceUIDHoldElement(void) {
     return elem;
 }
 
-s32 FreeSceUIDHoldElement(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
+s32 FreeSceUIDHoldElement(void *ptr) {
+    _FreeHeapMemory(&EHeap4UID, ptr);
     return 0;
 }
 
@@ -244,24 +245,11 @@ void wmemclear(void *dst, u32 size) {
     }
 }
 
-void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2) {
-    u32 var_a4;
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_a3;
+void uidStrncpy(char *dst, const char *src, u32 max) {
+    u32 i;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a3 = *var_a1;
-    var_a4 = 0;
-    if ((var_a3 != 0) & (arg2 != 0)) {
-        do {
-            *var_a0 = var_a3;
-            var_a1 += 1;
-            var_a4 += 1;
-            var_a3 = *var_a1;
-            var_a0 += 1;
-        } while ((var_a3 != 0) & (var_a4 < arg2));
+    for (i = 0; (*src != '\0') & (i < max); i++) {
+        *dst++ = *src++;
     }
 }
 
@@ -755,23 +743,12 @@ s32 obj_do_doseNotRecognize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s3
     return 0x800200CE;
 }
 
-void func_00006080(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_v0;
-
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v0 = *var_a1;
-    if (var_v0 != 0) {
-        do {
-            *var_a0 = var_v0;
-            var_a1 += 1;
-            var_v0 = *var_a1;
-            var_a0 += 1;
-        } while (var_v0 != 0);
+/* strcpy */
+void func_00006080(char *dst, const char *src) {
+    while (*src != '\0') {
+        *dst++ = *src++;
     }
-    *var_a0 = 0;
+    *dst = '\0';
 }
 
 static const char D_0000A784[] = "Basic";
@@ -985,23 +962,12 @@ static inline s32 sysEventSetGp(s32 newGp) {
     return old;
 }
 
-void func_000068B0(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_v0;
-
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v0 = *var_a1;
-    if (var_v0 != 0) {
-        do {
-            *var_a0 = var_v0;
-            var_a1 += 1;
-            var_v0 = *var_a1;
-            var_a0 += 1;
-        } while (var_v0 != 0);
+/* strcpy */
+void func_000068B0(char *dst, const char *src) {
+    while (*src != '\0') {
+        *dst++ = *src++;
     }
-    *var_a0 = 0;
+    *dst = '\0';
 }
 
 s32 func_000068D8(void) {
@@ -1115,81 +1081,51 @@ s32 func_00006BA8(void) {
     return 0;
 }
 
-s32 sceKernelRegisterPowerHandlers(SceSysmemKdebugOps *arg0) {
-    D_0000B0E8 = arg0;
+s32 sceKernelRegisterPowerHandlers(SceSysmemPowerOps *ops) {
+    g_powerOps = ops;
     return 0;
 }
 
-s32 sceKernelPowerLock(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op08();
+s32 sceKernelPowerLock(s32 lockType) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->lock(lockType);
 }
 
-s32 func_00006C30(void) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op10();
+s32 func_00006C30(s32 lockType) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->lockForUser(lockType);
 }
 
-s32 sceKernelPowerUnlock(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op0C();
+s32 sceKernelPowerUnlock(s32 lockType) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->unlock(lockType);
 }
 
-s32 func_00006CA0(void) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op14();
+s32 func_00006CA0(s32 lockType) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->unlockForUser(lockType);
 }
 
-s32 sceKernelPowerTick(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op04();
+s32 sceKernelPowerTick(s32 tickType) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->tick(tickType);
 }
 
-s32 sceKernelPowerRebootStart(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (D_0000B0E8 == 0) {
-
-    } else {
-        var_v0 = D_0000B0E8->op18();
+s32 sceKernelPowerRebootStart(s32 arg) {
+    if (g_powerOps == NULL) {
+        return 0;
     }
-    return var_v0;
+    return g_powerOps->rebootStart(arg);
 }
 
 s32 sceKernelRegisterSuspendHandler(s32 reg, void *handler, void *param) {

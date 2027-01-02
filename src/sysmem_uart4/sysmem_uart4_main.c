@@ -4,10 +4,6 @@
 #include "sysmem_uart4_decls.h"
 #include "sysmem_uart4_dbg.h"
 
-extern M2C_UNK D_000093F4;
-extern M2C_UNK D_00009404;
-extern M2C_UNK D_00009414;
-extern M2C_UNK D_00009424;
 s32 sceKernelSysMemInit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13);
 s32 func_00008B38(void);
 void func_000046D0(void);
@@ -129,9 +125,9 @@ s32 func_0000824C(void) {
     return 0;
 }
 
-s32 func_00008308(SceSysmemPtrPair *arg0) {
-    arg0->first = &D_000093E4;
-    arg0->second = &D_00009434;
+s32 func_00008308(SceSysmemPtrPair *ents) {
+    ents->first = &D_000093E4;
+    ents->second = &D_00009434;
     return 2;
 }
 
@@ -315,14 +311,14 @@ s32 func_00008B38(void) {
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     D_0000B4A0.part = kernelPart;
     *blk = D_0000B4A0;
-    func_00002EC4((s32)blk->part, (s32)blk->addr);
+    func_00002EC4(blk->part, (u32)blk->addr);
 
     ret = sceKernelCreateUID(g_MemBlockType, "Block Managing Structure", k1IsUserMode() ? 0xFF : 0, &uidBlk);
     sysmemAssert(ret == 0, "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(678));
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     D_0000B4AC.part = kernelPart;
     *blk = D_0000B4AC;
-    func_00002EC4((s32)blk->part, (s32)blk->addr);
+    func_00002EC4(blk->part, (u32)blk->addr);
 
     sceKernelGetUIDcontrolBlockWithType(func_00001458("OtherKernelPartition", D_0000B428.attr, D_0000B428.addr, D_0000B428.size), g_PartType, &uidOther);
     part = UID_CB_TO_DATA(uidOther, g_PartType, SceSysmemMemoryPartition);
@@ -458,13 +454,13 @@ void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) 
     resumeIntr(oldIntr);
 }
 
-s32 sceKernelDeci2pRegisterOperations(s32 arg0) {
-    D_0000B408 = arg0;
+s32 sceKernelDeci2pRegisterOperations(s32 ops) {
+    g_deci2pOps = ops;
     return 0;
 }
 
 s32 sceKernelDeci2pReferOperations(void) {
-    return D_0000B408;
+    return g_deci2pOps;
 }
 
 s32 sceKernelGetMEeDramSaveAddr(void) {
@@ -483,12 +479,12 @@ s32 sceKernelDevkitVersion(void) {
 #endif
 }
 
-s32 func_000092D4(s32 arg0) {
-    return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
+s32 func_000092D4(s32 addr) {
+    return (addr & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
 }
 
-s32 func_00009300(s32 arg0) {
-    return (arg0 & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
+s32 func_00009300(s32 addr) {
+    return (addr & 0x1FFFFFFF) | (g_MemPartKernel->addr & 0xE0000000);
 }
 
 INCLUDE_ASM("nonmatchings/sysmem_uart4_main", suspendIntr);
@@ -497,8 +493,8 @@ INCLUDE_ASM("nonmatchings/sysmem_uart4_main", resumeIntr);
 
 INCLUDE_ASM("nonmatchings/sysmem_uart4_main", resumeIntrWithSync);
 
-s32 func_000093B8(s32 arg0) {
-    return arg0 == 0;
+s32 func_000093B8(s32 value) {
+    return value == 0;
 }
 
 INCLUDE_ASM("nonmatchings/sysmem_uart4_main", func_000093C0);

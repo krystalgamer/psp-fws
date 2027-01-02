@@ -320,4 +320,4 @@ func_0001EB8C = 0x0000FCB0; // type:func rom:0xFD30
 D_000101C0_v152 = 0x000101C0; // rom:0x10240
 D_00010848_v152 = 0x00010848;
 // shared names (tools/add_version.py) end
-_ZN11SfoCtx14E0C12Method_15EC0EPKc = 0x00006F0C; // type:func
+_ZN9SuSfoData9FindEntryEPKc = 0x00006F0C; // type:func

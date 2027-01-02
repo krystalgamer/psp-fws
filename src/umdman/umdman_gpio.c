@@ -346,45 +346,45 @@ s32 func_0000A0EC(s32 id, char *name, void *param) {
 INCLUDE_RODATA("nonmatchings/umdman_gpio", D_0000FF50);
 
 s32 func_0000A2EC(void) {
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 intr;
+    s32 ret;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelEnableSubIntr(4, 0x1A);
-    if (temp_v0 < 0) {
-        Kprintf(&D_0000FF50, &D_0000FDB0, "_sceUmdManEnableUMDDetectIntr", temp_v0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_0000FF50, &D_0000FDB0, "_sceUmdManEnableUMDDetectIntr", ret);
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 INCLUDE_RODATA("nonmatchings/umdman_gpio", D_0000FF9C);
 
 #if FW_VERSION == 150
 s32 func_0000A364_v150(void) {
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 intr;
+    s32 ret;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelDisableSubIntr(4, 0x1A);
-    if (temp_v0 < 0) {
-        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableUMDDetectIntr", temp_v0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableUMDDetectIntr", ret);
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #else
 s32 func_0000A344(void) {
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 intr;
+    s32 ret;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelDisableSubIntr(4, 0x1A);
-    if (temp_v0 < 0) {
-        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableUMDDetectIntr", temp_v0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableUMDDetectIntr", ret);
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -409,13 +409,13 @@ s32 func_0000A3DC(void) {
 }
 
 s32 func_0000A484(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x1A, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x1A, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 INCLUDE_RODATA("nonmatchings/umdman_gpio", D_0001002C);
@@ -439,33 +439,33 @@ s32 func_0000A4CC(void) {
 }
 
 s32 func_0000A574(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x18, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 s32 func_0000A5BC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x19, 0);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x19, 0);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 s32 func_0000A604(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x19, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x19, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 void func_0000A64C(void) {
@@ -474,7 +474,7 @@ void func_0000A64C(void) {
     D_00019AB0.unk8 = 0;
 }
 
-s32 func_0000A664(s32 arg0) {
+s32 func_0000A664(s32 type) {
     s32 ret = 0x80010016;
     u8 info[0x20];
     volatile UmdCbSlot *slot = &D_00019AB0;
@@ -482,7 +482,7 @@ s32 func_0000A664(s32 arg0) {
     if (slot->unk8 != 0) {
         u32 oldGp = pspSetGp(slot->unk0);
 
-        ret = ((s32 (*)(s32, s32, void *))slot->unk8)(arg0, slot->unk4, info);
+        ret = ((s32 (*)(s32, s32, void *))slot->unk8)(type, slot->unk4, info);
         pspSetGp(oldGp);
         if (ret >= 0)
             func_0000A6F0(info);
@@ -490,8 +490,8 @@ s32 func_0000A664(s32 arg0) {
     return ret;
 }
 
-void func_0000A6E4(s32 arg0) {
-    D_00019ABC = arg0;
+void func_0000A6E4(s32 value) {
+    D_00019ABC = value;
 }
 
 #if FW_VERSION < 152
@@ -566,32 +566,32 @@ s32 func_0000A77C(void) {
     return ret;
 }
 
-s32 sceUmdManCancelAlarm(s32 arg0) {
-    s32 temp_a0;
+s32 sceUmdManCancelAlarm(s32 alarm) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0000FE10 = 0;
-    sceKernelCpuResumeIntr(temp_a0);
-    return sceKernelCancelAlarm(arg0);
+    sceKernelCpuResumeIntr(intr);
+    return sceKernelCancelAlarm(alarm);
 }
 
-void func_0000C118(s32 arg0) {
+void func_0000C118(s32 alarm) {
     D_0001BE68 = 0;
-    sceKernelCancelAlarm(arg0);
+    sceKernelCancelAlarm(alarm);
 }
 
-s32 sceUmdManSetAlarm(u32 arg0) {
-    s32 temp_a0;
+s32 sceUmdManSetAlarm(u32 usec) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0000FE10 = 0;
-    sceKernelCpuResumeIntr(temp_a0);
-    return sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
+    sceKernelCpuResumeIntr(intr);
+    return sceKernelSetAlarm(usec, (s32) &func_0000B2FC, NULL);
 }
 
-s32 func_0000C174(u32 arg0) {
+s32 func_0000C174(u32 usec) {
     D_0001BE68 = 0;
-    return sceKernelSetAlarm(arg0, (s32) &func_0000B330, NULL);
+    return sceKernelSetAlarm(usec, (s32) &func_0000B330, NULL);
 }
 
 s32 func_0000A920(void) {
@@ -640,28 +640,28 @@ s32 func_0000A9F0(void) {
     return ret;
 }
 
-void func_0000AAA8(s32 arg0) {
-    func_00007AF0(~arg0 & 0xFFFF);
+void func_0000AAA8(s32 bits) {
+    func_00007AF0(~bits & 0xFFFF);
 }
 
 void func_0000AAC8(void) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 intr;
+    s32 ret;
+    s32 ret2;
 
     func_0000A64C();
-    temp_s0 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelReleaseSubIntrHandler(4, 0x18);
-    if (temp_v0 >= 0) {
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelReleaseSubIntrHandler(4, 0x18);
+    if (ret >= 0) {
 
     } else {
-        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, temp_v0);
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret);
     }
-    temp_v0_2 = sceKernelReleaseSubIntrHandler(4, 0x1A);
-    if (temp_v0_2 < 0) {
-        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, temp_v0_2);
+    ret2 = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    if (ret2 < 0) {
+        Kprintf(&D_00010140, &D_0000FDB0, &D_00010128, ret2);
     }
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_00009F58();
     func_00009D24();
     sceKernelUnregisterSysEventHandler(&D_0001874C);
@@ -686,16 +686,16 @@ s32 func_0000AB98(void) {
 }
 
 s32 func_0000AC10(void) {
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 intr;
+    s32 ret;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelDisableSubIntr(4, 0x18);
-    if (temp_v0 < 0) {
-        Kprintf((s8 *) &D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableLeptonAliveIntr", temp_v0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x18);
+    if (ret < 0) {
+        Kprintf((s8 *) &D_0000FF9C, &D_0000FDB0, "_sceUmdManDisableLeptonAliveIntr", ret);
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 s32 sceUmdManRegisterInsertEjectUMDCallBack(s32 cb, s32 arg) {
@@ -722,24 +722,24 @@ s32 func_0000C1B8(void) {
     return D_00019ABC;
 }
 
-s32 func_0000AD24(s32 arg0, s32 *arg1, s32 arg2) {
-    s32 temp_v0;
+s32 func_0000AD24(s32 intrNo, s32 *arg, s32 arg2) {
+    s32 ret;
 
-    temp_v0 = func_0000ADF0(arg0, arg1, arg2);
-    if (temp_v0 == 0) {
+    ret = func_0000ADF0(intrNo, arg, arg2);
+    if (ret == 0) {
 
     } else {
-        Kprintf("%sERROR: %s: sceUmdManIntrCallSubIntr(%x)\n", &D_0000FDB0, "SPKCallIntrHandler", temp_v0);
+        Kprintf("%sERROR: %s: sceUmdManIntrCallSubIntr(%x)\n", &D_0000FDB0, "SPKCallIntrHandler", ret);
     }
     return -1;
 }
 
 u32 func_0000B2FC(void *common) {
-    s32 temp_a0;
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0000FE10 = 1;
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
     return 0U;
 }
 
@@ -749,22 +749,22 @@ u32 func_0000B330(void *common) {
 }
 
 s32 func_0000ADBC(void) {
-    s32 temp_s0;
+    s32 intr;
 
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     return 0;
 }
 
-s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
+s32 func_0000ADF0(s32 intr, s32 *arg, s32 arg2) {
     u32 stat;
     s32 ret;
 
     func_00005F0C(&stat);
     if (stat & 2) {
         func_00007B80(2);
-        ret = sceKernelCallSubIntrHandler(intr, 2, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 2, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(2);
@@ -774,7 +774,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x10) {
         func_00007B80(0x10);
-        ret = sceKernelCallSubIntrHandler(intr, 3, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 3, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x10);
@@ -784,7 +784,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x20) {
         func_00007B80(0x20);
-        ret = sceKernelCallSubIntrHandler(intr, 4, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 4, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x20);
@@ -794,7 +794,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x40) {
         func_00007B80(0x40);
-        ret = sceKernelCallSubIntrHandler(intr, 5, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 5, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x40);
@@ -804,7 +804,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x80) {
         func_00007B80(0x80);
-        ret = sceKernelCallSubIntrHandler(intr, 6, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 6, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x80);
@@ -815,7 +815,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     if (stat & 0x20000) {
         func_00007B80(0x20000);
         func_00007B10(0x20000);
-        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x20000);
@@ -826,7 +826,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     if (stat & 0x40000) {
         func_00007B80(0x40000);
         func_00007B10(0x40000);
-        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x40000);
@@ -836,7 +836,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x80000) {
         func_00007B80(0x80000);
-        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x80000);
@@ -846,7 +846,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 1) {
         func_00007B80(1);
-        ret = sceKernelCallSubIntrHandler(intr, 1, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 1, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(1);
@@ -857,7 +857,7 @@ s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
     }
     if (stat & 0x10000) {
         func_00007B80(0x10000);
-        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg, arg2);
         if (ret != 0) {
             Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
             func_00007B10(0x10000);
@@ -935,7 +935,7 @@ s32 module_reboot_before(void) {
     return 0;
 }
 #endif
-s32 func_0000B39C(s32 arg0) {
+s32 func_0000B39C(s32 state) {
     s32 active;
     s32 intr;
 
@@ -970,7 +970,7 @@ s32 func_0000B39C(s32 arg0) {
             sceUmdClearDriveStatus(0x36);
             func_000002AC(1);
         }
-    } else if (arg0 == 1) {
+    } else if (state == 1) {
         func_0000DBC0(0x100, -1);
     } else if (func_0000B620(0) == 1) {
         func_000002AC(2);
@@ -1201,24 +1201,24 @@ s32 func_0000B9A4(s32 cmd, s32 arg) {
     return ret;
 }
 
-void func_0000BA08(s32 arg0) {
-    s32 temp_a0;
+void func_0000BA08(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_00019B38 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_00019B38 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_0000BA3C(void) {
     return D_00019B38;
 }
 
-void func_0000BA48(s32 arg0) {
-    s32 temp_a0;
+void func_0000BA48(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_00019B3C = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_00019B3C = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 sceUmdManGetReadyFlag(void) {
@@ -1269,8 +1269,8 @@ s32 func_0000BA94(void) {
 }
 
 #if FW_VERSION < 152
-s32 func_0000BB74(s32 arg0) {
-    if (likely(arg0 != 0)) {
+s32 func_0000BB74(s32 state) {
+    if (likely(state != 0)) {
         func_0000DBC0(0x100, -1);
     } else if (func_0000B620(0) == 1) {
         func_0000BFF0(2);

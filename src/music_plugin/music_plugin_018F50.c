@@ -122,62 +122,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_00061038);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
-#endif
 
-#if FW_VERSION == 152
-void *func_00019878(MusicMainListNode **arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *temp_v0_2;
-    MusicMainListNode *var_a0;
-    MusicMainListNode *var_v0;
-    MusicMainListNode *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = (MusicMainListNode *)var_a0->next;
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = (MusicMainListNode *)var_v1->next;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 150
-void *func_00019974(MusicMainListNode **arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *temp_v0_2;
-    MusicMainListNode *var_a0;
-    MusicMainListNode *var_v0;
-    MusicMainListNode *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = (MusicMainListNode *)var_a0->next;
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = (MusicMainListNode *)var_v1->next;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 103
-void *func_0001AB94(MusicMainListNode **arg0) {
+void *func_000183B8(void **arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *temp_v0_2;
     MusicMainListNode *var_a0;
@@ -716,12 +662,13 @@ Class_0005CE98::~Class_0005CE98() {
     func_0001992C(this);
 }
 
-s32 func_000197C8(s32 *arg0, s32 arg1) {
+s32 func_000197C8(Class_0005CE98 *list, s32 index) {
     s32 r;
-    if (arg1 >= arg0[515] || arg1 < 0) {
+    if (index >= list->unk808.count || index < 0) {
         r = 0;
     } else {
-        r = *(s32 *) ((s32) arg0[514] + (arg1 << 2));
+        s32 *p = (s32 *) list->unk808.data + index;
+        r = *p;
     }
     return r;
 }
@@ -1001,14 +948,7 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_0001A87C(s32 arg0) {
-    D_00065924 = arg0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001A87C(s32 arg0) {
     D_00065F94 = arg0;
     return 0;
@@ -1697,15 +1637,16 @@ extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_0001AD94(s32 *arg0, s32 arg1) {
-    s32 *base = (s32 *) arg0[31];
-    return base ? base[arg1] : arg1;
+/* place of the entry shown at INDEX */
+s32 func_0001AD94(Class_0005CF48 *folder, s32 index) {
+    s32 *order = (s32 *) folder->unk7C;
+    return order ? order[index] : index;
 }
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct Self1B4D8;
 extern "C" s32 func_0001B4D8(Self1B4D8 *, s32, s32);
 struct Self1B61C;
@@ -1720,26 +1661,7 @@ extern "C" s32 func_0001AC18(Self1AA9C *obj) {
     func_0001B61C((Self1B61C *) obj, 0, ((s32 *)obj)[0x1D] - 1);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 152
-struct Self1B4D8;
-extern "C" s32 func_0001B3DC(Self1B4D8 *, s32, s32);
-struct Self1B61C;
-extern "C" s32 func_0001B518_v152(Self1B61C *, s32, s32);
-
-extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
-    func_0001B3DC((Self1B4D8 *) obj, 0, ((s32 *)obj)[0x19] - 1);
-    return 0;
-}
-
-extern "C" s32 func_0001AC18(Self1AA9C *obj) {
-    func_0001B518_v152((Self1B61C *) obj, 0, ((s32 *)obj)[0x1D] - 1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
 struct Item1B4D8 {
     u8 pad0[0x10];
     const char *longPath;
@@ -1857,129 +1779,7 @@ extern "C" s32 func_0001B61C(Self1B61C *list, s32 first, s32 last) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 152
-struct Item1B4D8 {
-    u8 pad0[0x10];
-    const char *longPath;
-    char path[4];
-    const char *GetPath() { return longPath != 0 ? longPath : path; }
-};
-struct Arr1B4D8 {
-    Item1B4D8 **data;
-    s32 count;
-    Item1B4D8 *&At(s32 i) { return data[i]; }
-};
-struct Self1B4D8 {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-    u8 pad4[0x5C];
-    Arr1B4D8 items;
-};
-/* quick sort of items[first..last] by path */
-extern "C" s32 func_0001B3DC(Self1B4D8 *list, s32 first, s32 last) {
-    if (first < last) {
-        s32 mid = first;
-        Item1B4D8 *pivot = list->items.At(first);
-        for (s32 i = first + 1; i <= last; i++) {
-            Item1B4D8 *item = list->items.At(i);
-            if (list->Compare(item->GetPath(), pivot->GetPath()) < 0) {
-                mid++;
-                Item1B4D8 *tmp = list->items.At(mid);
-                list->items.At(mid) = item;
-                list->items.At(i) = tmp;
-            }
-        }
-        Item1B4D8 *tmp = list->items.At(first);
-        list->items.At(first) = list->items.At(mid);
-        list->items.At(mid) = tmp;
-        func_0001B3DC(list, first, mid - 1);
-        func_0001B3DC(list, mid + 1, last);
-    }
-    return 0;
-}
-
-struct Item1B61C {
-    u8 pad0[0x10];
-    const char *longPath;
-    char path[4];
-    const char *GetPath() { return longPath != 0 ? longPath : path; }
-};
-struct Arr1B61C {
-    Item1B61C **data;
-    s32 count;
-    Item1B61C *&At(s32 i) { return data[i]; }
-};
-struct Self1B61C {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-    u8 pad4[0x6C];
-    Arr1B61C items;
-};
-/* quick sort of items[first..last] by path */
-extern "C" s32 func_0001B518_v152(Self1B61C *list, s32 first, s32 last) {
-    if (first < last) {
-        s32 mid = first;
-        Item1B61C *pivot = list->items.At(first);
-        for (s32 i = first + 1; i <= last; i++) {
-            Item1B61C *item = list->items.At(i);
-            if (list->Compare(item->GetPath(), pivot->GetPath()) < 0) {
-                mid++;
-                Item1B61C *tmp = list->items.At(mid);
-                list->items.At(mid) = item;
-                list->items.At(i) = tmp;
-            }
-        }
-        Item1B61C *tmp = list->items.At(first);
-        list->items.At(first) = list->items.At(mid);
-        list->items.At(mid) = tmp;
-        func_0001B518_v152(list, first, mid - 1);
-        func_0001B518_v152(list, mid + 1, last);
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
     s32 r = sce_paf_private_strcasecmp(a, b);
     if (r == 0) {
@@ -1988,9 +1788,10 @@ extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
     return r;
 }
 
-s32 func_0001AD94(s32 *arg0, s32 arg1) {
-    s32 *base = (s32 *) arg0[32];
-    return base ? base[arg1] : arg1;
+/* place of the entry shown at INDEX */
+s32 func_0001AD94(Class_0005CF48 *folder, s32 index) {
+    s32 *order = (s32 *) folder->unk7C;
+    return order ? order[index] : index;
 }
 #endif
 

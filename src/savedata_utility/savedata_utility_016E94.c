@@ -49,7 +49,7 @@ void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o)
 #if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_000117A8(Class_00025348 *o) {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        if (func_0000BA10((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+        if (func_0000BA10((SuJobSlot *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
             return 0;
         }
     }
@@ -60,7 +60,7 @@ extern "C" s32 func_000117A8(Class_00025348 *o) {
 #if FW_VERSION == 103
 extern "C" s32 func_00010870(Class_00025348 *o) {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        if (func_0000BA10((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+        if (func_0000BA10((SuJobSlot *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
             return 0;
         }
     }

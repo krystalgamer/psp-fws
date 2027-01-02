@@ -86,14 +86,14 @@ extern "C" s32 D_00023158;
 extern "C" void func_000070C8(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
     if (ctx != 0) {
         s32 idx = ctx->list->GetFocus();
-        SuStateObj *item = (SuStateObj *) func_00012CB4(ctx->pageMgr, idx);
+        SuListItem *item = func_00012CB4(ctx->pageMgr, idx);
         if (item == 0) goto done;
-        SuStateObj *panel = ctx->pageMgr->unk58;
+        SuJobSlot *panel = ctx->pageMgr->unk58;
         if (panel == 0) goto done;
-        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        SuJobSlot *preview = ctx->pageMgr->unk50;
         if (preview == 0) goto done;
         s32 shown, loaded;
-        if ((shown = item->unk10) != idx || func_0000CA3C(item) == 0 || (loaded = panel->unk10) != shown || func_0000CA3C(panel) == 0 || preview->unk10 != loaded || func_0000CA3C(preview) == 0) {
+        if ((shown = item->curIndex) != idx || func_0000CA3C(item) == 0 || (loaded = panel->curIndex) != shown || func_0000CA3C(panel) == 0 || preview->curIndex != loaded || func_0000CA3C(preview) == 0) {
             D_00023158++;
             if (!(D_00023158 > 57600.0f)) return;
         } else {
@@ -153,14 +153,14 @@ extern "C" s32 D_00023158;
 extern "C" void func_00006930(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
     if (ctx != 0) {
         s32 idx = ctx->list->GetFocus();
-        SuStateObj *item = (SuStateObj *) func_00012CB4(ctx->pageMgr, idx);
+        SuListItem *item = func_00012CB4(ctx->pageMgr, idx);
         if (item == 0) goto done;
-        SuStateObj *panel = ctx->pageMgr->unk58;
+        SuJobSlot *panel = ctx->pageMgr->unk58;
         if (panel == 0) goto done;
-        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        SuJobSlot *preview = ctx->pageMgr->unk50;
         if (preview == 0) goto done;
         s32 shown, loaded;
-        if ((shown = item->unk10) != idx || func_0000CA3C(item) == 0 || (loaded = panel->unk10) != shown || func_0000CA3C(panel) == 0 || preview->unk10 != loaded || func_0000CA3C(preview) == 0) {
+        if ((shown = item->curIndex) != idx || func_0000CA3C(item) == 0 || (loaded = panel->curIndex) != shown || func_0000CA3C(panel) == 0 || preview->curIndex != loaded || func_0000CA3C(preview) == 0) {
             if (!(D_00023158 > 9600000.0f)) return;
         } else {
             void *jobMgr = ctx->jobMgr;
@@ -2256,7 +2256,7 @@ extern "C" void func_00009528(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
     w->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000ED90, ctx);
     w->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000996C, ctx);
     ctx->list->BlinkEnd(10.0f);
-    void *gui = (void *) D_00022EE0->pageMgr->unk58->unk1C;
+    void *gui = (void *) D_00022EE0->pageMgr->unk58->gui;
     if (gui != 0) {
         sceVshCommonGui_4016357A(gui, 200.0f, 0.0f);
     }
@@ -2379,7 +2379,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         func_0000E554(ctx->jobMgr, (void *) job, 2);
     } else {
         ctx->list->SetOtherItemAlpha(0.5f, 0.0f, 0.0f);
-        void *gui = (void *) ctx->pageMgr->unk58->unk1C;
+        void *gui = (void *) ctx->pageMgr->unk58->gui;
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, 200.0f, 0.0f);
         }
@@ -2548,7 +2548,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         func_0000E554(ctx->jobMgr, (void *) job, 2);
     } else {
         ctx->list->SetOtherItemAlpha(0.5f, 0.0f, 0.0f);
-        void *gui = (void *) ctx->pageMgr->unk58->unk1C;
+        void *gui = (void *) ctx->pageMgr->unk58->gui;
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, 200.0f, 0.0f);
         }
@@ -2611,7 +2611,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
     } else {
         paf::PhXmList *l = ctx->list;
         l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
-        void *gui = (void *) ctx->pageMgr->unk58->unk1C;
+        void *gui = (void *) ctx->pageMgr->unk58->gui;
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, D_000215FC, 0.0f);
         }
@@ -2634,14 +2634,14 @@ extern "C" const char D_00022584[]; /* "msgshare_del_data_ask" */
 extern "C" void func_0000996C(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
     if (ctx != 0) {
         s32 idx = ctx->list->GetFocus();
-        SuStateObj *item = (SuStateObj *) func_00012CB4(ctx->pageMgr, idx);
+        SuListItem *item = func_00012CB4(ctx->pageMgr, idx);
         if (item == 0) goto done;
-        SuStateObj *panel = ctx->pageMgr->unk58;
+        SuJobSlot *panel = ctx->pageMgr->unk58;
         if (panel == 0) goto done;
-        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        SuJobSlot *preview = ctx->pageMgr->unk50;
         if (preview == 0) goto done;
         s32 shown, loaded;
-        if ((shown = item->unk10) == idx && func_0000CA3C(item) != 0 && (loaded = panel->unk10) == shown && func_0000CA3C(panel) != 0 && preview->unk10 == loaded && func_0000CA3C(preview) != 0) {
+        if ((shown = item->curIndex) == idx && func_0000CA3C(item) != 0 && (loaded = panel->curIndex) == shown && func_0000CA3C(panel) != 0 && preview->curIndex == loaded && func_0000CA3C(preview) != 0) {
             WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) D_00022584, -1));
             func_0000E924(ctx->unk2C, (s32) w->unk1D0, (s32) &msg, 0, (s32) func_00009FA8, 5, 1, (s32) ctx);
             goto done;
@@ -2731,8 +2731,8 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
     if (result == 0) {
         paf::PhXmList *l = ctx->list;
         l->ItemScale(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
-        ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(200.0f, 0.0f);
-        ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->Hide(200.0f, 0.0f);
+        ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->DeleteMotion(200.0f, 0.0f);
+        ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->Hide(200.0f, 0.0f);
         if (likely(ctx->pageMgr->unk58 != 0)) {
             func_000040D0(ctx->pageMgr->unk58);
         }
@@ -2747,8 +2747,8 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
         paf::PhXmList *l = ctx->list;
         l->ItemScale(l->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
         if (result != (s32) 0x80107005 && result != (s32) 0x80107008 && result != (s32) 0x80107009) {
-            ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(200.0f, 0.0f);
-            ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->Hide(200.0f, 0.0f);
+            ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->DeleteMotion(200.0f, 0.0f);
+            ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->Hide(200.0f, 0.0f);
             SuListItem *item = (SuListItem *) func_00012D18(ctx->pageMgr);
             if (item == 0) {
                 return;
@@ -2759,9 +2759,9 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
                 {
                     paf::PhWidget *w = (paf::PhWidget *) ctx->list;
                     WStrPl empty((const u16 *) 0);
-                    w->vfuncB0(&empty, (item->id << 16) | 5);
+                    w->vfuncB0(&empty, (item->curIndex << 16) | 5);
                 }
-                func_00010C74(ctx, item->entry, item->id);
+                func_00010C74(ctx, item->entry, item->curIndex);
                 paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot(D_000223D8);
                 if (root != 0) {
                     func_0000DC30(root, ctx);
@@ -2782,12 +2782,6 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void InputDevice_PspPad_Unlock(void);
-struct SdDelItem {
-    u8 pad0[0x10];
-    s32 id;
-    u8 pad14[8];
-    void *sub;
-};
 extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_0000E924(SuAskDialog *dlg, s32 parent, s32 msg, s32 kind, s32 cb, s32 a5, s32 a6, s32 ctx);
 extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
@@ -2831,19 +2825,19 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
     paf::PhXmList *l = ctx->list;
     l->ItemScale(l->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
     if (result != (s32) 0x80107005 && result != (s32) 0x80107008 && result != (s32) 0x80107009) {
-        SdDelItem *item = (SdDelItem *) func_00012D18(ctx->pageMgr);
+        SuListItem *item = func_00012D18(ctx->pageMgr);
         if (item == 0) {
             return;
         }
-        func_0000F844((SuStateObj *) item->sub, 2);
+        func_0000F844((SuStateObj *) item->entry, 2);
         if (ctx->host->GetView24()->PageRoot(D_000223C8) != 0) {
             func_00003F78(ctx, item);
             {
                 paf::PhWidget *w = (paf::PhWidget *) ctx->list;
                 WStrPl empty((const u16 *) 0);
-                w->vfuncB0(&empty, (item->id << 16) | 5);
+                w->vfuncB0(&empty, (item->curIndex << 16) | 5);
             }
-            func_00010C74(ctx, item->sub, item->id);
+            func_00010C74(ctx, item->entry, item->curIndex);
             paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot(D_000223D8);
             if (root != 0) {
                 func_0000DC30(root, ctx);
@@ -2875,9 +2869,9 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     paf::PhXmList *l = o->list;
     l->DeleteItem(l->GetFocus(), 0.0f);
     o->list->ShowItems(200.0f, 0.0f);
-    if (likely(((vsh::ContentInfo *) o->pageMgr->unk58->unk1C) != 0)) {
-        ((vsh::ContentInfo *) o->pageMgr->unk58->unk1C)->Hide(0.0f, 0.0f);
-        ((vsh::ContentInfo *) o->pageMgr->unk58->unk1C)->ShowMotion(200.0f, 0.0f);
+    if (likely(((vsh::ContentInfo *) o->pageMgr->unk58->gui) != 0)) {
+        ((vsh::ContentInfo *) o->pageMgr->unk58->gui)->Hide(0.0f, 0.0f);
+        ((vsh::ContentInfo *) o->pageMgr->unk58->gui)->ShowMotion(200.0f, 0.0f);
     }
     func_00010260(o->unk2C);
     func_00010104(2, false);
@@ -3029,9 +3023,9 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     paf::PhXmList *l = o->list;
     l->DeleteItem(l->GetFocus(), 0.0f);
     o->list->ShowItems(200.0f, 0.0f);
-    if (likely(((vsh::ContentInfo *) o->pageMgr->unk58->unk1C) != 0)) {
-        ((vsh::ContentInfo *) o->pageMgr->unk58->unk1C)->Hide(0.0f, 0.0f);
-        ((vsh::ContentInfo *) o->pageMgr->unk58->unk1C)->ShowMotion(200.0f, 0.0f);
+    if (likely(((vsh::ContentInfo *) o->pageMgr->unk58->gui) != 0)) {
+        ((vsh::ContentInfo *) o->pageMgr->unk58->gui)->Hide(0.0f, 0.0f);
+        ((vsh::ContentInfo *) o->pageMgr->unk58->gui)->ShowMotion(200.0f, 0.0f);
     }
     func_00010260(o->unk2C);
     func_00010104(2, false);

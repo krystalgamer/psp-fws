@@ -230,7 +230,7 @@ extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (item == 0) {
         return;
     }
-    if (func_0000BDF0((SuStateObj *) item) == 0) {
+    if (func_0000BDF0(item) == 0) {
         if (D_000213CC >= 0) {
             D_000213CC--;
             return;
@@ -767,19 +767,19 @@ Class_0001FDE0::~Class_0001FDE0() {
 extern "C" s32 func_0000980C(SdPreviewLoader *o) {
     SuPageCtx *owner = o->owner;
     if (owner == 0) {
-        func_0000BD58((SuStateObj *) o, 0x10);
+        func_0000BD58(o, 0x10);
         return -1;
     }
-    func_0000BD58((SuStateObj *) o, 4);
+    func_0000BD58(o, 4);
     SuDialogFlag *ms = o->owner->unk24;
     s32 r = func_0001232C(owner->unk54, ms->unk18 * ms->unk0C, 1);
     if (r < 0) {
         o->unk18 = 0;
-        func_0000BD58((SuStateObj *) o, 0x10);
+        func_0000BD58(o, 0x10);
         return r;
     }
     o->unk18 = r;
-    func_0000BD58((SuStateObj *) o, 8);
+    func_0000BD58(o, 8);
     return 0;
 }
 #endif
@@ -817,10 +817,10 @@ struct Sd8ADC {
 extern "C" s32 func_00008ADC(Sd8ADC *obj, s32 arg1) {
     Sd8ADCSub *sub = obj->unk4;
     if (sub == NULL) {
-        func_0000BD58((SuStateObj *)(obj), 0x10);
+        func_0000BD58((SuJobSlot *) (obj), 0x10);
         return -1;
     }
-    func_0000BD58((SuStateObj *)(obj), 4);
+    func_0000BD58((SuJobSlot *) (obj), 4);
     Sd8ADCInfo *info = sub->unk24;
     s32 err;
     if (info->unk29 != 0) {
@@ -846,11 +846,11 @@ extern "C" s32 func_00008ADC(Sd8ADC *obj, s32 arg1) {
         err = func_0001232C((SdSaveParam *) p54, i2->unk18 * i2->unkC, 1);
         if (err < 0) {
             obj->unk18 = 0;
-            func_0000BD58((SuStateObj *)(obj), 0x10);
+            func_0000BD58((SuJobSlot *) (obj), 0x10);
             return err;
         }
         obj->unk18 = err;
-        func_0000BD58((SuStateObj *)(obj), 8);
+        func_0000BD58((SuJobSlot *) (obj), 8);
         return 0;
     }
 fail_calc:
@@ -859,7 +859,7 @@ fail_calc:
         u32 a = (func_00012FC0() + blk - 1) / blk;
         u32 b = (sub->unk54->unk7C + blk - 1) / blk;
         obj->unk18 = (a + b) * blk;
-        func_0000BD58((SuStateObj *)(obj), 0x10);
+        func_0000BD58((SuJobSlot *) (obj), 0x10);
         return err;
     }
 }

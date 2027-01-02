@@ -54,9 +54,7 @@ struct Obj_4FD94 {
     volatile s32 state;
     void Method_4FD94();
 };
-#endif
 
-#if FW_VERSION < 201
 void Obj_4FD94::Method_4FD94() {
     s32 prev = 2;
     while (1) {
@@ -91,30 +89,26 @@ Class_00060B30::Class_00060B30() {
 
 Class_00060B30::~Class_00060B30() {
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00060B50::Class_00060B50() {
-    this->unk3C = 0;
-    this->unk40 = 0;
+    this->input = 0;
+    this->output = 0;
 }
 
 Class_00060B50::Class_00060B50(s32 arg1) : Class_00060B08(arg1) {
-    this->unk3C = 0;
-    this->unk40 = 0;
+    this->input = 0;
+    this->output = 0;
 }
 
 Class_00060B50::~Class_00060B50() {
 }
-#endif
 
-#if FW_VERSION < 201
-void func_000501CC(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk3C = arg1;
+void func_000501CC(Class_00060B50 *decoder, Class_00060D20 *input) {
+    decoder->input = input;
 }
 
-void func_000501D4(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk40 = arg1;
+void func_000501D4(Class_00060B50 *decoder, Class_00060D20 *output) {
+    decoder->output = output;
 }
 
 s32 func_000501DC(s32 arg0) {
@@ -215,111 +209,7 @@ struct Self5031C {
 extern "C" {
 s32 func_0004FED0(MusicMainObj *);
 }
-#endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_0005031C(struct Self5031C *obj) {
-    s32 ret;
-    if (obj->src == 0 || obj->sink == 0) {
-        return 0xF1;
-    }
-    ret = obj->v1C();
-    if (ret != 0) {
-        func_0002DC5C(&obj->lock);
-        if (obj->cb != 0) {
-            obj->cb->v8(-1, obj->unk8, ret);
-        }
-        if (func_0004FED0((MusicMainObj *)obj->unk8) != 0) {
-            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
-        }
-        func_0002DC98(&obj->lock);
-        return ret;
-    }
-    void *outBuf;
-    void *inBuf = 0;
-    s32 paused = 0;
-    outBuf = 0;
-    for (;;) {
-        func_0002DC5C(&obj->lock);
-        if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-            func_0002DC98(&obj->lock);
-            break;
-        }
-        if (obj->sink->v20(&outBuf) == 0x42) {
-            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
-            func_0002DC98(&obj->lock);
-            continue;
-        }
-        if (obj->src->v28(&inBuf) == 0x43) {
-            paused = 1;
-            if (obj->cb != 0) {
-                obj->cb->v8(3, obj->unk8, 0);
-            }
-            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
-            func_0002DC98(&obj->lock);
-            continue;
-        }
-        if (paused != 0) {
-            paused = 0;
-            if (obj->cb != 0) {
-                obj->cb->v8(4, obj->unk8, 0);
-            }
-        }
-        func_0002DC98(&obj->lock);
-        ret = obj->v24(inBuf, outBuf);
-        if (ret != 0) {
-            func_0002DC5C(&obj->lock);
-            if (obj->cb != 0) {
-                obj->cb->v8(-1, obj->unk8, ret);
-            }
-            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98(&obj->lock);
-                break;
-            }
-            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
-            func_0002DC98(&obj->lock);
-            continue;
-        }
-        ret = obj->src->v2C(inBuf);
-        if (ret != 0) {
-            func_0002DC5C(&obj->lock);
-            if (obj->cb != 0) {
-                obj->cb->v8(-1, obj->unk8, ret);
-            }
-            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98(&obj->lock);
-                break;
-            }
-            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
-            func_0002DC98(&obj->lock);
-            continue;
-        }
-        ret = obj->sink->v24(outBuf);
-        if (ret != 0) {
-            func_0002DC5C(&obj->lock);
-            if (obj->cb != 0) {
-                obj->cb->v8(-1, obj->unk8, ret);
-            }
-            if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98(&obj->lock);
-                break;
-            }
-            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
-            func_0002DC98(&obj->lock);
-        }
-    }
-    ret = obj->v20();
-    if (ret != 0) {
-        return ret;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-#endif
-
-#if FW_VERSION == 152
 extern "C" s32 func_0005031C(struct Self5031C *obj) {
     s32 ret;
     if (obj->src == 0 || obj->sink == 0) {

@@ -1096,7 +1096,7 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 param;
+    u16 action;
 } WlanCmdHdr05;
 
 #define CMD05_LEN 0xC
@@ -1106,21 +1106,21 @@ void func_0000B328(SceWlanMac *dev, u32 mode) {
     WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
-    hdr->cmd = 5;
+    hdr->cmd = WLAN_CMD_RESET;
     hdr->len = CMD05_LEN;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     switch (mode) {
     case 0:
-        hdr->param = 1;
+        hdr->action = 1;
         break;
     case 1:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     case 2:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     default:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     }
     func_0000B194(hdr, CMD05_LEN);
@@ -1138,39 +1138,39 @@ static inline u32 readUnaligned16(const void *p) {
     return ((const WlanUnaligned16 *)p)->v;
 }
 
-/* Tell the MLME thread the result (f[8]), id (f[6]) and rate (f[0xA]) of a frame; the rate is passed on as the index of
-   the first table entry that is not below it. */
+/* Tell the MLME thread the answer to the RF output power command: action (f[8]), status (f[6]) and power (f[0xA]). The
+   power is passed on as the index of the first table entry (3-10 dBm, inferred) that is not below it. */
 
 s32 func_0000D194(SceWlanMac *mac, u8 *f) {
     SceWlanMlmeMsg *msg = func_0000840C(mac->sc, sizeof(SceWlanMlmeMsg));
     u32 i;
-    u32 rate;
+    u32 power;
     s32 cmd;
     s32 status;
 
     memset(msg, 0, sizeof(SceWlanMlmeMsg));
     cmd = (readUnaligned16(&f[8]) == 0) ? 0x106 : 0x105;
-    rate = readUnaligned16(&f[0xA]);
+    power = readUnaligned16(&f[0xA]);
     status = readUnaligned16(&f[6]);
     msg->cmd = cmd;
     msg->status = status;
     for (i = 0; i < 8; i++) {
-        /* the rate is cut to 16 bits in two different ways: reproduces the original source */
+        /* the power is cut to 16 bits in two different ways: reproduces the original source */
         if (i == 0) {
-            if ((u16)rate <= D_00018FEC[0])
+            if ((u16)power <= D_00018FEC[0])
                 break;
         } else if (i == 7) {
-            if ((u16)rate >= D_00018FEC[7])
+            if ((u16)power >= D_00018FEC[7])
                 break;
-        } else if (D_00018FEC[i - 1] < (rate & 0xFFFF) && (rate & 0xFFFF) <= D_00018FEC[i]) {
+        } else if (D_00018FEC[i - 1] < (power & 0xFFFF) && (power & 0xFFFF) <= D_00018FEC[i]) {
             break;
         }
     }
     if (i < 8)
-        msg->rateIdx = i;
+        msg->powerIdx = i;
     else
-        msg->rateIdx = 7;
-    msg->rate = D_00018FEC[msg->rateIdx];
+        msg->powerIdx = 7;
+    msg->power = D_00018FEC[msg->powerIdx];
     sceKernelSendMbx(mac->mbx, msg);
     return 0;
 }
@@ -1213,7 +1213,7 @@ s32 func_0000D2F4(SceWlanMac *dev, s32 flag, WlanScanParam06 *param) {
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, sizeof(WlanCmdHdr06));
-    hdr->cmd = 6;
+    hdr->cmd = WLAN_CMD_SCAN;
     hdr->len = sizeof(WlanCmdHdr06);
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     reg = dev->sc->unkA0 >> 8;
@@ -1266,7 +1266,7 @@ s32 func_0000B174(SceWlanMac *dev, WlanAdhocParam2B *param) {
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x4F);
-    hdr->cmd = 0x2B;
+    hdr->cmd = WLAN_CMD_AD_HOC_START;
     hdr->len = 0x4F;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     __builtin_memcpy(hdr->ssid, param->ssid, 32);
@@ -1362,7 +1362,7 @@ s32 func_0000D924(SceWlanMac *dev, WlanWepParam *param) {
     __builtin_memcpy(map, D_0001359C, sizeof(map));
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x50);
-    hdr->cmd = 0x13;
+    hdr->cmd = WLAN_CMD_SET_WEP;
     hdr->len = 0x50;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     hdr->mode = (param->mode == 1) ? 2 : 4;
@@ -1433,38 +1433,39 @@ s32 func_0000E088(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
+/* control: bit 0 = radio on, 2 = short preamble, 4 = automatic preamble (inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u8 p2;
-    u8 p3;
+    u16 action;
+    u8 control;
+    u8 pad;
 } WlanCmdHdr1C;
 
-s32 func_0000E180(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_0000E180(SceWlanMac *dev, u32 get, u32 preamble, u32 on) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr1C *hdr = (WlanCmdHdr1C *)ctx->frame;
 
     memset(hdr, 0, 0xC);
-    hdr->cmd = 0x1C;
+    hdr->cmd = WLAN_CMD_RADIO_CONTROL;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    if (arg1 == 0) {
-        hdr->p1 = 1;
-        if (arg2 == 1)
-            hdr->p2 |= 2;
-        else if (arg2 == 2)
+    if (get == 0) {
+        hdr->action = 1;
+        if (preamble == 1)
+            hdr->control |= 2;
+        else if (preamble == 2)
             ;
-        else if (arg2 == 0)
-            hdr->p2 |= 4;
-        if (arg3 == 1)
-            hdr->p2 |= 1;
+        else if (preamble == 0)
+            hdr->control |= 4;
+        if (on == 1)
+            hdr->control |= 1;
         else
-            hdr->p2 &= ~1;
+            hdr->control &= ~1;
     } else {
-        hdr->p1 = 0;
+        hdr->action = 0;
     }
     func_0000B194(hdr, 0xC);
 #if FW_VERSION >= 150
@@ -1495,13 +1496,14 @@ s32 func_0000E2CC(SceWlanMac *m, u8 *f) {
     return 0;
 }
 
+/* action: 0x30 = enter power save, 0x31 = leave it, 0x34 = sleep confirmed (inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u16 p2;
+    u16 action;
+    u16 flag;
 } WlanCmdHdr21;
 
 s32 func_0000E378(SceWlanMac *dev, s32 mode, u32 arg2)
@@ -1512,28 +1514,28 @@ s32 func_0000E378(SceWlanMac *dev, s32 mode, u32 arg2)
     s32 r;
 
     memset(hdr, 0, 0xC);
-    hdr->cmd = 0x21;
+    hdr->cmd = WLAN_CMD_PS_MODE;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     switch (mode) {
     case 1:
-        hdr->p1 = 0x30;
+        hdr->action = 0x30;
         sync->unk30 = 2;
         dev->unk168 = 0;
         break;
     case 2:
-        hdr->p1 = 0x31;
+        hdr->action = 0x31;
         sync->unk30 = 0;
         dev->unk168 = 0;
         break;
     case 3:
-        hdr->p1 = 0x34;
+        hdr->action = 0x34;
         sync->unk30 = 1;
         ret = 1;
         break;
     }
     sceKernelClearEventFlag(sync->evf38, ~0x600);
-    hdr->p2 = (arg2 == 1);
+    hdr->flag = (arg2 == 1);
     func_0000B194(hdr, 0xC);
     r = func_0000C488(dev, hdr, 0xC);
     if (r < 0)
@@ -1966,8 +1968,8 @@ s32 func_0000F2A4(SceWlanMac *mac, void *buf, s32 len) {
     return 0;
 }
 
-s32 func_0000C5E4(SceWlanMac *arg0) {
-    sceKernelSignalSema(arg0->sync->buf->sema, 1);
+s32 func_0000C5E4(SceWlanMac *mac) {
+    sceKernelSignalSema(mac->sync->buf->sema, 1);
     return 0;
 }
 
@@ -1991,7 +1993,7 @@ s32 func_0000F39C(SceWlanMac *dev) {
     __builtin_memcpy(mac, D_00013604, 6);
     sceKernelWaitSema(dev->sync->buf->sema, 1, NULL);
     memset(hdr, 0, 0x2C);
-    hdr->cmd = 3;
+    hdr->cmd = WLAN_CMD_GET_HW_SPEC;
     hdr->len = 0x2C;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     __builtin_memcpy(hdr->mac, mac, 6);
@@ -2007,7 +2009,7 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 param;
+    u16 action;
 } WlanCmdHdr05;
 
 /* length of command 5, too long in 1.00 */
@@ -2022,21 +2024,21 @@ s32 func_0000F4B8(SceWlanMac *dev, u32 mode) {
     WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
-    hdr->cmd = 5;
+    hdr->cmd = WLAN_CMD_RESET;
     hdr->len = CMD05_LEN;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     switch (mode) {
     case 0:
-        hdr->param = 1;
+        hdr->action = 1;
         break;
     case 1:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     case 2:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     default:
-        hdr->param = 2;
+        hdr->action = 2;
         break;
     }
     func_0000B194(hdr, CMD05_LEN);
@@ -2050,71 +2052,76 @@ s32 func_0000F4B8(SceWlanMac *dev, u32 mode) {
 #endif
 
 #if FW_VERSION < 201
+/* RF output power and antenna commands; antenna action: 1/2 = set rx/tx, 4/8 = get rx/tx (inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u16 p2;
+    u16 action;
+    u16 value;
 } WlanCmdHdr1E;
 
+/* association request; field meanings inferred from the callers */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
     char mac[6];
-    u16 p1;
-    u16 p2;
-    u16 p3;
-    u32 p4;
+    u16 failTimeout;
+    u16 capInfo;
+    u16 listenInterval;
+    u32 unk14;
 } WlanCmdHdr12;
 
+/* deauthentication and disassociation (reason code inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
     char mac[6];
-    u16 p1;
+    u16 reason;
 } WlanCmdHdrMac16;
 
+/* chip register access; action: 0 = read, 1 = write */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u16 p2;
-    u32 p3;
+    u16 action;
+    u16 offset;
+    u32 value;
 } WlanCmdHdrReg;
 
+/* SNMP MIB access (field names inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u16 p2;
-    u16 p3;
-    u8 data[0x80];
+    u16 action;
+    u16 oid;
+    u16 bufSize;
+    u8 value[0x80];
 } WlanCmdHdrMem;
 
-s32 func_0000F5A8(SceWlanMac *dev, u16 * arg1) {
+s32 func_0000F5A8(SceWlanMac *dev, u16 * req) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0xC);
-    hdr->cmd = 0x1E;
+    hdr->cmd = WLAN_CMD_RF_TX_POWER;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = (arg1[0] != 0);
-    if (hdr->p1 == 0)
-        hdr->p2 = 0;
+    hdr->action = (req[0] != 0);
+    if (hdr->action == 0)
+        hdr->value = 0;
     else
-        hdr->p2 = D_00018FEC[arg1[2]];
+        hdr->value = D_00018FEC[req[2]];
     func_0000B194(hdr, 0xC);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0xC);
@@ -2124,7 +2131,7 @@ s32 func_0000F5A8(SceWlanMac *dev, u16 * arg1) {
 #endif
 }
 
-s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
+s32 func_0000F6C8(SceWlanMac *dev, s32 op, u32 mode) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)ctx->frame;
     u16 tbl[4];
@@ -2133,16 +2140,16 @@ s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
     __builtin_memcpy(tbl, D_0001907C, 8);
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0xC);
-    hdr->cmd = 0x20;
+    hdr->cmd = WLAN_CMD_RF_ANTENNA;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    if (arg1 < 4)
-        val = tbl[arg1];
+    if (op < 4)
+        val = tbl[op];
     else
         val = 4;
-    hdr->p1 = val;
-    if ((hdr->p1 & 3) != 0)
-        hdr->p2 = arg2;
+    hdr->action = val;
+    if ((hdr->action & 3) != 0)
+        hdr->value = mode;
     func_0000B194(hdr, 0xC);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0xC);
@@ -2152,20 +2159,20 @@ s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
 #endif
 }
 
-s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16 arg5) {
+s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 failTimeout, u16 listenInterval, u16 capInfo) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr12 *hdr = (WlanCmdHdr12 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x18);
-    hdr->cmd = 0x12;
+    hdr->cmd = WLAN_CMD_ASSOCIATE;
     hdr->len = 0x18;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     __builtin_memcpy(hdr->mac, mac, 6);
-    hdr->p1 = arg3;
-    hdr->p3 = arg4;
-    hdr->p2 = arg5;
-    hdr->p4 = arg1;
+    hdr->failTimeout = failTimeout;
+    hdr->listenInterval = listenInterval;
+    hdr->capInfo = capInfo;
+    hdr->unk14 = arg1;
     func_0000B194(hdr, 0x18);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x18);
@@ -2175,17 +2182,17 @@ s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16
 #endif
 }
 
-s32 func_0000F984(SceWlanMac *dev, char * mac, u16 arg2) {
+s32 func_0000F984(SceWlanMac *dev, char * mac, u16 reason) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x10);
-    hdr->cmd = 0x26;
+    hdr->cmd = WLAN_CMD_DISASSOCIATE;
     hdr->len = 0x10;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     __builtin_memcpy(hdr->mac, mac, 6);
-    hdr->p1 = arg2;
+    hdr->reason = reason;
     func_0000B194(hdr, 0x10);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x10);
@@ -2203,17 +2210,18 @@ typedef struct {
     s8 b[6];
 } WlanMac6;
 
+/* authentication request (field names inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
     WlanMac6 mac;
-    u8 flag;
-    u16 val;
+    u8 authType;
+    u16 failTimeout;
 } WlanCmdHdr11;
 
-s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
+s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 authType, u16 failTimeout)
 {
     SceWlanMlmeBuf *buf = dev->sync->buf;
     WlanCmdHdr11 *hdr = (WlanCmdHdr11 *)buf->frame;
@@ -2225,8 +2233,8 @@ s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
     hdr->len = n;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     hdr->mac = *mac;
-    hdr->flag = (arg2 == 1);
-    hdr->val = arg3;
+    hdr->authType = (authType == 1);
+    hdr->failTimeout = failTimeout;
     func_0000B194(hdr, 0x14);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x14);
@@ -2236,44 +2244,45 @@ s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
 #endif
 }
 
-s32 func_0000FBC4(SceWlanMac *dev, char * mac, u16 arg2) {
+s32 func_0000FBC4(SceWlanMac *dev, char * mac, u16 reason) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x10);
-    hdr->cmd = 0x24;
+    hdr->cmd = WLAN_CMD_DEAUTHENTICATE;
     hdr->len = 0x10;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     __builtin_memcpy(hdr->mac, mac, 6);
-    hdr->p1 = arg2;
+    hdr->reason = reason;
     func_0000B194(hdr, 0x10);
     func_0000C488(dev, hdr, 0x10);
     return 0;
 }
 
+/* ad-hoc join (field names inferred) */
 typedef struct __attribute__((packed)) {
     u16 cmd;
     u16 len;
     u16 seq;
     u16 res;
-    u8 body[0x53];
-    u16 p5B;
-    u8 p5D[10];
+    u8 bssDesc[0x53];
+    u16 failTimeout;
+    u8 pad5D[10];
 } WlanCmdHdr2C;
 
-s32 func_0000CFD0(SceWlanMac *dev, void *arg1, u32 arg2, u32 arg3, void *arg4) {
+s32 func_0000CFD0(SceWlanMac *dev, void *bss, u32 failTimeout, u32 arg3, void *arg4) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr2C *hdr = (WlanCmdHdr2C *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x67);
-    hdr->cmd = 0x2C;
+    hdr->cmd = WLAN_CMD_AD_HOC_JOIN;
     hdr->len = 0x67;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p5B = arg2;
-    __builtin_memset(hdr->p5D, 0, 10);
-    func_0000F2DC(hdr->body, arg1);
+    hdr->failTimeout = failTimeout;
+    __builtin_memset(hdr->pad5D, 0, 10);
+    func_0000F2DC(hdr->bssDesc, bss);
     func_0000B194(hdr, 0x68);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x68);
@@ -2288,7 +2297,7 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 param;
+    u16 action;
 } WlanCmdHdr;
 
 s32 func_0000FF9C(SceWlanMac *dev) {
@@ -2297,7 +2306,7 @@ s32 func_0000FF9C(SceWlanMac *dev) {
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 8);
-    hdr->cmd = 0x40;
+    hdr->cmd = WLAN_CMD_AD_HOC_STOP;
     hdr->len = 8;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     func_0000B194(hdr, 8);
@@ -2309,23 +2318,23 @@ s32 func_0000FF9C(SceWlanMac *dev) {
 #endif
 }
 
-s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_00010068(SceWlanMac *dev, u32 action, u32 offset, u32 value) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
-    if (arg2 > 0xFFFF)
+    if (offset > 0xFFFF)
         return -1;
     sceKernelWaitSema(ctx->sema, 1, NULL);
-    hdr->cmd = 0x19;
+    hdr->cmd = WLAN_CMD_MAC_REG_ACCESS;
     hdr->len = 0x10;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p2 = arg2;
-    if (arg1 == 1) {
-        hdr->p1 = arg1;
-        hdr->p3 = arg3;
+    hdr->offset = offset;
+    if (action == 1) {
+        hdr->action = action;
+        hdr->value = value;
     } else {
-        hdr->p1 = 0;
-        hdr->p3 = 0;
+        hdr->action = 0;
+        hdr->value = 0;
     }
     func_0000B194(hdr, 0x10);
 #if FW_VERSION >= 150
@@ -2336,23 +2345,23 @@ s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 #endif
 }
 
-s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_000101BC(SceWlanMac *dev, u32 action, u32 offset, u32 value) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
-    if (arg2 > 0xFFFF)
+    if (offset > 0xFFFF)
         return -1;
     sceKernelWaitSema(ctx->sema, 1, NULL);
-    hdr->cmd = 0x1A;
+    hdr->cmd = WLAN_CMD_BBP_REG_ACCESS;
     hdr->len = 0x10;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p2 = arg2;
-    if (arg1 == 1) {
-        hdr->p1 = arg1;
-        hdr->p3 = arg3;
+    hdr->offset = offset;
+    if (action == 1) {
+        hdr->action = action;
+        hdr->value = value;
     } else {
-        hdr->p1 = 0;
-        hdr->p3 = 0;
+        hdr->action = 0;
+        hdr->value = 0;
     }
     func_0000B194(hdr, 0x10);
 #if FW_VERSION >= 150
@@ -2363,23 +2372,23 @@ s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 #endif
 }
 
-s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_00010310(SceWlanMac *dev, u32 action, u32 offset, u32 value) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
-    if (arg2 > 0xFFFF)
+    if (offset > 0xFFFF)
         return -1;
     sceKernelWaitSema(ctx->sema, 1, NULL);
-    hdr->cmd = 0x1B;
+    hdr->cmd = WLAN_CMD_RF_REG_ACCESS;
     hdr->len = 0x10;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p2 = arg2;
-    if (arg1 == 1) {
-        hdr->p1 = arg1;
-        hdr->p3 = arg3;
+    hdr->offset = offset;
+    if (action == 1) {
+        hdr->action = action;
+        hdr->value = value;
     } else {
-        hdr->p1 = 0;
-        hdr->p3 = 0;
+        hdr->action = 0;
+        hdr->value = 0;
     }
     func_0000B194(hdr, 0x10);
 #if FW_VERSION >= 150
@@ -2390,21 +2399,21 @@ s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 #endif
 }
 
-s32 func_00010464(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3, void * arg4) {
+s32 func_00010464(SceWlanMac *dev, u32 action, u32 oid, u32 bufSize, void * value) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdrMem *hdr = (WlanCmdHdrMem *)ctx->frame;
 
-    if (arg3 > 0x80)
+    if (bufSize > 0x80)
         return -2;
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x8E);
-    hdr->cmd = 0x16;
+    hdr->cmd = WLAN_CMD_SNMP_MIB;
     hdr->len = 0x8E;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = arg1;
-    hdr->p2 = arg2;
-    hdr->p3 = arg3;
-    memcpy(hdr->data, arg4, arg3);
+    hdr->action = action;
+    hdr->oid = oid;
+    hdr->bufSize = bufSize;
+    memcpy(hdr->value, value, bufSize);
     func_0000B194(hdr, 0x90);
     func_0000C488(dev, hdr, 0x90);
     return 0;
@@ -2417,8 +2426,8 @@ extern const u8 D_00019090[50];
 
 #if FW_VERSION < 201
 typedef struct __attribute__((packed)) {
-    u16 p1;
-    char data[8];
+    u16 action;
+    char rates[8];
 } WlanTblEntry;
 
 typedef struct __attribute__((packed)) {
@@ -2426,9 +2435,9 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
+    u16 action;
     u16 pad;
-    char data[8];
+    char rates[8];
 } WlanCmdHdr22;
 
 #if FW_VERSION == 152
@@ -2443,11 +2452,11 @@ s32 func_000105B0(SceWlanMac *dev, s32 idx) {
     __builtin_memcpy(tbl, D_00019090, sizeof(tbl));
     sceKernelWaitSema(dev->sync->buf->sema, 1, NULL);
     memset(hdr, 0, 0x14);
-    hdr->cmd = 0x22;
+    hdr->cmd = WLAN_CMD_DATA_RATE;
     hdr->len = 0x14;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = tbl[idx].p1;
-    __builtin_memcpy(hdr->data, tbl[idx].data, 8);
+    hdr->action = tbl[idx].action;
+    __builtin_memcpy(hdr->rates, tbl[idx].rates, 8);
     func_0000B194(hdr, 0x14);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x14);
@@ -2464,8 +2473,8 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u16 p2;
+    u16 action;
+    u16 value;
 } WlanCmdHdr2;
 
 typedef struct __attribute__((packed)) {
@@ -2473,9 +2482,9 @@ typedef struct __attribute__((packed)) {
     u16 len;
     u16 seq;
     u16 res;
-    u16 p1;
-    u8 p2;
-    u8 p3;
+    u16 action;
+    u8 mask;
+    u8 value;
 } WlanCmdHdr3;
 
 s32 func_00010778(SceWlanMac *dev) {
@@ -2484,10 +2493,10 @@ s32 func_00010778(SceWlanMac *dev) {
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x14);
-    hdr->cmd = 0x22;
+    hdr->cmd = WLAN_CMD_DATA_RATE;
     hdr->len = 0x14;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->param = 2;
+    hdr->action = 2;
     func_0000B194(hdr, 0x14);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x14);
@@ -2497,17 +2506,17 @@ s32 func_00010778(SceWlanMac *dev) {
 #endif
 }
 
-s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
+s32 func_00010850(SceWlanMac *dev, u32 get, u32 channel) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x30);
-    hdr->cmd = 0x1D;
+    hdr->cmd = WLAN_CMD_RF_CHANNEL;
     hdr->len = 0x30;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = (arg1 != 1) ? 1 : 0;
-    hdr->p2 = arg2;
+    hdr->action = (get != 1) ? 1 : 0;
+    hdr->value = channel;
     func_0000B194(hdr, 0x30);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0x30);
@@ -2517,17 +2526,17 @@ s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
 #endif
 }
 
-s32 func_00010A20(SceWlanMac *dev, u32 arg1) {
+s32 func_00010A20(SceWlanMac *dev, u32 action) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0xC);
-    hdr->cmd = 0x28;
+    hdr->cmd = WLAN_CMD_MAC_CONTROL;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    arg1 &= 0x1FF;
-    hdr->param = arg1;
+    action &= 0x1FF;
+    hdr->action = action;
     func_0000B194(hdr, 0xC);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0xC);
@@ -2542,7 +2551,7 @@ s32 func_00010B08(SceWlanMac *dev) {
     WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     memset(hdr, 0, 8);
-    hdr->cmd = 0x49;
+    hdr->cmd = WLAN_CMD_BEACON_STOP;
     hdr->len = 8;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
     func_0000B194(hdr, 8);
@@ -2554,7 +2563,7 @@ s32 func_00010B08(SceWlanMac *dev) {
 #endif
 }
 
-s32 func_00010BC4(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_00010BC4(SceWlanMac *dev, u32 get, u32 bit, u32 on) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)ctx->frame;
 
@@ -2562,15 +2571,15 @@ s32 func_00010BC4(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     hdr->cmd = 0x41;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = (arg1 == 0) ? 1 : 0;
-    hdr->p2 = 1 << arg2;
-    hdr->p3 = (arg3 == 1) ? (1 << arg2) : 0;
+    hdr->action = (get == 0) ? 1 : 0;
+    hdr->mask = 1 << bit;
+    hdr->value = (on == 1) ? (1 << bit) : 0;
     func_0000B194(hdr, 0xC);
     func_0000C488(dev, hdr, 0xC);
     return 0;
 }
 
-s32 func_00010CD0(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
+s32 func_00010CD0(SceWlanMac *dev, u32 get, u32 mask, u32 on) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)ctx->frame;
 
@@ -2578,15 +2587,15 @@ s32 func_00010CD0(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     hdr->cmd = 0x42;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = (arg1 == 0) ? 1 : 0;
-    hdr->p2 = arg2;
-    hdr->p3 = (arg3 != 0) ? 1 : 0;
+    hdr->action = (get == 0) ? 1 : 0;
+    hdr->mask = mask;
+    hdr->value = (on != 0) ? 1 : 0;
     func_0000B194(hdr, 0xC);
     func_0000C488(dev, hdr, 0xC);
     return 0;
 }
 
-s32 func_00010DCC(SceWlanMac *dev, u32 arg1, u32 arg2) {
+s32 func_00010DCC(SceWlanMac *dev, u32 set, u32 value) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
     WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)ctx->frame;
 
@@ -2594,8 +2603,8 @@ s32 func_00010DCC(SceWlanMac *dev, u32 arg1, u32 arg2) {
     hdr->cmd = 0x47;
     hdr->len = 0xC;
     hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
-    hdr->p1 = (arg1 != 0) ? 1 : 0;
-    hdr->p2 = arg2;
+    hdr->action = (set != 0) ? 1 : 0;
+    hdr->value = value;
     func_0000B194(hdr, 0xC);
 #if FW_VERSION >= 150
     return func_0000C488(dev, hdr, 0xC);

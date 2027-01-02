@@ -1950,7 +1950,7 @@ s32 func_000042F0(void) {
 }
 #else
 #if FW_VERSION == 150
-extern u8 D_00008348[];
+extern u8 D_00007638[];
 s32 func_000042F0(void) {
     switch (G_IMPOSE->unk78) {
     case 0:
@@ -1983,16 +1983,16 @@ s32 func_000042F0(void) {
         G_IMPOSE->unkAC = 0;
         G_IMPOSE->unk78++;
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         break;
     case 4:
     default:
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         return 1;
@@ -2001,7 +2001,7 @@ s32 func_000042F0(void) {
 }
 #else
 #if FW_VERSION == 151
-extern u8 D_000082E8[];
+extern u8 D_00007638[];
 s32 func_000042F0(void) {
     switch (G_IMPOSE->unk78) {
     case 0:
@@ -2034,16 +2034,16 @@ s32 func_000042F0(void) {
         G_IMPOSE->unkAC = 0;
         G_IMPOSE->unk78++;
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         break;
     case 4:
     default:
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         return 1;
@@ -2051,7 +2051,7 @@ s32 func_000042F0(void) {
     return 0;
 }
 #else
-extern u8 D_00008328[];
+extern u8 D_00007638[];
 s32 func_000042F0(void) {
     switch (G_IMPOSE->unk78) {
     case 0:
@@ -2084,16 +2084,16 @@ s32 func_000042F0(void) {
         G_IMPOSE->unkAC = 0;
         G_IMPOSE->unk78++;
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         break;
     case 4:
     default:
         if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
             G_IMPOSE->unk6C |= 0x10;
         }
         return 1;
@@ -2734,16 +2734,16 @@ void func_00003C58(void) {
 }
 #else
 #if FW_VERSION == 150
-extern u64 D_00009A58[][60];
-extern u64 D_0000AD18[][60];
-extern u64 D_0000BFD8[];
-extern u64 D_0000C140[];
-extern u64 D_0000C2A8[];
-extern u64 D_0000C410[];
-extern u64 D_0000C578[];
-extern u64 D_0000C978[];
-extern u64 D_0000CD78[];
-extern u64 D_0000D178[];
+extern u64 D_000086C8[][60];
+extern u64 D_00009988[][60];
+extern u64 D_0000B2C8[];
+extern u64 D_0000B430[];
+extern u64 D_0000B598[];
+extern u64 D_0000B700[];
+extern u64 D_0000B868[];
+extern u64 D_0000BC68[];
+extern u64 D_0000B9E8[];
+extern u64 D_0000C468[];
 void func_00003C58(void) {
     s32 glyphs[16];
     s32 n = 0;
@@ -2835,9 +2835,9 @@ void func_00003C58(void) {
         s32 g = glyphs[i];
         if (g >= 0 && g <= 9) {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 16, 15, D_0000AD18[g]);
+                func_00003A90(x - 1, 5, 16, 15, D_00009988[g]);
             } else {
-                func_00003A90(x, 5, 16, 15, D_00009A58[g]);
+                func_00003A90(x, 5, 16, 15, D_000086C8[g]);
             }
             if (glyphs[i] == 1) {
                 x += 10;
@@ -2848,30 +2848,30 @@ void func_00003C58(void) {
             }
         } else if (g == '/') {
             if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C2A8);
+                impBlit12(x - 1, 5, D_0000B598);
             } else {
-                impBlit12(x, 5, D_0000BFD8);
+                impBlit12(x, 5, D_0000B2C8);
             }
             x += 7;
         } else if (g == ':') {
             if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C410);
+                impBlit12(x - 1, 5, D_0000B700);
             } else {
-                impBlit12(x, 5, D_0000C140);
+                impBlit12(x, 5, D_0000B430);
             }
             x += 6;
         } else if (g == 'A') {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000CD78);
+                func_00003A90(x - 1, 5, 32, 16, D_0000B9E8);
             } else {
-                func_00003A90(x, 5, 32, 16, D_0000C578);
+                func_00003A90(x, 5, 32, 16, D_0000B868);
             }
             x += 29;
         } else if (g == 'B') {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000D178);
+                func_00003A90(x - 1, 5, 32, 16, D_0000C468);
             } else {
-                func_00003A90(x, 5, 32, 16, D_0000C978);
+                func_00003A90(x, 5, 32, 16, D_0000BC68);
             }
             x += 29;
         } else if (g == ' ') {
@@ -2884,16 +2884,16 @@ void func_00003C58(void) {
     }
 }
 #else
-extern u64 D_000099F8[][60];
-extern u64 D_0000ACB8[][60];
-extern u64 D_0000BF78[];
-extern u64 D_0000C0E0[];
-extern u64 D_0000C248[];
-extern u64 D_0000C3B0[];
-extern u64 D_0000C518[];
-extern u64 D_0000C918[];
-extern u64 D_0000CD18[];
-extern u64 D_0000D118[];
+extern u64 D_000086C8[][60];
+extern u64 D_00009988[][60];
+extern u64 D_0000B2C8[];
+extern u64 D_0000B430[];
+extern u64 D_0000B598[];
+extern u64 D_0000B700[];
+extern u64 D_0000B868[];
+extern u64 D_0000BC68[];
+extern u64 D_0000B9E8[];
+extern u64 D_0000C468[];
 void func_00003C58(void) {
     s32 glyphs[16];
     s32 n = 0;
@@ -2985,9 +2985,9 @@ void func_00003C58(void) {
         s32 g = glyphs[i];
         if (g >= 0 && g <= 9) {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 16, 15, D_0000ACB8[g]);
+                func_00003A90(x - 1, 5, 16, 15, D_00009988[g]);
             } else {
-                func_00003A90(x, 5, 16, 15, D_000099F8[g]);
+                func_00003A90(x, 5, 16, 15, D_000086C8[g]);
             }
             if (glyphs[i] == 1) {
                 x += 10;
@@ -2998,30 +2998,30 @@ void func_00003C58(void) {
             }
         } else if (g == '/') {
             if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C248);
+                impBlit12(x - 1, 5, D_0000B598);
             } else {
-                impBlit12(x, 5, D_0000BF78);
+                impBlit12(x, 5, D_0000B2C8);
             }
             x += 7;
         } else if (g == ':') {
             if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C3B0);
+                impBlit12(x - 1, 5, D_0000B700);
             } else {
-                impBlit12(x, 5, D_0000C0E0);
+                impBlit12(x, 5, D_0000B430);
             }
             x += 6;
         } else if (g == 'A') {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000CD18);
+                func_00003A90(x - 1, 5, 32, 16, D_0000B9E8);
             } else {
-                func_00003A90(x, 5, 32, 16, D_0000C518);
+                func_00003A90(x, 5, 32, 16, D_0000B868);
             }
             x += 29;
         } else if (g == 'B') {
             if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000D118);
+                func_00003A90(x - 1, 5, 32, 16, D_0000C468);
             } else {
-                func_00003A90(x, 5, 32, 16, D_0000C918);
+                func_00003A90(x, 5, 32, 16, D_0000BC68);
             }
             x += 29;
         } else if (g == ' ') {
