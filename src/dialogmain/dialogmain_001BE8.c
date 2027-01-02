@@ -338,7 +338,7 @@ void func_00002170(void) {
         return;
     }
     paf::SurfaceRCPtr<Rc_00005B74> surf(0);
-    paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+    paf::ImageAttr *attr = &img->attr;
     paf::ImageExtent sz;
     paf::ImageExtent ext = attr->size;
     sz = ext;
@@ -346,7 +346,7 @@ void func_00002170(void) {
     u16 align = attr->align;
     void *s = ::operator new(0x78);
     ImageMode mode = attr->mode;
-    ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_00008944 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
+    ::new (s) paf::Surface(D_00008944->unk1B4, sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
     surf = (Rc_00005B74 *) s;
     paf::Surface *sp = (paf::Surface *) surf.ptr;
     ImageOrder order = attr->order;
@@ -420,7 +420,7 @@ void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
     float w, h;
 
     if (err == 0) {
-        paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+        paf::ImageAttr *attr = &img->attr;
         paf::ImageExtent sz;
         paf::ImageExtent ext = attr->size;
         sz = ext;
@@ -428,7 +428,7 @@ void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
         u16 align = attr->align;
         void *s = ::operator new(0x78);
         ImageMode mode = attr->mode;
-        ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_00008944 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
+        ::new (s) paf::Surface(D_00008944->unk1B4, sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
         surf = (Rc_00005B74 *) s;
         paf::Surface *sp = (paf::Surface *) surf.ptr;
         ImageOrder order = attr->order;
@@ -1101,7 +1101,7 @@ void func_000049C4(paf::View *view) {
         param.unk20 = func_00004650;
         func_000011EC(&param.rco, D_000078E8);
         param.unk34 = 0xFD;
-        param.unk3C = *(void **) ((u8 *) D_00008940_v100 + 0x1B4);
+        param.unk3C = D_00008940_v100->unk1B4;
         param.unk4C = 0xC;
         paf::View::Load(param, 0);
     } else {
@@ -1116,7 +1116,7 @@ void func_000049C4(paf::View *view) {
         param.unk20 = func_000049BC;
         func_000011EC(&param.rco, D_00009108);
         param.unk34 = 2;
-        param.unk3C = *(void **) ((u8 *) D_00008940_v100 + 0x1B4);
+        param.unk3C = D_00008940_v100->unk1B4;
         if (D_0000894C == 0) {
             param.unk4C = 0xC;
         } else {
