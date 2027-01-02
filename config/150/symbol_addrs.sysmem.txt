@@ -235,3 +235,7 @@ g_SysMemUserForUserEnt = 0x0000D494; // rom:0xD514
 g_sceSysEventForKernelEnt = 0x0000D4A4; // rom:0xD524
 g_sceSuspendForKernelEnt = 0x0000D4B4; // rom:0xD534
 g_sceSuspendForUserEnt = 0x0000D4C4; // rom:0xD544
+g_HeapUidCB = 0x0000FC88;
+__udivdi3 = 0x0000C990; // type:func rom:0xCA10
+__umoddi3 = 0x0000CEE0; // type:func rom:0xCF60
+__clz_tab = 0x0000F240; // rom:0xF2C0
