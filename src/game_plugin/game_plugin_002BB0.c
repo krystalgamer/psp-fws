@@ -203,7 +203,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
 #endif
 #if FW_VERSION == 103
     D_000121A9 = 1;
-#elif FW_VERSION >= 150
+#else
     D_00012A99 = 1;
 #endif
     D_00011674_v100 = WCAST_2E24(paf::PhXmList, D_0001157C.view->FindWidget(D_00011990));

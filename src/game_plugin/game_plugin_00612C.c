@@ -136,72 +136,9 @@ void Class_00011F38::Dump()
 
 /* two unreferenced empty strings follow the dump strings in 1.00 (literals of code optimised away) */
 __asm__(".section .rodata\n.align 2\n.asciz \"\"\n.align 2\n.asciz \"\"\n.align 2\n.previous");
-
-VList::VList(const VAlloc &) : count(0) {
-    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-
-    this->head = node;
-    node->prev = node;
-    this->head->next = this->head;
-}
-
-VList::~VList()
-{
-    VListNode *h = head;
-    VListNode *node = h->next;
-
-    if (node != h) {
-        VListNode *next;
-
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            h = head;
-            node = next;
-        } while (next != h);
-    }
-    sce_paf_private_free2(h);
-}
-
-void VList::Clear()
-{
-    VListNode *h = head;
-    VListNode *node = h->next;
-
-    if (node != h) {
-        VListNode *next;
-
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            h = head;
-            node = next;
-        } while (next != h);
-    }
-    h->next = h;
-    count = 0;
-    head->prev = head;
-}
-
-VList::iterator VList::Erase(iterator pos)
-{
-    VListNode *n = pos.node;
-    VListNode *next = n->next;
-
-    next->prev = n->prev;
-    n->prev->next = next;
-    sce_paf_private_free2(n);
-    count--;
-    return iterator(next);
-}
-
-void func_00006768(void)
-{
-    D_000116C8 = 0;
-}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 Arr_0000613C::Arr_0000613C(const VAlloc &a) : data(0), count(0), capacity(0), alloc(a)
 {
 }
@@ -235,7 +172,9 @@ Class_00011F38::~Class_00011F38()
 {
     Reset();
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00006330(Class_00011F38 *mgr, s32 id)
 {
     mgr->Dump();
@@ -325,106 +264,9 @@ extern const u32 D_00011F38_vtbl_hdr[2] = { 0, 0 };
 #else
 extern const u32 D_00011F38_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
-
-VList::VList(const VAlloc &) : count(0) {
-    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-
-    this->head = node;
-    node->prev = node;
-    this->head->next = this->head;
-}
-
-VList::~VList()
-{
-    VListNode *h = head;
-    VListNode *node = h->next;
-
-    if (node != h) {
-        VListNode *next;
-
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            h = head;
-            node = next;
-        } while (next != h);
-    }
-    sce_paf_private_free2(h);
-}
-
-void VList::Clear()
-{
-    VListNode *h = head;
-    VListNode *node = h->next;
-
-    if (node != h) {
-        VListNode *next;
-
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            h = head;
-            node = next;
-        } while (next != h);
-    }
-    h->next = h;
-    count = 0;
-    head->prev = head;
-}
-
-VList::iterator VList::Erase(iterator pos)
-{
-    VListNode *n = pos.node;
-    VListNode *next = n->next;
-
-    next->prev = n->prev;
-    n->prev->next = next;
-    sce_paf_private_free2(n);
-    count--;
-    return iterator(next);
-}
-
-void func_00006768(void)
-{
-    D_000116C8 = 0;
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-Arr_0000613C::Arr_0000613C(const VAlloc &a) : data(0), count(0), capacity(0), alloc(a)
-{
-}
-
-Arr_0000613C::~Arr_0000613C() {
-    VArrElem *p = this->data;
-
-    if (p != NULL) {
-        for (s32 i = this->count - 1; i >= 0; i--) {
-            p[i].~VArrElem();
-        }
-        sce_paf_private_free2(p);
-    }
-}
-
-void GameJob::Cancel()
-{
-    if (state == 1 && job != 0) {
-        Job_Cancel2(0, job);
-        state = 3;
-        job = 0;
-    }
-}
-
-Class_00011F38::Class_00011F38() : unk04(0), unk08(0), unk0C(-1)
-{
-    list.Clear();
-}
-
-Class_00011F38::~Class_00011F38()
-{
-    Reset();
-}
-
 extern "C" void func_000076E0(Class_00011F38 *mgr, s32 id)
 {
     mgr->Dump();
@@ -506,7 +348,9 @@ void Class_00011F38::Dump()
 }
 /* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_00011F38 */
 extern const u32 D_00011F38_vtbl_hdr[3] = { 0, 0, 0 };
+#endif
 
+#if FW_VERSION < 201
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
