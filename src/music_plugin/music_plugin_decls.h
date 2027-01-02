@@ -970,6 +970,7 @@ public:
     s32 unk88;
     Class_0005F6E8_2();
     virtual ~Class_0005F6E8_2();
+    s32 Method_3D5A8(s32 flags);
 };
 #endif
 
