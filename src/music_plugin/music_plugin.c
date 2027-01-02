@@ -3,7 +3,7 @@
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[103]: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -375,7 +375,7 @@ void func_00000318(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0005AF74)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
@@ -503,9 +503,9 @@ void func_00001000(void) {
     MusicPluginVt *temp_v0_2;
 
     temp_v0 = paf::View::Find((char const*) (&D_0005AF74));
-    if (temp_v0 != NULL) {
+    if (likely(temp_v0 != NULL)) {
         temp_v0_2 = (MusicPluginVt *) temp_v0->GetInterface(1);
-        if (temp_v0_2 != NULL) {
+        if (likely(temp_v0_2 != NULL)) {
             ((M2C_UNK (*)())temp_v0_2->fn0C)();
         }
     }
@@ -935,7 +935,7 @@ void func_00000318(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00000F04);
     }
 }
@@ -946,7 +946,7 @@ void func_00000318(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_0000206C)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
@@ -1049,7 +1049,7 @@ void func_00000F04(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) NULL);
     }
 }
@@ -1060,7 +1060,7 @@ void func_00000F04(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) 0);
     }
 }
@@ -1073,7 +1073,7 @@ void func_00001000(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00000F20);
     }
 }
@@ -1098,7 +1098,7 @@ void func_00001074(void) {
     s32 temp_v0;
 
     temp_v0 = ((s32) paf::View::Find((char const*) (&D_000027FC)));
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         paf::View::Unload((paf::View *) temp_v0, (void (*)(char const *)) func_00001140);
     }
 }
@@ -1377,7 +1377,7 @@ void func_00001340(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (arg1 != 0) {
+    if (likely(arg1 != 0)) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
     func_000015C0(arg0, arg1, var_v0);
@@ -1611,7 +1611,7 @@ s32 func_000167C0(s32 arg0, s32 arg1, M2C_UNK arg2) {
 
     temp_v0 = func_00016418(arg0, arg1);
     var_v1 = 0;
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         var_v1 = ((s32 (*)(s32, M2C_UNK))((MusicPluginVt *)(*(void **)(temp_v0)))->fn40)(temp_v0, arg2);
     }
     return var_v1;
@@ -1623,7 +1623,7 @@ s32 func_0001680C(s32 arg0, s32 arg1, s32 arg2) {
 
     temp_v0 = func_00016418(arg0, arg1);
     var_v1 = -1;
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         var_v1 = func_0001AD94(temp_v0, arg2);
     }
     return var_v1;
@@ -1635,10 +1635,10 @@ s32 func_0001689C(s32 arg0, s32 arg1) {
     s32 var_v1;
 
     var_v0 = 0;
-    if (arg1 != 0) {
+    if (likely(arg1 != 0)) {
         temp_v0 = ((s32 (*)(s32))((MusicPluginVt *)(*(void **)(arg1)))->fn08)(arg1);
         var_v1 = 0;
-        if (temp_v0 != 0) {
+        if (likely(temp_v0 != 0)) {
             var_v1 = func_000164F0(arg0, (struct Node34 *)temp_v0);
         }
         var_v0 = var_v1;
@@ -1792,7 +1792,7 @@ void func_00001310(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (arg1 != 0) {
+    if (likely(arg1 != 0)) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
     func_000117CC(arg0, arg1, var_v0);
@@ -1842,7 +1842,7 @@ void func_00018DD8(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = func_00018A84(arg0, arg1);
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         func_000191C8(arg0, temp_v0);
     }
 }
