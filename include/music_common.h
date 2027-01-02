@@ -75,14 +75,15 @@ typedef struct MusicCommonObj {
     s32 unk40;
     s32 unk44;
     s32 unk48;
-    u8 pad4C[8];
+    u8 pad4C[0x4];
+    u8 unk50[0x4];
     s32 unk54;
     void *unk58;
     s32 unk5C;
     s32 unk60;
     u8 pad64[0x18];
     s32 unk7C;
-    u8 pad80[0x1C];
+    u8 unk80[0x1C];
     s32 unk9C;
     u8 padA0[8];
     s32 unkA8;
