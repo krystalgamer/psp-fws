@@ -7,13 +7,13 @@ SceKernelPutchar sceKernelGetDebugPutchar(void) {
     return D_0000B3EC;
 }
 
-void sceKernelRegisterDebugPutchar(SceKernelPutchar arg0) {
-    D_0000B3EC = arg0;
+void sceKernelRegisterDebugPutchar(SceKernelPutchar putchar) {
+    D_0000B3EC = putchar;
 }
 
-void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
-    g_kprintfHandler = (SceKernelKprintfHandler)arg0;
-    g_kprintfArg = (void *)arg1;
+void sceKernelRegisterKprintfHandler(SceKernelKprintfHandler handler, void *arg) {
+    g_kprintfHandler = handler;
+    g_kprintfArg = arg;
 }
 
 void *func_000070E0(const void *s, s32 c, s32 n) {
@@ -343,8 +343,8 @@ s32 sceKernelDebugWrite(s32 fd, void *data, s32 len) {
     return g_debugWrite(fd, data, len);
 }
 
-s32 sceKernelRegisterDebugWrite(s32 arg0) {
-    g_debugWrite = (SceKernelDebugIoHandler)arg0;
+s32 sceKernelRegisterDebugWrite(SceKernelDebugIoHandler handler) {
+    g_debugWrite = handler;
     return 0;
 }
 
@@ -355,22 +355,22 @@ s32 sceKernelDebugRead(s32 fd, void *data, s32 len) {
     return g_debugRead(fd, data, len);
 }
 
-s32 sceKernelRegisterDebugRead(s32 arg0) {
-    g_debugRead = (SceKernelDebugIoHandler)arg0;
+s32 sceKernelRegisterDebugRead(SceKernelDebugIoHandler handler) {
+    g_debugRead = handler;
     return 0;
 }
 
 s32 sceKernelDebugEcho(void) {
-    return D_0000B0D8;
+    return g_debugEcho;
 }
 
-s32 sceKernelDebugEchoSet(s32 arg0) {
-    D_0000B0D8 = arg0;
-    return arg0;
+s32 sceKernelDebugEchoSet(s32 echo) {
+    g_debugEcho = echo;
+    return echo;
 }
 
-void sceKernelRegisterAssertHandler(s32 arg0) {
-    g_assertHandler = (SceKernelAssertHandler)arg0;
+void sceKernelRegisterAssertHandler(SceKernelAssertHandler handler) {
+    g_assertHandler = handler;
 }
 
 void sceKernelAssert(s32 test, s32 lvl) {
@@ -390,50 +390,42 @@ void sceKernelAssert(s32 test, s32 lvl) {
     Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
 }
 
-s32 func_00007D34(s32 arg0, s32 arg1) {
+s32 func_00007D34(s32 dipsw, s32 cpTime) {
     /* DIP switches 8-15 are always on in this build */
-    arg0 |= 0xFF00;
-    D_0000B400 = arg1;
-    D_0000B3FC = arg0;
+    dipsw |= 0xFF00;
+    g_dipswCpTime = cpTime;
+    g_dipsw = dipsw;
     return 0;
 }
 
-s32 sceKernelDipsw(u32 arg0) {
-    s32 var_a0;
-
-    var_a0 = 0x80020001;
-    if (arg0 < 0x20U) {
-        var_a0 = ((u32) D_0000B3FC >> arg0) & 1;
+s32 sceKernelDipsw(u32 no) {
+    if (no >= 32) {
+        return 0x80020001;
     }
-    return var_a0;
+    return (g_dipsw >> no) & 1;
 }
 
 s32 sceKernelDipswAll(void) {
-    return D_0000B3FC;
+    return g_dipsw;
 }
 
-s32 sceKernelDipswSet(u32 arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80020001;
-    if (arg0 < 0x20U) {
-        temp_v0 = D_0000B3FC | (1 << arg0);
-        D_0000B3FC = temp_v0;
-        var_v1 = temp_v0;
+s32 sceKernelDipswSet(u32 no) {
+    if (no >= 32) {
+        return 0x80020001;
     }
-    return var_v1;
+    g_dipsw |= 1 << no;
+    return g_dipsw;
 }
 
 s32 sceKernelDipswCpTime(void) {
-    return D_0000B400;
+    return g_dipswCpTime;
 }
 
-s32 sceKernelSm1RegisterOperations(s32 arg0) {
-    D_0000B404 = arg0;
+s32 sceKernelSm1RegisterOperations(s32 ops) {
+    g_sm1Ops = ops;
     return 0;
 }
 
 s32 sceKernelSm1ReferOperations(void) {
-    return D_0000B404;
+    return g_sm1Ops;
 }
