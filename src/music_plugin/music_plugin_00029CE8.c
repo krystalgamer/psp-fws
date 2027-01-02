@@ -25,7 +25,9 @@ extern "C" void func_00029CE8(void) {
         func_00024D58(D_0005D9C8, 0xA00, "ms_au_init_play_inf", D_0005DA64);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_00029CE8);
 #endif
 
@@ -971,29 +973,6 @@ s32 func_0002CE74(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
 }
-
-Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    unk4 = 4;
-    unkC = a;
-    unk10 = b;
-    unk14 = c;
-    unk18 = d;
-    unk1C = e;
-    unk20 = f;
-}
-
-Class_0005F638::Class_0005F638(const Class_0005F638 &o) {
-    unk4 = 4;
-    unkC = o.unkC;
-    unk10 = o.unk10;
-    unk14 = o.unk14;
-    unk18 = o.unk18;
-    unk1C = o.unk1C;
-    unk20 = o.unk20;
-}
-
-Class_0005F638::~Class_0005F638() {
-}
 #endif
 
 #if FW_VERSION == 150
@@ -1210,7 +1189,9 @@ s32 func_0002D11C(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     unk4 = 4;
     unkC = a;
@@ -1237,158 +1218,21 @@ Class_0005F638::~Class_0005F638() {
 
 #if FW_VERSION < 201
 extern "C" char D_0005DDF8[];
-#endif
 
-#if FW_VERSION < 150
-#define D_VT ((char *)&D_0005DE90)
-#endif
-
-#if FW_VERSION == 150
-#define D_VT ((char *)&D_00062798)
-#endif
-
-#if FW_VERSION == 152
-#define D_VT ((char *)&D_00062130)
-#endif
-
-#if FW_VERSION < 150
-extern "C" void func_0002A87C(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x88) = -1;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x80) = 2;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x84) = p;
+Class_0005DE90::Class_0005DE90() : chdbPos(-1), chdbSize(0), gpfbPos(-1), gpfbSize(0), cnfbPos(-1), cnfbSize(0) {
+    this->unk80 = 2;
+    this->unk84 = new SemaBox(D_0005DDF8);
 }
 
-extern "C" void func_0002A90C(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x88) = -1;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x80) = 2;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x84) = p;
-}
-#endif
-
-#if FW_VERSION < 150
 Class_0005DE90::~Class_0005DE90() {
 }
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_0002D120(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-extern "C" void func_0002D1B0(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-Class_0005DE90::~Class_0005DE90() {
-}
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0_v152);
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_0002D3C8(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-extern "C" void func_0002D458(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-Class_0005DE90::~Class_0005DE90() {
-}
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062628);
 #endif
 
@@ -1402,9 +1246,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDE0);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDF8);
-#endif
 
-#if FW_VERSION == 103
 extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
 
 struct FileBuffer {
@@ -1423,7 +1265,9 @@ struct FileBuffer {
 static inline s32 GetBE16(const u8 *p) {
     return (p[0] << 8) | p[1];
 }
+#endif
 
+#if FW_VERSION == 103
 s32 Class_0005DE90::Method_2AA24(s32 flags) {
     const char *name;
     s32 pos;
@@ -1636,27 +1480,6 @@ s32 Class_0005DE90::Method_2AA24(s32 flags) {
         }
     }
     return 0;
-}
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
-
-struct FileBuffer {
-    s32 data;
-    FileBuffer() {
-        func_0002CB20(&data);
-    }
-    ~FileBuffer() {
-        func_0002CB44((s32) &data);
-    }
-    u8 *Alloc(s32 size) {
-        return (u8 *) func_0002CB60(&data, size);
-    }
-};
-
-static inline s32 GetBE16(const u8 *p) {
-    return (p[0] << 8) | p[1];
 }
 #endif
 
@@ -1900,7 +1723,7 @@ extern const char D_0005DE80[16] = "/";
 extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     Class_0005E548 *r = 0;
     if (arg1 == 2) {
-        r = new (operator new(0x1C)) Class_0005E548((s32)D_0005DE80, 1, 1);
+        r = new Class_0005E548((s32)D_0005DE80, 1, 1);
     }
     return r;
 }
@@ -1914,7 +1737,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00060AE0);
 extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     Class_0005E548 *r = 0;
     if (arg1 == 2) {
-        r = new (operator new(0x1C)) Class_0005E548((s32)D_00060AE0, 1, 1);
+        r = new Class_0005E548((s32)D_00060AE0, 1, 1);
     }
     return r;
 }
@@ -1928,7 +1751,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062788);
 extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     Class_0005E548 *r = 0;
     if (arg1 == 2) {
-        r = new (operator new(0x1C)) Class_0005E548((s32)D_00062788, 1, 1);
+        r = new Class_0005E548((s32)D_00062788, 1, 1);
     }
     return r;
 }
@@ -1942,7 +1765,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062120);
 extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
     Class_0005E548 *r = 0;
     if (arg1 == 2) {
-        r = new (operator new(0x1C)) Class_0005E548((s32)D_00062120, 1, 1);
+        r = new Class_0005E548((s32)D_00062120, 1, 1);
     }
     return r;
 }

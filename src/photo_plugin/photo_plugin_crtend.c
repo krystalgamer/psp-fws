@@ -9,7 +9,6 @@
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION < 201
-#if FW_VERSION < 201
 /* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
 void func_000217D0(PArr_00018B30 *a, const s32 *v) {
     s32 *p;
@@ -238,7 +237,6 @@ void func_00021E38(s32 **arg0) {
     *arg0 = &D_00025100;
     _ZN14Class_000250D0D2Ev((s32) arg0);
 }
-#endif
 #endif
 #endif
 

@@ -39,10 +39,6 @@ Class_0005F880::Class_0005F880(const void *arg1)
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
-Class_0005F880::~Class_0005F880() {}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_0005F880::Class_0005F880()
     : m08(),
@@ -71,11 +67,11 @@ Class_0005F880::Class_0005F880(const void *arg1)
       m4110(&m08, &m40F0),
       m4148(&m08, &m40F0),
       m4180(-1) {}
-
-Class_0005F880::~Class_0005F880() {}
 #endif
 
 #if FW_VERSION < 201
+Class_0005F880::~Class_0005F880() {}
+
 void func_000405EC(s32 arg0) {
     func_0004D018(arg0 + 8);
 }

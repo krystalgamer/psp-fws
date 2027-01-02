@@ -432,8 +432,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EE10);
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_0004EF00);
 
-s32 func_0004EF08(MusicRingCtx *arg0) {
-    return arg0->unk30;
+extern "C" s32 func_0004EF08(MuAudioOut *arg0) {
+    return ((MusicRingCtx *) arg0)->unk30;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_04DA94", func_000549F8);

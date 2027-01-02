@@ -124,7 +124,6 @@ void func_00004714(UpdApp *app, paf::PhWidget *w) {
     w->HideFade(200.0f, 1, 0);
 }
 
-#if FW_VERSION < 201
 void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, float t, void *arg) {
 #if FW_VERSION < 150
     if (app->unk4.count == 0) {
@@ -152,9 +151,6 @@ void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, flo
     w->SetAnim(0x1000003, t, v.x, 0, v);
     w->SetTimeout(1, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) cb, arg);
 }
-#else
-INCLUDE_ASM("nonmatchings/update_plugin_00439C", func_00004740);
-#endif
 
 void func_0000493C(UpdApp *app) {
     if (app->unk4.count == 0) {

@@ -215,7 +215,7 @@ void func_0002DE90(MusicRpcRes *res) {
 #endif
 
 #if FW_VERSION == 100
-void func_0002DEC8(s32 a0, s32 a1, s32 a2, MusicRpcRes *res) {
+extern "C" void func_0002DEC8(s32 a0, s32 a1, s32 a2, MusicRpcRes *res) {
     MusicCmd cmd;
 
     func_00038C7C(&cmd);
@@ -227,7 +227,7 @@ void func_0002DEC8(s32 a0, s32 a1, s32 a2, MusicRpcRes *res) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0002DEC8(s32 a0, s32 a1, s32 a2, s32 a3, MusicRpcRes *res) {
+extern "C" void func_0002DEC8(s32 a0, s32 a1, s32 a2, s32 a3, MusicRpcRes *res) {
     MusicCmd cmd;
 
     func_00038C7C(&cmd);
@@ -768,73 +768,8 @@ extern "C" s32 sceAudiocodecInit(void *, s32);
 extern "C" s32 sceAudiocodecDecode(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002ED98(s32 a0, u8 a1, s32 a2) {
-    s32 needInit = 0;
-    s32 err = 0x9609;
-    if (D_00062E80 != 0) {
-        s32 slot;
-        s32 codecType;
-        if (func_00024D50(a0) != 0) {
-            codecType = 0x1001;
-            slot = 0;
-            if (D_00062D80[0].unk74 == 0) {
-                needInit = 1;
-            }
-            s32 val = func_0002ED00(a0, a1);
-            err = (val == -1) ? 0x9609 : 0;
-            Codec2EF90 *buf = D_00061B20[0];
-            if (buf->f14 != 1) {
-                buf->f14 = 1;
-                needInit = 1;
-            }
-            if (buf->f28 != val) {
-                buf->f28 = val;
-                needInit = 1;
-            }
-        } else {
-            codecType = 0x1000;
-            slot = 1;
-            if (D_00062D80[1].unk74 == 0) {
-                needInit = 1;
-            }
-            if (sce_paf_private_memcmp((s32) &D_00061B20[1]->f28, a2, 4) != 0) {
-                sce_paf_private_memcpy(&D_00061B20[1]->f28, (void *) a2, 4);
-                needInit = 1;
-            }
-            sce_paf_private_memset(&D_00061B20[1]->f2C, 0, 4);
-            if (D_00061B20[1]->f14 != 1) {
-                D_00061B20[1]->f14 = 1;
-                needInit = 1;
-            }
-            if (D_00061B20[1]->f30 != (Codec2EF90 *) 0) {
-                D_00061B20[1]->f30 = (Codec2EF90 *) 0;
-                needInit = 1;
-            }
-            if (D_00061B20[1]->f38 != (Codec2EF90 *) 0) {
-                D_00061B20[1]->f38 = (Codec2EF90 *) 0;
-                needInit = 1;
-            }
-            err = 0;
-        }
-        if (err == 0) {
-            if (needInit != 0) {
-                err = sceAudiocodecInit(D_00061B20[slot], codecType);
-            }
-            if (err == 0) {
-                D_00062D80[slot].unk74 = 1;
-            } else {
-                D_00062D80[slot].unk74 = 0;
-                err = 0x9609;
-            }
-        }
-    }
-    return err;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002ED98(s32 a0, u8 a1, s32 a2) {
     s32 needInit = 0;
     s32 err = 0x9609;
     if (D_00062E80 != 0) {

@@ -48,7 +48,7 @@ s32 func_0004B0A4(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004B0AC(u32 arg0, u32 arg1, u8 *out) {
+extern "C" s32 func_0004B0AC(u32 arg0, u32 arg1, u8 *out) {
     u8 v = arg0;
     s32 r = func_0004B098(arg1 & 0xFFFF);
     s32 res = 1;
@@ -73,7 +73,7 @@ extern "C" s32 func_0004B128(u32 arg0, u32 arg1) {
     return 0;
 }
 
-s32 func_0004B18C(u32 arg0, u32 arg1, u8 *out) {
+extern "C" s32 func_0004B18C(u32 arg0, u32 arg1, u8 *out) {
     u8 v = arg0;
     s32 res = 1;
     register s32 r __asm__("$5") = func_0004B098(arg1 & 0xFFFF);

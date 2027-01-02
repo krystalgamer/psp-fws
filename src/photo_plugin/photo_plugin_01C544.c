@@ -7,7 +7,9 @@
 #if FW_VERSION < 150
 /* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts this unit's rodata */
 extern const u32 D_00023FC0_vtbl_hdr[3] = { 0, 0, 0 };
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const u32 D_00024EC8_vtbl_hdr[2] = { 0, 0 };
 #endif
 
@@ -17,9 +19,7 @@ Arr_0001E1E4::Arr_0001E1E4(const Arr_0001E1E4Alloc &a) : alloc(a) {
     count = 0;
     capacity = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 Arr_0001E1E4::~Arr_0001E1E4() {
     VArrElem *p = this->data;
 
@@ -281,12 +281,9 @@ s32 func_0001E80C(void) {
 s32 func_0001E814(PhotoObj *arg0) {
     return arg0->unk4C;
 }
-
-Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
-}
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
 #endif
@@ -371,9 +368,7 @@ void PhScanCtx::Scan(void *job) {
     }
     unk28 = 2;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001F2A4(const void *a, const void *b);
 /* sorts the items by folder and file number; job: the scan job, which may be canceled */
 extern "C" void func_0001EDF8(PhSortOwner *o, void *job) {
@@ -969,23 +964,6 @@ extern "C" VStrN func_0001F6A8(PhNamed *o) {
 extern "C" s32 func_0001DDE8(PhOrientItem2 *o);
 #endif
 
-#if FW_VERSION == 100
-s32 func_0001DDE8(PhOrientItem2 *o) {
-    Class_000250D0 *l = o->info->state;
-
-    if (l == NULL) {
-        return -1;
-    }
-    if (__builtin_expect(l->map0 == NULL && l->map1 == 0, 0)) {
-        func_0001FD28(l);
-        if (l->map0 != NULL || l->map1 != 0) {
-            return 1;
-        }
-    }
-    return -1;
-}
-#endif
-
 #if FW_VERSION == 103
 extern "C" s32 func_0001D9C8(PhEntryUser *u) {
     s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
@@ -1072,7 +1050,9 @@ extern "C" VStrN func_0001F6A8(PhNamed *o) {
 
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_0001DDE8(PhOrientItem2 *o) {
     Class_000250D0 *l = o->info->state;
 
@@ -1087,7 +1067,9 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
     }
     return -1;
 }
+#endif
 
+#if FW_VERSION == 103
 void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }

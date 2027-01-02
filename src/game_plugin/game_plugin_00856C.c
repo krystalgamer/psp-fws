@@ -574,11 +574,7 @@ extern "C" s32 func_00008FDC(s32 *outCount) {
         if ((dir.d_stat.st_mode & 0x1000) != 0 &&
             sce_paf_private_strcmp(dir.d_name, D_0001223C) != 0 &&
             sce_paf_private_strcmp(dir.d_name, D_00012240) != 0 &&
-#if FW_VERSION == 100
-            sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0) {
-#else
             sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0 && GP_STRNLEN(dir.d_name, 0x20) < 0x20) {
-#endif
             if (cnt == 0x800) {
                 cnt = 0x7FF;
                 break;
@@ -590,23 +586,6 @@ extern "C" s32 func_00008FDC(s32 *outCount) {
             }
             sce_paf_private_memset(ent, 0, sizeof(GameItemInfo));
             ((GameItemInfo **)D_000116D4)[cnt] = ent;
-#if FW_VERSION == 100
-            sce_paf_private_strcpy(ent->name, dir.d_name);
-            s32 type;
-            if (sce_paf_private_strcmp("UPDATE", dir.d_name) == 0) {
-                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
-                type = 2;
-            } else if (dir.d_name[0] == '_') {
-                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
-                type = 3;
-            } else {
-                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
-                type = 1;
-            }
-            GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
-            e->unk60 = type;
-            func_00008F5C(e);
-#else
             sce_paf_private_snprintf(ent->name, sizeof(ent->name), D_0001271C, dir.d_name);
             s32 type;
             if (sce_paf_private_strcmp(D_00012720, dir.d_name) == 0) {
@@ -622,7 +601,6 @@ extern "C" s32 func_00008FDC(s32 *outCount) {
             GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
             e->unk60 = type;
             e->detail = dir.d_stat;
-#endif
             cnt++;
         }
     }

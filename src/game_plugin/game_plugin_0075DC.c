@@ -343,8 +343,6 @@ void func_00006BA0(bool flag)
         }
     }
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00006BA0);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

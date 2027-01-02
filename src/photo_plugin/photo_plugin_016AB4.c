@@ -55,7 +55,7 @@ void func_00026324(struct Unk_func_00026324_0 *arg0) {
     if (temp_v0 >= (temp_v1 - 0x14)) {
 
     } else {
-        func_00009C34((s32) arg0, temp_v1 - 0xA);
+        func_00009C34((PArr_00018B30 *) arg0, temp_v1 - 0xA);
     }
 }
 

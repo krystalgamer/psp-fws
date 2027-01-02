@@ -316,12 +316,6 @@ void func_0001A2C0(void *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-Class_00024FE0::~Class_00024FE0() {
-    Cleanup();
-}
-#endif
-
 #if FW_VERSION == 100
 void func_00017DC4(struct PhNotifyNode *n) {
     PhNotifyNode *next;
@@ -355,7 +349,9 @@ void Class_00025008::SetName(const u16 *s) {
         }
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00024FE0::~Class_00024FE0() {
     Cleanup();
 }
@@ -374,7 +370,11 @@ s32 func_0001A420(PhotoVer150M4 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+// symbol: func_0001A430
+#endif
+
+#if FW_VERSION < 201
 paf::ImageExtent PhOrientItem::GetSize() {
     if (size.w == 0 && size.h == 0) {
         paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
@@ -412,43 +412,6 @@ paf::ImageExtent PhOrientItem::GetSize() {
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-// symbol: func_0001A430
-
-paf::ImageExtent PhOrientItem::GetSize() {
-    if (size.w == 0 && size.h == 0) {
-        paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
-
-        if (img != NULL) {
-            paf::ImageExtent e = img->GetOriginalExtent();
-
-            delete img;
-#if FW_VERSION == 100
-            s32 r = Orientation();
-#else
-            s32 r = GetOrient();
-#endif
-            switch (r) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-            default:
-                size = e;
-                break;
-            case 5:
-            case 6:
-            case 7:
-            case 8:
-                size.w = e.h;
-                size.h = e.w;
-                break;
-            }
-        }
-    }
-    paf::ImageExtent r = size;
-    return r;
-}
-
 // symbol: func_0001A534
 #endif
 
@@ -595,7 +558,7 @@ void func_0001A738(u8 *obj, const Quad *q) {
     *(Quad *) &((PhotoDateQuad *) obj)->year = t;
 }
 
-void func_00004460(PhJobOwner *o) {
+extern "C" void func_00004460(PhJobOwner *o) {
     u32 i;
 
     func_0001ACB0((PhotoObj *)o);
@@ -711,14 +674,9 @@ s32 func_000186EC(Str_0000389C path) {
 
     sce_paf_private_strcpy(buf, ext.buf);
     for (u32 i = 0; i < ext.len; i++) {
-#if FW_VERSION < 150
         buf[i] = sce_paf_private_toupper(buf[i]);
-#else
-        buf[i] = sce_paf_private_tolower(buf[i]);
-#endif
     }
     ext = buf;
-#if FW_VERSION < 150
     if (ext == D_00023F44) {
         return 2;
     }
@@ -728,17 +686,6 @@ s32 func_000186EC(Str_0000389C path) {
     if (ext == D_00023F54_v100) {
         return 3;
     }
-#else
-    if (ext == D_00024E98 || ext == D_00024E9C) {
-        return 2;
-    }
-    if (ext == D_00024EA4) {
-        return 1;
-    }
-    if (ext == D_00024EA8) {
-        return 3;
-    }
-#endif
     return 0;
 }
 
@@ -1194,9 +1141,7 @@ extern "C" void func_0001B3FC(PhAsyncLoader *o) {
     func_0001B4C4((PhotoObj *) o);
     o->job = 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001B4C4(PhotoObj *obj_2) {
 #if FW_VERSION == 103
     s32 n = obj_2->unk30;
@@ -1267,9 +1212,7 @@ void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION == 103
 inline PhStageWaiter::~PhStageWaiter() {
     PhStageWaiter *n = next;
     if (__builtin_expect(n != 0, 0)) {
@@ -1277,7 +1220,9 @@ inline PhStageWaiter::~PhStageWaiter() {
         operator delete(n);
     }
 }
+#endif
 
+#if FW_VERSION == 103
 extern "C" void func_0001AD34(PhAsyncLoader *o) {
     while (o->stageWaiters != 0) {
         PhStageWaiter *n = o->stageWaiters;
@@ -1293,14 +1238,6 @@ extern "C" void func_0001AD34(PhAsyncLoader *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-inline PhStageWaiter::~PhStageWaiter() {
-    PhStageWaiter *n = next;
-    if (__builtin_expect(n != 0, 0)) {
-        func_0001E6B4((PhCbNode *) n);
-        operator delete(n);
-    }
-}
-
 extern "C" void func_0001B678(PhAsyncLoader *o) {
     while (o->stageWaiters != 0) {
         PhStageWaiter *n = o->stageWaiters;
@@ -1471,11 +1408,7 @@ void func_0001BD20(PhTwoLists *o) {
     for (u32 i = 0; i < o->first.Size(); i++) {
         PhNodeList *n = (PhNodeList *) o->first.Word(i);
         if (n->State() == 1) {
-#if FW_VERSION == 103
             func_00005100((struct Unk_func_00003DCC_0 *) n);
-#else
-            func_00005100((PhotoObj *) n);
-#endif
             for (u32 j = 0; j < n->Count(); j++) {
                 func_00004460((PhJobOwner *) n->At(j));
             }
@@ -1592,11 +1525,7 @@ void func_0001BD20(PhTwoLists *o) {
     for (u32 i = 0; i < o->first.Size(); i++) {
         PhNodeList *n = (PhNodeList *) o->first.Word(i);
         if (n->State() == 1) {
-#if FW_VERSION == 103
-            func_00005100((struct Unk_func_00003DCC_0 *) n);
-#else
             func_00005100((PhotoObj *) n);
-#endif
             for (u32 j = 0; j < n->Count(); j++) {
                 func_00004460((PhJobOwner *) n->At(j));
             }
@@ -1780,12 +1709,15 @@ struct Arr1A384 : public Arr_0000970C {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
 #define PH_NAME_CMP func_0001C104
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define PH_NAME_CMP func_0001C978
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 PH_NAME_CMP(const void *a, const void *b);
 extern "C" s32 func_0001CA08(const void *a, const void *b);
 /* sorts the folders (the root stays first) by name and the files by date; job: the scan job, which may be canceled */
@@ -1833,14 +1765,14 @@ void Class_00024F70::SortItems(void *job) {
     }
     unk28 = 4;
 }
-#endif
 
-#if FW_VERSION == 103
 struct Job1C92C {
     virtual void v0();
     virtual void v4();
 };
+#endif
 
+#if FW_VERSION == 103
 extern "C" s32 func_0001C0B8(void) {
     if (D_000248E8 != NULL) {
         ((Job1C92C *) D_000248E8)->v4();
@@ -1850,11 +1782,6 @@ extern "C" s32 func_0001C0B8(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct Job1C92C {
-    virtual void v0();
-    virtual void v4();
-};
-
 extern "C" s32 func_0001C92C(void) {
     if (D_000248E8 != NULL) {
         ((Job1C92C *) D_000248E8)->v4();
@@ -1980,9 +1907,7 @@ s32 func_0001CBF0(void) {
     sceIoClose(fd);
     return val;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00024F30::~Class_00024F30() {
     DeleteItems(true);
 }
@@ -2092,9 +2017,7 @@ void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     }
     operator delete(rec);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00024EF0::Class_00024EF0(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
 #endif
@@ -2330,9 +2253,7 @@ void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
         cb(o->result, arg);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0001A984(PhFmtItem *item) {
     if (item->format != 0) {
         return item->format;
@@ -2699,9 +2620,7 @@ Class_00024F70::~Class_00024F70() {
     }
     this->items2.Clear();
 }
-#endif
 
-#if FW_VERSION == 100
 /* list the photo folder: first its subfolders, then its JPG files */
 void Class_00024F70::ScanDir() {
     PhIoDirent dent;
@@ -2756,9 +2675,7 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 void Obj1C594::EraseItem(V1C594 *item) {
     Obj1C594 *self = this;
     if (item->v10() == 1) {
@@ -2777,9 +2694,7 @@ void Obj1C594::EraseItem(V1C594 *item) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 void Class_00024F70::SortItems() {
     Arr1A384 *a1 = (Arr1A384 *)&items;
     u32 n1 = (u32)a1->count;
@@ -3182,10 +3097,6 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
     PhMapIt it = PhMapFind((PhIntMap *)m, k);
     return (it != PhMapIt(0)) ? it.Value() : 0;
 }
-
-// symbol: func_0001C154
-extern "C" s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h);
-/* load the entry's image at w x h; use the embedded thumbnail when it is big enough and has the same aspect */
 #endif
 
 #if FW_VERSION == 100
@@ -3247,6 +3158,7 @@ struct Dir1AEE8 : public Class_00024FA8 {
 static inline bool phStrEq(const Str_0000389C &a, const char *b) {
     return PhStrEq(a.buf, b);
 }
+#endif
 
 #if FW_VERSION == 100
 void Dir1AEE8::Scan() {
@@ -3283,6 +3195,7 @@ void Dir1AEE8::Scan() {
 }
 #endif
 
+#if FW_VERSION < 150
 // symbol: func_0001D580
 extern "C" s32 sceIoRmdir(const char *path);
 #if FW_VERSION >= 103
@@ -3339,8 +3252,9 @@ struct Obj1B53C {
     void *unk38;
     Arr1B53C arr3C;             /* (+0x30 from 1.50) */
 };
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 s32 func_0001B47C(const char *path) {
     PhIoDirent d;
     PhIoStat st;
@@ -3365,9 +3279,7 @@ s32 func_0001B47C(const char *path) {
     }
     return n;
 }
-#endif
 
-#if FW_VERSION >= 103
 extern "C" s32 func_0001CA08(const void *a, const void *b);
 extern "C" void func_0001D800(Obj1B53C *o, void *job) {
     Arr1B53C *arr = &o->arr3C;
@@ -3447,9 +3359,7 @@ extern "C" void func_0001B53C(Obj1B53C *o) {
 }
 #endif
 
-#if FW_VERSION >= 103
-#endif
-
+#if FW_VERSION < 150
 Str_0000389C PhBaseName(Class_00024FE0 *o);
 
 Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
@@ -3469,11 +3379,13 @@ VStrC func_0001BA0C(PhStrObj *o) {
     }
     return VStrC(o->str);
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E98);
 #endif
 
+#if FW_VERSION < 150
 // symbol: func_0001BA7C
 
 /* the image object of a file entry, created on first use by the file's extension */
@@ -3496,11 +3408,13 @@ Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
     }
     return self->child;
 }
+#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E98);
 #endif
 
+#if FW_VERSION < 150
 struct Item1BD2C {
     u8 pad0[0x24];
     s32 kind;
@@ -3621,11 +3535,13 @@ s32 func_0001C054(PhotoVer103M4 *arg0) {
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 extern "C" s32 func_0001DF9C(const char *);
 #endif
 
+#if FW_VERSION < 150
 s32 func_0001C0A4(PhNamedHolder *o) {
     s32 e;
 
@@ -3659,10 +3575,13 @@ s32 func_0001C0A4(PhNamedHolder *o) {
     }
     return 4;
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_0001C154
 extern "C" s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h);
 /* load the entry's image at w x h; use the embedded thumbnail when it is big enough and has the same aspect */
+#endif
 
 #if FW_VERSION == 100
 s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
@@ -3704,7 +3623,7 @@ s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
 }
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
     paf::Image *img = paf::Image::Open(o->entry->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
     PhBufRef t = o->entry->GetThumb();
@@ -3743,6 +3662,7 @@ s32 func_0001C154(PhThumbOwner *o, s32 w, s32 h) {
 }
 #endif
 
+#if FW_VERSION < 150
 VStrN func_0001C328(PhNamed *o) {
     Str_0000389C name = o->GetName();
     s32 a = func_00011334(&name, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
@@ -3760,8 +3680,9 @@ s32 func_0001C3E0(PhotoVt **arg0) {
     ((Str_0000389C *) (&sp0))->~Str_0000389C();
     return temp_s0;
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 extern "C" void *sce_paf_private_memset(void *dst, int c, u32 n);
 extern "C" s32 sceIoChstat(const char *path, PhIoStat *stat, s32 bits);
 
@@ -3782,7 +3703,6 @@ extern "C" s32 func_0001E078(const char *path) {
     sceIoChstat(path, &st, 1);
     return sceIoRmdir(path);
 }
-#endif
 #endif
 
 #if FW_VERSION < 201

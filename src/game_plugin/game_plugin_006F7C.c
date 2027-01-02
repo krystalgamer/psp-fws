@@ -102,27 +102,17 @@ extern "C" void func_000071AC(s32 arg0) {
 void func_00006F48(void)
 {
     D_000116A8 = new paf::Module("flash0:/vsh/module/opening_plugin.prx", "opening_plugin_main", 1);
-#if FW_VERSION >= 103
     void (**iface)(void) = (void (**)(void)) D_000116A8->GetInterface(1);
-#else
-    GamePluginIface *iface = (GamePluginIface *) D_000116A8->GetInterface(1);
-#endif
     paf::View::InitParam param;
 
     param.name.Assign("opening_plugin");
     param.module.Assign("game_plugin");
-#if FW_VERSION >= 103
     param.iface.unk0 = iface[0];
     param.iface.unk4 = iface[1];
     param.iface.unkC = iface[3];
-#else
-    param.iface = *iface;
-#endif
     param.unk34 = 0x96;
     param.rco.Assign("flash0:/vsh/resource/opening_plugin.rco");
-#if FW_VERSION >= 102
     param.unk38 = 0x25800;
-#endif
     param.unk4C = 0xC;
     paf::View::Load(param, (void (*)(paf::View *)) func_00006030);
 }
@@ -156,11 +146,7 @@ extern s32 D_00012A68;
 void func_00005F40(s32 ev)
 {
     D_000116B0 = ev;
-#if FW_VERSION == 100
-    if (ev == 1) {
-#else
     if (ev == 2) {
-#endif
         if (D_000116C4 == 0) {
             vsh_FDEE4109();
         } else if (D_000116C4 == 1) {

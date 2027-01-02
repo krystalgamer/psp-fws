@@ -4,7 +4,7 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-s32 func_0004B370(s32 arg0, u16 arg1, u8 *arg2) {
+extern "C" s32 func_0004B370(s32 arg0, u16 arg1, u8 *arg2) {
     u32 k = func_0004B098(arg1);
     s32 r;
     if (k == 2) {

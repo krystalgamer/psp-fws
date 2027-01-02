@@ -12,9 +12,7 @@
 void func_00054B50(s32 arg0, s32 arg1) {
     func_00053C04(arg0 - 4, arg1);
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj2D9D0 {
     s32 w0;
     s32 evf;
@@ -23,11 +21,13 @@ struct Obj2D9D0 {
 extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, u32, void *);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_0005E088::Class_0005E088(void *arg1) {
     id = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
 }
+#endif
 
+#if FW_VERSION == 152
 Class_0005E088::~Class_0005E088() {
     sceKernelDeleteEventFlag(id);
 }
@@ -154,11 +154,7 @@ void func_00058CC8(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-Class_0005E088::Class_0005E088(void *arg1) {
-    id = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
-}
-
+#if FW_VERSION >= 103 && FW_VERSION < 152
 Class_0005E088::~Class_0005E088() {
     sceKernelDeleteEventFlag(this->id);
 }
@@ -219,7 +215,9 @@ Class_0005E098::Class_0005E098(const Class_0005E098 &o) {
 Class_0005E098::~Class_0005E098() {
     sceKernelDeleteSema(this->id);
 }
+#endif
 
+#if FW_VERSION == 150
 s32 func_00059188(s32 arg0) {
     return arg0;
 }
@@ -286,71 +284,6 @@ s32 func_00059344(void) {
 #endif
 
 #if FW_VERSION == 103
-Class_0005E088::Class_0005E088(void *arg1) {
-    id = sceKernelCreateEventFlag(arg1, 0x200U, 0U, NULL);
-}
-
-Class_0005E088::~Class_0005E088() {
-    sceKernelDeleteEventFlag(this->id);
-}
-
-Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
-    id = o.id;
-}
-
-s32 func_0002D9BC(s32 arg0) {
-    return arg0;
-}
-
-s32 func_0002D9C4(Class_0005E088 *evf) {
-    return evf->id > 0;
-}
-
-s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
-    if (this->evf <= 0) return -1;
-    u32 outBits = 0;
-    s32 ret = sceKernelClearEventFlag(this->evf, 0);
-    if (ret != 0) return ret;
-    func_0002DC98((Class_0005E098 *) mtx);
-    ret = sceKernelWaitEventFlag(this->evf, bits, 0x11, &outBits, timeout);
-    func_0002DC5C((Class_0005E098 *) mtx);
-    return ret;
-}
-
-s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
-    s32 ret = -1;
-    s32 id = evf->id;
-
-    if (id > 0) {
-        ret = sceKernelSetEventFlag(id, bits);
-    }
-    return ret;
-}
-
-s32 func_0002DAB0(s32 *arg0) {
-    s32 r = -1;
-    u32 sp;
-    if (arg0[1] > 0) {
-        sp = 0;
-        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
-    }
-    return r;
-}
-
-Class_0005E098::Class_0005E098(const char *name) {
-    id = sceKernelCreateSema(name, 0x100, 1, 1, 0);
-    (void) id;
-}
-
-Class_0005E098::Class_0005E098(const Class_0005E098 &o) {
-    id = o.id;
-    (void) id;
-}
-
-Class_0005E098::~Class_0005E098() {
-    sceKernelDeleteSema(this->id);
-}
-
 s32 func_0005768C(s32 arg0) {
     return arg0;
 }

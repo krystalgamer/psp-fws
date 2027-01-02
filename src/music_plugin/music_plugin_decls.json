@@ -171,7 +171,7 @@
     "func_00017CF0": "void func_00017CF0(MusicDbRef arg0, s32 arg1);",
     "func_00017D0C": "void func_00017D0C(MusicDbRef arg0, s32 arg1);",
     "func_00017D28": "s32 func_00017D28(MusicDbRef arg0, s32 arg1, u8 arg2);",
-    "func_00017D58": "void func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);",
+    "func_00017D58": "s32 func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);",
     "func_00017D88": "void func_00017D88(MusicDbRef arg0, s32 arg1);",
     "func_00017DA4": "void func_00017DA4(MusicDbRef arg0, s32 arg1);",
     "func_00017DC0": "void func_00017DC0(MusicDbRef arg0, s32 arg1);",

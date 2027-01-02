@@ -68,6 +68,20 @@ static inline MusicDeviceNode *GetDevice(Class_0005CF20 *node) {
     return 0;
 }
 
+/* copy of a folder's entry list */
+#if FW_VERSION < 103
+#define NODE_LIST_COPY func_0001B184
+#else
+#define NODE_LIST_COPY func_0001AFE4
+#endif
+struct PushArr;
+extern "C" void NODE_LIST_COPY(PushArr *, const PushArr *);
+struct MusicNodeListCopy {
+    MusicNodeList list;
+    MusicNodeListCopy(const MusicNodeList &o) { NODE_LIST_COPY((PushArr *) this, (const PushArr *) &o); }
+    ~MusicNodeListCopy() { func_0001AE14((s32) this); }
+};
+
 /* members of the database (constructors and destructors are out of line, called by address name) */
 template <class T> struct MusicDbAlloc {
     u8 pad[0x10];

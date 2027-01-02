@@ -533,7 +533,6 @@ INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 
 #if FW_VERSION >= 150
 /* the size of a directory's files in clusters of the memory stick, plus the space of its entries */
-#if FW_VERSION < 201
 s32 func_000010F0(const char *path, u32 cluster)
 {
     SceIoDirent ent;
@@ -567,9 +566,6 @@ s32 func_000010F0(const char *path, u32 cluster)
     sceIoDclose(fd);
     return size + func_000010C8(fileNum, cluster);
 }
-#else
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_000010F0);
-#endif
 #endif
 
 #if FW_VERSION >= 152

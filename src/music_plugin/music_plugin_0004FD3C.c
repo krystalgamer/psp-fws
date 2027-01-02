@@ -418,10 +418,6 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/music_plugin_0004FD3C", D_00060B50);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0004FD3C", D_00060B50);
 #endif

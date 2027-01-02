@@ -420,11 +420,7 @@ void func_00004028(M2C_UNK **v_) {
     void *l = v[1];
 
     func_00003C40((PhViewer3C40 *)v);
-#if FW_VERSION == 100
     ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
-#else
-    ((s32 (*)(s32, s32, s32, s32))func_0000C2A8)((s32) l, 0, 1, 1);
-#endif
 }
 
 void func_00017AD4(struct Unk_D_00031B40 *arg0, s32 arg1) {

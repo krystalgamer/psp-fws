@@ -4,14 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION < 152
-Class_00060CE8_2::~Class_00060CE8_2() {
-    delete[] this->f0C;
-    delete[] this->f10;
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION < 201
 Class_00060CE8_2::~Class_00060CE8_2() {
     delete[] this->f0C;
     delete[] this->f10;
