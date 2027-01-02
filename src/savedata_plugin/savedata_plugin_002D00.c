@@ -137,23 +137,19 @@ void func_000040D0(SuInfoPanel *panel) {
 
 #if FW_VERSION < 103
 s32 func_00003214(SuInfoPanel *panel) {
-    s32 var_v1;
-
-    var_v1 = 0;
+    s32 ret = 0;
     if (panel->movie != 0) {
-        var_v1 = ((SpPageFlags *)panel->gui)->unk2C == 0;
+        ret = ((SpPageFlags *)panel->gui)->unk2C == 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 150
 void func_00003234(SuInfoPanel *panel, s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = ((s32) operator new((unsigned int) (0x60)));
-    sceVshCommonGui_35D57A35(temp_v0, arg1, 0, 0);
-    panel->gui = (void *) temp_v0;
+    s32 obj = ((s32) operator new((unsigned int) (0x60)));
+    sceVshCommonGui_35D57A35(obj, arg1, 0, 0);
+    panel->gui = (void *) obj;
 }
 #endif
 

@@ -723,7 +723,7 @@ void func_0001C208(void) {
 void *udp_ctlinput(s32 cmd, struct sockaddr *sa, void *v) {
     struct ip *ip = v;
     struct tcphdr *th;
-    void (*notify)() = func_0001C57C;
+    void (*notify)() = udp_notify;
     s32 errno;
 
     if (sa->sa_family != AF_INET || sa->sa_len != sizeof(struct sockaddr_in)) {
@@ -800,20 +800,10 @@ void udp4_sendup(struct mbuf *m, s32 off, struct sockaddr *src, struct socket *s
 }
 
 #if FW_VERSION < 282
-void udp_notify(InetObj *arg0, s16 arg1) {
-    void *var_a2;
-
-    var_a2 = (void *)arg0->unk1C;
-    ((InetObj *)var_a2)->unk3C = arg1;
-    if (((InetObj *)var_a2)->unk64 & 0x3C) {
-        sowakeup((s32) var_a2, (s32) (var_a2 + 0x44));
-        var_a2 = (void *)arg0->unk1C;
-    }
-    if (!(((InetObj *)var_a2)->unk8C & 0x3C)) {
-
-    } else {
-        sowakeup((s32) var_a2, (s32) (var_a2 + 0x6C));
-    }
+void udp_notify(struct inpcb *inp, s32 errno) {
+    inp->inp_socket->so_error = errno;
+    sorwakeup(inp->inp_socket);
+    sowwakeup(inp->inp_socket);
 }
 
 s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)
@@ -2004,20 +1994,10 @@ drop:
 #endif
 
 #if FW_VERSION >= 282
-void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1) {
-    struct Unk_func_0001C57C_var_a2 *var_a2;
-
-    var_a2 = arg0->unk1C;
-    var_a2->unk3C = arg1;
-    if (var_a2->unk64 & 0x3C) {
-        sowakeup((s32) var_a2, (s32) ((u8 *)var_a2 + 0x44));
-        var_a2 = arg0->unk1C;
-    }
-    if (!(var_a2->unk8C & 0x3C)) {
-
-    } else {
-        sowakeup((s32) var_a2, (s32) ((u8 *)var_a2 + 0x6C));
-    }
+void udp_notify(struct inpcb *inp, s32 errno) {
+    inp->inp_socket->so_error = errno;
+    sorwakeup(inp->inp_socket);
+    sowwakeup(inp->inp_socket);
 }
 
 s32 tcp_reass(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen)

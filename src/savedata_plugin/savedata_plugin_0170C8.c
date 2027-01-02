@@ -71,17 +71,17 @@ void VStrArray::PushBack(const VStr &s) {
 }
 
 void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
-    s32 temp_v0;
+    s32 data;
     s32 temp_v1;
 
     ((Str_00011150 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00011150();
     temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
+    data = arg0->unk8;
     arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
+    if (temp_v1 >= (data - 0x14)) {
 
     } else {
-        func_000190E0((s32) arg0, temp_v0 - 0xA);
+        func_000190E0((s32) arg0, data - 0xA);
     }
 }
 

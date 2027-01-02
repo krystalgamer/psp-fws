@@ -1569,11 +1569,9 @@ void func_00015834(SdSaveEntry *arg0)
 }
 
 void func_0000E454(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA34;
-    if (temp_v0 != 0) {
-        func_00019DE0(temp_v0);
+    s32 bufA34 = arg0->unkA34;
+    if (bufA34 != 0) {
+        func_00019DE0(bufA34);
         arg0->unkA34 = 0;
     }
 }
@@ -1691,11 +1689,9 @@ clr:
 }
 
 void func_0000E618(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;

@@ -20,9 +20,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 #if FW_VERSION < 201
 s32 func_00009330(const char *path) {
     u8 stat[0x58];
-    s32 ret;
-
-    ret = sceIoGetstat(path, stat);
+    s32 ret = sceIoGetstat(path, stat);
     if (ret < 0) {
         return ret;
     }
@@ -410,9 +408,7 @@ s32 func_000138E8(SuRdr *p) {
 }
 
 s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
-    s32 var_v0;
-
-    var_v0 = 0x80084002;
+    s32 ret = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
             *arg2 = arg0->unk138;
@@ -420,9 +416,9 @@ s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
         if (arg1 != NULL) {
             *arg1 = arg0->unk134;
         }
-        var_v0 = 0;
+        ret = 0;
     }
-    return var_v0;
+    return ret;
 }
 
 s32 func_00013954(SuRdr *o, char *buf, s32 size) {
@@ -489,9 +485,7 @@ s32 func_00013AD8(SuRdr *p, const char *dir) {
     SceIoDirent de;
     s32 fd;
     s32 r;
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
@@ -549,14 +543,14 @@ s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b) {
 
 s32 func_00004AD0(const char *a, const char *b) {
     char path[0x100];
-    u8 st[0x60];
+    SceIoStat st;
 
     if (unlikely(a == 0 || b == 0)) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00020400, D_0001AE90, a, b);
-    *(s32 *) st = 0x1FF;
-    sceIoChstat(path, st, 1);
+    st.st_mode = 0x1FF;
+    sceIoChstat(path, &st, 1);
     return sceIoRemove(path);
 }
 
@@ -675,13 +669,13 @@ s32 func_0001409C(const char *name) {
 }
 
 s32 func_00014104(void) {
-    s32 temp_v0;
+    s32 ret;
     s32 var_v1;
 
-    temp_v0 = sceIoOpen(&D_00020530, 3, 0);
+    ret = sceIoOpen(&D_00020530, 3, 0);
     var_v1 = 0;
-    if (temp_v0 >= 0) {
-        sceIoClose(temp_v0);
+    if (ret >= 0) {
+        sceIoClose(ret);
         var_v1 = 1;
     }
     return var_v1;
@@ -703,9 +697,7 @@ s32 func_00014148(void) {
 
 s32 func_000141C8(void) {
     s32 out;
-    s32 ret;
-
-    ret = sceIoDevctl((const char *) &D_00020530, 0x2125802, 0, 0, &out, 4);
+    s32 ret = sceIoDevctl((const char *) &D_00020530, 0x2125802, 0, 0, &out, 4);
     if (ret != 0) {
         return ret;
     }

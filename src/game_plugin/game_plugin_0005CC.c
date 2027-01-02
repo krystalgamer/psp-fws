@@ -794,11 +794,8 @@ void func_00000BC8(void) {
 #if FW_VERSION == 103
 extern "C" void func_000008A0(void)
 {
-    s32 gui = D_00011678;
-
-    if (gui != 0) {
-        sceVshCommonGui_57F57F40(gui);
-        operator delete((void *) gui);
+    if (D_00011678 != 0) {
+        delete D_00011678;
         D_00011678 = 0;
     }
     delete D_0001218C;
@@ -839,11 +836,8 @@ extern "C" void func_000008D0(void)
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000880(void)
 {
-    s32 gui = D_00011678;
-
-    if (gui != 0) {
-        sceVshCommonGui_57F57F40(gui);
-        operator delete((void *) gui);
+    if (D_00011678 != 0) {
+        delete D_00011678;
         D_00011678 = 0;
     }
     delete D_00012A7C;

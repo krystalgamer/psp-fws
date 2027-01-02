@@ -30,13 +30,11 @@ Class_000250F0::~Class_000250F0() {
 
 #if FW_VERSION == 150
 void func_0000A230(SuStateObj *arg0) {
-    s32 var_v0;
-
-    var_v0 = func_00015CEC();
-    if (var_v0 < 0) {
-        var_v0 = 1;
+    s32 ret = func_00015CEC();
+    if (ret < 0) {
+        ret = 1;
     }
-    arg0->unk20 = var_v0;
+    arg0->unk20 = ret;
 }
 #endif
 
@@ -97,43 +95,37 @@ s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_0000A378(SuWidget *arg0, u32 arg1) {
-    s32 var_a1;
-    u32 temp_v0;
-
-    temp_v0 = arg0->flags10;
-    var_a1 = 0;
+    s32 ret;
+    u32 temp_v0 = arg0->flags10;
+    ret = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
-    return var_a1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 103
 s32 func_000097B0(SuWidget *arg0, u32 arg1) {
-    s32 var_a1;
-    u32 temp_v0;
-
-    temp_v0 = arg0->flags10;
-    var_a1 = 0;
+    s32 ret;
+    u32 temp_v0 = arg0->flags10;
+    ret = 0;
     if (temp_v0 >= 2U) {
-        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
     }
-    return var_a1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 103
 s32 func_00008A68(SuStateObj *arg0, u32 arg1) {
-    s32 var_v1;
-    u32 temp_v0;
-
-    temp_v0 = (u32)arg0->unk10;
-    var_v1 = 0;
-    if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));
+    s32 ret;
+    u32 obj10 = (u32)arg0->unk10;
+    ret = 0;
+    if (obj10 >= 2U) {
+        ret = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (obj10 - 2));
     }
-    return var_v1;
+    return ret;
 }
 #endif
 

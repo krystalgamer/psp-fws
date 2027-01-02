@@ -8,6 +8,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
+#include "paf_viewjs.h"
 
 #if FW_VERSION < 200
 #if FW_VERSION >= 150
@@ -46,23 +47,6 @@ struct ValImpl_16744 {
     s32 type;
 };
 
-struct Ctx_16744 {
-#if FW_VERSION < 150
-    u8 pad00[0x50];
-#else
-    u8 pad00[0x54];
-#endif
-    void *res50;
-    u8 pad54[0x148 - 0x54];
-    psjsname n148;
-    psjsname n14C;
-    psjsname n150;
-    psjsname n154;
-    psjsname n158;
-    psjsname n15C;
-    psjsname n160;
-    psjsname n164;
-};
 
 struct Widget_16744 : public paf::PhWidget {
     void GetTex(RcPtr_16744 *out, s32 id) { vfuncAC((paf::SurfaceRCPtr<paf::Surface> *)out, id); }
@@ -72,7 +56,7 @@ struct Widget_16744 : public paf::PhWidget {
 /* DOM node of a widget: attributes common to all widget types (base class of the per-type nodes; name guessed) */
 struct DomNode_14F44 : public PSJSObject {
     void *dom1C;
-    Ctx_16744 *ctx20;
+    PafViewJs *ctx20;
     PSJSValue v24;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
     void SetAttr1(const psjsname &name, const PSJSValue &val);
@@ -90,7 +74,7 @@ struct Node_16744 : public DomNode_14F44 {
 };
 
 extern "C" {
-PSJSValue func_000097F8(Ctx_16744 *, void *);
+PSJSValue func_000097F8(PafViewJs *, void *);
 u8 *PAF_Resource_DOMGetNodeData(void *);
 void func_00034880(void *, u8 *, void **);
 }
@@ -98,8 +82,8 @@ void func_00034880(void *, u8 *, void **);
 
 #if FW_VERSION < 200
 s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
-    Ctx_16744 *ctx = ctx20;
-    if (name == ctx->n148) {
+    PafViewJs *ctx = ctx20;
+    if (name == ctx->nameTexture) {
         if (out != 0) {
             if (v44.impl == 0 || ((ValImpl_16744 *)v44.impl)->type == 0) {
                 DispatchLock_16744 lock;
@@ -112,7 +96,7 @@ s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
                         u8 *data = ((u8 *(*)(void *))PAF_Resource_DOMGetNodeData)(dom1C);
                         void *found;
                         if (data != 0) {
-                            ((void (*)(void *, u8 *, void **))func_00034880)(ctx20->res50, data + 0x40, &found);
+                            ((void (*)(void *, u8 *, void **))func_00034880)(ctx20->resource, data + 0x40, &found);
                         }
                         if (found != 0) {
                             *out = func_000097F8(ctx20, found);
@@ -128,25 +112,25 @@ s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
         }
         return 1;
     }
-    if (name == ctx->n14C) {
+    if (name == ctx->nameOnPush) {
         if (out != 0) *out = callbacks[0];
         return 1;
-    } else if (name == ctx->n150) {
+    } else if (name == ctx->nameOnFocusIn) {
         if (out != 0) *out = callbacks[1];
         return 1;
-    } else if (name == ctx->n154) {
+    } else if (name == ctx->nameOnFocusOut) {
         if (out != 0) *out = callbacks[2];
         return 1;
-    } else if (name == ctx->n158) {
+    } else if (name == ctx->nameOnFocusLeft) {
         if (out != 0) *out = callbacks[3];
         return 1;
-    } else if (name == ctx->n15C) {
+    } else if (name == ctx->nameOnFocusRight) {
         if (out != 0) *out = callbacks[4];
         return 1;
-    } else if (name == ctx->n160) {
+    } else if (name == ctx->nameOnFocusUp) {
         if (out != 0) *out = callbacks[5];
         return 1;
-    } else if (name == ctx->n164) {
+    } else if (name == ctx->nameOnFocusDown) {
         if (out != 0) *out = callbacks[6];
         return 1;
     }
@@ -177,8 +161,8 @@ inline void Node_16744::BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidge
 }
 
 void Node_16744::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    Ctx_16744 *ctx = this->ctx20;
-    if (name == ctx->n148) {
+    PafViewJs *ctx = this->ctx20;
+    if (name == ctx->nameTexture) {
         DispatchLock_16744 lock;
         Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
         if (w != 0) {
@@ -197,19 +181,19 @@ void Node_16744::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 this->v44 = PSJSValueImpl::NewFromPool(*this->context);
             }
         }
-    } else if (name == ctx->n14C) {
+    } else if (name == ctx->nameOnPush) {
         this->BindCallback(0, 0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00017270, val);
-    } else if (name == ctx->n150) {
+    } else if (name == ctx->nameOnFocusIn) {
         this->BindCallback(1, 0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000172BC, val);
-    } else if (name == ctx->n154) {
+    } else if (name == ctx->nameOnFocusOut) {
         this->BindCallback(2, 0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000172EC, val);
-    } else if (name == ctx->n158) {
+    } else if (name == ctx->nameOnFocusLeft) {
         this->BindCallback(3, 0x20005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001731C, val);
-    } else if (name == ctx->n15C) {
+    } else if (name == ctx->nameOnFocusRight) {
         this->BindCallback(4, 0x20006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001734C, val);
-    } else if (name == ctx->n160) {
+    } else if (name == ctx->nameOnFocusUp) {
         this->BindCallback(5, 0x20003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0001737C, val);
-    } else if (name == ctx->n164) {
+    } else if (name == ctx->nameOnFocusDown) {
         this->BindCallback(6, 0x20004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000173AC, val);
     } else {
         DomNode_14F44::SetAttr1(name, val);
@@ -230,8 +214,8 @@ inline void Node_16744::ResetCallback(s32 i, s32 id) {
 }
 
 void Node_16744::DelAttr1(const psjsname &name) {
-    Ctx_16744 *ctx = this->ctx20;
-    if (name == ctx->n148) {
+    PafViewJs *ctx = this->ctx20;
+    if (name == ctx->nameTexture) {
         DispatchLock_16744 lock;
         Widget_16744 *w = *(Widget_16744 **)func_0003F340(this->dom1C);
         if (w != 0) {
@@ -241,19 +225,19 @@ void Node_16744::DelAttr1(const psjsname &name) {
             }
             this->v44 = PSJSValueImpl::NewFromPool(*this->context);
         }
-    } else if (name == ctx->n14C) {
+    } else if (name == ctx->nameOnPush) {
         this->ResetCallback(0, 0x80001);
-    } else if (name == ctx->n150) {
+    } else if (name == ctx->nameOnFocusIn) {
         this->ResetCallback(1, 0x20001);
-    } else if (name == ctx->n154) {
+    } else if (name == ctx->nameOnFocusOut) {
         this->ResetCallback(2, 0x20002);
-    } else if (name == ctx->n158) {
+    } else if (name == ctx->nameOnFocusLeft) {
         this->ResetCallback(3, 0x20005);
-    } else if (name == ctx->n15C) {
+    } else if (name == ctx->nameOnFocusRight) {
         this->ResetCallback(4, 0x20006);
-    } else if (name == ctx->n160) {
+    } else if (name == ctx->nameOnFocusUp) {
         this->ResetCallback(5, 0x20003);
-    } else if (name == ctx->n164) {
+    } else if (name == ctx->nameOnFocusDown) {
         this->ResetCallback(6, 0x20004);
     } else {
         DomNode_14F44::DelAttr1(name);
@@ -816,20 +800,20 @@ struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageA
 #if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
-    s32 o;
+    Class_0016F6B8 *o;
     if (impl != 0 && impl->type == 9) {
-        o = (s32) impl->obj;
+        o = (Class_0016F6B8 *) impl->obj;
     } else {
         o = 0;
     }
     {
 #if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 k = *(s32 *) (o + 0x1C);
+        s32 k = o->unk1C;
         LkPageActivate lock(t0);
 #else
         PSJSWidgetLock lock;
-        s32 k = *(s32 *) (o + 0x1C);
+        s32 k = o->unk1C;
 #endif
         s32 *r = (s32 *) func_0003F340(k);
         paf::PhWidget *w = (paf::PhWidget *) *r;

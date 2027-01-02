@@ -175,16 +175,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002128C);
 
 #if FW_VERSION < 201
 void func_00005AA8(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
+    s32 last;
+    s32 count = arg0->unk08;
+    last = arg0->unk04 - 1;
+    arg0->unk04 = last;
+    if (last >= (count - 0x14)) {
 
     } else {
-        func_00005AEC((struct M67A *) arg0, temp_v1 - 0xA);
+        func_00005AEC((struct M67A *) arg0, count - 0xA);
     }
 }
 
@@ -259,32 +257,32 @@ Class_00020CB8::~Class_00020CB8() {
 
 #if FW_VERSION == 100
 void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 panel;
+    s32 loader;
 
     ((Class_000227B8 *) arg0)->Reset(arg1, arg2);
-    temp_v0 = (s32) new Class_00021DA8(arg1);
-    arg0->unk58 = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = (s32) new Class_00022560(arg1);
-        arg0->unk50 = temp_v0_2;
+    panel = (s32) new Class_00021DA8(arg1);
+    arg0->unk58 = panel;
+    if (panel != 0) {
+        loader = (s32) new Class_00022560(arg1);
+        arg0->unk50 = loader;
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 obj;
+    s32 obj2;
 
     func_000102C4((SuJobCtx *) arg0, arg1, arg2);
-    temp_v0 = ((s32) operator new((unsigned int) (0x34)));
-    func_00003D14(temp_v0, arg1);
-    arg0->unk58 = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000F44C(temp_v0_2, arg1);
-        arg0->unk50 = temp_v0_2;
+    obj = ((s32) operator new((unsigned int) (0x34)));
+    func_00003D14(obj, arg1);
+    arg0->unk58 = obj;
+    if (obj != 0) {
+        obj2 = ((s32) operator new((unsigned int) (0x20)));
+        func_0000F44C(obj2, arg1);
+        arg0->unk50 = obj2;
     }
 }
 #endif
@@ -577,17 +575,15 @@ extern const char D_00021958[];
 
 #if FW_VERSION < 150
 void func_00006048(SuListPage *arg0) {
-    s32 temp_v0;
-    SuHost *temp_a0;
-
-    temp_a0 = arg0->ctx->host;
+    s32 page;
+    SuHost *host2 = arg0->ctx->host;
 #if FW_VERSION == 103
-    temp_v0 = (s32) temp_a0->GetView24()->PageRoot(D_00021958);
+    page = (s32) host2->GetView24()->PageRoot(D_00021958);
 #else
-    temp_v0 = (s32) temp_a0->GetView24()->PageRoot("page_listdata");
+    page = (s32) host2->GetView24()->PageRoot("page_listdata");
 #endif
-    if (temp_v0 != 0) {
-        func_000060B4((paf::PhWidget *)temp_v0, 0, 0, arg0);
+    if (page != 0) {
+        func_000060B4((paf::PhWidget *)page, 0, 0, arg0);
     }
 }
 #endif

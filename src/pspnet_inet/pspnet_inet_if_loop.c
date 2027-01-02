@@ -109,7 +109,7 @@ s32 loioctl(struct ifnet *ifp, u32 cmd, void *data) {
             error = 106; /* EAFNOSUPPORT */
             break;
         }
-        switch (((struct sockaddr *)((u8 *)data + 0x10))->sa_family) {
+        switch (((struct ifreq *)data)->ifr_addr.sa_family) {
         case AF_INET:
             break;
         default:
@@ -272,9 +272,9 @@ void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, 
     ah->ar_hln = ifp->if_data.ifi_addrlen;
     ah->ar_pln = sizeof(struct in_addr);
     ah->ar_op = htons(1);
-    func_0002C9B8(enaddr, (u8 *)(ah + 1), ah->ar_hln);
-    func_0002C9B8(sip, (u8 *)(ah + 1) + ah->ar_hln, ah->ar_pln);
-    func_0002C9B8(tip, (u8 *)(ah + 1) + 2 * ah->ar_hln + ah->ar_pln, ah->ar_pln);
+    func_0002C9B8(enaddr, ar_sha(ah), ah->ar_hln);
+    func_0002C9B8(sip, ar_spa(ah), ah->ar_pln);
+    func_0002C9B8(tip, ar_tpa(ah), ah->ar_pln);
     sa.sa_family = 0x1C;
     sa.sa_len = 2;
     m->m_flags |= 0x100;
@@ -416,10 +416,6 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_if_loop", func_0000FDC0);
 #endif
 
 #if FW_VERSION < 201
-#define ar_sha(ap) (((u8 *)((ap) + 1)) + 0)
-#define ar_spa(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln)
-#define ar_tha(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln + (ap)->ar_pln)
-#define ar_tpa(ap) (((u8 *)((ap) + 1)) + 2 * (ap)->ar_hln + (ap)->ar_pln)
 
 #define RTF_REJECT 0x8
 extern s32 D_0002E544;
@@ -631,11 +627,11 @@ void func_00010528(struct mbuf *m) {
             goto iout;
         if (D_0002EB8C)
             goto wake;
-        tha = (u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln;
+        tha = ar_tha(ah);
         if (func_0002C978(tha, LLADDR(ifp->if_sadl), ifp->if_sadl->sdl_alen))
             goto iout;
-        func_0002C9B8((u8 *)(ah + 1) + ah->ar_hln, D_0002EBAC, sizeof(struct in_addr));
-        func_0002C9B8((u8 *)(ah + 1) + 2 * ah->ar_hln + ah->ar_pln, D_0002EBA8, sizeof(struct in_addr));
+        func_0002C9B8(ar_spa(ah), D_0002EBAC, sizeof(struct in_addr));
+        func_0002C9B8(ar_tpa(ah), D_0002EBA8, sizeof(struct in_addr));
         D_0002EB8C = 1;
     wake:
         _sce_pspnet_wakeup(D_0002EBA8);
@@ -721,8 +717,8 @@ void func_000107F8(struct ifnet *ifp) {
     ah->ar_hln = ifp->if_data.ifi_addrlen;
     ah->ar_pln = sizeof(struct in_addr);
     ah->ar_op = htons(3);
-    func_0002C9B8(LLADDR(ifp->if_sadl), (u8 *)(ah + 1), ah->ar_hln);
-    func_0002C9B8(LLADDR(ifp->if_sadl), (u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln, ah->ar_hln);
+    func_0002C9B8(LLADDR(ifp->if_sadl), ar_sha(ah), ah->ar_hln);
+    func_0002C9B8(LLADDR(ifp->if_sadl), ar_tha(ah), ah->ar_hln);
     sa.sa_family = 0x1C;
     sa.sa_len = 2;
     m->m_flags |= 0x100;
@@ -820,9 +816,9 @@ void in_purgeaddr(struct in_ifaddr *ia, struct ifnet *ifp);
 
 #if FW_VERSION <= 152
 s32 in_control(struct socket *so, s32 cmd, void *data, struct ifnet *ifp) {
-    struct ifreq *ifr = (struct ifreq *)data;
+    struct ifreq *ifr = (struct ifreq *)data; /* CAST-EXCEPTION: NetBSD 1.6 in.c */
     struct in_ifaddr *ia = (struct in_ifaddr *)0;
-    struct in_aliasreq *ifra = (struct in_aliasreq *)data;
+    struct in_aliasreq *ifra = (struct in_aliasreq *)data; /* CAST-EXCEPTION: NetBSD 1.6 in.c */
     struct sockaddr_in oldaddr;
     s32 error, hostIsNew, maskIsNew;
 
@@ -1606,7 +1602,7 @@ void in_delmulti(struct in_multi *inm) {
     s32 s = _sce_pspnet_spllock();
 
     if (--inm->inm_refcount == 0) {
-        func_0001AA20(inm);
+        igmp_leavegroup(inm);
         LIST_REMOVE(inm, inm_list);
         if (--inm->inm_ia->ia_ifa.ifa_refcnt == 0)
             _sce_pspnet_ifafree(&inm->inm_ia->ia_ifa);

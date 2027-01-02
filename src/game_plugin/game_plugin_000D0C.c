@@ -742,7 +742,7 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
                     D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
 #if FW_VERSION >= 150
                     D_00011674_v100->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (e->id << 16) | 1);
-                    if (((vsh::ContentInfo *) D_00011678)->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
+                    if (D_00011678->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
                         D_00011674_v100->InfoEnter(0.0f, 0.0f);
                     }
 #endif
@@ -757,7 +757,7 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
                     D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
 #if FW_VERSION >= 150
                     D_00011674_v100->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (e->id << 16) | 1);
-                    if (((vsh::ContentInfo *) D_00011678)->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
+                    if (D_00011678->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
                         D_00011674_v100->InfoEnter(0.0f, 0.0f);
                     }
 #endif
@@ -779,7 +779,7 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
             D_00011674_v100->SetTexture(shadow, (e->id << 16) | 0xE);
             D_00011674_v100->SetTexture(focus, (e->id << 16) | 7);
 #if FW_VERSION >= 150
-            if (((vsh::ContentInfo *) D_00011678)->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
+            if (D_00011678->unk2C == 2 && D_00011674_v100->GetFocus() == e->id) {
                 D_00011674_v100->InfoEnter(0.0f, 0.0f);
             }
 #endif
@@ -1106,66 +1106,66 @@ void func_00001D9C(s32 canceled, GameListEntry *e, s32 a2, s32 err)
                 }
                 paf::SurfaceRCPtr<paf::Surface> &tex0 = e->jobB.tex0;
                 if (tex0.ptr != 0) {
-                    sceVshCommonGui_566AA22F(D_00011678, tex0, 0);
+                    D_00011678->SetTexture(tex0, 0);
                     tex0 = 0;
                 } else {
-                    sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+                    D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
                 }
                 paf::SurfaceRCPtr<paf::Surface> &tex1 = e->jobB.tex1;
                 if (tex1.ptr != 0) {
-                    sceVshCommonGui_566AA22F(D_00011678, tex1, 1);
+                    D_00011678->SetTexture(tex1, 1);
                     tex1 = 0;
                 } else {
-                    sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+                    D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
                 }
                 v = e->jobB.unk0C;
                 if (v == 3) {
                     paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                     if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                        sceVshCommonGui_C4D809CB(D_00011678, icon0, 0);
+                        D_00011678->SetMovie(icon0, 0);
                     } else {
-                        sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                        D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     }
                     paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                     if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                        sceVshCommonGui_72C75A14(D_00011678, icon1);
+                        D_00011678->SetMusic(icon1);
                     } else {
-                        sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                        D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                     }
                 } else if (v == 1) {
                     paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                     if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                        sceVshCommonGui_C4D809CB(D_00011678, icon0, 1);
+                        D_00011678->SetMovie(icon0, 1);
                     } else {
-                        sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                        D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     }
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 } else if (v == 2) {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                     if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                        sceVshCommonGui_72C75A14(D_00011678, icon1);
+                        D_00011678->SetMusic(icon1);
                     } else {
-                        sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                        D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                     }
                 } else {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 }
                 e->jobB.icon0 = 0;
                 e->jobB.icon1 = 0;
             } else {
                 e->jobB.tex0 = 0;
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
                 e->jobB.tex1 = 0;
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
                 e->jobB.icon0 = 0;
-                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 1);
+                D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 1);
                 e->jobB.icon1 = 0;
-                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
             }
             if (D_0001153C != 0) {
-                sceVshCommonGui_1BCCB74A(D_00011678, 200.0f, 0.0f);
+                D_00011678->Show(200.0f, 0.0f);
             }
         } else {
             e->jobB.state = 4;
@@ -1194,66 +1194,66 @@ void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
                 }
                 paf::SurfaceRCPtr<paf::Surface> &tex0 = e->jobB.tex0;
                 if (tex0.ptr != 0) {
-                    sceVshCommonGui_566AA22F(D_00011678, tex0, 0);
+                    D_00011678->SetTexture(tex0, 0);
                     tex0 = 0;
                 } else {
-                    sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+                    D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
                 }
                 paf::SurfaceRCPtr<paf::Surface> &tex1 = e->jobB.tex1;
                 if (tex1.ptr != 0) {
-                    sceVshCommonGui_566AA22F(D_00011678, tex1, 1);
+                    D_00011678->SetTexture(tex1, 1);
                     tex1 = 0;
                 } else {
-                    sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+                    D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
                 }
                 v = e->jobB.unk0C;
                 if (v == 3) {
                     paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                     if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                        sceVshCommonGui_C4D809CB(D_00011678, icon0, 0);
+                        D_00011678->SetMovie(icon0, 0);
                     } else {
-                        sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                        D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     }
                     paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                     if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                        sceVshCommonGui_72C75A14(D_00011678, icon1);
+                        D_00011678->SetMusic(icon1);
                     } else {
-                        sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                        D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                     }
                 } else if (v == 1) {
                     paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                     if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                        sceVshCommonGui_C4D809CB(D_00011678, icon0, 1);
+                        D_00011678->SetMovie(icon0, 1);
                     } else {
-                        sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                        D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     }
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 } else if (v == 2) {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                     paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                     if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                        sceVshCommonGui_72C75A14(D_00011678, icon1);
+                        D_00011678->SetMusic(icon1);
                     } else {
-                        sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                        D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                     }
                 } else {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 }
                 e->jobB.icon0 = 0;
                 e->jobB.icon1 = 0;
             } else {
                 e->jobB.tex0 = 0;
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
                 e->jobB.tex1 = 0;
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
                 e->jobB.icon0 = 0;
-                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 1);
+                D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 1);
                 e->jobB.icon1 = 0;
-                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
             }
             if (D_0001153C != 0) {
-                sceVshCommonGui_1BCCB74A(D_00011678, 200.0f, 0.0f);
+                D_00011678->Show(200.0f, 0.0f);
             }
         } else {
             e->jobB.state = 4;
@@ -1369,26 +1369,16 @@ void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 
 void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s0;
-
     if (D_0001167C == 0) {
         w->KillTimerCB(1);
 #if FW_VERSION >= 150
         if (D_00011678 != 0) {
-            sceVshCommonGui_4016357A(D_00011678, 0.0f, 0.0f);
-            temp_s0 = D_00011678;
-            if (temp_s0 != 0) {
-                sceVshCommonGui_57F57F40(temp_s0);
-                operator delete((void *) temp_s0);
-            }
+            D_00011678->Hide(0.0f, 0.0f);
+            delete D_00011678;
             D_00011678 = 0;
         }
 #else
-        temp_s0 = D_00011678;
-        if (temp_s0 != 0) {
-            sceVshCommonGui_57F57F40(temp_s0);
-            operator delete((void *) temp_s0);
-        }
+        delete D_00011678;
         D_00011678 = 0;
 #endif
         vsh::ShowButtonNavigation_Enter(false);
@@ -1405,26 +1395,16 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 
 void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
-    s32 gui;
-
     if (D_0001167C == 0) {
         w->KillTimerCB(1);
 #if FW_VERSION >= 150
         if (D_00011678 != 0) {
-            sceVshCommonGui_4016357A(D_00011678, 0.0f, 0.0f);
-            gui = D_00011678;
-            if (gui != 0) {
-                sceVshCommonGui_57F57F40(gui);
-                operator delete((void *) gui);
-            }
+            D_00011678->Hide(0.0f, 0.0f);
+            delete D_00011678;
             D_00011678 = 0;
         }
 #else
-        gui = D_00011678;
-        if (gui != 0) {
-            sceVshCommonGui_57F57F40(gui);
-            operator delete((void *) gui);
-        }
+        delete D_00011678;
         D_00011678 = 0;
 #endif
         D_000115B0.Reset();
@@ -1761,66 +1741,66 @@ void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
         if (err == 0 && (v = e->type, v == 1 || v == 2)) {
             paf::SurfaceRCPtr<paf::Surface> &tex0 = e->jobB.tex0;
             if (tex0.ptr != 0) {
-                sceVshCommonGui_566AA22F(D_00011678, tex0, 0);
+                D_00011678->SetTexture(tex0, 0);
                 tex0 = 0;
             } else {
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
             }
             paf::SurfaceRCPtr<paf::Surface> &tex1 = e->jobB.tex1;
             if (tex1.ptr != 0) {
-                sceVshCommonGui_566AA22F(D_00011678, tex1, 1);
+                D_00011678->SetTexture(tex1, 1);
                 tex1 = 0;
             } else {
-                sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+                D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
             }
             v = e->jobB.unk0C;
             if (v == 3) {
                 paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                 if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                    sceVshCommonGui_C4D809CB(D_00011678, icon0, 0);
+                    D_00011678->SetMovie(icon0, 0);
                 } else {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                 }
                 paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                 if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                    sceVshCommonGui_72C75A14(D_00011678, icon1);
+                    D_00011678->SetMusic(icon1);
                 } else {
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 }
             } else if (v == 1) {
                 paf::MiconRCPtr<Mp_00000A78> &icon0 = e->jobB.icon0;
                 if (icon0.ptr != 0 && icon0.ptr->buf != 0) {
-                    sceVshCommonGui_C4D809CB(D_00011678, icon0, 1);
+                    D_00011678->SetMovie(icon0, 1);
                 } else {
-                    sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                    D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                 }
-                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
             } else if (v == 2) {
-                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
                 paf::MiconRCPtr<Mp_00000AA8> &icon1 = e->jobB.icon1;
                 if (icon1.ptr != 0 && icon1.ptr->buf != 0) {
-                    sceVshCommonGui_72C75A14(D_00011678, icon1);
+                    D_00011678->SetMusic(icon1);
                 } else {
-                    sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                    D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
                 }
             } else {
-                sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 0);
-                sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+                D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 0);
+                D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
             }
             e->jobB.icon0 = 0;
             e->jobB.icon1 = 0;
         } else {
             e->jobB.tex0 = 0;
-            sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 0);
+            D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 0);
             e->jobB.tex1 = 0;
-            sceVshCommonGui_566AA22F(D_00011678, paf::SurfaceRCPtr<paf::Surface>(0), 1);
+            D_00011678->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
             e->jobB.icon0 = 0;
-            sceVshCommonGui_C4D809CB(D_00011678, paf::MiconRCPtr<Mp_00000A78>(0), 1);
+            D_00011678->SetMovie(paf::MiconRCPtr<Mp_00000A78>(0), 1);
             e->jobB.icon1 = 0;
-            sceVshCommonGui_72C75A14(D_00011678, paf::MiconRCPtr<Mp_00000AA8>(0));
+            D_00011678->SetMusic(paf::MiconRCPtr<Mp_00000AA8>(0));
         }
         if (D_0001153C != 0) {
-            sceVshCommonGui_1BCCB74A(D_00011678, 200.0f, 0.0f);
+            D_00011678->Show(200.0f, 0.0f);
         }
     } else {
         e->jobB.state = 4;
@@ -1877,19 +1857,11 @@ void func_000026F0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 
 void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    s32 temp_s0;
-
     if (D_0001167C != 0) {
 
     } else {
         w->KillTimerCB(1);
-        temp_s0 = D_00011678;
-        if (temp_s0 == 0) {
-
-        } else {
-            sceVshCommonGui_57F57F40(temp_s0);
-            operator delete((void *) (temp_s0));
-        }
+        delete D_00011678;
         D_00011678 = 0;
         vsh::ShowButtonNavigation_Enter((bool) 0);
         vsh::ShowButtonNavigation_Back((bool) 0);
@@ -1900,15 +1872,9 @@ void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 
 void func_00002918(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
-    s32 gui;
-
     if (D_0001167C == 0) {
         w->KillTimerCB(1);
-        gui = D_00011678;
-        if (gui != 0) {
-            sceVshCommonGui_57F57F40(gui);
-            operator delete((void *) gui);
-        }
+        delete D_00011678;
         D_00011678 = 0;
         D_000115B0.Reset();
         vsh::ShowButtonNavigation_Enter(false);

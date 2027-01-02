@@ -134,23 +134,11 @@ extern "C" s32 func_000178C0(s32 arg0, VObj175EC_A *arg1, void *arg2) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION < 201
-struct TrackCacheEntry175A0 {
-#if FW_VERSION == 100
-    u8 pad00[0x2C];
-#else
-    u8 pad00[0x1C];
-#endif
-    s32 trackIdx;
-    s32 unk30;
-    s32 unk34;
-    u32 flags;
-};
-
 extern "C" s32 func_00017984(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp;
     if (__builtin_expect(func_00016CEC(arg0, arg1) == 0, 0)) {
         sp = arg1;
-        ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &sp))->trackIdx = arg2;
+        ((MediaDb *) arg0)->infos.FindOrInsert(&sp)->trackIdx = arg2;
     }
     return 0;
 }
@@ -163,11 +151,11 @@ extern "C" s32 func_000179E4(s32 arg0, s32 arg1) {
     s32 r = -1;
     if (__builtin_expect(func_00016CEC(arg0, arg1) == 0, 1)) {
         k0 = arg1;
-        if (((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &k0))->trackIdx < 0) {
+        if (((MediaDb *) arg0)->infos.FindOrInsert(&k0)->trackIdx < 0) {
             func_00017984(arg0, arg1, func_000176EC(arg0, (void *)arg1));
         }
         k1 = arg1;
-        r = ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &k1))->trackIdx;
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k1)->trackIdx;
     }
     return r;
 }
@@ -177,7 +165,7 @@ extern "C" s32 func_00017A80(s32 arg0, s32 arg1, s32 arg2) {
     s32 t = func_00016CEC(arg0, arg1);
     if (__builtin_expect(t == 0, 0)) {
         sp = arg1;
-        ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &sp))->unk30 = arg2;
+        ((MediaDb *) arg0)->infos.FindOrInsert(&sp)->unk30 = arg2;
     }
     return t;
 }
@@ -187,7 +175,7 @@ extern "C" s32 func_00017AEC(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (func_00016CEC(arg0, arg1) == 0) {
         sp = arg1;
-        r = ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &sp))->unk30;
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&sp)->unk30;
     }
     return r;
 }
@@ -196,7 +184,7 @@ extern "C" s32 func_00017B44(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp = arg1;
     s32 r = 0x80070057;
     if (func_000172D0(arg0, arg1) != 0) {
-        ((TrackCacheEntry175A0 *)func_000183F0(arg0 + 0xC, &sp))->unk34 = arg2;
+        ((MediaDb *) arg0)->infos.FindOrInsert(&sp)->result = arg2;
         r = 0;
     }
     return r;
@@ -217,7 +205,7 @@ s32 func_00017BA8(s32 arg0, s32 arg1) {
 extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2) {
     s32 r;
     if (__builtin_expect(arg1 != 0, 1) && func_000172D0((u8 *)arg0, arg1) != 0) {
-        ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &arg1))->flags |= arg2;
+        ((MediaDb *) arg0)->infos.FindOrInsert(&arg1)->flags |= arg2;
         r = 0;
     } else {
         r = 0x80040A05;
@@ -228,7 +216,7 @@ extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2) {
 extern "C" s32 func_00017C30(s32 arg0, s32 arg1, s32 arg2) {
     s32 r;
     if (__builtin_expect(arg1 != 0, 1) && func_000172D0((u8 *)arg0, arg1) != 0) {
-        ((TrackCacheEntry175A0 *)func_000183F0((u8 *)arg0 + 0xC, &arg1))->flags &= ~arg2;
+        ((MediaDb *) arg0)->infos.FindOrInsert(&arg1)->flags &= ~arg2;
         r = 0;
     } else {
         r = 0x80040A05;
@@ -238,14 +226,12 @@ extern "C" s32 func_00017C30(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00018C4C(u8 *list, s32 *item);
-
 /* whether item is known to the database and has state bit 0 set; always false without the mask */
 extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
     if (item == 0 || func_000172D0(db, item) == 0) {
         return 0;
     }
-    s32 state = *(s32 *) (func_00018C4C(db + 0xC, &item) + 0x28);
+    s32 state = ((MediaDb *) db)->infos.FindOrInsert(&item)->flags;
     if (mask != 0 && (state & 1)) {
         return 1;
     }
@@ -254,14 +240,12 @@ extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00019E6C(u8 *list, s32 *item);
-
 /* whether item is known to the database and has state bits set */
 extern "C" u32 func_00019894(u8 *db, s32 item) {
     if (item == 0 || func_000172D0(db, item) == 0) {
         return 0;
     }
-    return *(s32 *) (func_00019E6C(db + 0xC, &item) + 0x28) != 0;
+    return ((MediaDb *) db)->infos.FindOrInsert(&item)->flags != 0;
 }
 #endif
 
@@ -271,7 +255,7 @@ extern "C" u32 func_00019894(u8 *db, s32 item) {
 extern "C" u32 func_00017CA0(u8 *arg0, s32 arg1) {
     s32 k = arg1;
     if (arg1 == 0 && func_000172D0(arg0, arg1) != 0) return 0;
-    return *(s32 *)(func_000183F0(arg0 + 0xC, &k) + 0x38) != 0;
+    return ((MediaDb *) arg0)->infos.FindOrInsert(&k)->flags != 0;
 }
 
 void func_00017CF0(s32 arg0, s32 arg1) {
@@ -668,32 +652,17 @@ void func_00018290(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-struct VMapVal18C4C {
-    u8 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    paf::SurfaceRCPtr<paf::Surface> surf14;
-    paf::SurfaceRCPtr<paf::Surface> surf18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
-        f1C = -1;
-        f20 = 0;
-        f24 = 0;
-        f28 = 0;
-    }
-    inline ~VMapVal18C4C() {
-        surf14 = (paf::Surface *) 0;
-        surf18 = (paf::Surface *) 0;
-    }
-};
+#include "music_plugin_mediacache.h"
+
 struct VMapPair {
     s32 key;
-    VMapVal18C4C val;
+    MediaCacheEntry val;
+};
+struct VMapNode {
+    VMapNode *parent;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
 };
 struct VMapIterDef {
     VMapNode *node;
@@ -702,7 +671,7 @@ struct VMapIterDef {
     inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
 };
 
-u8 *VMap::FindOrInsert(s32 *key) {
+MediaCacheEntry *VMap::FindOrInsert(s32 *key) {
     VMapIterDef it;
     ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
     VMapIter end(0);
@@ -710,9 +679,9 @@ u8 *VMap::FindOrInsert(s32 *key) {
         VMapPair kv;
         kv.key = *key;
         VMapInsertResult res = this->Insert(kv);
-        return (u8 *) res.it.node + 0x10;
+        return (MediaCacheEntry *) &res.it.node->kv.val;
     }
-    return (u8 *) it.node + 0x10;
+    return (MediaCacheEntry *) &it.node->kv.val;
 }
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
@@ -1268,6 +1237,12 @@ struct VMapPair {
     s32 key;
     VMapVal183F0 val;
 };
+struct VMapNode {
+    VMapNode *parent;
+    VMapNode *left;
+    VMapNode *right;
+    VMapPair kv;
+};
 struct VMapIterDef {
     VMapNode *node;
     inline VMapIterDef() {}
@@ -1275,7 +1250,7 @@ struct VMapIterDef {
     inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
 };
 
-u8 *VMap::FindOrInsert(s32 *key) {
+MediaCacheEntry *VMap::FindOrInsert(s32 *key) {
     VMapIterDef it;
     ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
     VMapIter end(0);
@@ -1283,9 +1258,9 @@ u8 *VMap::FindOrInsert(s32 *key) {
         VMapPair kv;
         kv.key = *key;
         VMapInsertResult res = this->Insert(kv);
-        return (u8 *) res.it.node + 0x10;
+        return (MediaCacheEntry *) &res.it.node->kv.val;
     }
-    return (u8 *) it.node + 0x10;
+    return (MediaCacheEntry *) &it.node->kv.val;
 }
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {

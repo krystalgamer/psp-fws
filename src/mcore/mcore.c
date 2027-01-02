@@ -1471,9 +1471,9 @@ s32 func_0001768C(void **arg0) {
                 *arg0 = NULL;
             } else {
                 func_00002900(temp_s0->unk4);
-                func_000175C0((u8 *)temp_s0 + 8);
-                func_000175C0((u8 *)temp_s0 + 0xC);
-                func_000173D8((u8 *)temp_s0 + 0x10);
+                func_000175C0(&temp_s0->unk8);
+                func_000175C0(&temp_s0->unkC);
+                func_000173D8(&temp_s0->unk10);
                 func_0000274C((s32) temp_s0);
                 *arg0 = NULL;
             }

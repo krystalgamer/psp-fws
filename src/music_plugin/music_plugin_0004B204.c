@@ -73,19 +73,19 @@ extern "C" s32 func_0004B128(u32 arg0, u32 arg1) {
     return 0;
 }
 
+/* unlike func_0004B0AC it returns 0 after storing the bit for 4, too */
 extern "C" s32 func_0004B18C(u32 arg0, u32 arg1, u8 *out) {
     u8 v = arg0;
-    s32 res = 1;
-    register s32 r __asm__("$5") = func_0004B098(arg1 & 0xFFFF);
+    s32 r = func_0004B098(arg1 & 0xFFFF);
     if ((u8)(r - 2) < 2) {
         *out = 0;
-    } else {
-        res = 0;
-        if (r == 4) {
-            *out = (v >> 4) & 1;
-        }
+        return 1;
     }
-    return res;
+    if (r == 4) {
+        *out = (v >> 4) & 1;
+        return 0;
+    }
+    return 0;
 }
 #endif
 

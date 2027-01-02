@@ -158,6 +158,12 @@ typedef struct {
     u8 id[0x14];
 } UmdInquiryId;
 
+/* answer to the INQUIRY command */
+typedef struct {
+    u8 unk00[0x24];
+    UmdInquiryId id;            /* 0x24 */
+} UmdInquiry;
+
 /* two words handled as one 64-bit value (passed in a register pair, loaded with one double-word move) */
 typedef union {
     u64 v;

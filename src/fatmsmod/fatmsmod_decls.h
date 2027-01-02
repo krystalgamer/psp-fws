@@ -78,7 +78,9 @@ typedef struct {
     s8 attr; /* 0x120 */
     char shortName[13]; /* 0x121 */
 #if FW_VERSION >= 150
-    char longName[0x40E]; /* 0x12E */
+    char longName[0x100]; /* 0x12E */
+    u16 longNameW[0x100]; /* 0x22E */
+    u8 unk42E[0x10E];
     u16 ctime; /* 0x53C */
     u16 cdate; /* 0x53E */
     u16 adate; /* 0x540 */
@@ -105,11 +107,33 @@ typedef struct {
     s32 openFlagsHi; /* 0x68, bits 16-19 of the open flags */
     SceUID fileHeap; /* 0x6C */
 #endif
-#if FW_VERSION < 150
-    u8 pad70[0x4F8];
-    PfDirInfo info; /* 0x568 */
-#endif
 } FatmsPrivate;
+
+typedef struct {
+    u16 mtime; /* 0x0 */
+    u16 pad2;
+    u16 mdate; /* 0x4 */
+    u16 pad6;
+    u32 size; /* 0x8 */
+    s8 attr; /* 0xC */
+    u8 padD[3];
+    u16 ctime; /* 0x10 */
+    u16 pad12;
+    u16 cdate; /* 0x14 */
+    u16 pad16;
+    u16 adate; /* 0x18 */
+    u16 pad1A;
+} PfStat;
+
+/* the same block of a directory (mode 2) */
+typedef struct {
+    s32 mode; /* 0x0 */
+    s32 searchState; /* 0x4, 0 = no search yet, 0x30 = searching */
+    SceUID heap; /* 0x8 */
+    char path[0x540]; /* 0xC */
+    PfStat stat; /* 0x54C */
+    PfDirInfo info; /* 0x568 */
+} FatmsDirPrivate;
 
 typedef struct {
     s32 unk0;
@@ -291,23 +315,6 @@ typedef struct {
 } PfSplitReq;
 
 /* PrFILE stat result (stub cmd 0xC), FAT DOS date/time words. */
-typedef struct {
-    u16 mtime; /* 0x0 */
-    u16 pad2;
-    u16 mdate; /* 0x4 */
-    u16 pad6;
-    u32 size; /* 0x8 */
-    s8 attr; /* 0xC */
-    u8 padD[3];
-    u16 ctime; /* 0x10 */
-    u16 pad12;
-    u16 cdate; /* 0x14 */
-    u16 pad16;
-    u16 adate; /* 0x18 */
-    u16 pad1A;
-    u8 pad1C[4];
-} PfStat;
-
 /* Volume label as returned by func_0001815C. */
 typedef struct {
     char name[11]; /* 0x0 */
@@ -779,7 +786,7 @@ s32 func_00001834(u32 attr);
 char *func_00001A18(char *s);
 s32 func_00001CD0_v151(u32 attr);
 s32 func_00001CD8(u32 attr);
-s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dirent);
+s32 func_00001DCC(FatmsDirPrivate *priv, SceIoDirent *dirent);
 s32 func_00001F98();
 #if FW_VERSION < 200
 s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *devName, s32 mode);

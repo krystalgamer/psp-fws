@@ -1033,9 +1033,9 @@ extern "C" s32 func_00023518(s32 arg0, u32 arg1, s32 arg2) {
         func_000208E8(slot->sema, -1);
         MsHeadPage *page = (MsHeadPage *) slot->buf;
         page->totalTime = ((arg1 >> 24) & 0xFF) | ((arg1 >> 8) & 0xFF00) | ((arg1 & 0xFF00) << 8) | (arg1 << 24);
-        page->tracks[0].lastPage = ((n & 0xFF) << 8) | (n >> 8);
-        page->tracks[0].unk2 = 0;
-        page->tracks[0].unk3 = cnt;
+        page->tracks[0].blocks = ((n & 0xFF) << 8) | (n >> 8);
+        page->tracks[0].first = 0;
+        page->tracks[0].last = cnt;
         func_0002088C(slot->sema);
     }
     return func_000248FC(r);

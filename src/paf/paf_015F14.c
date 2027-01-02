@@ -4,14 +4,15 @@
 /* cflags: -Os */
 #include "common.h"
 #include "paf_decls.h"
+#include "paf_viewjs.h"
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" paf::CriticalSection D_00129380;
 #endif
 
 #if FW_VERSION < 282
 #if FW_VERSION < 200
-Class_0016F610::Class_0016F610(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0x100 + PAF_P4_150);
+Class_0016F610::Class_0016F610(PafViewJs *view, int d) : Class_0016F6B8(view, d), unk28((PSJSValueImpl *)0) {
+    proto = view->planeProto;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_00015F14);
@@ -57,15 +58,9 @@ M2C_UNK *func_00015FFC(void) {
 }
 
 #if FW_VERSION < 200
-struct CtxTbl_16008 {
-    u8 pad0[0x50 + PAF_P4_150];
-    s32 res50;
-    u8 pad54[0xF4];
-    s32 sym148;
-};
 struct Obj_16008 : PSJSObject {
     s32 f1C;
-    CtxTbl_16008 *tbl20;
+    PafViewJs *tbl20;
     PSJSValue f24;
     PSJSValue f28;
 
@@ -104,8 +99,8 @@ extern "C" void func_00034880(s32, s32, s32 *);
 extern "C" PSJSValue func_000097F8(void *, s32);
 extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
 s32 Obj_16008::GetProp(const psjsname &name, PSJSValue *out) {
-    CtxTbl_16008 *t = this->tbl20;
-    if (__builtin_expect(*(const s32 *)&name == t->sym148, 1)) {
+    PafViewJs *t = this->tbl20;
+    if (__builtin_expect(name.impl == t->nameTexture.impl, 1)) {
         if (out != 0) {
             if (this->f28.impl != 0 && this->f28.impl->type != 0) {
                 *out = this->f28;
@@ -120,7 +115,7 @@ s32 Obj_16008::GetProp(const psjsname &name, PSJSValue *out) {
                     void *nd = PAF_Resource_DOMGetNodeData(this->f1C);
                     if (nd != 0) {
                         s32 id;
-                        func_00034880(this->tbl20->res50, (s32)((char *)nd + 0x40), &id);
+                        func_00034880(this->tbl20->resource, (s32)((char *)nd + 0x40), &id);
                         if (id != 0) {
                             *out = func_000097F8(this->tbl20, id);
                         }
@@ -176,12 +171,11 @@ struct Val_161B0 {
         return 0;
     }
 };
-struct SymTbl_161B0 { u8 pad00[0x148 + PAF_P4_150]; void *sym148; };
 struct Self_161B0 {
     u8 pad00[0x18];
     void *ctx18;
     void *f1C;
-    SymTbl_161B0 *tbl20;
+    PafViewJs *tbl20;
     u8 pad24[4];
     Val_161B0 val28;
 
@@ -190,7 +184,7 @@ struct Self_161B0 {
 struct W_161B0 { void **vt; };
 extern "C" void func_000153A8(Self_161B0 *, void **, Val_161B0 *);
 void Self_161B0::SetProp(void **name, Val_161B0 *val) {
-    if (__builtin_expect(*name == this->tbl20->sym148, 1)) {
+    if (__builtin_expect(*name == this->tbl20->nameTexture.impl, 1)) {
         Lock_161B0 lk;
         W_161B0 *w = *(W_161B0 **)func_0003F340(this->f1C);
         if (w != 0) {
@@ -232,7 +226,7 @@ struct Lk_16360 {
 
 struct Obj_16360 : PSJSObject {
     s32 key;
-    char *f20;
+    PafViewJs *f20;
     s32 f24;
     PSJSValue f28;
 
@@ -242,7 +236,7 @@ struct Obj_16360 : PSJSObject {
 extern "C" void func_00015538(char *, int *);
 
 void Obj_16360::DelProp(const psjsname &name) {
-    if (__builtin_expect(*(void **) &name == *(void **) (this->f20 + 0x148 + PAF_P4_150), 1)) {
+    if (__builtin_expect(name.impl == this->f20->nameTexture.impl, 1)) {
         Lk_16360 lk;
         paf::PhWidget *w = *(paf::PhWidget **) func_0003F340(this->key);
         if (w != NULL) {
@@ -262,15 +256,15 @@ INCLUDE_ASM("nonmatchings/paf_015F14", func_00016360);
 #endif
 
 #if FW_VERSION < 200
-Class_0016F5D8::Class_0016F5D8(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0x104 + PAF_P4_150);
-    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk34 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk38 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk3C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
-    unk40 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8 + PAF_P4_150));
+Class_0016F5D8::Class_0016F5D8(PafViewJs *view, int d) : Class_0016F6B8(view, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0), unk34((PSJSValueImpl *)0), unk38((PSJSValueImpl *)0), unk3C((PSJSValueImpl *)0), unk40((PSJSValueImpl *)0), unk44((PSJSValueImpl *)0) {
+    proto = view->buttonProto;
+    unk28 = PSJSValueImpl::NewFromPool(view->ctx);
+    unk2C = PSJSValueImpl::NewFromPool(view->ctx);
+    unk30 = PSJSValueImpl::NewFromPool(view->ctx);
+    unk34 = PSJSValueImpl::NewFromPool(view->ctx);
+    unk38 = PSJSValueImpl::NewFromPool(view->ctx);
+    unk3C = PSJSValueImpl::NewFromPool(view->ctx);
+    unk40 = PSJSValueImpl::NewFromPool(view->ctx);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_015F14", func_000165A4);

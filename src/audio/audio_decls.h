@@ -26,6 +26,11 @@ typedef struct {
     u32 next;
     u32 ctrl;
 } SceAudioDmaLink;
+/* the head of dmacman's DMA operation: only the running link address is used here (SceDmaOp in src/dmacman) */
+typedef struct {
+    u32 unk0[10];
+    u32 lli; /* 0x28 */
+} AudioDmaOp;
 typedef struct {
     void *buf;
     s32 curSampleCnt;
@@ -113,12 +118,12 @@ extern SceSysEventHandler g_audioEvent;
 
 void audioHwInit(void);
 s32 audioInput(s32 sampleCount, s32 freq, void *buf);
-s32 audioInputDmaCb(s32 arg0, s32 arg1);
+s32 audioInputDmaCb(AudioDmaOp *op, s32 arg1);
 s32 audioInputSetup(void);
 s32 audioOutput(SceAudioChannel *channel, s32 leftVol, s32 rightVol, void *buf);
 s32 audioOutputDmaCb(s32 unused, s32 arg1);
 s32 audioSRCOutput(s32 vol, void *buf);
-s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1);
+s32 audioSRCOutputDmaCb(AudioDmaOp *op, s32 arg1);
 s32 dmaUpdate(s32 arg);
 s32 func_00002704(s32 arg0, s32 arg1, void *arg2);
 M2C_UNK func_00002A38(s32);
@@ -151,7 +156,7 @@ s32 sceKernelDmaOpDeQueue(void *op);
 s32 sceKernelDmaOpEnQueue(void *op);
 s32 sceKernelDmaOpFree(void *op);
 s32 sceKernelDmaOpQuit(void *op);
-s32 sceKernelDmaOpSetCallback(void *op, s32 (*cb)(s32, s32), s32 arg);
+s32 sceKernelDmaOpSetCallback(void *op, s32 (*cb)(AudioDmaOp *, s32), s32 arg);
 s32 sceKernelDmaOpSetupLink(void *op, s32 ctrl, void *link);
 s32 sceKernelRegisterSysEventHandler(SceSysEventHandler *handler);
 s32 sceKernelSetEventFlag(SceUID id, u32 bits);

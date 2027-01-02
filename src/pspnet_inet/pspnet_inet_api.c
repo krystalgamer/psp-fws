@@ -2159,15 +2159,11 @@ void func_00009548(s32 arg0) {
     func_0000E448(arg0, 1);
 }
 
-void func_00009564(InetIfAddr *arg0) {
-    void *var_s0;
+void func_00009564(struct ifnet *ifp) {
+    struct ifaddr *ifa;
 
-    var_s0 = arg0->unk0C;
-    if (var_s0 != NULL) {
-        do {
-            pfctlinput(0, ((InetIfAddr *)var_s0)->unk00);
-            var_s0 = ((InetIfAddr *)var_s0)->unk10;
-        } while (var_s0 != NULL);
+    for (ifa = ifp->if_addrlist.tqh_first; ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+        pfctlinput(0 /* PRC_IFDOWN */, ifa->ifa_addr);
     }
 }
 
@@ -2187,15 +2183,11 @@ void func_000096C8(s32 arg0) {
     func_0000E4E4(arg0, 1);
 }
 
-void func_000096E4(struct Unk_func_000096E4_0 *arg0) {
-    struct Unk_func_000096E4_var_s0 *var_s0;
+void func_000096E4(struct ifnet *ifp) {
+    struct ifaddr *ifa;
 
-    var_s0 = arg0->unkC;
-    if (var_s0 != NULL) {
-        do {
-            pfctlinput(0, var_s0->unk0);
-            var_s0 = var_s0->unk10;
-        } while (var_s0 != NULL);
+    for (ifa = ifp->if_addrlist.tqh_first; ifa != NULL; ifa = ifa->ifa_list.tqe_next) {
+        pfctlinput(0 /* PRC_IFDOWN */, ifa->ifa_addr);
     }
 }
 
@@ -2212,8 +2204,8 @@ s32 func_0000975C(void) {
 }
 #endif
 
-s32 func_00009764(void *arg0, s32 *arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x10) == 0) {
+s32 func_00009764(struct socket *so, s32 *arg1) {
+    if (so->so_proto == NULL) {
         *arg1 = 1;
         return 0x5F;
     }
@@ -2494,7 +2486,7 @@ s32 func_00009B84(struct ifnet *ifp, struct mbuf *m0, struct sockaddr *dst, stru
         if (m->m_flags & M_BCAST)
             bcopy(etherbroadcastaddr, edst, sizeof(edst));
         else
-            bcopy((u8 *)(ah + 1) + ah->ar_hln + ah->ar_pln, edst, sizeof(edst));
+            bcopy(ar_tha(ah), edst, sizeof(edst));
         ah->ar_hrd = htons(ARPHRD_ETHER);
         switch (htons(ah->ar_op)) {
         case ARPOP_REVREQUEST:
@@ -2712,7 +2704,7 @@ struct radix_node *func_0000A470(void *v_arg, struct radix_node_head *head, s32 
 
 #if FW_VERSION <= 152
 struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
-    char *netmask = (char *)n_arg;
+    char *netmask = (char *)n_arg; /* CAST-EXCEPTION: NetBSD 1.6 radix.c */
     struct radix_node *x;
     char *cp, *cplim;
     s32 b = 0, mlen, j;
@@ -2761,7 +2753,7 @@ struct radix_node *func_0000A61C(void *n_arg, s32 search, s32 skip) {
     if ((saved_x = x) == 0)
         return 0;
     func_0002C94C(x, 0, max_keylen + 2 * sizeof(*x));
-    netmask = cp = (char *)(x + 2);
+    netmask = cp = (char *)(x + 2); /* BYTEOFF-EXCEPTION: NetBSD 1.6 radix.c, the mask follows the two nodes */
     func_0002C9B8(addmask_key, cp, mlen);
     x = func_0000A470(cp, mask_rnhead, &maskduplicated, x);
     if (maskduplicated) {

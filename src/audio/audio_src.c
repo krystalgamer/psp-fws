@@ -9,16 +9,16 @@
 #include "audio_decls.h"
 
 #if FW_VERSION < 201
-s32 audioSRCOutputDmaCb(s32 arg0, s32 arg1) {
+s32 audioSRCOutputDmaCb(AudioDmaOp *op, s32 arg1) {
     s32 shift;
 
     if (arg1 != 0) {
         dmaUpdate(1);
         return -1;
     }
-    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[5] < 32) ? 8 : 0;
+    shift = (op->lli + 0x80000000 - (u32)&g_audio.dmaLink[5] < 32) ? 8 : 0;
     *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[4].next + shift), 0, 29) = 0;
-    if (*(u32 *)(arg0 + 40) == 0)
+    if (op->lli == 0)
         *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[6].next, 0, 29) = 0;
     sceKernelSetEventFlag(g_audio.evFlagId[1], 1);
     return 0;

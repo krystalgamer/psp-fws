@@ -1644,10 +1644,10 @@ s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
     }
     {
         SceUID hp = heapPath;
-        *(s32 *)((u8 *)priv + 0x10) = mode;
+        priv->fileMode = mode;
         priv->unk4 = fh;
-        iob->i_private = priv;
         priv->fileHeap = heapPriv;
+        iob->i_private = priv;
 #if FW_VERSION >= 150
         free_heap(hp, path);
         return 0;
@@ -1898,11 +1898,11 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023C68);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_00001F8C(FatmsPrivate *priv, void *arg1);
+s32 func_00001F8C(FatmsDirPrivate *priv, void *arg1);
 s32 func_0000D3B8(const char *src, u8 *dst, u32 dstLen, s32 codeMode);
 
 s32 func_00001438(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *outdata, SceSize outlen, FatmsDrvArg *drv) {
-    FatmsPrivate *priv;
+    FatmsDirPrivate *priv;
     const char *pat;
     char *p;
     s32 len1, len2;
@@ -1946,11 +1946,11 @@ s32 func_00001438(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
             }
             pat = *(const char **)indata;
             len1 = strlen(pat);
-            len2 = strlen((char *)priv + 0xC);
+            len2 = strlen(priv->path);
             if (len1 + len2 > 0x500) {
                 return 0x80010016;
             }
-            p = (char *)priv + len2 + 0xC;
+            p = priv->path + len2;
             for (;;) {
                 if (*p == '/' || *p == ':') {
                     p[1] = '\0';
@@ -1958,7 +1958,7 @@ s32 func_00001438(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
                 }
                 p--;
             }
-            strcat((char *)priv + 0xC, pat);
+            strcat(priv->path, pat);
             return 0;
         case 0x02425051:
             priv = iob->i_private;
@@ -1975,10 +1975,10 @@ s32 func_00001438(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
             if (func_00001DCC(priv, *(SceIoDirent **)indata) < 0) {
                 return 0x80010016;
             }
-            if (*(u16 *)((u8 *)priv + 0x796) != 0) {
-                memcpy((u8 *)indata + 4, (u8 *)priv + 0x796, 0x200);
+            if (priv->info.longNameW[0] != 0) {
+                memcpy((u8 *)indata + 4, priv->info.longNameW, 0x200);
             } else if (*(s32 *)((u8 *)indata + 0x204) == 1) {
-                func_0000D3B8((const char *)priv + 0x689, (u8 *)indata + 4, 0x200, drv->unk0);
+                func_0000D3B8(priv->info.shortName, (u8 *)indata + 4, 0x200, drv->unk0);
             } else {
                 *(u16 *)((u8 *)indata + 4) = 0;
             }
@@ -2142,7 +2142,7 @@ s32 func_0000152C(SceIoIob *iob, const char *name, FatmsDrvArg *drv) {
 #endif
     PfStat unused;
     SceUID heap;
-    FatmsPrivate *priv;
+    FatmsDirPrivate *priv;
     const char *p;
     s32 slashes;
     s32 chars;
@@ -2155,19 +2155,11 @@ s32 func_0000152C(SceIoIob *iob, const char *name, FatmsDrvArg *drv) {
         Kprintf(D_00023B8C, "df_dopen");
         return 0x80010013;
     }
-#if FW_VERSION < 150
-    priv = get_heap(&heap, 0x8AC);
+    priv = get_heap(&heap, sizeof(*priv));
     if (priv == NULL) {
         return 0x8001000C;
     }
-    memset(priv, 0, 0x8AC);
-#else
-    priv = get_heap(&heap, 0xAAC);
-    if (priv == NULL) {
-        return 0x8001000C;
-    }
-    memset(priv, 0, 0xAAC);
-#endif
+    memset(priv, 0, sizeof(*priv));
     priv->mode = 2;
     if (strlen(name) >= 0x53E) {
         free_heap(heap, priv);
@@ -2200,12 +2192,12 @@ s32 func_0000152C(SceIoIob *iob, const char *name, FatmsDrvArg *drv) {
             free_heap(heap, priv);
             return 0x80010016;
         }
-        if (add_drive_name((char *)priv + 0xC, "*", iob->i_unit) < 0) {
+        if (add_drive_name(priv->path, "*", iob->i_unit) < 0) {
             free_heap(heap, priv);
             return 0x80010016;
         }
     } else {
-        pathBuf = (char *)priv + 0xC;
+        pathBuf = priv->path;
         if (add_drive_name(pathBuf, name, iob->i_unit) < 0) {
             free_heap(heap, priv);
             return 0x80010016;
@@ -2214,7 +2206,7 @@ s32 func_0000152C(SceIoIob *iob, const char *name, FatmsDrvArg *drv) {
         if (*last == '/') {
             *last = '\0';
         }
-        if (stub_pf_fstat(pathBuf, (PfStat *)((u8 *)priv + 0x54C) PF_ARG(drv)) < 0) {
+        if (stub_pf_fstat(pathBuf, &priv->stat PF_ARG(drv)) < 0) {
             err = stub_pf_errnum();
             free_heap(heap, priv);
             return prErr(err);
@@ -2225,8 +2217,8 @@ s32 func_0000152C(SceIoIob *iob, const char *name, FatmsDrvArg *drv) {
         strcat(pathBuf, "*");
     }
     iob->i_private = priv;
-    priv->dirHeap = heap;
-    priv->unk4 = 0;
+    priv->heap = heap;
+    priv->searchState = 0;
     return 0;
 }
 #endif
@@ -2253,7 +2245,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023CEC);
 
 #if FW_VERSION < 201
 s32 df_dclose(SceIoIob *iob) {
-    FatmsPrivate *priv;
+    FatmsDirPrivate *priv;
     s32 ret;
     const char *fn;
 
@@ -2268,7 +2260,7 @@ s32 df_dclose(SceIoIob *iob) {
         }
         fn = "df_dclose";
         Kprintf(STR_DRIVER_DELETED, fn);
-        ret = free_heap(priv->dirHeap, priv);
+        ret = free_heap(priv->heap, priv);
         if (ret < 0) {
             Kprintf("prfile_mod.c:%s:free heap retval:%d(0x%x)\n", fn, ret, ret);
         }
@@ -2277,12 +2269,12 @@ s32 df_dclose(SceIoIob *iob) {
     if (priv->mode != 2) {
         return 0x80010016;
     }
-    if (priv->unk4 == 0x30) {
-        if (func_00002EFC((u8 *)priv + 0x568, 4, 0x80) < 0) {
+    if (priv->searchState == 0x30) {
+        if (func_00002EFC(&priv->info, 4, 0x80) < 0) {
             return prErr(stub_pf_errnum());
         }
     }
-    free_heap(priv->dirHeap, priv);
+    free_heap(priv->heap, priv);
     return 0;
 }
 #else
@@ -2338,12 +2330,8 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DA0);
 #endif
 
 #if FW_VERSION < 200
-s32 func_00001DCC(FatmsPrivate *priv, SceIoDirent *dir) {
-#if FW_VERSION >= 150
-    PfDirInfo *info = (PfDirInfo *)((u8 *)priv + 0x568);
-#else
+s32 func_00001DCC(FatmsDirPrivate *priv, SceIoDirent *dir) {
     PfDirInfo *info = &priv->info;
-#endif
     char *name;
     s32 len;
     s32 ret;
@@ -2403,7 +2391,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001DCC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_00001F8C(FatmsPrivate *priv, void *arg1);
+s32 func_00001F8C(FatmsDirPrivate *priv, void *arg1);
 
 s32 func_00001EA4(SceIoIob *iob, SceIoDirent *dirent, void *arg2) {
     FatmsPrivate *priv;
@@ -2438,15 +2426,15 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_000020A0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_00001F8C(FatmsPrivate *priv, void *arg1) {
+s32 func_00001F8C(FatmsDirPrivate *priv, void *arg1) {
     s32 ret;
     s32 err;
-    void *info = (u8 *)priv + 0x568;
+    void *info = &priv->info;
 
-    if (priv->unk4 == 0) {
-        ret = ((s32 (*)(void *, s32, void *, void *))stub_pf_find)((u8 *)priv + 0xC, 0x80, info, arg1);
-        priv->unk4 = 0x30;
-    } else if (priv->unk4 == 0x30) {
+    if (priv->searchState == 0) {
+        ret = ((s32 (*)(void *, s32, void *, void *))stub_pf_find)(priv->path, 0x80, info, arg1);
+        priv->searchState = 0x30;
+    } else if (priv->searchState == 0x30) {
         ret = ((s32 (*)(void *, s32, void *, void *))stub_pf_find)(NULL, 0, info, arg1);
     } else {
         return 0x80010016;
@@ -2466,7 +2454,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod", func_00001F8C);
 
 #if FW_VERSION < 150
 s32 df_dread(SceIoIob *iob, SceIoDirent *dirent) {
-    FatmsPrivate *priv;
+    FatmsDirPrivate *priv;
     s32 ret;
     s32 err;
     void *info;
@@ -2482,11 +2470,11 @@ s32 df_dread(SceIoIob *iob, SceIoDirent *dirent) {
     if (priv->mode != 2) {
         return 0x80010016;
     }
-    info = (u8 *)priv + 0x568;
-    if (priv->unk4 == 0) {
-        ret = stub_pf_find((u8 *)priv + 0xC, 0x80, info);
-        priv->unk4 = 0x30;
-    } else if (priv->unk4 == 0x30) {
+    info = &priv->info;
+    if (priv->searchState == 0) {
+        ret = stub_pf_find(priv->path, 0x80, info);
+        priv->searchState = 0x30;
+    } else if (priv->searchState == 0x30) {
         ret = stub_pf_find(NULL, 0, info);
     } else {
         return 0x80010016;

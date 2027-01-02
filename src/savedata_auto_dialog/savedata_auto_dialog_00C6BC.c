@@ -865,69 +865,53 @@ extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
 
 void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s2 = arg2 << 0x10;
-        arg1->SetTexture(tex, temp_s2 | 1);
+        row = arg2 << 0x10;
+        arg1->SetTexture(tex, row | 1);
     }
-    arg1->SetStyle(temp_s2, 0x19, 3);
+    arg1->SetStyle(row, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FEE4));
-        arg1->SetTexture(tex, temp_s2);
+        arg1->SetTexture(tex, row);
     }
-    temp_s0 = temp_s2 | 7;
-    arg1->SetStyle(temp_s0, 0x19, 3);
+    arg1->SetStyle(row | 7, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FEF4));
-        arg1->SetTexture(tex, temp_s0);
+        arg1->SetTexture(tex, row | 7);
     }
-    temp_s0_2 = temp_s2 | 0xE;
-    arg1->SetStyle(temp_s0_2, 0x19, 3);
+    arg1->SetStyle(row | 0xE, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF08));
-        arg1->SetTexture(tex, temp_s0_2);
+        arg1->SetTexture(tex, row | 0xE);
     }
 }
 
 void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s2 = arg2 << 0x10;
-        arg1->SetTexture(tex, temp_s2 | 1);
+        row = arg2 << 0x10;
+        arg1->SetTexture(tex, row | 1);
     }
-    arg1->SetStyle(temp_s2, 0x19, 3);
+    arg1->SetStyle(row, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF1C));
-        arg1->SetTexture(tex, temp_s2);
+        arg1->SetTexture(tex, row);
     }
-    temp_s0 = temp_s2 | 7;
-    arg1->SetStyle(temp_s0, 0x19, 3);
+    arg1->SetStyle(row | 7, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF30));
-        arg1->SetTexture(tex, temp_s0);
+        arg1->SetTexture(tex, row | 7);
     }
-    temp_s0_2 = temp_s2 | 0xE;
-    arg1->SetStyle(temp_s0_2, 0x19, 3);
+    arg1->SetStyle(row | 0xE, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (&D_0001FF44));
-        arg1->SetTexture(tex, temp_s0_2);
+        arg1->SetTexture(tex, row | 0xE);
     }
 }
 #endif
@@ -1283,11 +1267,9 @@ void func_0000E7E0(SdSaveEntry *arg0)
 }
 
 void func_0000E834(SdSaveEntry *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->sfoHandle;
-    if (temp_v0 != 0) {
-        func_0000A734(temp_v0);
+    s32 sfo = arg0->sfoHandle;
+    if (sfo != 0) {
+        func_0000A734(sfo);
         arg0->sfoHandle = 0;
     }
 }
@@ -1401,9 +1383,7 @@ clr:
 }
 
 void func_0000E9F8(SdSaveEntry *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = (s32) arg0->iconBuf;
+    s32 temp_v0 = (s32) arg0->iconBuf;
     if (temp_v0 != 0) {
         operator delete[]((void *) temp_v0);
         arg0->iconBuf = 0;
@@ -2197,42 +2177,30 @@ VList::VList(const VAlloc &) : count(0) {
 #endif
 
 #if FW_VERSION < 103
-void func_0000FF94(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+void func_0000FF94(VList *list) {
+    VListNode *head = list->head;
+    VListNode *node = head->next;
+    while (node != head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        head = list->head;
+        node = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(head);
 }
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0000FF94(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+extern "C" void func_0000FF94(VList *list) {
+    VListNode *head = list->head;
+    VListNode *node = head->next;
+    while (node != head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        head = list->head;
+        node = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(head);
 }
 #endif
 

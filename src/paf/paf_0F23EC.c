@@ -92,7 +92,7 @@ void paf::PhText::ShowCaret(bool cxxp1) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00106DCC(temp_v0, cxxp1);
+        func_00106DCC((TextHost_106DCC *) temp_v0, cxxp1);
     }
 }
 
@@ -103,7 +103,7 @@ s32 paf::PhText::AddAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsigned
     var_v1 = 0;
     temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
-        var_v1 = func_00106DE4((char *)temp_v0);
+        var_v1 = func_00106DE4((TextHost_106DCC *) temp_v0);
     }
     return var_v1;
 }
@@ -115,7 +115,7 @@ s32 paf::PhText::RemoveAttr(paf::PhTextAttrType cxxp1, unsigned int cxxp2, unsig
     var_v1 = 0;
     temp_v0 = ((s32) this->appear);
     if (temp_v0 != 0) {
-        var_v1 = func_00106E1C((char *)temp_v0);
+        var_v1 = func_00106E1C((TextHost_106DCC *) temp_v0);
     }
     return var_v1;
 }

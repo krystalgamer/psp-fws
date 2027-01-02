@@ -152,13 +152,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 
 extern "C" {
 void *func_00013858(void *);
-extern "C" s32 func_0003F6D4(void *);
-s32 func_0003F77C(void *, s32, void *);
-s32 func_0003F804(void *, s32, s32 *, s32 *);
-s32 func_0003F840(void *, s32 *);
-s32 func_0003F884(void *, s32 *);
-s32 func_0003F8C8(void *, u16 *);
-s32 func_0003F90C(void *, s32 *);
 }
 
 struct SemaLock3B588 {
@@ -240,8 +233,8 @@ s32 Node3B588::Method_3B588() {
     SemaLock3B588 lock((s32 *)dev->genreLen);
     func_0003B498(this);
 
-    Class_0005F860 reader((s32)&PathStr3B588(getPath3B588(this)));
-    if (func_0003F6A0((MusicMainObj *) &reader) < 0) {
+    Class_0005F860 reader(*(const VStr *) &PathStr3B588(getPath3B588(this)));
+    if (reader.Open() < 0) {
         return 0x80041001;
     }
 
@@ -252,12 +245,12 @@ s32 Node3B588::Method_3B588() {
 
     tag.size = 0x400;
     tag.buf = tagBuf;
-    r = func_0003F77C(&reader, 1, &tag);
+    r = reader.v0(1, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
         this->title = p;
         if (p == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
@@ -287,7 +280,7 @@ s32 Node3B588::Method_3B588() {
                 }
                 this->title = new u8[len + 2];
                 if (this->title == NULL) {
-                    func_0003F6D4(&reader);
+                    reader.Close();
                     return 0x8007000E;
                 }
                 sce_paf_private_memset(this->title, 0, len + 2);
@@ -321,7 +314,7 @@ s32 Node3B588::Method_3B588() {
         u8 *p = new u8[nlen];
         this->title = p;
         if (p == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, fname, flen - 4);
@@ -340,12 +333,12 @@ s32 Node3B588::Method_3B588() {
 
     tag.size = 0x400;
     tag.buf = tagBuf;
-    r = func_0003F77C(&reader, 3, &tag);
+    r = reader.v0(3, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
         this->artist = p;
         if (p == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
@@ -361,12 +354,12 @@ s32 Node3B588::Method_3B588() {
 
     tag.size = 0x400;
     tag.buf = tagBuf;
-    r = func_0003F77C(&reader, 0x20, &tag);
+    r = reader.v0(0x20, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
         this->album = p;
         if (p == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
@@ -382,12 +375,12 @@ s32 Node3B588::Method_3B588() {
 
     tag.buf = tagBuf;
     tag.size = 0x400;
-    r = func_0003F77C(&reader, 0x30, &tag);
+    r = reader.v0(0x30, &tag);
     if (r == 0x1000) {
         u8 *p = new u8[tag.size];
         this->genre = p;
         if (p == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_memcpy(p, tag.buf, tag.size);
@@ -403,7 +396,7 @@ s32 Node3B588::Method_3B588() {
 
     track = -1;
     total = -1;
-    r = func_0003F804(&reader, 0, &track, &total);
+    r = reader.GetPicture(0, &track, &total);
     if (r == 0x1000) {
         this->track = track;
         this->totalTracks = total;
@@ -412,7 +405,7 @@ s32 Node3B588::Method_3B588() {
     {
         this->codec = new char[4];
         if (this->codec == NULL) {
-            func_0003F6D4(&reader);
+            reader.Close();
             return 0x8007000E;
         }
         sce_paf_private_strcpy(this->codec, "MP3");
@@ -421,16 +414,16 @@ s32 Node3B588::Method_3B588() {
     }
 
     dur = 0;
-    ret = func_0003F840(&reader, &dur);
+    ret = reader.GetFileSize(&dur);
     if (ret != 0x1000) {
-        func_0003F6D4(&reader);
+        reader.Close();
         return ret | 0x80040000;
     }
     this->duration = dur;
 
     ret = sceIoGetstat(getPath3B588(this), &st);
     if (ret < 0) {
-        func_0003F6D4(&reader);
+        reader.Close();
         return ret;
     }
     this->mtime.year = st.mtime.year;
@@ -442,30 +435,30 @@ s32 Node3B588::Method_3B588() {
     this->mtime.microsecond = st.mtime.microsecond;
 
     bitrate = 0;
-    ret = func_0003F90C(&reader, &bitrate);
+    ret = reader.GetDuration(&bitrate);
     if (ret != 0x1000) {
-        func_0003F6D4(&reader);
+        reader.Close();
         return ret | 0x80040000;
     }
     this->bitrate = bitrate;
 
     samplerate = 0;
-    ret = func_0003F884(&reader, &samplerate);
+    ret = reader.GetBitRate(&samplerate);
     if (ret != 0x1000) {
-        func_0003F6D4(&reader);
+        reader.Close();
         return ret | 0x80040000;
     }
     this->samplerate = samplerate;
 
     ch = 0;
-    ret = func_0003F8C8(&reader, &ch);
+    ret = reader.GetSampleRate(&ch);
     if (ret != 0x1000) {
-        func_0003F6D4(&reader);
+        reader.Close();
         return ret | 0x80040000;
     }
     this->channels = ch;
 
-    if (func_0003F6D4(&reader) < 0) {
+    if (reader.Close() < 0) {
         return 0x80041002;
     }
     return 0;
@@ -510,18 +503,18 @@ struct Track3EE3C {
 };
 /* where the cover picture is in an mp3 file */
 extern "C" s32 func_0003DD28(Track3EE3C *track, s32 *size, s32 *offset) {
-    Class_0005F860 reader((s32) &PathStr3B588(track->GetPath()));
+    Class_0005F860 reader(*(const VStr *) &PathStr3B588(track->GetPath()));
     s32 r = 0;
 
-    if (func_0003F6A0((MusicMainObj *) &reader) < 0) {
+    if (reader.Open() < 0) {
         return 0x80041001;
     }
     *size = -1;
     *offset = -1;
-    if (func_0003F804(&reader, 0, offset, size) != 0x1000) {
+    if (reader.GetPicture(0, offset, size) != 0x1000) {
         r = 0x80004005;
     }
-    if (func_0003F6D4(&reader) < 0) {
+    if (reader.Close() < 0) {
         r = 0x80041002;
     }
     return r;

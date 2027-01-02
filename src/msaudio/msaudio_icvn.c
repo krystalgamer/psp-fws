@@ -42,8 +42,7 @@ s32 sceMSAudioGetInitialEKB(void *a, void *b)
 #endif
 
 #if FW_VERSION < 201
-extern u8 D_000031B8[];
-s32 func_00005780(s32, u8 *, u8 *, void *);
+s32 func_00005780(s32, MgSeqPage *, MgPoolEntry *, void *);
 #endif
 
 #if FW_VERSION < 151
@@ -61,7 +60,7 @@ s32 sceMSAudioFormatICV(void)
     else if ((st->flags >> 2) & 1)
         ret = 0x80508007;
     else {
-        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
+        ret = func_00005780(st->slots[0].id, &D_000031B8.seq, D_000031B8.pool, st);
         if (ret < 0) {
             ret = func_00000000(ret);
         } else {
@@ -126,7 +125,7 @@ end:
     return ret;
 }
 
-s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
+s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
     u32 mac[2];
     u32 flags = 0;
 #if FW_VERSION != 100
@@ -173,21 +172,21 @@ s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
 
     if (flags & 2) {
         memset(seq, 0, 0x1000);
-        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
+        ret = sceMgrMSGetMediaID(a0, seq->mediaId);
         if (ret < 0) {
             return ret;
         }
     } else {
 #if FW_VERSION == 100
-        *(u32 *)(seq + 0xFFC) = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC)) + 1);
+        seq->seqNum.w = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(seq->seqNum.w) + 1);
 #else
-        seqNum = *(u32 *)(seq + 0xFFC);
+        seqNum = seq->seqNum.w;
         seqNum = __builtin_allegrex_wsbw(seqNum);
         seqNum++;
         seqNum = __builtin_allegrex_wsbw(seqNum);
-        *(u32 *)(seq + 0xFFC) = seqNum;
+        seq->seqNum.w = seqNum;
 #endif
-        memset(seq + 0x20, 0, 0xFD8);
+        memset(seq->macList, 0, 0xFD8);
     }
 
     if (flags & 8) {
@@ -196,7 +195,7 @@ s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
         memset(pool, 0, 0x20);
     }
 #if FW_VERSION != 100
-    *(u32 *)pool = seqNum;
+    pool->seqNum = seqNum;
 #endif
 
     ret = func_00005A98(a0, (s32)mac, seq, (s32)a3, 1);
@@ -256,7 +255,7 @@ done:
     return ret;
 }
 
-s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
+s32 func_00005A98(s32 a0, s32 a1, MgSeqPage *seq, s32 a3, s32 a4) {
     u64 kc;
     u64 iv;
     s32 k1, k2;
@@ -275,12 +274,12 @@ s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
     ((u32 *)&iv)[0] = 0;
     ((u32 *)&iv)[1] = 0;
     if (a4 != 0) {
-        ret = sceMgrRandom(buf, a3);
+        ret = sceMgrRandom(seq, a3);
         if (ret < 0) {
             goto free_k2;
         }
     }
-    if (sceMgr_driver_016A843B(a0, &kc, buf) < 0) {
+    if (sceMgr_driver_016A843B(a0, &kc, seq) < 0) {
         ret = k1;
         goto free_k2;
     }
@@ -293,7 +292,7 @@ s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
     if (ret < 0) {
         goto unlock;
     }
-    ret = sceMgrGenerateMACWithKbCBC(a1, buf + 0x20, &iv, 0xFE0, k2);
+    ret = sceMgrGenerateMACWithKbCBC(a1, seq->macList, &iv, 0xFE0, k2);
     if (ret >= 0) {
         goto ok;
     }
@@ -324,7 +323,7 @@ free_k1:
     return ret;
 }
 
-s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
+s32 func_00005C18(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     s32 failed;
     s32 reg;
@@ -340,17 +339,17 @@ s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
     if (failed)
         goto out;
     if (a5 != 0) {
-        ret = sceMgrRandom(a2 + 8, a3);
+        ret = sceMgrRandom(pool->key, a3);
         if (ret < 0)
             goto out;
-        ret = sceMgrRandom(a2 + 0x10, a3);
+        ret = sceMgrRandom(pool->key + 8, a3);
         if (ret < 0)
             goto out;
     }
-    ret = sceMgrDecryptKicv(reg, a2 + 8, a4);
+    ret = sceMgrDecryptKicv(reg, pool->key, a4);
     if (ret < 0)
         goto out;
-    ret = sceMgrGenerateICV(a0, a1 + 0x20, 0, 0xFE0, reg);
+    ret = sceMgrGenerateICV(a0, seq->macList, 0, 0xFE0, reg);
     if (ret > 0)
         ret = 0;
 out:
@@ -370,19 +369,19 @@ extern u32 D_00008060;
 #endif
 
 #if FW_VERSION < 151
-s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
+s32 func_00005D30(s32 a0, MgSeqPage *seq, s32 a2) {
     u32 mac[2];
     s32 flag = 0;
     s32 ret;
 
     D_00008060 = -1;
-    ret = sceMgrMSReadSeqPage(a0, buf, 0);
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
     if (ret == (s32)0x80505008) {
         ret = 5;
         goto done;
     }
     if (ret >= 0) {
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        ret = func_00005A98(a0, (s32)mac, seq, a2, 0);
         if (ret < 0) {
             goto done;
         }
@@ -397,7 +396,7 @@ s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
         if (ret != (s32)0x80503003) {
             goto done;
         }
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+        D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
     } else {
         if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
             flag = 1;
@@ -405,12 +404,12 @@ s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
             goto done;
         }
     }
-    ret = sceMgrMSReadSeqPage(a0, buf, 1);
+    ret = sceMgrMSReadSeqPage(a0, seq, 1);
     if (ret >= 0) {
         if (flag == 1) {
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+            D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
         }
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        ret = func_00005A98(a0, (s32)mac, seq, a2, 0);
         if (ret < 0) {
             goto done;
         }
@@ -436,7 +435,7 @@ done:
     return ret;
 }
 
-s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
+s32 func_00005F4C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4) {
     u8 mediaId[16];
     u64 mac;
     s32 flag;
@@ -447,8 +446,8 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         flag = 0;
         ret = sceMgrMSReadPoolPage(a0, pool, 0);
         if (ret >= 0) {
-            if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-                if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+            if (__builtin_allegrex_wsbw(pool->ekbVersion) != 0) {
+                if (memcmp(&seq->seqNum, pool, 4) != 0) {
                     ret = 0x80503003;
                     goto done;
                 }
@@ -460,20 +459,20 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
                 if (ret < 0) {
                     goto done;
                 }
-                if (memcmp(pool + 0x18, &mac, 8) == 0) {
+                if (memcmp(pool->icv, &mac, 8) == 0) {
                     ret = 0;
                     goto done;
                 }
             } else {
-                if (func_0000570C(seq) == 0) {
+                if (func_0000570C((u32)seq) == 0) {
                     ret = 0;
                     goto done;
                 }
             }
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+            D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
         } else {
             if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-                D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+                D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
             } else {
                 goto done;
             }
@@ -491,14 +490,14 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         goto err1;
     }
     if (flag == 1) {
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+        D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
     }
     ret = sceMgrMSReadPoolPage(a0, pool, 1);
     if (ret < 0) {
         goto err1;
     }
-    if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-        if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+    if (__builtin_allegrex_wsbw(pool->ekbVersion) != 0) {
+        if (memcmp(&seq->seqNum, pool, 4) != 0) {
             ret = 0x80503003;
             goto done;
         }
@@ -510,12 +509,12 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         if (ret < 0) {
             goto done;
         }
-        if (memcmp(pool + 0x18, &mac, 8) == 0) {
+        if (memcmp(pool->icv, &mac, 8) == 0) {
             ret = 4;
             goto done;
         }
     } else {
-        if (func_0000570C(seq) == 0) {
+        if (func_0000570C((u32)seq) == 0) {
             ret = 4;
             goto done;
         }
@@ -531,7 +530,7 @@ done:
     return ret;
 }
 
-s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
+s32 func_000061E4(s32 id, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     extern u32 D_00008060;
     u32 mac[4];
@@ -541,7 +540,7 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
 #endif
     u32 v;
 
-    ret = sceMgrMSReadSeqPage(id, buf, 1);
+    ret = sceMgrMSReadSeqPage(id, seq, 1);
     if (ret < 0)
         goto end;
     ret = 0x80503003;
@@ -549,8 +548,8 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
         goto end;
     v = __builtin_allegrex_wsbw(D_00008060 + 1);
     D_00008060 = v;
-    *(u32 *)(buf + 0xFFC) = v;
-    ret = func_00005A98(id, (s32)mac, buf, a3, 1);
+    seq->seqNum.w = v;
+    ret = func_00005A98(id, (s32)mac, seq, a3, 1);
     if (ret < 0)
         goto end;
     sceKernelPowerLock(0);
@@ -562,14 +561,14 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
             ret = 0;
         goto end;
     }
-    ret = sceMgrMSWriteSeqPage(id, buf);
+    ret = sceMgrMSWriteSeqPage(id, seq);
     if (ret >= 0) {
         ret = sceMgrMSWriteICV(id, mac, 1);
         if (ret < 0) {
             if (ret != (s32)0x80505003)
                 goto unlock;
         }
-        ret = func_0000637C(id, buf, a2, a3, a4, a5);
+        ret = func_0000637C(id, seq, pool, a3, a4, a5);
     }
 unlock:
     sceKernelPowerUnlock(0);
@@ -583,7 +582,7 @@ unlock:
             goto end;
         }
     }
-    ret = sceMgrMSWriteSeqPage(id, buf);
+    ret = sceMgrMSWriteSeqPage(id, seq);
     if (ret < 0) {
         sceKernelPowerUnlock(0);
         return ret;
@@ -596,7 +595,7 @@ unlock:
         }
         flag = 0x10;
     }
-    ret = func_0000637C(id, buf, a2, a3, a4, a5);
+    ret = func_0000637C(id, seq, pool, a3, a4, a5);
     sceKernelPowerUnlock(0);
     if (flag == 0)
         ret = 0;
@@ -605,7 +604,7 @@ end:
     return ret;
 }
 
-s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+s32 func_0000637C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 tmp[2];
 	s32 ret;
@@ -614,16 +613,16 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 	skip = (kicv < 0 || rnd == 0);
 	ret = 0;
 	if (!skip) {
-		out[0] = *(u32 *)(page + 0xFFC);
+		pool->seqNum = seq->seqNum.w;
 		if (kicv >= 0) {
-			ret = func_00005C18((s32)tmp, page, (u8 *)out, a3, kicv, 1);
+			ret = func_00005C18((s32)tmp, seq, pool, a3, kicv, 1);
 			if (ret < 0)
 				return ret;
-			out[6] = tmp[0];
-			out[7] = tmp[1];
+			pool->icv[0] = tmp[0];
+			pool->icv[1] = tmp[1];
 		}
-		out[1] = rnd;
-		ret = sceMgrMSWritePoolPage(a0, out);
+		pool->ekbVersion = rnd;
+		ret = sceMgrMSWritePoolPage(a0, pool);
 		if (ret > skip)
 			ret = skip;
 	}
@@ -632,14 +631,14 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 
 INCLUDE_RODATA("nonmatchings/msaudio_icvn", D_00003050);
 
-s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 ret = func_00005D30(a0, a1, a3);
+s32 func_00006414(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5) {
+    s32 ret = func_00005D30(a0, seq, a3);
 
     if (ret == 1) {
         if (a4 < 0 || a5 == 0) {
             ret = 0x80503003;
         } else {
-            ret = func_00005F4C(a0, a1, a2, a3, a4);
+            ret = func_00005F4C(a0, seq, pool, a3, a4);
         }
     }
     if ((u32)ret >= 6) {
@@ -653,13 +652,13 @@ s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         break;
     case 2:
     case 4:
-        ret = func_000061E4(a0, a1, a2, a3, a4, a5);
+        ret = func_000061E4(a0, seq, pool, a3, a4, a5);
         if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
             ret = 1;
         }
         break;
     case 5:
-        ret = func_00005780(a0, a1, a2, a3);
+        ret = func_00005780(a0, seq, pool, a3);
         break;
     case 3:
         ret = 0x80503003;
@@ -769,8 +768,7 @@ extern u32 D_00008060;
 #endif
 
 #if FW_VERSION == 151
-extern u8 D_000031B8[];
-s32 func_00005780(s32, u8 *, u8 *, void *);
+s32 func_00005780(s32, MgSeqPage *, MgPoolEntry *, void *);
 
 s32 sceMSAudioFormatICV(void)
 {
@@ -786,7 +784,7 @@ s32 sceMSAudioFormatICV(void)
     else if ((st->flags >> 2) & 1)
         ret = 0x80508007;
     else {
-        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
+        ret = func_00005780(st->slots[0].id, &D_000031B8.seq, D_000031B8.pool, st);
         if (ret < 0) {
             ret = func_00000000(ret);
         } else {
@@ -815,7 +813,7 @@ s32 sceMSAudioFormatICV(void) {
     else if ((st->flags >> 2) & 1)
         ret = 0x80508007;
     else {
-        ret = func_00005780(st->slots[0].id, D_000031B8, D_000031B8 + 0x1000, st);
+        ret = func_00005780(st->slots[0].id, &D_000031B8.seq, D_000031B8.pool, st);
         if (ret < 0) {
             ret = func_00000000(ret);
         } else {
@@ -917,7 +915,7 @@ end:
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
+s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
     u32 mac[2];
     u32 flags = 0;
 #if FW_VERSION != 100
@@ -964,21 +962,21 @@ s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
 
     if (flags & 2) {
         memset(seq, 0, 0x1000);
-        ret = sceMgrMSGetMediaID(a0, seq + 0x10);
+        ret = sceMgrMSGetMediaID(a0, seq->mediaId);
         if (ret < 0) {
             return ret;
         }
     } else {
 #if FW_VERSION == 100
-        *(u32 *)(seq + 0xFFC) = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC)) + 1);
+        seq->seqNum.w = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(seq->seqNum.w) + 1);
 #else
-        seqNum = *(u32 *)(seq + 0xFFC);
+        seqNum = seq->seqNum.w;
         seqNum = __builtin_allegrex_wsbw(seqNum);
         seqNum++;
         seqNum = __builtin_allegrex_wsbw(seqNum);
-        *(u32 *)(seq + 0xFFC) = seqNum;
+        seq->seqNum.w = seqNum;
 #endif
-        memset(seq + 0x20, 0, 0xFD8);
+        memset(seq->macList, 0, 0xFD8);
     }
 
     if (flags & 8) {
@@ -987,7 +985,7 @@ s32 func_00005780(s32 a0, u8 *seq, u8 *pool, void *a3) {
         memset(pool, 0, 0x20);
     }
 #if FW_VERSION != 100
-    *(u32 *)pool = seqNum;
+    pool->seqNum = seqNum;
 #endif
 
     ret = func_00005A98(a0, (s32)mac, seq, (s32)a3, 1);
@@ -1050,7 +1048,7 @@ done:
 
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
+s32 func_00005A98(s32 a0, s32 a1, MgSeqPage *seq, s32 a3, s32 a4) {
     u64 kc;
     u64 iv;
     s32 k1, k2;
@@ -1069,12 +1067,12 @@ s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
     ((u32 *)&iv)[0] = 0;
     ((u32 *)&iv)[1] = 0;
     if (a4 != 0) {
-        ret = sceMgrRandom(buf, a3);
+        ret = sceMgrRandom(seq, a3);
         if (ret < 0) {
             goto free_k2;
         }
     }
-    if (sceMgr_driver_016A843B(a0, &kc, buf) < 0) {
+    if (sceMgr_driver_016A843B(a0, &kc, seq) < 0) {
         ret = k1;
         goto free_k2;
     }
@@ -1087,7 +1085,7 @@ s32 func_00005A98(s32 a0, s32 a1, u8 *buf, s32 a3, s32 a4) {
     if (ret < 0) {
         goto unlock;
     }
-    ret = sceMgrGenerateMACWithKbCBC(a1, buf + 0x20, &iv, 0xFE0, k2);
+    ret = sceMgrGenerateMACWithKbCBC(a1, seq->macList, &iv, 0xFE0, k2);
     if (ret >= 0) {
         goto ok;
     }
@@ -1121,7 +1119,7 @@ free_k1:
 
 
 #if FW_VERSION >= 151
-s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
+s32 func_00005C18(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     s32 failed;
     s32 reg;
@@ -1137,17 +1135,17 @@ s32 func_00005C18(s32 a0, u8 *a1, u8 *a2, s32 a3, s32 a4, s32 a5)
     if (failed)
         goto out;
     if (a5 != 0) {
-        ret = sceMgrRandom(a2 + 8, a3);
+        ret = sceMgrRandom(pool->key, a3);
         if (ret < 0)
             goto out;
-        ret = sceMgrRandom(a2 + 0x10, a3);
+        ret = sceMgrRandom(pool->key + 8, a3);
         if (ret < 0)
             goto out;
     }
-    ret = sceMgrDecryptKicv(reg, a2 + 8, a4);
+    ret = sceMgrDecryptKicv(reg, pool->key, a4);
     if (ret < 0)
         goto out;
-    ret = sceMgrGenerateICV(a0, a1 + 0x20, 0, 0xFE0, reg);
+    ret = sceMgrGenerateICV(a0, seq->macList, 0, 0xFE0, reg);
     if (ret > 0)
         ret = 0;
 out:
@@ -1163,19 +1161,19 @@ out:
 #endif
 
 #if FW_VERSION == 151 || FW_VERSION == 152
-s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
+s32 func_00005D30(s32 a0, MgSeqPage *seq, s32 a2) {
     u32 mac[2];
     s32 flag = 0;
     s32 ret;
 
     D_00008060 = -1;
-    ret = sceMgrMSReadSeqPage(a0, buf, 0);
+    ret = sceMgrMSReadSeqPage(a0, seq, 0);
     if (ret == (s32)0x80505008) {
         ret = 5;
         goto done;
     }
     if (ret >= 0) {
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        ret = func_00005A98(a0, (s32)mac, seq, a2, 0);
         if (ret < 0) {
             goto done;
         }
@@ -1190,7 +1188,7 @@ s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
         if (ret != (s32)0x80503003) {
             goto done;
         }
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+        D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
     } else {
         if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
             flag = 1;
@@ -1198,12 +1196,12 @@ s32 func_00005D30(s32 a0, u8 *buf, s32 a2) {
             goto done;
         }
     }
-    ret = sceMgrMSReadSeqPage(a0, buf, 1);
+    ret = sceMgrMSReadSeqPage(a0, seq, 1);
     if (ret >= 0) {
         if (flag == 1) {
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(buf + 0xFFC));
+            D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
         }
-        ret = func_00005A98(a0, (s32)mac, buf, a2, 0);
+        ret = func_00005A98(a0, (s32)mac, seq, a2, 0);
         if (ret < 0) {
             goto done;
         }
@@ -1232,7 +1230,7 @@ done:
 
 
 #if FW_VERSION == 151 || FW_VERSION == 152
-s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
+s32 func_00005F4C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4) {
     u8 mediaId[16];
     u64 mac;
     s32 flag;
@@ -1243,8 +1241,8 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         flag = 0;
         ret = sceMgrMSReadPoolPage(a0, pool, 0);
         if (ret >= 0) {
-            if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-                if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+            if (__builtin_allegrex_wsbw(pool->ekbVersion) != 0) {
+                if (memcmp(&seq->seqNum, pool, 4) != 0) {
                     ret = 0x80503003;
                     goto done;
                 }
@@ -1256,20 +1254,20 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
                 if (ret < 0) {
                     goto done;
                 }
-                if (memcmp(pool + 0x18, &mac, 8) == 0) {
+                if (memcmp(pool->icv, &mac, 8) == 0) {
                     ret = 0;
                     goto done;
                 }
             } else {
-                if (func_0000570C(seq) == 0) {
+                if (func_0000570C((u32)seq) == 0) {
                     ret = 0;
                     goto done;
                 }
             }
-            D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+            D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
         } else {
             if (ret == (s32)0x80504003 || ret == (s32)0x80505003) {
-                D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+                D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
             } else {
                 goto done;
             }
@@ -1287,14 +1285,14 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         goto err1;
     }
     if (flag == 1) {
-        D_00008060 = __builtin_allegrex_wsbw(*(u32 *)(seq + 0xFFC));
+        D_00008060 = __builtin_allegrex_wsbw(seq->seqNum.w);
     }
     ret = sceMgrMSReadPoolPage(a0, pool, 1);
     if (ret < 0) {
         goto err1;
     }
-    if (__builtin_allegrex_wsbw(*(u32 *)(pool + 4)) != 0) {
-        if (memcmp(seq + 0xFFC, pool, 4) != 0) {
+    if (__builtin_allegrex_wsbw(pool->ekbVersion) != 0) {
+        if (memcmp(&seq->seqNum, pool, 4) != 0) {
             ret = 0x80503003;
             goto done;
         }
@@ -1306,12 +1304,12 @@ s32 func_00005F4C(s32 a0, u8 *seq, u8 *pool, s32 a3, s32 a4) {
         if (ret < 0) {
             goto done;
         }
-        if (memcmp(pool + 0x18, &mac, 8) == 0) {
+        if (memcmp(pool->icv, &mac, 8) == 0) {
             ret = 4;
             goto done;
         }
     } else {
-        if (func_0000570C(seq) == 0) {
+        if (func_0000570C((u32)seq) == 0) {
             ret = 4;
             goto done;
         }
@@ -1332,7 +1330,7 @@ done:
 
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
+s32 func_000061E4(s32 id, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     extern u32 D_00008060;
     u32 mac[4];
@@ -1342,7 +1340,7 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
 #endif
     u32 v;
 
-    ret = sceMgrMSReadSeqPage(id, buf, 1);
+    ret = sceMgrMSReadSeqPage(id, seq, 1);
     if (ret < 0)
         goto end;
     ret = 0x80503003;
@@ -1350,8 +1348,8 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
         goto end;
     v = __builtin_allegrex_wsbw(D_00008060 + 1);
     D_00008060 = v;
-    *(u32 *)(buf + 0xFFC) = v;
-    ret = func_00005A98(id, (s32)mac, buf, a3, 1);
+    seq->seqNum.w = v;
+    ret = func_00005A98(id, (s32)mac, seq, a3, 1);
     if (ret < 0)
         goto end;
     sceKernelPowerLock(0);
@@ -1363,14 +1361,14 @@ s32 func_000061E4(s32 id, u8 *buf, s32 a2, s32 a3, s32 a4, s32 a5)
             ret = 0;
         goto end;
     }
-    ret = sceMgrMSWriteSeqPage(id, buf);
+    ret = sceMgrMSWriteSeqPage(id, seq);
     if (ret >= 0) {
         ret = sceMgrMSWriteICV(id, mac, 1);
         if (ret < 0) {
             if (ret != (s32)0x80505003)
                 goto unlock;
         }
-        ret = func_0000637C(id, buf, a2, a3, a4, a5);
+        ret = func_0000637C(id, seq, pool, a3, a4, a5);
     }
 unlock:
     sceKernelPowerUnlock(0);
@@ -1384,7 +1382,7 @@ unlock:
             goto end;
         }
     }
-    ret = sceMgrMSWriteSeqPage(id, buf);
+    ret = sceMgrMSWriteSeqPage(id, seq);
     if (ret < 0) {
         sceKernelPowerUnlock(0);
         return ret;
@@ -1397,7 +1395,7 @@ unlock:
         }
         flag = 0x10;
     }
-    ret = func_0000637C(id, buf, a2, a3, a4, a5);
+    ret = func_0000637C(id, seq, pool, a3, a4, a5);
     sceKernelPowerUnlock(0);
     if (flag == 0)
         ret = 0;
@@ -1409,7 +1407,7 @@ end:
 
 
 #if FW_VERSION >= 151
-s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
+s32 func_0000637C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 tmp[2];
 	s32 ret;
@@ -1418,16 +1416,16 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 	skip = (kicv < 0 || rnd == 0);
 	ret = 0;
 	if (!skip) {
-		out[0] = *(u32 *)(page + 0xFFC);
+		pool->seqNum = seq->seqNum.w;
 		if (kicv >= 0) {
-			ret = func_00005C18((s32)tmp, page, (u8 *)out, a3, kicv, 1);
+			ret = func_00005C18((s32)tmp, seq, pool, a3, kicv, 1);
 			if (ret < 0)
 				return ret;
-			out[6] = tmp[0];
-			out[7] = tmp[1];
+			pool->icv[0] = tmp[0];
+			pool->icv[1] = tmp[1];
 		}
-		out[1] = rnd;
-		ret = sceMgrMSWritePoolPage(a0, out);
+		pool->ekbVersion = rnd;
+		ret = sceMgrMSWritePoolPage(a0, pool);
 		if (ret > skip)
 			ret = skip;
 	}
@@ -1438,14 +1436,14 @@ s32 func_0000637C(s32 a0, u8 *page, u32 *out, s32 a3, s32 kicv, s32 rnd)
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msaudio_icvn", D_00003050);
 
-s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
-    s32 ret = func_00005D30(a0, a1, a3);
+s32 func_00006414(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5) {
+    s32 ret = func_00005D30(a0, seq, a3);
 
     if (ret == 1) {
         if (a4 < 0 || a5 == 0) {
             ret = 0x80503003;
         } else {
-            ret = func_00005F4C(a0, a1, a2, a3, a4);
+            ret = func_00005F4C(a0, seq, pool, a3, a4);
         }
     }
     if ((u32)ret >= 6) {
@@ -1459,13 +1457,13 @@ s32 func_00006414(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
         break;
     case 2:
     case 4:
-        ret = func_000061E4(a0, a1, a2, a3, a4, a5);
+        ret = func_000061E4(a0, seq, pool, a3, a4, a5);
         if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
             ret = 1;
         }
         break;
     case 5:
-        ret = func_00005780(a0, a1, a2, a3);
+        ret = func_00005780(a0, seq, pool, a3);
         break;
     case 3:
         ret = 0x80503003;

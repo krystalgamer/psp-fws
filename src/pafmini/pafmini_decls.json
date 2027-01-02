@@ -2060,7 +2060,7 @@
     "func_0009924C": "s32 func_0009924C(void);",
     "func_0009ACD4": "void func_0009ACD4(void);",
     "func_0009AFA8": "void func_0009AFA8(void);",
-    "func_0009B04C": "s32 func_0009B04C(s32, s32);",
+    "func_0009B04C": "struct PhAppearXmItem_XM;\ns32 func_0009B04C(struct PhAppearXmItem_XM *item, s32 sel);",
     "func_0009B76C": "#if FW_VERSION == 100\ns32 func_0009B76C(void *arg0, s32 arg1, void *arg2);\n#endif",
     "func_0009C174": "void func_0009C174(void);",
     "func_0009C6F8": "s32 func_0009C6F8(void);",

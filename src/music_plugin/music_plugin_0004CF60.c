@@ -8,21 +8,21 @@
 #if FW_VERSION < 201
 s32 func_0004CF60(Class_00060948 *f) {
     s32 st[24];
-    s32 r = sceIoGetstat(f->unk4050.b.buf, st);
+    s32 r = sceIoGetstat(f->path.b.buf, st);
     if (r < 0) {
-        f->f4060 = -1;
+        f->fileSize = -1;
         return r;
     }
-    f->f4060 = st[2];
-    f->f405C = sceIoOpen(f->unk4050.b.buf, 1, 0x100);
-    return f->f405C;
+    f->fileSize = st[2];
+    f->fd = sceIoOpen(f->path.b.buf, 1, 0x100);
+    return f->fd;
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004CF60);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
+s32 func_0004CFC8(Class_00060948 *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceIoClose(arg0->fd);
@@ -32,49 +32,36 @@ s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0004CFC8(MusicIoBuf4000 *arg0) {
+s32 func_0004CFC8(Class_00060948 *arg0) {
     s32 ret = -1;
-    if (((Class_00060948 *) arg0)->f405C >= 0) {
-        ret = sceIoClose(((Class_00060948 *) arg0)->f405C);
-        ((Class_00060948 *) arg0)->f405C = -1;
+    if (arg0->fd >= 0) {
+        ret = sceIoClose(arg0->fd);
+        arg0->fd = -1;
     }
     return ret;
 }
 #endif
 
 #if FW_VERSION < 201
-u32 func_0004CFF8(MusicIoBuf4000 *arg0) {
+u32 func_0004CFF8(Class_00060948 *arg0) {
     return (u32) ~arg0->fd >> 0x1F;
 }
 
-s32 func_0004D008(MusicIoBuf4000 *arg0) {
-    return arg0->unk4060;
+s32 func_0004D008(Class_00060948 *arg0) {
+    return arg0->fileSize;
 }
 
-s32 func_0004D010(MusicIoBuf4000 *arg0) {
-    return arg0->unk4048;
+s32 func_0004D010(Class_00060948 *arg0) {
+    return arg0->dataPos;
 }
 
 s32 func_0004D018(s32 arg0) {
     return arg0 + 0x4050;
 }
 
-struct Self4D020 {
-    u8 pad0[4];
-    u8 *buf;
-    u8 pad8[0x4040];
-    s32 bufPos;
-    volatile s32 bufLen;
-    u8 pad4050[0xC];
-    volatile s32 fd;
-    volatile s32 fileSize;
-    void *Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr);
-    s32 Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *outErr);
-};
-
 extern "C" s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 
-void *Self4D020::Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr) {
+void *Class_00060948::Read(s32 offset, s32 len, s32 whence, s32 *outErr) {
     if (this->fd < 0) {
         *outErr = 0x1005;
         return 0;
@@ -100,10 +87,10 @@ void *Self4D020::Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr) {
         pos = this->fileSize - offset;
         offset = pos;
     }
-    if (this->bufPos >= 0 && pos >= this->bufPos) {
-        s32 end = this->bufPos + this->bufLen;
+    if (this->dataPos >= 0 && pos >= this->dataPos) {
+        s32 end = this->dataPos + this->dataLen;
         if (pos + len <= end) {
-            u8 *ret = this->buf + (pos - this->bufPos);
+            u8 *ret = this->data + (pos - this->dataPos);
             *outErr = 0x1000;
             return ret;
         }
@@ -115,28 +102,28 @@ void *Self4D020::Method_4D020(s32 offset, s32 len, s32 whence, s32 *outErr) {
         *outErr = 0x1004;
         return 0;
     }
-    s32 n = sceIoRead(this->fd, this->buf, 0x4000);
+    s32 n = sceIoRead(this->fd, this->data, 0x4000);
     if (n < 0) {
         *outErr = 0x1003;
         return 0;
     }
     if (n >= len) {
         *outErr = 0x1000;
-        this->bufLen = n;
-        this->bufPos = pos;
-        return this->buf + (offset - pos);
+        this->dataLen = n;
+        this->dataPos = pos;
+        return this->data + (offset - pos);
     }
     if (n > 0) {
-        this->bufLen = n;
+        this->dataLen = n;
         *outErr = 0x1007;
-        this->bufPos = pos;
+        this->dataPos = pos;
         return 0;
     }
     *outErr = 0x1007;
     return 0;
 }
 
-s32 Self4D020::Method_4D1E4(s32 offset, s32 size, s32 whence, void *buf, s32 *outErr) {
+s32 Class_00060948::ReadTo(s32 offset, s32 size, s32 whence, void *buf, s32 *outErr) {
     s32 w;
     if (whence == 0) {
         w = 0;
@@ -175,10 +162,10 @@ Class_00060968::Class_00060968()
       m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
       m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
       m4184((s32) &m14),
-      m418C(-1) {}
+      audioEnd(-1) {}
 
-Class_00060968::Class_00060968(s32 arg1)
-    : m14(*(const VStr *) arg1),
+Class_00060968::Class_00060968(const VStr &path)
+    : m14(path),
       m4078(&m14),
       m4084(&m14),
       m40B0(&m14),
@@ -191,7 +178,7 @@ Class_00060968::Class_00060968(s32 arg1)
       m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
       m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
       m4184((s32) &m14),
-      m418C(-1) {}
+      audioEnd(-1) {}
 #endif
 
 /* linkonce: after music_plugin_04DA94 */
@@ -217,10 +204,10 @@ Class_00060968::Class_00060968()
       m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
       m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
       m4184((s32) &m14),
-      m418C(-1) {}
+      audioEnd(-1) {}
 
-Class_00060968::Class_00060968(s32 arg1)
-    : m14(*(const VStr *) arg1),
+Class_00060968::Class_00060968(const VStr &path)
+    : m14(path),
       m4078(&m14),
       m4084(&m14),
       m40B0(&m14),
@@ -233,7 +220,7 @@ Class_00060968::Class_00060968(s32 arg1)
       m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
       m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
       m4184((s32) &m14),
-      m418C(-1) {}
+      audioEnd(-1) {}
 
 Class_00060968::~Class_00060968() {}
 #endif
