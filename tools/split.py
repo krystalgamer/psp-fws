@@ -190,6 +190,7 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     # units built with -ffunction-sections (/* cflags: ... -ffunction-sections */): gcc 3.3 emits every
     # ctor/dtor clone; the original's linker dropped the unused ones (--gc-sections). A clone whose
     # sibling (D1 / C1) is in the config but itself isn't is discarded; so are D2 and D1 of a D0 named alone.
+    # The clones of an inline ctor/dtor are COMDAT (.gnu.linkonce.t.<name>) and are dropped the same way.
     names = set()
     for f in (config_path.parent / f"symbol_addrs.{cfg_module(cfg)}.txt", config_path.parent / f"func_starts.{cfg_module(cfg)}.txt"):
         if f.exists():
@@ -216,7 +217,8 @@ def fix_ld_script(ld_path: Path, config_path: Path):
                 drop.update(sibs)
     if drop:
         text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n"
-                            + "".join(f"        *(.text.{d});\n" for d in sorted(drop)) + "    }\n", 1)
+                            + "".join(f"        *(.text.{d});\n        *(.gnu.linkonce.t.{d});\n" for d in sorted(drop))
+                            + "    }\n", 1)
     # a unit marked `/* vtables: last */` or `/* vtables[VERS]: last */`: its COMDAT vtables (.gnu.linkonce.r.*) follow its
     # constant pools, as in the object (.rodata, .rodata.cst4/.cst8, .gnu.linkonce.r.*). The space in "(.rodata )" keeps the
     # next substitution off the line.
