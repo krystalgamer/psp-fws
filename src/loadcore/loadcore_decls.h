@@ -4,8 +4,11 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct LcExportEnt { u8 pad0[6]; s16 attr; u8 len; } LcExportEnt;
-typedef struct LcSceHdr { s32 magic; s32 unk4; } LcSceHdr;
+/* the "~SCE" header in front of an encrypted module */
+typedef struct SceSceHeader {
+    s32 magic;
+    s32 headerSize;
+} SceSceHeader;
 
 
 /* .rodata.sceModuleInfo */
@@ -325,22 +328,23 @@ extern u8 D_00007244[];
 extern SceSysCallEntryTable *D_00007268; /* g_pFreeSysEnt */
 extern void *D_00007270;
 extern u8 D_000072C4[];
-extern M2C_UNK D_000073A0;
+extern s32 D_000073A0;
 extern u8 D_000073C4[];
 extern s32 D_000074B4;
 extern s32 D_000074B8;
 extern u8 D_00007584[];
-extern s32 D_000075B4;
+typedef s32 (*SceLoadCoreDecrypt)(void *buf, u32 size, u32 *outSize); /* name inferred */
+extern SceLoadCoreDecrypt D_000075B4;
 extern s32 D_000075B8;
 extern u8 D_00007644[];
 extern u8 D_000076C0[];
-extern M2C_UNK D_000077C4;
+extern s32 D_000077C4;
 extern s32 D_000079C0;
 extern s32 D_000079C8;
 extern s32 D_00007F08;
 extern s32 D_00008914;
 extern s32 D_00008C40;
-extern M2C_UNK D_000097AC;
+extern s32 D_000097AC;
 extern SceResidentLibrary *g_FreeLibEnt; /* g_FreeLibEnt */
 extern SceStubLibrary *g_FreeLibStub; /* g_FreeLibStub */
 extern SceResidentLibrary g_LoadCoreLibEntries[30]; /* g_LoadCoreLibEntries */
@@ -368,24 +372,24 @@ s32 func_00000340(void);
 s32 func_00000370(u32 seed, SceSyscallTable **syscallTable);
 s32 func_00000488(s32 numEntries);
 SceSysCallEntryTable *func_00000570(u32 addr);
-void func_00000674(s32 arg0, s32 arg1);
-void func_00000690(s32 arg0, s32 arg1);
+void func_00000674(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub);
+void func_00000690(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub);
 #if FW_VERSION <= 152
 void func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #else
 s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #endif
-void func_00000764(s32 arg0, s32 arg1, s32 arg2);
+void func_00000764(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 isUserStub);
 s32 func_00000770(void);
-void func_00000784(s32 arg0, s32 arg1);
+void func_00000784(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub);
 s32 func_000007D0(void);
 void func_00000800(s32 arg0, s32 arg1, s32 arg2);
 void func_00000820(s32 arg0, s32 arg1);
 s32 func_00000840(s32, s32, s32, s32);
 #if FW_VERSION < 152
-s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2);
+s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 unlink);
 #else
-s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2, s32 arg3);
+s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 unlink, s32 isUserStub);
 #endif
 void func_00000A7C(u32 *src, u32 *dst, s32 n);
 s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
@@ -404,21 +408,21 @@ s32 func_000014F8(SceResidentLibraryEntryTable *, s32);
 #else
 s32 func_000014F8(s32, s32);
 #endif
-s32 func_00001560(s32);
+s32 func_00001560(SceStubLibraryEntryTable *ent);
 s32 func_0000175C(s32, s32, s32, s32);
 s32 func_00001830(s32, s32, s32, s32);
 #if FW_VERSION <= 152
-s32 func_00001B6C(SceStubLibraryEntryTable *arg0, s32 arg1, s32 arg2);
+s32 func_00001B6C(SceStubLibraryEntryTable *ent, s32 size, s32 isUserStub);
 #else
 s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2);
 #endif
-s32 func_00001D1C(s32);
+s32 func_00001D1C(SceStubLibraryEntryTable *ent);
 s32 func_00001ECC(void);
 s32 func_00001F94(SceModule *mod, SceResidentLibraryEntryTable *ent);
 SceUID func_000020A0(void);
 void func_00002144(void *start, u32 size);
-void func_00002204(u32 arg0, u32 arg1, s32 arg2);
-void func_00002220(s32 arg0);
+void func_00002204(SceResidentLibraryEntryTable *ent, SceSize size, SceModule *mod);
+void func_00002220(void *ptr);
 #if FW_VERSION == 152
 s32 func_00002350(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent, s32 isUserLib);
 s32 func_0000245C(SceStubLibrary *stub, SceStubLibraryEntryTable *ent, s32 isUserStub);
@@ -445,8 +449,8 @@ void func_00002F04(void);
 void func_00002F28(void *arg0, u32 arg1);
 void func_00002F64(void);
 void func_00002F80(void *arg0, u32 arg1);
-s32 func_0000326C(void *arg0);
-s32 func_000039F4(s32 arg0);
+s32 func_0000326C(SceSceHeader *hdr);
+s32 func_000039F4(SceLoadCoreDecrypt handler);
 #if FW_VERSION >= 150
 s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 #endif
@@ -468,11 +472,11 @@ s32 func_000051C0(s32 arg0);
 s32 func_00005338(const char *s1, const char *s2);
 void func_000054D0(void);
 s32 func_000056D8(u8 *src, u8 **extra, u8 **name, u8 **comment, u16 *crc, u8 **data);
-u8 *func_000057D0(u8 *arg0, u8 *arg1);
-s32 func_00005858(s32 arg0);
-s32 func_00005894(s32 arg0);
-s32 func_000058D0(s32 arg0);
-s32 func_00005998(s32 arg0);
+char *func_000057D0(char *dst, const char *src);
+u8 *func_00005858(u8 *src);
+u8 *func_00005894(u8 *src);
+u8 *func_000058D0(u8 *src);
+s32 func_00005998(s32 value);
 s32 func_00005C5C(void); /* handler of the undefined-syscall number */
 void func_00005E20(void);
 s32 func_000061AC(SceSysmemUidCB *type, const char *name, s32 k1, SceSysmemUidCB **cb);
@@ -504,7 +508,7 @@ void sceKernelDeleteModule(SceModule *mod);
 #else
 s32 sceKernelDeleteModule(SceModule *mod);
 #endif
-M2C_UNK sceKernelDeleteUID(s32);
+s32 sceKernelDeleteUID(SceUID uid);
 SceModule *sceKernelFindModuleByAddress(u32 addr);
 SceModule *sceKernelFindModuleByName(const char *name);
 SceModule *sceKernelFindModuleByUID(SceUID uid);
@@ -515,8 +519,8 @@ s32 sceKernelGetUIDcontrolBlockWithType(SceUID uid, SceSysmemUidCB *type, SceSys
 s32 sceKernelIcacheClearAll(void);
 void sceKernelIcacheInvalidateAll(void);
 s32 sceKernelIcacheInvalidateRange(void *, u32);
-s32 sceKernelLinkLibraryEntries(s32 arg0, s32 arg1);
-void sceKernelLinkLibraryEntriesForUser(s32 arg0, s32 arg1);
+s32 sceKernelLinkLibraryEntries(SceStubLibraryEntryTable *ent, SceSize size);
+void sceKernelLinkLibraryEntriesForUser(SceStubLibraryEntryTable *ent, SceSize size);
 void sceKernelLinkLibraryEntriesWithModule(struct Unk_LoadCoreForKernel_C0913394_0 *arg0, s32 arg1, s32 arg2);
 s32 sceKernelLoadCoreMode(void);
 s32 sceKernelMaskLibraryEntries(void);
@@ -524,8 +528,8 @@ s32 sceKernelModuleAssign(SceModule *mod, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelModuleCount(void);
 SceModule *sceKernelModuleFromUID(SceUID uid);
 void *sceKernelQueryLoadCoreCB(void);
-s32 sceKernelRegisterLibrary(s32 arg0);
-void sceKernelRegisterLibraryForUser(s32 arg0);
+s32 sceKernelRegisterLibrary(SceResidentLibraryEntryTable *ent);
+void sceKernelRegisterLibraryForUser(SceResidentLibraryEntryTable *ent);
 s32 sceKernelRegisterModule(SceModule *mod);
 s32 sceKernelRegisterSystemCallTable(SceSyscallTable *table);
 s32 sceKernelReleaseModule(SceModule *mod);
@@ -602,6 +606,6 @@ s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel,
 s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, u32 *segSize, s32 numSegs, SceElf32PspRel *rel, s32 count);
 #endif
 
-s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);
+s32 sceKernelUnLinkLibraryEntries(SceStubLibraryEntryTable *ent, SceSize size);
 
 #endif
