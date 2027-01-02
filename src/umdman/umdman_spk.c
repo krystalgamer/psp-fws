@@ -601,11 +601,11 @@ s32 func_0000625C(s32 n, s32 a1, void *param) {
         ret = func_00009138(a1, param);
         break;
     case 9:
-        if (&D_00012D00 == NULL)
+        if (D_00012D00 == NULL)
             return 0xC021A006;
         if (&D_0001AD8C == NULL)
             return 0x80211020;
-        ret = func_000092A4(&D_00012D00, &D_0001AD8C, param);
+        ret = func_000092A4(D_00012D00, &D_0001AD8C, param);
         if (ret != 0)
             return ret;
         ret = func_00006250(param);
@@ -650,11 +650,11 @@ s32 func_0000625C(s32 n, s32 a1, void *param) {
         ret = func_000067DC(a1, param);
         break;
     case 9:
-        if (&D_00012D00 == NULL)
+        if (D_00012D00 == NULL)
             return 0xA006;
         if (&D_0001AD8C == NULL)
             return 0x1020;
-        ret = func_00006968(&D_00012D00, &D_0001AD8C, param);
+        ret = func_00006968(D_00012D00, &D_0001AD8C, param);
         if (ret != 0)
             return ret;
         ret = func_00006250(param);
@@ -885,7 +885,7 @@ s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out
     out->p4 = (u8 *)v;
     num = hdr->numKeys;
     out->p0 = (u8 *)dev;
-    ret = func_000067F8(out->p4, num, (u8 *)ret, n / 6 - 1, out);
+    ret = func_000067F8((SceUmdDiscKeyTbl *)out->p4, num, (SceUmdDevKeyIds *)ret, n / 6 - 1, out);
     if (ret != 0)
         return ret;
     return 0;
@@ -1004,7 +1004,7 @@ s32 func_00006968(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out
                 info->unk70 -= count;
         }
     }
-    return func_000067F8((u8 *)hdr, num, (u8 *)dev, numDev, out);
+    return func_000067F8((SceUmdDiscKeyTbl *)hdr, num, (SceUmdDevKeyIds *)dev, numDev, out);
 }
 #endif
 
@@ -1013,9 +1013,9 @@ INCLUDE_ASM("nonmatchings/umdman_spk", func_00006968);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000067F8(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
-    SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
-    s64 *devIds = (s64 *)(devBuf + 8);
+s32 func_000067F8(SceUmdDiscKeyTbl *disc, u32 numDisc, SceUmdDevKeyIds *dev, u32 numDev, SceUmdKeyPair *out) {
+    SceUmdDiscKeyEnt *discEnt = disc->ent;
+    s64 *devIds = dev->ids;
     u8 *devKeys = (u8 *)(devIds + numDev);
     u32 i, j;
 
@@ -1237,7 +1237,7 @@ s32 func_00006BB8(void) {
 s32 func_00006C68(SceUmdDrive *drive, s32 a1, s32 size, s32 a3, s32 a4, s32 a5) {
     SceUmdMkiParam param;
     u8 sense[0x12];
-    void *buf = &D_00012D00;
+    void *buf = D_00012D00;
     s32 alarm;
     s32 ret;
 
@@ -1307,7 +1307,7 @@ s32 func_00006E30(void) {
 s32 func_00006F84(SceUmdDrive *drive, s32 a1, s32 size, s32 a3, s32 a4, s32 a5) {
     SceUmdMkiParam param;
     u8 sense[0x12];
-    void *buf = &D_00012D00;
+    void *buf = D_00012D00;
     s32 alarm;
     s32 ret;
 
@@ -1885,7 +1885,7 @@ INCLUDE_ASM("nonmatchings/umdman_spk", sceUmdManSPKRestart);
 
 #if FW_VERSION >= 152
 s32 func_00007BC8_v152(void) {
-    return D_00012D00;
+    return D_00012D00[0].numKeys; /* the format version */
 }
 
 void func_00007BD4(s32 arg0) {
@@ -1901,11 +1901,11 @@ s32 func_000076B4(void) {
     return 0;
 }
 
-s32 *sceUmdManSPKGetMKI(void) {
-    return &D_00012D00;
+SceUmdKeyRecHdr *sceUmdManSPKGetMKI(void) {
+    return D_00012D00;
 }
 
-M2C_UNK *func_000079B8(void) {
+SceUmdDevKeyTbl *func_000079B8(void) {
     return &D_0001AD8C;
 }
 
@@ -2132,9 +2132,9 @@ s32 func_00007DC0(void) {
 
 s32 func_00007E38(s32 a, s32 b)
 {
-    s32 *p = &D_00012D00;
-    s32 n = p[3];
-    s32 r = func_00008374(&p[6], n, a, b);
+    SceUmdKeyRecHdr *mki = D_00012D00;
+    s32 n = mki[1].numKeys;
+    s32 r = func_00008374((SceUmdDiscKeyTbl *)&mki[2], n, a, b);
     if (r != 1)
         r = 0;
     return r;
@@ -2406,12 +2406,12 @@ s32 func_0000834C(void) {
     return 0;
 }
 
-s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
+s32 func_00008374(SceUmdDiscKeyTbl *tbl, s32 n, s32 a, s32 b) {
     u32 i;
-    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
+    SceUmdDiscKeyEnt *ent = tbl->ent;
 
     for (i = 0; i < n; i++) {
-        if (func_000084A0(e[i].key, a, b) == 1) {
+        if (func_000084A0(ent[i].idWords, a, b) == 1) {
             return 1;
         }
     }

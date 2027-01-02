@@ -29,7 +29,6 @@ struct SaveDirEntry;
 struct Sd1F34;
 struct Sd91A4;
 struct SfoCtx15374;
-struct SuAB4C;
 struct SuSfoWrap;
 struct Vec12Ptr;
 struct Vec20Full;
@@ -156,40 +155,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
-   back() keeps the `count - 1` index unfolded */
-struct Elem12 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-struct Vec12 {
-    Elem12 *data;
-    s32 count;
-    s32 capacity;
-    Elem12 &operator[](s32 i) { return data[i]; }
-    Elem12 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-struct Vec20 {
-    Elem20 *data;
-    s32 count;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
 namespace paf {
 class Framework {
 public:
@@ -299,6 +264,72 @@ namespace vsh {
 #endif
 
 #ifdef __cplusplus
+struct VArrElem {
+    s32 v;
+    ~VArrElem() {}
+};
+/* the three array members of Class_00022550 (template instances; real classes unknown). Each has its own
+   allocator type: their default-argument temporaries get separate stack slots */
+class VAlloc_0000E7B0 {
+public:
+    ~VAlloc_0000E7B0() {}
+};
+class VAlloc_0000E83C {
+public:
+    ~VAlloc_0000E83C() {}
+};
+class VAlloc_0000B37C {
+public:
+    ~VAlloc_0000B37C() {}
+};
+class VAlloc_0000E88C {
+public:
+    ~VAlloc_0000E88C() {}
+};
+class Arr_0000E7B0 {
+public:
+    Arr_0000E7B0(const VAlloc_0000E7B0 &a = VAlloc_0000E7B0());
+    ~Arr_0000E7B0();
+    void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000E7B0 alloc;
+};
+class Arr_0000E83C {
+public:
+    Arr_0000E83C(const VAlloc_0000E83C &a = VAlloc_0000E83C());
+    ~Arr_0000E83C();
+    void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000E83C alloc;
+};
+/* the timers of Class_00021038: 20-byte elements */
+class Arr_0000B37C {
+public:
+    Arr_0000B37C(const VAlloc_0000B37C &a = VAlloc_0000B37C());
+    ~Arr_0000B37C();
+    void Clear();
+    Elem20 *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000B37C alloc;
+};
+class Arr_0000E88C {
+public:
+    Arr_0000E88C(const VAlloc_0000E88C &a = VAlloc_0000E88C());
+    ~Arr_0000E88C();
+    void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000E88C alloc;
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
@@ -308,16 +339,15 @@ public:
     Class_00021038();
 #endif
     virtual ~Class_00021038();
-#if FW_VERSION < 201
-    u8 unk4[0x10];
+#if FW_VERSION < 271
+    Arr_0000E83C results;       /* 0x04 */
     s32 unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;
     u8 unk21;
     u8 pad22[2];
-    u8 unk24[0xC];
-    s32 unk30;
+    Arr_0000B37C timers;        /* 0x24 */
     s32 unk34;
     s32 unk38;
 #endif
@@ -492,7 +522,7 @@ public:
         }
     }
 
-    u8 pad18[0x4];
+    s32 unk18;                                  /* 0x18 */
     UnkPolyObj *unk1C;                          /* 0x1C */
     s32 unk20;                                  /* 0x20 */
     paf::SurfaceRCPtr<paf::Surface> tex;        /* 0x24 */
@@ -663,14 +693,6 @@ public:
 class Class_00021950 : public Class_000227B8_3 {
 public:
     virtual ~Class_00021950();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00022B58_2 is data (vptr = label - 8 + 8) */
-class Class_00022B58_2 {
-public:
-    virtual ~Class_00022B58_2();
 };
 #endif
 
@@ -1131,14 +1153,6 @@ struct SuArrS {
 };
 #endif
 
-#ifdef __cplusplus
-struct SuCb12 {
-    void (*fn)(void *, void *);
-    void *a;
-    void *b;
-};
-#endif
-
 typedef struct SuLog {
     void *(*alloc)(u32 size);
     void *unk4;
@@ -1170,6 +1184,7 @@ typedef struct SuRdr {
 typedef struct SuSysIf {
     void *unk0[6];
     void (*unk18)(s32 event);
+    void (*unk1C)(s32 event);   /* 1.50+ */
 } SuSysIf;
 
 /* the system_plugin's interface 1 (page attach hooks) */
@@ -1595,18 +1610,6 @@ struct Unk_func_0001346C_0 {
     paf::View *unk4;
 };
 
-struct Unk_func_000134AC_0 {
-    u8 pad0[0x4];
-    paf::View *unk4;
-    u8 pad8[0x14];
-    s32 unk1C;
-};
-
-struct Unk_func_000134AC_temp_s1 {
-    u8 pad0[0x4];
-    s32 unk4;
-};
-
 struct Unk_func_000134FC_0 {
     u8 pad0[0x30];
     s32 unk30;
@@ -1709,13 +1712,6 @@ struct Unk_func_00016ED4_0 {
     s32 unk100;
 };
 
-struct Unk_func_00018D40_0 {
-    u8 pad0[0x4];
-    paf::View *unk4;
-    u8 pad8[0x14];
-    s32 unk1C;
-};
-
 struct Unk_func_00018F94_0 {
     s32 unk0;
     s32 unk4;
@@ -1740,78 +1736,17 @@ struct Unk_vt_func_00010664_arg1 {
 
 #ifdef __cplusplus
 /* an array element type with a trivial (inlined, empty) destructor; real type unknown */
-struct VArrElem {
-    s32 v;
-    ~VArrElem() {}
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_0000DDFC {
-public:
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    void Clear();
-};
-#endif
-
-#ifdef __cplusplus
-/* the three array members of Class_00022550 (template instances; real classes unknown). Each has its own
-   allocator type: their default-argument temporaries get separate stack slots */
-class VAlloc_0000E7B0 {
-public:
-    ~VAlloc_0000E7B0() {}
-};
-class VAlloc_0000E83C {
-public:
-    ~VAlloc_0000E83C() {}
-};
-class VAlloc_0000E88C {
-public:
-    ~VAlloc_0000E88C() {}
-};
-class Arr_0000E7B0 {
-public:
-    Arr_0000E7B0(const VAlloc_0000E7B0 &a = VAlloc_0000E7B0());
-    ~Arr_0000E7B0();
-    void Clear();
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000E7B0 alloc;
-};
-class Arr_0000E83C {
-public:
-    Arr_0000E83C(const VAlloc_0000E83C &a = VAlloc_0000E83C());
-    ~Arr_0000E83C();
-    void Clear();
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000E83C alloc;
-};
-class Arr_0000E88C {
-public:
-    Arr_0000E88C(const VAlloc_0000E88C &a = VAlloc_0000E88C());
-    ~Arr_0000E88C();
-    void Clear();
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000E88C alloc;
-};
 #endif
 
 #ifdef __cplusplus
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_00011180 {
 public:
-    VArrElem *data;
+    struct SuStrEntry *data;
     s32 count;
     s32 capacity;
     Arr_00011180(const VAlloc &a = VAlloc());
+    ~Arr_00011180();
     void Clear();
 };
 #endif
@@ -1858,6 +1793,8 @@ public:
     s32 capacity;
     bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
+    ~VStrArray();
+    void Clear();
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
     void PushBack(const VStr &s);
@@ -1875,6 +1812,22 @@ class Class_00022B58 {
 public:
     Class_00022B58(s32 n);
     virtual ~Class_00022B58();
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    paf::PhScene *unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00022B58_2 is data (vptr = label - 8 + 8) */
+class Class_00022B58_2 {
+public:
+    virtual ~Class_00022B58_2();
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
@@ -1951,7 +1904,6 @@ typedef struct SuList {
 } SuList;
 
 #ifndef __cplusplus
-typedef struct Arr_0000DDFC Arr_0000DDFC;
 typedef struct Arr_0000E7B0 Arr_0000E7B0;
 typedef struct Arr_0000E83C Arr_0000E83C;
 typedef struct Arr_0000E88C Arr_0000E88C;
@@ -2018,9 +1970,6 @@ typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
-struct Arr_0000DDFC {
-    void *vptr;
-};
 struct Arr_0000E7B0 {
     void *vptr;
 };
@@ -2937,13 +2886,14 @@ s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
 void func_0000AD30(M2C_UNK **arg0);
 void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
-void func_0000B090(SuJobCtx *arg0, paf::PhWidget *arg1);
+void func_0000B090(SuResultMgr *mgr, paf::PhWidget *w);
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1);
-void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
-void func_0000B258(SuStateObj *arg0, s32 arg1);
+void func_0000B22C(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000B258(SuResultMgr *mgr, s32 result);
 s32 func_0000B34C(s32);
+#if FW_VERSION >= 201
 void func_0000B37C(SuVec *arg0);
-M2C_UNK func_0000B420(s32);
+#endif
 s32 func_0000B50C(void *arg0, s32 arg1);
 void func_0000B518(SuStateObj *arg0);
 void func_0000B55C(SuVec *obj, const s32 *v);
@@ -2951,21 +2901,21 @@ s32 func_0000B58C(SpSaveA40 *arg0, s32 arg1);
 s32 func_0000B5E4(s32, s32, s32, s32, s32);
 s32 func_0000B74C(SpSaveA40 *arg0);
 s32 func_0000B75C(s32, s32);
-void func_0000B914(SuJobCtx *arg0);
+void func_0000B914(SuJobEntry *entry);
 void func_0000B944(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000B95C(void);
 void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);
 void func_0000B9BC(s32 arg0);
 #if FW_VERSION == 100
-s32 func_0000B9D8(struct SdMgrE554 *mgr, s32 job);
+s32 func_0000B9D8(struct SuJobMgr *mgr, s32 job);
 #else
 s32 func_0000B9D8(void);
 #endif
 s32 func_0000BB94(s32);
-s32 func_0000BC04(SuStateObj *arg0);
-void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
+s32 func_0000BC04(SuJobMgr *mgr);
+void func_0000BC60(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg);
+void func_0000BDF0(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b);
 s32 func_0000BF1C(s32, s32);
 s32 func_0000BF70(s32, s32);
 void func_0000BFA8(void);
@@ -3059,7 +3009,7 @@ s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
 #endif
 M2C_UNK func_0000DA2C(s32);
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
-void func_0000DD2C(s32 arg0, SuJobCtx *arg1);
+void func_0000DD2C(s32 a, SuPageCtx *ctx);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(SuStateObj *arg0);
 void func_0000DE50(SuVec *arr, const void *e);
@@ -3075,9 +3025,9 @@ void func_0000E180(paf::PhWidget *, SuPageCtx *, u8);
 s32 func_0000E180(s32, s32, s32);
 #endif
 void func_0000E274(SuStateObj *arg0, s32 arg1, s32 arg2);
-void func_0000E28C(void *o, s32 x);
+void func_0000E28C(SuJobMgr *mgr, s32 x);
 void func_0000E2DC(s32 arg0);
-void func_0000E500(void *arg0, s32 arg1);
+void func_0000E500(SuJobMgr *mgr, s32 job);
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E768(struct Unk_func_0000E768_0 *arg0);
 void func_0000E83C(SuVec *obj);
@@ -3172,10 +3122,8 @@ s32 func_00011024(void);
 void func_00011110(Class_00022B58 *arg0);
 s32 func_00011150(s32);
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_00011190(SuArrS *arg0);
 void func_000111A4(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000111EC(s32 arg0);
-M2C_UNK func_000111F8(void *);
 void func_00011208(s32 arg0);
 void func_00011224(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_0001125C(SuOptionMenu *arg0);
@@ -3254,7 +3202,7 @@ void func_000133EC(M2C_UNK **arg0);
 void func_00013428(void *arg0, s32 arg1, s32 arg2);
 s32 func_0001346C(struct Unk_func_0001346C_0 *arg0);
 s32 func_0001348C(void);
-void func_000134AC(struct Unk_func_000134AC_0 *arg0);
+void func_000134AC(Class_00022B58 *arg0);
 void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2);
 s32 func_0001351C(s32);
 s32 func_00013528(void);
@@ -3265,9 +3213,7 @@ void func_0001358C(void);
 void func_000135A8(void);
 void func_000135C4(struct Unk_func_000135C4_0 *arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3);
 u8 func_000135FC(struct Unk_func_000135FC_0 *arg0);
-s32 func_00013604(SuArrM *arg0);
 s32 func_00013630(SuRdr *p, void *buf, s32 c, s32 d);
-s32 func_00013680(SuArrM *arg0);
 s32 func_00013708(struct Unk_func_00013708_0 *arg0);
 s32 func_00013710(struct Unk_func_00013710_0 *arg0);
 s32 func_00013718(struct Unk_func_00013718_0 *arg0);
@@ -3426,7 +3372,7 @@ s32 func_00018A60(s32, s32, s32, s32);
 void func_00018BAC(...);
 void func_00018C8C(s32 *o, s32 arg1);
 void func_00018D20(SuStateObj *arg0);
-void func_00018D40(struct Unk_func_00018D40_0 *arg0);
+void func_00018D40(Class_00022B58 *arg0);
 #if FW_VERSION < 201
 s32 func_00018D78(s32 arg0, s32 arg1);
 #else
@@ -3656,8 +3602,8 @@ extern "C" void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3
 #else
 extern "C" void func_0000CDFC(void);
 #endif
-struct SdMgrE554;
-extern "C" void func_0000E554(struct SdMgrE554 *mgr, void *job, s32 state);
+struct SuJobMgr;
+extern "C" void func_0000E554(struct SuJobMgr *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 #if defined(__cplusplus) && FW_VERSION < 201
 extern "C" void func_00011274(EntArr *, Ent16 *);

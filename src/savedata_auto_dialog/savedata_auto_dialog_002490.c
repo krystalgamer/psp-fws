@@ -468,7 +468,7 @@ Class_0001F790::Class_0001F790(s32 arg1) : Class_0001FFC8(arg1) {
 Class_0001F790::~Class_0001F790() {
 }
 
-extern "C" void func_0000DE84(s32, void **, s32, u8 *);
+extern "C" void func_0000DE84(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
 #endif
 
 #if FW_VERSION == 100
@@ -480,7 +480,7 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
         paf::View *view = o->GetView24();
         SdSaveEntry *item = (SdSaveEntry *)obj2->item;
         s32 kind = item->state;
-        void *p = obj2;
+        SdPreviewLoader *p = obj2;
         if (kind == 2) {
             func_0000DA54(view, (paf::PhWidget *) w, obj2->curIndex);
         } else {
@@ -490,12 +490,12 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
                 func_0000DC6C(view, (paf::PhWidget *) w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = obj->pageMgr->unk58;
+                    SdPreviewLoader *r = (SdPreviewLoader *) obj->pageMgr->unk58;
                     if (r != 0) {
                         p = r;
                     }
                 }
-                func_0000DE84((s32) view, (void **) w, obj2->curIndex, (u8 *) p + 0x24);
+                func_0000DE84(view, (paf::PhWidget *) w, obj2->curIndex, *(paf::SurfaceRCPtr<paf::Surface> *) &p->unk24);
             }
         }
         ret = 1;
@@ -529,10 +529,10 @@ extern "C" s32 func_00002888(SuPageCtx *ctx, SdPreviewLoader *loader) {
     if (type == 3) {
         SdPreviewLoader *def = (SdPreviewLoader *) ctx->pageMgr->unk58;
         if (def != 0) icon = def;
-        func_0000DE84(view, (void * *) list, loader->curIndex, (u8 *) ((paf::SurfaceRCPtr<paf::Surface> *) &icon->unk24));
+        func_0000DE84(view, list, loader->curIndex, *(paf::SurfaceRCPtr<paf::Surface> *) &icon->unk24);
         return 1;
     }
-    func_0000DE84(view, (void * *) list, loader->curIndex, (u8 *) ((paf::SurfaceRCPtr<paf::Surface> *) &loader->unk24));
+    func_0000DE84(view, list, loader->curIndex, *(paf::SurfaceRCPtr<paf::Surface> *) &loader->unk24);
     return 1;
 }
 #endif
@@ -717,7 +717,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
 void func_00002E08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
     SuWidget *c;
-    if (o->unk51 != 0 || func_0000AFB8((SuStateObj *)(o->jobMgr)) != 0) {
+    if (o->unk51 != 0 || func_0000AFB8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

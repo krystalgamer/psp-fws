@@ -217,7 +217,7 @@ extern "C" void func_00001D20(SuPageCtx *arg0, u32 err) {
     if (func_000008C0(D_000205B0) != 2 && func_000008C0(D_000205B0) != 3) {
         D_000205B0->host->GetView28()->PlaySound("snd_cancel");
     }
-    func_0000ADC4((SuJobCtx *) arg0->jobMgr, (void (*)(void *, void *)) func_00001BD8, arg0, 0);
+    func_0000ADC4(arg0->jobMgr, (void (*)(void *, void *)) func_00001BD8, arg0, 0);
 }
 
 extern "C" void func_00001DE0(SuPageCtx *arg0, u32 err) {
@@ -542,7 +542,7 @@ extern "C" void func_00001438(SuPageCtx *arg0, u32 err) {
     if (func_000008C0(D_000205B0) != 2 || func_000008C0(D_000205B0) != 3) {
         D_000205B0->host->GetView28()->PlaySound("snd_cancel");
     }
-    func_0000ADC4((SuJobCtx *) arg0->jobMgr, (void (*)(void *, void *)) func_00001AA0, arg0, 0);
+    func_0000ADC4(arg0->jobMgr, (void (*)(void *, void *)) func_00001AA0, arg0, 0);
 }
 
 extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err) {
@@ -568,7 +568,7 @@ void func_00001438(SuPageCtx *arg0, u32 err) {
     SuPageCtx *g = D_000205B0;
     s32 r = func_00001CA4(err, func_000008C0(arg0));
     g->unk54->result = r;
-    func_0000ADC4((SuJobCtx *) arg0->jobMgr, (void (*)(void *, void *)) func_000015C0, arg0, 0);
+    func_0000ADC4(arg0->jobMgr, (void (*)(void *, void *)) func_000015C0, arg0, 0);
 }
 #endif
 

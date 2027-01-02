@@ -31,11 +31,11 @@ Class_00022070::~Class_00022070() {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000603C(s32 *p) {
     s32 *q = p + 1;
-    if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
+    if (q[1] != 0 && func_0000BC04((SuJobMgr *)((void *)p[0xD])) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
         ((void (*)(void *, s32)) func_00005AA8)(q, t);
-        func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
+        func_0000BDF0((SuJobMgr *)p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
 
@@ -71,11 +71,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021E48);
 #if FW_VERSION < 150
 extern "C" void func_000057D4(s32 *p) {
     s32 *q = p + 1;
-    if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
+    if (q[1] != 0 && func_0000BC04((SuJobMgr *)((void *)p[0xD])) == 0) {
         u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
         p[5] = t;
         ((void (*)(void *, s32)) func_00005AA8)(q, t);
-        func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
+        func_0000BDF0((SuJobMgr *)p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
 
@@ -438,7 +438,7 @@ extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
     if (page->unk54 == idx) return;
     w->KillTimerCB(0xCC);
     if (o->unk51 != 0) return;
-    if (func_0000BC04((SuStateObj *) o->jobMgr) != 0) return;
+    if (func_0000BC04(o->jobMgr) != 0) return;
     if (o->unk53 != 0) return;
     page->unk54 = idx;
     if (page->unk58 != 0) {
@@ -456,7 +456,7 @@ extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
 extern "C" s32 func_00003A40(SdPreviewLoader *);
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
     if (o == NULL) { w->KillTimerCB(0x78); return; }
-    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04(((SuListPage *)o)->ctx->jobMgr) != 0) { w->KillTimerCB(0x78); return; }
     if (((SuPageCtx *) ((SuListPage *) o)->ctx)->unk53 != 0) { w->KillTimerCB(0x78); return; }
     if (func_00003A40((SdPreviewLoader *)((SuListPage *) o)->unk58) == 0) { w->KillTimerCB(0x78); return; }
 }
@@ -612,7 +612,7 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *ctx) {
     if (ctx->unk54 == idx) return;
     w->KillTimerCB(0xCC);
     if (o->unk51 != 0) return;
-    if (func_0000BC04((SuStateObj *)(o->jobMgr)) != 0) return;
+    if (func_0000BC04(o->jobMgr) != 0) return;
     ctx->unk54 = idx;
     func_000040D0(ctx->unk58);
     func_0000328C((Class_00022578 *)ctx->unk58, (s32) func_0000A958(o->table, idx), idx);
@@ -637,7 +637,7 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *page) {
     if (page->unk54 == idx) return;
     w->KillTimerCB(0xCC);
     if (o->unk51 != 0) return;
-    if (func_0000BC04((SuStateObj *) o->jobMgr) != 0) return;
+    if (func_0000BC04(o->jobMgr) != 0) return;
 #if FW_VERSION >= 103
     if (o->unk53 != 0) return;
 #endif
@@ -659,7 +659,7 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *page) {
 extern "C" s32 func_00003A40(SdPreviewLoader *);
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
     if (o == NULL) { w->KillTimerCB(0x78); return; }
-    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04(((SuListPage *)o)->ctx->jobMgr) != 0) { w->KillTimerCB(0x78); return; }
     if (((SuPageCtx *) ((SuListPage *) o)->ctx)->unk53 != 0) { w->KillTimerCB(0x78); return; }
     if (func_00003A40((SdPreviewLoader *)((SuListPage *) o)->unk58) == 0) { w->KillTimerCB(0x78); return; }
 }
@@ -703,7 +703,7 @@ extern "C" s32 func_00003A40(SdPreviewLoader *);
 #if FW_VERSION == 100
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
     if (o == NULL) { w->KillTimerCB(0x78); return; }
-    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04(((SuListPage *)o)->ctx->jobMgr) != 0) { w->KillTimerCB(0x78); return; }
     if (func_00003A40((SdPreviewLoader *)o->unk58) == 0) { w->KillTimerCB(0x78); return; }
 }
 

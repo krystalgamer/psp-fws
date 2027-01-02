@@ -35,7 +35,7 @@ extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuLis
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) {
+    if (func_0000AFB8(arg->ctx->jobMgr) != 0) {
         goto kill;
     }
     {
@@ -92,7 +92,7 @@ extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuLis
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
+    if (func_0000AFB8(arg->ctx->jobMgr) != 0) { goto kill; }
     {
         SuPageCtx *ctx = arg->ctx;
         if (ctx->table->ready == 0) return;
@@ -221,17 +221,17 @@ s32 func_00005148(SuListPage *o, u8 flag) {
     paf::PhXmList *p = q->list;
     Class_00020098Ex *c = (Class_00020098Ex *)q->pageMgr;
     s32 idx;
-    SuJobCtx *obj;
+    SuListItem *obj;
     s32 job;
     idx = p->itemCount != 0 ? p->curIndex : -1;
-    obj = (SuJobCtx *)func_0000FC80(c, idx);
+    obj = func_0000FC80(c, idx);
     if (obj == 0) {
         return 0;
     }
     func_0000BD58((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
     func_0000AFC4(o->ctx->jobMgr, job);
-    obj->unk0C = job;
+    obj->jobId = job;
     return 1;
 }
 #endif
@@ -468,7 +468,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00020098Ex *c;
-    func_0000B084((struct SdMgrB084 *)self->ctx->jobMgr, (void *) job, 3);
+    func_0000B084(self->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;
@@ -633,7 +633,7 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
         return;
     }
     s32 idx;
-    if (func_0000AFB8((SuStateObj *)s->jobMgr) != 0) {
+    if (func_0000AFB8(s->jobMgr) != 0) {
         return;
     }
 #if FW_VERSION >= 103

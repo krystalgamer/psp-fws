@@ -167,11 +167,32 @@ typedef union {
     } w;
 } UmdLbaKey;
 
-/* func_00008374 table entry (0x18 bytes) */
+/* record header of the disc key data (MKI): first a record with the format version, then one with the number of keys */
 typedef struct {
-    UmdLbaKey key;
-    u8 pad[0x10];
-} UmdLbaRange;
+    u32 numKeys;
+    u8 unk4[8];
+} SceUmdKeyRecHdr;
+
+/* the drive's own key table */
+typedef struct {
+    u32 size;
+    u8 unk4[0x20];
+    u8 keys[1];                 /* 0x24 */
+} SceUmdDevKeyTbl;
+
+/* the disc's key table (in the MKI data, after the two SceUmdKeyRecHdr records): one key, then the (id, key) entries */
+typedef struct {
+    union {
+        s64 id;
+        UmdLbaKey idWords;
+    };
+    u8 key[0x10];
+} SceUmdDiscKeyEnt;
+
+typedef struct {
+    u8 key[0x10];
+    SceUmdDiscKeyEnt ent[1];
+} SceUmdDiscKeyTbl;
 
 typedef struct UmdQItem {
     s32 unk0;
@@ -340,7 +361,7 @@ extern M2C_UNK D_00012C80;
 extern u32 D_00012CC0[];
 extern s32 D_00012CD0;
 extern s32 D_00012CD4;
-extern s32 D_00012D00;
+extern SceUmdKeyRecHdr D_00012D00[]; /* the MKI data: [0] holds the format version, a SceUmdDiscKeyTbl follows [1] */
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern s32 D_000131A0;
 extern s32 D_000131B0;
@@ -415,7 +436,7 @@ extern s32 D_00019C74;
 #if FW_VERSION == 152
 extern s32 D_0001A45C;
 #endif
-extern M2C_UNK D_0001AD8C;
+extern SceUmdDevKeyTbl D_0001AD8C;
 extern s32 D_0001ADF0;
 extern s32 D_0001AE1C;
 extern s32 D_0001AF24;
@@ -543,11 +564,6 @@ typedef struct {
 
 #if FW_VERSION < 201
 typedef struct {
-    s64 id;
-    u8 key[0x10];
-} SceUmdDiscKeyEnt;
-
-typedef struct {
     u8 *p0;
     u8 *p1;
     u8 *p2;
@@ -563,13 +579,9 @@ typedef struct {
 } SceUmdKeyPair;
 #endif
 
-#if FW_VERSION < 201
-/* record header of the disc key data (MKI): one unused record, then the key record */
-typedef struct {
-    u32 numKeys;
-    u8 unk4[8];
-} SceUmdKeyRecHdr;
 
+
+#if FW_VERSION < 201
 /* end of the 1.52 key records: the last 0x10 bytes used as key data, then the number of sectors they cover */
 typedef struct {
     u8 key[0x10];
@@ -592,12 +604,12 @@ typedef struct {
     u8 unk7;
 } SceUmdAccessLimitParam;
 
-/* the drive's own key table */
+
+/* SceUmdDevKeyTbl.keys: the ids, 0x10 bytes, then one 0x10-byte key per id */
 typedef struct {
-    u32 size;
-    u8 unk4[0x20];
-    u8 keys[1];                 /* 0x24 */
-} SceUmdDevKeyTbl;
+    u8 unk0[8];
+    s64 ids[1];
+} SceUmdDevKeyIds;
 #endif
 
 typedef struct SceUmdRead10Param {
@@ -653,7 +665,7 @@ s32 func_000076B4(void);
 void func_000076C0(s32 arg0);
 s32 func_00007954(void);
 s32 func_000079A4(void);
-M2C_UNK *func_000079B8(void);
+SceUmdDevKeyTbl *func_000079B8(void);
 void func_000079C4(u32 v);
 s32 func_000079E0(u32 *out);
 u32 func_00007A0C(void);
@@ -693,7 +705,7 @@ s32 func_000082D4(void);
 s32 func_000082FC(void);
 s32 func_00008324(void);
 s32 func_0000834C(void);
-s32 func_00008374(void *p, s32 n, s32 a, s32 b);
+s32 func_00008374(SceUmdDiscKeyTbl *tbl, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00008410(s32 cmd, SceUmdSpkParam *spk);
@@ -1086,7 +1098,7 @@ s32 sceUmdManSPKCheckAuth(void);
 void sceUmdManSPKDisableIntr(u32 mask);
 void sceUmdManSPKEnableIntr(u32 mask);
 s32 sceUmdManSPKEndCmd(s32 n, void *reply, s32 a2);
-s32 *sceUmdManSPKGetMKI(void);
+SceUmdKeyRecHdr *sceUmdManSPKGetMKI(void);
 void sceUmdManSPKInitConfiguration(void);
 s32 sceUmdManSPKRestart(s32);
 s32 sceUmdManSPKSetupCmd(s32 n, s32 size, void *buf);

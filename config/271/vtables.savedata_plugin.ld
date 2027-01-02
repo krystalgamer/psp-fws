@@ -22,3 +22,5 @@ _ZN9VStrArray7ReserveEi = func_000190E0;
 _ZN8SuJobCtx5ResetEii = func_000102C4;
 _ZN14Class_000224885CloseEv = func_0000CE64;
 _ZN14Class_000226A05ResetEv = func_0000FBF8;
+_ZN9VStrArrayD1Ev = func_00013604;
+_ZN9VStrArray5ClearEv = func_00013680;

@@ -22,33 +22,33 @@ u8 func_00010070(SuOptionMenu *arg0) {
     return arg0->isOpen;
 }
 
-s32 func_00010078(SuArrM *arg0) {
-    if (arg0->data != 0) {
-        s32 i = arg0->count - 1;
+VStrArray::~VStrArray() {
+    if (data != 0) {
+        s32 i = count - 1;
         if (i < 0) {
-            sce_paf_private_free2(arg0->data);
+            sce_paf_private_free2(data);
         } else {
-            for (i = arg0->count - 1; i >= 0; i--) {
-                arg0->data[i].~SuMem_00000464();
+            for (i = count - 1; i >= 0; i--) {
+                ((SuMem_00000464 *)data)[i].~SuMem_00000464();
             }
-            sce_paf_private_free2(arg0->data);
+            sce_paf_private_free2(data);
         }
     }
 }
 
-s32 func_000100F4(SuArrM *arg0) {
-    if (arg0->data != 0) {
-        if (arg0->count <= 0) {
-            sce_paf_private_free2(arg0->data);
+void VStrArray::Clear() {
+    if (data != 0) {
+        if (count <= 0) {
+            sce_paf_private_free2(data);
         } else {
-            for (s32 i = 0; i < arg0->count; i++) {
-                arg0->data[i].~SuMem_00000464();
+            for (s32 i = 0; i < count; i++) {
+                ((SuMem_00000464 *)data)[i].~SuMem_00000464();
             }
-            sce_paf_private_free2(arg0->data);
+            sce_paf_private_free2(data);
         }
-        arg0->data = 0;
-        arg0->count = 0;
-        arg0->capacity = 0;
+        data = 0;
+        count = 0;
+        capacity = 0;
     }
 }
 

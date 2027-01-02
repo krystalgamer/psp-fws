@@ -38,3 +38,5 @@ _ZN14Class_000252B85ClearEv = func_0000E454;
 _ZN9VStrArray7ReserveEi = func_000160CC;
 _ZN9SuWidgetV10KillTimerVEi = _ZN3paf9PhHandler11KillTimerCBEi;
 _ZN14Class_000252885ResetEv = func_00013DB8;
+_ZN9VStrArrayD1Ev = func_00010078;
+_ZN9VStrArray5ClearEv = func_000100F4;

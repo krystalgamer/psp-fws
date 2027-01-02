@@ -566,7 +566,7 @@ static inline s32 createUmdSync(SceUmdDrive *drive) {
     drive->semaId = id;
     id = sceKernelCreateEventFlag("SceUmdMan", 0, 0xFFFF, NULL);
     if (id < 0) {
-        sceKernelDeleteSema(*(SceUID *)((u8 *)drive->ataDrive + 0x10));
+        sceKernelDeleteSema(drive->ataDrive->semaId);
         return id;
     }
     *(SceUID *)&drive->cmd = id;
@@ -7561,7 +7561,7 @@ void func_000074F4(void) {
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSPKRestart);
 
 s32 func_000076B4(void) {
-    return D_00012D00;
+    return D_00012D00[0].numKeys; /* the format version */
 }
 
 void func_000076C0(s32 arg0) {
@@ -7590,11 +7590,11 @@ s32 func_000079A4(void) {
     return 0;
 }
 
-s32 *sceUmdManSPKGetMKI(void) {
-    return &D_00012D00;
+SceUmdKeyRecHdr *sceUmdManSPKGetMKI(void) {
+    return D_00012D00;
 }
 
-M2C_UNK *func_000079B8(void) {
+SceUmdDevKeyTbl *func_000079B8(void) {
     return &D_0001AD8C;
 }
 
@@ -7713,9 +7713,9 @@ INCLUDE_ASM("nonmatchings/umdman", func_00007DC0);
 
 s32 func_00007E38(s32 a, s32 b)
 {
-    s32 *p = &D_00012D00;
-    s32 n = p[3];
-    s32 r = func_00008374(&p[6], n, a, b);
+    SceUmdKeyRecHdr *mki = D_00012D00;
+    s32 n = mki[1].numKeys;
+    s32 r = func_00008374((SceUmdDiscKeyTbl *)&mki[2], n, a, b);
     if (r != 1)
         r = 0;
     return r;
@@ -7801,12 +7801,12 @@ s32 func_0000834C(void) {
     return 0;
 }
 
-s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
+s32 func_00008374(SceUmdDiscKeyTbl *tbl, s32 n, s32 a, s32 b) {
     u32 i;
-    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
+    SceUmdDiscKeyEnt *ent = tbl->ent;
 
     for (i = 0; i < n; i++) {
-        if (func_000084A0(e[i].key, a, b) == 1) {
+        if (func_000084A0(ent[i].idWords, a, b) == 1) {
             return 1;
         }
     }

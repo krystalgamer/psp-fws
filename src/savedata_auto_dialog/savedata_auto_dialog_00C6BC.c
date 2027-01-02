@@ -927,7 +927,7 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) 
     if (e == 0) return;
     Data_D718 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000AFB8((SuStateObj *)(ctx->f18)) != 0) goto kill;
+    if (func_0000AFB8((SuJobMgr *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
         s32 cur = ctx->f20->f50->f10;
@@ -1279,21 +1279,17 @@ Arr_0000E254::Arr_0000E254(const VAlloc &) : data(NULL), count(0), capacity(0) {
 #endif
 
 #if FW_VERSION < 150
-M2C_UNK func_0000E264(SuArrS *arg0) {
-    if (arg0->data != 0) {
-        for (s32 i = arg0->count - 1; i >= 0; i--) {
-            arg0->data[i].str.~Str_0000053C();
+Arr_0000E254::~Arr_0000E254() {
+    if (data != 0) {
+        for (s32 i = count - 1; i >= 0; i--) {
+            data[i].str.~Str_0000053C();
         }
         {
-            SuStrEntry *old = arg0->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
     }
 }
-#endif
-
-#if FW_VERSION < 201
-// symbol: func_0000E2CC
 #endif
 
 #if FW_VERSION < 150
@@ -1739,11 +1735,8 @@ Class_000200B8::~Class_000200B8() {
 
 #if FW_VERSION < 150
 void Class_000200B8_2::LoadTexture() {
-    paf::SurfaceRCPtr<paf::Surface> *d = (paf::SurfaceRCPtr<paf::Surface> *) &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
-    d->operator=(*(paf::Surface **)&t);
+    unk18 = 0;
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
 
 void func_0000EF10(SuStateObj *arg0, s32 arg1) {
@@ -1761,7 +1754,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) this, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4(w, this->jobId);
-    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, (void *) this->jobId, 2);
+    func_0000B084(this->owner->jobMgr, (void *) this->jobId, 2);
     return 1;
 }
 #endif
@@ -1808,7 +1801,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_0000B084(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -1866,7 +1859,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     if (loader == 0) return;
-    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_0000B084(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->owner->unk51 != 0) {
         loader->nextIndex = -1;
         goto bad;
@@ -1917,7 +1910,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, (void *) o->jobId, 3);
+    func_0000B084(o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 
@@ -1951,7 +1944,7 @@ void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk38 = arg1;
     arg0->unk3C = arg2;
     arg0->unk08 = 0;
-    func_0000FFEC((VList *)((u8 *)arg0 + 0xC));
+    func_0000FFEC((VList *)&arg0->list);
     arg0->unk54 = -1;
     arg0->unk44 = 0;
     arg0->unk4C = 0;
@@ -1969,7 +1962,7 @@ union M133U { M133N *p; unsigned char b[4]; };
 void SuJobCtx::ClearItems(s32 arg1) {
     M133It t[3];
     M133N *n;
-    M133N *end = (M133N *) unk0C;
+    M133N *end = (M133N *) list.head;
     t[0].p = end->next;
     t[1].p = end;
     if (t[0].p != end) {
@@ -1977,7 +1970,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
             void **it = ((M133U *)&t[0])->p->item;
             if (it != 0) {
                 ((void (*)(void **))(*(void ***)it)[1])(it);
-                end = (M133N *) unk0C;
+                end = (M133N *) list.head;
             }
             t[2].p = t[0].p;
             n = t[0].p->next;
@@ -1990,7 +1983,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
         unk40 = 0;
     }
     unk44 = 0;
-    func_0000FFEC((VList *)((void *) &unk0C));
+    func_0000FFEC((VList *)&list);
     unk3C = arg1;
     unk4C = 0;
 }
@@ -2279,7 +2272,7 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *)(a3->unk38->jobMgr)) != 0) {
+    if (func_0000AFB8(a3->unk38->jobMgr) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -2305,7 +2298,7 @@ extern "C" void func_0000FDE8(paf::PhWidget *w, paf::PhTimer *, s32, struct ObjF
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *) o->unk38->jobMgr) != 0) {
+    if (func_0000AFB8(o->unk38->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }
@@ -2489,12 +2482,10 @@ Class_000200D0::Class_000200D0(s32 n) : Class_000201C8(n), unk30(-1), unk34(0) {
 }
 
 Class_000201C8::~Class_000201C8() {
-    func_00010458((SuArrM *)((s32) ((u8 *) (u8 *) this + 0x20)));
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 Class_000201C8::~Class_000201C8() {
-    func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif

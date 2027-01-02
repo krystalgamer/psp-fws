@@ -114,6 +114,5 @@ void VStrArray::Reserve(s32 n) {
 }
 
 Class_00022B58_2::~Class_00022B58_2() {
-    func_00013604((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif

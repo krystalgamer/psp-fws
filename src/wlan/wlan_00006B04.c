@@ -282,24 +282,24 @@ s32 func_000071F8(SceSize args, void *argp) {
     return 0;
 }
 
-s32 func_000090E8(struct Unk_func_000090E8_0 *arg0, s32 arg1, s8 *arg2) {
-    s32 temp_s1;
+s32 func_000090E8(SceWlanMac *mac, s32 reg, s8 *val) {
+    s32 ret;
 
-    *arg2 = 0;
-    sceKernelWaitSema(arg0->unkC, 1, NULL);
-    temp_s1 = __builtin_allegrex_max(func_0000BD90((s32) &arg0->unkC, arg1, 1, (s32) arg2), -1);
-    sceKernelSignalSema(arg0->unkC, 1);
-    return temp_s1;
+    *val = 0;
+    sceKernelWaitSema(mac->bus.sema, 1, NULL);
+    ret = __builtin_allegrex_max(func_0000BD90(&mac->bus, reg, 1, val), -1);
+    sceKernelSignalSema(mac->bus.sema, 1);
+    return ret;
 }
 
-s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2) {
-    s32 temp_s1;
-    u8 temp_s2;
+s32 func_00009160(SceWlanMac *mac, s32 reg, u8 *val) {
+    s32 ret;
+    u8 v;
 
-    temp_s2 = *arg2;
-    sceKernelWaitSema(arg0->unkC, 1, NULL);
-    temp_s1 = __builtin_allegrex_max(func_0000BE8C((s32) &arg0->unkC, arg1, (s32) temp_s2, 1), -1);
-    sceKernelSignalSema(arg0->unkC, 1);
-    return temp_s1;
+    v = *val;
+    sceKernelWaitSema(mac->bus.sema, 1, NULL);
+    ret = __builtin_allegrex_max(func_0000BE8C(&mac->bus, reg, v, 1), -1);
+    sceKernelSignalSema(mac->bus.sema, 1);
+    return ret;
 }
 #endif

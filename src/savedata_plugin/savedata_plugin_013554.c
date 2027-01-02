@@ -774,7 +774,7 @@ s32 func_00013EBC(SuRdr *o, char *buf, s32 size) {
 
 s32 func_00013F38(SuRdr *p, const char *dir) {
     char path[0x100];
-    u8 de[0x160];
+    SceIoDirent de;
     s32 fd;
     s32 r;
     s32 n;
@@ -783,22 +783,22 @@ s32 func_00013F38(SuRdr *p, const char *dir) {
 
     n = 0;
     blocks = 0;
-    sce_paf_private_memset((s32) de, 0, 0x160);
+    sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
         return fd;
     }
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        func_000151EC(dir, (const char *) (de + 0x58), path);
-        if ((*(s32 *) de & 0x2000) == 0) {
+        func_000151EC(dir, de.d_name, path);
+        if ((de.d_stat.st_mode & 0x2000) == 0) {
             continue;
         }
         n++;
-        size = *(s32 *) (de + 8);
+        size = (s32) de.d_stat.st_size;
         if (size <= 0) {
             continue;
         }
@@ -823,31 +823,31 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00021530);
 #if FW_VERSION < 201
 s32 func_00014040(SuRdr *p, const char *dir) {
     char path[0x100];
-    u8 de[0x160];
+    SceIoDirent de;
     s32 fd;
     s32 r;
     s32 n;
 
     n = 0;
-    sce_paf_private_memset((s32) de, 0, 0x160);
+    sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
         return fd;
     }
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        func_000151EC(dir, (const char *) (de + 0x58), path);
-        if ((*(s32 *) de & 0x2000) == 0) {
+        func_000151EC(dir, de.d_name, path);
+        if ((de.d_stat.st_mode & 0x2000) == 0) {
             continue;
         }
         if (n < p->unk120) {
             n++;
             continue;
         }
-        sce_paf_private_sprintf(p->file, D_000228DC, de + 0x58);
+        sce_paf_private_sprintf(p->file, D_000228DC, de.d_name);
         break;
     }
     r = sceIoDclose(fd);
@@ -1402,12 +1402,12 @@ s32 func_00015650(void) {
 
 #if FW_VERSION == 100
 s32 func_000156D4(s32 arg0) {
-    u8 de[0x160];
+    SceIoDirent de;
     s32 fd;
     s32 r;
     s32 n;
 
-    sce_paf_private_memset((s32) de, 0, 0x160);
+    sce_paf_private_memset((s32) &de, 0, sizeof(de));
     r = func_00015068(D_000228C8);
     if (r != 1) {
         return r;
@@ -1417,15 +1417,15 @@ s32 func_000156D4(s32 arg0) {
         return fd;
     }
     n = 0;
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        if ((*(s32 *) de & 0xF000) != 0x1000) {
+        if ((de.d_stat.st_mode & 0xF000) != 0x1000) {
             continue;
         }
-        n += func_000154C8((s32) (de + 0x58)) > 0;
+        n += func_000154C8((s32) (de.d_name)) > 0;
     }
     r = sceIoDclose(fd);
     if (r < 0) {
@@ -1583,7 +1583,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022908);
 
 #if FW_VERSION == 100
 s32 func_00014900(u8 *out, s32 max, s32 skip) {
-    u8 de[0x160];
+    SceIoDirent de;
     char path[0x10];
     u8 st[0x60];
     s32 fd;
@@ -1592,7 +1592,7 @@ s32 func_00014900(u8 *out, s32 max, s32 skip) {
     s32 count;
     u8 *p;
 
-    sce_paf_private_memset(de, 0, 0x160);
+    sce_paf_private_memset(&de, 0, sizeof(de));
     fd = sceIoDopen(D_000228C8);
     if (fd < 0) {
         return fd;
@@ -1600,15 +1600,15 @@ s32 func_00014900(u8 *out, s32 max, s32 skip) {
     p = out;
     n = 0;
     count = 0;
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        if ((*(s32 *) de & 0xF000) != 0x1000) {
+        if ((de.d_stat.st_mode & 0xF000) != 0x1000) {
             continue;
         }
-        if (func_000154C8((s32) (de + 0x58)) <= 0) {
+        if (func_000154C8((s32) (de.d_name)) <= 0) {
             continue;
         }
         if (n < skip) {
@@ -1618,8 +1618,8 @@ s32 func_00014900(u8 *out, s32 max, s32 skip) {
         if (count > max) {
             break;
         }
-        sce_paf_private_memcpy(p, de + 0x58, 0x20);
-        sce_paf_private_sprintf(path, "%s/%s/%s", D_000228C8, de + 0x58, D_00022914);
+        sce_paf_private_memcpy(p, de.d_name, 0x20);
+        sce_paf_private_sprintf(path, "%s/%s/%s", D_000228C8, de.d_name, D_00022914);
         if (sceIoGetstat(path, st) != 0) {
             sce_paf_private_memset(p + 0x20, 0, 0x10);
         } else {

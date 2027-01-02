@@ -171,7 +171,7 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), t
 void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0((s32) arg0, arg1);
     arg0->unk00 = (s32) &D_000212C0;
-    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    new ((void *)&arg0->unk24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     arg0->unk28 = arg2;
     arg0->unk1C = 0;
     func_00011ED4((s32) arg0);
@@ -180,7 +180,7 @@ void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2) {
 void func_0000F8C4(SuStateObj *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0((s32) arg0, arg1);
     arg0->unk00 = (s32) &D_000212C0;
-    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    new ((void *)&arg0->unk24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     arg0->unk28 = arg2;
     arg0->unk1C = 0;
     func_00011ED4((s32) arg0);
@@ -239,11 +239,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 
 #if FW_VERSION < 201
 void Class_000212C0::LoadTexture() {
-    paf::SurfaceRCPtr<paf::Surface> *d = &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
-    func_00005A64(d, *(void **)&t);
+    unk18 = 0;
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011ED4);
@@ -299,7 +296,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, this, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500(w, this->jobId);
-    func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, (void *) this->jobId, 2);
+    func_0000E554(this->owner->jobMgr, (void *) this->jobId, 2);
     return 1;
 }
 #else
@@ -448,7 +445,7 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000E554((struct SdMgrE554 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_0000E554(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -479,7 +476,7 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     if (loader == 0) return;
-    func_0000E554((struct SdMgrE554 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_0000E554(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->owner->unk51 != 0) {
         loader->nextIndex = -1;
         goto bad;
@@ -538,7 +535,7 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500((void *) r, o->jobId);
-    func_0000E554((struct SdMgrE554 *)o->owner->jobMgr, (void *) o->jobId, 3);
+    func_0000E554(o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 #endif

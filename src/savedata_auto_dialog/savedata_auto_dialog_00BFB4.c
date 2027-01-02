@@ -36,7 +36,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         w = p->jobMgr;
         self->jobId = Job_Start(0, (void (*)()) func_0000C130, (s32) self, -1, -1, (s32 (*)(s32)) func_0000C1B0);
         func_0000AFC4(w, self->jobId);
-        func_0000B084((struct SdMgrB084 *)self->owner->jobMgr, (void *) self->jobId, 2);
+        func_0000B084(self->owner->jobMgr, (void *) self->jobId, 2);
     }
 }
 
@@ -96,7 +96,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
     if (arg1 == NULL) {
         return;
     }
-    func_0000B084((struct SdMgrB084 *)arg1->owner->jobMgr, (void *) arg2, 3);
+    func_0000B084(arg1->owner->jobMgr, (void *) arg2, 3);
     if (arg1->owner->unk51 != 0) {
         func_0000BD48((SuStateObj *)(arg1));
         arg1->nextIndex = -1;
@@ -142,7 +142,7 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
     p = this->owner->jobMgr;
     this->jobId = Job_Start(0, (void (*)()) func_0000C130, (s32) this, -1, -1, (s32 (*)(s32)) func_0000C1B0);
     func_0000AFC4(p, this->jobId);
-    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, (void *) this->jobId, 2);
+    func_0000B084(this->owner->jobMgr, (void *) this->jobId, 2);
     return 1;
 }
 #endif
@@ -159,7 +159,7 @@ void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg
         return;
     }
 #endif
-    if (func_0000AFB8((SuStateObj *)(arg3->owner->jobMgr)) != 0) {
+    if (func_0000AFB8(arg3->owner->jobMgr) != 0) {
         arg0->KillTimerCB(0x65);
         return;
     }
@@ -180,11 +180,7 @@ Class_0001FFD8::Class_0001FFD8() {
 }
 
 Class_0001FFD8::~Class_0001FFD8() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_0000E2CC(temp_s0);
-    func_0000E264((SuArrS *)(temp_s0));
+    unk4.Clear();
 }
 #endif
 
