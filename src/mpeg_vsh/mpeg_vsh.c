@@ -822,26 +822,14 @@ s32 sceMpegAvcDecodeDetail(SceMpeg *mp, int *detail){
 #endif
 
 #if FW_VERSION < 201
-typedef struct AvcCscParam {
-    u32 height;
-    u32 width;
-    u32 unk8;
-    u32 unkC;
-    void *bufs[8];
-} AvcCscParam;
-
 s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffer, s32 *piInit){
     void **ppBuffer = (void **)_ppBuffer;
     MpegSys *sys;
     s32 ret;
     u8 *esBuf;
-    u32 *vctx;
-    u32 *vinfo;
-#if FW_VERSION < 150
-    u32 *vbufs;
-#else
+    VideoCtx *vctx;
+    VideoInfo *info;
     Buf694 *vbufs;
-#endif
     s32 i;
 
     ret = func_00001FC8(mp);
@@ -849,15 +837,11 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
         return ret;
     }
     sys = mp->sys;
-    vctx = *(u32 **)((u8 *)sys + 0x68C);
-#if FW_VERSION < 150
-    vbufs = *(u32 **)((u8 *)sys + 0x694);
-#else
+    vctx = sys->video;
     vbufs = sys->buf694;
-#endif
-    vinfo = *(u32 **)((u8 *)sys + 0x690);
+    info = sys->info;
     esBuf = (u8 *)func_00005A28(mp, au->pEsBuf);
-    if (*(s32 *)((u8 *)sys + 0x6A4) == 0) {
+    if (sys->unk6A4 == 0) {
         s32 pad = 16 - (au->iEsSize % 16);
         if (pad == 16) {
             pad = 0;
@@ -867,46 +851,37 @@ s32 sceMpegAvcDecode(SceMpeg *mp, SceMpegAu *au, s32 iFrameWidth, void *_ppBuffe
     }
     {
         s32 sz = au->iEsSize;
-        vctx[9] = (u32)esBuf & 0x0FFFFFFF;
-        vctx[10] = sz;
+        vctx->unk24 = (u32)esBuf & 0x0FFFFFFF;
+        vctx->unk28 = sz;
     }
     ret = func_00006124(vctx);
     au->iEsSize = 0;
     if (ret != 0) {
         return ret;
     }
-    *piInit = vinfo[8];
+    *piInit = info->unk20;
     if (sys->mode != 3) {
         for (i = 0; i < *piInit; i++) {
-            AvcCscParam csc;
+            CscAvcParam csc;
             void *dst = ppBuffer[i];
 #if FW_VERSION >= 102
             if (dst == NULL) {
                 return 0x806101FE;
             }
 #endif
-            csc.height = vinfo[3] >> 4;
-            csc.width = vinfo[2] >> 4;
+            csc.width = (u32)info->unkC >> 4;
+            csc.height = (u32)info->unk8 >> 4;
             csc.unk8 = 0;
             csc.unkC = 0;
-#if FW_VERSION < 150
-            csc.bufs[0] = (void *)vbufs[0];
-            csc.bufs[2] = (void *)vbufs[2];
-            csc.bufs[4] = (void *)vbufs[4];
-            csc.bufs[6] = (void *)vbufs[6];
-            csc.bufs[1] = (void *)vbufs[1];
-            csc.bufs[3] = (void *)vbufs[3];
-            csc.bufs[5] = (void *)vbufs[5];
-            csc.bufs[7] = (void *)vbufs[7];
-#else
-            csc.bufs[0] = (void *)vbufs->bufs.p[0];
-            csc.bufs[2] = (void *)vbufs->bufs.p[2];
-            csc.bufs[4] = (void *)vbufs->bufs.p[4];
-            csc.bufs[6] = (void *)vbufs->bufs.p[6];
-            csc.bufs[1] = (void *)vbufs->bufs.p[1];
-            csc.bufs[3] = (void *)vbufs->bufs.p[3];
-            csc.bufs[5] = (void *)vbufs->bufs.p[5];
-            csc.bufs[7] = (void *)vbufs->bufs.p[7];
+            csc.bufs.p0 = vbufs->bufs.p0;
+            csc.bufs.p2 = vbufs->bufs.p2;
+            csc.bufs.p4 = vbufs->bufs.p4;
+            csc.bufs.p6 = vbufs->bufs.p6;
+            csc.bufs.p1 = vbufs->bufs.p1;
+            csc.bufs.p3 = vbufs->bufs.p3;
+            csc.bufs.p5 = vbufs->bufs.p5;
+            csc.bufs.p7 = vbufs->bufs.p7;
+#if FW_VERSION >= 150
             vbufs++;
 #endif
             ret = sceMpegBaseCscAvc(dst, 0, iFrameWidth, &csc);
@@ -974,14 +949,14 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 			param.height = (unsigned int)info->unk8 >> 4;
 			param.unk8 = 0;
 			param.unkC = 0;
-			param.buf[0] = (void *)buf694->bufs.p[0];
-			param.buf[2] = (void *)buf694->bufs.p[2];
-			param.buf[4] = (void *)buf694->bufs.p[4];
-			param.buf[6] = (void *)buf694->bufs.p[6];
-			param.buf[1] = (void *)buf694->bufs.p[1];
-			param.buf[3] = (void *)buf694->bufs.p[3];
-			param.buf[5] = (void *)buf694->bufs.p[5];
-			param.buf[7] = (void *)buf694->bufs.p[7];
+			param.bufs.p0 = buf694->bufs.p0;
+			param.bufs.p2 = buf694->bufs.p2;
+			param.bufs.p4 = buf694->bufs.p4;
+			param.bufs.p6 = buf694->bufs.p6;
+			param.bufs.p1 = buf694->bufs.p1;
+			param.bufs.p3 = buf694->bufs.p3;
+			param.bufs.p5 = buf694->bufs.p5;
+			param.bufs.p7 = buf694->bufs.p7;
 #if FW_VERSION >= 150
 			buf694++;
 #endif
@@ -1075,16 +1050,17 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001AF4);
 #if FW_VERSION == 150 || FW_VERSION == 152
 typedef struct SceMpegYCbCrBuf {
     u32 unk00[4];
-    u32 p10;
-    u32 p14;
-    u32 p18;
-    u32 p1C;
-    u32 p20;
-    u32 p24;
-    u32 p28;
-    u32 p2C;
-    u32 unk30[20];
+    CscBufs bufs;       /* p0 is 2 if the decoder only stores the index of the picture */
+    u32 index;
+    u32 unk34[19];
 } SceMpegYCbCrBuf;
+
+typedef struct CscRange {
+    u32 x;
+    u32 y;
+    u32 w;
+    u32 h;
+} CscRange;
 
 s32 func_000017D0(u32, u32, u32 *, u32 *);
 
@@ -1096,21 +1072,21 @@ s32 sceMpegAvcInitYCbCr(void *arg0, s32 mode, s32 w, s32 h, void *arg4) {
         return ret;
     memset(buf, 0, sizeof(SceMpegYCbCrBuf));
     if (mode == 2) {
-        buf->p10 = mode;
-        buf->p18 = mode;
-        buf->p20 = mode;
-        buf->p28 = mode;
-        buf->p14 = mode;
-        buf->p1C = mode;
-        buf->p24 = mode;
-        buf->p2C = mode;
+        buf->bufs.p0 = mode;
+        buf->bufs.p2 = mode;
+        buf->bufs.p4 = mode;
+        buf->bufs.p6 = mode;
+        buf->bufs.p1 = mode;
+        buf->bufs.p3 = mode;
+        buf->bufs.p5 = mode;
+        buf->bufs.p7 = mode;
     } else if (mode == 1) {
         u8 *cur = (u8 *)buf + 0x80;
         u32 p18, p20, p28, p14, p1C, p24, p2C;
         ret = func_000017D0(w, h, &s0, &s1);
         if (ret != 0)
             return ret;
-        buf->p10 = (u32)cur;
+        buf->bufs.p0 = (u32)cur;
         p18 = (u32)cur + s0;
         p20 = p18 + s0;
         p28 = p20 + (s0 >> 1);
@@ -1118,13 +1094,13 @@ s32 sceMpegAvcInitYCbCr(void *arg0, s32 mode, s32 w, s32 h, void *arg4) {
         p1C = p14 + s1;
         p24 = p1C + s1;
         p2C = p24 + (s1 >> 1);
-        buf->p18 = p18;
-        buf->p20 = p20;
-        buf->p28 = p28;
-        buf->p14 = p14;
-        buf->p1C = p1C;
-        buf->p24 = p24;
-        buf->p2C = p2C;
+        buf->bufs.p2 = p18;
+        buf->bufs.p4 = p20;
+        buf->bufs.p6 = p28;
+        buf->bufs.p1 = p14;
+        buf->bufs.p3 = p1C;
+        buf->bufs.p5 = p24;
+        buf->bufs.p7 = p2C;
     } else {
         return (s32)0x806101FE;
     }
@@ -1160,7 +1136,55 @@ s32 sceMpegAvcQueryYCbCrSize(void *arg0, s32 mode, s32 w, s32 h, void *out) {
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcQueryYCbCrSize);
 #endif
 
+#if FW_VERSION == 150 || FW_VERSION == 152
+/* what has to be added to the addresses of the decoder, per group of parts (this module never writes it) */
+extern int D_00008A00[4];
+s32 sceMpegBaseCscAvcRange(void *dst, s32 unk, CscRange *range, s32 width, CscAvcParam *param);
+
+/* name inferred */
+static inline void AddPartOffsets(CscBufs *dst, CscBufs *src) {
+    dst->p0 = src->p0 + D_00008A00[0];
+    dst->p2 = src->p2 + D_00008A00[0];
+    dst->p4 = src->p4 + D_00008A00[2];
+    dst->p6 = src->p6 + D_00008A00[2];
+    dst->p1 = src->p1 + D_00008A00[1];
+    dst->p3 = src->p3 + D_00008A00[1];
+    dst->p5 = src->p5 + D_00008A00[3];
+    dst->p7 = src->p7 + D_00008A00[3];
+}
+
+/* converts a part of a picture (in units of 16 pixels) to RGB. The handle is read as an int: reproduces the original source */
+s32 sceMpegAvcCsc(s32 *mpeg, SceMpegYCbCrBuf *pic, CscRange *range, s32 width, void *dst) {
+    CscAvcParam param;
+    CscRange r;
+    Buf694 *buf694;
+    s32 ret;
+
+    ret = func_00001FC8(mpeg);
+    if (ret != 0)
+        return ret;
+    buf694 = ((MpegSys *)*mpeg)->buf694;
+    param.height = pic->unk00[1];
+    param.width = pic->unk00[0];
+    param.unk8 = pic->unk00[2];
+    param.unkC = pic->unk00[3];
+    if (pic->bufs.p0 == 2) {
+        buf694 += pic->index;
+        AddPartOffsets(&param.bufs, &buf694->bufs);
+    } else {
+        AddPartOffsets(&param.bufs, &pic->bufs);
+    }
+    if ((range->x & 0xF) || (range->y & 0xF) || (range->w & 0xF) || (range->h & 0xF))
+        return 0x806101FE;
+    r.x = range->x >> 4;
+    r.y = range->y >> 4;
+    r.w = range->w >> 4;
+    r.h = range->h >> 4;
+    return sceMpegBaseCscAvcRange(dst, 0, &r, width, &param);
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcCsc);
+#endif
 #endif
 
 #if FW_VERSION == 260
@@ -1272,7 +1296,47 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000017D0);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001BC4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 sceMpegBaseYCrCbCopy(SceMpegYCbCrBuf *dst, CscAvcParam *src, s32 flags);
+
+/* hands the decoded pictures out: as an index if the buffer asks for it, else as a copy */
+s32 func_00001874(SceMpeg *mp, SceMpegYCbCrBuf **ppBuf, s32 *piInit) {
+    MpegSys *sys;
+    Buf694 *buf694;
+    VideoInfo *info;
+    CscAvcParam param;
+    s32 i;
+    s32 ret = 0;
+
+    sys = mp->sys;
+    buf694 = sys->buf694;
+    info = sys->info;
+    *piInit = info->unk20;
+    for (i = 0; i < *piInit; i++, buf694++) {
+        SceMpegYCbCrBuf *dst = ppBuf[i];
+
+        if (dst == NULL)
+            return 0x806101FE;
+        dst->unk00[1] = (u32)info->unk8 >> 4;
+        dst->unk00[0] = (u32)info->unkC >> 4;
+        dst->unk00[2] = 0;
+        dst->unk00[3] = 0;
+        if (dst->bufs.p0 == 2) {
+            dst->index = i;
+        } else {
+            param.height = info->unk8;
+            param.width = info->unkC;
+            param.unk8 = 0;
+            param.unkC = 0;
+            AddPartOffsets(&param.bufs, &buf694->bufs);
+            ret = sceMpegBaseYCrCbCopy(dst, &param, 3);
+            if (ret != 0)
+                break;
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001874);
 #endif
 

@@ -1480,11 +1480,7 @@ void func_0002F348(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003143C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void sceKernelDcacheWritebackRange(const void *, u32);
 /* copies a 4bpp picture into a swizzled texture, with one more empty row; the part right of 352 pixels goes below the left part */
 extern "C" void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height) {
@@ -1493,6 +1489,7 @@ extern "C" void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height) {
     for (s32 y = 0; y < height + 1; y++) {
         u8 *d;
         u8 *s = src;
+        s32 rows;
         if (width > 512) {
             d = (u8 *) (((y & ~7) * 11 + (y & 7)) * 16 + (s32) dst);
         } else {
@@ -1501,7 +1498,7 @@ extern "C" void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height) {
         if ((u32) src & 3) {
             for (s32 x = 0; x < rowBytes; x += 16, d += 0x80, s += 16) {
                 if (width > 512 && x == 0xB0) {
-                    s32 rows = (height & 7) ? height / 8 * 8 + 8 : height;
+                    rows = (height & 7) ? height / 8 * 8 + 8 : height;
                     d = (u8 *) ((((y & ~7) + rows) * 11 + (y & 7)) * 16 + (s32) dst);
                 }
                 if (y == height) {
@@ -1531,7 +1528,7 @@ extern "C" void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height) {
         } else {
             for (s32 x = 0; x < rowBytes; x += 16, d += 0x80, s += 16) {
                 if (width > 512 && x == 0xB0) {
-                    s32 rows = (height & 7) ? height / 8 * 8 + 8 : height;
+                    rows = (height & 7) ? height / 8 * 8 + 8 : height;
                     d = (u8 *) ((((y & ~7) + rows) * 11 + (y & 7)) * 16 + (s32) dst);
                 }
                 if (y == height) {
