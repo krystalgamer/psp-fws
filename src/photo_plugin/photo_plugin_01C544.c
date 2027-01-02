@@ -300,7 +300,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001F2A4(const void *a, const void *b);
 /* sorts the items by folder and file number; job: the scan job, which may be canceled */
-extern "C" void func_0001EDF8(PhSortOwner *o, s32 job) {
+extern "C" void func_0001EDF8(PhSortOwner *o, void *job) {
     Arr_0001E1E4 *arr = &o->items;
     u32 n = arr->count;
 
@@ -308,18 +308,18 @@ extern "C" void func_0001EDF8(PhSortOwner *o, s32 job) {
         void *tmp[n];
         for (u32 i = 0; i < n; i++) {
             tmp[i] = o->items.At(i);
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
         sce_paf_private_qsort(tmp, n, 4, func_0001F2A4);
-        if (PH_JOB_CANCELED(job)) {
+        if (PhJobCanceled(job)) {
             return;
         }
         arr->Clear();
         for (u32 i = 0; i < n; i++) {
             func_0001E4A4((PArr_00018B30 *) arr, (const s32 *) &tmp[i]);
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
@@ -366,11 +366,6 @@ extern "C" s32 func_0001F2A4(const void *a, const void *b) {
 #endif
 
 #if FW_VERSION == 100
-/* the scan runs in a job (NULL: none) that can be canceled */
-static inline bool PhJobCanceled(void *job) {
-    return job != NULL && Job_isCanceled(job) != 0;
-}
-
 struct PhScanCtx {
     u8 unk0[0x1C];
     Str_0000389C path;
