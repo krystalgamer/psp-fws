@@ -900,7 +900,21 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_0000109C);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000010C8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 sceMeWrapper_driver_A177798D(s32 a0) {
+    return sceMeWrapper_driver_3D5F109C(0x180, a0);
+}
+
+s32 sceMeWrapper_driver_C86500E3(s32 a0, s32 a1) {
+    return sceMeWrapper_driver_3D5F109C(0x182, a0, a1);
+}
+
+s32 sceMeWrapper_driver_5AD660FA(s32 a0) {
+    return sceMeWrapper_driver_3D5F109C(0x181, a0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00000CE4(s32 *arg0, s32 error) {
     if (error == (s32)0x80000003)
         return -1;
@@ -951,66 +965,6 @@ s32 func_00000D38(u32 codec, s32 *ctx, s32 err) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceMeWrapper_driver_A177798D(s32 a0) {
-    return sceMeWrapper_driver_3D5F109C(0x180, a0);
-}
-
-s32 sceMeWrapper_driver_C86500E3(s32 a0, s32 a1) {
-    return sceMeWrapper_driver_3D5F109C(0x182, a0, a1);
-}
-
-s32 sceMeWrapper_driver_5AD660FA(s32 a0) {
-    return sceMeWrapper_driver_3D5F109C(0x181, a0);
-}
-
-s32 func_00000CE4(s32 *arg0, s32 error) {
-    if (error == (s32)0x80000003)
-        return -1;
-    arg0[2] = error;
-    return (error == -8) ? -4 : -3;
-}
-
-s32 func_00000D10(s32 *arg0, s32 error) {
-    s32 ret;
-
-    if (error == (s32)0x80000003) {
-        return -1;
-    }
-    ret = (error < 0) ? -4 : -3;
-    arg0[2] = error;
-    return ret;
-}
-
-s32 func_00000D38(u32 codec, s32 *ctx, s32 err) {
-    s32 ret;
-
-    if (err == (s32)0x80000003)
-        return -1;
-    switch (codec) {
-    case 0x1000:
-        ret = (err >= 0x100) ? -4 : -3;
-        sceMeWrapper_driver_D1EA3DFD(0x2A, ctx + 2, ctx[3]);
-        break;
-    case 0x1001:
-        ret = (err >= 0x100) ? -4 : -3;
-        sceMeWrapper_driver_D1EA3DFD(0x41, ctx + 2, ctx[3]);
-        break;
-    case 0x1002:
-        ret = -3;
-        ctx[2] = err;
-        break;
-    case 0x1003:
-        ret = (err >= 0x100) ? -4 : -3;
-        sceMeWrapper_driver_D1EA3DFD(0x81, ctx + 2, ctx[3]);
-        break;
-    default:
-        return -1;
-    }
-    if (ret == -4)
-        ctx[9] = 0;
-    return ret;
-}
-
 void sceMeEnableFunctions(s32 arg0) {
     sceMeWrapper_driver_3D5F109C(0x185);
 }
@@ -1190,7 +1144,7 @@ s32 func_00001070(void) {
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001070);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000010AC(void) {
     s32 ret;
 
@@ -1205,7 +1159,9 @@ s32 func_000010AC(void) {
         *(volatile s32 *)0xBFC00700 = -1;
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 /* starts a command of the ME without waiting for its result */
 static inline void sceMeRpcStart(s32 cmd, s32 arg) {
     volatile s32 *rpc = (volatile s32 *)0xBFC00600;
@@ -1248,21 +1204,6 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001528);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000010AC(void) {
-    s32 ret;
-
-    if (*(volatile s32 *)0xBFC00700 != 0) {
-        if (*(volatile s32 *)0xBFC00700 == -1)
-            return 0;
-        *(volatile s32 *)0xBFC00700 = -2;
-        return 0;
-    }
-    ret = sceKernelPollSema(D_00001A30, 1);
-    if (ret >= 0)
-        *(volatile s32 *)0xBFC00700 = -1;
-    return ret;
-}
-
 INCLUDE_ASM("nonmatchings/me_wrapper", func_0000111C);
 #endif
 
@@ -1296,7 +1237,7 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000014E4);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001588);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 func_00001624(s32 unused, SceUID *evf) {
     sceKernelSetEventFlag(*evf, 1);
     return -1;
@@ -1313,9 +1254,7 @@ INCLUDE_RODATA("nonmatchings/me_wrapper", D_00002A64);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapperInit);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapperEnd);
 #endif
 
