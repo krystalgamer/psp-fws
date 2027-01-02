@@ -1174,7 +1174,7 @@ s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size) {
         if (ret == 0) {
             break;
         }
-        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
     }
     sceUmdManCancelAlarm(alarm);
 #else
@@ -1182,7 +1182,7 @@ s32 func_00003370(SceUmd9660Drive *drive, SceUmd9660MediaInfo *info, u32 size) {
         if (sceUmdExecReadUMDStructureCmd(umd, &cmd, buf) == 0) {
             break;
         }
-        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
     }
 #endif
     info->unk0 = buf[4] & 0xF;
@@ -1783,7 +1783,7 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
         ret = sceUmdExecReqSenseCmd(umd, sense, 0x12);
     } while (ret != 0);
 #endif
-    ret = sceAta_driver_BE07B3A7((u8 *)umd + 0x28);
+    ret = sceAta_driver_BE07B3A7(umd->sense);
     if (ret == (s32)0x80210001) {
         kind = 1;
     } else if (ret == (s32)0x802110A0) {
@@ -1817,7 +1817,7 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
             } else {
                 out->f8 = 1;
             }
-            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+            if (umd->unkC == 0x10) {
                 out->fC = 1;
             } else {
                 out->fC = 0;
@@ -1842,7 +1842,7 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
             } else {
                 out->f8 = 1;
             }
-            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+            if (umd->unkC == 0x10) {
                 out->fC = 1;
             } else {
                 out->fC = 0;
@@ -1861,7 +1861,7 @@ s32 func_00003C8C(SceUmd9660Drive *drive, SceUmdMechaStat *out) {
             } else {
                 out->f8 = 1;
             }
-            if (*(u32 *)((u8 *)umd + 0xC) == 0x10) {
+            if (umd->unkC == 0x10) {
                 out->fC = 1;
             } else {
                 out->fC = 0;
@@ -2521,8 +2521,8 @@ s32 func_00004EE8(SceUmdDrive *umd, u8 *buf, void *buf2) {
         if (sceUmdExecModSenseCmd(umd, cmd, buf) == 0) {
             break;
         }
-        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
-        sceAtaDisplayReqSense((u8 *)umd + 0x28);
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+        sceAtaDisplayReqSense(umd->sense);
     }
     cmd->unk0 = 8;
     len = (buf[1] | (buf[0] << 8)) + 4;
@@ -2532,8 +2532,8 @@ s32 func_00004EE8(SceUmdDrive *umd, u8 *buf, void *buf2) {
         if (sceUmdExecModSenseCmd(umd, cmd, buf) == 0) {
             return 0;
         }
-        sceUmdExecReqSenseCmd(umd, (u8 *)umd + 0x28, 0x12);
-        sceAtaDisplayReqSense((u8 *)umd + 0x28);
+        sceUmdExecReqSenseCmd(umd, umd->sense, 0x12);
+        sceAtaDisplayReqSense(umd->sense);
     }
 }
 
