@@ -1234,14 +1234,11 @@ extern "C" Class_0005E538_b2 *func_0003C528(Root39DD0 *dev, const char *file) {
                                     path.append((const char *)dirBuf);
                                 }
                                 const char *full = path.append((const char *)coverBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
 #if FW_VERSION < 150
-                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
+                                ret = new Class_0005E538_b2((s32) full, sce_paf_private_strlen(full), 0x90, 0, -1);
 #else
-                                new (obj) Class_0005E538_b2((s32)full, len, encoding, 0, -1);
+                                ret = new Class_0005E538_b2((s32) full, sce_paf_private_strlen(full), encoding, 0, -1);
 #endif
-                                ret = (Class_0005E538_b2 *)obj;
                             }
                         }
                         }
@@ -1253,14 +1250,11 @@ extern "C" Class_0005E538_b2 *func_0003C528(Root39DD0 *dev, const char *file) {
                     if (t71 != 0) {
                         s32 size = t71->size;
                         if (size >= 0x10 && t71->data[9] == 0) {
-                            void *obj = operator new(0x24);
-                            s32 len = sce_paf_private_strlen(file);
 #if FW_VERSION < 150
-                            new (obj) Class_0005E538_b2((s32)file, len, 0x90, off + 0xC, size - 0xC);
+                            ret = new Class_0005E538_b2((s32) file, sce_paf_private_strlen(file), 0x90, off + 0xC, size - 0xC);
 #else
-                            new (obj) Class_0005E538_b2((s32)file, len, 0xF0, off + 0xC, size - 0xC);
+                            ret = new Class_0005E538_b2((s32) file, sce_paf_private_strlen(file), 0xF0, off + 0xC, size - 0xC);
 #endif
-                            ret = (Class_0005E538_b2 *)obj;
                         }
                         if (t71 != 0) t71->Destroy();
                     }

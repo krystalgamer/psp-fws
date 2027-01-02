@@ -150,9 +150,8 @@ void func_000450C8(s32 arg0, s32 arg1, s32 arg2) {
 struct Deletable_45250 {
     virtual ~Deletable_45250();
 };
-extern Deletable_45250 *D_00063128;
+extern Class_0005FC48 *D_00063128;
 extern "C" s32 func_00045C40(struct Factory45C40 *, s32, s32);
-extern "C" void func_000448EC(Deletable_45250 *, s32);
 extern "C" s32 func_000460E0(struct Self460E0 *, struct Deletable_45250 *);
 #endif
 
@@ -163,11 +162,9 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     if (fac == 0) return 0x9624;
     D_00063100 = func_00045C40((Factory45C40 *)fac, a1, a2);
     if (D_00063100 == 0) return 0x9624;
-    Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
-    func_000448EC(cb, 0x32);
-    D_00063128 = cb;
-    if (cb == 0) return 0x9624;
-    if (func_00044BE4((MusicWorkerLoop *) cb) == 0) {
+    D_00063128 = new Class_0005FC48(0x32);
+    if (D_00063128 == 0) return 0x9624;
+    if (func_00044BE4((MusicWorkerLoop *) D_00063128) == 0) {
         func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
         delete D_00063128;
         D_00063128 = 0;
@@ -179,18 +176,16 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern Deletable_45250 *D_00063128;
+extern Class_0005FC48 *D_00063128;
 extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     if (D_00063100 != 0) return 0x961E;
     s32 *fac = func_00045C34();
     if (fac == 0) return 0x9624;
     D_00063100 = func_00045C40((Factory45C40 *)fac, a1, a2);
     if (D_00063100 == 0) return 0x9624;
-    Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
-    func_000448EC(cb, 0x32);
-    D_00063128 = cb;
-    if (cb == 0) return 0x9624;
-    if (func_00044BE4((MusicWorkerLoop *) cb) == 0) {
+    D_00063128 = new Class_0005FC48(0x32);
+    if (D_00063128 == 0) return 0x9624;
+    if (func_00044BE4((MusicWorkerLoop *) D_00063128) == 0) {
         func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
         delete D_00063128;
         D_00063128 = 0;
@@ -203,7 +198,7 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
 #endif
 
 #if FW_VERSION < 201
-extern Deletable_45250 *D_00063128;
+extern Class_0005FC48 *D_00063128;
 extern "C" {
 s32 func_00053380(s32);
 s32 func_000460E0(struct Self460E0 *, struct Deletable_45250 *);
@@ -493,11 +488,7 @@ struct MuStr45A2C {
 };
 
 extern "C" s32 func_00045A2C(const char *path, s32 *out) {
-    Class_0005FD60 *p = (Class_0005FD60 *) operator new(sizeof(Class_0005FD60));
-    {
-        MuStr45A2C s(path);
-        new (p) Class_0005FD60(*(const VStr *) &s);
-    }
+    Class_0005FD60 *p = new Class_0005FD60(*(const VStr *) &MuStr45A2C(path));
     s32 res;
     *out = func_0004870C(p, &res);
     if (__builtin_expect(p != 0, 0)) {
