@@ -53,6 +53,9 @@ public:
     void Release();
 };
 class MovieResource : public MiconPointee {
+public:
+    u8 unk0[0x10];
+    u32 size;   /* 0x10 (as in MusicResource) */
 };
 class MusicResource : public MiconPointee {
 public:
