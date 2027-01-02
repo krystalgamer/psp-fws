@@ -3193,3 +3193,5 @@ D_0005C0C4 = 0x0006103C;
 D_0005C0DC = 0x00061054;
 D_000616A0 = 0x000616A0;
 D_0005D06C = 0x000618A4; // vtable header padding after the func_0001DBF0 jump table
+D_0005D470 = 0x00061C08; // force_not_migration:True
+D_0005D480 = 0x00061C18; // force_not_migration:True

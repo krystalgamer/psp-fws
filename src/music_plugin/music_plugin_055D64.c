@@ -98,11 +98,22 @@ struct Self56128 {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001F7E8_v150(s32);
+/* result of a read (names inferred; an enum of its own, as the stores through it do not alias the int fields) */
+enum ReadStatus {
+    READ_FAIL = -1,
+    READ_OK = 0x1000,
+    READ_IO_ERROR = 0x1003,
+    READ_SEEK_ERROR = 0x1004,
+    READ_NOT_OPEN = 0x1005,
+    READ_RANGE = 0x1007,
+    READ_BAD_ARG = 0x10FF
+};
 struct Seek5AB0C {
     Self56128 file;
     s32 unk20034;
     volatile s32 lock;          /* +0x20038 */
     void Request(s32 mode, s32 offset, s32 length);
+    void *Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outErr);
 };
 #endif
 
@@ -153,157 +164,183 @@ s32 func_00056308(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* asks the reader thread for a seek */
+void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
+    func_0002DC5C(&this->lock);
+    s32 ctrl = (s32) func_0001E318();
+    switch (mode) {
+    case 2:
+    case 3:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8028 = offset;
+        this->file.f802C = length;
+        this->file.f8004 = -1;
+        this->file.f8008 = 0;
+        break;
+    case 1:
+    default:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8004 = -1;
+        this->file.f8028 = 0;
+        this->file.f802C = 0x400001;
+        break;
+    }
+    this->file.f8024 = mode;
+    func_0002DC98((s32) &this->lock);
+}
+
+/* first and last sector the drive has cached (names inferred) */
 #if FW_VERSION == 103
-/* asks the reader thread for a seek */
-void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
-    func_0002DC5C(&this->lock);
-    s32 ctrl = (s32) func_0001E318();
-    switch (mode) {
-    case 2:
-    case 3:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8028 = offset;
-        this->file.f802C = length;
-        this->file.f8004 = -1;
-        this->file.f8008 = 0;
-        break;
-    case 1:
-    default:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8004 = -1;
-        this->file.f8028 = 0;
-        this->file.f802C = 0x400001;
-        break;
-    }
-    this->file.f8024 = mode;
-    func_0002DC98((s32) &this->lock);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
-
-struct UMDFileParser_56900 {
-#if FW_VERSION == 100
-    u8 pad0[0x8018];
+#define CACHE_FIRST_564A0 func_0001FFD4
+#define CACHE_LAST_564A0 func_0001FFDC
+#elif FW_VERSION == 150
+#define CACHE_FIRST_564A0 func_0001FA50
+#define CACHE_LAST_564A0 func_0001FA58
 #else
-    u8 pad0[0x20018];
+#define CACHE_FIRST_564A0 func_0001F910
+#define CACHE_LAST_564A0 func_0001F918
 #endif
-    volatile s32 fd;
-    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
-};
-
-s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
-    s32 w;
-    if (whence == 0) {
-        w = 0;
-    } else if (whence == 1) {
-        w = 2;
-    } else {
-        *status = 0x10FF;
-        return -1;
-    }
-    if (sceIoLseek(this->fd, off, w) < 0) {
-        *status = 0x1004;
-        return -1;
-    }
-    s32 r = sceIoRead(this->fd, buf, size);
-    if (r < 0) {
-        *status = 0x1003;
-        return -1;
-    }
-    *status = 0x1000;
-    return r;
+extern "C" {
+s32 CACHE_FIRST_564A0(MusicMainObj *);
+s32 CACHE_LAST_564A0(MusicMainObj *);
+s32 func_0001F9B0(MusicThreadCtrl *umd, s32 fd, s32 lbn, s32 offset, s32 size, void *buf);
+void func_0001FAA0(MusicThreadCtrl *umd);
 }
-#endif
 
-#if FW_VERSION == 150
-/* asks the reader thread for a seek */
-void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
-    func_0002DC5C(&this->lock);
-    s32 ctrl = (s32) func_0001E318();
-    switch (mode) {
-    case 2:
-    case 3:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8028 = offset;
-        this->file.f802C = length;
-        this->file.f8004 = -1;
-        this->file.f8008 = 0;
+/* makes LEN bytes at OFFSET available in the buffer, reading ahead when the drive does not have them cached */
+void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outErr) {
+    if (this->file.fd < 0) {
+        *outErr = READ_NOT_OPEN;
+        return 0;
+    }
+    if (this->file.size < 0) {
+        *outErr = READ_FAIL;
+        return 0;
+    }
+    if (offset < 0 || offset > this->file.size) {
+        *outErr = READ_RANGE;
+        return 0;
+    }
+    if (len > (s32) sizeof(this->file.buf)) {
+        *outErr = READ_BAD_ARG;
+        return 0;
+    }
+    s32 pos;
+    switch (whence) {
+    case 0:
+        pos = offset;
         break;
     case 1:
-    default:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8004 = -1;
-        this->file.f8028 = 0;
-        this->file.f802C = 0x400001;
+        pos = this->file.size - offset;
+        offset = pos;
         break;
+    default:
+        *outErr = READ_BAD_ARG;
+        return 0;
     }
-    this->file.f8024 = mode;
-    func_0002DC98((s32) &this->lock);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
-
-struct UMDFileParser_56900 {
-#if FW_VERSION == 100
-    u8 pad0[0x8018];
-#else
-    u8 pad0[0x20018];
-#endif
-    volatile s32 fd;
-    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
-};
-
-s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
-    s32 w;
-    if (whence == 0) {
-        w = 0;
-    } else if (whence == 1) {
-        w = 2;
-    } else {
-        *status = 0x10FF;
-        return -1;
-    }
-    if (sceIoLseek(this->fd, off, w) < 0) {
-        *status = 0x1004;
-        return -1;
-    }
-    s32 r = sceIoRead(this->fd, buf, size);
-    if (r < 0) {
-        *status = 0x1003;
-        return -1;
-    }
-    *status = 0x1000;
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-/* asks the reader thread for a seek */
-void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
     func_0002DC5C(&this->lock);
-    s32 ctrl = (s32) func_0001E318();
-    switch (mode) {
-    case 2:
-    case 3:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8028 = offset;
-        this->file.f802C = length;
-        this->file.f8004 = -1;
-        this->file.f8008 = 0;
+    if (this->file.f8004 >= 0) {
+        s32 bp = this->file.f8004;
+        if (pos >= this->file.f8004 && pos + len <= this->file.f8004 + this->file.f8008) {
+            *outErr = READ_OK;
+            func_0002DC98((s32) &this->lock);
+            return &this->file.buf[pos - bp];
+        }
+    }
+    s32 chunk;
+    switch (this->file.f8024) {
+    case 0:
+        chunk = 0x10000;
         break;
     case 1:
+        chunk = 0x20000;
+        break;
+    case 2:
     default:
-        func_0001F7E8_v150(ctrl);
-        this->file.f8004 = -1;
-        this->file.f8028 = 0;
-        this->file.f802C = 0x400001;
+        chunk = 0x10000;
         break;
     }
-    this->file.f8024 = mode;
+    if (this->file.size >= chunk && pos + chunk > this->file.size) {
+        pos = this->file.size - chunk;
+    }
+    s32 lbaStart = this->file.f8020 + pos / 2048;
+    s32 lbaAhead = this->file.f8020 + (pos + this->file.f802C) / 2048 - 1;
+    s32 lbaEnd = this->file.f8020 + this->file.size / 2048;
+    MusicThreadCtrl *umd = (MusicThreadCtrl *) func_0001E318();
+    s32 start = 0;
+    s32 first = -1;
+    s32 last = -1;
+    s32 cur = -1;
+    s32 ready = 0;
+    if (umd != NULL) {
+        first = CACHE_FIRST_564A0((MusicMainObj *) umd);
+        last = CACHE_LAST_564A0((MusicMainObj *) umd);
+        ready = func_0001E47C(umd);
+        cur = func_0001F85C(umd);
+    }
+    if (this->file.f8024 == 1) {
+        if (last < 0) {
+            start = 1;
+        } else if (lbaStart < first) {
+            func_0001F7E8_v150((s32) umd);
+            start = 1;
+        } else if (lbaAhead < first) {
+            func_0001F7E8_v150((s32) umd);
+            start = 1;
+        } else if (lbaStart > last) {
+            func_0001F7E8_v150((s32) umd);
+            start = 1;
+        } else if (!ready) {
+            start = 1;
+        } else if (cur < this->file.f8020) {
+            start = 1;
+        } else {
+            s32 mid = (lbaStart + lbaAhead) / 2;
+            if (last < mid) {
+                start = 1;
+            } else if (last < lbaEnd) {
+                if (lbaEnd < mid) {
+                    start = 1;
+                }
+            }
+        }
+    }
+    if (sceIoLseek(this->file.fd, pos, 0) < 0) {
+        *outErr = READ_SEEK_ERROR;
+        func_0002DC98((s32) &this->lock);
+        return 0;
+    }
+    s32 nRead;
+    if (start) {
+        nRead = func_0001F9B0(umd, this->file.fd, this->file.f8020, pos, chunk, this->file.buf);
+    } else {
+        nRead = sceIoRead(this->file.fd, this->file.buf, chunk);
+    }
+    func_0001FAA0(umd);
+    if (nRead < 0) {
+        *outErr = READ_IO_ERROR;
+        func_0002DC98((s32) &this->lock);
+        return 0;
+    }
+    if (nRead < len) {
+        if (nRead > 0) {
+            this->file.f8004 = pos;
+            this->file.f8008 = nRead;
+            *outErr = READ_RANGE;
+            func_0002DC98((s32) &this->lock);
+            return 0;
+        }
+        *outErr = READ_RANGE;
+        func_0002DC98((s32) &this->lock);
+        return 0;
+    }
+    this->file.f8004 = pos;
+    this->file.f8008 = nRead;
+    *outErr = READ_OK;
     func_0002DC98((s32) &this->lock);
+    return this->file.buf + (offset - pos);
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
 struct UMDFileParser_56900 {
 #if FW_VERSION == 100
