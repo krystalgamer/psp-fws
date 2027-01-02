@@ -225,7 +225,7 @@ typedef int word_type __attribute__ ((mode (__word__)));
 extern DItype __muldi3 (DItype, DItype);
 extern DItype __divdi3 (DItype, DItype);
 extern UDItype __udivdi3 (UDItype, UDItype);
-extern UDItype func_0001404C (UDItype, UDItype);
+extern UDItype __umoddi3 (UDItype, UDItype);
 extern DItype __moddi3 (DItype, DItype);
 extern DItype __negdi2 (DItype);
 
@@ -419,7 +419,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
   return ww.ll;
 }
 UDItype
-func_0001404C (UDItype u, UDItype v)
+__umoddi3 (UDItype u, UDItype v)
 {
   UDItype w;
 

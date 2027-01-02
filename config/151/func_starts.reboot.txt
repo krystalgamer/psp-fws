@@ -333,5 +333,5 @@ sceSysregGpioIoEnable = 0x00013A28; // type:func
 sceSysregGpioIoDisable = 0x00013A44; // type:func
 func_00013A60 = 0x00013A60; // type:func
 func_00013AAC = 0x00013AAC; // type:func
-func_00013AD8 = 0x00013AD8; // type:func
-func_0001404C = 0x0001404C; // type:func
+__udivdi3 = 0x00013AD8; // type:func
+__umoddi3 = 0x0001404C; // type:func

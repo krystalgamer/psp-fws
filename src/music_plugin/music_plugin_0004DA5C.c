@@ -10,7 +10,7 @@ s32 func_0004DA5C(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_0004DA78(s32 arg0) {
-    func_0004CFC8((MusicIoBuf4000 *)(arg0 + 0x14));
+s32 func_0004DA78(s32 arg0) {
+    return func_0004CFC8((MusicIoBuf4000 *)(arg0 + 0x14));
 }
 #endif
