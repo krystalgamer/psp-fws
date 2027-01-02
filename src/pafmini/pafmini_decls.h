@@ -9961,7 +9961,8 @@ s32 func_000991FC(...);
 s32 func_0009924C(void);
 void func_0009ACD4(void);
 void func_0009AFA8(void);
-s32 func_0009B04C(s32, s32);
+struct PhAppearXmItem_XM;
+s32 func_0009B04C(struct PhAppearXmItem_XM *item, s32 sel);
 #if FW_VERSION <= 152
 s32 func_0009B76C(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
 #endif

@@ -10955,7 +10955,8 @@ void func_000B36D8(struct PafXmAppear *);
 s32 func_000B36D8(s32);
 #endif
 M2C_UNK func_000B3E20(void *);
-s32 func_000B5D0C(s32, s32);
+struct PhAppearXmItem_XM;
+s32 func_000B5D0C(struct PhAppearXmItem_XM *item, s32 sel);
 #if FW_VERSION <= 152
 #if FW_VERSION == 100
 s32 func_000B6220(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
@@ -13095,9 +13096,10 @@ s32 func_00106D30(struct Unk_func_00106D30_0 *arg0, s32 arg1);
 #endif
 s32 func_00106D64(struct Unk_func_00106D64_0 *arg0, s32 arg1);
 s32 func_00106D98(struct Unk_func_00106D98_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_00106DCC(char *p, u8 v);
-s32 func_00106DE4(char *);
-s32 func_00106E1C(char *);
+struct TextHost_106DCC;
+void func_00106DCC(struct TextHost_106DCC *host, u8 v);
+s32 func_00106DE4(struct TextHost_106DCC *);
+s32 func_00106E1C(struct TextHost_106DCC *);
 void func_00106E54(struct Unk_func_00106E54_0 *arg0);
 s32 func_00106E84(struct Unk_func_00106E84_0 *arg0);
 float func_00106EBC(struct PafTimerOwner *arg0);
