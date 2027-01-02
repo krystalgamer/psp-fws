@@ -1294,14 +1294,6 @@ s32 func_0002EFB8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031160);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003064C);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
@@ -1360,6 +1352,42 @@ done:
     return r;
 err_free:
     ((void (*)(void *)) func_0002F328)(out->buf);
+    r = 0xA;
+    goto done;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0002EFD8(void *a0, s32 idx, u8 *base, s32 baseOff, void *fp, Out2EFD8 *out) {
+    u8 *entry = base + idx * 10;
+    s32 type;
+    func_0002E0F4((s32 *) out, entry);
+    s32 r = func_0002EBD0((u32 *) out, &type);
+    if (r != 0) {
+        goto done;
+    }
+    out->count = func_0002F2E0((s32) (entry + 2));
+    if (((s32 (*)(void *, s32, s32)) func_0002E03C)(fp, baseOff + func_0002F2E0((s32) (entry + 6)) + 6, 0) != 0) {
+        r = 0xA;
+        goto done;
+    }
+    if (type == 0x1B) {
+        out->buf = ((void *(*)(u32)) func_0002F30C)(out->count * 10 + 0x10);
+        if (((s32 (*)(void *, s32, s32, void *)) func_0002E020)(out->buf, 1, out->count * 10, fp) != out->count * 10) {
+            goto err_free;
+        }
+    } else {
+        u8 tmp[10];             /* unused, but the stack frame has room for it (FW 1.00 reads the entries here) */
+        if (type != 0xB1) {
+            out->buf = 0;
+        }
+        out->count = 0;
+    }
+done:
+    return r;
+err_free:
+    ((void (*)(void *)) func_0002F328)(out->buf);
+    out->buf = 0;
     r = 0xA;
     goto done;
 }
@@ -1832,7 +1860,7 @@ vec4 &operator*=(vec4 &a, float f);
 class VidQuadPrim : public paf::PhSPrim {
 public:
     u32 n;                      /* 0xB4 */
-    struct Vtx { f32 u, v, nx, ny, nz, x, y, z; } vtx[24];
+    struct Vtx { f32 uv[2], normal[3], pos[3]; } vtx[24];
     VidQuadPrim(paf::PhSRender &render);
     void SetQuads(u32 count);
     s32 Draw(const paf::PhWidget *w, s32 idx, const vec4 &inCol);
@@ -1846,7 +1874,7 @@ public:
         f32 u, v, x, y, z;
         void SetU(f32 a) { u = a; }
         void SetV(f32 a) { v = a; }
-    } vtx[16];                  /* 0xB4; ten for tex, the rest for tex1 */
+    } vtx[16];                  /* 0xB4; ten for tex, the rest for tex1; setters inferred */
     s32 n0;                     /* 0x1F4 */
     s32 n1;
     paf::SurfaceRCPtr<paf::Surface> tex1;       /* 0x1FC */
@@ -1966,13 +1994,28 @@ skip:
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000310E4);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void VidQuadPrim::SetQuads(u32 count) {
+    if (count > 4) return;
+    f32 step = 1.0f / (f32) (count * 2);
+    f32 x = -0.5f;
+    for (u32 i = 0; i < count * 6; i++) {
+        vtx[i].uv[0] = (f32) (i % 6 / 2) * 0.5f;
+        vtx[i].uv[1] = (i & 1) ? 1.0f : 0.0f;
+        vtx[i].normal[0] = 0.0f;
+        vtx[i].normal[1] = 0.0f;
+        vtx[i].normal[2] = 1.0f;
+        if ((i & 1) == 0 && i % 6 != 0) {
+            x += step;
+        }
+        vtx[i].pos[0] = x;
+        vtx[i].pos[1] = (i & 1) ? -0.5f : 0.5f;
+        vtx[i].pos[2] = 0.0f;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031BF8);
-
 VidStripPrim::VidStripPrim(paf::PhSRender &render)
     : paf::PhSPrim(render), n0(0), n1(0), tex1(0), uv0(0.0f, 0.0f, 1.0f, 1.0f), uv1(0.0f, 0.0f, 1.0f, 1.0f) {
     for (s32 i = 0; i < 16; i++) {
