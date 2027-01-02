@@ -1407,28 +1407,18 @@ extern "C" WStr15A64 func_00015A64(MusicDatabase *db, s32 item, s32 kind, s32 ma
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct MediaInfo174A0 {
-    s32 unk0;
-    const u16 *name4;
-    const u16 *name8;
-};
-struct MediaDb174A0 {
-    u8 unk0[0xC];
-    VMap infos;
-};
-
-extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016244(MediaDb *db, s32 item) {
     func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name4;
+    const u16 *name = db->infos.FindOrInsert(&item)->text0;
     if (name == 0) {
         return D_0005CD2C; /* L"" */
     }
     return name;
 }
 
-extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016290(MediaDb *db, s32 item) {
     func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name8;
+    const u16 *name = db->infos.FindOrInsert(&item)->text1;
     if (name == 0) {
         return D_0005CD2C; /* L"" */
     }
@@ -1442,9 +1432,9 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
         return -4;
     }
     if (arg2) {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size1;
     } else {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size0;
     }
     return r;
 }
@@ -1457,28 +1447,18 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
 #if FW_VERSION == 103
 extern const char D_0005FB60[];
 
-struct MediaInfo174A0 {
-    s32 unk0;
-    const u16 *name4;
-    const u16 *name8;
-};
-struct MediaDb174A0 {
-    u8 unk0[0xC];
-    VMap infos;
-};
-
-extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016244(MediaDb *db, s32 item) {
     func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name4;
+    const u16 *name = db->infos.FindOrInsert(&item)->text0;
     if (name == 0) {
         return (const u16 *) D_0005FB60; /* L"" */
     }
     return name;
 }
 
-extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016290(MediaDb *db, s32 item) {
     func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name8;
+    const u16 *name = db->infos.FindOrInsert(&item)->text1;
     if (name == 0) {
         return (const u16 *) D_0005FB60; /* L"" */
     }
@@ -1502,12 +1482,12 @@ struct ItemTexts15ACC {
 
 extern "C" WStr15A64 func_00015ACC(MusicDatabase *db, s32 item) {
     func_00016CEC((s32) db, item);
-    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text4;
+    return ((ItemTexts15ACC *) ((MediaDb *) db)->infos.FindOrInsert(&item))->text4;
 }
 
 extern "C" WStr15A64 func_00015B3C(MusicDatabase *db, s32 item) {
     func_00016CEC((s32) db, item);
-    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text10;
+    return ((ItemTexts15ACC *) ((MediaDb *) db)->infos.FindOrInsert(&item))->text10;
 }
 #endif
 

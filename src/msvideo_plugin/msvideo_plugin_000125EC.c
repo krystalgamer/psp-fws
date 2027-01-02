@@ -7,7 +7,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -375,8 +374,8 @@ void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_000202E0(void *, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00041F88_h(void *, s32);
 
 void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
     switch (a2) {
@@ -415,7 +414,7 @@ void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
             u32 ev[8];
             ev[5] = 5;
             if (this->f978 != 0) {
-                func_000202E0(&this->ev, 1);
+                func_00041F88_h(&this->ev, 1);
                 this->f978->vC(&ev);
             }
         }
@@ -423,64 +422,7 @@ void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
             u32 ev[8];
             ev[5] = 0x601;
             if (this->f978 != 0) {
-                func_000202E0(&this->ev, 1);
-                this->f978->vC(&ev);
-            }
-        }
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_000202E0(void *, s32);
-
-void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
-    switch (a2) {
-    case 0:
-        switch (a3) {
-        case 0:
-            this->f7B8 = 2;
-            this->bA28 = 1;
-            this->wA2C = 0;
-            break;
-        case 1:
-            break;
-        case 2:
-        case 3:
-            this->bA28 = 1;
-            this->f7B8 = 0;
-            this->wA2C = 0;
-            break;
-        }
-        break;
-    case 1: {
-        u32 msg[4];
-        if (a3 == 0) {
-            msg[0] = 1;
-        } else if (a3 == 1) {
-            msg[0] = 2;
-        }
-        msg[1] = 0;
-        msg[2] = 0;
-        msg[3] = 0;
-        func_00023ED0(this->f14, msg);
-        break;
-    }
-    case 2:
-        if (*(s32 *)a3 == 7) {
-            u32 ev[8];
-            ev[5] = 5;
-            if (this->f978 != 0) {
-                func_000202E0(&this->ev, 1);
-                this->f978->vC(&ev);
-            }
-        }
-        if (*(s32 *)a3 == 6) {
-            u32 ev[8];
-            ev[5] = 0x601;
-            if (this->f978 != 0) {
-                func_000202E0(&this->ev, 1);
+                func_00041F88_h(&this->ev, 1);
                 this->f978->vC(&ev);
             }
         }

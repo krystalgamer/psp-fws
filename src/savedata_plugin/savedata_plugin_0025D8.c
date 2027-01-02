@@ -124,8 +124,8 @@ template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
 
 #if FW_VERSION < 201
 extern "C" void func_0000283C(SuPageCtx *arg0, s32 arg1) {
-    SuHost *temp_a0 = arg0->host;
-    if (temp_a0->GetView24()->PageRoot(D_00021B5C) == 0) return;
+    SuHost *host2 = arg0->host;
+    if (host2->GetView24()->PageRoot(D_00021B5C) == 0) return;
     if (((arg1 == 0x80101003) | (arg1 == 0x80101001)) == 0) return;
     func_0000273C(arg0);
 }

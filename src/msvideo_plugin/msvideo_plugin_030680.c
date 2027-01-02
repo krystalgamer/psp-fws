@@ -4,7 +4,6 @@
 /* cflags[100]: -O2 */
 /* cflags[103]: -O2 */
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -222,105 +221,12 @@ s32 func_00030A1C(struct Unk_func_00030A1C_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
     s32 func_00030D04(s32 **);
     struct O30DC4;
 s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
 }
-
-
-struct Msv30A3C {
-    s32 *f0;
-    s32 *f4;
-    s32 f8;
-    s32 Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4);
-};
-
-s32 func_00030A3C(s32 arg0) {
-    Msv30A3C **out = (Msv30A3C **) arg0;
-    Msv30A3C *p = (Msv30A3C *) sce_paf_private_malloc(sizeof(Msv30A3C));
-
-    if (p == NULL) {
-        return 2;
-    }
-    p->f8 = 0;
-    s32 r = func_000310BC(&p->f4);
-    if (r != 0) {
-        sce_paf_private_free(p);
-        return r;
-    }
-    r = func_00030D04((s32 **)p);
-    if (r != 0) {
-        func_000310FC((s32) p->f4);
-        sce_paf_private_free(p);
-        return r;
-    }
-    r = func_00030DB8(p->f0, (s32) p->f4);
-    if (r != 0) {
-        func_000310FC((s32) p->f4);
-        func_00030D84((s32) p->f0);
-        sce_paf_private_free(p);
-        return r;
-    }
-    *out = p;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" {
-    s32 func_00030D04(s32 **);
-    struct O30DC4;
-s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
-}
-
-
-struct Msv30A3C {
-    s32 *f0;
-    s32 *f4;
-    s32 f8;
-    s32 Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4);
-};
-
-s32 func_00030A3C(s32 arg0) {
-    Msv30A3C **out = (Msv30A3C **) arg0;
-    Msv30A3C *p = (Msv30A3C *) sce_paf_private_malloc(sizeof(Msv30A3C));
-
-    if (p == NULL) {
-        return 2;
-    }
-    p->f8 = 0;
-    s32 r = func_000310BC(&p->f4);
-    if (r != 0) {
-        sce_paf_private_free(p);
-        return r;
-    }
-    r = func_00030D04((s32 **)p);
-    if (r != 0) {
-        func_000310FC((s32) p->f4);
-        sce_paf_private_free(p);
-        return r;
-    }
-    r = func_00030DB8(p->f0, (s32) p->f4);
-    if (r != 0) {
-        func_000310FC((s32) p->f4);
-        func_00030D84((s32) p->f0);
-        sce_paf_private_free(p);
-        return r;
-    }
-    *out = p;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" {
-    s32 func_00030D04(s32 **);
-    struct O30DC4;
-s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
-}
-
 
 struct Msv30A3C {
     s32 *f0;
@@ -517,65 +423,7 @@ s32 func_00030DB8(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" {
-s32 func_00030D04(s32 **);
-struct O30DC4;
-s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
-}
-
-struct S30DC4 { s32 a, b, c, d; };
-
-struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
-
-extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
-    S30DC4 *p = o->slots;
-    S30DC4 *end = p + 5;
-    for (; p < end; p++) {
-        if (p->d == 0) {
-            p->b = b;
-            p->c = c;
-            p->d = d;
-            p->a = a;
-            o->st = 2;
-            return 0;
-        }
-    }
-    o->st = 1;
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" {
-s32 func_00030D04(s32 **);
-struct O30DC4;
-s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
-}
-
-struct S30DC4 { s32 a, b, c, d; };
-
-struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
-
-extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
-    S30DC4 *p = o->slots;
-    S30DC4 *end = p + 5;
-    for (; p < end; p++) {
-        if (p->d == 0) {
-            p->b = b;
-            p->c = c;
-            p->d = d;
-            p->a = a;
-            o->st = 2;
-            return 0;
-        }
-    }
-    o->st = 1;
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
 s32 func_00030D04(s32 **);
 struct O30DC4;
@@ -615,7 +463,7 @@ s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Ent30E34 {
     s32 f00;
     s32 f04;
@@ -623,118 +471,12 @@ struct Ent30E34 {
     s32 f0C;
 };
 
-
 struct Self30E34 {
     s32 f00;
     Ent30E34 *f04;
     s32 f08;
     u8 f0C;
 };
-
-
-struct Item30FE8;
-
-extern "C" void func_00030FE8(Item30FE8 *);
-
-extern "C" s32 func_00013AF0(s32, s32, s32);
-
-extern "C" s32 func_00018BB0(s32, s32, s32);
-
-extern "C" s32 func_00030E34(struct Self30E34 *obj) {
-    Ent30E34 *p = obj->f04;
-    Ent30E34 *end = p + 5;
-    if (!obj->f0C) {
-        func_00030FE8((Item30FE8 *)p);
-    }
-    while ((p->f0C != 0) & (p < end)) {
-        s32 st = 1;
-        if (!obj->f0C) {
-            st = 3;
-            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
-                st = 0;
-                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
-                    st = 3;
-                }
-            }
-        }
-        s32 id = p->f0C;
-        p->f0C = 0;
-        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
-        p++;
-    }
-    obj->f08 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-struct Ent30E34 {
-    s32 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-};
-
-
-struct Self30E34 {
-    s32 f00;
-    Ent30E34 *f04;
-    s32 f08;
-    u8 f0C;
-};
-
-
-struct Item30FE8;
-
-extern "C" void func_00030FE8(Item30FE8 *);
-
-extern "C" s32 func_00013AF0(s32, s32, s32);
-
-extern "C" s32 func_00018BB0(s32, s32, s32);
-
-extern "C" s32 func_00030E34(struct Self30E34 *obj) {
-    Ent30E34 *p = obj->f04;
-    Ent30E34 *end = p + 5;
-    if (!obj->f0C) {
-        func_00030FE8((Item30FE8 *)p);
-    }
-    while ((p->f0C != 0) & (p < end)) {
-        s32 st = 1;
-        if (!obj->f0C) {
-            st = 3;
-            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
-                st = 0;
-                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
-                    st = 3;
-                }
-            }
-        }
-        s32 id = p->f0C;
-        p->f0C = 0;
-        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
-        p++;
-    }
-    obj->f08 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-struct Ent30E34 {
-    s32 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-};
-
-
-struct Self30E34 {
-    s32 f00;
-    Ent30E34 *f04;
-    s32 f08;
-    u8 f0C;
-};
-
 
 struct Item30FE8;
 
@@ -939,7 +681,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00032E08);
 #if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 #endif
@@ -976,9 +717,6 @@ void O308F0::Method_308F0(u32 op, s32 *p) {
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-
-
-
 
 // symbol: func_00030974
 
@@ -1132,7 +870,6 @@ s32 func_00030CE8(s32 arg0) {
 
 /* compiler[280-352]: 1.9.2 */
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -1158,7 +895,6 @@ extern "C" s32 func_00030D04(s32 **arg0) {
 /* compiler[280-352]: 1.9.2 */
 /* cflags[103]: -Os */
 /* cflags[100]: -O2 */
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -1277,7 +1013,6 @@ s32 func_00030F74(s32 *arg0, s32 *arg1) {
 }
 
 /* compiler[280-352]: 1.9.2 */
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"

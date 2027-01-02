@@ -1060,24 +1060,16 @@ extern "C" s32 func_00026998(u16 arg0, s32 arg1) {
     return ret;
 }
 
-struct Obj26A6C {
-    u8 pad0[0x10];
-    s32 w10;
-    s32 w14;
-    u8 b18;
-    u8 pad19[7];
-    s32 *p20;
-};
 extern "C" s32 func_000202AC(s32);
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
 
-extern "C" s32 func_00026A6C(Obj26A6C *a, s32 val) {
-    if (a->b18 == 1 && a->p20 != 0) {
-        *a->p20 = val;
-        if (func_000202AC(a->w10) != 0) {
+extern "C" s32 func_00026A6C(MusicAuMsg *msg, s32 result) {
+    if (msg->mode == 1 && msg->unk20 != 0) {
+        *msg->unk20 = result;
+        if (func_000202AC(msg->sender) != 0) {
             func_00024D58(D_0005D81C, 0xE4, "ms_au_rsp_msg", "A_MSG07");
         }
-    } else if (a->b18 != 1) {
+    } else if (msg->mode != 1) {
         func_00024D58(D_0005D81C, 0xEC, "ms_au_rsp_msg", "A_MSG08");
     } else {
         func_00024D58(D_0005D81C, 0xF2, "ms_au_rsp_msg", "A_MSG09");
@@ -1366,8 +1358,8 @@ s32 func_00027140(void) {
     return D_000616BC;
 }
 
-void func_0002714C(s32 arg0, s32 arg1) {
-    func_0002439C(arg0, 0x52, arg1);
+void func_0002714C(const char *path, u8 *dst) {
+    func_0002439C(path, 0x52, dst);
 }
 
 struct Tbl2716C {
@@ -1702,7 +1694,7 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
         if (((s32 (*)(u8, s32)) func_0002F3AC)(D_00062BF4.unk12C, 0) < 0) {
             func_00024D58(D_0005D9C8, 0x161, "ms_au_play_main", D_0005D9F8);
         }
-        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
+        func_00026A6C((MusicAuMsg *) arg0, err);
         if (ret == 0) {
             do {
                 if (func_00026B20(0x202, &cmd, &msg) == 0) {
@@ -1717,7 +1709,7 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
         }
         func_00029C78();
     } else {
-        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
+        func_00026A6C((MusicAuMsg *) arg0, err);
         ret = 3;
         func_00024D58(D_0005D9C8, 0x187, "ms_au_play_main", D_0005DA20);
     }
@@ -1790,7 +1782,7 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
         if (((s32 (*)(u8, s32)) func_0002F3AC)(D_00062BF4.unk12C, 0) < 0) {
             func_00024D58(D_0005D9C8, 0x161, "ms_au_play_main", D_0005D9F8);
         }
-        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
+        func_00026A6C((MusicAuMsg *) arg0, err);
         if (ret == 0) {
             do {
                 if (func_00026B20(0x202, &cmd, &msg) == 0) {
@@ -1805,7 +1797,7 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
         }
         func_00029C78();
     } else {
-        func_00026A6C((struct Obj26A6C *)((s32) arg0), err);
+        func_00026A6C((MusicAuMsg *) arg0, err);
         ret = 3;
         func_00024D58(D_0005D9C8, 0x187, "ms_au_play_main", D_0005DA20);
     }
@@ -1820,7 +1812,7 @@ s32 func_00027B58(s32 arg0) {
     func_000288E4(0, &D_00062BF4);
     func_0002E724();
     func_0002F904();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 
@@ -2269,7 +2261,7 @@ extern "C" s32 func_00028108(MusicAuMsg *req) {
             func_00029690(&D_00062BF4);
         }
     }
-    func_00026A6C((struct Obj26A6C *)((s32) req), err);
+    func_00026A6C((MusicAuMsg *) req, err);
     return 0;
 }
 
@@ -2304,7 +2296,7 @@ extern "C" s32 func_000282CC(s32 arg0) {
     func_0002ED6C();
     func_000288E4(0, st);
     func_0002E724();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 2;
 }
 
@@ -2657,12 +2649,12 @@ struct Sub28D8C {
     u16 unk6;
 };
 
-extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table);
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *page);
 
 struct Self28D8C {
     s32 unk0;
     u8 pad4[0x10C];
-    u8 *unk110;
+    MsHeadPage *unk110;
     u8 pad114[0x8];
     s32 unk11C;
     s16 unk120;
@@ -2684,14 +2676,14 @@ s32 Self28D8C::Method_28BEC(Info28D8C *info) {
     s16 i = 0;
     s32 done = 1;
     this->unk15E |= 2;
-    u8 *p = this->unk110;
+    u8 *p = (u8 *) this->unk110;
     s32 pos = this->unk11C;
     s16 count = (s16) ((p[0x16] << 8) | p[0x17]);
-    p += 0x370;
+    p += 0x370;                 /* MsHeadPage::tracks */
     s32 nBlocks = 0;
     while (i < count && done != 0) {
-        u16 raw0 = *(u16 *) p;
-        u16 raw2 = *(u16 *) (p + 2);
+        u16 raw0 = ((MsHeadTrack *) p)->blocks;
+        u16 raw2 = *(u16 *) &((MsHeadTrack *) p)->first;     /* both bytes */
         nBlocks = (s16) (((raw0 & 0xFF) << 8) | (raw0 >> 8));
         u16 be2 = (u16) (((raw2 & 0xFF) << 8) | (raw2 >> 8));
         s32 skip = be2 >> 8;
@@ -2714,14 +2706,14 @@ s32 Self28D8C::Method_28BEC(Info28D8C *info) {
         } else {
             total += len;
             pos -= len;
-            p += 0x18;
+            p += sizeof(MsHeadTrack);
             start += nBlocks;
             i++;
         }
     }
     if (done == 0) {
         info->unk0 = i;
-        sce_paf_private_memmove(info->unkC, p + 4, 8);
+        sce_paf_private_memmove(info->unkC, ((MsHeadTrack *) p)->id, 8);
         info->unk4 = start;
         info->unk8 = start + nBlocks - 1;
     }
@@ -2737,7 +2729,7 @@ void Info28D8C::Method_28D8C(Self28D8C *ctx) {
         ctx->unk124 = ctx->unk120 - d;
         s16 idx;
         if (unk8 == ctx->unk144 || unk4 == ctx->unk144) {
-            func_00029054(unk0, &sub, unkC, ctx->unk110);
+            func_00029054(unk0, &sub, unkC, (u8 *) ctx->unk110);
             if (ctx->unk0 == 0) {
                 idx = d;
                 if (unk4 == ctx->unk144) {
@@ -2848,13 +2840,14 @@ extern "C" void func_00029000(void) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *table) {
-    table += 0x370;
-    table += idx * 24;
-    out->unk0 = (table[0] << 8) | table[1];
-    out->unk2 = table[2];
-    out->unk4 = table[3];
-    sce_paf_private_memmove(id, table + 4, 8);
+/* page: the MsHeadPage */
+extern "C" void func_00029054(s16 idx, Sub28D8C *out, void *id, u8 *page) {
+    page += 0x370;                              /* MsHeadPage::tracks */
+    page += idx * sizeof(MsHeadTrack);
+    out->unk0 = (page[0] << 8) | page[1];
+    out->unk2 = page[2];
+    out->unk4 = page[3];
+    sce_paf_private_memmove(id, page + 4, 8);
 }
 #endif
 
@@ -5918,7 +5911,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E8D4);
 
 s32 func_0002E934(s32 arg0) {
     func_0002E968();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 
@@ -5929,7 +5922,7 @@ s32 func_0002E968(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002E970);
 
 s32 func_0002E9F0(s32 arg0) {
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 4;
 }
 
@@ -6012,7 +6005,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002F680);
 
 s32 func_0002F8D0(s32 arg0) {
     func_0002F904();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 
@@ -6040,7 +6033,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FB30);
 
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 
@@ -6066,7 +6059,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0002FF3C);
 
 s32 func_0002FFB4(s32 arg0) {
     func_00021E34(1);
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 2;
 }
 

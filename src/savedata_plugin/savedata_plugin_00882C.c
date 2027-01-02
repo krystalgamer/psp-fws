@@ -94,16 +94,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00882C", D_00020FA8);
 
 s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
-    s32 var_v1;
-
-    var_v1 = 0;
+    s32 ret = 0;
     if (arg2 == 0x80101003) {
         func_0000D850(arg1->unk2C);
         func_0000E180((paf::PhWidget *) arg0, (SuPageCtx *)arg1, 0);
         func_00009E30((SuPageCtx *)arg1, 1);
-        var_v1 = 1;
+        ret = 1;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 

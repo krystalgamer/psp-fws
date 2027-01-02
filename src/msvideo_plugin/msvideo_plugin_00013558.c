@@ -3,7 +3,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -13,8 +12,6 @@ void func_00011A38(s32);
 struct Player12380;
 
 void func_00012A40(s32);
-void func_00013570(s32);
-void func_0001361C(s32);
 void func_000137E0(s32);
 }
 #endif
@@ -251,7 +248,7 @@ void func_000150F0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00012FBC(s32 a, u8 b) { func_000114E8(a - PAF_BASE_SIZE, b); }
+void func_00012FBC(s32 a, u8 b) { func_000114E8((Obj134E8 *)(a - PAF_BASE_SIZE), b); }
 #endif
 
 #if FW_VERSION == 103
@@ -271,7 +268,7 @@ void func_00015148(s32 arg0, s32 arg1) {
     func_000133C8(arg0 - 0x3C, arg1);
 }
 
-void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj11748 *)(a - PAF_BASE_SIZE), b); }
+void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj134E8 *)(a - PAF_BASE_SIZE), b); }
 #endif
 
 #if FW_VERSION == 103
@@ -304,27 +301,11 @@ void func_000151BC(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 struct S_00013088 { s32 w[10]; };
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-extern "C" void func_00015E28(s32, s32);
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_00013088(s32 a, S_00013088 *p);
-#endif
-
-#if FW_VERSION == 150
 extern "C" void func_00015E28(s32, s32);
 
 extern "C" void func_00013088(s32 a, S_00013088 *p);
-#endif
 
-#if FW_VERSION == 152
-extern "C" void func_00013088(s32 a, S_00013088 *p);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00013088(s32 a, S_00013088 *p) {
     S_00013088 t = *p;
     func_00015E28(a - PAF_BASE_SIZE, (s32)&t);
@@ -380,8 +361,8 @@ extern "C" void func_00014AC4(s32 arg0, s32 arg1) {
     func_00011EA0((MsvCoreState *)(arg0 - PAF_BASE_SIZE), arg1);
 }
 
-extern "C" void func_00014AE0(s32 arg0) {
-    func_00013570(arg0 - PAF_BASE_SIZE);
+extern "C" void func_00014AE0(s32 arg0, s32 arg1) {
+    func_00013E04((MsvCoreState *)(arg0 - PAF_BASE_SIZE), arg1);
 }
 
 void func_00014AFC(s32 arg0) {
@@ -400,8 +381,8 @@ void func_00014B50(s32 arg0) {
     func_00011F3C(arg0 - PAF_BASE_SIZE);
 }
 
-extern "C" void func_00014B6C(s32 arg0) {
-    func_0001361C(arg0 - PAF_BASE_SIZE);
+extern "C" void func_00014B6C(s32 arg0, s32 arg1) {
+    func_00013EB0((Obj13EB0 *)(arg0 - PAF_BASE_SIZE), (Out13EB0 *)arg1);
 }
 
 void func_00014B88(s32 arg0) {
@@ -535,27 +516,17 @@ void func_00015404(s32 arg0) {
 }
 
 void func_00015420(s32 arg0, s32 arg1) {
-    func_00013EB0(arg0 - 0x3C, arg1);
+    func_00013EB0((Obj13EB0 *)(arg0 - 0x3C), (Out13EB0 *)arg1);
 }
 
 void func_0001543C(s32 arg0) {
     ((void (*)(s32))func_00016574)(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION == 152
-void func_00015458(s32 arg0, s32 arg1) {
-    func_00013F6C(arg0 - 0x3C, arg1);
-}
-#endif
-
-#if FW_VERSION == 150
 void func_00015458(s32 arg0, s32 arg1) {
     func_00013F98_v150(arg0 - 0x3C, arg1);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00015474(s32 arg0, s32 arg1) {
     func_00014094((struct Obj134E8 *)(arg0 - 0x3C), (s32 *)arg1);
 }

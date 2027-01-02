@@ -383,16 +383,16 @@ extern const float D_0001F5D4 = 200.0f;
 extern const float D_0001F5D8 = 1.0f;
 
 void func_00003AA0(SuPageCtx *arg0) {
-    s32 temp_v0;
-    SuHost *temp_a0;
+    s32 page;
+    SuHost *host;
 
     if (arg0 != NULL) {
         func_0000C860(arg0->unk2C);
         func_000142C4(3, 1);
-        temp_a0 = arg0->host;
-        temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
-        if (temp_v0 != 0) {
-            func_0000A940((paf::PhWidget *) temp_v0, (void *) arg0, 0);
+        host = arg0->host;
+        page = ((s32) host->GetView24()->paf::View::PageRoot((char const*) (&D_0002458C)));
+        if (page != 0) {
+            func_0000A940((paf::PhWidget *) page, (void *) arg0, 0);
         }
         func_000039A8((s32) arg0);
     }

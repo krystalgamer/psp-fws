@@ -13,25 +13,13 @@ void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00044EF0[];
-#endif
 
-#if FW_VERSION == 150
 extern u8 D_00044F00[];
 
 extern u8 D_00044F10[];
 
 extern u8 D_00044F20[];
-#endif
 
-#if FW_VERSION == 152
-extern u8 D_00044F00[];
-
-extern u8 D_00044F10[];
-
-extern u8 D_00044F20[];
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_00044F70::Class_00044F70()
     : Class_00043FD0((M2C_UNK)D_00044F00, (M2C_UNK)D_00044EF0),
       m44((const char *)D_00044F10),
@@ -113,10 +101,6 @@ void func_00039CB0(VideoListHead *arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
-#endif
-
 #if FW_VERSION == 103
 struct ListNodefunc_00038648 { u8 pad0[0x24]; ListNodefunc_00038648 *next; };
 struct ListOwnerfunc_00038648 { u8 pad0[0x88]; ListNodefunc_00038648 *head; };
@@ -125,9 +109,13 @@ extern "C" void func_00038648(ListOwnerfunc_00038648 *owner) {
     for (ListNodefunc_00038648 *node = owner->head; node != 0; node = node->next) {
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
+#endif
 
+#if FW_VERSION == 103
 void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
     switch (type) {
     case 0:
@@ -635,7 +623,7 @@ struct Obj3A2E4 {
     volatile bool unk63;
 };
 
-extern "C" s32 func_0003A2E4(Obj3A2E4 *obj, bool on) {
+extern "C" s32 func_00038BE0(Obj3A2E4 *obj, bool on) {
     obj->unk63 = on;
     return 0;
 }

@@ -361,25 +361,21 @@ void func_00013458(SuJobSlot *slot, s32 arg1, s32 arg2) {
 #if FW_VERSION >= 150 && FW_VERSION < 250
 
 s32 func_0000D580(SuJobSlot *slot, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((slot->state & 0x18) == 0) || (arg1 != slot->curIndex)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 150
 s32 func_0000B9D8(SuJobSlot *slot, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (!(slot->state & 0x18) || (arg1 != slot->curIndex)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -404,11 +400,9 @@ s32 func_0000BA4C(SuJobSlot *slot) {
 }
 
 void func_0000BA5C(SuJobSlot *slot) {
-    s32 temp_v0;
-
-    temp_v0 = slot->jobId;
-    if (temp_v0 != 0) {
-        Job_Cancel(0, temp_v0);
+    s32 jobId = slot->jobId;
+    if (jobId != 0) {
+        Job_Cancel(0, jobId);
         slot->state = 1;
         slot->jobId = 0;
     }

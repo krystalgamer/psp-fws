@@ -5,7 +5,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "likely.h"
 #include "msvideo_plugin_decls.h"
@@ -135,93 +134,50 @@ done:
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005420);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00004380(VideoStateObj *);
 
 extern "C" void func_00004C64(s32 *);
 
 extern "C" void func_00004CCC(char *);
-
-extern "C" void func_00004F80(MsvPlayerCtrl *player) {
-    if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
-        return;
-    }
-    s32 state = func_00004380((VideoStateObj *)player);
-    if (state == 2) {
-        func_00005420((s32)player);
-        if (player->unk14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-        }
-        return;
-    } else if (state == 0) {
-        if (func_00003E90(player)) {
-            func_00004CCC((char *)player);
-            player->unk38 = 2;
-        } else {
-            func_00004C64((s32 *)player);
-            if (player->unk14 != 0) {
-                func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-            }
-            return;
-        }
-    } else {
-        func_00005420((s32)player);
-        func_00004C64((s32 *)player);
-        if (player->unk14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-        }
-        return;
-    }
-    if (player->unk14 != 0) {
-        func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00004380(VideoStateObj *);
-
-extern "C" void func_00004C64(s32 *);
-
-extern "C" void func_00004CCC(char *);
-
-extern "C" void func_00004F80(MsvPlayerCtrl *player) {
-    if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
-        return;
-    }
-    s32 state = func_00004380((VideoStateObj *)player);
-    if (state == 2) {
-        func_00005420((s32)player);
-        if (player->unk14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-        }
-        return;
-    } else if (state == 0) {
-        if (func_00003E90(player)) {
-            func_00004CCC((char *)player);
-            player->unk38 = 2;
-        } else {
-            func_00004C64((s32 *)player);
-            if (player->unk14 != 0) {
-                func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-            }
-            return;
-        }
-    } else {
-        func_00005420((s32)player);
-        func_00004C64((s32 *)player);
-        if (player->unk14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-        }
-        return;
-    }
-    if (player->unk14 != 0) {
-        func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
-    }
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00004F80(MsvPlayerCtrl *player) {
+    if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
+        return;
+    }
+    s32 state = func_00004380((VideoStateObj *)player);
+    if (state == 2) {
+        func_00005420((s32)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
+        }
+        return;
+    } else if (state == 0) {
+        if (func_00003E90(player)) {
+            func_00004CCC((char *)player);
+            player->unk38 = 2;
+        } else {
+            func_00004C64((s32 *)player);
+            if (player->unk14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
+            }
+            return;
+        }
+    } else {
+        func_00005420((s32)player);
+        func_00004C64((s32 *)player);
+        if (player->unk14 != 0) {
+            func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
+        }
+        return;
+    }
+    if (player->unk14 != 0) {
+        func_0001CDA0((struct MsvPlayMarks *)player->unk14, -1);
+    }
+}
+
 struct MsvRange5030 { u8 pad00[0x24]; u32 start; u32 end; };
 
 extern "C" s32 func_00005030(MsvPlayerCtrl *arg0, s32 arg1, s32 arg2) {
@@ -242,12 +198,6 @@ extern "C" s32 func_00005030(MsvPlayerCtrl *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00004380(VideoStateObj *);
-
-extern "C" void func_00004C64(s32 *);
-
-extern "C" void func_00004CCC(char *);
-
 extern "C" void func_00004E50(MsvPlayerCtrl *player) {
     if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
         return;
@@ -376,11 +326,7 @@ void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2) {
     s32 r = 0;
-#if FW_VERSION == 103
     if (__builtin_expect(((MsvPlayerCtrl *) arg0)->unk480 == 0, 1)) {
-#else
-    if (__builtin_expect(((MsvPlayerCtrl *) arg0)->unk480 == 0, 1)) {
-#endif
         if (func_00004380(arg0) == 2) {
             if ((arg1 < (u32) arg0->unk24) || ((u32) arg0->unk28 < arg1)) {
                 func_00005420((s32) arg0);
@@ -498,7 +444,7 @@ s32 func_00005730(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0000517C(MsvPlayerCtrl *arg0) {
+extern "C" void func_00004858(MsvPlayerCtrl *arg0) {
     if (arg0->unk480 == 0) {
         arg0->unk480 = 1U;
         arg0->unk490 = 1;
@@ -514,7 +460,7 @@ extern "C" void func_0000519C(MsvPlayerCtrl *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000052A8(MsvPlayerCtrl *arg0) {
+void func_00004858(MsvPlayerCtrl *arg0) {
     if (arg0->unk480 == 0) {
         arg0->unk480 = 1U;
         arg0->unk490 = 1;
@@ -1390,35 +1336,7 @@ extern "C" void func_00006628(void) {
 #undef CLOSE_DLG_6628
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_0000C534(S_B0AC *);
-
-extern "C" void func_00006628(void) {
-    CLOSE_DLG_6628((s32)D_00065FB8);
-    if (__builtin_expect(D_000663E8 != 0, 1)) {
-        if (func_0000C534((S_B0AC *)D_000663E8) != 0) {
-            func_00001AD0(0, 1);
-        }
-    }
-    CLOSE_DLG_6628(D_00065FB0);
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0000C534(S_B0AC *);
-
-extern "C" void func_00006628(void) {
-    CLOSE_DLG_6628((s32)D_00065FB8);
-    if (__builtin_expect(D_000663E8 != 0, 1)) {
-        if (func_0000C534((S_B0AC *)D_000663E8) != 0) {
-            func_00001AD0(0, 1);
-        }
-    }
-    CLOSE_DLG_6628(D_00065FB0);
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000BE98(S_B0AC *);
 
 extern "C" void func_00006628(void) {

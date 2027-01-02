@@ -711,63 +711,32 @@ VList::VList(const VAlloc &) : count(0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_00010BE0(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+void func_00010BE0(VList *list) {
+    VListNode *head = list->head;
+    VListNode *node = head->next;
+    while (node != head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        head = list->head;
+        node = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(head);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010C38);
 #endif
 
-#if FW_VERSION >= 350
-void func_00013048(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+#if FW_VERSION >= 282
+void func_00013048(VList *list) {
+    VListNode *head = list->head;
+    VListNode *node = head->next;
+    while (node != head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        head = list->head;
+        node = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(head);
 }
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00013048(void **arg0) {
-    void *temp_s0;
-    struct Unk_func_00013048_var_a0 *var_a0;
-    struct Unk_func_00013048_var_v0 *var_v0;
-
-    var_a0 = *arg0;
-    var_v0 = var_a0->unk4;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->unk4;
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
-    }
-    sce_paf_private_free2(var_a0);
-}
-#endif

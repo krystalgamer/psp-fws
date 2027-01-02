@@ -4,13 +4,13 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-s32 func_0004DA5C(s32 arg0) {
-    return func_0004CF60((Class_00060948 *)(arg0 + 0x14));
+s32 Class_00060968::Open() {
+    return func_0004CF60(&m14);
 }
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004DA78(s32 arg0) {
-    return func_0004CFC8((MusicIoBuf4000 *)(arg0 + 0x14));
+s32 Class_00060968::Close() {
+    return func_0004CFC8(&m14);
 }
 #endif

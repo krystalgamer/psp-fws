@@ -30,15 +30,15 @@ s32 sceUmdManLPNNegateWakeup(void) {
 }
 
 s32 func_00008D94(SceUmdDrive *drive) {
-    u8 buf[0x38];
+    UmdInquiry inquiry;
     s32 ret;
 
     if (drive == NULL)
         return 0x80010016;
-    ret = sceUmdManGetInquiry(drive, 0x38, buf);
+    ret = sceUmdManGetInquiry(drive, sizeof(inquiry), &inquiry);
     if (ret != 0)
         return ret;
-    D_00019940 = *(UmdInquiryId *)(buf + 0x24);
+    D_00019940 = inquiry.id;
     return ret;
 }
 

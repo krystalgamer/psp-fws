@@ -3,7 +3,9 @@
 /* cflags: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* lang: c++ */
 #include "common.h"
+#define func_000CDBF8 _decl_func_000CDBF8
 #include "paf_decls.h"
+#undef func_000CDBF8
 
 #if FW_VERSION == 100
 extern void *D_001397E4;

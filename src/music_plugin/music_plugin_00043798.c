@@ -38,10 +38,6 @@ Class_0005FB00::~Class_0005FB00() {
 #endif
 
 #if FW_VERSION < 201
-struct Sub4392C {
-    virtual ~Sub4392C();
-    u8 pad4[0x418C];
-};
 struct Self4392C {
     u8 pad0[0x14];
     Class_0005E098 lock14;
@@ -51,8 +47,8 @@ struct Self4392C {
     s32 unk48;
     volatile float unk4C;
     u8 pad50[0x8];
-    Sub4392C *unk58;
-    Sub4392C *unk5C;
+    Class_00060968 *unk58;
+    Class_00060968 *unk5C;
     s32 Method_4392C(const char *path);
 };
 struct Alloc4392C {
@@ -67,7 +63,6 @@ struct Str4392C {
         func_00001340((s32) this, (s32) s);
     }
 };
-extern "C" void func_0004D6E0(Sub4392C *, Str4392C *);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -83,7 +78,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         return 0x21;
     }
     if (this->unk58 != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk58);
+        const char **s = &this->unk58->GetPath()->buf;
         s32 cmp;
         {
             Str4392C tmp(path);
@@ -105,7 +100,7 @@ s32 Self4392C::Method_4392C(const char *path) {
     }
     this->unk4C = -1.0f;
     if (this->unk5C != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk5C);
+        const char **s = &this->unk5C->GetPath()->buf;
         s32 cmp;
         {
             Str4392C tmp(path);
@@ -121,8 +116,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         this->unk5C = 0;
     }
     Str4392C tmp(path);
-    Sub4392C *obj = (Sub4392C *) operator new(0x4190);
-    func_0004D6E0(obj, &tmp);
+    Class_00060968 *obj = new Class_00060968(*(const VStr *) &tmp);
     this->unk58 = obj;
     if (obj == 0) {
         func_0002DC98(&this->lock14);
@@ -146,7 +140,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         return 0x21;
     }
     if (this->unk58 != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk58);
+        const char **s = &this->unk58->GetPath()->buf;
         s32 cmp;
         {
             Str4392C tmp(path);
@@ -161,7 +155,7 @@ s32 Self4392C::Method_4392C(const char *path) {
     }
     this->unk4C = -1.0f;
     if (this->unk5C != 0) {
-        const char **s = ((const char **(*)(Sub4392C *)) func_0004DA94)(this->unk5C);
+        const char **s = &this->unk5C->GetPath()->buf;
         s32 cmp;
         {
             Str4392C tmp(path);
@@ -177,8 +171,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         this->unk5C = 0;
     }
     Str4392C tmp(path);
-    Sub4392C *obj = (Sub4392C *) operator new(0x4190);
-    func_0004D6E0(obj, &tmp);
+    Class_00060968 *obj = new Class_00060968(*(const VStr *) &tmp);
     this->unk58 = obj;
     if (obj == 0) {
         func_0002DC98(&this->lock14);
@@ -205,18 +198,12 @@ struct VStr43B24 {
     }
 };
 
-struct MuFile43B24 {
-    virtual ~MuFile43B24();
-    u8 pad4[0x4190 - 4];
-    MuFile43B24(VStr43B24 &s);
-};
-
 struct Self43B24 {
     u8 pad0[0x14];
     Class_0005E098 lock;
     u8 pad1C[0x58 - 0x1C];
-    MuFile43B24 *current;
-    MuFile43B24 *file;
+    Class_00060968 *current;
+    Class_00060968 *file;
 };
 #endif
 
@@ -227,37 +214,37 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     }
     func_0002DC5C(&obj->lock);
     if (obj->file != 0) {
-        func_0004DA78((s32) obj->file);
+        obj->file->Close();
         if (obj->file != 0) {
             delete obj->file;
         }
         obj->file = 0;
     }
     VStr43B24 s(path);
-    obj->file = new MuFile43B24(s);
+    obj->file = new Class_00060968(*(const VStr *) &s);
     if (obj->file == 0) {
         func_0002DC98(&obj->lock);
         return 4;
     }
-    s32 tmp20 = 0;
-    u32 tmp24 = (u32) -1;
-    if (func_0004DA5C((s32) obj->file) < 0) {
+    u32 tmp20 = 0;
+    s32 tmp24 = -1;
+    if (obj->file->Open() < 0) {
         func_0002DC98(&obj->lock);
         return 0x11;
     }
-    if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
-        func_0004DA78((s32) obj->file);
+    if (obj->file->GetDuration(&tmp20, &tmp24) != 0) {
+        obj->file->Close();
         func_0002DC98(&obj->lock);
         return 0;
     }
     s32 err;
-    switch (tmp24) {
+    switch ((u32) tmp24) {
     case 0x1003: err = 0x14; break;
     case 0x1004: err = 0x13; break;
     case 0x1006: err = 0x51; break;
     default: err = -1; break;
     }
-    func_0004DA78((s32) obj->file);
+    obj->file->Close();
     func_0002DC98(&obj->lock);
     return err;
 }
@@ -278,7 +265,7 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     }
     func_0002DC5C(&obj->lock);
     if (obj->file != 0) {
-        const char **name = ((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->file);
+        const char **name = &obj->file->GetPath()->buf;
         s32 cmp;
         {
             VStr43B24 tmp(path);
@@ -288,13 +275,13 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
             func_0002DC98(&obj->lock);
             return 0;
         }
-        if (samePath(((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->file),
-                     ((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->current))) {
+        if (samePath(&obj->file->GetPath()->buf,
+                     &obj->current->GetPath()->buf)) {
             obj->file = obj->current;
             func_0002DC98(&obj->lock);
             return 0;
         }
-        func_0004DA78((s32) obj->file);
+        obj->file->Close();
         if (obj->current == obj->file) {
             obj->file = 0;
         } else {
@@ -305,30 +292,30 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
         }
     }
     VStr43B24 s(path);
-    obj->file = new MuFile43B24(s);
+    obj->file = new Class_00060968(*(const VStr *) &s);
     if (obj->file == 0) {
         func_0002DC98(&obj->lock);
         return 4;
     }
-    s32 tmp20 = 0;
-    u32 tmp24 = (u32) -1;
-    if (func_0004DA5C((s32) obj->file) < 0) {
+    u32 tmp20 = 0;
+    s32 tmp24 = -1;
+    if (obj->file->Open() < 0) {
         func_0002DC98(&obj->lock);
         return 0x11;
     }
-    if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
-        func_0004DA78((s32) obj->file);
+    if (obj->file->GetDuration(&tmp20, &tmp24) != 0) {
+        obj->file->Close();
         func_0002DC98(&obj->lock);
         return 0;
     }
     s32 err;
-    switch (tmp24) {
+    switch ((u32) tmp24) {
     case 0x1003: err = 0x14; break;
     case 0x1004: err = 0x13; break;
     case 0x1006: err = 0x51; break;
     default: err = -1; break;
     }
-    func_0004DA78((s32) obj->file);
+    obj->file->Close();
     func_0002DC98(&obj->lock);
     return err;
 }
@@ -391,17 +378,17 @@ extern "C" s32 func_00043DD4(Class_0005FB00 *dec) {
         func_0002DC98(&dec->m10);
         return -1;
     }
-    if (func_0004DA5C((s32) dec->reader) < 0) {
+    if (dec->reader->Open() < 0) {
         func_0002DC98(&dec->m10);
         return -1;
     }
-    u32 err = -1;
-    if (dec->reader->GetDuration(&dec->duration, &err) == 0) {
-        func_0004DA78((s32) dec->reader);
+    s32 err = -1;
+    if (dec->reader->GetDuration((u32 *) &dec->duration, &err) == 0) {
+        dec->reader->Close();
         func_0002DC98(&dec->m10);
         return -1;
     }
-    func_0004DA78((s32) dec->reader);
+    dec->reader->Close();
     func_0002DC98(&dec->m10);
     return dec->duration;
 }
@@ -419,9 +406,9 @@ extern "C" s32 func_00043E88(Class_0005FB00 *dec) {
 
 extern "C" s32 func_00043EF4(MusicCommonObj *arg0) {
     s32 ret = 4;
-    void *p = arg0->unk58;
+    Class_00060968 *p = (Class_00060968 *) arg0->unk58;
     if (p != 0) {
-        s32 r = ((s32 (*)(void *))func_0004DA5C)(p);
+        s32 r = p->Open();
         ret = 0;
         if (r < 0) ret = 0x11;
     }
@@ -430,25 +417,14 @@ extern "C" s32 func_00043EF4(MusicCommonObj *arg0) {
 
 s32 func_00043F38(MusicCommonObj *arg0) {
     s32 ret = 4;
-    void *p = arg0->unk58;
+    Class_00060968 *p = (Class_00060968 *) arg0->unk58;
     if (p != 0) {
-        func_0004DA78(p);
+        p->Close();
         ret = 0;
     }
     return ret;
 }
 
-struct Mp3Frame {
-    s32 buf;
-    s32 size;
-    u32 rate;
-    u32 samples;
-    u8 chMode;
-    u8 unk11;
-    u16 delay;
-    u16 padding;
-    u8 unk16[0xA];
-};
 struct Mp3FrameOut {
     s32 buf;
     s32 size;
@@ -475,7 +451,7 @@ s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
         return 0;
     }
     Mp3Frame frame;
-    u32 err = -1;
+    s32 err = -1;
     frame.buf = out->buf;
     frame.size = out->size;
     if (speed == 0) {
@@ -484,9 +460,9 @@ s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
     s32 ok;
 
     if (curTime < 0.0f) {
-        ok = reader->GetDuration(&duration, &err);
+        ok = reader->GetDuration((u32 *) &duration, &err);
         if (ok == 0) {
-            switch (err) {
+            switch ((u32) err) {
             case 0x1003:
                 return 0x14;
             case 0x1004:
@@ -524,7 +500,7 @@ s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
                 u16 rate = 0;
                 ok = reader->GetSampleRate(&rate, &err);
                 if (ok == 0) {
-                    switch (err) {
+                    switch ((u32) err) {
                     case 0x1003:
                         return 0x14;
                     case 0x1004:
@@ -537,7 +513,7 @@ s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
                 }
                 ok = reader->GetFrameSamples(&frameSamples, &err);
                 if (ok == 0) {
-                    switch (err) {
+                    switch ((u32) err) {
                     case 0x1003:
                         return 0x14;
                     case 0x1004:
@@ -657,7 +633,7 @@ s32 Class_0005FB00::Method_43F6C(Mp3FrameOut *out) {
             out->outFlag = 2;
             return 5;
         }
-        switch (err) {
+        switch ((u32) err) {
         case 0x1003:
             return 0x14;
         case 0x1004:
