@@ -5492,7 +5492,128 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003D4C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
+/* copies backwards when the destination lies above the source */
+static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
+    unsigned long *end;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        sceKernelMemmove(dst, src, size);
+    } else {
+        end = src + (size >> 2);
+        dst += size >> 2;
+        while (src < end)
+            *--dst = *--end;
+    }
+}
+
+s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    u32 segVaddr[4];
+    u32 segSrc[4];
+    u32 segSize[4];
+    u32 segAlign[4];
+    void *bssAddr = NULL;
+    s32 bssSize = 0;
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    Elf32_Shdr *shdr = NULL;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    segVaddr[0] = execInfo->topAddr;
+    segSrc[0] = (u32)(buf + phdr->p_offset);
+    segSize[0] = phdr->p_filesz;
+    segAlign[0] = phdr->p_align;
+    nSeg = 1;
+    while (nSeg < nph && phdr[nSeg].p_type == 1) {
+        segVaddr[nSeg] = phdr[nSeg].p_vaddr + execInfo->topAddr;
+        segSrc[nSeg] = (u32)(buf + phdr[nSeg].p_offset);
+        segSize[nSeg] = phdr[nSeg].p_filesz;
+        segAlign[nSeg] = phdr[nSeg].p_align;
+        nSeg++;
+    }
+    execInfo->numSegments = nSeg;
+    execInfo->segmentAddr[0] = segVaddr[0];
+    execInfo->segmentSize[0] = phdr->p_memsz;
+    execInfo->segmentAlign[0] = segAlign[0];
+    {
+        s32 j;
+        for (j = 1; j < 4; j++) {
+            if (j < nSeg) {
+                execInfo->segmentAddr[j] = segVaddr[j];
+                execInfo->segmentSize[j] = phdr[j].p_memsz;
+                execInfo->segmentAlign[j] = segAlign[j];
+            } else {
+                execInfo->segmentAddr[j] = 0;
+                execInfo->segmentSize[j] = 0;
+                execInfo->segmentAlign[j] = 0;
+            }
+        }
+    }
+    execInfo->topAddr = segVaddr[0];
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += segVaddr[0];
+    }
+    execInfo->unk2C += segVaddr[0];
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + segVaddr[0]);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + segVaddr[0]);
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[shdr[i].sh_info].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            sceKernelApplyPspRelSection(segVaddr, segSrc, segSize, nSeg, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize);
+        }
+        if (shdr[i].sh_type == 9) {
+            sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[nSeg - 1].p_memsz > phdr[nSeg - 1].p_filesz) {
+            bssSize = phdr[nSeg - 1].p_memsz - phdr[nSeg - 1].p_filesz;
+            bssAddr = (void *)(execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
+        for (i = 0; i < nSeg; i++) {
+            copySegment((unsigned long *)segSrc[i], (unsigned long *)segVaddr[i], segSize[i]);
+        }
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf(D_00006E0C, "loadrelelf");
+        loadelfAssert(0, D_00006D78, "loadrelelf", 0x8B9);
+        break;
+    }
+    if (bssSize != 0) {
+        sceKernelMemset32(bssAddr, 0, bssSize);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 151

@@ -122,6 +122,9 @@ typedef struct {
     u32 segmentAddr[4]; /* 0x88 */
     u32 segmentSize[4]; /* 0x98 */
     SceUID blockId; /* 0xA8 */
+#if FW_VERSION >= 152
+    u32 segmentAlign[4]; /* 0xAC */
+#endif
 } SceLoadCoreExecFileInfo;
 /* "~SCE" wrapper header in front of a module (magic 0x4543537E, size at 4) */
 typedef struct {
