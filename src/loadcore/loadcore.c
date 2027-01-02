@@ -7341,7 +7341,29 @@ s32 sceKernelRegisterModule(SceModule *mod) {
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelRegisterModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelReleaseModule(SceModule *mod) {
+    SceModule *prev;
+    s32 intr;
+
+    if (mod == NULL)
+        return 0x80020324;
+    intr = func_0000665C();
+    for (prev = (SceModule *)&g_loadCore.registeredMods; prev->next != NULL; prev = prev->next) {
+        if (prev->next == mod) {
+            prev->next = mod->next;
+            g_loadCore.regModCount--;
+            func_00006688(intr);
+            return 0;
+        }
+    }
+    Kprintf("module.c:%s:Cannot found modcb 0x%p\n", "sceKernelReleaseModule", mod);
+    func_00006688(intr);
+    return 0x80020001;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
@@ -8471,7 +8493,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00005FF0);
 INCLUDE_ASM("nonmatchings/loadcore", func_0000606C);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/loadcore", D_00007180);
 #endif
 

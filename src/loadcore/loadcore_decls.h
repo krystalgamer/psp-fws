@@ -484,7 +484,7 @@ u8 *func_00006434(u8 *arg0, u8 *arg1);
 char *func_0000646C(char *dst, const char *src, s32 n);
 s32 func_00006550(const char *s);
 s32 func_0000665C(void); /* sceKernelLoadCoreLock */
-s32 func_00006688(); /* sceKernelLoadCoreUnlock(intr) */
+void func_00006688(); /* sceKernelLoadCoreUnlock(intr) */ /* sceKernelLoadCoreUnlock(intr) */
 s32 func_000066E8(s32 arg0);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 SceModule *sceKernelAllocModule(SceLoadCoreExecFileInfo *execInfo);
