@@ -993,10 +993,10 @@ const char *func_0003D164(const char *path);
 #define FILE_NAME_3F7B8 func_0003D164
 #else
 extern const char *D_00065FDC[]; /* ".", ".." */
-extern s32 D_00065924;
+extern s32 D_00065F94;
 const char *func_0003D164(const char *path);
 #define DOT_NAMES_3F7B8 D_00065FDC
-#define CODE_PAGE_3F7B8 D_00065924
+#define CODE_PAGE_3F7B8 D_00065F94
 #define FILE_NAME_3F7B8 func_0003D164
 #endif
 s32 func_0003B1B0(Class_0005CF20 *track);
@@ -1651,8 +1651,8 @@ extern "C" void *func_0003F218(Obj40320 *obj, s32 type) {
 extern s32 D_00065F94;
 #define CODE_PAGE_404B0 D_00065F94
 #else
-extern s32 D_00065924;
-#define CODE_PAGE_404B0 D_00065924
+extern s32 D_00065F94;
+#define CODE_PAGE_404B0 D_00065F94
 #endif
 /* the file name part of a path */
 extern "C" const char *func_0003D164(const char *path) {

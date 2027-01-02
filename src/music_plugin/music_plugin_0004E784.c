@@ -7,7 +7,7 @@
 
 #if FW_VERSION < 201
 #if FW_VERSION == 152
-extern s32 D_00067664;
+extern s32 D_00067CE4;
 extern "C" s32 func_00052D78(s32, s32);
 #elif FW_VERSION == 150
 extern s32 D_00067CE4;
@@ -17,8 +17,8 @@ extern "C" s32 func_0004F36C(s32, s32);
 #endif
 extern "C" s32 func_0004E784(s32 arg0) {
 #if FW_VERSION == 152
-    if (D_00067664 != 0) {
-        func_00052D78(D_00067664, arg0);
+    if (D_00067CE4 != 0) {
+        func_00052D78(D_00067CE4, arg0);
     }
 #elif FW_VERSION == 150
     if (D_00067CE4 != 0) {

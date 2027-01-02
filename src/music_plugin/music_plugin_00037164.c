@@ -1323,74 +1323,10 @@ extern "C" void func_00038C04(void) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" MusicCodecOps D_00065D70;
 extern "C" void func_00038C04(void) {
     D_0006306C = &D_00065D70;
-    D_00063070.unk0 = 0;
-    D_00063070.unk14 = 3;
-    D_00063070.unk18 = 1;
-    D_00063070.unk4 = 0;
-    D_00063070.unk8 = 0;
-    D_00063070.unkC = -1;
-    D_00063070.unk10 = -1;
-    D_00063070.unk1C = 0;
-    D_00063070.unk20 = 0;
-    D_00063070.unk24 = -1;
-    D_00063070.unk28 = -1;
-    D_00063070.unk2C = 0;
-    D_00063070.unk30 = -1;
-    D_00063070.unk34 = 0;
-    D_00063070.unk3C = 0;
-    D_00063070.unk40 = 0;
-    D_00063070.unk44 = 0;
-    D_00063070.unk48 = 0;
-    D_00063070.unk4C = 0;
-    D_00063070.unk50 = 0;
-    D_00063070.unk54 = 0;
-    D_00063070.unk58 = 0;
-    D_00063070.unk5C = 0;
-    D_00063070.unk38 = -1;
-    D_00063070.unk60 = 0;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" MusicCodecOps D_00067BF0;
-extern "C" void func_00038C04(void) {
-    D_0006306C = &D_00067BF0;
-    D_00063070.unk0 = 0;
-    D_00063070.unk14 = 3;
-    D_00063070.unk18 = 1;
-    D_00063070.unk4 = 0;
-    D_00063070.unk8 = 0;
-    D_00063070.unkC = -1;
-    D_00063070.unk10 = -1;
-    D_00063070.unk1C = 0;
-    D_00063070.unk20 = 0;
-    D_00063070.unk24 = -1;
-    D_00063070.unk28 = -1;
-    D_00063070.unk2C = 0;
-    D_00063070.unk30 = -1;
-    D_00063070.unk34 = 0;
-    D_00063070.unk3C = 0;
-    D_00063070.unk40 = 0;
-    D_00063070.unk44 = 0;
-    D_00063070.unk48 = 0;
-    D_00063070.unk4C = 0;
-    D_00063070.unk50 = 0;
-    D_00063070.unk54 = 0;
-    D_00063070.unk58 = 0;
-    D_00063070.unk5C = 0;
-    D_00063070.unk38 = -1;
-    D_00063070.unk60 = 0;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" MusicCodecOps D_00067570;
-extern "C" void func_00038C04(void) {
-    D_0006306C = &D_00067570;
     D_00063070.unk0 = 0;
     D_00063070.unk14 = 3;
     D_00063070.unk18 = 1;
@@ -2176,23 +2112,11 @@ extern "C" s32 func_0003993C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 void func_0003C1F4(s32 arg0) {
     func_0001D230(func_0001461C(), arg0);
 }
-
-extern "C" void func_0003C224(s32 track) {
-    if (D_0006306C->fn24 != 0) {
-        D_0006306C->fn24(track);
-    }
-}
 #endif
 
 #if FW_VERSION == 150
 void func_0003C5C4(s32 arg0) {
     func_0001D230((MusicPlayerObj *) func_0001461C(), arg0);
-}
-
-extern "C" void func_0003C5F4(s32 track) {
-    if (D_0006306C->fn24 != 0) {
-        D_0006306C->fn24(track);
-    }
 }
 #endif
 
@@ -2202,7 +2126,9 @@ extern "C" s32 func_00015CB8(void);
 extern "C" void func_0003B544(s32 arg0) {
     func_0001D230(func_00015CB8(), arg0);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0003B574(s32 track) {
     if (D_0006306C->fn24 != 0) {
         D_0006306C->fn24(track);

@@ -526,9 +526,7 @@ done:
     func_00038F5C(res, r);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
 extern "C" void func_0003B574(s32);
 extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {
     s32 r;
@@ -537,34 +535,6 @@ extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {
     D_00063070.unk4 = 1;
     D_00063070.unk3C = 0;
     func_0003B574(D_00063070.unk1C[2]);
-    func_00038F5C((MusicRpcInfo *)(c), r);
-    return r;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0003C5F4(s32);
-extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {
-    s32 r;
-    *out = 0;
-    r = func_00038CD4(a[1], a[0], a[2]);
-    D_00063070.unk4 = 1;
-    D_00063070.unk3C = 0;
-    func_0003C5F4(D_00063070.unk1C[2]);
-    func_00038F5C((MusicRpcInfo *)(c), r);
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" void func_0003C224(s32);
-extern "C" s32 func_00036D80(s32 *a, s32 b, void **out, s32 c) {
-    s32 r;
-    *out = 0;
-    r = func_00038CD4(a[1], a[0], a[2]);
-    D_00063070.unk4 = 1;
-    D_00063070.unk3C = 0;
-    func_0003C224(D_00063070.unk1C[2]);
     func_00038F5C((MusicRpcInfo *)(c), r);
     return r;
 }

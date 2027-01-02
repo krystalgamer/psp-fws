@@ -3723,10 +3723,10 @@ typedef struct MusicListCmd {
 #define MUSIC_SET_TRACK func_0003B574
 #elif FW_VERSION == 150
 #define MUSIC_SET_LIST func_0003B7E4
-#define MUSIC_SET_TRACK func_0003C5F4
+#define MUSIC_SET_TRACK func_0003B574
 #else
 #define MUSIC_SET_LIST func_0003B42C
-#define MUSIC_SET_TRACK func_0003C224
+#define MUSIC_SET_TRACK func_0003B574
 #endif
 #endif
 

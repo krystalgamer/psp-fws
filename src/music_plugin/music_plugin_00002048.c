@@ -3836,12 +3836,8 @@ extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
 #define SHOW_ICON_64B4 func_0001023C
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define SHOW_ICON_64B4 func_000100AC
-#endif
-
-#if FW_VERSION == 152
-#define SHOW_ICON_64B4 func_0000FFD0
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -3994,7 +3990,7 @@ s32 func_00010C84(void);
 #endif
 
 #if FW_VERSION == 152
-#define SHOW_ICON_71F0 func_0000FFD0
+#define SHOW_ICON_71F0 func_000100AC
 #define CODEC_MENU_71F0 3
 #define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
 #define MU_EVENT_71F0 D_00061E08->fn1C
@@ -9608,7 +9604,7 @@ extern "C" void func_0000F538(void *item, WgtVirtE1A8 *list) {
 }
 
 /* shows the icon that a job has loaded for one list entry */
-extern "C" void func_0000FFD0(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
+extern "C" void func_000100AC(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
     switch (item->type) {
     case 1:
         if (item->subType == 5) {
@@ -10483,7 +10479,7 @@ extern "C" void func_0000F394(void) {
             if (func_00013EA0(track) == 0) {
                 paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *) track, 0, 0x40);
                 
-                func_0000FFD0
+                func_000100AC
                     ((ItemECC8 *) track, list, *it, surf);
                 if (surf.ptr != NULL) {
                     float w = (float) surf.ptr->width;
@@ -10510,89 +10506,6 @@ extern "C" void func_0000F394(void) {
     D_00061E08->fn18(speed);
     D_00061E08->fn1C(0xC);
     func_0001F7DC(func_0001E318(), 0);
-}
-
-#define SHOW_ICON_101A8 func_0000FFD0
-extern "C" void func_0000418C(paf::PhXmList *list, s32 group);
-extern "C" void func_0001F7DC(s32, s32);
-extern "C" void func_000101A8(void) {
-    func_00006764();
-    func_000063C4();
-    s32 node = D_00061E14;
-    paf::PhXmList *list;
-    for (s32 depth = D_000613D0; depth > 0; depth--) {
-        list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(depth));
-        list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
-        node = func_0001689C(D_00061E34, node);
-        func_0000418C(list, node);
-    }
-    list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(1));
-    list->KillTimerCB(0);
-    paf::PhXmList *playerList = NULL;
-    if (D_000613D0 >= 0) {
-        list = WIDGET_CAST_2840(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
-        list->ReleaseLabel(0xFFFF, 0x18);
-        list->FocusOut(200.0f);
-        if (list->itemCount >= 2 || func_000166C4(D_00061E34, D_00061E14) > 0) {
-            s32 focus = list->itemCount != 0 ? list->curIndex : -1;
-            void *item = (void *)func_00016850(D_00061E34, D_00061E14, focus);
-            if (((Track10C84 *) item)->type4 == 2 && func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
-                list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
-                list->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
-                list->SetOtherLabelAlpha(1.0f, 0.0f, 0.0f);
-                list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
-                list->AnimIconMove(focus, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
-                list->PlayerStart(200.0f, 0.0f, vec4(-99.0f, 96.0f, 0.0f, 1.0f));
-                if (func_00013EA0((s32)item) == 0) {
-                    paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
-                    SHOW_ICON_101A8((ItemECC8 *)item, (paf::PhWidget *)list, focus, surf);
-                    bool hasSurf = (surf.ptr != NULL);
-                    if (hasSurf) {
-                        vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
-                        list->IconSize(focus, size, 200.0f, 0.0f);
-                        list->AnimIconMove(focus, vec4(-26.0f, 40.0f, 0.0f, 1.0f), 200.0f, 0.0f);
-                        list->PlayerStart(200.0f, 0.0f, vec4(-99.0f, 96.0f, 0.0f, 1.0f));
-                    }
-                }
-                playerList = list;
-            } else {
-                list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
-            }
-        } else {
-            list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
-        }
-    }
-    D_00061E08->fn1C(0xD);
-    D_00061E08->fn24(2, 1, 99.9f);
-    D_00061E08->fn24(2, 0, 99.9f);
-    D_00061DFC->PageOpen((const char *)&D_0005C2B8, 0, 0);
-    D_00061DFC->PageActivate((const char *)&D_0005C2B8);
-    paf::PhWidget *panel = D_00061E48->FindChild((const char *)D_0005C0C4, 0);
-    panel->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
-    paf::PhWidget *w1 = panel->FindChild((const char *)&D_0005C2D8, 0);
-    w1->unk1FE = 1;
-    w1->unk1FF = 1;
-    w1->UpdateCameras();
-    paf::PhWidget *w2 = panel->FindChild((const char *)&D_0005C2F0, 0);
-    w2->unk1FE = 0;
-    w2->unk1FF = 0;
-    w2->UpdateCameras();
-    D_00061E48->KillTimerCB(2);
-    paf::PhWidget *w3 = (paf::PhWidget *)D_00061E48->FindChild((const char *)D_0005C0DC, 0);
-    w3->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
-    void *curItem = (void *)func_00016774(D_00061E34, D_00061E20, D_00061E24);
-    paf::PhXmItem *xmItem = WIDGET_CAST_2840(paf::PhXmItem, D_00061E48->FindChild((const char *)D_0005C124, 0));
-    if (playerList != NULL) {
-        xmItem->SetTimeout(3, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009BA8, playerList);
-    } else {
-        xmItem->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    }
-    func_0000D0C8((s32)curItem, (WgtVirtC63C *)xmItem, D_00061E24 + 1, 200.0f);
-    func_0000BC90((void *) D_00061E20);
-    D_00061E14 = D_00061E20;
-    D_000613D0 = -1;
-    D_00064B1C = 1;
-    func_0001F7DC(func_0001E318(), 1);
 }
 #endif
 
@@ -10725,7 +10638,9 @@ extern "C" void func_0000F394(void) {
     D_00061E08->fn1C(0xC);
     func_0001F7DC(func_0001E318(), 0);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define SHOW_ICON_101A8 func_000100AC
 extern "C" void func_0000418C(paf::PhXmList *list, s32 group);
 extern "C" void func_0001F7DC(s32, s32);
