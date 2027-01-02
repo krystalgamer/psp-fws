@@ -275,7 +275,7 @@ s32 Node3B588::Method_3B588() {
         }
     } else {
 #if FW_VERSION >= 150
-        /* the name comes from the file's URL if it has one */
+        /* the name comes from the file's URL if it has one (the gotos are the only form found that matches) */
         const u16 *longName = this->url58;
         if (longName == NULL || *longName == 0) {
             goto useName;
