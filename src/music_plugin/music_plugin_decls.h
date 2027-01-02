@@ -7345,12 +7345,12 @@ s32 func_0004D8FC(s32);
 s32 func_0004D9A8(s32);
 #if FW_VERSION < 201
 s32 func_0004DA5C(s32 arg0);
-void func_0004DA78(s32 arg0);
+s32 func_0004DA78(s32 arg0);
 void func_0004DA94(s32 arg0);
 s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *arg2);
 #else
 void func_0004DA5C(s32 arg0);
-void func_0004DA78(s32 arg0);
+s32 func_0004DA78(s32 arg0);
 void func_0004DA94(s32 arg0);
 #endif
 s32 func_0004E468(void);

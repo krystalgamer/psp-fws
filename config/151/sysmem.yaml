@@ -65,6 +65,8 @@ segments:
       - [0xA5AC, c, sysmem_memtest]
       - [0xAA68, c, sysmem_kdebug]
       - [0xB6C8, c, sysmem_main]
+      - [0xC990, c, sysmem_udivdi3]
+      - [0xCF04, c, sysmem_umoddi3]
       - { start: 0xD4B0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xD4B4, type: rodata, name: lib_ent, linker_section: .lib.ent }
       - { start: 0xD524, type: rodata, name: lib_ent_btm, linker_section: .lib.ent.btm }
@@ -85,6 +87,7 @@ segments:
       - [0xEB80, .rodata, sysmem_memtest]
       - [0xECBC, .rodata, sysmem_kdebug]
       - [0xEED0, .rodata, sysmem_main]
+      - [0xF280, .rodata, sysmem_umoddi3]
   - name: sysmem_seg1
     type: code
     start: 0xF380
