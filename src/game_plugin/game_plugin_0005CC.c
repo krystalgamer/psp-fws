@@ -5,10 +5,27 @@
 #include "game_plugin_decls.h"
 
 #if FW_VERSION >= 102
+#if FW_VERSION >= 201
+/* two containers with out-of-line destructors (real classes unknown) */
+struct Member10E4 {
+    s32 unk0[4];
+    ~Member10E4() { func_000010E4((s32) this); }
+};
+struct Member11C4 {
+    s32 unk0[8];
+    ~Member11C4() { func_000011C4((s32) this); }
+};
+#endif
 /* vtable _ZTV14Class_00011860 is data (vptr = label - 8 + 8) */
 class Class_00011860 {
 public:
     virtual ~Class_00011860();
+#if FW_VERSION >= 201
+    u8 unk4[8];
+    Member10E4 unkC;
+    Member11C4 unk1C;
+    Str_00000EA0 unk3C;
+#endif
 };
 /* vtable _ZTV14Class_00011890 is data (vptr = label - 8 + 8) */
 class Class_00011890 {
@@ -949,9 +966,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_000011C4);
 INCLUDE_ASM("nonmatchings/game_plugin_0005CC", func_00001298);
 
 Class_00011860::~Class_00011860() {
-    ((Str_00000EA0 *) ((s32) ((u8 *) (u8 *) this + 0x3C)))->~Str_00000EA0();
-    func_000011C4((s32) ((u8 *) (u8 *) this + 0x1C));
-    func_000010E4((s32) ((u8 *) (u8 *) this + 0xC));
 }
 
 Str_00000EA0::~Str_00000EA0() {

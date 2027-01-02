@@ -1275,8 +1275,8 @@ M2C_UNK D_000122E8(...);
 /* hide a label: clear its two visibility flags (PhWidget +0x1FE/+0x1FF) and update its cameras */
 static inline void GameHideLabel(paf::PhWidget *w)
 {
-    *((u8 *) w + 0x1FE) = 0;
-    *((u8 *) w + 0x1FF) = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
 }
 #endif

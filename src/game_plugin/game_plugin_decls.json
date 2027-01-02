@@ -5,7 +5,7 @@
   ],
   "funcs": {
     "D_000122E8": "M2C_UNK D_000122E8();",
-    "GameHideLabel": "#ifdef __cplusplus\n/* hide a label: clear its two visibility flags (PhWidget +0x1FE/+0x1FF) and update its cameras */\nstatic inline void GameHideLabel(paf::PhWidget *w)\n{\n    *((u8 *) w + 0x1FE) = 0;\n    *((u8 *) w + 0x1FF) = 0;\n    w->UpdateCameras();\n}\n#endif",
+    "GameHideLabel": "#ifdef __cplusplus\n/* hide a label: clear its two visibility flags (PhWidget +0x1FE/+0x1FF) and update its cameras */\nstatic inline void GameHideLabel(paf::PhWidget *w)\n{\n    w->unk1FE = 0;\n    w->unk1FF = 0;\n    w->UpdateCameras();\n}\n#endif",
     "Heap_Free": "s32 Heap_Free(void *heap, s32 a, void *p);",
     "InputDevice_PspPad_Lock": "void InputDevice_PspPad_Lock(void);",
     "InputDevice_PspPad_Unlock": "void InputDevice_PspPad_Unlock(void);",
