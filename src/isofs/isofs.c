@@ -160,8 +160,9 @@ done:
     sceKernelSignalSema(mgr->semaId, 1);
     return ret;
 }
-#else
-#if FW_VERSION <= 152
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00000000(void) {
     IsofsMgr *mgr = isofsGetMgr();
     s32 i;
@@ -213,9 +214,10 @@ done:
     sceKernelSignalSema(mgr->semaId, 1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00000000);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/isofs", func_00000000);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -240,7 +242,9 @@ s32 func_000001B8(void) {
     sceKernelSignalSema(mgr->semaId, 1);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_000001B8);
 #endif
 
@@ -516,39 +520,6 @@ s32 func_000004E4(SceIsofsMgr *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_00000504(void) {
-    IsofsMgr *mgr = isofsGetMgr();
-    s32 i;
-    s32 ret;
-
-    g_isofsCache = sceKernelAllocHeapMemory(mgr->heapId, 0x300);
-    if (g_isofsCache == NULL) {
-        return 0x8001000C;
-    }
-    ret = sceKernelCreateFpl("SceIsofsCacheData", 1, 0, 0x1000, 8, NULL);
-    if (ret < 0) {
-        SysMemForKernel_7B749390(mgr->heapId, g_isofsCache);
-        return ret;
-    }
-    i = 0;
-    /* a loop that runs once: reproduces the original source */
-    while (1) {
-        mgr->fplId = ret;
-        break;
-    }
-    for (; i < 16; i++) {
-        g_isofsCache[i].used = 0;
-        g_isofsCache[i].refCount = 0;
-        g_isofsCache[i].size = g_isofsCache[i].lbn = 0;
-        g_isofsCache[i].memory = NULL;
-        ret = i;
-        memset(g_isofsCache[ret].umdId, 0, 32);
-    }
-    ret = 0;
-    return ret;
-}
-#else
 #if FW_VERSION < 201
 s32 func_00000504(void) {
     IsofsMgr *mgr = isofsGetMgr();
@@ -581,9 +552,10 @@ s32 func_00000504(void) {
     ret = 0;
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/isofs", func_00000504);
 #endif
 
 #if FW_VERSION < 201
@@ -770,7 +742,7 @@ INCLUDE_RODATA("nonmatchings/isofs", D_0000890C);
 INCLUDE_RODATA("nonmatchings/isofs", D_0000892C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00000BD0(const char *id, u32 lbn, u32 size)
 {
     IsofsMgr *mgr = isofsGetMgr();
@@ -795,8 +767,6 @@ s32 func_00000BD0(const char *id, u32 lbn, u32 size)
     }
     return 0x80010002;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", func_00000BD0);
 #endif
 
 #if FW_VERSION < 103
@@ -903,7 +873,9 @@ void sceIsofsSbTerm(IsofsFd *fd) {
     sceIsofsFileTerm(fd->files);
     fd->files = NULL;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_00000620);
 #endif
 
@@ -1315,9 +1287,7 @@ s32 sceIsofsFileTerm(IsofsFile *files) {
     }
     return SysMemForKernel_7B749390(fd->heapId, fd->files);
 }
-#endif
 
-#if FW_VERSION < 201
 IsofsFile *isofs_alloc_fd(IsofsUnit *unit, IsoDirectory *dir, s32 *outRet) {
     u32 lbn;
     IsofsFdw *fdw;
@@ -2221,7 +2191,9 @@ s32 func_00001B0C(const char *path, s32 mode)
 ok:
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/isofs", func_00001B0C);
 #endif
 
@@ -2238,7 +2210,9 @@ s32 func_00001C5C(const char *path) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_00001C5C);
 #endif
 
@@ -2400,9 +2374,7 @@ void *func_00002DDC(IsofsUnit *unit, s32 *outRet)
     SysMemForKernel_7B749390(mgr->fplId, buf);
     return NULL;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void *func_00002FC0(IsofsUnit *unit, IsofsPath *pt, s32 *outRet) {
     u32 req[9];
     void *buf;
@@ -3006,7 +2978,9 @@ void func_00003AE8(void *arg0) {
     ((s8 *)arg0)[0] = 0x2E;
     ((s8 *)arg0)[1] = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_00001F44);
 
 INCLUDE_ASM("nonmatchings/isofs", func_00002024);
@@ -3364,7 +3338,7 @@ s32 func_000026E4(SceIoIob *iob, IsofsUnit *unit, SceSize size, void *buf) {
 INCLUDE_ASM("nonmatchings/isofs", func_000026E4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 280
 s32 func_000027C0(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     if (file == NULL || plan == NULL || size == 0) {
         return 0x80010016;
@@ -3409,56 +3383,7 @@ s32 func_000027C0(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 280
-s32 func_000027C0(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
-    if (file == NULL || plan == NULL || size == 0) {
-        return 0x80010016;
-    }
-    if (size <= 0x800) {
-        u32 lbn = file->lbn;
-        plan->lbn = lbn;
-        plan->numSectors = 1;
-        plan->headSize = 0;
-        plan->midSize = 0;
-        plan->tailSize = size;
-        plan->totalSize = size;
-    } else if (size - 0x801 < 0x800) {
-        u32 lbn = file->lbn;
-        plan->lbn = lbn;
-        plan->numSectors = 2;
-        plan->midSize = 0x800;
-        plan->tailSize = size - 0x800;
-        plan->headSize = 0;
-        plan->totalSize = size;
-    } else if (size >= 0x1001) {
-        u32 rem = size & 0x7FF;
-        if (rem == 0) {
-            u32 lbn = file->lbn;
-            plan->lbn = lbn;
-            plan->numSectors = size >> 11;
-            plan->headSize = 0;
-            plan->midSize = size;
-            plan->tailSize = 0;
-            plan->totalSize = size;
-        } else {
-            u32 lbn = file->lbn;
-            plan->lbn = lbn;
-            plan->numSectors = (size >> 11) + 1;
-            plan->midSize = size - rem;
-            plan->tailSize = rem;
-            plan->headSize = 0;
-            plan->totalSize = size;
-        }
-    } else {
-        return 0x80010016;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
 s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
     u32 fpos_lo;
     u32 head;
@@ -3512,61 +3437,7 @@ s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 280
-s32 func_000028B4(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
-    u32 fpos_lo;
-    u32 head;
-
-    if (file == NULL || plan == NULL || size == 0) {
-        return 0x80010016;
-    }
-    fpos_lo = (u32)file->fpos;
-    head = 0x800 - fpos_lo;
-    if ((u64)file->fpos < 0x800 && (u64)file->fpos + size <= 0x800) {
-        u32 lbn = file->lbn;
-        plan->totalSize = size;
-        plan->lbn = lbn;
-        plan->numSectors = 1;
-        plan->headSize = fpos_lo;
-        plan->tailSize = 0;
-        plan->midSize = 0;
-    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size <= 0x1000) {
-        u32 lbn = file->lbn;
-        u32 h = 0x800 - fpos_lo;
-        u32 tail = size - h;
-        plan->tailSize = tail;
-        plan->lbn = lbn;
-        plan->numSectors = 2;
-        plan->totalSize = size;
-        plan->headSize = h;
-        plan->midSize = 0;
-    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size > 0x1000 && ((size - head) & 0x7FF) == 0) {
-        u32 lbn = file->lbn;
-        u32 mid = size - head;
-        plan->totalSize = size;
-        plan->lbn = lbn;
-        plan->numSectors = (mid >> 11) + 1;
-        plan->headSize = head;
-        plan->midSize = mid;
-        plan->tailSize = 0;
-    } else if ((u64)file->fpos < 0x800 && (u64)file->fpos + size > 0x800 && (u64)file->fpos + size > 0x1000 && ((size - head) & 0x7FF) != 0) {
-        u32 tail = (size - head) & 0x7FF;
-        u32 mid = size - (tail + head);
-        u32 lbn = file->lbn;
-        plan->lbn = lbn;
-        plan->numSectors = (mid >> 11) + 2;
-        plan->headSize = head;
-        plan->midSize = mid;
-        plan->tailSize = tail;
-        plan->totalSize = size;
-    } else {
-        return 0x80010016;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* Splits a read past the first sector into head, whole sectors and tail. */
 static inline s32 isSectorAligned(u32 n) {
     return (n & 0x7FF) == 0;
@@ -3655,179 +3526,7 @@ s32 func_00004538(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-/* Splits a read past the first sector into head, whole sectors and tail. */
-static inline s32 isSectorAligned(u32 n) {
-    return (n & 0x7FF) == 0;
-}
-
-s32 func_00004538(IsofsFile *file, u32 size, IsofsReadPlan *plan) {
-    u64 off;
-    u32 sec;
-    u32 head;
-    u32 rem;
-    u32 tail;
-    u32 num;
-    u32 ofs;
-
-    if (file == NULL || plan == NULL) {
-        return 0x80010016;
-    }
-    if (size == 0) {
-        return 0;
-    }
-    sec = file->fpos >> 11;
-    off = file->fpos & 0x7FF;
-    if (off == 0) {
-        tail = size & 0x7FF;
-        if (size <= 0x800) {
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = 1;
-            plan->headSize = 0;
-            plan->midSize = 0;
-            plan->tailSize = size;
-            plan->totalSize = size;
-        } else if (tail == 0) {
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = size >> 11;
-            plan->headSize = 0;
-            plan->midSize = size;
-            plan->tailSize = 0;
-            plan->totalSize = size;
-        } else {
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = (size >> 11) + 1;
-            plan->headSize = 0;
-            plan->midSize = size - tail;
-            plan->tailSize = tail;
-            plan->totalSize = size;
-        }
-    } else if (off != 0) { /* always true here */
-        ofs = off;
-        head = 0x800 - ofs;
-        rem = size - head;
-        tail = rem & 0x7FF;
-        if (ofs + size <= 0x800) {
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = 1;
-            plan->headSize = ofs;
-            plan->midSize = 0;
-            plan->tailSize = 0;
-            plan->totalSize = size;
-        } else if (isSectorAligned(rem)) {
-            num = (rem >> 11) + 1;
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = num;
-            plan->headSize = head;
-            plan->midSize = rem;
-            plan->tailSize = 0;
-            plan->totalSize = size;
-        } else if (rem <= 0x800 && head != 0) {
-            num = 2;
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = num;
-            plan->headSize = head;
-            plan->midSize = 0;
-            plan->tailSize = rem;
-            plan->totalSize = size;
-        } else if (tail != 0) { /* always true here */
-            num = ((rem - tail) >> 11) + 2;
-            plan->lbn = file->lbn + sec;
-            plan->numSectors = num;
-            plan->headSize = head;
-            plan->midSize = rem - tail;
-            plan->tailSize = tail;
-            plan->totalSize = size;
-        }
-    }
-    return 0;
-}
-
-s32 func_00004714(void) {
-    SceUID heapId;
-
-    heapId = sceKernelCreateHeap(1, 0x4000, 1, "SceIsofs4Dvd");
-    if (heapId < 0) {
-        return heapId;
-    }
-    D_00009AC0 = heapId;
-    D_00009B40 = (u8 *)sceKernelAllocHeapMemory(heapId, 0x800);
-    if (D_00009B40 == NULL) {
-        D_00009B40 = NULL;
-        return 0x8001000C;
-    }
-    return 0;
-}
-
-typedef struct {
-    u32 unk0;
-    u32 unk4;
-    u32 lbn;
-    u32 nsec;
-    u32 size;
-    u32 size2;
-    u32 unk18;
-    u32 unk1C;
-    u32 unk20;
-} IsofsDvdReq;
-
-s32 func_00004788(IsofsUnit *unit, IsofsDvdReq *req) {
-    s32 ret;
-
-    fordvdAssert(unit != NULL, D_000061E0, D_0000873C, 0x76);
-    fordvdAssert(req != NULL, D_000061E0, D_0000873C, 0x77);
-    if (unit == NULL || req == NULL) {
-        return 0x80010016;
-    }
-    req->unk0 = 0;
-    req->unk4 = 0;
-    req->lbn = 0x10;
-    req->nsec = 1;
-    req->size = 0x800;
-    req->size2 = 0x800;
-    req->unk18 = 0;
-    req->unk1C = 0;
-    ret = sceIoDevctl(unit->blockDev, 0x01E380C0, req, sizeof(IsofsDvdReq), D_00009B00, 0x800);
-    if (ret != 0) {
-        return ret;
-    }
-    return 0;
-}
-
-s32 func_000048C8(IsofsUnit *unit, u32 *req) {
-    s32 ret;
-
-    fordvdAssert(unit != NULL, D_000061E0, D_00008770, 0x9F);
-    fordvdAssert(req != NULL, D_000061E0, D_00008770, 0xA0);
-    if (unit == NULL || req == NULL) {
-        return 0x80010016;
-    }
-    req[0] = 1;
-    req[1] = 0;
-    req[2] = D_00009B00[0x9E] | (D_00009B00[0x9F] << 8) | (D_00009B00[0xA0] << 16) | (D_00009B00[0xA1] << 24);
-    req[3] = 1;
-    req[4] = 0x800;
-    req[5] = 0x800;
-    req[6] = 0;
-    req[7] = 0;
-    ret = sceIoDevctl(unit->blockDev, 0x01E380C0, req, 0x24, D_00009B40, 0x800);
-    if (ret != 0) {
-        return ret;
-    }
-    ret = func_00004D70();
-    if (ret != 0) {
-        return ret;
-    }
-    func_00004E3C();
-    ret = dvd_get_controlimg_lbn(unit);
-    if (ret != 0) {
-        return ret;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00004714(void) {
     SceUID heapId;
 
@@ -4104,7 +3803,6 @@ s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION == 102
 static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
     return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
@@ -4184,7 +3882,9 @@ s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
         off += rec[0];
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 static inline u32 dvdGetSector(const u8 *p, s32 ofs) {
     return ((p[ofs] << 16) | (p[ofs + 1] << 8) | p[ofs + 2]) & 0xFFFFFF;
 }
@@ -4266,7 +3966,6 @@ s32 dvd_get_controlimg_lbn(IsofsUnit *unit) {
         off += rec[0];
     }
 }
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -4495,8 +4194,9 @@ unlock:
     sceKernelSignalSema(g_isofsMgr.semaId, 1);
     return ret;
 }
-#else
-#if FW_VERSION <= 152
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00002E28(void **de) {
     s32 ret;
     s32 i;
@@ -4539,12 +4239,11 @@ unlock:
     sceKernelSignalSema(g_isofsMgr.semaId, 1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/isofs", func_00002E28);
-#endif
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/isofs", func_00002E28);
+
 INCLUDE_ASM("nonmatchings/isofs", func_00002FA0);
 #endif
 
@@ -4788,9 +4487,7 @@ out_unlock:
     sceKernelSignalSema(g_isofsMgr.semaId, 1);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 isofs_release_blkdev(char *blkDev, s32 unitNum) {
     s32 n = g_isofsMgr.maxUnits;
     s32 ret;
@@ -5424,7 +5121,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 isofs_umount(SceIoIob *iob) {
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
     IsofsMgr *mgr;
@@ -5463,10 +5160,6 @@ end:
     sceKernelSignalSema(mgr->semaId, 1);
     return ret;
 }
-#endif
-
-#if FW_VERSION > 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_umount);
 #endif
 
 #if FW_VERSION < 150
@@ -5693,10 +5386,6 @@ end:
 }
 #endif
 
-#if FW_VERSION > 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_getstat);
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", func_000037A4);
 
@@ -5790,7 +5479,9 @@ s32 func_00004024(IsofsUnit *unit, s32 unitNum) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 280
 INCLUDE_ASM("nonmatchings/isofs", func_00004024);
 #endif
 
@@ -5926,10 +5617,6 @@ end:
     sceKernelSignalSema(unit->semaId, 1);
     return ret;
 }
-#endif
-
-#if FW_VERSION > 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_open);
 #endif
 
 #if FW_VERSION == 100
@@ -6407,10 +6094,6 @@ s32 isofs_get_pvd(void *pvd, const char *dev, s32 unitNum, u32 *req) {
 }
 #endif
 
-#if FW_VERSION > 152 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/isofs", isofs_get_pvd);
-#endif
-
 #if FW_VERSION == 100
 s32 isofs_get_umdpfi(void *arg0, const char *dev, s32 arg2) {
     isofsAssert(arg2 >= 0, D_00006200, "isofs_get_umdpfi", 0x849);
@@ -6656,7 +6339,6 @@ s32 func_000073FC(s32 status, IsofsUnit *unit) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 s32 func_000075C0(SceSize argc, void *argp) {
     s32 t;
@@ -6688,7 +6370,9 @@ s32 func_000075C0(SceSize argc, void *argp) {
         return 1;
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 s32 func_000075C0(SceSize argc, void *argp) {
     s32 t;
     s32 m;
@@ -6719,7 +6403,6 @@ s32 func_000075C0(SceSize argc, void *argp) {
         return 1;
     return 0;
 }
-#endif
 #endif
 
 #if FW_VERSION >= 201
@@ -6884,7 +6567,9 @@ s32 module_start(SceSize argc, void *argp) {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/isofs", module_start);
-#else
+#endif
+
+#if FW_VERSION < 201
 IsofsMgr *isofsGetMgr(void) {
     return &g_isofsMgr;
 }
@@ -7346,17 +7031,7 @@ s32 func_00007FC0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 func_00007FC0(s32 arg0) {
-    s32 ret = __builtin_allegrex_min(((s32 (*)(void *, s32))sceUmdManRegisterInsertEjectUMDCallBack)(func_000073FC, arg0), 0);
-
-    if (ret != 0)
-        return ret;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00007FC0(s32 arg0) {
     s32 ret = __builtin_allegrex_min(((s32 (*)(void *, s32))sceUmdManRegisterInsertEjectUMDCallBack)(func_000073FC, arg0), 0);
 
