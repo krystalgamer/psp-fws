@@ -6239,7 +6239,7 @@ s32 func_0001F400(s32, s32);
 MusicRpcHandler func_0001F468(s32 id, const MusicRpcEntry *e);
 void func_0001F480(void);
 void func_0001F4A0(void);
-s32 func_0001F4A4(MusicRpcRes res, s32 code);
+s32 func_0001F4A4(const MusicRpcRes *src, s32 code);
 void func_0001F508(M2C_UNK **arg0);
 #if FW_VERSION == 152
 #else
