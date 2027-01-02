@@ -214,7 +214,137 @@ s32 func_00052FAC(s32 arg0, s32 *arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00052FF4);
+/* main loop of the decoder task: events first, then the command; the lock is not held while one is handled */
+void func_00052FF4(Obj532B4 *task) {
+    TaskEvent532B4 ev;
+
+    func_0002DC5C(&task->m28);
+    for (;;) {
+        if (task->w3C == (s32) 0xFFF1FFFF) {
+            break;
+        }
+        if (func_00052538(&task->queue, &ev) == 0) {
+            switch (task->mode) {
+            case 1:
+                func_0002DC98((s32) &task->m28);
+                func_00054154(task, &ev);
+                break;
+            case 2:
+                func_0002DC98((s32) &task->m28);
+                func_00054160(task, &ev);
+                break;
+            case 0x41:
+            case 0x42:
+                func_0002DC98((s32) &task->m28);
+                func_00054600(task, &ev);
+                break;
+            case 0x110:
+                func_0002DC98((s32) &task->m28);
+                func_00054508(task, &ev);
+                break;
+            case 0x200:
+            case 0x220:
+            case 0x240:
+                func_0002DC98((s32) &task->m28);
+                func_000542D4(task, &ev);
+                break;
+            case 0x1200:
+            case 0x1210:
+            case 0x1220:
+            case 0x1240:
+                func_0002DC98((s32) &task->m28);
+                func_00054960(task, &ev);
+                break;
+            default:
+                func_0002DC98((s32) &task->m28);
+                break;
+            }
+            func_0002DC5C(&task->m28);
+            continue;
+        }
+        u32 cmd = task->w3C;
+        if (cmd == 0x10000) {
+            func_0002D9D0(&task->m30, &task->m28, 3, 0);
+        } else {
+            task->w3C = 0x10000;
+            switch (task->mode) {
+            case 1:
+                func_0002DC98((s32) &task->m28);
+                func_0005354C(task, cmd);
+                break;
+            case 2:
+                func_0002DC98((s32) &task->m28);
+                func_000538AC(task, cmd);
+                break;
+            case 0x200:
+                func_0002DC98((s32) &task->m28);
+                func_00053B24(task, cmd);
+                break;
+            /* identical arms: reproduces the original source (the constants of these cases are kept in registers) */
+            case 0x41:
+            case 0x42:
+            case 0x110:
+            case 0x220:
+            case 0x240:
+            case 0x1200:
+            case 0x1210:
+            case 0x1220:
+            case 0x1240:
+                func_0002DC98((s32) &task->m28);
+                switch (cmd) {
+                case 0x10001:
+                    if (task->unk1C != 0) {
+                        task->unk1C->Notify(0x21);
+                    }
+                    break;
+                case 0x10002:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v18(0x21);
+                    }
+                    break;
+                case 0x10004:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v20(0x21);
+                    }
+                    break;
+                case 0x10005:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v24(-1, 0x21);
+                    }
+                    break;
+                }
+                break;
+            default:
+                func_0002DC98((s32) &task->m28);
+                switch (cmd) {
+                case 0x10001:
+                    if (task->unk1C != 0) {
+                        task->unk1C->Notify(0x21);
+                    }
+                    break;
+                case 0x10002:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v18(0x21);
+                    }
+                    break;
+                case 0x10004:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v20(0x21);
+                    }
+                    break;
+                case 0x10005:
+                    if (task->unk1C != 0) {
+                        task->unk1C->v24(-1, 0x21);
+                    }
+                    break;
+                }
+                break;
+            }
+            func_0002DC5C(&task->m28);
+        }
+    }
+    func_0002DC98((s32) &task->m28);
+}
 #endif
 
 #if FW_VERSION < 201

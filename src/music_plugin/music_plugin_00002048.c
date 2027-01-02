@@ -1867,19 +1867,27 @@ extern "C" void func_0000418C(paf::PhXmList *list, s32 group) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_00003E74(s32 arg0) {
-    register s32 r __asm__("$3") = 0;
-    s32 t = (arg0 == 2);
-    if (arg0 != 1) {
-        r = t;
+#if FW_VERSION < 201
+static inline bool IsGroupKind(s32 kind) {
+    if (kind == 1) {
+        return true;
     }
-    return r;
+    return false;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E74);
+/* the list that shows one kind of item: 0 groups, 1 tracks */
+s32 func_00003E74(s32 kind) {
+    if (IsGroupKind(kind)) {
+        return 0;
+    }
+    switch (kind) {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
