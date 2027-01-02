@@ -284,8 +284,6 @@ s32 func_0001E814(PhotoObj *arg0) {
 
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E97C);
 #endif
 
 #if FW_VERSION < 150
@@ -293,8 +291,86 @@ Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, 
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct PhScanCtx {
+#if FW_VERSION < 150
+    u8 unk0[0x1C];
+    Str_0000389C path;
+#else
+    u8 unk0[0x18];
+    const char *path;
+#endif
+    s32 unk28;
+    u8 unk2C[0x10];
+    Arr_0000970C items;
+    void Scan(void *job);
+};
+
+/* builds the photo items of the whole DCIM tree (up to 1000) */
+void PhScanCtx::Scan(void *job) {
+#if FW_VERSION < 150
+    PhRootDir *root = new PhRootDir(path);
+#else
+    PhRootDir *root = new PhRootDir(path, job);
+#endif
+    PhDcimDir *dcim = root->dcim;
+
+    if (PhJobCanceled(job)) {
+        Arr_0001FA64 folders(dcim->folders);
+        for (u32 i = 0; i < folders.Size(); i++) {
+            Arr_0001F994 files(folders.At(i)->files);
+            for (u32 j = 0; j < files.Size(); j++) {
+                delete files.At(j);
+            }
+            ((Arr_0001FAE4 *) &files)->Clear();
+            delete folders.At(i);
+        }
+        ((Arr_0001FB38 *) &folders)->Clear();
+        delete dcim;
+        delete root;
+        return;
+    }
+
+    Arr_0001FA64 folders(dcim->folders);
+    for (u32 i = 0; i < folders.Size(); i++) {
+        Arr_0001F994 files(folders.At(i)->files);
+        for (u32 j = 0; j < files.Size(); j++) {
+            if (PhJobCanceled(job)) {
+                for (u32 k = i; k < folders.Size(); k++) {
+                    Arr_0001F994 rest(folders.At(k)->files);
+                    for (u32 m = j; m < rest.Size(); m++) {
+                        delete rest.At(m);
+                    }
+                    ((Arr_0001FAE4 *) &rest)->Clear();
+                    delete folders.At(k);
+                }
+                ((Arr_0001FB38 *) &folders)->Clear();
+                delete dcim;
+                delete root;
+                return;
+            }
+            Class_000250E8 *e = files.At(j);
+            PhDcfImage *image = (PhDcfImage *) e->child;
+            if (image != NULL && image->unk20 == 0) {
+                if (items.Size() < 1000) {
+                    Class_00025040 *item = new Class_00025040((Class_00024FE0 *) files.At(j), (s32) this);
+                    func_0001E4A4((PArr_00018B30 *) &items, (const s32 *) &item);
+                }
+            } else {
+                delete files.At(j);
+            }
+        }
+        ((Arr_0001FAE4 *) &files)->Clear();
+        delete folders.At(i);
+    }
+    ((Arr_0001FB38 *) &folders)->Clear();
+    delete dcim;
+    delete root;
+    if (PhJobCanceled(job)) {
+        return;
+    }
+    unk28 = 2;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

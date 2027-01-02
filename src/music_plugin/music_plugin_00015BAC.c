@@ -131,7 +131,9 @@ struct Mp3Reader15C1C {
     ~Mp3Reader15C1C();
 };
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 152
+#define CANCEL_15C1C func_00015B4C
+#elif FW_VERSION == 150
 #define CANCEL_15C1C func_00015C3C
 #else
 #define CANCEL_15C1C func_000155C8
@@ -455,22 +457,25 @@ extern "C" s32 func_00017768(s32, s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION == 150
-#if FW_VERSION >= 150
 #define NATIVE_15C1C 0xF0
-extern "C" s32 func_00019C14(Mp3Reader15C1C *reader, const char *path);
-extern "C" s32 func_00019ECC(MusicMainObj *reader);
-extern "C" s32 func_00019AD0(MusicMainObj *reader);
+#if FW_VERSION == 150
+#define FIND_PICTURE_15C1C func_00019C14
+#define CLOSE_15C1C func_00019ECC
+#define DESTROY_15C1C func_00019AD0
+#else
+#define FIND_PICTURE_15C1C func_00019B18
+#define CLOSE_15C1C func_00019DD0
+#define DESTROY_15C1C func_000199D4
+#endif
+extern "C" s32 FIND_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path);
+extern "C" s32 CLOSE_15C1C(MusicMainObj *reader);
+extern "C" s32 DESTROY_15C1C(MusicMainObj *reader);
 /* finds picture PATH in the opened file, then closes the file */
 static inline s32 READ_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path) {
-    s32 r = func_00019C14(reader, path);
-    func_00019ECC((MusicMainObj *) reader);
+    s32 r = FIND_PICTURE_15C1C(reader, path);
+    CLOSE_15C1C((MusicMainObj *) reader);
     return r;
 }
-#else
-#define NATIVE_15C1C 0x90
-#define READ_PICTURE_15C1C(reader, path) func_0001934C((s32) reader, path)
-#endif
 extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item, s32 flag_, void *job, s32 maxDim) {
     u8 flag = (u8)flag_;
 
@@ -493,7 +498,7 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
         Mp3Reader15C1C *reader = NULL;
         if (func_0001421C((s32)path, "MSS") != 0) {
             const char *name = item->GetPath();
-            if (item->IsGroup() && item->vt2[10](item) > 0) {
+            if (item->IsGroup() == true && item->vt2[10](item) > 0) {
                 Item15C1C *track = item->vt3[9](item, 0);
                 if (track != NULL) {
                     name = track->GetPath();
@@ -587,11 +592,7 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
                     ImageMode m = img->sub2c.mode;
                     err = paf::Surface::GetPageSize(ext.w, ext.h, m, (ImageOrder)2);
                 } else {
-#if FW_VERSION >= 150
                     if (job != NULL && Job_isCanceled((s32)job) != 0) {
-#else
-                    if (Job_isCanceled((s32)job) != 0) {
-#endif
                         err = 0;
                     } else {
                         err = -5;
@@ -603,12 +604,7 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
         }
 
         if (reader != NULL) {
-#if FW_VERSION >= 150
-            func_00019AD0((MusicMainObj *) reader);
-#else
-            func_000195E0((MusicMainObj *)((s32)reader));
-            func_00019230((s32)reader);
-#endif
+            DESTROY_15C1C((MusicMainObj *) reader);
             ::operator delete(reader);
         }
         if (meta != NULL) {
@@ -623,9 +619,6 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
     r.d = err;
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
-#endif
 
 s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     V16_16088 info = info_;

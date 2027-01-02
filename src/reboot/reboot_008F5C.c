@@ -4875,7 +4875,45 @@ s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, voi
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
+/* df_read (lflash.c) */
+s32 func_0000F990(SceIoIob *iob, u8 *buf, u32 len) {
+    LFlashDev *dev = &D_0001D890;
+    u32 page;
+    s32 ret;
+    s32 result;
+    s32 nPages;
+
+    ret = func_00010A14(iob, &page);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:read_lpn failed: 0x%08x\n", "df_read", ret);
+        result = ret;
+        goto end;
+    }
+    if (len & (dev->pageSize - 1)) {
+        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, dev->blockSize - 1);
+        result = 0x80010016;
+        goto end;
+    }
+    nPages = len / dev->pageSize;
+    ret = func_0000E924(dev);
+    if (ret < 0) {
+        Kprintf(D_00015D38, "df_read", ret);
+        result = ret;
+        goto end;
+    }
+    goto check;
+    do {
+        func_0000FFF8(dev, page, buf);
+        page++;
+        buf += dev->pageSize;
+        nPages--;
+    check:;
+    } while (nPages > 0);
+    iob->i_fpos += len;
+    result = len;
+end:
+    return result;
+}
 #endif
 
 #if FW_VERSION >= 150

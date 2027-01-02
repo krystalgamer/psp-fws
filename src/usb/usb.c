@@ -635,7 +635,7 @@ s32 func_00000A38(s32 arg0) {
 INCLUDE_ASM("nonmatchings/usb", func_00000A38);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 extern u8 D_0000A9FC[];
 
 typedef struct UsbbdStrBuf0C90 {
@@ -731,8 +731,8 @@ s32 func_00000C90(s32 pid, s32 *strCounts) {
     func_000005E4(g_usbbd.unk104, g_usbbd.drivers->descriptor, 0x14);
     {
         UsbbdDevDesc0C90 *d = (UsbbdDevDesc0C90 *)g_usbbd.unk104;
-        d->bMaxPacketSize0 = maxPkt;
         d->bcdUSB = bcdUsb;
+        d->bMaxPacketSize0 = maxPkt;
     }
     if (speed == 2) {
         drv = g_usbbd.drivers;
@@ -798,7 +798,7 @@ s32 func_00000C90(s32 pid, s32 *strCounts) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_00000C90);
 #endif
 
