@@ -89,7 +89,7 @@ typedef struct {
     u32 maxAllocSize; /* 0x14 */
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
-    s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
+    enum { ELF_TYPE_INVALID = -1, ELF_TYPE_PRX = 1, ELF_TYPE_PRX2, ELF_TYPE_ELF } elfType; /* 0x20, 1 = PRX, 2 = ELF */
     u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
