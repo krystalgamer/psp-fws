@@ -12,11 +12,11 @@ extern "C" s32 func_00018924(SuSfoData *obj, const char *key, void **out, s32 *s
     u32 max;
     s32 r;
 
-    if (unlikely(sceSystemFileGetIndex(obj->sfo, key, &entry) != 0)) {
-        return 0x80083006;
+    if (sceSystemFileGetIndex(obj->sfo, key, &entry) != 0) {
+        return (s32) 0x80083006;
     }
-    if (unlikely(sceSystemFileGetValuePtr(obj->sfo, entry, out) != 0)) {
-        return 0x80083007;
+    if (sceSystemFileGetValuePtr(obj->sfo, entry, out) != 0) {
+        return (s32) 0x80083007;
     }
     r = sceSystemFileGetIndexInfo(obj->sfo, entry, &name, (u32 *) size, &max);
     r = r == 0;

@@ -24,7 +24,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_crtend", func_00020B3C);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_RODATA("nonmatchings/savedata_plugin_crtend", D_00022BD8);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_crtend", sysFileBlockMagic);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

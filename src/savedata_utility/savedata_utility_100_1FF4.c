@@ -176,17 +176,19 @@ s32 func_000021DC(SuPageCtx *arg0)
 
 #if FW_VERSION < 250
 {
-    s32 temp_a1;
+    SdSaveParam *param;
     s32 ret;
-    s32 var_v1;
 
     func_0000F38C(arg0->pageMgr, 1);
-    temp_a1 = (s32) arg0->unk54;
-    ret = func_00009288((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((ret < 0) || (ret = func_0000C0F8((struct SuC0F8Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (ret < 0))) {
-        var_v1 = ret;
+    param = (SdSaveParam *) arg0->unk54;
+    ret = func_00009288((s32) arg0->table, (s32) param->titleId, (s32) param->saveName, 1);
+    if (ret >= 0) {
+        ret = func_0000C0F8((struct SuC0F8Obj *)arg0->pageMgr, 0, (s32) arg0->table);
+        if (ret >= 0) {
+            return 0;
+        }
     }
-    return var_v1;
+    return ret;
 }
 #endif
 

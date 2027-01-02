@@ -509,16 +509,16 @@ s32 func_00012CD0(SuRdr *o, char *buf, s32 size) {
     char *s;
     s32 n;
     if (o == 0) {
-        return 0x8008400D;
+        return (s32) 0x8008400D;
     }
-    if (likely(size >= 0x20)) {
+    if (size >= 0x20) {
         s = o->name2;
         n = sce_paf_private_strlen(s);
         sce_paf_private_memcpy(buf, s, n);
         buf[n] = 0;
         return 0;
     }
-    return 0x8008400D;
+    return (s32) 0x8008400D;
 }
 
 s32 func_00012D4C(SuRdr *p, const char *dir) {
@@ -637,8 +637,8 @@ extern "C" s32 func_00013CEC(const char *a, const char *b) {
     char path[0x100];
     SceIoStat st;
 
-    if (unlikely(a == 0 || b == 0)) {
-        return 0x8008400D;
+    if (a == 0 || b == 0) {
+        return (s32) 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, a, b);
     st.st_mode = 0x1FF;
@@ -651,8 +651,8 @@ extern "C" s32 func_00013CEC(const char *a, const char *b) {
 s32 func_00013098(const char *dir, const char *file) {
     char path[0x100];
 
-    if (unlikely(dir == NULL || file == NULL)) {
-        return 0x8008400D;
+    if (dir == NULL || file == NULL) {
+        return (s32) 0x8008400D;
     }
 #if FW_VERSION == 102
     sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, dir, file);
@@ -714,8 +714,8 @@ extern "C" s32 func_00013B24(const char *path, s32 depth) {
     s32 r;
     sce_paf_private_memset(sub, 0, 0xF3);
     sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (unlikely(depth >= 3)) {
-        return 0x8008300A;
+    if (depth >= 3) {
+        return (s32) 0x8008300A;
     }
     dfd = sceIoDopen(path);
     if (dfd < 0) {
@@ -773,8 +773,8 @@ extern "C" s32 func_00013B24(const char *path, s32 depth) {
 
     sce_paf_private_memset(sub, 0, 0xF3);
     sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (unlikely(depth >= 3)) {
-        return 0x8008300A;
+    if (depth >= 3) {
+        return (s32) 0x8008300A;
     }
     dfd = sceIoDopen(path);
     if (dfd < 0) {
@@ -949,16 +949,14 @@ s32 func_00018E3C(const char *name) {
 }
 
 s32 func_00013480(void) {
-    s32 ret;
-    s32 var_v1;
+    s32 inserted = 0;
+    s32 fd = sceIoOpen(&D_00025498, 3, 0);
 
-    ret = sceIoOpen(&D_00025498, 3, 0);
-    var_v1 = 0;
-    if (ret >= 0) {
-        sceIoClose(ret);
-        var_v1 = 1;
+    if (fd >= 0) {
+        sceIoClose(fd);
+        inserted = 1;
     }
-    return var_v1;
+    return inserted;
 }
 
 s32 func_00018EE8(void) {

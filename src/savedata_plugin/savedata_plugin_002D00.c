@@ -698,7 +698,7 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
         return;
     }
     func_0000E554(o->f04->jobMgr, (void *) job, 3);
-    if (unlikely(o->f04->unk51 != 0)) {
+    if (o->f04->unk51 != 0) {
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);

@@ -287,3 +287,6 @@ sysFileBsearch = 0x0001FFD8; // type:func
 sysFileSwap = 0x000200C8; // type:func
 sysFileShellSort = 0x000201CC; // type:func
 sysFileQuickSort = 0x0002033C; // type:func
+sysFileMagic = 0x00022BA8; // rom:0x22C48
+sysFileDefaultMagic = 0x00022BB0; // rom:0x22C50
+sysFileBlockMagic = 0x00022BD8; // rom:0x22C78
