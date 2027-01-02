@@ -2739,13 +2739,13 @@ void func_00012A08(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 extern "C" s32 D_0001665C;
 
 extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
-    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+    if (((e->unk8 >> 8) & 0x80) == 0) {
         D_0001F324->PlaySound(D_00011980);
         D_0001665C = 1 - D_0001665C;
         if (D_0001665C != 0) {
-            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->PauseTimerAll();
+            w->unk1D0->PauseTimerAll();
         } else {
-            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->StartTimerAll();
+            w->unk1D0->StartTimerAll();
         }
     }
 }
@@ -2773,13 +2773,13 @@ SysconfStrTable D_00016774;
 extern "C" s32 D_00015C78;
 
 extern "C" void func_0000BBB0(paf::PhWidget *w, paf::PhEvent *e) {
-    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+    if (((e->unk8 >> 8) & 0x80) == 0) {
         D_0001F324->PlaySound(D_00011980);
         D_00015C78 = 1 - D_00015C78;
         if (D_00015C78 != 0) {
-            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->PauseTimerAll();
+            w->unk1D0->PauseTimerAll();
         } else {
-            (*(paf::PhHandler **) ((u8 *) w + 0x1D0))->StartTimerAll();
+            w->unk1D0->StartTimerAll();
         }
     }
 }

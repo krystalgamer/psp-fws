@@ -879,7 +879,7 @@ extern "C" void func_00004154(paf::PhWidget *w)
 }
 
 extern "C" void func_00004360(paf::PhWidget *w, paf::PhEvent *e) {
-    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+    if (((e->unk8 >> 8) & 0x80) == 0) {
         D_0001F31C.SoundView()->PlaySound(D_0001AEC8);
         func_00017A18((s32) &D_0001F31C);
     }
@@ -1863,7 +1863,7 @@ extern "C" void func_00006808(void) {
 }
 
 extern "C" void func_00006890(paf::PhWidget *w, paf::PhEvent *e) {
-    if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
+    if (((e->unk8 >> 8) & 0x80) == 0) {
         vsh::ShowButtonNavigation_Back(false);
         D_00014F74->ShowFade(0.0f, true, 0);
         D_00014F64->ShowFade(0.0f, true, 0);
