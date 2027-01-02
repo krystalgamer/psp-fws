@@ -362,38 +362,7 @@ extern "C" paf::Image *func_00020378(Class_000250D0 *self, s32 w, s32 h) {
 }
 #endif
 
-#if FW_VERSION == 103
-/* the D2/D1 pair */
-PhOwnedMap::~PhOwnedMap() {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
-
-    for (; it != PhMapIt(0); it++) {
-        delete it.Value();
-    }
-    func_0002CD94(this);
-}
-
-u32 func_00020738(const u8 *p, s32 n, u8 big) {
-    u32 v = *p++;
-    s32 i;
-
-    if (big) {
-        for (i = 0; i < n - 1; i++) {
-            v = (v << 8) | *p++;
-        }
-    } else {
-        u32 mask = 0xFF;
-
-        for (i = 0; i < n - 1; i++) {
-            mask <<= 8;
-            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
-        }
-    }
-    return v;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* the D2/D1 pair */
 PhOwnedMap::~PhOwnedMap() {
     PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));

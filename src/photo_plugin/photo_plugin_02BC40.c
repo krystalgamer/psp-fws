@@ -595,7 +595,7 @@ void func_0001A738(u8 *obj, const Quad *q) {
     *(Quad *) &((PhotoDateQuad *) obj)->year = t;
 }
 
-void func_00004460(PhJobOwner *o) {
+extern "C" void func_00004460(PhJobOwner *o) {
     u32 i;
 
     func_0001ACB0((PhotoObj *)o);

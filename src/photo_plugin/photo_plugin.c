@@ -717,11 +717,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDC0);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDE4);
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDEC);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDEC);
 #endif
 
@@ -1690,14 +1686,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00001F0C);
 #endif
 
 #if FW_VERSION < 150
-void func_000020B8(paf::PhWidget *w) {
+extern "C" void func_000020B8(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.7f));
     func_00001BB0((s32) w->name, 0.6f);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000020B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+extern "C" void func_000020B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
     w->KillTimerCB(0x1000002);
@@ -1885,7 +1881,7 @@ struct Pad27A0 {
     u32 buttons;
 };
 extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
-void func_000026B4(s32 arg0, Pad27A0 *pad) {
+extern "C" void func_000026B4(s32 arg0, Pad27A0 *pad) {
     if (((pad->buttons >> 8) & 0x80) == 0) {
         if (__builtin_expect(D_00031DE0 != NULL, 1)) {
             if (D_00031DE0->unk18 != 0) {
@@ -1923,7 +1919,7 @@ struct Pad27A0 {
 };
 extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
 
-void func_000027A0(s32 arg0, Pad27A0 *pad) {
+extern "C" void func_000027A0(s32 arg0, Pad27A0 *pad) {
     if (((pad->buttons >> 8) & 0x80) == 0) {
         if (__builtin_expect(D_00031DE0 != NULL, 1)) {
             if (D_00031DE0->unk18 != 0) {
@@ -2270,7 +2266,7 @@ extern "C" s32 func_00002B70(s32 mode) {
 #define CLOSE_LIST_2B70 func_00007F60
 #else
 #define CLOSE_LIST_2B70 func_0001C904
-void func_0001C904(void *);
+extern "C" void func_0001C904(void *);
 #endif
 static inline void createRoot2B70() {
     Str_0000389C path(D_00024698);
@@ -2598,7 +2594,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F238);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 namespace paf { void Sleep(int ms); }
 
-void func_00003720(void) {
+extern "C" void func_00003720(void) {
     while (D_000248E8 != NULL) {
         paf::Sleep(100);
     }
@@ -2897,7 +2893,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00004434);
 #endif
 
 #if FW_VERSION >= 250
-void func_00004460(PhotoObj *obj) {
+extern "C" void func_00004460(PhotoObj *obj) {
     s32 temp_v0;
 
     func_000049D4();
@@ -2912,7 +2908,7 @@ void func_00004460(PhotoObj *obj) {
 #endif
 
 #if FW_VERSION == 201
-void func_00004460(PhotoObj *arg0) {
+extern "C" void func_00004460(PhotoObj *arg0) {
     s32 temp_v0;
 
     func_000049D4();
