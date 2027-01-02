@@ -557,7 +557,7 @@ s32 func_0003B8B0(void *);
 s32 func_0003C270(Obj3C270 *);
 struct VidIoWorker;
 s32 func_0003EDB8(VidIoWorker *, s32);
-void func_0002B164(void *, void *);
+s32 func_0002B164(void *, void *);
 s32 func_0003C674(struct S_3C674 *obj, s32, s32);
 s32 func_0003CB64(struct Obj3CB64 *obj, s32, s32);
 s32 func_0003C73C(struct Obj3CB64 *obj, s32, s32);
@@ -579,7 +579,7 @@ struct Listener3A110 {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void Notify(Event3A110 *event);
+    virtual s32 Notify(Event3A110 *event);
 };
 #endif
 
@@ -2040,7 +2040,144 @@ extern "C" void func_0003CBF8(struct Obj3A028 *obj) {
     func_00041B1C((s32) obj->evA2C_103);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A110);
+extern "C" {
+s32 func_0003E720(struct Obj3A110 *);
+s32 func_00041F0C(VidIoWorker *, s32);
+s32 func_0003F544(struct Obj3CB64 *, s32, s32);
+}
+
+/* commands of the player; an error goes to the listener */
+extern "C" s32 func_0003A110(struct Obj3A110 *obj, s32 cmd, s32 arg2, s32 arg3) {
+    s32 r = 0;
+    switch (cmd) {
+    case 0:
+    case 10:
+        break;
+    case 1: {
+        u8 *l9C = obj->lock9C;
+        ((void (*)(void *))func_0002C600)(l9C);
+        u8 *lCC = obj->lockCC;
+        ((void (*)(void *))func_0002C600)(lCC);
+        obj->w778 = 0;
+        obj->w780 = 0;
+        obj->w76C = 0;
+        r = func_0003B394((Obj3B394 *) obj, arg2);
+        ((void (*)(void *))func_0002C61C)(lCC);
+        ((void (*)(void *))func_0002C61C)(l9C);
+        break;
+    }
+    case 2: {
+        u8 *l9C = obj->lock9C;
+        ((void (*)(void *))func_0002C600)(l9C);
+        obj->w76C = 0;
+        r = func_0003B624(obj);
+        obj->b78D_103 = 0;
+        ((void (*)(void *))func_0002C61C)(l9C);
+        break;
+    }
+    case 3: {
+        u8 *l9C = obj->lock9C;
+        ((void (*)(void *))func_0002C600)(l9C);
+        if (obj->w77C != arg2 || obj->b78D_103) {
+            ((void (*)(void *))func_0002C61C)(l9C);
+            break;
+        }
+        if (obj->w774 == 2) {
+            if (arg3 != 1) {
+                ((void (*)(void *))func_0002C61C)(l9C);
+                break;
+            }
+            obj->w774 = arg3;
+        }
+        r = func_0003BCA4((Obj3BCA4 *) obj);
+        ((void (*)(void *))func_0002C61C)(l9C);
+        if (r != 0) {
+            break;
+        }
+        ((void (*)(void *))func_0002C600)(l9C);
+        r = func_0003E720(obj);
+        ((void (*)(void *))func_0002C61C)(l9C);
+        if (r != 0) {
+            break;
+        }
+        ((void (*)(void *))func_0002C600)(l9C);
+        r = func_0003C270((Obj3C270 *) obj);
+        ((void (*)(void *))func_0002C61C)(l9C);
+        if (r != 0) {
+            break;
+        }
+        ((void (*)(void *))func_0002C600)(l9C);
+        if ((obj->w778 & 0x11) == 0 || (obj->w778 & 0x22) == 0 || (obj->w778 & 0x44) == 0) {
+            func_00041F0C((VidIoWorker *) obj->subA1C, 0);
+            Msg3A110 msg;
+            msg.a = 3;
+            msg.b = obj->w77C;
+            msg.c = 0;
+            msg.d = 0;
+            func_0002B164(obj->q68, &msg);
+        }
+        ((void (*)(void *))func_0002C61C)(l9C);
+        break;
+    }
+    case 4: {
+        u8 *l9C = obj->lock9C;
+        ((void (*)(void *))func_0002C600)(l9C);
+        switch (arg2) {
+        case 0:
+            r = func_0003F544((struct Obj3CB64 *) obj, 0, arg3);
+            break;
+        case 1:
+            break;
+        case 2:
+            r = func_0003CB64((struct Obj3CB64 *) obj, 2, arg3);
+            break;
+        case 3:
+            r = func_0003C73C((struct Obj3CB64 *) obj, 3, arg3);
+            break;
+        }
+        ((void (*)(void *))func_0002C61C)(l9C);
+        break;
+    }
+    case 5:
+    case 6:
+    case 7:
+        func_00022110((Mp4StreamCtx *) (obj->p94), (u8) arg2, (u8) arg3);
+        break;
+    case 8:
+        if (arg2 == obj->w77C) {
+            obj->w780 |= 1;
+            if (obj->w780 == 3) {
+                func_0003EE18((S3EE18 *) obj->subA1C, 1);
+                if (obj->b764 != 0) {
+                    func_0003B878(obj);
+                }
+            }
+        }
+        break;
+    case 9:
+        if (arg2 == obj->w77C) {
+            obj->w780 |= 2;
+            if (obj->w780 == 3) {
+                func_0003EE18((S3EE18 *) obj->subA1C, 1);
+                if (obj->b764 != 0) {
+                    func_0003B878(obj);
+                } else {
+                    obj->w774 = 0;
+                    sceMpegFlushAllStream((s32) obj->mpeg940);
+                    func_0003D8E0((Obj3B394 *) obj);
+                }
+            }
+        }
+        break;
+    }
+    if (r != 0) {
+        if (obj->listenerAC0 != 0) {
+            Event3A110 ev = {3, 0, 0, 0, 6, r};
+            obj->listenerAC0->Notify(&ev);
+        }
+    }
+    /* no return value: reproduces the original source */
+}
 
 /* an event of the reader: seek number in the upper half, kind in the lower one */
 void Obj3A400::Method_3A400(s32 a1, s32 a2, u32 cmd) {
