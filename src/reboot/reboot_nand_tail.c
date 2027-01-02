@@ -268,7 +268,7 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015050);
 extern const char D_000150A4[];
 extern const char D_000150C4[];
 
-s32 func_00004FC4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 hasSce = 0;
     s32 ret;
 
@@ -353,14 +353,14 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150A4);
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150C4);
 
-s32 func_0000526C(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 ret;
 
     if (func_00003DD8((SceHeader *)buf) != 0) {
         buf += 0x40;
     }
     if (execInfo->isDecrypted == 0) {
-        ret = func_00004FC4(buf, execInfo);
+        ret = sceKernelCheckExecFile(buf, execInfo);
         if (ret < 0) {
             return ret;
         }
@@ -421,7 +421,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         break;
     case 1:
     case 2:
-        func_00004680(buf, execInfo);
+        loadrelelf(buf, execInfo);
         return 0;
     }
     Kprintf(D_00015164, "sceKernelLoadExecutableObject");
@@ -430,13 +430,13 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 
 void func_00005210(u32 *src, u32 *dst, u32 size);
 void func_00005290(u32 *p, s32 n);
-s32 func_00004DA0(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
-s32 func_00004FDC(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
 
-s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 loadrelelf_new(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 extern s32 D_00014A24;
 
-s32 func_00004680(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 loadrelelf(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Ehdr hdrCopy;
     u32 topAddr;
     Elf32_Phdr *phdr;
@@ -447,7 +447,7 @@ s32 func_00004680(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     void *bssAddr = NULL;
 
     if (D_00014A24 != 0) {
-        return func_00004984(buf, execInfo);
+        return loadrelelf_new(buf, execInfo);
     }
     ehdr = (Elf32_Ehdr *)buf;
     shdr = NULL;
@@ -500,10 +500,10 @@ s32 func_00004680(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
             continue;
         }
         if (shdr[i].sh_type == 0x700000A0) {
-            func_00004FDC((u32 *)topAddr, (u32 *)topAddr, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyPspRelSection((u32 *)topAddr, (u32 *)topAddr, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
         if (shdr[i].sh_type == 9) {
-            func_00004DA0(topAddr, topAddr, (SceElf32Rel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyElfRelSection(topAddr, topAddr, (SceElf32Rel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
     }
     if (bssSize != 0) {
@@ -512,7 +512,7 @@ s32 func_00004680(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 loadrelelf_new(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     u32 segVaddr[4];
     u32 segSrc[4];
     u32 segSize[4];
@@ -588,10 +588,10 @@ s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
             continue;
         }
         if (shdr[i].sh_type == 0x700000A0) {
-            func_00004FDC(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyPspRelSection(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
         if (shdr[i].sh_type == 9) {
-            func_00004DA0(segVaddr[0], (u32)(buf + phdr->p_offset), (SceElf32Rel *)((u8 *)shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (SceElf32Rel *)((u8 *)shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
     }
     switch (execInfo->elfType) {
@@ -621,7 +621,7 @@ s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-s32 func_00004DA0(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     u32 endAddr = secAddr + secSize;
 
@@ -690,7 +690,7 @@ s32 func_00004DA0(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 s
     return 0;
 }
 
-s32 func_00004FDC(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     s32 j;
     s32 step;
@@ -938,7 +938,7 @@ static inline u32 getSceHeaderSize(u8 *buf) {
     return 0;
 }
 
-s32 func_00004FC4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 hasSce = 0;
     s32 ret;
     Elf32_Ehdr *ehdr;
@@ -1015,14 +1015,14 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150A4);
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150C4);
 
-s32 func_0000526C(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 ret;
     u32 cpuid;
 
     if (getSceHeaderSize(buf) != 0)
         buf += 0x40;
     if (execInfo->isDecrypted == 0) {
-        ret = func_00004FC4(buf, execInfo);
+        ret = sceKernelCheckExecFile(buf, execInfo);
         if (ret < 0)
             return ret;
     }
@@ -1130,8 +1130,8 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015164);
 
 extern const char D_00015164[];
 
-s32 func_000059A8(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
-s32 func_00005BD4(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize);
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
 
 static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
     unsigned long *end;
@@ -1159,7 +1159,7 @@ static inline void clearWords(unsigned long *p, s32 n) {
     }
 }
 
-s32 func_00005518(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 loadrelelf_new(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     u32 segVaddr[4];
     u32 segSrc[4];
     u32 segSize[4];
@@ -1228,10 +1228,10 @@ s32 func_00005518(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
             continue;
         }
         if (shdr[i].sh_type == 0x700000A0) {
-            func_00005BD4(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyPspRelSection(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
         if (shdr[i].sh_type == 9) {
-            func_000059A8(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+            sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
         }
     }
     switch (execInfo->elfType) {
@@ -1260,7 +1260,7 @@ s32 func_00005518(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-s32 func_000059A8(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     u32 endAddr = secAddr + secSize;
 
@@ -1335,7 +1335,7 @@ s32 func_000059A8(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 s
     return 0;
 }
 
-s32 func_00005BD4(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     s32 j;
     s32 step;
@@ -1415,7 +1415,7 @@ s32 func_00003AC8(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150
-s32 func_00005EAC(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 loadrelelf(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     if (getSceHeaderSize(buf) != 0)
@@ -1423,7 +1423,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     switch (execInfo->elfType) {
     case 1:
     case 2:
-        func_00005EAC(buf, execInfo);
+        loadrelelf(buf, execInfo);
         break;
     case 0:
     case -1:
@@ -1434,7 +1434,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005EAC);
+INCLUDE_ASM("nonmatchings/reboot_nand_tail", loadrelelf);
 
 /* the address range that the segments of a ~PSP file span */
 static inline void calcCodeSize(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {

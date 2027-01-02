@@ -23,7 +23,7 @@ s32 func_00001CD0(u32 arg0, s32 arg1) {
 }
 
 #if FW_VERSION == 100
-s32 func_00001B94(u32 bit) {
+s32 func_00001CE8(u32 bit) {
     if (bit < 32) {
         return (D_00017140 >> bit) & 1;
     }
@@ -46,7 +46,7 @@ s32 func_00001D14(void) {
 }
 
 #if FW_VERSION == 100
-s32 func_00001BCC(u32 bit) {
+s32 func_00001D20(u32 bit) {
     if (bit < 32) {
         return D_00017140 |= 1 << bit;
     }

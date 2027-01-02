@@ -1,6 +1,6 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
-/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
+/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses -g */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
 /* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "k1.h"
@@ -29,7 +29,7 @@ extern u32 D_00016DE0;
 s32 func_000070A4(const char *path);
 s32 func_000072BC(u32 buf, s32 size);
 
-s32 func_00000000(BootLoadFile *info) {
+s32 sceKernelBootLoadFileFlash(BootLoadFile *info) {
     s32 ret;
     s32 total = 0;
     s32 chunk = 0x8000;
@@ -99,7 +99,6 @@ typedef struct RebootParam {
     char *unk38;        /* 0x38 */
 } RebootParam;
 
-#if FW_VERSION == 100
 typedef struct RebootArg {
     u32 unk0;
     u32 unk4;
@@ -119,13 +118,14 @@ typedef struct RebootState {
     char buf1C[0x100];   /* 0x224 */
 } RebootState;
 
-extern RebootState D_00016784;
+extern RebootState D_00018BDC;
 
 void func_000044D0(void);
 s32 func_00000450(u32 *, char *, char *, char *);
-s32 func_000010E4(RebootParam *);
+s32 bootprx(RebootParam *);
 char *strncpy(char *, const char *, u32);
 
+#if FW_VERSION == 100
 #define REBOOT_DEBUG_LED(code) do { \
     u32 _cpuid; \
     __asm__ volatile("mfc0 %0, $22" : "=r"(_cpuid)); \
@@ -135,6 +135,9 @@ char *strncpy(char *, const char *, u32);
         *(volatile u32 *)0xBFC00400 = (code); \
     } \
 } while (0)
+#else
+#define REBOOT_DEBUG_LED(code)
+#endif
 
 static inline void rebootClearStatusLow(void) {
     u32 sr;
@@ -161,44 +164,44 @@ s32 sceKernelReboot(RebootParam *param, RebootArg *arg, u32 unk2) {
     func_00001C64(func_000043FC);
     func_00001CA4(func_0000441C);
     func_00001CC0(1);
-    if (func_00001B94(0x1E) == 1) {
-        func_00001BCC(0xC);
+    if (func_00001CE8(0x1E) == 1) {
+        func_00001D20(0xC);
     }
 
     REBOOT_DEBUG_LED(0x01300002);
     REBOOT_DEBUG_LED(0x01300003);
-    memset(&D_00016784.arg, 0, sizeof(RebootArg));
-    memcpy(&D_00016784.arg, arg, sizeof(RebootArg));
+    memset(&D_00018BDC.arg, 0, sizeof(RebootArg));
+    memcpy(&D_00018BDC.arg, arg, sizeof(RebootArg));
     REBOOT_DEBUG_LED(0x01300004);
     REBOOT_DEBUG_LED(0x01300005);
     REBOOT_DEBUG_LED(0x01300006);
 
     if (arg->strC != NULL) {
-        strncpy(D_00016784.bufC, arg->strC, 0x100);
-        D_00016784.arg.strC = D_00016784.bufC;
+        strncpy(D_00018BDC.bufC, arg->strC, 0x100);
+        D_00018BDC.arg.strC = D_00018BDC.bufC;
     } else {
-        D_00016784.arg.strC = NULL;
+        D_00018BDC.arg.strC = NULL;
     }
     if (arg->str18 != NULL) {
-        strncpy(D_00016784.buf18, arg->str18, 0x100);
-        D_00016784.arg.str18 = D_00016784.buf18;
+        strncpy(D_00018BDC.buf18, arg->str18, 0x100);
+        D_00018BDC.arg.str18 = D_00018BDC.buf18;
     } else {
-        D_00016784.arg.str18 = NULL;
+        D_00018BDC.arg.str18 = NULL;
     }
     if (arg->str1C != NULL) {
-        strncpy(D_00016784.buf1C, arg->str1C, 0x100);
-        D_00016784.arg.str1C = D_00016784.buf1C;
+        strncpy(D_00018BDC.buf1C, arg->str1C, 0x100);
+        D_00018BDC.arg.str1C = D_00018BDC.buf1C;
     } else {
-        D_00016784.arg.str1C = NULL;
+        D_00018BDC.arg.str1C = NULL;
     }
 
-    arg = &D_00016784.arg;
-    if (D_00016784.arg.flags & 0x10000) {
+    arg = &D_00018BDC.arg;
+    if (D_00018BDC.arg.flags & 0x10000) {
         const char *s1 = NULL;
         const char *s2 = NULL;
-        if (&D_00016784.arg != NULL) {
-            if (D_00016784.arg.strC != NULL) {
-                s1 = D_00016784.arg.strC;
+        if (&D_00018BDC.arg != NULL) {
+            if (D_00018BDC.arg.strC != NULL) {
+                s1 = D_00018BDC.arg.strC;
             }
             if (arg != NULL && arg->str18 != NULL) {
                 s2 = arg->str18;
@@ -208,22 +211,19 @@ s32 sceKernelReboot(RebootParam *param, RebootArg *arg, u32 unk2) {
             s1 = "game";
         }
         param->unk14 = 0x89000000;
-        func_00000450(param, s1, s2, D_00016784.arg.str1C);
+        func_00000450(param, s1, s2, D_00018BDC.arg.str1C);
         {
             RebootEntry *e = param->list;
             e += param->count;
             e[-1].unk14 = unk2;
         }
     } else {
-        param->unk38 = D_00016784.arg.str1C;
+        param->unk38 = D_00018BDC.arg.str1C;
     }
 
-    func_000010E4(param);
+    bootprx(param);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot", sceKernelReboot);
-#endif
 
 s32 module_bootstart(void) {
     return 0;
@@ -322,7 +322,7 @@ u32 func_00000684(char **pp) {
 }
 
 s32 func_00000768(void *arg0) {
-    return func_00000000((BootLoadFile *)arg0);
+    return sceKernelBootLoadFileFlash((BootLoadFile *)arg0);
 }
 
 typedef struct {
@@ -523,7 +523,7 @@ typedef struct {
 #if FW_VERSION == 100
 #define BOOT_LOAD_FILE(info) func_00000768(info)
 #else
-#define BOOT_LOAD_FILE(info) func_00000000((BootLoadFile *)(info))
+#define BOOT_LOAD_FILE(info) sceKernelBootLoadFileFlash((BootLoadFile *)(info))
 #endif
 
 #if FW_VERSION < 151
@@ -609,7 +609,7 @@ void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
         : : "r"(entry), "r"(argSize), "r"(argp), "r"(sp) : "$2");
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot", func_00000554);
+INCLUDE_ASM("nonmatchings/reboot", bootprx);
 
 /* switch to the new stack and jump to the module entry; the new $sp is computed in $2 and lost, as the asm does
    not tell the compiler that it uses $2 */
@@ -783,8 +783,8 @@ typedef struct {
 extern RbExecFileInfo D_00019408[2];
 extern const char D_0001484C[];
 extern const char D_0001486C[];
-s32 func_00004FC4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
-s32 func_0000526C(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void func_00003F18(void);
 void func_00003B48(void);
@@ -792,7 +792,7 @@ void func_00003B48(void);
 void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp);
 #endif
 
-s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
+s32 kactivate(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
     u32 args[12];
     SceLoadCoreExecFileInfo *info = &D_00019408[idx].info;
     RebootEntry *mod = &bootParam->list[idx];
@@ -801,8 +801,8 @@ s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
 
     info->modeAttribute = 0;
     info->apiType = 0;
-    func_00004FC4(buf, info);
-    ret = func_0000526C(buf, info);
+    sceKernelCheckExecFile(buf, info);
+    ret = sceKernelProbeExecutableObject(buf, info);
     if (ret < 0) {
         Kprintf("../loadexec/boot.c:%s:sceKernelProbeExecutableObject failed 0x%08x\n", "kactivate", ret);
     } else if (info->elfType == 1) {
@@ -857,7 +857,7 @@ extern RbSysParam D_00016E24;
 extern u32 D_00014CDC;
 
 /* fill in the start parameters of sysmem and of the reboot module and start both */
-s32 func_000010E4(RebootParam *param) {
+s32 bootprx(RebootParam *param) {
     RebootEntry *sysmem;
     RebootEntry *next;
     u32 flags;
@@ -897,9 +897,9 @@ s32 func_000010E4(RebootParam *param) {
     D_00016CA8.callback = (u32)func_000044D0;
 
     intr = func_00002C2C();
-    func_00000E48(param, 0, (RbSysParam *)&D_00016CA8);
+    kactivate(param, 0, (RbSysParam *)&D_00016CA8);
     next->loadAddr = (u8 *)D_00016E24.unk0[10];
-    func_00000E48(param, 1, &D_00016E24);
+    kactivate(param, 1, &D_00016E24);
     func_00002C58(intr);
 
     Kprintf(D_0001484C, D_0001486C, "bootprx", 0x2B8);
@@ -1041,7 +1041,7 @@ s32 func_00001328(s16 *work, const char *fmt_arg, __builtin_va_list ap) {
     const char *fmt;
     SceKernelPutchar putc;
 
-    if (func_00001B94(12) == 0) {
+    if (func_00001CE8(12) == 0) {
         return 0;
     }
     putc = D_00017134;
