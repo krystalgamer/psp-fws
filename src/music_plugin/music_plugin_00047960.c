@@ -515,7 +515,62 @@ extern const u32 vtable_hdr_0005FD60[3] = {0, 0, 0};
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
+s32 func_0004839C(void *, const u8 *buf, s32 maxLen, const char *str, s32 enc) {
+    s32 matched = 1;
+    s32 pos = 0;
+    switch (enc) {
+    case 0:
+        while (*str != 0 && pos < maxLen && matched == 1) {
+            if (*str != *buf) {
+                matched = 0;
+            }
+            str++;
+            buf++;
+            pos++;
+        }
+        pos++;
+        break;
+    case 1:
+        if (*buf++ != 0xFE) {
+            matched = 0;
+        }
+        if (*buf++ != 0xFF) {
+            matched = 0;
+        }
+        while (*str != 0 && pos < maxLen && matched == 1) {
+            if (*str != *buf) {
+                matched = 0;
+            }
+            buf++;
+            if (*buf != 0) {
+                matched = 0;
+            }
+            str++;
+            buf++;
+            pos += 2;
+        }
+        pos += 2;
+        break;
+    case 2:
+        while (*str != 0 && pos < maxLen && matched == 1) {
+            if (*buf != 0) {
+                matched = 0;
+            }
+            buf++;
+            if (*str != *buf) {
+                matched = 0;
+            }
+            str++;
+            buf++;
+            pos += 2;
+        }
+        pos += 2;
+        break;
+    default:
+        break;
+    }
+    return matched ? pos : -1;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
