@@ -517,18 +517,6 @@ s32 Class_0005F800::Load() {
     return r;
 }
 
-#if FW_VERSION >= 103
-void func_0003EEB4(MusicPluginVt **arg0, s32 arg1) {
-    ((void (*)(MusicPluginVt **, s32, s32, s32))(*arg0)->fn2C)(arg0, arg1, 0, 0);
-}
-
-void func_0003EEDC(MusicPluginVt **arg0, s32 arg1, s32 arg2) {
-    ((void (*)(MusicPluginVt **, s32, s32, s32))(*arg0)->fn2C)(arg0, arg1, 1, arg2);
-}
-#endif
-#endif
-
-#if FW_VERSION == 100
 Class_0005F7B8 *Class_0005F800::Start(s32 type) {
     return FindEntry(type, 0, 0);
 }
@@ -1883,12 +1871,12 @@ s32 Class_0005F800::Load() {
     return r;
 }
 
-void func_0003EEB4(MusicPluginVt **arg0, s32 arg1) {
-    ((void (*)(MusicPluginVt **, s32, s32, s32))(*arg0)->fn2C)(arg0, arg1, 0, 0);
+Class_0005F7B8 *Class_0005F800::Start(s32 type) {
+    return FindEntry(type, 0, 0);
 }
 
-void func_0003EEDC(MusicPluginVt **arg0, s32 arg1, s32 arg2) {
-    ((void (*)(MusicPluginVt **, s32, s32, s32))(*arg0)->fn2C)(arg0, arg1, 1, arg2);
+Class_0005F7B8 *Class_0005F800::StartEx(s32 type, s32 *outOff) {
+    return FindEntry(type, 1, outOff);
 }
 #endif
 

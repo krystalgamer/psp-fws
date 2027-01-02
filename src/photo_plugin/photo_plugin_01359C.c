@@ -6,9 +6,6 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 /* this unit sets paf::View::defaultSound */
 #define PAF_VIEW_DEFAULT_SOUND 1
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#define PAF_INTERNAL 1 /* for PhWidget::GetRot, which paf.h declares to the plugins at 1.00 only */
-#endif
 #include "common.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
