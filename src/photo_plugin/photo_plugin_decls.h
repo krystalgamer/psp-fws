@@ -7,7 +7,9 @@
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#ifndef PAF_NO_PRAGMA_INTERFACE     /* a unit that emits vtables defines this */
 #pragma interface
+#endif
 struct Arg67FC;
 struct ArgDA8C;
 struct Image124CC;
@@ -265,10 +267,15 @@ public:
     virtual ~Class_0002F050();
 };
 
+/* two buffers allocated with new[] (real name unknown) */
+struct PhTwoBufs {
+    char *buf0;
+    char *buf4;
+};
 class Class_0002F000 : public Class_0002F050 {
 public:
     u8 pad04[0x34];
-    s32 *unk38;
+    PhTwoBufs *unk38;
     virtual ~Class_0002F000();
 };
 #endif
@@ -1038,13 +1045,23 @@ inline Str_0000389C operator+(const Str_0000389C &a, const Str_0000389C &b) {
 #endif
 
 #ifdef __cplusplus
+/* a file offset and a size */
+struct PhPair2010C {
+    u32 first;
+    u32 second;
+    PhPair2010C(u32 a, u32 b) : first(a), second(b) {}
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024EC8 is data (vptr = label - 8 + 8) */
 class Class_00024EC8 {
 public:
     Class_00024EC8(Str_0000389C n, const VAlloc &a = VAlloc()) : name(n) {}
     virtual ~Class_00024EC8();
     virtual Str_0000389C GetName(); /* +0x08: a copy of the name (func_0001E5D8) */
-    u64 Method_1C9E8();
+    virtual paf::Image *OpenImage(s32 w, s32 h); /* (name inferred) */
+    virtual PhPair2010C GetPair();  /* +0x10: where the thumbnail is; empty here (name inferred) */
     Str_0000389C name;          /* +0x04 */
 };
 #endif
@@ -1182,7 +1199,8 @@ public:
     Class_000250D0(Str_0000389C n) : Class_00024EC8(n), unk10(0), map0(0), map1(0), map2(0) {}
     virtual ~Class_000250D0();
     void LoadExif();
-    struct PhPair2010C GetPair();
+    virtual paf::Image *OpenImage(s32 w, s32 h); /* the thumbnail if it is big enough */
+    virtual PhPair2010C GetPair();
     s32 unk10;
     PhOwnedMap *map0;           /* +0x14 */
     PhOwnedMap *map1;           /* +0x18 */
@@ -1193,6 +1211,7 @@ class Class_000250D0 {
 public:
     Class_000250D0(Str_0000389C n);
     virtual ~Class_000250D0();
+    virtual Str_0000389C GetName(); /* +0x08: a copy of the name (func_0001E5D8) */
     void SetName(const char *s); /* = func_0002165C */
     char *name;                 /* +0x04 */
 };
@@ -1200,74 +1219,11 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
-#if FW_VERSION < 150 || FW_VERSION >= 201
-class Class_00025020 : public Class_000250D0 {
-public:
-    Class_00025020(Str_0000389C n, s32 v) : Class_000250D0(n), unk20(v) {}
-    virtual ~Class_00025020();
-    s32 unk20;
-};
-typedef Class_00025020 PhDcfImage;
-#else
+#if FW_VERSION >= 150
+/* an image file of a DCF folder (the destructor is the implicit one) */
 class Class_00025020 : public Class_000250D0 {
 public:
     Class_00025020(Str_0000389C n) : Class_000250D0(n) {}
-    virtual ~Class_00025020();
-};
-class Class_00025148 : public Class_00025020 {
-public:
-    Class_00025148(Str_0000389C n, s32 v) : Class_00025020(n), unk20(v) {}
-    virtual ~Class_00025148();
-    s32 unk20;                  /* +0x08 */
-};
-typedef Class_00025148 PhDcfImage;
-#endif
-/* the two kinds of DCF image file (unk20 0 / 1; real classes unknown) */
-class Class_00025130 : public PhDcfImage {
-public:
-    Class_00025130(Str_0000389C n) : PhDcfImage(n, 0) {}
-    virtual ~Class_00025130();
-};
-class Class_00025118 : public PhDcfImage {
-public:
-    Class_00025118(Str_0000389C n) : PhDcfImage(n, 1) {}
-    virtual ~Class_00025118();
-};
-/* any other file of a DCF folder */
-#if FW_VERSION < 150
-class Class_00025100 : public Class_00024EC8 {
-public:
-    Class_00025100(Str_0000389C n) : Class_00024EC8(n) {}
-    virtual ~Class_00025100();
-};
-#else
-class Class_00025100 : public Class_000250D0 {
-public:
-    Class_00025100(Str_0000389C n) : Class_000250D0(n) {}
-    virtual ~Class_00025100();
-};
-#endif
-
-class Class_00025020_4 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_4();
-};
-#endif
-
-#ifdef __cplusplus
-#if FW_VERSION < 150
-/* a second copy of Class_00024EC8's destructor (only the deleting one is left) */
-class Class_00024EC8_2 {
-public:
-    virtual ~Class_00024EC8_2();
-    Str_0000389C name;
-};
-#elif FW_VERSION < 201
-/* a second copy of Class_00025100's destructor */
-class Class_00025100_2 : public Class_000250D0 {
-public:
-    virtual ~Class_00025100_2();
 };
 #endif
 #endif
@@ -1277,14 +1233,6 @@ public:
 class Class_00025020_2 : public Class_000250D0 {
 public:
     virtual ~Class_00025020_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00025020_3 is data (vptr = label - 8 + 8) */
-class Class_00025020_3 : public Class_000250D0 {
-public:
-    virtual ~Class_00025020_3();
 };
 #endif
 
@@ -1480,7 +1428,8 @@ struct Unk_func_0000413C_0 {
     s32 unk18;
 };
 
-struct Unk_func_00004354_temp_v0 {
+/* the arguments of the jobs func_00004354 and func_0001A658 start */
+struct PhJobArgs {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -1496,7 +1445,8 @@ struct Unk_func_00004460_0 {
     s32 unk34;
 };
 
-struct Unk_func_000071D8_temp_v0 {
+/* the arguments of the job func_000071D8 starts */
+struct PhJobArgs71D8 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -2751,7 +2701,6 @@ extern char D_000308A4[];
 extern char D_000308B8[];
 extern "C" void func_000072C0(void *v, float t);
 #if FW_VERSION < 201
-extern "C" void func_0001FFA8(void);
 #endif
 #endif
 
@@ -3354,6 +3303,7 @@ class Class_000250E8 : public Class_000250D0 {
 public:
     Class_000250E8(s32 x);
     virtual ~Class_000250E8();
+    virtual Str_0000389C GetName();
     s32 unk10;                  /* (8 less from here on from 1.50) */
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
@@ -3717,24 +3667,30 @@ void func_0000BAA4(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
 #endif
 
 #ifdef __cplusplus
-/* the object func_00013074 builds (0x24 bytes): two words and an array */
-struct PhArrOwner {
-    s32 unk0;
+/* (inferred: the constructor's code shows that the member is no plain int) */
+enum PhShowMode { PH_SHOW_MODE_0, PH_SHOW_MODE_1, PH_SHOW_MODE_2 };
+/* the items of a slide show (name inferred) */
+struct PhSlideshowList {
+    struct PhEntryNode *root;
     s32 unk4;
     Arr_0000970C arr;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    u8 unk18;
-    u8 unk19;
-    u8 unk1A;
-    s32 mode1C;
+    bool unk18;
+    bool unk19;
+    bool unk1A;                 /* new in 1.03 */
+    PhShowMode mode1C;
     paf::PhXmList *list20;
-#endif
+    PhSlideshowList(struct PhEntryNode *r, bool rec);
+    ~PhSlideshowList();
+};
+/* the help page of the control panel; it has no members (names inferred) */
+struct PhHelpPage {
+    void Open();
+    void Close();
 };
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_000121D8(PhArrOwner *o);
+extern "C" void func_000121D8(PhSlideshowList *o);
 extern "C" void func_0002468C(struct Self136B8 *obj, s32 item);
 #endif
-extern "C" void func_000225C8(PhArrOwner *o);
 #endif
 
 #ifdef __cplusplus
@@ -3822,7 +3778,6 @@ typedef struct Class_00024550_2 Class_00024550_2;
 typedef struct Class_000245B8 Class_000245B8;
 typedef struct Class_000245B8_2 Class_000245B8_2;
 typedef struct Class_00024EC8 Class_00024EC8;
-typedef struct Class_00024EC8_2 Class_00024EC8_2;
 typedef struct Class_00024EF0 Class_00024EF0;
 typedef struct Class_00024F30 Class_00024F30;
 typedef struct Class_00024F70 Class_00024F70;
@@ -3835,13 +3790,11 @@ typedef struct Class_00025008 Class_00025008;
 typedef struct Class_00025008_2 Class_00025008_2;
 typedef struct Class_00025020 Class_00025020;
 typedef struct Class_00025020_2 Class_00025020_2;
-typedef struct Class_00025020_3 Class_00025020_3;
 typedef struct Class_00025040 Class_00025040;
 typedef struct Class_00025068 Class_00025068;
 typedef struct Class_000250D0 Class_000250D0;
 typedef struct Class_000250E8 Class_000250E8;
 typedef struct Class_000250E8_2 Class_000250E8_2;
-typedef struct Class_00025100 Class_00025100;
 typedef struct Class_00025118 Class_00025118;
 typedef struct Class_00025130 Class_00025130;
 typedef struct Class_000260E8 Class_000260E8;
@@ -4027,9 +3980,6 @@ struct Class_000245B8_2 {
 struct Class_00024EC8 {
     void *vptr;
 };
-struct Class_00024EC8_2 {
-    void *vptr;
-};
 struct Class_00024EF0 {
     void *vptr;
     u8 pad4[0xC];
@@ -4129,11 +4079,6 @@ struct Class_00025020_2 {
     u8 pad4[0xC];
     s32 unk10;
 };
-struct Class_00025020_3 {
-    void *vptr;
-    u8 pad4[0xC];
-    s32 unk10;
-};
 struct Class_00025040 {
     void *vptr;
     u8 pad4[0xC];
@@ -4177,9 +4122,6 @@ struct Class_000250E8_2 {
     void *vptr;
     u8 pad4[0xC];
     s32 unk10;
-};
-struct Class_00025100 {
-    void *vptr;
 };
 struct Class_00025118 {
     void *vptr;
@@ -4548,7 +4490,6 @@ extern char D_00025030[];
 extern M2C_UNK D_00025068;
 extern const char D_000250A8[];
 extern M2C_UNK D_000250D0;
-extern M2C_UNK D_00025100;
 #ifdef __cplusplus
 extern vec4 D_00025500; // size:0x10
 #endif
@@ -4640,7 +4581,9 @@ extern void *D_00031B38;
 extern void *D_00031B3C;
 #endif
 extern struct Unk_D_00031B40 *D_00031B40;
-extern s32 D_00031B44;
+#ifdef __cplusplus
+extern struct PhHelpPage *D_00031B44;
+#endif
 extern PhotoTask *D_00031B48;
 extern PhotoTask *D_00031B84;
 #if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
@@ -4657,10 +4600,10 @@ extern vsh::MessageDialog *D_00031C48;
 extern void *D_00031C48;
 #endif
 extern s8 D_00031C5F;
-extern struct PhArrOwner *D_00031DE0;       /* the running slide show */
+extern struct PhSlideshowList *D_00031DE0;       /* the running slide show */
 #ifdef __cplusplus
 /* inline accessor (name is ours) */
-static inline struct PhArrOwner *PhGetSlideShow(void) { return D_00031DE0; }
+static inline struct PhSlideshowList *PhGetSlideShow(void) { return D_00031DE0; }
 #endif
 #ifdef __cplusplus
 extern vsh::MessageDialog *D_00031DEC;
@@ -4715,7 +4658,6 @@ void InputDevice_PspPad_Unlock(void);
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
-s32 _ZN14Class_000250D0D2Ev(s32);
 void _ZN14Class_00031648D2Ev(struct Unk_func_0002B53C_0 *arg0);
 M2C_UNK func_00000000(...);
 #ifdef __cplusplus
@@ -5263,15 +5205,12 @@ void *func_00012DE4(void);
 M2C_UNK func_00012E58(s32);
 s32 func_00012E9C(s32 arg0, s32 arg1);
 void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z);
-M2C_UNK func_00013074(s32, s32, M2C_UNK);
 s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
 void func_000132A4(void);
 void func_000132C4(void);
 #if FW_VERSION < 201
-void func_00013350(PhArrOwner *o);
 #else
-s32 func_00013350(s32);
 #endif
 void func_00013380(s32 *arg0, s32 arg1);
 void func_00013464(void);
@@ -5444,7 +5383,6 @@ void func_0001C0F8(void);
 #ifdef __cplusplus
 VStrN func_0001C328(PhNamed *o);
 #endif
-s32 func_0001C3E0(PhotoVt **arg0);
 s32 func_0001C4F4(s32 item);
 #ifdef __cplusplus
 s32 func_0001C51C(PhTwoLists *o, u32 i);
@@ -5556,7 +5494,6 @@ s32 func_0001FCBC(PhotoVer150M8 *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
 #if FW_VERSION >= 201
-M2C_UNK func_0001FFA8(s32);
 #endif
 void func_00020250(void *p);
 void func_000202FC(void);
@@ -5584,7 +5521,7 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src);
 #endif
 s32 func_00021390(s32 arg0, s32 arg1);
 #if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_00021450(struct PhArrOwner *obj);
+extern "C" void func_00021450(struct PhSlideshowList *obj);
 #else
 void func_00021450(s32 arg0);
 #endif
@@ -5632,7 +5569,6 @@ void func_00021D40(M2C_UNK **arg0);
 void func_00021D68(M2C_UNK **arg0);
 void func_00021DA0(M2C_UNK **arg0);
 void func_00021DC8(M2C_UNK **arg0);
-void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
 struct PhListModel;
 #if FW_VERSION < 201
@@ -5878,6 +5814,15 @@ struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
 #endif
 
 #if defined(__cplusplus) && FW_VERSION < 201
+/* the pool of the decoded pictures' surfaces (inferred: an inline function) */
+static inline paf::SurfacePool *GetSurfacePool() {
+#if FW_VERSION < 103
+    return D_00031B30->unk1B4;
+#else
+    return D_0002556C;
+#endif
+}
+
 /* the scan runs in a job (NULL: none) that can be canceled */
 static inline bool PhJobCanceled(void *job) {
     return job != NULL && Job_isCanceled(job) != 0;

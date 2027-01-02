@@ -6273,11 +6273,7 @@ s32 func_00019650(MusicMainObj *arg0);
 void func_00019710(M2C_UNK **arg0);
 void func_0001974C(M2C_UNK **arg0);
 void func_00019788(s32 **arg0);
-#if FW_VERSION < 201
 s32 func_000197C8(Class_0005CE98 *list, s32 index);
-#else
-s32 func_000197C8(s32 *arg0, s32 arg1);
-#endif
 s32 func_00019800(MusicMainObj *arg0);
 void *func_00019878(MusicMainListNode **arg0);
 s32 func_0001992C(void *arg0);
@@ -6779,7 +6775,7 @@ void func_0002D9A4(void *arg0, void *arg1);
 s32 func_0002D9BC(s32 arg0);
 s32 func_0002D9C4(Class_0005E088 *evf);
 s32 func_0002DA7C(Class_0005E088 *evf, u32 bits);
-s32 func_0002DAB0(s32 *arg0);
+s32 func_0002DAB0(struct Class_0005E088 *evf);
 void func_0002DBBC(void *arg0);
 void func_0002DBE4(void *arg0);
 void func_0002DC0C(s32 **arg0);

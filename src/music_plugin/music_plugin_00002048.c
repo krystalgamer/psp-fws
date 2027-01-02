@@ -6158,7 +6158,6 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00061F8C;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F90;
 void func_000097F8(s32, u32 *);
 void func_00009A0C(paf::PhWidget *, u8 *ev, void *);
-void func_00014994(void *, paf::PhWidget *, s32);
 void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
 }
 #endif
@@ -6205,8 +6204,7 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         0x3C, 0x1E
     );
 
-    paf::PhWidget *obj = (paf::PhWidget *)operator new(0x340);
-    func_00014994(obj, arg0, 0);
+    Class_0005CDA0 *obj = new Class_0005CDA0(arg0, 0);
     func_00001340((s32) &obj->name, (s32)D_0005C140);
 
     vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
@@ -6285,12 +6283,11 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         0x3C, 0x1E
     );
 
-    paf::PhWidget *obj = (paf::PhWidget *)operator new(0x340);
-    func_00014994(obj, arg0, 0);
+    Class_0005CDA0 *obj = new Class_0005CDA0(arg0, 0);
     obj->parent->ReorderChildren(obj, xm, 0x10);
     func_00001340((s32) &obj->name, (s32)D_0005C140);
 #if FW_VERSION >= 150
-    func_0002CF70((Class_0005CDA0 *) obj, (s32) D_00066810);
+    func_0002CF70(obj, (s32) D_00066810);
 #endif
 
     vec4 col(1.0f, 1.0f, 1.0f, 1.0f);

@@ -1212,7 +1212,7 @@ M2C_UNK func_00004338(...);
 void func_000043E0(void);
 s32 func_000043E8(NcpRecvCtx *ctx);
 s32 func_00004428(void);
-void func_00004470(s32 arg0, s32 *arg1, s32 arg2, s32 arg3);
+void func_00004470(s32 arg0, NcpRecvCtx *ctx, s32 arg2, s32 status);
 s32 func_000044E8(NcpRecvCtx *ctx, u32 total, const void *src, u32 len);
 s32 func_00004580(void);
 s32 func_000046B8(void);

@@ -1794,18 +1794,18 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_000043E8);
 #endif
 
 #if FW_VERSION == 201
-void func_00004470(s32 arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        if (arg1[0] != 0) {
-            sce_paf_private_free((void *) arg1[0]);
+void func_00004470(s32 arg0, NcpRecvCtx *ctx, s32 arg2, s32 status) {
+    if (ctx != 0) {
+        if (ctx->work != 0) {
+            sce_paf_private_free(ctx->work);
         }
-        if (arg3 == 0) {
+        if (status == 0) {
             s32 a = D_00006EAC.unk0[2];
-            s32 b = arg1[2];
+            s32 b = (s32) ctx->buf;
             D_00006EC0 = a;
             D_00006EBC = b;
         }
-        sce_paf_private_free(arg1);
+        sce_paf_private_free(ctx);
     }
 }
 #endif

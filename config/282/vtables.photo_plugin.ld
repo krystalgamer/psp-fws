@@ -12,3 +12,4 @@ _ZTV14Class_000316C0 = 0x00032060;
 _ZN10PhListView11OnItemEventEiPvi = func_0000CF88;
 _ZN14Class_0002F0E07CleanupEv = func_00005100;
 PRX_ZERO_W = 0;
+_ZN10PhHelpPage4OpenEv = func_0001FFA8;
