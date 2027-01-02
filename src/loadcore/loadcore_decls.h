@@ -441,7 +441,9 @@ void func_00002F64(void);
 void func_00002F80(void *arg0, u32 arg1);
 s32 func_0000326C(void *arg0);
 s32 func_000039F4(s32 arg0);
+#if FW_VERSION >= 150
 s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+#endif
 s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 extern s32 g_useNewLoader; /* name inferred */
