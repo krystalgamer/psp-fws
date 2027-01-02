@@ -121,7 +121,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_0001B800(Class_0005CFA0 *path) {
     s32 s;
     s8 *p;

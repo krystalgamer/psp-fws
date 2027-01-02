@@ -32,7 +32,7 @@ extern "C" VStr3F708 func_0003F708(Obj3F708 *a0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 extern "C" s32 func_0003F77C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     s32 ret = 0x100A;
     MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
@@ -140,7 +140,9 @@ extern "C" s32 func_0003F994(MusicMainObj *arg0, s32 arg1) {
     return ret;
 }
 
+#if FW_VERSION >= 103
 INCLUDE_RODATA("nonmatchings/music_plugin_03F708", D_0005F850);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_03F708", D_0005F860);
+#endif
 #endif

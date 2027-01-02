@@ -498,7 +498,7 @@ extern "C" s32 func_00017058(s32 arg0, MusicPluginVt **arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 struct Obj17104 {
     virtual void v00();
     virtual void v04();
@@ -519,6 +519,27 @@ struct Obj17104Dir {
 };
 extern "C" s32 func_000163DC(s32 db, struct Obj17104 *item);
 
+#if FW_VERSION < 103
+extern "C" s32 func_00017104(s32 db, struct Obj17104 *item) {
+    s32 ret;
+    if (func_000163DC(db, item) != 0) {
+        func_0001E42C(func_0001E318());
+    }
+    switch (item->type) {
+    case 1:
+        ret = item->v14(-1);
+        break;
+    case 2:
+        ret = ((Obj17104Dir *) item)->v14();
+        break;
+    case 0:
+    default:
+        ret = 0x80070057;
+        break;
+    }
+    return ret;
+}
+#else
 extern "C" s32 func_00017104(s32 db, struct Obj17104 *item) {
     if (func_000163DC(db, item) != 0) {
         ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 1);
@@ -542,6 +563,7 @@ extern "C" s32 func_00017104(s32 db, struct Obj17104 *item) {
     }
     return ret;
 }
+#endif
 
 struct Obj_171A8 {
     void **vt;
@@ -557,6 +579,31 @@ extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask);
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2);
 
 /* delete an item; one in use only when forced */
+#if FW_VERSION < 103
+extern "C" s32 func_00017CA0(void);
+extern "C" s32 func_000171A8(s32 arg0, struct Obj_171A8 *arg1, s32 arg2_raw) {
+    u8 arg2 = (u8) arg2_raw;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    switch (arg1->w4) {
+    case 0:
+    case 3:
+    default:
+        return 0x80070057;
+    case 1:
+        if (func_00017CA0() != 0 || arg2 != 0) {
+            return 0x80004004;
+        }
+        return func_0001727C(arg0, (s32 *) arg1, 0);
+    case 2:
+        if (func_00017CA0() != 0 || arg2 != 0) {
+            return 0x80004004;
+        }
+        return ((s32 (*)(Obj_171A8 *)) arg1->vt[6])(arg1);
+    }
+}
+#else
 extern "C" s32 func_000171A8(s32 db, struct Obj_171A8 *item, s32 force_raw) {
     u8 force = (u8) force_raw;
     if (item == 0) {
@@ -586,6 +633,7 @@ extern "C" s32 func_000171A8(s32 db, struct Obj_171A8 *item, s32 force_raw) {
     }
     return ret;
 }
+#endif
 
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
     if (arg2 == 0 && func_00017058(arg0, (MusicPluginVt **)arg1) != 0) return 0x80004005;
@@ -605,7 +653,7 @@ struct Node1744C {
 };
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct Iter1744C {
     Node1744C *p;
     Iter1744C() : p(0) {}
@@ -617,16 +665,12 @@ struct Iter1744C {
     Iter1744C &operator++() { p = p->next; return *this; }
     Iter1744C operator--(int) { Iter1744C tmp(*this); p = p->prev; return tmp; }
 };
-#endif
-
-#if FW_VERSION == 103
 struct List1744C {
     Node1744C *head;
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     Iter1744C Find(s32 key);
 };
-
 /* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
 struct SurfCacheEntry {
 #if FW_VERSION == 100
@@ -637,112 +681,21 @@ struct SurfCacheEntry {
     s32 size[2];                                /* bytes, or an error */
     paf::SurfaceRCPtr<paf::Surface> surface[2];
 };
-
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
-#if FW_VERSION == 100
+#if FW_VERSION < 103
     u8 mapC[0x828];
-    s32 w834;
-    s32 w838;
 #else
     u8 mapC[0x830];
-    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
 #endif
+    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     s32 Evict(s32 limit, u8 flag);
     s32 Erase(Iter1744C *it);
 };
-#endif
 
-#if FW_VERSION == 150
-struct Iter1744C {
-    Node1744C *p;
-    Iter1744C() : p(0) {}
-    Iter1744C(Node1744C *x) : p(x) {}
-    ~Iter1744C() {}
-    bool operator==(const Iter1744C &o) const { return p == o.p; }
-    bool operator!=(const Iter1744C &o) const { return p != o.p; }
-    s32 &operator*() { return p->val; }
-    Iter1744C &operator++() { p = p->next; return *this; }
-    Iter1744C operator--(int) { Iter1744C tmp(*this); p = p->prev; return tmp; }
-};
-
-struct List1744C {
-    Node1744C *head;
-    Iter1744C begin() { return Iter1744C(head->next); }
-    Iter1744C end() { return Iter1744C(head); }
-    Iter1744C Find(s32 key);
-};
-
-/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
-struct SurfCacheEntry {
-#if FW_VERSION == 100
-    u8 unk0[0x1C];
-#else
-    u8 unk0[0xC];
-#endif
-    s32 size[2];                                /* bytes, or an error */
-    paf::SurfaceRCPtr<paf::Surface> surface[2];
-};
-
-struct S_174E0 {
-    Node1744C *head;
-    u8 pad4[0x8];
-#if FW_VERSION == 100
-    u8 mapC[0x828];
-    s32 w834;
-    s32 w838;
-#else
-    u8 mapC[0x830];
-    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
-#endif
-    Iter1744C begin() { return Iter1744C(head->next); }
-    Iter1744C end() { return Iter1744C(head); }
-    s32 Evict(s32 limit, u8 flag);
-    s32 Erase(Iter1744C *it);
-};
-#endif
-
-#if FW_VERSION == 152
-struct List1744C {
-    Node1744C *head;
-    Iter1744C begin() { return Iter1744C(head->next); }
-    Iter1744C end() { return Iter1744C(head); }
-    Iter1744C Find(s32 key);
-};
-
-/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
-struct SurfCacheEntry {
-#if FW_VERSION == 100
-    u8 unk0[0x1C];
-#else
-    u8 unk0[0xC];
-#endif
-    s32 size[2];                                /* bytes, or an error */
-    paf::SurfaceRCPtr<paf::Surface> surface[2];
-};
-
-struct S_174E0 {
-    Node1744C *head;
-    u8 pad4[0x8];
-#if FW_VERSION == 100
-    u8 mapC[0x828];
-    s32 w834;
-    s32 w838;
-#else
-    u8 mapC[0x830];
-    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
-#endif
-    Iter1744C begin() { return Iter1744C(head->next); }
-    Iter1744C end() { return Iter1744C(head); }
-    s32 Evict(s32 limit, u8 flag);
-    s32 Erase(Iter1744C *it);
-};
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 S_174E0::Evict(s32 limit, u8 flag) {
     s32 total = 0;
     Iter1744C it = this->begin();
@@ -767,13 +720,7 @@ s32 S_174E0::Evict(s32 limit, u8 flag) {
     }
     return total;
 }
-#endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_000172D0(u8 *arg0, s32 arg1);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Iter1744C List1744C::Find(s32 key) {
     if (func_000172D0((u8 *) this, key) == 0) {
         return Iter1744C(0);
@@ -789,9 +736,19 @@ Iter1744C List1744C::Find(s32 key) {
     }
     return Iter1744C(0);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 103
+s32 S_174E0::Erase(Iter1744C *it) {
+    if (*it == Iter1744C()) {
+        return 0x80070057;
+    }
+    this->used[0] -= ((SurfCacheEntry *) func_000183F0(this->mapC, &(*(*it))))->size[0];
+    this->used[1] -= ((SurfCacheEntry *) func_000183F0(this->mapC, &(*(*it))))->size[1];
+    func_000186D8((s32) this->mapC, (s32) &(*(*it)));
+    func_00018574((MusicList *) this, *(MusicListIter *) it);
+    return 0;
+}
+#else
 /* drops an item and its texts from the cache */
 s32 S_174E0::Erase(Iter1744C *it) {
     if (*it == Iter1744C()) {
@@ -812,4 +769,5 @@ s32 S_174E0::Erase(Iter1744C *it) {
     func_00018574((MusicList *) this, *(MusicListIter *) it);
     return 0;
 }
+#endif
 #endif

@@ -623,7 +623,7 @@ extern "C" s32 func_0001C3A4(MusicPlayerObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_0001C410(MusicPlayerObj *arg0) {
     s32 var_v1;
 
@@ -635,7 +635,8 @@ s32 func_0001C410(MusicPlayerObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
 s32 func_0001CCDC(MusicVer201 *arg0) {
     s32 var_a2;
 
@@ -648,6 +649,7 @@ s32 func_0001CCDC(MusicVer201 *arg0) {
     }
     return var_a2;
 }
+#endif
 
 s32 func_0001C44C(MusicPlayerObj *arg0) {
     s32 var_v1;
@@ -762,6 +764,42 @@ extern "C" s32 func_0001C518(MusicPlayerObj *, s32, s32 *, u8, s32, u8, u8);
 extern "C" s32 func_0001CCB0(MusicPlayerObj *, s32 *, s32 *);
 #endif
 
+#if FW_VERSION < 103
+extern "C" s32 func_0001CD80(MusicPlayerObj *, s32 *);
+
+/* play the next and the previous group */
+extern "C" s32 func_0001C6A4(MusicPlayerObj *arg0) {
+    void *sp;
+    s32 temp_s0;
+
+    sp = (void *)func_0001C370(arg0);
+    func_0001CCB0(arg0, (s32 *) &sp);
+    if (sp == 0) {
+        sp = (void *)arg0->unk08;
+    }
+    temp_s0 = func_0001BE08(arg0, (s32)sp, 0, 1, 0, 1);
+    if (D_00061FD0 != 0) {
+        ((void (*)(s32))D_00061FD0)(0);
+    }
+    return temp_s0;
+}
+
+extern "C" s32 func_0001C72C(MusicPlayerObj *arg0) {
+    void *sp;
+    s32 temp_s0;
+
+    sp = (void *)func_0001C370(arg0);
+    func_0001CD80(arg0, (s32 *) &sp);
+    if (sp == 0) {
+        sp = (void *)arg0->unk08;
+    }
+    temp_s0 = func_0001BE08(arg0, (s32)sp, 0, 1, 0, 1);
+    if (D_00061FD0 != 0) {
+        ((void (*)(s32))D_00061FD0)(1);
+    }
+    return temp_s0;
+}
+#else
 /* play the next group; 0x80040A07 at the last one unless the list repeats */
 extern "C" s32 func_0001CF84(MusicPlayerObj *arg0) {
     s32 group = func_0001C370(arg0);
@@ -820,10 +858,25 @@ extern "C" s32 func_0001D054(MusicPlayerObj *arg0) {
     return func_0001C518(arg0, group, 0, 1, 0, 1, 0);
 #endif
 }
+#endif
 
 s32 func_0001C7B4(MusicPlayerObj *arg0) {
     return arg0->unk10 & ~8;
 }
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CF08);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CF20);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CF38);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CF3C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CF48);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0001BA00", D_0005CFA0);
+#endif
 
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
@@ -881,7 +934,7 @@ extern "C" s32 func_0001D230(MusicPlayerObj *player, s32 index) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 extern "C" s32 func_0001C8B8(MusicPlayerObj *arg0, s32 arg1) {
     s32 c = arg1 & 0xFF;
     if (func_0001C8A8(arg0) != c) {

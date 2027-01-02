@@ -6253,19 +6253,16 @@ void func_0001AE04(VecHeader *arg0, void *arg1);
 s32 func_0001AE14(s32);
 void func_0001B4A4(MusicMainObj *arg0, s32 arg1);
 void func_0001B518(MusicMainObj *arg0, s32 arg1);
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_0001B800(Class_0005CFA0 *path);
 char *func_0001B850(Class_0005CFA0 *path);
-#elif FW_VERSION == 100
-s32 func_0001B800(void);
-s32 func_0001B850(char *arg0);
 #else
 s32 func_0001B800(void);
 s32 func_0001B850(void);
 #endif
 s8 *func_0001B8B0(s32 arg0, s32 arg1);
 s32 func_0001B920(s32 arg0);
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_0001B9C4(Class_0005CFA0 *path);
 #else
 s32 func_0001B9C4(void);

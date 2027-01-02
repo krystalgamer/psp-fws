@@ -664,19 +664,8 @@ Class_0005F860::~Class_0005F860() {
 }
 #endif
 
-#if FW_VERSION == 100
-/* the implicit copy constructor of Class_0005F880 (func_0003FA6C) is emitted here */
-extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
-    if (arg0->unk4) {
-        delete (Class_0005D078 *) arg0->unk4;
-        arg0->unk4 = 0;
-    }
-    arg0->unk4 = (s32) new Class_0005F880(*(const Class_0005F880 *) arg1->unk4);
-    return arg0;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION < 150
+/* the implicit copy constructor of Class_0005F880 (func_0003FA6C) is emitted here at 1.00 */
 extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
     if (arg0->unk4) {
         delete (Class_0005D078 *) arg0->unk4;
@@ -698,6 +687,7 @@ s32 func_0003F6A0(MusicMainObj *arg0) {
     return var_v1;
 }
 
+#if FW_VERSION == 103
 /* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_0005F758 */
 extern "C" const u32 D_0005F758_vtbl_hdr[3] = { 0, 0, 0 };
 
@@ -716,6 +706,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F800);
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F838);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F848);
+#endif
 
 extern "C" s32 func_0003F6D4(s32 arg0) {
     s32 r = -1;

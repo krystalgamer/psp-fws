@@ -110,7 +110,7 @@ extern "C" void func_000131D0(LH12FA0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_0001322C(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;

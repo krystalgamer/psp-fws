@@ -1372,15 +1372,8 @@ s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" const u16 *func_00018954(void *conv, s32 text, s32 max);
-extern "C" void func_000130D8(void *, const void *);
-#if FW_VERSION < 150
-extern const char D_0005FB60[];
-#else
-extern const u16 D_0005CD2C[];
-#endif
-
+#if FW_VERSION < 201
+extern "C" s32 func_000130D8(void *, const void *);
 struct StrAlloc15A64 {
     StrAlloc15A64() {}
     ~StrAlloc15A64() {}
@@ -1392,6 +1385,14 @@ struct WStr15A64 {
     WStr15A64(const u16 *s, const StrAlloc15A64 &a = StrAlloc15A64()) { b.buf = &PRX_ZERO; len = 0; func_000012F0(this, s); }
     WStr15A64(const WStr15A64 &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
 };
+
+#if FW_VERSION >= 103
+extern "C" const u16 *func_00018954(void *conv, s32 text, s32 max);
+#if FW_VERSION < 150
+extern const char D_0005FB60[];
+#else
+extern const u16 D_0005CD2C[];
+#endif
 
 extern "C" WStr15A64 func_00015A64(MusicDatabase *db, s32 item, s32 kind, s32 max) {
     const u16 *text = func_00018954(&db->text, func_00015A00((s32) db, item, 2, kind, 0), max);
@@ -1406,6 +1407,7 @@ extern "C" WStr15A64 func_00015A64(MusicDatabase *db, s32 item, s32 kind, s32 ma
     delete[] (u16 *) text;
     return s;
 }
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -1536,6 +1538,24 @@ extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
 s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00017F9C(arg0, arg1 + 0x24, func_00015A00(arg1, arg2, 2, arg3, 0), arg4);
     return arg0;
+}
+
+/* the texts of an item, read into the cache when they are not there */
+struct ItemTexts15ACC {
+    s32 unk0;
+    WStr15A64 text4;
+    s32 unkC;
+    WStr15A64 text10;
+};
+
+extern "C" WStr15A64 func_00015ACC(MusicDatabase *db, s32 item) {
+    func_00016CEC((s32) db, item);
+    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text4;
+}
+
+extern "C" WStr15A64 func_00015B3C(MusicDatabase *db, s32 item) {
+    func_00016CEC((s32) db, item);
+    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text10;
 }
 #endif
 
