@@ -7,10 +7,8 @@
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
-
 
 template <> paf::SurfaceRCPtr<Rc_000202B8> &paf::SurfaceRCPtr<Rc_000202B8>::operator=(Rc_000202B8 *p);
 
@@ -59,9 +57,7 @@ struct Stream18BB0 {
     StreamBuf bufs[2];
 };
 extern "C" Stream18BB0 D_0004D4C0[2];
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00015A40(s32 idx, s32 *out) {
     s32 found = 0;
     Stream18BB0 *e = &D_0004D4C0[idx];
@@ -72,7 +68,7 @@ extern "C" s32 func_00015A40(s32 idx, s32 *out) {
     return found;
 }
 
-extern "C" s32 func_00015A80(void) {
+extern "C" s32 func_0001390C(void) {
     for (s32 i = 0; i < 2; i++) {
         sce_paf_private_memset(&D_0004D4C0[i], 0, sizeof(Stream18BB0));
         D_0004D4C0[i].unk4 = 0;
@@ -732,16 +728,16 @@ struct Page13FB0 {
     u8 pad8[0xC];
     paf::PhWidget *root;
 };
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" Pair_13FB0 D_0004CDB4[7];
 extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
-#else
-extern "C" Pair_13FB0 D_00049620[7];
-#endif
 #endif
 
 #if FW_VERSION < 150
+extern "C" Pair_13FB0 D_00049620[7];
+
 extern "C" void func_00013FB0(Page13FB0 *o) {
     if (o->root == 0 || o->view == 0) {
         return;
@@ -953,7 +949,7 @@ after_7e598:
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void Self19134::Method_19134() {
     func_000002A4();
     func_00000AD0();
@@ -985,79 +981,17 @@ after_7e598:
     vsh::ShowButtonNavigation_Back(true);
     paf::PhAppear::ShadowRender()->SetStyle(6, 9);
 }
+#endif
 
+#if FW_VERSION == 103
 extern "C" const u32 D_0004A4DC_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 150
-void Self19134::Method_19134() {
-    func_000002A4();
-    func_00000AD0();
-    Unk_D_000663F8 *g = D_000663F8;
-    if (g != 0 && g->w24 != 0) {
-        g->w24->HideFade(0.0f, true, 0);
-    }
-    if (D_0007E598 == 0) {
-        goto after_7e598;
-    }
-    func_0001CE70((s32) D_0007E598);
-after_7e598:
-    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
-    if (v != 0) {
-        void **iface = (void **) v->GetInterface(1);
-        if (iface != 0) {
-            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
-        }
-    }
-    if (this->view != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
-        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
-        sceVshCommonGui_D4353F96(&tex, w, 0);
-    }
-    {
-        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
-        ((Str_00006A14 *)&tmp)->~Str_00006A14();
-    }
-    vsh::ShowButtonNavigation_Back(true);
-    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
-}
-
 extern "C" const u32 D_0004B344_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 152
-void Self19134::Method_19134() {
-    func_000002A4();
-    func_00000AD0();
-    Unk_D_000663F8 *g = D_000663F8;
-    if (g != 0 && g->w24 != 0) {
-        g->w24->HideFade(0.0f, true, 0);
-    }
-    if (D_0007E598 == 0) {
-        goto after_7e598;
-    }
-    func_0001CE70((s32) D_0007E598);
-after_7e598:
-    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
-    if (v != 0) {
-        void **iface = (void **) v->GetInterface(1);
-        if (iface != 0) {
-            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
-        }
-    }
-    if (this->view != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
-        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
-        sceVshCommonGui_D4353F96(&tex, w, 0);
-    }
-    {
-        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
-        ((Str_00006A14 *)&tmp)->~Str_00006A14();
-    }
-    vsh::ShowButtonNavigation_Back(true);
-    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
-}
-
 extern "C" const u32 D_0004B114_pad[3] = { 0, 0, 0 };
 #endif
 

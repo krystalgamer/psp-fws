@@ -19,9 +19,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041588);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041598);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041668);
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000A424(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -34,19 +32,13 @@ s32 func_0000A424(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION < 201
 inline RcPtr_paf::RcPtr_paf() {
     func_00004D64((s32)this, 0);
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_00041670[];
-#endif
 
-#if FW_VERSION < 201
 Class_00041910::Class_00041910(s32 arg1)
     : Class_00042AE0(arg1, (s32)D_00041670, 0, 0),
       f20(0), f24(0), f28(0), f50(0),
@@ -57,19 +49,15 @@ Class_00041910::Class_00041910(s32 arg1)
         func_00004FD4((s32)&mC4[i], 0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00041910::~Class_00041910() {
     D_00045A74 = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041670);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct WidA934 : paf::PhWidget {
     const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
 };
@@ -102,88 +90,6 @@ extern "C" void func_0000B050(void *, s32, ObjB050 *);
 extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
 
 extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
-
-
-
-#define FIND_TYPE_A934(field, name, typefn) do { \
-    const char *_nm = name; \
-    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
-                   this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
-                  ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
-} while (0)
-#endif
-
-#if FW_VERSION == 150
-struct WidA934 : paf::PhWidget {
-    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
-};
-
-struct ObjA934 {
-    u8 pad0[0x14];
-    WidA934 *m14;
-    u8 pad18[8];
-    s32 m20;
-    WidA934 *m24;
-    WidA934 *m28;
-    u8 pad2C[4];
-    vec4 pos30;
-    vec4 pos40;
-    WidA934 *m50;
-    u8 pad54[0xC];
-    vec4 pos60;
-    s32 m70;
-    void Method_A934();
-};
-
-struct ObjB26C;
-
-struct ObjBA7C;
-
-struct ObjB050;
-
-extern "C" void func_0000B050(void *, s32, ObjB050 *);
-
-extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
-
-extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
-
-
-
-#define FIND_TYPE_A934(field, name, typefn) do { \
-    const char *_nm = name; \
-    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
-                   this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
-                  ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
-} while (0)
-
-void ObjA934::Method_A934() {
-    this->m20 = D_00045A78;
-    FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
-    FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
-    FIND_TYPE_A934(m50, "ModeInfoIcon", paf::PhPlane::WidgetType);
-    this->m70 = 0;
-    if (__builtin_expect(this->m28 != 0, 0)) {
-        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)this);
-        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        *(bool *)&this->m28->unk1FE = false;
-        *(bool *)&this->m28->unk1FF = false;
-        this->m28->UpdateCameras();
-    }
-    if (__builtin_expect(this->m24 != 0, 0)) {
-        this->pos30 = this->m24->getPos320();
-        *(bool *)&this->m24->unk1FE = false;
-        *(bool *)&this->m24->unk1FF = false;
-        this->m24->UpdateCameras();
-    }
-    if (__builtin_expect(this->m50 != 0, 0)) {
-        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        *(bool *)&this->m50->unk1FE = false;
-        *(bool *)&this->m50->unk1FF = false;
-        this->m50->UpdateCameras();
-    }
-    func_0000B26C((ObjB26C *)this, this->m14);
-    func_0000BA7C((ObjBA7C *)this, this->m14);
-}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 152
@@ -212,16 +118,16 @@ struct ObjB050;
 extern "C" void func_0000B050(void *, s32, ObjB050 *);
 extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
 extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
+#endif
 
+#if FW_VERSION < 201
 #define FIND_TYPE_A934(field, name, typefn) do { \
     const char *_nm = name; \
     this->field = (this->m14->FindChild(_nm, 0) != 0 && \
                    this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
                   ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
 } while (0)
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
 void ObjA934::Method_A934() {
     this->m20 = D_00045A78;
     FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
@@ -250,14 +156,13 @@ void ObjA934::Method_A934() {
     func_0000B26C((ObjB26C *)this, this->m14);
     func_0000BA7C((ObjBA7C *)this, this->m14);
 }
-#endif
 
-#if FW_VERSION == 103
 struct VAllocAC14 {
     ~VAllocAC14() {}
 };
+#endif
 
-
+#if FW_VERSION == 103
 struct WStrAC14 {
     VWStr str;
     s32 cap;
@@ -268,12 +173,10 @@ struct WStrAC14 {
     }
 };
 
-
 struct RcObjAC14 {
     virtual ~RcObjAC14();
     s32 refCount;
 };
-
 
 struct TexPtrAC14 {
     RcObjAC14 *ptr;
@@ -291,7 +194,6 @@ struct TexPtrAC14 {
     }
 };
 
-
 struct WidAC14;
 struct WidVtAC14 {
     void *fn00[42];
@@ -307,7 +209,6 @@ struct WidAC14 : public WidA934 {
         (*(WidVtAC14 **) this)->setText(this, s, a);
     }
 };
-
 
 struct ObjAC14 {
     u8 pad0[4];
@@ -410,42 +311,7 @@ void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
 }
 #endif
 
-#if FW_VERSION == 100
-void ObjA934::Method_A934() {
-    this->m20 = D_00045A78;
-    FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
-    FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
-    FIND_TYPE_A934(m50, "ModeInfoIcon", paf::PhPlane::WidgetType);
-    this->m70 = 0;
-    if (__builtin_expect(this->m28 != 0, 0)) {
-        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)this);
-        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        *(bool *)&this->m28->unk1FE = false;
-        *(bool *)&this->m28->unk1FF = false;
-        this->m28->UpdateCameras();
-    }
-    if (__builtin_expect(this->m24 != 0, 0)) {
-        this->pos30 = this->m24->getPos320();
-        *(bool *)&this->m24->unk1FE = false;
-        *(bool *)&this->m24->unk1FF = false;
-        this->m24->UpdateCameras();
-    }
-    if (__builtin_expect(this->m50 != 0, 0)) {
-        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        *(bool *)&this->m50->unk1FE = false;
-        *(bool *)&this->m50->unk1FF = false;
-        this->m50->UpdateCameras();
-    }
-    func_0000B26C((ObjB26C *)this, this->m14);
-    func_0000BA7C((ObjBA7C *)this, this->m14);
-}
-#endif
-
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-struct VAllocAC14 {
-    ~VAllocAC14() {}
-};
-
 struct WStrAC14 {
     VWStr str;
     s32 cap;
@@ -615,9 +481,6 @@ void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
 }
 #endif
 
-#if FW_VERSION == 100
-#endif
-
 #if FW_VERSION < 201
 extern "C" void func_0000AF6C(PageCtl *a) {
     paf::PhWidget *o = (paf::PhWidget *)a->unk24;
@@ -741,9 +604,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_000417F4);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041800);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_0004180C);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0000B78C(struct PlayMarks *);
 struct O_B160 {
     u8 pad0[0x14];
@@ -788,15 +649,19 @@ void func_0000B240(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct ObjB26C;
+#endif
 
+#if FW_VERSION < 201
 struct RcB26C {
     virtual void v0();
     virtual void v4();
     s32 ref;
 };
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct ObjB26C {
     s32 w0;
     paf::View *view;
@@ -819,8 +684,6 @@ extern "C" const char D_00041800[];
 extern "C" const char D_0004180C[];
 
 extern "C" const char *D_000417BC[14];
-
-
 
 struct NamesB26C { const char *n[14]; };
 
@@ -852,144 +715,6 @@ void ObjB26C::Method_B26C(WidA934 *parent) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 150
-struct ObjB26C;
-
-struct RcB26C {
-    virtual void v0();
-    virtual void v4();
-    s32 ref;
-};
-
-struct ObjB26C {
-    s32 w0;
-    paf::View *view;
-    u8 pad8[0x74 - 8];
-    WidA934 *m74;
-    u8 pad78[0x8C - 0x78];
-    RcB26C *texA[14];
-    RcB26C *texB[14];
-    u8 padFC[4];
-    vec4 pos100;
-    void Method_B26C(WidA934 *parent);
-};
-
-extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
-
-extern "C" const char D_000417F4[];
-
-extern "C" const char D_00041800[];
-
-extern "C" const char D_0004180C[];
-
-extern "C" const char *D_000417BC[14];
-
-
-
-struct NamesB26C { const char *n[14]; };
-
-void ObjB26C::Method_B26C(WidA934 *parent) {
-    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
-    if (w == 0) return;
-    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
-                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
-                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
-    this->m74 = btn;
-    if (__builtin_expect(btn != 0, 0)) {
-        btn->flags &= 0xFFFF000F;
-        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    }
-    func_0000B744((s32)this);
-    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
-    NamesB26C names = *(const NamesB26C *)D_000417BC;
-    if (this->view == 0) return;
-    for (int i = 0; i < 14; i++) {
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
-            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
-        }
-        char buf[32];
-        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
-            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-struct RcB26C {
-    virtual void v0();
-    virtual void v4();
-    s32 ref;
-};
-
-struct ObjB26C {
-    s32 w0;
-    paf::View *view;
-    u8 pad8[0x74 - 8];
-    WidA934 *m74;
-    u8 pad78[0x8C - 0x78];
-    RcB26C *texA[14];
-    RcB26C *texB[14];
-    u8 padFC[4];
-    vec4 pos100;
-    void Method_B26C(WidA934 *parent);
-};
-
-extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
-
-extern "C" const char D_000417F4[];
-
-extern "C" const char D_00041800[];
-
-extern "C" const char D_0004180C[];
-
-extern "C" const char *D_000417BC[14];
-
-
-
-struct NamesB26C { const char *n[14]; };
-
-void ObjB26C::Method_B26C(WidA934 *parent) {
-    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
-    if (w == 0) return;
-    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
-                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
-                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
-    this->m74 = btn;
-    if (__builtin_expect(btn != 0, 0)) {
-        btn->flags &= 0xFFFF000F;
-        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    }
-    func_0000B744((s32)this);
-    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
-    NamesB26C names = *(const NamesB26C *)D_000417BC;
-    if (this->view == 0) return;
-    for (int i = 0; i < 14; i++) {
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
-            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
-        }
-        char buf[32];
-        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
-            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 100
-struct RcB26C {
-    virtual void v0();
-    virtual void v4();
-    s32 ref;
-};
 #endif
 
 #if FW_VERSION < 201
@@ -1070,9 +795,7 @@ void func_0000B54C(s32 arg0, VideoStateObj *arg1) {
 }
 
 extern "C++" { vec4 operator+(vec4 const &, vec4 const &); }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0000B58C(VideoStateObj *obj, s32 k) {
     float f = 0.0f;
     int idx;

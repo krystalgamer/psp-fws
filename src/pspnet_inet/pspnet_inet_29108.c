@@ -9,8 +9,8 @@
 #if FW_VERSION < 150
 #include "pspnet_inet_pppoe.h"
 
-s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
-    struct pppoe_softc *sc = (struct pppoe_softc *)ifp;
+s32 pppoe_ioctl(struct ifnet *ifp, u32 cmd, void *data) {
+    struct pppoe_softc *sc = (struct pppoe_softc *)ifp; /* CAST-EXCEPTION: NetBSD 1.6 if_pppoe.c */
 
     switch (cmd) {
     case 0x80146971:
@@ -59,7 +59,7 @@ s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
     return 0;
 }
 
-void func_00029280(void *arg) {
+void pppoe_timeout(void *arg) {
     struct pppoe_softc *sc = arg;
     s32 x;
 
@@ -70,7 +70,7 @@ void func_00029280(void *arg) {
         if (func_0002BE00(sc) != 0) {
             sc->sc_padi_retried--;
         }
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         _sce_pspnet_splunlock(x);
         break;
     case 2:
@@ -81,14 +81,14 @@ void func_00029280(void *arg) {
             sc->sc_state = 1;
             sc->sc_padr_retried = 0;
             func_0002BE00(sc);
-            _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+            _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
             _sce_pspnet_splunlock(x);
             return;
         }
         if (func_00029460(sc) != 0) {
             sc->sc_padr_retried--;
         }
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         _sce_pspnet_splunlock(x);
         break;
     case 4:
@@ -207,13 +207,13 @@ s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest) {
     return outgoing_if->if_output(outgoing_if, m0, &dst, NULL);
 }
 
-void func_0002B350(struct ifnet *ifp) {
-    struct pppoe_softc *sc = (struct pppoe_softc *)ifp;
+void pppoe_start(struct ifnet *ifp) {
+    struct pppoe_softc *sc = (void *)ifp;
     struct mbuf *m;
     u8 *p;
     u32 len;
 
-    if (func_00029330(ifp))
+    if (sppp_isempty(ifp))
         return;
 
     if (sc->sc_state < 3) {
@@ -311,13 +311,13 @@ s32 func_0002B640(const char *ethname) {
     ifp->if_type = 0x17;
     ifp->if_hdrlen = 0x14;
     sc->sc_sppp.pp_flags |= 0x21;
-    ifp->if_ioctl = func_00029108;
+    ifp->if_ioctl = pppoe_ioctl;
     ifp->if_snd.ifq_maxlen = 0x32;
     func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
     _sce_pspnet_callout_init(sc->sc_timeout);
-    ifp->if_start = func_0002B350;
+    ifp->if_start = pppoe_start;
     sc->sc_sppp.pp_tls = func_0002BD24;
-    sc->sc_sppp.pp_tlf = func_0002BDB4;
+    sc->sc_sppp.pp_tlf = pppoe_tlf;
     sc->sc_sppp.pp_framebytes = 6;
     _sce_pspnet_if_attach(ifp);
     func_000276A4(ifp);
@@ -507,7 +507,7 @@ breakbreak:
         sc->unk504 = pppoe_max_step(sc->unk504, 3);
         sc->sc_padr_retried = 0;
         func_00029460(sc);
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         break;
     case 0x65: /* PADS */
         if (sc == NULL) {
@@ -562,18 +562,19 @@ void func_0002BD24(struct pppoe_softc *sc){
         psc->unk504 = n;
         psc->sc_padr_retried = 0;
         err = func_0002BE00(psc);
-        _sce_pspnet_callout_reset(psc->sc_timeout, 500, func_00029280, psc);
+        _sce_pspnet_callout_reset(psc->sc_timeout, 500, pppoe_timeout, psc);
         _sce_pspnet_splunlock(x);
     }
 }
 
-void func_0002BDB4(InetObj *arg0) {
-    if (arg0->unk4BC < 3) {
+void pppoe_tlf(struct sppp *sp) {
+    struct pppoe_softc *sc = (void *)sp;
 
-    } else {
-        arg0->unk4BC = 4;
-        _sce_pspnet_callout_reset(((u8 *)arg0) + 0x4D8, 2, &func_00029280, arg0);
+    if (sc->sc_state < 3) {
+        return;
     }
+    sc->sc_state = 4;
+    _sce_pspnet_callout_reset(sc->sc_timeout, 2, pppoe_timeout, sc);
 }
 
 s32 func_0002BE00(struct pppoe_softc *sc) {

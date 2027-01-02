@@ -725,7 +725,7 @@ s32 func_000861E4(struct PafWidgetLayout *arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = (s32) arg0->appear;
     if (temp_v0 != 0) {
-        var_v1 = func_0009B04C(temp_v0, arg1);
+        var_v1 = func_0009B04C((struct PhAppearXmItem_XM *) temp_v0, arg1);
     }
     return var_v1;
 }

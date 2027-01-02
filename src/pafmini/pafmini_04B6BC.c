@@ -277,7 +277,7 @@ struct Txt_62BC4 : Obj_62BC4 { void Method(u32 arg1, u32 arg2, s32 arg3); };
 void Txt_62BC4::Method(u32 arg1, u32 arg2, s32 arg3) {
     D_0010FA54 = 0;
     if (this->b142 != 0) {
-        func_000494B8((PhText100_494B8 *)this, 0);
+        func_000494B8(this, 0);
     } else {
         s32 i = this->f144;
         while (i-- > 0) {

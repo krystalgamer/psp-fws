@@ -8,8 +8,8 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-void func_0004DA94(s32 arg0) {
-    func_0004D018(arg0 + 0x14);
+const VStr *Class_00060968::GetPath() {
+    return (const VStr *) func_0004D018((s32) &m14);
 }
 #endif
 
@@ -54,16 +54,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060938);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060948);
 
-struct Obj4DAB0 {
-    u8 pad0[0x14];
-    u8 f14[0x40A0];
-    u8 f40B4[0x34];
-    u8 f40E8[0x48];
-    u8 f4130[0x5C];
-    s32 f418C;
-};
 extern "C" {
-s32 func_0004E628(char *, s32);
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
@@ -71,198 +62,162 @@ s32 func_0004C38C(void *, s32, s32 *);
 typedef u32 (*fn_u32_s32_4dab0)(s32);
 typedef s32 (*fn_s32_s32_4dab0)(s32);
 
-extern "C" s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *err) {
+s32 Class_00060968::GetDuration(u32 *ms, s32 *err) {
     float sec;
-    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
+    if (!func_0004CFF8(&m14)) {
         *err = 0x1005;
         return 0;
     }
-    if (obj->f418C < 0) {
-        if (!func_0004E628((char *)obj, (s32)err)) {
+    if (audioEnd < 0) {
+        if (!FindAudioEnd(err)) {
             return 0;
         }
     }
-    if (!func_0004BD18((s32)obj->f40B4, obj->f418C, (s32)err)) {
+    if (!func_0004BD18((s32) &m40B4, audioEnd, (s32)err)) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(obj->f40E8, obj->f418C, err)) {
-        if (((((u8 *)func_0004C950((s32)obj->f40E8))[7] >> 1) & 1) &&
-            (((u8 *)func_0004C950((s32)obj->f40E8))[7] & 1)) {
-            u8 *p = (u8 *)func_0004C950((s32)obj->f40E8);
+    if (func_0004C958(&m40E8, audioEnd, err)) {
+        if (((((u8 *)func_0004C950((s32) &m40E8))[7] >> 1) & 1) &&
+            (((u8 *)func_0004C950((s32) &m40E8))[7] & 1)) {
+            u8 *p = (u8 *)func_0004C950((s32) &m40E8);
             u32 frames = ((u32)p[8] << 24) | ((u32)p[9] << 16) | ((u32)p[10] << 8) | p[11];
             float f = (float)frames;
-            float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)obj->f40B4));
-            sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)obj->f40B4));
-            *out = (u32)(sec * 1000.0f);
+            float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32) &m40B4));
+            sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32) &m40B4));
+            *ms = (u32)(sec * 1000.0f);
             *err = 0x1000;
             return 1;
         }
     }
-    if (func_0004C38C(obj->f4130, obj->f418C, err)) {
-        u32 frames = ((fn_u32_s32_4dab0)func_00041DC4)(func_0004C384((s32)obj->f4130));
+    if (func_0004C38C(&m4130, audioEnd, err)) {
+        u32 frames = ((fn_u32_s32_4dab0)func_00041DC4)(func_0004C384((s32) &m4130));
         float f = (float)frames;
-        float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32)obj->f40B4));
-        sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32)obj->f40B4));
-        *out = (u32)(sec * 1000.0f);
+        float s = (float)(u16)func_0004178C(*(u32 *)func_0004BD10((s32) &m40B4));
+        sec = (f * s) / (float)((fn_s32_s32_4dab0)func_00041B00)(func_0004BD10((s32) &m40B4));
+        *ms = (u32)(sec * 1000.0f);
         *err = 0x1000;
         return 1;
     }
-    s32 rem = obj->f418C - *(s32 *)func_0004BD08((s32)obj->f40B4);
+    s32 rem = audioEnd - *(s32 *)func_0004BD08((s32) &m40B4);
     float bits = (float)rem * 8.0f;
-    sec = bits / (float)((fn_u32_s32_4dab0)func_00041AE4)(func_0004BD10((s32)obj->f40B4));
-    *out = (u32)(sec * 1000.0f);
+    sec = bits / (float)((fn_u32_s32_4dab0)func_00041AE4)(func_0004BD10((s32) &m40B4));
+    *ms = (u32)(sec * 1000.0f);
     *err = 0x1000;
     return 1;
 }
 
 extern const s32 kVtblHdr_6095C[3] = { 0, 0, 0 };
 
-extern "C" s32 func_0004E628(char *, s32);
 extern "C" s32 func_0004BD18(s32, s32, s32);
-struct Obj_4DD94 {
-    u8 pad0[0x14];
-    u8 f14[0x40A0];
-    u8 f40B4[0xD8];
-    s32 f418C;
-    s32 Method_4DE70(u16 *out, s32 *err);
-};
 
-extern "C" s32 func_0004DD94(struct Obj_4DD94 *obj, u16 *out, s32 *err) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f14)) {
+s32 Class_00060968::GetSampleRate(u16 *rate, s32 *err) {
+    if (!func_0004CFF8(&m14)) {
         *err = 0x1005;
         return 0;
     }
-    if (obj->f418C < 0) {
-        if (!func_0004E628((char *)obj, (s32)err)) return 0;
+    if (audioEnd < 0) {
+        if (!FindAudioEnd(err)) return 0;
     }
-    if (!func_0004BD18((s32)obj->f40B4, obj->f418C, (s32)err)) {
+    if (!func_0004BD18((s32) &m40B4, audioEnd, (s32)err)) {
         if (*err == 0x1008) *err = 0x1006;
         return 0;
     }
-    *out = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(obj->f40B4));
+    *rate = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(&m40B4));
     *err = 0x1000;
     return 1;
 }
 
-s32 Obj_4DD94::Method_4DE70(u16 *out, s32 *err) {
-    if (func_0004CFF8((MusicIoBuf4000 *)f14) == 0) {
+s32 Class_00060968::GetFrameSamples(u16 *samples, s32 *err) {
+    if (func_0004CFF8(&m14) == 0) {
         *err = 0x1005;
         return 0;
     }
-    if (f418C < 0) {
-        if (func_0004E628((char *) this, (s32) err) == 0) {
+    if (audioEnd < 0) {
+        if (FindAudioEnd(err) == 0) {
             return 0;
         }
     }
-    if (func_0004BD18((s32) f40B4, f418C, (s32) err) == 0) {
+    if (func_0004BD18((s32) &m40B4, audioEnd, (s32) err) == 0) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    *out = func_0004178C(*(u32 *) func_0004BD10((s32) f40B4));
+    *samples = func_0004178C(*(u32 *) func_0004BD10((s32) &m40B4));
     *err = 0x1000;
     return 1;
 }
 
-struct Tmp4DF4C {
-    s32 unk0;
-    u8 unk4;
-    Tmp4DF4C();
-    ~Tmp4DF4C() { func_00041A80((s32) this); }
-    s32 GetSR() { return ((s32 (*)(void *)) func_00041B00)(this); }
-};
-struct Out4DF4C {
-    u8 pad0[0x12];
-    u16 f12;
-    u16 f14;
-};
-struct Obj4DF4C {
-    u8 pad0[8];
-    s32 f8;
-    s32 fC;
-    u8 f10;
-    u8 pad11[3];
-    u8 f14[0x409C];
-    u8 f40B0[4];
-    u8 f40B4[0x34];
-    u8 f40E8[0x48];
-    u8 f4130[0x54];
-    u8 f4184[8];
-    s32 f418C;
-    s32 Method_4DF4C(Out4DF4C *out, s32 *outErr);
-};
 extern "C" {
 s32 func_0004C958(void *, s32, s32 *);
-s32 func_0004BF64(void *, s32, s32, Tmp4DF4C *, s32, s32, s32 *, Tmp4DF4C *, s32 *, s32 *);
+s32 func_0004BF64(void *, s32, s32, MusicMpegHeader *, s32, s32, s32 *, MusicMpegHeader *, s32 *, s32 *);
 u32 func_0004CCBC(void *, s32);
 s32 func_0004C38C(void *, s32, s32 *);
 s32 func_00057A14(void *, s32, s32, s32, u32, u32, void *, s32 *);
 }
 
-s32 Obj4DF4C::Method_4DF4C(Out4DF4C *out, s32 *outErr) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)this->f14)) {
-        *outErr = 0x1005;
+s32 Class_00060968::ReadFirst(Mp3Frame *frame, s32 *err) {
+    if (!func_0004CFF8(&m14)) {
+        *err = 0x1005;
         return 0;
     }
-    if (this->f418C < 0 && !func_0004E628((char *) this, (s32) outErr)) {
+    if (audioEnd < 0 && !FindAudioEnd(err)) {
         return 0;
     }
-    if (!func_0004BD18((s32) this->f40B4, this->f418C, (s32) outErr)) {
+    if (!func_0004BD18((s32) &m40B4, audioEnd, (s32) err)) {
         return 0;
     }
-    s32 *pPos = (s32 *) func_0004BD08((s32) this->f40B4);
-    Tmp4DF4C *pHdr = (Tmp4DF4C *) func_0004BD10((s32) this->f40B4);
+    s32 *pPos = (s32 *) func_0004BD08((s32) &m40B4);
+    MusicMpegHeader *pHdr = (MusicMpegHeader *) func_0004BD10((s32) &m40B4);
     s32 pos = -1;
-    Tmp4DF4C hdr;
+    MusicMpegHeader hdr;
     s32 cnt = 0;
     u32 delay;
-    if (func_0004C958(this->f40E8, this->f418C, outErr)) {
-        s32 start = *pPos + func_00041800(pHdr->unk0);
-        s32 end = *pPos + func_00041800(pHdr->unk0) + 0x5A1;
+    if (func_0004C958(&m40E8, audioEnd, err)) {
+        s32 start = *pPos + func_00041800(pHdr->raw);
+        s32 end = *pPos + func_00041800(pHdr->raw) + 0x5A1;
         if (!func_0004BF64(
-                this->f40B0, start, end,
-                (Tmp4DF4C *) func_0004BD10((s32) this->f40B4),
-                3, this->f418C, &pos, &hdr, &cnt, outErr)) {
+                &m40B0, start, end,
+                (MusicMpegHeader *) func_0004BD10((s32) &m40B4),
+                3, audioEnd, &pos, &hdr, &cnt, err)) {
             return 0;
         }
-        delay = func_0004CCBC(this->f40E8, this->f418C);
-        if ((u16) func_0004178C(hdr.unk0) < delay) {
-            delay = (u16) func_0004178C(hdr.unk0);
+        delay = func_0004CCBC(&m40E8, audioEnd);
+        if ((u16) func_0004178C(hdr.raw) < delay) {
+            delay = (u16) func_0004178C(hdr.raw);
         }
         if (delay == 0) {
-            delay = (u16) func_0004178C(hdr.unk0) >> 1;
+            delay = (u16) func_0004178C(hdr.raw) >> 1;
         }
-    } else if (func_0004C38C(this->f4130, this->f418C, outErr)) {
-        s32 start = *pPos + func_00041800(pHdr->unk0);
-        s32 end = *pPos + func_00041800(pHdr->unk0) + 0x5A1;
+    } else if (func_0004C38C(&m4130, audioEnd, err)) {
+        s32 start = *pPos + func_00041800(pHdr->raw);
+        s32 end = *pPos + func_00041800(pHdr->raw) + 0x5A1;
         if (!func_0004BF64(
-                this->f40B0, start, end,
-                (Tmp4DF4C *) func_0004BD10((s32) this->f40B4),
-                3, this->f418C, &pos, &hdr, &cnt, outErr)) {
+                &m40B0, start, end,
+                (MusicMpegHeader *) func_0004BD10((s32) &m40B4),
+                3, audioEnd, &pos, &hdr, &cnt, err)) {
             return 0;
         }
-        delay = (u16) func_0004178C(hdr.unk0) >> 1;
+        delay = (u16) func_0004178C(hdr.raw) >> 1;
     } else {
-        pos = *(s32 *) func_0004BD08((s32) this->f40B4);
-        hdr = *(Tmp4DF4C *) func_0004BD10((s32) this->f40B4);
-        delay = (u16) func_0004178C(hdr.unk0) >> 1;
+        pos = *(s32 *) func_0004BD08((s32) &m40B4);
+        hdr = *(MusicMpegHeader *) func_0004BD10((s32) &m40B4);
+        delay = (u16) func_0004178C(hdr.raw) >> 1;
     }
-    s32 frameSize = func_00041800(hdr.unk0);
-    s32 sampleRate = hdr.GetSR();
-    u16 spf = func_0004178C(hdr.unk0);
+    s32 frameSize = func_00041800(hdr.raw);
+    s32 sampleRate = hdr.GetSampleRate();
+    u16 spf = func_0004178C(hdr.raw);
     if (!func_00057A14(
-            this->f4184, pos, frameSize, sampleRate, spf, ((u8 *) &hdr)[0] & 3, out, outErr)) {
+            &m4184, pos, frameSize, sampleRate, spf, ((u8 *) &hdr)[0] & 3, frame, err)) {
         return 0;
     }
-    out->f12 = delay;
-    this->fC = hdr.unk0;
-    this->f10 = hdr.unk4;
-    this->f8 = pos;
-    out->f14 = 0;
+    unk4 = pos;
+    unk8 = hdr;
+    frame->delay = delay;
+    frame->padding = 0;
     return 1;
 }
 
@@ -273,152 +228,122 @@ s32 func_00057A14(void *, s32, s32, s32, u32, u32, void *, s32 *);
 s32 func_0004C958(void *, s32, s32 *);
 u16 func_0004CD0C(void *, s32);
 }
-struct Tmp4E470 {
-    s32 unk0;
-    u8 unk4;
-    u8 pad5[0xB];
-    Tmp4E470() { func_00041A6C((MusicFlagObj *)(this)); }
-    ~Tmp4E470() { func_00041A80((s32) this); }
-};
-struct Out4E470 {
-    u8 pad0[0x12];
-    u16 unk12;
-    u16 unk14;
-};
-struct Self4E470 {
-    u8 pad0[4];
-    u8 unk4[4];
-    s32 unk8;
-    s32 unkC;
-    u8 unk10;
-    u8 pad11[3];
-    u8 unk14[0x40C0];
-    u8 unk40D4[0x14];
-    u8 unk40E8[0x90];
-    u8 unk4178[0xC];
-    u8 unk4184[8];
-    s32 unk418C;
-    s32 Method_4E244(Out4E470 *arg1, s32 *outErr);
-    s32 Method_4E470(s32 arg1, Out4E470 *arg2, s32 *outErr);
-};
 
-s32 Self4E470::Method_4E244(Out4E470 *arg1, s32 *outErr) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)this->unk14)) {
-        *outErr = 0x1005;
+s32 Class_00060968::ReadNext(Mp3Frame *frame, s32 *err) {
+    if (!func_0004CFF8(&m14)) {
+        *err = 0x1005;
         return 0;
     }
-    if (this->unk418C < 0 && !func_0004E628((char *) this, (s32) outErr)) {
+    if (audioEnd < 0 && !FindAudioEnd(err)) {
         return 0;
     }
     s32 a = -1;
-    Tmp4E470 tmp;
+    MusicMpegHeader tmp;
     s32 mode = 0;
-    if (!func_00057C04(this->unk40D4, this->unk4, this->unk418C, &a, &tmp, &mode, outErr)) {
+    if (!func_00057C04(&m40D4, (Class_000610F0 *) this, audioEnd, &a, &tmp, &mode, err)) {
         return 0;
     }
-    s32 v1 = func_00041800(tmp.unk0);
-    s32 v2 = ((s32 (*)(void *)) func_00041B00)(&tmp);
-    u16 v3 = func_0004178C(tmp.unk0);
-    if (!func_00057A14(this->unk4184, a, v1, v2, v3, ((u8 *) &tmp)[0] & 3, arg1, outErr)) {
+    s32 v1 = func_00041800(tmp.raw);
+    s32 v2 = tmp.GetSampleRate();
+    u16 v3 = func_0004178C(tmp.raw);
+    if (!func_00057A14(&m4184, a, v1, v2, v3, ((u8 *) &tmp)[0] & 3, frame, err)) {
         return 0;
     }
-    if (func_0004C958(this->unk40E8, this->unk418C, outErr)) {
+    if (func_0004C958(&m40E8, audioEnd, err)) {
         if (mode == 0) {
-            u16 x = func_0004CD0C(this->unk40E8, this->unk418C);
-            arg1->unk14 = x;
-            if (x > (u16) func_0004178C(tmp.unk0)) {
-                arg1->unk14 = func_0004178C(tmp.unk0);
+            u16 x = func_0004CD0C(&m40E8, audioEnd);
+            frame->padding = x;
+            if (x > (u16) func_0004178C(tmp.raw)) {
+                frame->padding = func_0004178C(tmp.raw);
             }
         } else if (mode == 1) {
-            if (func_0004C958(this->unk40E8, this->unk418C, outErr)) {
-                u16 x = func_0004CD0C(this->unk40E8, this->unk418C);
-                arg1->unk14 = x;
-                if (x > (u16) func_0004178C(tmp.unk0)) {
-                    x = (arg1->unk14 -= func_0004178C(tmp.unk0));
-                    if (x > (u16) func_0004178C(tmp.unk0)) {
-                        arg1->unk14 = func_0004178C(tmp.unk0);
+            if (func_0004C958(&m40E8, audioEnd, err)) {
+                u16 x = func_0004CD0C(&m40E8, audioEnd);
+                frame->padding = x;
+                if (x > (u16) func_0004178C(tmp.raw)) {
+                    x = (frame->padding -= func_0004178C(tmp.raw));
+                    if (x > (u16) func_0004178C(tmp.raw)) {
+                        frame->padding = func_0004178C(tmp.raw);
                     }
                 }
             }
         } else {
-            arg1->unk14 = 0;
+            frame->padding = 0;
         }
     } else {
-        arg1->unk14 = 0;
+        frame->padding = 0;
     }
-    arg1->unk12 = 0;
-    this->unk8 = a;
-    this->unkC = tmp.unk0;
-    this->unk10 = tmp.unk4;
+    frame->delay = 0;
+    unk4 = a;
+    unk8 = tmp;
     return 1;
 }
 
-s32 func_0004E468(void) {
+s32 Class_00060968::Virtual10() {
     return 0;
 }
 
-s32 Self4E470::Method_4E470(s32 arg1, Out4E470 *arg2, s32 *outErr) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)this->unk14)) {
-        *outErr = 0x1005;
+s32 Class_00060968::ReadAt(s32 ms, Mp3Frame *frame, s32 *err) {
+    if (!func_0004CFF8(&m14)) {
+        *err = 0x1005;
         return 0;
     }
-    if (this->unk418C < 0 && !func_0004E628((char *) this, (s32) outErr)) {
+    if (audioEnd < 0 && !FindAudioEnd(err)) {
         return 0;
     }
     s32 a = -1;
-    Tmp4E470 tmp;
+    MusicMpegHeader tmp;
     u8 flag = 0;
-    if (!func_00056BEC(this->unk4178, arg1, this->unk418C, &a, &tmp, &flag, outErr)) {
+    if (!func_00056BEC(&m4178, ms, audioEnd, &a, &tmp, &flag, err)) {
         return 0;
     }
-    s32 v1 = func_00041800(tmp.unk0);
-    s32 v2 = ((s32 (*)(void *)) func_00041B00)(&tmp);
-    u16 v3 = func_0004178C(tmp.unk0);
-    if (!func_00057A14(this->unk4184, a, v1, v2, v3, ((u8 *) &tmp)[0] & 3, arg2, outErr)) {
+    s32 v1 = func_00041800(tmp.raw);
+    s32 v2 = tmp.GetSampleRate();
+    u16 v3 = func_0004178C(tmp.raw);
+    if (!func_00057A14(&m4184, a, v1, v2, v3, ((u8 *) &tmp)[0] & 3, frame, err)) {
         return 0;
     }
     if (flag != 0) {
-        if (func_0004C958(this->unk40E8, this->unk418C, outErr)) {
-            u16 x = func_0004CD0C(this->unk40E8, this->unk418C);
-            arg2->unk14 = x;
-            if (x > (u16) func_0004178C(tmp.unk0)) {
-                arg2->unk14 = func_0004178C(tmp.unk0);
+        if (func_0004C958(&m40E8, audioEnd, err)) {
+            u16 x = func_0004CD0C(&m40E8, audioEnd);
+            frame->padding = x;
+            if (x > (u16) func_0004178C(tmp.raw)) {
+                frame->padding = func_0004178C(tmp.raw);
             }
         } else {
-            arg2->unk14 = 0;
+            frame->padding = 0;
         }
     } else {
-        arg2->unk14 = 0;
+        frame->padding = 0;
     }
-    arg2->unk12 = 0;
-    this->unk8 = a;
-    this->unkC = tmp.unk0;
-    this->unk10 = tmp.unk4;
+    frame->delay = 0;
+    unk4 = a;
+    unk8 = tmp;
     return 1;
 }
 
-extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
-extern "C" s32 func_00048E5C(s32, s32);
+extern "C" s32 func_00049C90(Class_00060540_2 *, s32, s32 *);
+extern "C" s32 func_00048E5C(Class_0005FDF0 *, s32 *);
 
-extern "C" s32 func_0004E628(char *a0, s32 a1) {
+s32 Class_00060968::FindAudioEnd(s32 *err) {
     s32 offset = 0;
-    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 0xFF) {
-        if (!func_00049C90((s32)(a0 + 0x4084), 0, a1)) {
+    if (*(s32 *)func_000499CC((s32) &m4084) == 0xFF) {
+        if (!func_00049C90(&m4084, 0, err)) {
             return 0;
         }
     }
-    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 1) {
-        offset = func_0004B9F8(func_000499D4((s32)(a0 + 0x4084))) + 10;
+    if (*(s32 *)func_000499CC((s32) &m4084) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32) &m4084)) + 10;
     }
-    if (*(s32 *)func_00048D58((s32)(a0 + 0x4078)) == 0xFF) {
-        if (!func_00048E5C((s32)(a0 + 0x4078), a1)) {
+    if (*(s32 *)func_00048D58((s32) &m4078) == 0xFF) {
+        if (!func_00048E5C(&m4078, err)) {
             return 0;
         }
     }
-    if (*(s32 *)func_00048D58((s32)(a0 + 0x4078)) == 1) {
+    if (*(s32 *)func_00048D58((s32) &m4078) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(a0 + 0x418C) = func_0004D008((MusicIoBuf4000 *)(a0 + 0x14)) - offset;
+    audioEnd = func_0004D008(&m14) - offset;
     return 1;
 }
 #endif

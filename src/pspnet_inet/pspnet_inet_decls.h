@@ -4,63 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct InetRtFlag {
-    u8 pad0[8];
-    u16 flags;
-    u16 padA;
-    s32 unk0C;
-} InetRtFlag;
-
-typedef struct InetRtNode {
-    struct InetRtNode *next;
-    struct InetRtNode **prev;
-    InetRtFlag *rtflag;
-} InetRtNode;
-
-typedef struct InetIfAddr {
-    s32 unk00;
-    u8 pad04[8];
-    struct InetIfAddr *unk0C;
-    struct InetIfAddr *unk10;
-} InetIfAddr;
-
-typedef struct InetObj {
-    s32 unk00;
-    s32 unk04;
-    s32 unk08;
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    u8 pad24[0xC];
-    u16 unk30;
-    u16 pad32;
-    s32 unk34;
-    u8 pad38[4];
-    s16 unk3C;
-    u8 pad3E[0x26];
-    u16 unk64;
-    u8 pad66[0x1A];
-    s32 unk80;
-    u8 pad84[8];
-    u16 unk8C;
-    u8 pad8E[0x46];
-    s32 unkD4;
-    u8 padD8[0x58];
-    s32 unk130;
-    u8 pad134[0x54];
-    s32 unk188;
-    s32 unk18C;
-    u8 pad190[0xC4];
-    s32 unk254;
-    u8 pad258[0x18];
-    s32 unk270;
-    u8 pad274[0x248];
-    s32 unk4BC;
-} InetObj;
-
 /* NetBSD-derived (4.4BSD-Lite2 + NetBSD 1.3-1.5 socket layer) types, offsets checked in 1.00 */
 struct mbuf;
 struct socket;
@@ -271,10 +214,10 @@ struct mbuf {
             struct pkthdr MH_pkthdr;    /* 0x14 (M_PKTHDR) */
             union {
                 struct m_ext MH_ext;    /* 0x30 (M_EXT) */
-                char MH_databuf[MHLEN];
+                u8 MH_databuf[MHLEN];
             } MH_dat;
         } MH;
-        char M_databuf[MLEN];           /* 0x14 */
+        u8 M_databuf[MLEN];           /* 0x14 */
     } M_dat;
 };
 #define m_pkthdr M_dat.MH.MH_pkthdr
@@ -502,6 +445,10 @@ struct rt_metrics {
     unsigned long rmx_pksent;     /* 0x24 */
 };
 #define RTV_MTU 0x1
+#define RTV_HOPCOUNT 0x2
+#define RTV_EXPIRE 0x4
+#define RTV_RPIPE 0x8
+#define RTV_SPIPE 0x10
 #define RTV_SSTHRESH 0x20
 #define RTV_RTT 0x40
 #define RTV_RTTVAR 0x80
@@ -556,6 +503,7 @@ struct radix_node_head {
 };
 typedef char chk_radix_node_head[(sizeof(struct radix_node_head) == 0x74) ? 1 : -1];
 #define RTF_UP 0x1
+#define RTF_CLONED 0x2000
 #define RTF_GATEWAY 0x2
 #define RTF_HOST 0x4
 #define RTF_DYNAMIC 0x10
@@ -610,7 +558,15 @@ struct cp {
 #define SPPP_PHASE_AUTHENTICATE 3
 #define SPPP_PHASE_NETWORK 4
 
+struct lcp_header {
+    u8 type;
+    u8 ident;
+    u16 len;
+};
+#define PPP_LCP 0xC021
+#define PPP_IPCP 0x8021
 #define PPP_PAP 0xC023
+#define PPP_CHAP 0xC223
 
 #define STATE_INITIAL 0
 #define STATE_STARTING 1
@@ -861,7 +817,7 @@ struct in_multi {
     u32 inm_refcount;                   /* 0x0C */
     u32 inm_timer;                      /* 0x10 */
     struct { struct in_multi *le_next; struct in_multi **le_prev; } inm_list; /* 0x14 */
-    s32 inm_state;                      /* 0x1C */
+    u32 inm_state;                      /* 0x1C */
     struct router_info *inm_rti;        /* 0x20 */
 };
 typedef char chk_in_multi[(sizeof(struct in_multi) == 0x24) ? 1 : -1];
@@ -998,6 +954,10 @@ struct arphdr {
     u8 ar_pln;
     u16 ar_op;
 } __attribute__((packed));
+#define ar_sha(ap) (((u8 *)((ap) + 1)) + 0)
+#define ar_spa(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln)
+#define ar_tha(ap) (((u8 *)((ap) + 1)) + (ap)->ar_hln + (ap)->ar_pln)
+#define ar_tpa(ap) (((u8 *)((ap) + 1)) + 2 * (ap)->ar_hln + (ap)->ar_pln)
 #define ETHERTYPE_IP 0x0800
 #define ETHERTYPE_IPTRAILERS 0x1000
 
@@ -1027,7 +987,10 @@ struct sockaddr_dl {
 /* struct ipqent (NetBSD 1.5 ip_var.h, partial) */
 struct ipqent {
     struct { struct ipqent *le_next; struct ipqent **le_prev; } ipqe_q; /* 0x00 */
-    void *ipqe_ip;                  /* 0x08 */
+    union {
+        struct ip *_ip;
+        struct tcpiphdr *_tcp;
+    } _ipqe_u1;                     /* 0x08 */
     struct mbuf *ipqe_m;            /* 0x0C */
     u8 ipqe_mff;                    /* 0x10 */
     struct { struct ipqent *le_next; struct ipqent **le_prev; } ipqe_timeq; /* 0x14 */
@@ -1035,6 +998,7 @@ struct ipqent {
     u32 ipqe_len;                   /* 0x20 */
     u32 ipqe_flags;                 /* 0x24 */
 };
+#define ipqe_ip _ipqe_u1._ip
 typedef char chk_ipqent[(sizeof(struct ipqent) == 0x28) ? 1 : -1];
 struct ipqehead { struct ipqent *lh_first; };
 
@@ -1576,6 +1540,11 @@ struct ip_hlv { u8 ip_hl : 4, ip_v : 4; } __attribute__((packed)); /* SCE writes
 struct ipq {
     struct { struct ipq *le_next; struct ipq **le_prev; } ipq_q; /* 0x00 */
     u8 ipq_ttl;                     /* 0x08 */
+    u8 ipq_p;                       /* 0x09 */
+    u16 ipq_id;                     /* 0x0A */
+    struct ipqehead ipq_fragq;      /* 0x0C */
+    struct in_addr ipq_src;         /* 0x10 */
+    struct in_addr ipq_dst;         /* 0x14 */
 };
 
 /* struct ipstat (u_quad_t counters, partial) */
@@ -1920,7 +1889,7 @@ struct ipoption {
 #define M_TRAILINGSPACE(m) \
     ((m)->m_flags & M_EXT ? (m)->m_ext.ext_buf + (m)->m_ext.ext_size - \
         ((m)->m_data + (m)->m_len) : \
-        &((u8 *)(m) + 0x14)[MLEN] - ((m)->m_data + (m)->m_len))
+        &(m)->M_dat.M_databuf[MLEN] - ((m)->m_data + (m)->m_len))
 #define m_copy(m, o, l) sceNetMCopym((m), (o), (l), M_DONTWAIT)
 static __inline__ u32 htonl(u32 x) {
     return __builtin_allegrex_wsbw(x);
@@ -2227,7 +2196,6 @@ static __inline struct ifaddr *ifa_ifwithdstaddr_inline(struct sockaddr *addr) {
     return (NULL);
 }
 
-
 struct SceTailqHead {
     void *tqh_first;
     void **tqh_last;
@@ -2245,223 +2213,22 @@ struct SceNetInetKeyNode {
     void *key;
 };
 
-struct Unk_Unk_func_0001AA20_0_20 {
-    u8 pad0[0x4];
-    s32 unk4;
-};
+#if FW_VERSION < 201
+extern s32 D_0002E484[3];
+#endif
 
-struct Unk_Unk_func_0001AA20_0_4 {
-    u8 pad0[0x30];
-    u16 unk30;
-};
-
-struct Unk_func_000096E4_0 {
-    u8 pad0[0xC];
-    struct Unk_func_000096E4_var_s0 *unkC;
-};
-
-struct Unk_func_000096E4_var_s0 {
-    s32 unk0;
-    u8 pad4[0xC];
-    struct Unk_func_000096E4_var_s0 *unk10;
-};
-
-struct Unk_func_0000D338_0 {
-    u8 pad0[0x34];
-    s32 unk34;
-    u8 pad38[0x48];
-    s32 unk80;
-};
-
-struct Unk_func_0000DDCC_1 {
-    u8 pad0[0x4];
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-};
-
-struct Unk_func_0000DDCC_2 {
-    u8 pad0[0x4];
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-};
-
-struct Unk_func_0000EDB8_0 {
-    struct Unk_func_0000EDB8_temp_v1 *unk0;
-    void **unk4;
-    struct Unk_func_0000EDB8_temp_a0 *unk8;
-};
-
-struct Unk_func_0000EDB8_temp_a0 {
-    u8 pad0[0xC];
-    s32 unkC;
-};
-
-struct Unk_func_0000EDB8_temp_v1 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_0000EE04_0 {
-    struct Unk_func_0000EE04_temp_v1_2 *unk0;
-    void **unk4;
-    struct Unk_func_0000EE04_temp_v1 *unk8;
-};
-
-struct Unk_func_0000EE04_temp_v1 {
-    u8 pad0[0x8];
-    u16 unk8;
-    u8 padA[0x2];
-    s32 unkC;
-};
-
-struct Unk_func_0000EE04_temp_v1_2 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_0000F27C_0 {
-    u8 pad0[0x10];
-    u8 * unk10;
-};
-
-struct Unk_func_0000F27C_1 {
-    u8 pad0[0x8];
-    s32 unk8;
-    s32 unkC;
-};
-
-struct Unk_func_0000F2A8_0 {
-    u8 pad0[0xC];
-    u8 * unkC;
-};
-
-struct Unk_func_0000F2A8_1 {
-    u8 pad0[0x8];
-    s32 unk8;
-    s32 unkC;
-};
-
-struct Unk_func_00015654_0 {
-    struct Unk_func_00015654_temp_v1_2 *unk0;
-    void **unk4;
-    u8 pad8[0x4];
-    struct Unk_func_00015654_var_s0 *unkC;
-};
-
-struct Unk_func_00015654_temp_v1 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_00015654_temp_v1_2 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_00015654_var_s0 {
-    struct Unk_func_00015654_temp_v1 *unk0;
-    void **unk4;
-    u8 pad8[0x4];
-    s32 unkC;
-};
-
-struct Unk_func_0001AA20_0 {
-    s32 unk0;
-    struct Unk_Unk_func_0001AA20_0_4 *unk4;
-    u8 pad8[0x14];
-    u32 unk1C;
-    struct Unk_Unk_func_0001AA20_0_20 *unk20;
-};
-
-struct Unk_func_0001C57C_0 {
-    u8 pad0[0x1C];
-    struct Unk_func_0001C57C_var_a2 *unk1C;
-};
-
-struct Unk_func_0001C57C_var_a2 {
-    u8 pad0[0x3C];
-    s16 unk3C;
-    u8 pad3E[0x26];
-    u16 unk64;
-    u8 pad66[0x26];
-    u16 unk8C;
-};
-
-struct Unk_func_000232C0_0 {
-    u8 pad0[0x4];
-    struct Unk_func_000232C0_var_s0 *unk4;
-};
-
-struct Unk_func_000232C0_temp_v1 {
-    u8 pad0[0x4];
-    void **unk4;
-};
-
-struct Unk_func_000232C0_temp_v1_2 {
-    u8 pad0[0x18];
-    void **unk18;
-};
-
-struct Unk_func_000232C0_var_s0 {
-    void *unk0;
-    void **unk4;
-    u8 pad8[0x4];
-    s32 unkC;
-    u8 pad10[0x4];
-    void *unk14;
-    void **unk18;
-};
-
-struct Unk_func_00023828_0 {
-    u8 pad0[0x2A];
-    u16 unk2A;
-};
-
-struct Unk_func_00023AB8_0 {
-    u8 pad0[0x10];
-    struct Unk_func_00023AB8_temp_v1 *unk10;
-};
-
-struct Unk_func_00023AB8_temp_v1 {
-    u8 pad0[0x26];
-    u16 unk26;
-    u8 pad28[0x50];
-    s32 unk78;
-};
-
-struct Unk_func_00027830_0 {
-    u8 pad0[0xD4];
-    s32 unkD4;
-    u8 padD8[0x58];
-    s32 unk130;
-};
-
-struct Unk_func_00028768_0 {
-    u8 pad0[0x254];
-    s32 unk254;
-};
-
-struct Unk_func_000289B0_0 {
-    u8 pad0[0x254];
-    s32 unk254;
-};
-
-struct Unk_func_0002A244_0 {
-    u8 pad0[0x4BC];
-    s32 unk4BC;
-};
+#if FW_VERSION < 201
+struct SceNetArpInfo;
+s32 sceNetConfigAddArp(s32, struct in_addr *);
+s32 sceNetConfigDelArp(s32, struct in_addr *);
+s32 sceNetConfigDelDefaultRoute(void);
+s32 sceNetConfigGetArpInfo(u32 *, struct SceNetArpInfo *);
+#else
+s32 sceNetConfigAddArp(s32, s32);
+s32 sceNetConfigDelArp(s32, s32);
+s32 sceNetConfigDelDefaultRoute(void);
+s32 sceNetConfigGetArpInfo(s32, s32);
+#endif
 
 struct radix_node *func_0000A804(void *v_arg, void *n_arg, struct radix_node_head *head, struct radix_node treenodes[2]);
 
@@ -2501,8 +2268,6 @@ struct ifreq_int {
     char ifr_name[16];
     s32 ifr_int;
 };
-
-extern void (*const D_0002DFB4)(struct sppp *sp);
 
 struct ppp_header {
     u8 address;
@@ -2554,8 +2319,8 @@ struct mbuf *func_00022714(struct tcpcb *tp);
 
 struct mbuf *func_00022714(struct tcpcb *tp);
 
-extern void (*const D_0002BB24)(struct sppp *sp); /* lcp.Close (split rodata label) */
-extern void (*const D_0002BBCC)(struct sppp *sp); /* pap.scr (split rodata label) */
+struct in_ifaddrhashhead { struct in_ifaddr *lh_first; };
+
 extern s32 D_0002BEC0;
 extern struct domain D_0002BF4C;
 extern struct ifqueue D_0002BF8C;
@@ -2702,6 +2467,8 @@ extern const char D_0002E4A8[];
 extern s32 D_0002E540;
 extern s32 D_0002E548;
 extern s32 D_0002E560;
+extern s32 D_0002E564;
+extern struct sockaddr D_0002E5C8;
 extern s32 D_0002E5EC;
 extern s32 D_0002E5F0;
 extern s32 D_0002E5F4; /* lowportmin */
@@ -2711,9 +2478,6 @@ extern s32 D_0002E7AC;
 extern s32 D_0002E7B0; /* ip_defttl */
 extern s32 D_0002E7B4;
 extern s32 D_0002E7B8;
-extern s32 D_0002EBC0;
-extern s32 D_0002EBC4;
-extern s32 ip_mtudisc_timeout;
 extern struct sockaddr_in D_0002E834 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E844 __attribute__((aligned(4)));
 extern struct sockaddr_in D_0002E854 __attribute__((aligned(4)));
@@ -2731,8 +2495,6 @@ extern s32 D_0002EB40;
 extern s32 D_0002EB44;
 extern s32 D_0002EB54;
 extern s32 D_0002EB74;
-extern s32 D_0002E564;
-extern struct sockaddr D_0002E5C8;
 extern s32 D_0002EB88;
 extern s32 D_0002EB8C;
 extern s32 D_0002EB90;
@@ -2741,6 +2503,8 @@ extern struct sockaddr_inarp D_0002EB98;
 extern u8 D_0002EBA8[4];
 extern u8 D_0002EBAC[4];
 extern char D_0002EBB0[16]; /* inet_ntoa buf */
+extern s32 D_0002EBC0;
+extern s32 D_0002EBC4;
 extern char D_0002F288[18] __attribute__((aligned(4)));
 extern struct radix_mask *D_0002F2F8; /* rn_mkfreelist */
 extern s32 D_0002F500;
@@ -2758,9 +2522,9 @@ extern SceNetBytes4 dns_secondary;
 extern struct domain *domains;
 extern u8 ether_ipmulticast_max[6]; /* ether_ipmulticast_max */
 extern u8 ether_ipmulticast_min[6]; /* ether_ipmulticast_min */
+extern u8 etherbroadcastaddr[6];
 extern struct igmpstat igmp_stat; /* igmpstat */
 extern s32 igmp_timers_are_running; /* igmp_timers_are_running */
-struct in_ifaddrhashhead { struct in_ifaddr *lh_first; };
 extern struct in_ifaddrhashhead *in_ifaddrhashtbl; /* in_ifaddrhashtbl */
 extern TAILQ_HEAD(, in_ifaddr) in_ifaddrhead; /* in_ifaddr */
 extern u32 in_maxmtu;
@@ -2769,6 +2533,7 @@ extern s32 inetctlerrmap[]; /* inetctlerrmap */
 extern struct protosw inetsw[]; /* inetsw */
 extern u16 ip_id_seq; /* ip_id */
 extern s32 ip_mtudisc; /* ip_mtudisc */
+extern s32 ip_mtudisc_timeout;
 extern struct rttimer_queue *ip_mtudisc_timeout_q;
 extern s32 ip_nhops; /* ip_nhops */
 extern u8 ip_protox[]; /* ip_protox */
@@ -2777,7 +2542,6 @@ extern const struct cp ipcp; /* ipcp */
 extern struct ifqueue ipintrq; /* ipintrq, exported by sceNetInet_lib_D7928A6D */
 extern const struct cp lcp; /* lcp */
 extern struct { struct llinfo_arp *lh_first; } llinfo_arp_head; /* llinfo_arp */
-extern u8 etherbroadcastaddr[6];
 extern struct ifnet loif; /* loif */
 extern struct radix_node_head *mask_rnhead; /* mask_rnhead */
 extern s32 max_keylen; /* max_keylen */
@@ -2816,6 +2580,7 @@ extern s32 tcp_cwm;
 extern s32 tcp_cwm_burstsize;
 extern struct tcp_delack_head { struct tcpcb *lh_first; } tcp_delacks; /* connections with a delayed ACK */
 extern s32 tcp_do_newreno;
+extern s32 tcp_do_newreno;
 extern s32 tcp_init_win; /* tcp_init_win */
 extern u32 tcp_iss_seq; /* tcp_iss_seq */
 extern s32 tcp_keepcnt;
@@ -2848,6 +2613,7 @@ void _sce_pspnet_callout_init(void *c);
 void _sce_pspnet_callout_reset(void *c, s32 ticks, void (*func)(void *), void *arg);
 void _sce_pspnet_callout_stop(void *c);
 s32 _sce_pspnet_get_if_core_variables(s32 *if_indexp, struct ifnet ***ifindex2ifnetp, struct ifaddr ***ifnet_addrsp, struct ifnet **ifnetp);
+void *_sce_pspnet_get_selwait_addr(void);
 M2C_UNK _sce_pspnet_get_thread_errno();
 void *_sce_pspnet_hashinit(s32 elements, u32 *hashmask);
 void _sce_pspnet_if_attach(struct ifnet *ifp);
@@ -2881,6 +2647,7 @@ M2C_UNK _sce_pspnet_stop_of_inet_module_in_sched();
 M2C_UNK _sce_pspnet_stop_of_pppoe_module_in_netintr();
 s32 _sce_pspnet_thread_leave(struct SceNetInetWaiter *w, s32 error);
 s32 _sce_pspnet_tsleep(void *chan, s32 timo);
+s32 _sce_pspnet_tsleep_usec(void *ident, u32 usec);
 void _sce_pspnet_wakeup(void *chan);
 void arp_drain(void);
 void arp_ifinit(struct ifnet *ifp, struct ifaddr *ifa);
@@ -2920,10 +2687,6 @@ s32 func_00006568(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, s32 flag
 s32 func_00006AB0(struct SceNetInetWaiter *w, s32 s, struct msghdr *mp, u32 *namelenp, s32 *retsize);
 void func_000076C4(s32 arg0, s32 arg1, s32 arg2);
 void func_000076E0(s32 arg0, s32 arg1, s32 arg2);
-u64 sceKernelGetSystemTimeWide(void);
-u64 sceNetGetSystemClockUsec(void);
-void *_sce_pspnet_get_selwait_addr(void);
-s32 _sce_pspnet_tsleep_usec(void *ident, u32 usec);
 s32 func_00007914(void *p, u32 *ibitp, u32 *obitp, s32 nfd, s32 *retval);
 void func_00007A88(s32 arg0, s32 arg1, s32 arg2);
 void func_00007AA4(s32 arg0, s32 arg1, s32 arg2);
@@ -2933,7 +2696,7 @@ s32 func_00008704(struct SceNetInetWaiter *w, u32 *ibitp, s32 a2, s32 a3);
 void func_000093F0(s32 arg0);
 void func_0000940C(s32 arg0);
 void func_00009548(s32 arg0);
-void func_00009564(InetIfAddr *arg0);
+void func_00009564(struct ifnet *ifp);
 void func_00009570(s32 arg0);
 void func_0000958C(s32 arg0);
 void func_000095A4(s32 arg0);
@@ -2944,11 +2707,11 @@ s32 func_0000963C(void);
 void func_00009650(struct ifnet *ifp);
 void func_000096C8(s32 arg0);
 s32 func_000096D0(void);
-void func_000096E4(struct Unk_func_000096E4_0 *arg0);
+void func_000096E4(struct ifnet *ifp);
 void func_00009724(s32 arg0);
 void func_00009740(s32 arg0);
 s32 func_0000975C(void);
-s32 func_00009764(void *arg0, s32 *arg1);
+s32 func_00009764(struct socket *so, s32 *arg1);
 s32 func_00009788(struct socket *so, s32 cmd, void *data, void *ifp);
 void func_000097BC(void);
 void func_00009850(void);
@@ -2971,14 +2734,7 @@ struct radix_node *func_0000AE9C();
 struct rttimer_queue *func_0000D188(u32 timeout);
 s32 func_0000D1F4(void);
 void func_0000D1FC(void);
-void func_0000D25C(s32 *arg0, s32 arg1);
-s32 func_0000D264(InetObj *arg0, s32 arg1);
-void func_0000D330(s32 *arg0, s32 arg1);
-s32 func_0000D338(struct Unk_func_0000D338_0 *arg0, s32 arg1);
-s32 func_0000D378(struct rtentry *rt);
 s32 func_0000D484(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
-void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2);
-void func_0000DDCC(s32 arg0, struct Unk_func_0000DDCC_1 *arg1, struct Unk_func_0000DDCC_2 *arg2);
 s32 func_0000DF08(s32 type, struct rt_addrinfo *rtinfo, char *cp, struct walkarg *w, s32 *lenp);
 void func_0000E0EC(s32 cmd, struct ifaddr *ifa, s32 error, struct rtentry *rt);
 void func_0000E3F0(struct ifnet *ifp);
@@ -2986,18 +2742,11 @@ void func_0000E448(struct ifnet *ifp, s32 what);
 void func_0000E4E4(struct ifnet *ifp, s32 what);
 struct mbuf *func_0000E5A4(s32 type, struct rt_addrinfo *rtinfo, char *data, s32 datalen);
 s32 func_0000E928(struct rtentry *rt, void *v);
-void func_0000ED48(InetRtNode *arg0);
-void func_0000ED94(InetRtNode *arg0);
-void func_0000EDB8(struct Unk_func_0000EDB8_0 *arg0);
-void func_0000EE04(struct Unk_func_0000EE04_0 *arg0);
 void func_0000EE68(struct mbuf *m0, ...);
 s32 func_0000F040(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 void func_0000F1F8(void);
 s32 func_0000F204(void);
-void func_0000F268(void);
 s32 func_0000F274(void);
-void func_0000F27C(struct Unk_func_0000F27C_0 *arg0, struct Unk_func_0000F27C_1 *arg1);
-void func_0000F2A8(struct Unk_func_0000F2A8_0 *arg0, struct Unk_func_0000F2A8_1 *arg1);
 void func_0000F730(s32 req, struct rtentry *rt);
 void func_0000FA70(struct ifnet *ifp, struct in_addr *sip, struct in_addr *tip, u8 *enaddr);
 s32 func_0000FBD0(struct ifnet *ifp, struct rtentry *rt, struct mbuf *m, struct sockaddr *dst, u8 *desten);
@@ -3018,6 +2767,7 @@ s32 func_000123FC(struct in_addr in);
 struct in_multi *func_00012478(struct in_addr *ap, struct ifnet *ifp);
 s32 func_00012490(struct in_addr in);
 char *func_00012550(struct in_addr ina);
+s32 func_00012730(struct in_addr in, struct ifnet *ifp);
 char *func_000128AC(struct in_addr ina);
 void func_00012CDC(void);
 s32 func_00013114(void *v, struct mbuf *nam);
@@ -3034,17 +2784,13 @@ s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code);
 void func_00019C00(struct rtentry *rt);
 void func_0001A49C(void);
 void func_0001A8AC(void);
-void func_0001AA20(struct Unk_func_0001AA20_0 *arg0);
 void func_0001B398(void);
 void func_0001C208(void);
-void func_0001C57C(struct Unk_func_0001C57C_0 *arg0, s16 arg1);
 s32 func_0001D258(struct tcpcb *tp, struct tcphdr *th, struct mbuf *m, s32 *tlen);
 void func_0001F088(struct tcpcb *tp, u8 *cp, s32 cnt, struct tcphdr *th, struct tcp_opt_info *oi);
 void func_0001F3B0(struct tcpcb *tp, s16 rtt);
 void func_0001F674(struct syn_cache *sc, struct tcpcb *tp);
 s32 func_00020A20(struct tcpcb *tp, struct tcphdr *th);
-s32 func_000232C0(struct Unk_func_000232C0_0 *arg0);
-void func_00023AB8(struct Unk_func_00023AB8_0 *arg0);
 void func_00023AD4(struct in_addr addr);
 u32 func_00023D1C(void *m, u32 len, u32 addin);
 void func_000244B0(void);
@@ -3056,56 +2802,31 @@ s32 func_000273BC(struct sppp *sp, u32 cmd, void *data);
 s32 func_0002766C(const u8 *s, s32 max);
 void func_000276A4(struct ifnet *ifp);
 void func_000277E0(struct sppp *sp);
-s32 func_00027830(struct Unk_func_00027830_0 *arg0);
-void func_00027C20(void);
-void func_00028758(InetObj *arg0);
-void func_00028768(struct Unk_func_00028768_0 *arg0);
-void func_00028778(InetObj *arg0);
-void func_000287F4(InetObj *arg0);
-void func_0002884C(void);
-void func_000288E4(void);
-void func_000289B0(struct Unk_func_000289B0_0 *arg0);
-void func_000289C0(InetObj *arg0);
-void func_00028A18(void);
 void func_00028A20(void *cookie);
-void func_00028B30(void);
-void func_00028B38(struct sppp *sp);
-void func_00028B7C(void);
 void func_00028D50(void);
 void func_00028E80(void);
 void func_00028FA0(struct mbuf *m);
 void func_00028FBC(struct mbuf *m);
-s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data);
-void func_00029280(void *arg);
-s32 func_00029330(InetObj *arg0);
+s32 pppoe_ioctl(struct ifnet *ifp, u32 cmd, void *data);
 s32 func_00029384(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt);
 s32 func_00029460(struct pppoe_softc *sc);
 void func_000299E4(struct mbuf *m, s32 type, s32 *isr);
 void func_00029C28(struct mbuf *m, s32 off);
 void func_00029F28(struct pppoe_softc *sc);
-void func_0002A244(struct Unk_func_0002A244_0 *arg0);
-#if FW_VERSION == 103
-void func_0002A2DC(struct sppp *arg0);
-#endif
 void func_0002A4DC(void);
-void func_0002A51C(void);
-void func_0002A538(InetObj *arg0);
-void func_0002A548(InetObj *arg0);
-void func_0002A62C(void);
-void func_0002A67C(void);
 s32 func_0002AA4C(s32, s32, s32);
 void func_0002AF14(void);
 s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest);
-void func_0002B350(struct ifnet *ifp);
+void pppoe_start(struct ifnet *ifp);
 s32 func_0002B640(const char *ethname);
 void func_0002BD24(struct pppoe_softc *sc);
-void func_0002BDB4(InetObj *arg0);
 s32 func_0002BE00(struct pppoe_softc *sc);
 s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict);
 char func_0002C7B4(char c);
 char func_0002C7E0(char c);
 s32 func_0002C80C(s32 c);
 s32 *func_0002C820(void);
+void *func_0002C82C(const void *s, int c, int n);
 void *func_0002C864(void *dst, const void *src, s32 n);
 void *func_0002C94C(void *p, s32 c, s32 n) MEMSET_LBL;
 s32 func_0002C978(const void *b1, const void *b2, u32 len);
@@ -3118,9 +2839,7 @@ char *func_0002CB94(char *dst, const char *src, s32 n);
 char *func_0002CC10(char *s, char c);
 u8 *func_0002CC40(u8 *arg0, u8 *arg1);
 s32 func_0002CC78(const char *s);
-void *func_0002C82C(const void *s, int c, int n);
 s32 func_0002CCAC(char *buf, const char *fmt, ...);
-s32 func_0002CCF8(void (*putc)(char **pp, s32 c), char **pp, const char *fmt, __builtin_va_list ap);
 void func_0002D420();
 struct socket *getsock(s32 s);
 void icmp_error(struct mbuf *n, s32 type, s32 code, u32 dest, struct ifnet *destifp);
@@ -3140,12 +2859,11 @@ struct ifaddr *ifa_ifwithroute(s32 flags, struct sockaddr *dst, struct sockaddr 
 struct ifaddr *ifaof_ifpforaddr(struct sockaddr *addr, struct ifnet *ifp);
 void igmp_fasttimo(void);
 void igmp_joingroup(struct in_multi *inm);
-void igmp_leavegroup(InetObj *arg0);
+void igmp_leavegroup(struct in_multi *inm);
 void igmp_sendpkt(struct in_multi *inm, s32 type);
 void igmp_slowtimo(void);
 s32 in4_cksum(struct mbuf *m, u8 nxt, s32 off, s32 len);
 struct in_multi *in_addmulti(struct in_addr *ap, struct ifnet *ifp);
-s32 func_00012730(struct in_addr in, struct ifnet *ifp);
 s32 in_broadcast(struct in_addr in, struct ifnet *ifp);
 s32 in_canforward(struct in_addr in);
 s32 in_cksum(struct mbuf *m, s32 len);
@@ -3179,7 +2897,7 @@ char *inet_ntoa(struct in_addr ina);
 char *intoa(u32 addr);
 s32 ip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp);
 void ip_drain(void);
-void ip_freef(struct Unk_func_00015654_0 *arg0);
+void ip_freef(struct ipq *fp);
 void ip_freemoptions(struct ip_moptions *imo);
 s32 ip_getmoptions(s32 optname, struct ip_moptions *imo, struct mbuf **mp);
 void ip_input(struct mbuf *m);
@@ -3187,7 +2905,7 @@ struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen);
 void ip_mloopback(struct ifnet *ifp, struct mbuf *m, struct sockaddr_in *dst);
 s32 ip_next_mtu(s32 mtu, s32 dir);
 s32 ip_optcopy(struct ip *ip, struct ip *jp);
-s32 ip_optlen(void *inp);
+s32 ip_optlen(struct inpcb *inp);
 s32 ip_output(struct mbuf *m0, ...);
 s32 ip_pcbopts(struct mbuf **pcbopt, struct mbuf *m);
 struct in_ifaddr *ip_rtaddr(struct in_addr dst);
@@ -3214,7 +2932,13 @@ struct protosw *pffindproto(s32 family, s32 protocol, s32 type);
 struct protosw *pffindtype(s32 family, s32 type);
 void pfslowtimo(void *arg);
 s32 pollscan(void *p, struct pollfd *fds, s32 nfd, s32 *retval);
+void pppoe_timeout(void *arg);
+void pppoe_tlf(struct sppp *sp);
+s32 func_0002CCF8(void (*putc)(char **pp, s32 c), char **pp, const char *fmt, __builtin_va_list ap);
 s32 raw_attach(struct socket *so, s32 proto);
+void raw_detach(struct rawcb *rp);
+void raw_disconnect(struct rawcb *rp);
+void raw_init(void);
 void raw_setpeeraddr(struct rawcb *rp, struct mbuf *nam);
 void raw_setsockaddr(struct rawcb *rp, struct mbuf *nam);
 s32 rip_bind(struct inpcb *inp, struct mbuf *nam);
@@ -3236,7 +2960,9 @@ s32 rn_walktree(struct radix_node_head *h, s32 (*f)(struct radix_node *, void *)
 void rt_maskedcopy(u8 *cp1, u8 *cp2, u8 *cp3);
 void rt_missmsg(s32 type, struct rt_addrinfo *rtinfo, s32 flags, s32 error);
 s32 rt_setgate(struct rtentry *rt0, struct sockaddr *dst, struct sockaddr *gate);
+void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out);
 s32 rt_timer_add(struct rtentry *rt, void (*func)(), struct rttimer_queue *queue);
+void rt_timer_queue_change(struct rttimer_queue *rtq, s32 timeout);
 void rt_timer_queue_destroy(struct rttimer_queue *rtq, s32 destroy);
 void rt_timer_remove_all(struct rtentry *rt);
 void rt_timer_timer(void *arg);
@@ -3244,6 +2970,8 @@ void rt_xaddrs(u8 *cp, u8 *cplim, struct rt_addrinfo *rtinfo);
 void rtable_init(void **table);
 void rtalloc(struct route *ro);
 struct rtentry *rtalloc1(struct sockaddr *dst, s32 report);
+s32 rtdeletemsg(struct rtentry *rt);
+s32 rtflushclone1(struct rtentry *rt, struct rtentry *parent);
 void rtfree(struct rtentry *rt);
 s32 rtinit(struct ifaddr *ifa, s32 cmd, s32 flags);
 s32 rtioctl(u32 cmd, void *data);
@@ -3263,23 +2991,12 @@ void sbdroprecord(struct sockbuf *sb);
 void sbflush(struct sockbuf *sb);
 void sbinsertoob(struct sockbuf *sb, struct mbuf *m0);
 s32 sbreserve(struct sockbuf *sb, u32 cc);
+u64 sceKernelGetSystemTimeWide(void);
 s32 sceKernelGetThreadId(void);
 s32 sceKernelSignalSema(u32, s32);
 s32 sceNetBcmp(const void *b1, const void *b2, u32 len);
 void sceNetBcopy(const void *src, void *dst, s32 len);
 void sceNetBzero(void *p, u32 n);
-#if FW_VERSION < 201
-struct SceNetArpInfo;
-s32 sceNetConfigAddArp(s32, struct in_addr *);
-s32 sceNetConfigDelArp(s32, struct in_addr *);
-s32 sceNetConfigDelDefaultRoute(void);
-s32 sceNetConfigGetArpInfo(u32 *, struct SceNetArpInfo *);
-#else
-s32 sceNetConfigAddArp(s32, s32);
-s32 sceNetConfigDelArp(s32, s32);
-s32 sceNetConfigDelDefaultRoute(void);
-s32 sceNetConfigGetArpInfo(s32, s32);
-#endif
 s32 sceNetConfigGetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
 s32 sceNetConfigGetDefaultRoute(struct in_addr *gw);
 s32 sceNetConfigGetRouteInfo(s32 *len, void *buf);
@@ -3287,6 +3004,7 @@ s32 sceNetConfigSetDNS(SceNetBytes4 *primary, SceNetBytes4 *secondary);
 s32 sceNetConfigSetIfaddr(const char *name, struct in_addr *addr, struct in_addr *broad, struct in_addr *mask);
 void sceNetFreeInternal(void *p);
 s32 sceNetGetSystemClockSec(void);
+u64 sceNetGetSystemClockUsec(void);
 s32 sceNetIfhandle_lib_5FB31C72(s32 *max_linkhdr, s32 *a1, s32 *a2, s32 *a3);
 s32 sceNetIfhandle_lib_62B20015(s32 max_linkhdr, s32 max_protohdr, s32 a2, s32 a3);
 #if FW_VERSION == 352 || FW_VERSION == 351
@@ -3359,17 +3077,32 @@ void sorflush(struct socket *so);
 s32 sosend();
 s32 soshutdown(struct socket *so, s32 how);
 void sowakeup(struct socket *so, struct sockbuf *sb);
+void sppp_chap_TO(void *cookie);
+void sppp_chap_close(struct sppp *sp);
+void sppp_chap_open(struct sppp *sp);
+void sppp_chap_scr(struct sppp *sp);
+void sppp_chap_tld(struct sppp *sp);
+void sppp_chap_tlu(struct sppp *sp);
 void sppp_cp_change_state(const struct cp *cp, struct sppp *sp, s32 newstate);
 struct mbuf *sppp_dequeue(struct sppp *sp);
 void sppp_flush(struct sppp *sp);
+void sppp_ipcp_RCN_nak(struct sppp *sp, u8 *h, s32 len);
 void sppp_ipcp_RCN_rej(struct sppp *sp, u8 *h, s32 len);
+s32 sppp_ipcp_RCR(struct sppp *sp, struct lcp_header *h, s32 len);
 void sppp_ipcp_TO(void *arg0);
 void sppp_ipcp_close(struct sppp *sp);
 void sppp_ipcp_down(struct sppp *sp);
 void sppp_ipcp_open(struct sppp *sp);
+void sppp_ipcp_scr(struct sppp *sp);
+void sppp_ipcp_tld(struct sppp *sp);
+void sppp_ipcp_tlf(struct sppp *sp);
+void sppp_ipcp_tls(struct sppp *sp);
 void sppp_ipcp_tlu(struct sppp *sp);
 void sppp_ipcp_up(struct sppp *sp);
+s32 sppp_isempty(struct sppp *sp);
+void sppp_lcp_RCN_nak(struct sppp *sp, u8 *h, s32 len);
 void sppp_lcp_RCN_rej(struct sppp *sp, u8 *h, s32 len);
+s32 sppp_lcp_RCR(struct sppp *sp, struct lcp_header *h, s32 len);
 void sppp_lcp_TO(void *arg0);
 void sppp_lcp_check_and_close(struct sppp *sp);
 void sppp_lcp_close(struct sppp *sp);
@@ -3379,12 +3112,17 @@ void sppp_lcp_scr(struct sppp *sp);
 void sppp_lcp_tld(struct sppp *sp);
 void sppp_lcp_tlf(struct sppp *sp);
 void sppp_lcp_tls(struct sppp *sp);
+void sppp_lcp_tlu(struct sppp *sp);
 void sppp_lcp_up(struct sppp *sp);
 s32 sppp_ncp_check(struct sppp *sp);
-void sppp_pap_TO(void *arg);
+void sppp_null(struct sppp *sp);
+void sppp_pap_TO(void *cookie);
+void sppp_pap_close(struct sppp *sp);
+void sppp_pap_my_TO(void *arg);
 void sppp_pap_open(struct sppp *arg0);
 void sppp_pap_scr(struct sppp *sp);
 void sppp_pap_tld(struct sppp *sp);
+void sppp_pap_tlu(struct sppp *sp);
 void sppp_to_event(const struct cp *cp, struct sppp *sp);
 s32 syn_cache_add(struct sockaddr *src, struct sockaddr *dst, struct tcphdr *th, u32 hlen, struct socket *so, struct mbuf *m, u8 *optp, s32 optlen, struct tcp_opt_info *oi);
 void syn_cache_cleanup(struct tcpcb *tp);
@@ -3440,11 +3178,12 @@ struct tcpcb *tcp_usrclosed(struct tcpcb *tp);
 s32 tcp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);
 void tcp_xmit_timer(struct tcpcb *tp, s32 rtt);
 s32 udp4_realinput(struct sockaddr_in *src, struct sockaddr_in *dst, struct mbuf *m, s32 off);
+s32 udp4_realinput(struct sockaddr_in *src, struct sockaddr_in *dst, struct mbuf *m, s32 off);
 void udp4_sendup(struct mbuf *m, s32 off, struct sockaddr *src, struct socket *so);
 void *udp_ctlinput(s32 cmd, struct sockaddr *sa, void *v);
 void udp_init(void);
 void udp_input(struct mbuf *m, ...);
-void udp_notify(InetObj *arg0, s16 arg1);
+void udp_notify(struct inpcb *inp, s32 errno);
 s32 udp_output(struct mbuf *m, ...);
 s32 udp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u32 newlen);
 s32 udp_usrreq(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, struct mbuf *control);

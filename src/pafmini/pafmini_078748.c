@@ -2020,61 +2020,195 @@ s32 XmItem_7C2D8::SetTex(const TexPtr_7C2D8 &tex, s32 idx) {
 #undef SET_M_7C2D8
 #undef SET_P_7C2D8
 
-extern "C" s32 func_0009339C(u8 *arg0, s32 out, u32 sel) {
-    s32 *p;
+/* style interface shared by the drawing parts of an XMB item and the item itself */
+struct PhStyled_XM {
+    virtual void vfunc00();
+    virtual void vfunc04();
+    virtual void vfunc08();
+    virtual s32 SetStyle(s32 style, bool val);
+    virtual s32 SetStyle(s32 style, s32 val);
+    virtual s32 SetStyle(s32 style, float val);
+    virtual s32 SetStyle(s32 style, const vec4 &val);
+};
+
+struct PhSText_XM {
+    u8 pad00[0xC];
+    bool visible;
+    u8 pad0D[0x148 - 0xD];
+    s32 unk148;
+    s32 SetStyle(s32 style, bool val);
+    s32 SetStyle(s32 style, s32 val);
+    s32 SetStyle(s32 style, float val);
+    s32 SetStyle(s32 style, const vec4 &val);
+};
+
+/* primitive behind a pointer, called through the style interface */
+struct PhStyledPrim_XM : public PhStyled_XM {
+    u8 pad04[0x64 - 0x04];
+    s32 tex;
+};
+
+/* primitive with its own copies (0x3C0 bytes) */
+struct PhSPrimExt_XM : public paf::PhSPrim {
+    using paf::PhSPrim::SetStyle;
+    s32 SetStyle(s32 style, s32 val);
+    s32 GetStyle(s32 style, s32 &val);
+    u8 padC0[0x3C0 - 0xC0];
+};
+
+struct PhAppearXmItem_XM : public PhStyled_XM {
+    using PhStyled_XM::SetStyle;
+    virtual s32 SetStyle(s32 part, s32 style, bool val);
+    virtual s32 SetStyle(s32 part, s32 style, s32 val);
+    virtual s32 SetStyle(s32 part, s32 style, float val);
+    virtual s32 SetStyle(s32 part, s32 style, const vec4 &val);
+    virtual void vfunc2C();
+    virtual void vfunc30();
+    virtual void vfunc34();
+    virtual void vfunc38();
+    virtual s32 SetItemStyle(s32 part, s32 style, bool val);
+    virtual s32 SetItemStyle(s32 part, s32 style, s32 val);
+    virtual s32 SetItemStyle(s32 part, s32 style, float val);
+    virtual s32 SetItemStyle(s32 part, s32 style, const vec4 &val);
+
+    s32 SetPartStyle(s32 part, s32 style, bool val);
+    s32 SetPartStyle(s32 part, s32 style, s32 val);
+    s32 SetPartStyle(s32 part, s32 style, float val);
+    s32 SetPartStyle(s32 part, s32 style, const vec4 &val);
+    s32 SetPartStyleRaw(s32 part, s32 style, bool val);
+    s32 SetPartStyleRaw(s32 part, s32 style, s32 val);
+    s32 SetPartStyleRaw(s32 part, s32 style, float val);
+    s32 SetPartStyleRaw(s32 part, s32 style, const vec4 &val);
+    s32 IsTextDone();
+    s32 ShowText(s32 unused, s32 part);
+    s32 SetItemParam(s32 param, const vec4 &val);
+
+    u8 pad04[0x20 - 0x04];
+    paf::PhSPrim p20;
+    PhStyledPrim_XM *pE0;
+    u8 padE4[0xC];
+    paf::PhSPrim pF0;
+    PhStyledPrim_XM *p1B0;
+    u8 pad1B4[0xC];
+    paf::PhSPrim p1C0;
+    PhSText_XM *text280;
+    PhSText_XM *text284;
+    PhSText_XM *text288;
+    u8 pad28C[0x2C0 - 0x28C];
+    PhSPrimExt_XM p2C0;
+    paf::PhSPrim p680;
+    PhStyledPrim_XM *p740;
+    u8 pad744[0xC];
+    paf::PhSPrim p750;
+    paf::PhSPrim p810;
+    PhSPrimExt_XM p8D0;
+    paf::PhSPrim pC90;
+    PhStyledPrim_XM *pD50;
+    PhStyledPrim_XM *pD54;
+    PhStyledPrim_XM *pD58;
+    PhStyledPrim_XM *pD5C;
+    PhStyledPrim_XM *pD60;
+    PhStyledPrim_XM *pD64;
+    PhStyledPrim_XM *pD68;
+    PhStyledPrim_XM *pD6C;
+    u8 padD70[0xDC0 - 0xD70];
+    vec4 colorDC0;
+    u8 padDD0[0xE20 - 0xDD0];
+    vec4 colorE20;
+    u8 padE30[0xE40 - 0xE30];
+    vec4 colorE40;
+    u8 padE50[0xE60 - 0xE50];
+    vec4 colorE60;
+    u8 padE70[0xF80 - 0xE70];
+    vec4 colorF80;
+    u8 padF90[0xFA0 - 0xF90];
+    vec4 colorFA0;
+    u8 padFB0[0x1000 - 0xFB0];
+    vec4 color1000;
+    u8 pad1010[0x1020 - 0x1010];
+    vec4 color1020;
+    u8 pad1030[0x1040 - 0x1030];
+    vec4 color1040;
+    u8 pad1050[0x11A0 - 0x1050];
+    vec4 color11A0;
+    u8 pad11B0[0x1530 + XMAPP_150_P10 - 0x11B0]; /* the fields behind it are 0x10 lower at 1.00 */
+    bool animating;
+    s32 state1544;
+    s32 mode;
+    u8 pad154C[0x1558 - 0x154C];
+    s32 unk1558;
+    u8 pad155C[0x1564 - 0x155C];
+    float scale1564;
+    float scale1568;
+    u8 pad156C[0x1570 - 0x156C];
+    vec4 param1570;
+    vec4 param1580;
+    vec4 param1590;
+    vec4 param15A0;
+    vec4 param15B0;
+    u8 pad15C0[0x15D0 - 0x15C0];
+    vec4 param15D0;
+    vec4 param15E0;
+    vec4 param15F0;
+    vec4 param1600;
+};
+typedef char chk_PhAppearXmItem_XM[(sizeof(PhAppearXmItem_XM) == 0x1600 + XMAPP_150_P10) ? 1 : -1];
+
+extern "C" s32 func_0009339C(PhAppearXmItem_XM *item, s32 out, u32 sel) {
+    PhStyledPrim_XM *p;
     switch (sel) {
-    case 0: func_0000AC60(out, *(s32 *) (arg0 + 0x84)); break;
+    case 0: func_0000AC60(out, item->p20.tex); break;
     case 1:
-        p = *(s32 **) (arg0 + 0xE0);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pE0;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
-    case 2: func_0000AC60(out, *(s32 *) (arg0 + 0x154)); break;
+    case 2: func_0000AC60(out, item->pF0.tex); break;
     case 3:
-        p = *(s32 **) (arg0 + 0x1B0);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->p1B0;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
-    case 7: func_0000AC60(out, *(s32 *) (arg0 + 0x934)); break;
-    case 8: func_0000AC60(out, *(s32 *) (arg0 + 0x224)); break;
-    case 9: func_0000AC60(out, *(s32 *) (arg0 + 0x7B4)); break;
-    case 10: func_0000AC60(out, *(s32 *) (arg0 + 0xCF4)); break;
-    case 11: func_0000AC60(out, *(s32 *) (arg0 + 0x874)); break;
+    case 7: func_0000AC60(out, item->p8D0.tex); break;
+    case 8: func_0000AC60(out, item->p1C0.tex); break;
+    case 9: func_0000AC60(out, item->p750.tex); break;
+    case 10: func_0000AC60(out, item->pC90.tex); break;
+    case 11: func_0000AC60(out, item->p810.tex); break;
     case 12:
-        p = *(s32 **) (arg0 + 0xD50);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD50;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 13:
-        p = *(s32 **) (arg0 + 0xD54);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD54;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
-    case 14: func_0000AC60(out, *(s32 *) (arg0 + 0x324)); break;
-    case 15: func_0000AC60(out, *(s32 *) (arg0 + 0x6E4)); break;
+    case 14: func_0000AC60(out, item->p2C0.tex); break;
+    case 15: func_0000AC60(out, item->p680.tex); break;
     case 16:
-        p = *(s32 **) (arg0 + 0x740);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->p740;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 17:
-        p = *(s32 **) (arg0 + 0xD58);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD58;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 18:
-        p = *(s32 **) (arg0 + 0xD5C);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD5C;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 19:
-        p = *(s32 **) (arg0 + 0xD60);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD60;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 20:
-        p = *(s32 **) (arg0 + 0xD64);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD64;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 21:
-        p = *(s32 **) (arg0 + 0xD68);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD68;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     case 22:
-        p = *(s32 **) (arg0 + 0xD6C);
-        if (p != 0) func_0000AC60(out, p[0x19]);
+        p = item->pD6C;
+        if (p != 0) func_0000AC60(out, p->tex);
         break;
     default: return -1;
     }
@@ -2255,74 +2389,29 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CCB8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007CDB4);
 #endif
 
-#if FW_VERSION < 201
-struct Appear_7D294 {
-    u8 pad0[0x280];
-    s32 f280;
-    s32 f284;
-    s32 f288;
-    s32 Method(s32 unused, s32 id);
-};
-#endif
-
+#if FW_VERSION < 200
+s32 PhAppearXmItem_XM::ShowText(s32 unused, s32 part) {
+    switch (part) {
+    case 4:
+        if (text280 != NULL) {
+            func_0004A5A4((s32) text280);
+            text280->visible = true;
+        }
+        return 0;
+    case 5:
 #if FW_VERSION == 100
-s32 Appear_7D294::Method(s32 unused, s32 id) {
-    switch (id) {
-    case 4:
-        if (f280 != 0) {
-            func_0004A5A4(f280);
-            *(u8 *) (f280 + 0xC) = 1;
-        }
-        return 0;
-    case 5:
-        if (f284 != 0) {
-            func_0004A5A4(f284);
-            *(u8 *) (f284 + 0xC) = 1;
+        if (text284 != NULL) {
+#else
+        if (text284 != NULL && unk1558 == 2) {
+#endif
+            func_0004A5A4((s32) text284);
+            text284->visible = true;
         }
         return 0;
     case 6:
-        if (f288 != 0) {
-            func_0004A5A4(f288);
-            *(u8 *) (f288 + 0xC) = 1;
-        }
-        return 0;
-    default:
-        return -1;
-    }
-}
-#elif FW_VERSION < 200
-struct XmItemText_150 {
-    u8 pad00[0xC];
-    bool visible;
-};
-struct Appear_7D294_150 {
-    u8 pad0[0x280];
-    XmItemText_150 *f280;
-    XmItemText_150 *f284;
-    XmItemText_150 *f288;
-    u8 pad28C[0x1558 - 0x28C];
-    s32 mode;
-    s32 Method(s32 unused, s32 id);
-};
-
-s32 Appear_7D294_150::Method(s32 unused, s32 id) {
-    switch (id) {
-    case 4:
-        if (f280 != 0) {
-            func_0004A5A4((s32) f280);
-            f280->visible = true;
-        }
-        return 0;
-    case 5:
-        if (f284 != 0 && mode == 2) {
-            func_0004A5A4((s32) f284);
-            f284->visible = true;
-        }
-        return 0;
-    case 6:
-        if (f288 != 0) {
-            func_0004A5A4((s32) f288);
-            f288->visible = true;
+        if (text288 != NULL) {
+            func_0004A5A4((s32) text288);
+            text288->visible = true;
         }
         return 0;
     default:
@@ -2333,128 +2422,7 @@ s32 Appear_7D294_150::Method(s32 unused, s32 id) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007D294);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-/* style interface shared by the drawing parts of an XMB item and the item itself */
-struct PhStyled_XM {
-    virtual void vfunc00();
-    virtual void vfunc04();
-    virtual void vfunc08();
-    virtual s32 SetStyle(s32 style, bool val);
-    virtual s32 SetStyle(s32 style, s32 val);
-    virtual s32 SetStyle(s32 style, float val);
-    virtual s32 SetStyle(s32 style, const vec4 &val);
-};
-
-struct PhSText_XM {
-    s32 SetStyle(s32 style, bool val);
-    s32 SetStyle(s32 style, s32 val);
-    s32 SetStyle(s32 style, float val);
-    s32 SetStyle(s32 style, const vec4 &val);
-};
-
-/* primitive with its own copies (0x3C0 bytes) */
-struct PhSPrimExt_XM : public paf::PhSPrim {
-    using paf::PhSPrim::SetStyle;
-    s32 SetStyle(s32 style, s32 val);
-    s32 GetStyle(s32 style, s32 &val);
-    u8 padC0[0x3C0 - 0xC0];
-};
-
-struct PhAppearXmItem_XM : public PhStyled_XM {
-    using PhStyled_XM::SetStyle;
-    virtual s32 SetStyle(s32 part, s32 style, bool val);
-    virtual s32 SetStyle(s32 part, s32 style, s32 val);
-    virtual s32 SetStyle(s32 part, s32 style, float val);
-    virtual s32 SetStyle(s32 part, s32 style, const vec4 &val);
-    virtual void vfunc2C();
-    virtual void vfunc30();
-    virtual void vfunc34();
-    virtual void vfunc38();
-    virtual s32 SetItemStyle(s32 part, s32 style, bool val);
-    virtual s32 SetItemStyle(s32 part, s32 style, s32 val);
-    virtual s32 SetItemStyle(s32 part, s32 style, float val);
-    virtual s32 SetItemStyle(s32 part, s32 style, const vec4 &val);
-
-    s32 SetPartStyle(s32 part, s32 style, bool val);
-    s32 SetPartStyle(s32 part, s32 style, s32 val);
-    s32 SetPartStyle(s32 part, s32 style, float val);
-    s32 SetPartStyle(s32 part, s32 style, const vec4 &val);
-    s32 SetPartStyleRaw(s32 part, s32 style, bool val);
-    s32 SetPartStyleRaw(s32 part, s32 style, s32 val);
-    s32 SetPartStyleRaw(s32 part, s32 style, float val);
-    s32 SetPartStyleRaw(s32 part, s32 style, const vec4 &val);
-    s32 IsTextDone();
-    s32 SetItemParam(s32 param, const vec4 &val);
-
-    u8 pad04[0x20 - 0x04];
-    paf::PhSPrim p20;
-    PhStyled_XM *pE0;
-    u8 padE4[0xC];
-    paf::PhSPrim pF0;
-    PhStyled_XM *p1B0;
-    u8 pad1B4[0xC];
-    paf::PhSPrim p1C0;
-    PhSText_XM *text280;
-    PhSText_XM *text284;
-    PhSText_XM *text288;
-    u8 pad28C[0x2C0 - 0x28C];
-    PhSPrimExt_XM p2C0;
-    paf::PhSPrim p680;
-    PhStyled_XM *p740;
-    u8 pad744[0xC];
-    paf::PhSPrim p750;
-    paf::PhSPrim p810;
-    PhSPrimExt_XM p8D0;
-    paf::PhSPrim pC90;
-    PhStyled_XM *pD50;
-    PhStyled_XM *pD54;
-    PhStyled_XM *pD58;
-    PhStyled_XM *pD5C;
-    PhStyled_XM *pD60;
-    PhStyled_XM *pD64;
-    PhStyled_XM *pD68;
-    PhStyled_XM *pD6C;
-    u8 padD70[0xDC0 - 0xD70];
-    vec4 colorDC0;
-    u8 padDD0[0xE20 - 0xDD0];
-    vec4 colorE20;
-    u8 padE30[0xE40 - 0xE30];
-    vec4 colorE40;
-    u8 padE50[0xE60 - 0xE50];
-    vec4 colorE60;
-    u8 padE70[0xF80 - 0xE70];
-    vec4 colorF80;
-    u8 padF90[0xFA0 - 0xF90];
-    vec4 colorFA0;
-    u8 padFB0[0x1000 - 0xFB0];
-    vec4 color1000;
-    u8 pad1010[0x1020 - 0x1010];
-    vec4 color1020;
-    u8 pad1030[0x1040 - 0x1030];
-    vec4 color1040;
-    u8 pad1050[0x11A0 - 0x1050];
-    vec4 color11A0;
-    u8 pad11B0[0x1540 - 0x11B0];
-    bool animating;
-    s32 state1544;
-    s32 mode;
-    u8 pad154C[0x1564 - 0x154C];
-    float scale1564;
-    float scale1568;
-    u8 pad156C[0x1570 - 0x156C];
-    vec4 param1570;
-    vec4 param1580;
-    vec4 param1590;
-    vec4 param15A0;
-    vec4 param15B0;
-    u8 pad15C0[0x15D0 - 0x15C0];
-    vec4 param15D0;
-    vec4 param15E0;
-    vec4 param15F0;
-    vec4 param1600;
-};
-typedef char chk_PhAppearXmItem_XM[(sizeof(PhAppearXmItem_XM) == 0x1610) ? 1 : -1];
-
+#if FW_VERSION < 200
 s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, bool val) {
     switch (part) {
     case 0: p20.SetStyle(style, val); break;
@@ -2512,6 +2480,16 @@ s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, s32 val) {
     case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
     default: return SetStyle(part, style, val);
     }
+#if FW_VERSION == 100
+    if (part == 0) {
+        p2C0.SetStyle(style, val);
+        p8D0.SetStyle(style, val);
+    }
+    if (part == 3) {
+        if (p1B0 != NULL) p1B0->SetStyle(style, val);
+        if (p740 != NULL) p740->SetStyle(style, val);
+    }
+#else
     if (part == 0 && style == 0x19) {
         p2C0.SetStyle(style, val);
         p8D0.SetStyle(style, val);
@@ -2525,6 +2503,7 @@ s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, s32 val) {
         p2C0.SetStyle(style, val);
         p8D0.SetStyle(style, val);
     }
+#endif
     return 0;
 }
 
@@ -2615,6 +2594,7 @@ s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, const vec4 &val) {
             color11A0 = val;
             colorF80.w = 0.8f;
             color11A0.w = 0.0f;
+#if FW_VERSION >= 150
             if (state1544 == 0) {
                 vec4 color(val.x, val.y, val.z, 0.0f);
                 pD50->SetStyle(style, color);
@@ -2623,13 +2603,18 @@ s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, const vec4 &val) {
                 pD50->SetStyle(style, color);
             }
             return 0;
+#endif
         }
     } else if (style == 0x10 && part == 8) {
+#if FW_VERSION == 100
+        param15D0 = val;
+#else
         vec4 pos = p20.pos + val;
         return p1C0.SetStyle(style, pos);
     } else if (style == 0x10 && part == 9) {
         vec4 pos = p20.pos + val;
         return p750.SetStyle(style, pos);
+#endif
     }
 
     switch (part) {
@@ -2661,11 +2646,13 @@ s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, const vec4 &val) {
     return 0;
 }
 
+#if FW_VERSION >= 150
 s32 PhAppearXmItem_XM::IsTextDone() {
     if (mode != 2) return 1;
     if (text280 != NULL && func_0004BE34((s32) text280) != 0) return 1;
     return 0;
 }
+#endif
 
 s32 PhAppearXmItem_XM::SetPartStyleRaw(s32 part, s32 style, bool val) {
     switch (part) {
@@ -2796,8 +2783,10 @@ s32 PhAppearXmItem_XM::SetItemParam(s32 param, const vec4 &val) {
     case 54: param15B0 = val; break;
     case 55: break;
     case 56: param1600 = val; break;
+#if FW_VERSION >= 150
     case 58: param15D0 = val; break;
     case 57:
+#endif
     default: return SetStyle(param, val);
     }
     return 0;
@@ -2824,628 +2813,9 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097F7C);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000980D4);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_000939C4(u8 *arg0, s32 sel, s32 v, bool w) {
-    switch (sel) {
-    case 0: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x20, v, w); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xE0) + 0xC))(*(s32 *) (arg0 + 0xE0), v, w);
-        break;
-    case 2: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xF0, v, w); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x1B0) + 0xC))(*(s32 *) (arg0 + 0x1B0), v, w);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_00049FE8(*(s32 *) (arg0 + 0x280), v, w);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_00049FE8(*(s32 *) (arg0 + 0x284), v, w);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_00049FE8(*(s32 *) (arg0 + 0x288), v, w);
-        break;
-    case 7: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x8D0, v, w); break;
-    case 8: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x1C0, v, w); break;
-    case 9: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x750, v, w); break;
-    case 10: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC90, v, w); break;
-    case 11: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x810, v, w); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD50) + 0xC))(*(s32 *) (arg0 + 0xD50), v, w);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD54) + 0xC))(*(s32 *) (arg0 + 0xD54), v, w);
-        break;
-    case 14: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x2C0, v, w); break;
-    case 15: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x680, v, w); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x740) + 0xC))(*(s32 *) (arg0 + 0x740), v, w);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD58) + 0xC))(*(s32 *) (arg0 + 0xD58), v, w);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD5C) + 0xC))(*(s32 *) (arg0 + 0xD5C), v, w);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD60) + 0xC))(*(s32 *) (arg0 + 0xD60), v, w);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD64) + 0xC))(*(s32 *) (arg0 + 0xD64), v, w);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD68) + 0xC))(*(s32 *) (arg0 + 0xD68), v, w);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD6C) + 0xC))(*(s32 *) (arg0 + 0xD6C), v, w);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, bool)) (*(u8 **) arg0 + 0x1C))(arg0, sel, v, w);
-    }
-    return 0;
-}
-
-extern "C" s32 func_00093B1C(u8 *arg0, s32 sel, s32 v, s32 w) {
-    switch (sel) {
-    case 0: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x20, v, w); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xE0) + 0x10))(*(s32 *) (arg0 + 0xE0), v, w);
-        break;
-    case 2: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0xF0, v, w); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x280), v, w);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x284), v, w);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x288), v, w);
-        break;
-    case 7: func_0003DE84((s32) (arg0 + 0x8D0), v, w); break;
-    case 8: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x1C0, v, w); break;
-    case 9: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x750, v, w); break;
-    case 10: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0xC90, v, w); break;
-    case 11: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x810, v, w); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD50) + 0x10))(*(s32 *) (arg0 + 0xD50), v, w);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD54) + 0x10))(*(s32 *) (arg0 + 0xD54), v, w);
-        break;
-    case 14: func_0003DE84((s32) (arg0 + 0x2C0), v, w); break;
-    case 15: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x680, v, w); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD58) + 0x10))(*(s32 *) (arg0 + 0xD58), v, w);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD5C) + 0x10))(*(s32 *) (arg0 + 0xD5C), v, w);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD60) + 0x10))(*(s32 *) (arg0 + 0xD60), v, w);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD64) + 0x10))(*(s32 *) (arg0 + 0xD64), v, w);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD68) + 0x10))(*(s32 *) (arg0 + 0xD68), v, w);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD6C) + 0x10))(*(s32 *) (arg0 + 0xD6C), v, w);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
-    }
-    if (sel == 0) {
-        func_0003DE84((s32) (arg0 + 0x2C0), v, w);
-        func_0003DE84((s32) (arg0 + 0x8D0), v, w);
-    }
-    if (sel == 3) {
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
-    }
-    return 0;
-}
-
-extern "C" s32 func_00093D20(u8 *arg0, s32 sel, s32 v, float f) {
-    switch (sel) {
-    case 0: func_00055204((int *)((arg0 + 0x20)), v, f); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xE0) + 0x14))(*(s32 *) (arg0 + 0xE0), v, f);
-        break;
-    case 2: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x1B0) + 0x14))(*(s32 *) (arg0 + 0x1B0), v, f);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_0004A184(*(s32 *) (arg0 + 0x280), v, f);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_0004A184(*(s32 *) (arg0 + 0x284), v, f);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_0004A184(*(s32 *) (arg0 + 0x288), v, f);
-        break;
-    case 7: func_00055204((int *)((arg0 + 0x8D0)), v, f); break;
-    case 8: func_00055204((int *)((arg0 + 0x1C0)), v, f); break;
-    case 9: func_00055204((int *)((arg0 + 0x750)), v, f); break;
-    case 10: func_00055204((int *)((arg0 + 0xC90)), v, f); break;
-    case 11: func_00055204((int *)((arg0 + 0x810)), v, f); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD50) + 0x14))(*(s32 *) (arg0 + 0xD50), v, f);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD54) + 0x14))(*(s32 *) (arg0 + 0xD54), v, f);
-        break;
-    case 14: func_00055204((int *)((arg0 + 0x2C0)), v, f); break;
-    case 15: func_00055204((int *)((arg0 + 0x680)), v, f); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x740) + 0x14))(*(s32 *) (arg0 + 0x740), v, f);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD58) + 0x14))(*(s32 *) (arg0 + 0xD58), v, f);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD5C) + 0x14))(*(s32 *) (arg0 + 0xD5C), v, f);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD60) + 0x14))(*(s32 *) (arg0 + 0xD60), v, f);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD64) + 0x14))(*(s32 *) (arg0 + 0xD64), v, f);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD68) + 0x14))(*(s32 *) (arg0 + 0xD68), v, f);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD6C) + 0x14))(*(s32 *) (arg0 + 0xD6C), v, f);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
-    }
-    return 0;
-}
-#endif
-
 #if FW_VERSION < 201
 vec4 operator*(const vec4 &a, float f);
 vec4 operator+(const vec4 &a, const vec4 &b);
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_00093E78(u8 *arg0, s32 sel, s32 v, const vec4 &vec) {
-    if (v == 0x12) {
-        switch (sel) {
-        case 0: {
-            *(vec4 *) (arg0 + 0xDC0) = vec * *(float *) (arg0 + 0x1554);
-            *(vec4 *) (arg0 + 0xFA0) = vec * *(float *) (arg0 + 0x1558);
-            s32 st;
-            ((s32 (*)(void *, s32, s32 *)) func_0003DEDC)(arg0 + 0x2C0, 0x19, &st);
-            if (st == 3) {
-                vec4 tmp = vec + *(const vec4 *) (arg0 + 0x15D0);
-                (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x48))(arg0, 0xE, 0x12, tmp);
-            }
-            ((s32 (*)(void *, s32, s32 *)) func_0003DEDC)(arg0 + 0x8D0, 0x19, &st);
-            if (st == 3) {
-                vec4 tmp = vec + *(const vec4 *) (arg0 + 0x15E0);
-                (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x48))(arg0, 7, 0x12, tmp);
-            }
-            if (*(s32 *) (arg0 + 0x1534 + XMAPP_150_P10) == 0 && *(u8 *) (arg0 + 0x1530 + XMAPP_150_P10) == 0) {
-                ((paf::PhSPrim *) (arg0 + 0x20))->SetStyle(0x12, *(const vec4 *) (arg0 + 0xFA0));
-                return 0;
-            }
-            break;
-        }
-        case 1:
-            *(vec4 *) (arg0 + 0xE40) = vec * *(float *) (arg0 + 0x1554);
-            *(vec4 *) (arg0 + 0x1020) = vec * *(float *) (arg0 + 0x1558);
-            if (*(s32 *) (arg0 + 0x1534 + XMAPP_150_P10) == 0 && *(u8 *) (arg0 + 0x1530 + XMAPP_150_P10) == 0) {
-                s32 p = *(s32 *) (arg0 + 0xE0);
-                if (p != 0) {
-                    (*(s32 (**)(s32, s32, const vec4 &)) (*(u8 **) p + 0x18))(p, 0x12, *(const vec4 *) (arg0 + 0x1020));
-                    return 0;
-                }
-            }
-            break;
-        case 7:
-            *(vec4 *) (arg0 + 0xE20) = vec * *(float *) (arg0 + 0x1554);
-            *(vec4 *) (arg0 + 0x1000) = vec * *(float *) (arg0 + 0x1558);
-            if (*(s32 *) (arg0 + 0x1534 + XMAPP_150_P10) == 0 && *(u8 *) (arg0 + 0x1530 + XMAPP_150_P10) == 0) {
-                ((paf::PhSPrim *) (arg0 + 0x8D0))->SetStyle(0x12, *(const vec4 *) (arg0 + 0x1000));
-                return 0;
-            }
-            break;
-        case 14:
-            *(vec4 *) (arg0 + 0xE60) = vec * *(float *) (arg0 + 0x1554);
-            *(vec4 *) (arg0 + 0x1040) = vec * *(float *) (arg0 + 0x1558);
-            if (*(s32 *) (arg0 + 0x1534 + XMAPP_150_P10) == 0 && *(u8 *) (arg0 + 0x1530 + XMAPP_150_P10) == 0) {
-                ((paf::PhSPrim *) (arg0 + 0x2C0))->SetStyle(0x12, *(const vec4 *) (arg0 + 0x1040));
-                return 0;
-            }
-            break;
-        }
-    } else if (v == 0x13 && sel == 12) {
-        if (*(s32 *) (arg0 + 0xD50) != 0) {
-            *(vec4 *) (arg0 + 0xF80) = vec;
-            *(vec4 *) (arg0 + 0x11A0) = vec;
-            *(float *) (arg0 + 0xF8C) = 0.8f;
-            *(float *) (arg0 + 0x11AC) = 0.0f;
-        }
-    } else if (v == 0x10 && sel == 8) {
-        *(vec4 *) (arg0 + 0x15C0) = vec;
-    }
-
-    switch (sel) {
-    case 0: ((paf::PhSPrim *) (arg0 + 0x20))->SetStyle(v, vec); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xE0) + 0x18))(*(s32 *) (arg0 + 0xE0), v, vec);
-        break;
-    case 2: ((paf::PhSPrim *) (arg0 + 0xF0))->SetStyle(v, vec); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0x1B0) + 0x18))(*(s32 *) (arg0 + 0x1B0), v, vec);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x280), v, vec);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x284), v, vec);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) ((s32 (*)(s32, s32, const vec4 &)) func_0004A290)(*(s32 *) (arg0 + 0x288), v, vec);
-        break;
-    case 7: ((paf::PhSPrim *) (arg0 + 0x8D0))->SetStyle(v, vec); break;
-    case 8: ((paf::PhSPrim *) (arg0 + 0x1C0))->SetStyle(v, vec); break;
-    case 9: ((paf::PhSPrim *) (arg0 + 0x750))->SetStyle(v, vec); break;
-    case 10: ((paf::PhSPrim *) (arg0 + 0xC90))->SetStyle(v, vec); break;
-    case 11: ((paf::PhSPrim *) (arg0 + 0x810))->SetStyle(v, vec); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD50) + 0x18))(*(s32 *) (arg0 + 0xD50), v, vec);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD54) + 0x18))(*(s32 *) (arg0 + 0xD54), v, vec);
-        break;
-    case 14: ((paf::PhSPrim *) (arg0 + 0x2C0))->SetStyle(v, vec); break;
-    case 15: ((paf::PhSPrim *) (arg0 + 0x680))->SetStyle(v, vec); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0x740) + 0x18))(*(s32 *) (arg0 + 0x740), v, vec);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD58) + 0x18))(*(s32 *) (arg0 + 0xD58), v, vec);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD5C) + 0x18))(*(s32 *) (arg0 + 0xD5C), v, vec);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD60) + 0x18))(*(s32 *) (arg0 + 0xD60), v, vec);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD64) + 0x18))(*(s32 *) (arg0 + 0xD64), v, vec);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD68) + 0x18))(*(s32 *) (arg0 + 0xD68), v, vec);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, const vec4 &)) (**(u8 ***) (arg0 + 0xD6C) + 0x18))(*(s32 *) (arg0 + 0xD6C), v, vec);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, const vec4 &)) (*(u8 **) arg0 + 0x28))(arg0, sel, v, vec);
-    }
-    return 0;
-}
-
-extern "C" s32 func_0009439C(u8 *arg0, s32 sel, s32 v, bool w) {
-    switch (sel) {
-    case 0: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x20, v, w); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xE0) + 0xC))(*(s32 *) (arg0 + 0xE0), v, w);
-        break;
-    case 2: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xF0, v, w); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x1B0) + 0xC))(*(s32 *) (arg0 + 0x1B0), v, w);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_00049FE8(*(s32 *) (arg0 + 0x280), v, w);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_00049FE8(*(s32 *) (arg0 + 0x284), v, w);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_00049FE8(*(s32 *) (arg0 + 0x288), v, w);
-        break;
-    case 7: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x8D0, v, w); break;
-    case 8: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x1C0, v, w); break;
-    case 9: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x750, v, w); break;
-    case 10: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0xC90, v, w); break;
-    case 11: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x810, v, w); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD50) + 0xC))(*(s32 *) (arg0 + 0xD50), v, w);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD54) + 0xC))(*(s32 *) (arg0 + 0xD54), v, w);
-        break;
-    case 14: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x2C0, v, w); break;
-    case 15: ((s32(*)(u8 *,s32,bool))func_000551B8)(arg0 + 0x680, v, w); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0x740) + 0xC))(*(s32 *) (arg0 + 0x740), v, w);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD58) + 0xC))(*(s32 *) (arg0 + 0xD58), v, w);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD5C) + 0xC))(*(s32 *) (arg0 + 0xD5C), v, w);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD60) + 0xC))(*(s32 *) (arg0 + 0xD60), v, w);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD64) + 0xC))(*(s32 *) (arg0 + 0xD64), v, w);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD68) + 0xC))(*(s32 *) (arg0 + 0xD68), v, w);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, bool)) (**(u8 ***) (arg0 + 0xD6C) + 0xC))(*(s32 *) (arg0 + 0xD6C), v, w);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, bool)) (*(u8 **) arg0 + 0x1C))(arg0, sel, v, w);
-    }
-    return 0;
-}
-
-extern "C" s32 func_000944F4(u8 *arg0, s32 sel, s32 v, s32 w) {
-    switch (sel) {
-    case 0: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x20, v, w); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xE0) + 0x10))(*(s32 *) (arg0 + 0xE0), v, w);
-        break;
-    case 2: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0xF0, v, w); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x1B0) + 0x10))(*(s32 *) (arg0 + 0x1B0), v, w);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x280), v, w);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x284), v, w);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_0004A0A4(*(s32 *) (arg0 + 0x288), v, w);
-        break;
-    case 7: func_0003DE84((s32) (arg0 + 0x8D0), v, w); break;
-    case 8: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x1C0, v, w); break;
-    case 9: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x750, v, w); break;
-    case 10: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0xC90, v, w); break;
-    case 11: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x810, v, w); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD50) + 0x10))(*(s32 *) (arg0 + 0xD50), v, w);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD54) + 0x10))(*(s32 *) (arg0 + 0xD54), v, w);
-        break;
-    case 14: func_0003DE84((s32) (arg0 + 0x2C0), v, w); break;
-    case 15: ((s32(*)(u8 *,s32,s32,...))func_000550F4)(arg0 + 0x680, v, w); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0x740) + 0x10))(*(s32 *) (arg0 + 0x740), v, w);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD58) + 0x10))(*(s32 *) (arg0 + 0xD58), v, w);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD5C) + 0x10))(*(s32 *) (arg0 + 0xD5C), v, w);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD60) + 0x10))(*(s32 *) (arg0 + 0xD60), v, w);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD64) + 0x10))(*(s32 *) (arg0 + 0xD64), v, w);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD68) + 0x10))(*(s32 *) (arg0 + 0xD68), v, w);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, s32)) (**(u8 ***) (arg0 + 0xD6C) + 0x10))(*(s32 *) (arg0 + 0xD6C), v, w);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, s32)) (*(u8 **) arg0 + 0x20))(arg0, sel, v, w);
-    }
-    return 0;
-}
-
-extern "C" s32 func_0009465C(u8 *arg0, s32 sel, s32 v, float f) {
-    switch (sel) {
-    case 0: func_00055204((int *)((arg0 + 0x20)), v, f); break;
-    case 1:
-        if (*(s32 *) (arg0 + 0xE0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xE0) + 0x14))(*(s32 *) (arg0 + 0xE0), v, f);
-        break;
-    case 2: func_00055204((int *)((arg0 + 0xF0)), v, f); break;
-    case 3:
-        if (*(s32 *) (arg0 + 0x1B0) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x1B0) + 0x14))(*(s32 *) (arg0 + 0x1B0), v, f);
-        break;
-    case 4:
-        if (*(s32 *) (arg0 + 0x280) != 0) func_0004A184(*(s32 *) (arg0 + 0x280), v, f);
-        break;
-    case 5:
-        if (*(s32 *) (arg0 + 0x284) != 0) func_0004A184(*(s32 *) (arg0 + 0x284), v, f);
-        break;
-    case 6:
-        if (*(s32 *) (arg0 + 0x288) != 0) func_0004A184(*(s32 *) (arg0 + 0x288), v, f);
-        break;
-    case 7: func_00055204((int *)((arg0 + 0x8D0)), v, f); break;
-    case 8: func_00055204((int *)((arg0 + 0x1C0)), v, f); break;
-    case 9: func_00055204((int *)((arg0 + 0x750)), v, f); break;
-    case 10: func_00055204((int *)((arg0 + 0xC90)), v, f); break;
-    case 11: func_00055204((int *)((arg0 + 0x810)), v, f); break;
-    case 12:
-        if (*(s32 *) (arg0 + 0xD50) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD50) + 0x14))(*(s32 *) (arg0 + 0xD50), v, f);
-        break;
-    case 13:
-        if (*(s32 *) (arg0 + 0xD54) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD54) + 0x14))(*(s32 *) (arg0 + 0xD54), v, f);
-        break;
-    case 14: func_00055204((int *)((arg0 + 0x2C0)), v, f); break;
-    case 15: func_00055204((int *)((arg0 + 0x680)), v, f); break;
-    case 16:
-        if (*(s32 *) (arg0 + 0x740) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0x740) + 0x14))(*(s32 *) (arg0 + 0x740), v, f);
-        break;
-    case 17:
-        if (*(s32 *) (arg0 + 0xD58) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD58) + 0x14))(*(s32 *) (arg0 + 0xD58), v, f);
-        break;
-    case 18:
-        if (*(s32 *) (arg0 + 0xD5C) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD5C) + 0x14))(*(s32 *) (arg0 + 0xD5C), v, f);
-        break;
-    case 19:
-        if (*(s32 *) (arg0 + 0xD60) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD60) + 0x14))(*(s32 *) (arg0 + 0xD60), v, f);
-        break;
-    case 20:
-        if (*(s32 *) (arg0 + 0xD64) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD64) + 0x14))(*(s32 *) (arg0 + 0xD64), v, f);
-        break;
-    case 21:
-        if (*(s32 *) (arg0 + 0xD68) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD68) + 0x14))(*(s32 *) (arg0 + 0xD68), v, f);
-        break;
-    case 22:
-        if (*(s32 *) (arg0 + 0xD6C) != 0) (*(s32 (**)(s32, s32, float)) (**(u8 ***) (arg0 + 0xD6C) + 0x14))(*(s32 *) (arg0 + 0xD6C), v, f);
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32, float)) (*(u8 **) arg0 + 0x24))(arg0, sel, v, f);
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
-struct XmAppearPrims_947B4 {
-    u8 *vt;
-    u8 pad04[0x1C];
-    paf::PhSPrim p20;
-    s32 fE0;
-    u8 padE4[0xC];
-    paf::PhSPrim pF0;
-    s32 f1B0;
-    u8 pad1B4[0xC];
-    paf::PhSPrim p1C0;
-    s32 f280;
-    s32 f284;
-    s32 f288;
-    u8 pad28C[0x34];
-    paf::PhSPrim p2C0;
-    u8 pad380[0x300];
-    paf::PhSPrim p680;
-    s32 f740;
-    u8 pad744[0xC];
-    paf::PhSPrim p750;
-    paf::PhSPrim p810;
-    paf::PhSPrim p8D0;
-    u8 pad990[0x300];
-    paf::PhSPrim pC90;
-    s32 fD50;
-    s32 fD54;
-    s32 fD58;
-    s32 fD5C;
-    s32 fD60;
-    s32 fD64;
-    s32 fD68;
-    s32 fD6C;
-};
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_000947B4(XmAppearPrims_947B4 *arg0, s32 sel, s32 v, s32 *w) {
-    switch (sel) {
-    case 0: arg0->p20.SetStyle(v, *(vec4 const *)(w)); break;
-    case 1:
-        if (arg0->fE0 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fE0 + 0x18))(arg0->fE0, v, w);
-        break;
-    case 2: arg0->pF0.SetStyle(v, *(vec4 const *)(w)); break;
-    case 3:
-        if (arg0->f1B0 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->f1B0 + 0x18))(arg0->f1B0, v, w);
-        break;
-    case 4:
-        if (arg0->f280 != 0) func_0004A290(arg0->f280, v, (s32) w);
-        break;
-    case 5:
-        if (arg0->f284 != 0) func_0004A290(arg0->f284, v, (s32) w);
-        break;
-    case 6:
-        if (arg0->f288 != 0) func_0004A290(arg0->f288, v, (s32) w);
-        break;
-    case 7: arg0->p8D0.SetStyle(v, *(vec4 const *)(w)); break;
-    case 8: arg0->p1C0.SetStyle(v, *(vec4 const *)(w)); break;
-    case 9: arg0->p750.SetStyle(v, *(vec4 const *)(w)); break;
-    case 10: arg0->pC90.SetStyle(v, *(vec4 const *)(w)); break;
-    case 11: arg0->p810.SetStyle(v, *(vec4 const *)(w)); break;
-    case 12:
-        if (arg0->fD50 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD50 + 0x18))(arg0->fD50, v, w);
-        break;
-    case 13:
-        if (arg0->fD54 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD54 + 0x18))(arg0->fD54, v, w);
-        break;
-    case 14: arg0->p2C0.SetStyle(v, *(vec4 const *)(w)); break;
-    case 15: arg0->p680.SetStyle(v, *(vec4 const *)(w)); break;
-    case 16:
-        if (arg0->f740 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->f740 + 0x18))(arg0->f740, v, w);
-        break;
-    case 17:
-        if (arg0->fD58 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD58 + 0x18))(arg0->fD58, v, w);
-        break;
-    case 18:
-        if (arg0->fD5C != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD5C + 0x18))(arg0->fD5C, v, w);
-        break;
-    case 19:
-        if (arg0->fD60 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD60 + 0x18))(arg0->fD60, v, w);
-        break;
-    case 20:
-        if (arg0->fD64 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD64 + 0x18))(arg0->fD64, v, w);
-        break;
-    case 21:
-        if (arg0->fD68 != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD68 + 0x18))(arg0->fD68, v, w);
-        break;
-    case 22:
-        if (arg0->fD6C != 0) (*(s32 (**)(s32, s32, s32 *)) (*(u8 **) arg0->fD6C + 0x18))(arg0->fD6C, v, w);
-        break;
-    default: return (*(s32 (**)(XmAppearPrims_947B4 *, s32, s32, s32 *)) (arg0->vt + 0x28))(arg0, sel, v, w);
-    }
-    return 0;
-}
-
-extern "C" s32 func_0009490C(u8 *arg0, s32 sel, s32 *v) {
-    switch (sel) {
-    case 0x32:
-        *(s32 *) (arg0 + 0x1560) = v[0];
-        *(s32 *) (arg0 + 0x1564) = v[1];
-        *(s32 *) (arg0 + 0x1568) = v[2];
-        *(s32 *) (arg0 + 0x156C) = v[3];
-        break;
-    case 0x33:
-        *(s32 *) (arg0 + 0x1570) = v[0];
-        *(s32 *) (arg0 + 0x1574) = v[1];
-        *(s32 *) (arg0 + 0x1578) = v[2];
-        *(s32 *) (arg0 + 0x157C) = v[3];
-        break;
-    case 0x34:
-        *(s32 *) (arg0 + 0x1580) = v[0];
-        *(s32 *) (arg0 + 0x1584) = v[1];
-        *(s32 *) (arg0 + 0x1588) = v[2];
-        *(s32 *) (arg0 + 0x158C) = v[3];
-        break;
-    case 0x35:
-        *(s32 *) (arg0 + 0x1590) = v[0];
-        *(s32 *) (arg0 + 0x1594) = v[1];
-        *(s32 *) (arg0 + 0x1598) = v[2];
-        *(s32 *) (arg0 + 0x159C) = v[3];
-        break;
-    case 0x36:
-        *(s32 *) (arg0 + 0x15A0) = v[0];
-        *(s32 *) (arg0 + 0x15A4) = v[1];
-        *(s32 *) (arg0 + 0x15A8) = v[2];
-        *(s32 *) (arg0 + 0x15AC) = v[3];
-        break;
-    case 0x37: break;
-    case 0x38:
-        *(s32 *) (arg0 + 0x15F0) = v[0];
-        *(s32 *) (arg0 + 0x15F4) = v[1];
-        *(s32 *) (arg0 + 0x15F8) = v[2];
-        *(s32 *) (arg0 + 0x15FC) = v[3];
-        break;
-    default: return (*(s32 (**)(u8 *, s32, s32 *)) (*(u8 **) arg0 + 0x18))(arg0, sel, v);
-    }
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 282
@@ -4415,25 +3785,20 @@ block_7:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-struct Sub_9B04C {
-    u8 pad0[0x148];
-    s32 f148;
-};
-
-extern "C" s32 func_0009B04C(s32 a0, s32 sel) {
-    Sub_9B04C *p;
+extern "C" s32 func_0009B04C(PhAppearXmItem_XM *item, s32 sel) {
+    PhSText_XM *p;
     switch (sel) {
     case 4:
-        p = *(Sub_9B04C **)(a0 + 0x280);
-        if (p != 0) return p->f148;
+        p = item->text280;
+        if (p != 0) return p->unk148;
         return 0;
     case 5:
-        p = *(Sub_9B04C **)(a0 + 0x284);
-        if (p != 0) return p->f148;
+        p = item->text284;
+        if (p != 0) return p->unk148;
         return 0;
     case 6:
-        p = *(Sub_9B04C **)(a0 + 0x288);
-        if (p != 0) return p->f148;
+        p = item->text288;
+        if (p != 0) return p->unk148;
         return 0;
     }
     return 0;

@@ -313,11 +313,11 @@ s32 Obj48D60::Method_48D60(s32 *err) {
         *err = -1;
         return 0;
     }
-    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
+    if (func_0004D008((Class_00060948 *)this->f4) - 0x80 < 0) {
         *err = 0x1006;
         return 0;
     }
-    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
+    void *p = func_0004D020(this->f4, func_0004D008((Class_00060948 *)this->f4) - 0x80, 3, 0, err);
     if (p == 0) {
         if (*err == 0x1007) {
             *err = 0x1006;
@@ -343,11 +343,11 @@ s32 Obj48D60::Method_48E5C(s32 *err) {
         *err = 0x1000;
         return 0;
     }
-    if (func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80 < 0) {
+    if (func_0004D008((Class_00060948 *)this->f4) - 0x80 < 0) {
         *err = 0x1006;
         return 0;
     }
-    void *p = func_0004D020(this->f4, func_0004D008((MusicIoBuf4000 *)this->f4) - 0x80, 3, 0, err);
+    void *p = func_0004D020(this->f4, func_0004D008((Class_00060948 *)this->f4) - 0x80, 3, 0, err);
     if (p == 0) {
         if (*err == 0x1007) {
             *err = 0x1000;

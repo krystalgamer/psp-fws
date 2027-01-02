@@ -22,14 +22,14 @@ s32 func_00006340(SceNetDhcpCtx *dc, void *addr)
     spa = dc->lease->yiaddr.s_addr;
     if (func_0000487C(dc, &spa, addr) < 0)
         return -1;
-    for (tries = 4, buf = dc->unk5F8; tries > 0; tries--) {
-        n = sceNetBpfRead(dc->arpBpf, buf, dc->unkBD4);
+    for (tries = 4, buf = dc->arpBuf; tries > 0; tries--) {
+        n = sceNetBpfRead(dc->arpBpf, buf, dc->arpBufLen);
         if (n < 0)
             return -1;
         if (sceKernelPollSema(dc->sema, 1) == 0)
             return 0;
         if (n > 0) {
-            __builtin_memcpy(dc->arpAddr, (u8 *)dc + *(u16 *)(buf + 0x10) + 0x60E, 6);
+            __builtin_memcpy(dc->arpAddr, ((SceNetArpHdr *)(dc->arpBuf + ((struct bpf_hdr *)buf)->bh_hdrlen + sizeof(SceNetEtherHdr)))->sha, 6);
             break;
         }
     }
@@ -52,7 +52,7 @@ s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
     if (ret < 0) {
         return 0;
     }
-    ret = sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0;
+    ret = sceNetBpfRead(dc->arpBpf, dc->arpBuf, dc->arpBufLen) > 0;
     return -ret;
 }
 #else
@@ -65,7 +65,7 @@ s32 func_00006414(SceNetDhcpCtx *dc, void *tpa) {
         return 0;
     }
     ret = 0;
-    if (sceNetBpfRead(dc->arpBpf, dc->unk5F8, dc->unkBD4) > 0) {
+    if (sceNetBpfRead(dc->arpBpf, dc->arpBuf, dc->arpBufLen) > 0) {
         ret = -1;
     }
     return ret;
@@ -1801,70 +1801,43 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000090B4);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009334);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
-s32 *func_0000936C(SceNetApctlEapolCtx *arg0) {
-    s32 *temp_a1;
+#if FW_VERSION >= 201 && FW_VERSION < 282
+SceNetApctlEapolPkt *func_0000936C(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolPkt *pkt;
 
-    temp_a1 = (s32 *)arg0->queueHead;
-    if (arg0->queueTail == temp_a1) {
-        arg0->queueTail = 0;
+    pkt = ctx->pktHead;
+    if (ctx->pktTail == pkt) {
+        ctx->pktTail = NULL;
     }
-    if (temp_a1 != NULL) {
-        arg0->queueHead = (s32 *) *temp_a1;
+    if (pkt != NULL) {
+        ctx->pktHead = pkt->next;
     }
-    arg0->unk2390 = 0;
-    return temp_a1;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 260
-M2C_UNK *func_0000936C(SceNetApctlEapolCtx *arg0) {
-    M2C_UNK *temp_a1;
-
-    temp_a1 = (M2C_UNK *)arg0->queueHead;
-    if (arg0->queueTail == temp_a1) {
-        arg0->queueTail = 0;
-    }
-    if (temp_a1 != NULL) {
-        arg0->queueHead = (M2C_UNK *) *temp_a1;
-    }
-    arg0->unk2390 = 0;
-    return temp_a1;
+    ctx->idleLoops = 0;
+    return pkt;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_0000939C(s32 arg0) {
-    func_000093C0(arg0);
-    return 0xF4240;
+s32 func_0000939C(SceNetApctlEapolCtx *ctx) {
+    func_000093C0(ctx);
+    return 1000000;
 }
 
-s32 func_000093C0(SceNetApctlEapolCtx *obj) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-
-    temp_v0 = obj->timers.timer0;
-    if (temp_v0 != 0) {
-        obj->timers.timer0 = (s32) (temp_v0 - 1);
+s32 func_000093C0(SceNetApctlEapolCtx *ctx) {
+    if (ctx->common.authWhile != 0) {
+        ctx->common.authWhile--;
     }
-    temp_v0_2 = obj->timers.timer1;
-    if (temp_v0_2 != 0) {
-        obj->timers.timer1 = (s32) (temp_v0_2 - 1);
+    if (ctx->common.heldWhile != 0) {
+        ctx->common.heldWhile--;
     }
-    temp_v0_3 = obj->timers.timer2;
-    if (temp_v0_3 != 0) {
-        obj->timers.timer2 = (s32) (temp_v0_3 - 1);
+    if (ctx->common.quietWhile != 0) {
+        ctx->common.quietWhile--;
     }
-    temp_v0_4 = obj->timers.timer3;
-    if (temp_v0_4 != 0) {
-        obj->timers.timer3 = (s32) (temp_v0_4 - 1);
+    if (ctx->common.startWhen != 0) {
+        ctx->common.startWhen--;
     }
-    temp_v0_5 = obj->resp.timer4;
-    if (temp_v0_5 != 0) {
-        obj->resp.timer4 = (s32) (temp_v0_5 - 1);
+    if (ctx->peer.idleWhile != 0) {
+        ctx->peer.idleWhile--;
     }
     return 0;
 }
@@ -1877,21 +1850,21 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009518);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009564);
 
-s32 func_00009708(SceNetApctlEapolCtx *arg0) {
-    sceNetMemset(((u8 *)arg0) + 0x24F4, 0, 0x2C);
-    arg0->state.unk2508 = 5;
-    arg0->state.unk250C = 5;
-    arg0->state.unk2510 = 3;
+s32 func_00009708(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->pae, 0, sizeof(ctx->pae));
+    ctx->pae.heldPeriod = 5;
+    ctx->pae.startPeriod = 5;
+    ctx->pae.maxStart = 3;
     return 0;
 }
 
-s32 func_00009750(SceNetApctlEapolCtx *arg0) {
-    arg0->state.unk2518 = 0;
+s32 func_00009750(SceNetApctlEapolCtx *ctx) {
+    ctx->pae.initDone = 0;
     return 0;
 }
 
-s32 func_0000975C(SceNetApctlEapolCtx *arg0) {
-    return arg0->state.unk2518 == 1;
+s32 func_0000975C(SceNetApctlEapolCtx *ctx) {
+    return ctx->pae.initDone == 1;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000976C);
@@ -1899,30 +1872,15 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000976C);
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_000097D0);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_000097FC(SceNetApctlEapolCtx *arg0) {
-    SceNetApctlEapolState *temp_a4;
-    SceNetApctlEapolTimers *temp_a6;
-    temp_a4 = (SceNetApctlEapolState *)(((u8 *)arg0) + 0x24F4);
-    temp_a6 = (SceNetApctlEapolTimers *)(((u8 *)arg0) + 0x24A0);
-    temp_a6->timer3 = (s32) temp_a4->unk250C;
-    temp_a4->unk2500 = (s32) (temp_a4->unk2500 + 1);
-    temp_a6->unk24B4 = 0;
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 1, 0);
-    return 0;
-}
-#endif
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 func_000097FC(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolPae *pae = &ctx->pae;
+    SceNetApctlEapolCommon *common = &ctx->common;
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-s32 func_000097FC(SceNetApctlEapolCtx *arg0) {
-    SceNetApctlEapolState *temp_a4;
-    SceNetApctlEapolTimers *temp_a6;
-    temp_a4 = (SceNetApctlEapolState *)(((u8 *)arg0) + 0x24F4);
-    temp_a6 = (SceNetApctlEapolTimers *)(((u8 *)arg0) + 0x24A0);
-    temp_a6->timer3 = (s32) temp_a4->unk250C;
-    temp_a4->unk2500 = (s32) (temp_a4->unk2500 + 1);
-    temp_a6->unk24B4 = 0;
-    func_00008BB0(arg0->sockId, ((u8 *)arg0) + 0x1C, ((u8 *)arg0) + 0x10, ((u8 *)arg0) + 0x2398, 1, 1, 1, 0);
+    common->startWhen = pae->startPeriod;
+    pae->startCount++;
+    common->eapolEap = 0;
+    func_00008BB0(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 1 /* EAPOL-Start */, 0);
     return 0;
 }
 #endif
@@ -1932,37 +1890,28 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009858);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009884);
 
-s32 func_0000989C(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24DC = 1;
+s32 func_0000989C(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 1;
     return 0;
 }
 
-s32 func_000098AC(SceNetApctlEapolCtx *arg0) {
-    arg0->state.unk24F4 = 1;
+s32 func_000098AC(SceNetApctlEapolCtx *ctx) {
+    ctx->pae.eapRestart = 1;
     return 0;
 }
 
-s32 func_000098BC(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24DC = 1;
-    arg0->state.unk24FC = 1;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_000098D0(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24DC = 0;
-    arg0->state.unk24FC = 0;
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 2, 0);
+s32 func_000098BC(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 1;
+    ctx->pae.sPortMode = 1;
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-s32 func_000098D0(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24DC = 0;
-    arg0->state.unk24FC = 0;
-    func_00008BB0(arg0->sockId, ((u8 *)arg0) + 0x1C, ((u8 *)arg0) + 0x10, ((u8 *)arg0) + 0x2398, 1, 1, 2, 0);
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 func_000098D0(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 0;
+    ctx->pae.sPortMode = 0;
+    func_00008BB0(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 2 /* EAPOL-Logoff */, 0);
     return 0;
 }
 #endif
@@ -1990,42 +1939,31 @@ s32 func_00009D14(void) {
     return 0;
 }
 
-s32 func_00009D1C(SceNetApctlEapolCtx *arg0) {
-    sceNetMemset(((u8 *)arg0) + 0x2520, 0, 0xBD8);
-    arg0->resp.unk30EC = 5;
+s32 func_00009D1C(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->backend, 0, sizeof(ctx->backend));
+    ctx->backend.authPeriod = 5;
     return 0;
 }
 
-s32 func_00009D58(SceNetApctlEapolCtx *arg0) {
-    arg0->resp.unk30F4 = 0;
+s32 func_00009D58(SceNetApctlEapolCtx *ctx) {
+    ctx->backend.initDone = 0;
     return 0;
 }
 
-s32 func_00009D64(SceNetApctlEapolCtx *arg0) {
-    return arg0->resp.unk30F4 == 1;
+s32 func_00009D64(SceNetApctlEapolCtx *ctx) {
+    return ctx->backend.initDone == 1;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009D74);
 #endif
 
-#if FW_VERSION >= 260 && FW_VERSION < 282
-s32 func_00009E70(SceNetApctlEapolCtx *arg0) {
-    SceNetApctlEapolResp *temp_s1;
-    temp_s1 = (SceNetApctlEapolResp *)(((u8 *)arg0) + 0x2520);
-    sceNetMemcpy((s32) (((u8 *)arg0) + 0x2E), (s32) (((u8 *)arg0) + 0x2B0C), temp_s1->respLen);
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) temp_s1->respLen);
-    temp_s1->unk2528 = 0;
-    return 0;
-}
-#endif
+#if FW_VERSION >= 201 && FW_VERSION < 282
+s32 func_00009E70(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolBackend *backend = &ctx->backend;
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
-s32 func_00009E70(SceNetApctlEapolCtx *arg0) {
-    SceNetApctlEapolResp *temp_s1;
-    temp_s1 = (SceNetApctlEapolResp *)(((u8 *)arg0) + 0x2520);
-    sceNetMemcpy(((u8 *)arg0) + 0x2E, ((u8 *)arg0) + 0x2B0C, temp_s1->respLen);
-    func_00008BB0(arg0->sockId, (s32) (((u8 *)arg0) + 0x1C), (s32) (((u8 *)arg0) + 0x10), (s32) (((u8 *)arg0) + 0x2398), 1, 1, 0, (s32) (u16) temp_s1->respLen);
-    temp_s1->unk2528 = 0;
+    sceNetMemcpy(ctx->txFrame + 0x12 /* Ethernet and EAPOL headers */, ctx->backend.respData, backend->respLen);
+    func_00008BB0(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 0 /* EAP-Packet */, (u16)backend->respLen);
+    backend->eapResp = 0;
     return 0;
 }
 #endif
@@ -2035,21 +1973,21 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009EDC);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_00009F34);
 
-s32 func_00009F64(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24E8 = 1;
+s32 func_00009F64(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppTimeout = 1;
     return 0;
 }
 
-s32 func_00009F74(s32 arg0) {
-    SceNetApctlEapolTimers *temp_v1;
-    temp_v1 = (SceNetApctlEapolTimers *)(arg0 + 0x24A0);
-    temp_v1->unk24B4 = 0;
-    temp_v1->unk24E0 = 0;
+s32 func_00009F74(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolCommon *common = &ctx->common;
+
+    common->eapolEap = 0;
+    common->suppStart = 0;
     return 0;
 }
 
-s32 func_00009F88(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.unk24D4 = 0;
+s32 func_00009F88(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppAbort = 0;
     return 0;
 }
 
@@ -2067,10 +2005,10 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000A16C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000A268);
 
-s32 func_0000A324(SceNetApctlEapolCtx *arg0) {
-    sceNetMemset(((u8 *)arg0) + 0x30F8, 0, 0x64C);
-    arg0->resp.unk3108 = 0xA;
-    func_0000B1C0((s32) arg0);
+s32 func_0000A324(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->peer, 0, sizeof(ctx->peer));
+    ctx->peer.clientTimeout = 10;
+    func_0000B1C0(ctx);
     return 0;
 }
 
@@ -2103,9 +2041,9 @@ s32 func_0000A4C8(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000A4E8);
 
-s32 func_0000A690(SceNetApctlEapolCtx *arg0) {
-    arg0->resp.unk2520 = 1;
-    arg0->resp.unk2524 = 0;
+s32 func_0000A690(SceNetApctlEapolCtx *ctx) {
+    ctx->backend.eapNoResp = 1;
+    ctx->backend.eapReq = 0;
     return 0;
 }
 
@@ -2115,13 +2053,13 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000A738);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000A78C);
 
-s32 func_0000A7D8(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.flag24B8 = 1;
+s32 func_0000A7D8(SceNetApctlEapolCtx *ctx) {
+    ctx->common.eapSuccess = 1;
     return 0;
 }
 
-s32 func_0000A7E8(SceNetApctlEapolCtx *arg0) {
-    arg0->timers.flag24B0 = 1;
+s32 func_0000A7E8(SceNetApctlEapolCtx *ctx) {
+    ctx->common.eapFail = 1;
     return 0;
 }
 
@@ -2218,8 +2156,8 @@ s32 func_0000B79C(void) {
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000B7D8);
 
-void func_0000B894(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    func_00008BB0(arg0, arg1, arg2, arg3, 0, 1, arg4 & 0xFF, arg5 & 0xFFFF);
+void func_0000B894(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 type, s32 len) {
+    func_00008BB0(bpf, frame, src, dst, 0, 1, type & 0xFF, len & 0xFFFF);
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000B8C4);
@@ -2369,13 +2307,11 @@ s32 func_0000DF94(void) {
     return 0;
 }
 
-s32 func_0000DF9C(SceNetApctlEapolCtx *arg0) {
-    if (arg0->unk44 != 0) {
-
-    } else {
-        func_0000CC58((s32) arg0);
+s32 func_0000DF9C(SceNetApctlWpaCtx *ctx) {
+    if (ctx->authMode == 0) {
+        func_0000CC58(ctx);
     }
-    arg0->unk0 = 2;
+    ctx->state = 2;
     return 0;
 }
 
@@ -2412,8 +2348,8 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_006340", D_00010AB4);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_apctl_006340", func_0000E1E4);
 
-s32 func_0000E3A4(SceNetApctlEapolCtx *arg0) {
-    sceKernelSetEventFlag(arg0->evFlagId, 4U);
+s32 func_0000E3A4(SceNetApctlWpaCtx *ctx) {
+    sceKernelSetEventFlag(ctx->evf, 4);
     return 0;
 }
 

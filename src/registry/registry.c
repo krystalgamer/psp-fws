@@ -6116,7 +6116,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00005390);
 #endif
 
 s32 regKeyExists(SceRegCatData *d, const char *name) {
-    SceRegKeyEntry *k = (SceRegKeyEntry *)((u8 *)d + 0x20);
+    SceRegKeyEntry *k = (SceRegKeyEntry *)(d + 1);
     s32 i;
 
     for (i = 0; i < d->numKeys; i++, k++) {
@@ -6167,7 +6167,7 @@ INCLUDE_ASM("nonmatchings/registry", func_00005718);
 #if FW_VERSION < 271
 SceRegKeyEntry *regFindKey(SceRegIndexEntry *cat, const char *name, void **data) {
     SceRegCatData *d = cat->opened->buf;
-    SceRegKeyEntry *k = (SceRegKeyEntry *)((u8 *)d + 0x20);
+    SceRegKeyEntry *k = (SceRegKeyEntry *)(d + 1);
     s32 i;
 
     for (i = 0; i < d->numEntries; i++, k++) {
@@ -6320,8 +6320,8 @@ s32 func_00005340(SceRegCatData *d, SceRegKeyEntry *skip) {
     tmp->bitmap[6] = 0;
     tmp->bitmap[7] = 0;
 
-    src = (SceRegKeyEntry *)((u8 *)d + 0x20);
-    dst = (SceRegKeyEntry *)((u8 *)tmp + 0x20);
+    src = (SceRegKeyEntry *)(d + 1);
+    dst = (SceRegKeyEntry *)(tmp + 1);
     for (i = 0; i < (u16)d->numKeys; i++, src++) {
         if (src != skip) {
             *dst = *src;
@@ -6420,8 +6420,8 @@ s32 func_000058D8(SceRegIndexEntry *cat, SceRegCatData *d) {
     tmp->bitmap[6] = 0;
     tmp->bitmap[7] = 0;
 
-    src = (SceRegKeyEntry *)((u8 *)d + 0x20);
-    dst = (SceRegKeyEntry *)((u8 *)tmp + 0x20);
+    src = (SceRegKeyEntry *)(d + 1);
+    dst = (SceRegKeyEntry *)(tmp + 1);
     for (i = 0; i < (u16)d->numKeys; i++, src++, dst++) {
         *dst = *src;
         switch (src->type) {

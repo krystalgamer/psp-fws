@@ -584,7 +584,7 @@ s32 func_000005F0(SceBtcnfEntry100 *file, const char *name, char *conf, char *pa
 #endif
 
 #if FW_VERSION < 150
-s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
+s32 func_0000083C(SceLoadExecBoot100 *ctx, const char *name, char *conf, s32 arg3)
 {
     char *file[4];
     s32 ret;
@@ -598,14 +598,14 @@ s32 func_0000083C(u8 *ctx, const char *name, char *conf, s32 arg3)
             D_00003064[0] = '\0';
             if (func_000005F0(file, name, D_00003370, D_00003064) >= 0) {
                 conf = D_00003370;
-                *(char **)(ctx + 0x38) = D_00003064;
+                ctx->cnfName = D_00003064;
                 goto load;
             }
         }
     }
     if (conf == NULL)
         conf = "/kd/pspbtcnf_game.txt";
-    *(s32 *)(ctx + 0x38) = arg3;
+    ctx->cnfName = (char *)arg3;
 load:
     file[0] = conf;
     ret = func_00000214(file);
@@ -1377,7 +1377,7 @@ s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
         }
 
         if ((opt->unk20 & 0x10000) == 0) {
-            func_0000083C((u8 *)param, opt->key, opt->path, opt->unk1C);
+            func_0000083C(param, opt->key, opt->path, opt->unk1C);
         }
 
         ret = sceKernelRebootBeforeForKernel(opt);
@@ -1591,7 +1591,7 @@ s32 func_00000EB0(u32 apiType, LoadExecOpt *opt, u32 bufSize, void *bufOrPath, u
 
 do_exec:
     if ((opt->unk20 & 0x10000) == 0) {
-        func_0000083C((u8 *)param, opt->key, opt->path, opt->unk1C);
+        func_0000083C(param, opt->key, opt->path, opt->unk1C);
     }
 
     mod = (SceModInfo100 *)sceKernelFindModuleByName(D_00002AF4);

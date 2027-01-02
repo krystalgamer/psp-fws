@@ -70,29 +70,8 @@ struct VMapVal168F8 {
     }
 };
 #else
-struct VMapVal168F8 {
-    bool f00;
-    u8 *text0;
-    u8 *text1;
-    s32 size0;
-    s32 size1;
-    paf::SurfaceRCPtr<paf::Surface> surf0;
-    paf::SurfaceRCPtr<paf::Surface> surf1;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    inline VMapVal168F8() : f00(false), text0(0), text1(0), size0(0), size1(0), surf0(0), surf1(0) {
-        f1C = -1;
-        f20 = 0;
-        f24 = 0;
-        f28 = 0;
-    }
-    inline ~VMapVal168F8() {
-        surf0 = (paf::Surface *)0;
-        surf1 = (paf::Surface *)0;
-    }
-};
+#include "music_plugin_mediacache.h"
+typedef MediaCacheEntry VMapVal168F8;
 #endif
 
 struct VMapPair {
@@ -127,8 +106,7 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
         func_00018574((MusicList *)obj, it);
         func_000185DC((s32)obj, (s32)&arg1);
         if (arg2 == (s32)0x80040A06) {
-            u8 *v = func_000183F0((u8 *)&obj->map, (s32 *)&arg1);
-            arg2 = *(s32 *)(v + 0x34);
+            arg2 = obj->map.FindOrInsert((s32 *) &arg1)->result;
         } else {
             func_00017B44((s32)obj, (s32)arg1, arg2);
         }
@@ -153,8 +131,7 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_00018C4C(u8 *list, s32 *item);
-extern "C" u8 *func_00018954(u8 *, void *, s32);
+extern "C" u16 *func_00018954(u8 *, void *, s32);
 /* adds an item to the cache (or moves it to the front) and returns its result code */
 extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
     if (arg1 == NULL) {
@@ -168,7 +145,7 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
         func_00018574((MusicList *)obj, it);
         func_000185DC((s32)obj, (s32)&arg1);
         if (arg2 == (s32)0x80040A06) {
-            arg2 = ((VMapVal168F8 *) func_00018C4C((u8 *) &obj->map, (s32 *)&arg1))->f24;
+            arg2 = obj->map.FindOrInsert((s32 *) &arg1)->result;
         } else {
             func_00017B44((s32)obj, (s32)arg1, arg2);
         }
@@ -216,30 +193,25 @@ struct Iter17464 {
 struct List17464 {
     Node17464 *head;
     u8 pad4[8];
-    u8 map[0x828];
+    VMap map;
     Iter17464 begin() { return Iter17464(head->next); }
     Iter17464 end() { return Iter17464(head); }
 };
 typedef Iter17464 (*Erase17464Fn)(List17464 *, Iter17464, Iter17464);
-struct Entry17464 {
-    s32 unk0;
-    u8 *buf4;
-    u8 *buf8;
-};
 extern "C" MusicListIter *func_000182AC(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last);
 extern "C" s32 func_00017464(List17464 *list) {
     Iter17464 it = list->begin();
     while (it != list->end()) {
-        Entry17464 *entry = (Entry17464 *) func_00018C4C(list->map, &(*it));
-        if (entry->buf4 != 0) {
-            delete[] entry->buf4;
-            entry->buf4 = 0;
+        MediaCacheEntry *entry = list->map.FindOrInsert(&(*it));
+        if (entry->text0 != 0) {
+            delete[] entry->text0;
+            entry->text0 = 0;
         }
-        if (entry->buf8 != 0) {
-            delete[] entry->buf8;
-            entry->buf8 = 0;
+        if (entry->text1 != 0) {
+            delete[] entry->text1;
+            entry->text1 = 0;
         }
-        func_000186D8((s32) list->map, (s32) &(*it));
+        func_000186D8((s32) &list->map, (s32) &(*it));
         ++it;
     }
     ((Erase17464Fn) func_000182AC)(list, list->begin(), list->end());
@@ -663,25 +635,16 @@ struct List1744C {
     Iter1744C end() { return Iter1744C(head); }
     Iter1744C Find(s32 key);
 };
-/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
-struct SurfCacheEntry {
-#if FW_VERSION == 100
-    u8 unk0[0x1C];
-#else
-    u8 unk0[0xC];
-#endif
-    s32 size[2];                                /* bytes, or an error */
-    paf::SurfaceRCPtr<paf::Surface> surface[2];
-};
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
+    VMap map;
 #if FW_VERSION < 103
-    u8 mapC[0x828];
+    u8 unk14[0x820];
 #else
-    u8 mapC[0x830];
+    u8 unk14[0x828];
 #endif
-    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
+    long used[2];           /* bytes of all entries' surfaces */
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     s32 Evict(s32 limit, u8 flag);
@@ -693,16 +656,16 @@ s32 S_174E0::Evict(s32 limit, u8 flag) {
     Iter1744C it = this->begin();
     while (it != this->end()) {
         if (flag != 0) {
-            if (((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1] > 0) {
-                total += ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1];
-                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1] = 0;
-                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->surface[1] = (paf::Surface *) 0;
+            if (this->map.FindOrInsert(&(*it))->size1 > 0) {
+                total += this->map.FindOrInsert(&(*it))->size1;
+                this->map.FindOrInsert(&(*it))->size1 = 0;
+                this->map.FindOrInsert(&(*it))->surface1 = (paf::Surface *) 0;
             }
         } else {
-            if (((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0] > 0) {
-                total += ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0];
-                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0] = 0;
-                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->surface[0] = (paf::Surface *) 0;
+            if (this->map.FindOrInsert(&(*it))->size0 > 0) {
+                total += this->map.FindOrInsert(&(*it))->size0;
+                this->map.FindOrInsert(&(*it))->size0 = 0;
+                this->map.FindOrInsert(&(*it))->surface0 = (paf::Surface *) 0;
             }
         }
         if (total >= limit) {
@@ -734,9 +697,9 @@ s32 S_174E0::Erase(Iter1744C *it) {
     if (*it == Iter1744C()) {
         return 0x80070057;
     }
-    this->used[0] -= ((SurfCacheEntry *) func_000183F0(this->mapC, &(*(*it))))->size[0];
-    this->used[1] -= ((SurfCacheEntry *) func_000183F0(this->mapC, &(*(*it))))->size[1];
-    func_000186D8((s32) this->mapC, (s32) &(*(*it)));
+    this->used[0] -= this->map.FindOrInsert(&(*(*it)))->size0;
+    this->used[1] -= this->map.FindOrInsert(&(*(*it)))->size1;
+    func_000186D8((s32) &this->map, (s32) &(*(*it)));
     func_00018574((MusicList *) this, *(MusicListIter *) it);
     return 0;
 }
@@ -746,7 +709,7 @@ s32 S_174E0::Erase(Iter1744C *it) {
     if (*it == Iter1744C()) {
         return 0x80070057;
     }
-    VMapVal168F8 val = *(VMapVal168F8 *) func_00018C4C(this->mapC, &(**it));
+    MediaCacheEntry val = *this->map.FindOrInsert(&(**it));
     this->used[0] -= val.size0;
     this->used[1] -= val.size1;
     if (val.text0 != 0) {
@@ -757,7 +720,7 @@ s32 S_174E0::Erase(Iter1744C *it) {
         operator delete[](val.text1);
         val.text1 = 0;
     }
-    func_000186D8((s32) this->mapC, (s32) &(**it));
+    func_000186D8((s32) &this->map, (s32) &(**it));
     func_00018574((MusicList *) this, *(MusicListIter *) it);
     return 0;
 }

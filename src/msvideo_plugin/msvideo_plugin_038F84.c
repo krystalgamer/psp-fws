@@ -55,10 +55,8 @@ extern "C" s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4)
     }
     return func_0003A540((struct Obj3A540 *) arg0, arg1, arg2, (s32 *) arg3, (s32) arg4);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 func_0002ED14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
     }
@@ -75,15 +73,6 @@ extern "C" s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4)
 }
 
 s32 func_00036EF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg0 == 0) {
-        return 4;
-    }
-    return func_0003A5D8(arg0, arg1, arg2, arg3);
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 func_0002ED14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
     }
@@ -1030,19 +1019,9 @@ extern "C" s32 func_00039FE8(u32 secs, DateTime39FE8 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00013AF0(void *, u32, s32);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00013AF0(void *, u32, s32);
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_00013AF0(void *, u32, s32);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00013AF0(void *, u32, s32);
+
 s32 VideoStateObj::SeekStream(u32 off) {
     s32 r;
     if (off == 0xFFFFFFFF) {
@@ -1061,9 +1040,7 @@ s32 VideoStateObj::SeekStream(u32 off) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A288);
 #endif
 
@@ -1137,62 +1114,7 @@ struct S290_2D26C {
     s32 f0;
     s32 f4, f8, fC;
 };
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-struct S2A4_2D26C {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
-#endif
-
-#if FW_VERSION == 103
-struct Sub2D26C {
-    u8 pad0[0x290];
-    S290_2D26C *f290;
-    u8 pad294[0x10];
-    S2A4_2D26C *f2A4;
-};
-
-struct SFC_2D26C {
-    long f0;
-    long f4;
-    s32 f8;
-};
-
-struct Inner2D26C {
-    s32 f0;
-    s32 f4;
-    u32 count;
-    u8 padC[0x18];
-    s32 f24;
-    u8 pad28[0xBC];
-    void *fE4;
-    u8 padE8[0x14];
-    SFC_2D26C *fFC;
-};
-
-struct Outer2D26C {
-    Inner2D26C *p;
-};
-
-struct Obj_2D800;
-
-extern "C" s32 func_0002D800(Obj_2D800 **);
-
-extern "C" void func_0002D8C0(Outer2D26C *);
-
-extern "C" void *func_00041908(s32);
-
-struct Obj2D440;
-
-extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
-#endif
-
-#if FW_VERSION == 150
 struct S2A4_2D26C {
     s32 f0;
     s32 f4;
@@ -1241,52 +1163,7 @@ extern "C" void *func_00041908(s32);
 struct Obj2D440;
 
 extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
-#endif
 
-#if FW_VERSION == 152
-struct Sub2D26C {
-    u8 pad0[0x290];
-    S290_2D26C *f290;
-    u8 pad294[0x10];
-    S2A4_2D26C *f2A4;
-};
-
-struct SFC_2D26C {
-    long f0;
-    long f4;
-    s32 f8;
-};
-
-struct Inner2D26C {
-    s32 f0;
-    s32 f4;
-    u32 count;
-    u8 padC[0x18];
-    s32 f24;
-    u8 pad28[0xBC];
-    void *fE4;
-    u8 padE8[0x14];
-    SFC_2D26C *fFC;
-};
-
-struct Outer2D26C {
-    Inner2D26C *p;
-};
-
-struct Obj_2D800;
-
-extern "C" s32 func_0002D800(Obj_2D800 **);
-
-extern "C" void func_0002D8C0(Outer2D26C *);
-
-extern "C" void *func_00041908(s32);
-
-struct Obj2D440;
-
-extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002D26C(Outer2D26C *obj) {
     if (obj->p->f0 == 0) {
         return 0x2003;
@@ -1350,7 +1227,7 @@ s32 func_0003A3E4(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Sub3A404 {
     u8 pad0[0xCC];
     s32 unkCC;
@@ -1369,36 +1246,6 @@ struct Obj3A404 {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A404);
 #endif
 
-#if FW_VERSION == 103
-struct Sub3A404 {
-    u8 pad0[0xCC];
-    s32 unkCC;
-    u8 padD0[0xC];
-    u16 unkDC;
-    u16 padDE;
-    s32 *unkE0;
-};
-
-struct Obj3A404 {
-    Sub3A404 *unk0;
-};
-#endif
-
-#if FW_VERSION == 150
-struct Sub3A404 {
-    u8 pad0[0xCC];
-    s32 unkCC;
-    u8 padD0[0xC];
-    u16 unkDC;
-    u16 padDE;
-    s32 *unkE0;
-};
-
-struct Obj3A404 {
-    Sub3A404 *unk0;
-};
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0003A404(void *a0, s32 arg1, s32 *arg2) {
     Sub3A404 *s = ((Obj3A404 *)a0)->unk0;
@@ -1414,20 +1261,16 @@ s32 func_0003A404(void *a0, s32 arg1, s32 *arg2) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
 struct Entry2D440 {
     s32 f0;
     s32 f4;
 };
 
-
 struct SubE4_2D440 {
     Entry2D440 *arr;
     u16 count;
 };
-
 
 struct Trk2D440 {
     u8 pad0[0x90];
@@ -1435,7 +1278,6 @@ struct Trk2D440 {
     u8 pad94[0x1FC];
     s32 *f290;
 };
-
 
 struct Obj2D440 {
     s32 f0;
@@ -1447,7 +1289,6 @@ struct Obj2D440 {
     u8 pad28[0xBC];
     SubE4_2D440 *fE4;
 };
-
 
 extern "C" void *func_00041908(s32);
 
@@ -1499,179 +1340,7 @@ extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
     }
     return 0x2003;
 }
-#endif
 
-#if FW_VERSION == 150
-struct Entry2D440 {
-    s32 f0;
-    s32 f4;
-};
-
-
-struct SubE4_2D440 {
-    Entry2D440 *arr;
-    u16 count;
-};
-
-
-struct Trk2D440 {
-    u8 pad0[0x90];
-    u32 f90;
-    u8 pad94[0x1FC];
-    s32 *f290;
-};
-
-
-struct Obj2D440 {
-    s32 f0;
-    s32 f4;
-    u32 f8;
-    s32 fC;
-    u8 pad10[0x14];
-    u32 f24;
-    u8 pad28[0xBC];
-    SubE4_2D440 *fE4;
-};
-
-
-extern "C" void *func_00041908(s32);
-
-extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
-    u32 total = 1;
-    u32 i;
-    Obj2D440 *o = *arg0;
-    if (o->fC == 0) {
-        return 0x2003;
-    }
-    if (arg2 < arg1 || arg2 > o->f24) {
-        return 0x2004;
-    }
-    SubE4_2D440 *e4 = o->fE4;
-    if (e4 == 0) {
-        return 7;
-    }
-    for (i = 0; i < o->f8; i++) {
-        Trk2D440 *t = (Trk2D440 *) func_00042278((s32) *arg0, i);
-        if (t != 0) {
-            if (t->f290 == 0) {
-                return 7;
-            }
-            if (t->f90 == 0) {
-                total++;
-            } else {
-                total += t->f90;
-            }
-        }
-        o = *arg0;
-    }
-    total++;
-    if (e4->arr != 0) {
-        func_00041C08(e4->arr);
-    }
-    e4->arr = (Entry2D440 *) func_00041908(total * 8);
-    if (e4->arr == 0) {
-        return 1;
-    }
-    if (func_00042FEC(*arg0, e4->arr, total, arg1, arg2) != 0) {
-        return 0x2003;
-    }
-    for (i = 0; i < total; i++) {
-        if (e4->arr[i].f4 == 0) {
-            *arg3 = i;
-            e4->count = i;
-            return 0;
-        }
-    }
-    return 0x2003;
-}
-#endif
-
-#if FW_VERSION == 152
-struct Entry2D440 {
-    s32 f0;
-    s32 f4;
-};
-
-
-struct SubE4_2D440 {
-    Entry2D440 *arr;
-    u16 count;
-};
-
-
-struct Trk2D440 {
-    u8 pad0[0x90];
-    u32 f90;
-    u8 pad94[0x1FC];
-    s32 *f290;
-};
-
-
-struct Obj2D440 {
-    s32 f0;
-    s32 f4;
-    u32 f8;
-    s32 fC;
-    u8 pad10[0x14];
-    u32 f24;
-    u8 pad28[0xBC];
-    SubE4_2D440 *fE4;
-};
-
-
-extern "C" void *func_00041908(s32);
-
-extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
-    u32 total = 1;
-    u32 i;
-    Obj2D440 *o = *arg0;
-    if (o->fC == 0) {
-        return 0x2003;
-    }
-    if (arg2 < arg1 || arg2 > o->f24) {
-        return 0x2004;
-    }
-    SubE4_2D440 *e4 = o->fE4;
-    if (e4 == 0) {
-        return 7;
-    }
-    for (i = 0; i < o->f8; i++) {
-        Trk2D440 *t = (Trk2D440 *) func_00042278((s32) *arg0, i);
-        if (t != 0) {
-            if (t->f290 == 0) {
-                return 7;
-            }
-            if (t->f90 == 0) {
-                total++;
-            } else {
-                total += t->f90;
-            }
-        }
-        o = *arg0;
-    }
-    total++;
-    if (e4->arr != 0) {
-        func_00041C08(e4->arr);
-    }
-    e4->arr = (Entry2D440 *) func_00041908(total * 8);
-    if (e4->arr == 0) {
-        return 1;
-    }
-    if (func_00042FEC(*arg0, e4->arr, total, arg1, arg2) != 0) {
-        return 0x2003;
-    }
-    for (i = 0; i < total; i++) {
-        if (e4->arr[i].f4 == 0) {
-            *arg3 = i;
-            e4->count = i;
-            return 0;
-        }
-    }
-    return 0x2003;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0003528C(s32, s32);
 
 extern "C" s32 func_0003A460(s32 a0, s32 a1) {

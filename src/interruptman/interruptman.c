@@ -539,15 +539,15 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 #endif
 
 s32 sceKernelGetUserIntrStack(void) {
-    u32 v;
+    SceThreadK0 *k0;
     s32 size;
 
     if (g_intrInfo.unk1B4 == 0) {
         size = g_intrInfo.userIntrStackSize;
         return g_intrInfo.userIntrStack + size;
     }
-    __asm__ __volatile__("cfc0 %0, $14" : "=r"(v));
-    return *(s32 *)(v + 0x74);
+    __asm__ __volatile__("cfc0 %0, $14" : "=r"(k0));
+    return k0->userIntrStack;
 }
 #endif
 
@@ -1477,15 +1477,15 @@ INCLUDE_ASM("nonmatchings/interruptman", sceKernelCallSubIntrHandler);
 
 #if FW_VERSION < 150 || FW_VERSION >= 282
 s32 sceKernelGetUserIntrStack(void) {
-    u32 v;
+    SceThreadK0 *k0;
     s32 size;
 
     if (g_intrInfo.unk1B4 == 0) {
         size = g_intrInfo.userIntrStackSize;
         return g_intrInfo.userIntrStack + size;
     }
-    __asm__ __volatile__("cfc0 %0, $14" : "=r"(v));
-    return *(s32 *)(v + 0x74);
+    __asm__ __volatile__("cfc0 %0, $14" : "=r"(k0));
+    return k0->userIntrStack;
 }
 #endif
 

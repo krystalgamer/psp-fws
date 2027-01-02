@@ -6,6 +6,7 @@
 #define PAF_OWN_func_00010420
 #define PAF_OWN_func_0001071C
 #include "paf_decls.h"
+#include "paf_viewjs.h"
 
 #if FW_VERSION == 100
 void func_000101EC(PafRbNode **root, PafRbNode *node) {
@@ -686,12 +687,12 @@ extern "C" void func_000119CC(s32 *t) {
     }
 }
 
-Class_0016F2C0::Class_0016F2C0(char *c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c), unk20(d), unk24((PSJSValueImpl *)0), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0x108);
-    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_0016F288(unk1C, d));
-    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_0016F218(unk1C, d));
-    unk30 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_0016F1A8(unk1C, d));
-    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8), new Class_0016F138(unk1C, d));
+Class_0016F2C0::Class_0016F2C0(PafViewJs *view, int d) : PSJSObject(view->ctx), unk1C(view), unk20(d), unk24((PSJSValueImpl *)0), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0), unk30((PSJSValueImpl *)0) {
+    proto = view->resourceProto;
+    unk24 = PSJSValueImpl::NewFromPool(view->ctx, new Class_0016F288(unk1C, d));
+    unk28 = PSJSValueImpl::NewFromPool(view->ctx, new Class_0016F218(unk1C, d));
+    unk30 = PSJSValueImpl::NewFromPool(view->ctx, new Class_0016F1A8(unk1C, d));
+    unk2C = PSJSValueImpl::NewFromPool(view->ctx, new Class_0016F138(unk1C, d));
 }
 
 s32 func_00011D20(s32 arg0, s32 arg1) {
@@ -713,59 +714,56 @@ M2C_UNK *func_00011D68(void) {
 }
 
 #if FW_VERSION == 100
-static inline bool eq_11D74(const psjsname &a, const psjsname &b) {
-    return *(const int *)&a == *(const int *)&b;
-}
-extern "C" int func_00011D74(char *p, const psjsname &n, PSJSValue *out) {
-    char *tbl = *(char **)(p + 0x1C);
-    if (eq_11D74(n, *(const psjsname *)(tbl + 0x170))) {
-        if (out) *out = *(PSJSValue *)(p + 0x24);
+extern "C" int func_00011D74(Class_0016F2C0 *p, const psjsname &n, PSJSValue *out) {
+    PafViewJs *view = p->unk1C;
+    if (n == view->nameTexturetable) {
+        if (out) *out = p->unk24;
         return 1;
     }
-    if (eq_11D74(n, *(const psjsname *)(tbl + 0x174))) {
-        if (out) *out = *(PSJSValue *)(p + 0x28);
+    if (n == view->namePagetable) {
+        if (out) *out = p->unk28;
         return 1;
     }
-    if (eq_11D74(n, *(const psjsname *)(tbl + 0x178))) {
-        if (out) *out = *(PSJSValue *)(p + 0x30);
+    if (n == view->nameAnimtable) {
+        if (out) *out = p->unk30;
         return 1;
     }
-    if (eq_11D74(n, *(const psjsname *)(tbl + 0x17C))) {
-        if (out) *out = *(PSJSValue *)(p + 0x2C);
+    if (n == view->nameSoundtable) {
+        if (out) *out = p->unk2C;
         return 1;
     }
-    return ((PSJSObject *)p)->PSJSObject::GetAttr(n, out);
+    return p->PSJSObject::GetAttr(n, out);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00011D74);
 #endif
 
 
-void PSJSObject::SetAttrProp1(psjsname const *n, PSJSValue const *v) {
-    char *c = *(char **)((char *)this + 0x1C);
-    s32 id = *(s32 *)n;
-    if (id != *(s32 *)(c + 0x170) && id != *(s32 *)(c + 0x174) && id != *(s32 *)(c + 0x178)) {
-        if (__builtin_expect(id != *(s32 *)(c + 0x17C), 0)) {
+void Class_0016F2C0::SetAttrProp1(psjsname const *n, PSJSValue const *v) {
+    PafViewJs *view = unk1C;
+    psjsname_impl *id = n->impl;
+    if (id != view->nameTexturetable.impl && id != view->namePagetable.impl && id != view->nameAnimtable.impl) {
+        if (__builtin_expect(id != view->nameSoundtable.impl, 0)) {
             PSJSObject::SetAttr(*n, *v);
         }
     }
 }
 
 
-void PSJSObject::DelAttrProp1(psjsname const *n) {
-    char *c = *(char **)((char *)this + 0x1C);
-    s32 id = *(s32 *)n;
-    if (id != *(s32 *)(c + 0x170) && id != *(s32 *)(c + 0x174) && id != *(s32 *)(c + 0x178)) {
-        if (__builtin_expect(id != *(s32 *)(c + 0x17C), 0)) {
+void Class_0016F2C0::DelAttrProp1(psjsname const *n) {
+    PafViewJs *view = unk1C;
+    psjsname_impl *id = n->impl;
+    if (id != view->nameTexturetable.impl && id != view->namePagetable.impl && id != view->nameAnimtable.impl) {
+        if (__builtin_expect(id != view->nameSoundtable.impl, 0)) {
             PSJSObject::DelAttr(*n);
         }
     }
 }
 
-Class_0016F288::Class_0016F288(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F288::Class_0016F288(PafViewJs *view, int x) : PSJSObject(view->ctx) {
     unk20 = x;
-    unk1C = c;
-    proto = *(PSJSValue *)(c + 0x10C);
+    unk1C = view;
+    proto = view->textureTableProto;
     PAF_Resource_DOMGetNodeTable(unk20, 0x400, &unk24);
 }
 
@@ -795,7 +793,7 @@ struct Lk_11FFC {
 };
 
 struct Obj_11FFC : PSJSObject {
-    void *f1C;
+    PafViewJs *f1C;
     s32 f20;
     s32 node;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
@@ -851,9 +849,9 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012140);
 
 extern "C" void func_0000C4D0(s32 *, s32 *);
 
-Class_0016F250::Class_0016F250(char *c, s32 *a) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F250::Class_0016F250(PafViewJs *view, s32 *a) : PSJSObject(view->ctx) {
     func_0000C4D0((s32 *)&unk1C, a);
-    proto = *(PSJSValue *)(c + 0x110);
+    proto = view->textureProto;
 }
 
 s32 func_00012220(s32 arg0, s32 arg1) {
@@ -874,10 +872,10 @@ M2C_UNK *func_00012268(void) {
     return &D_0016F010;
 }
 
-Class_0016F218::Class_0016F218(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F218::Class_0016F218(PafViewJs *view, int x) : PSJSObject(view->ctx) {
     unk20 = x;
-    unk1C = c;
-    proto = *(PSJSValue *)(c + 0x114);
+    unk1C = view;
+    proto = view->pageTableProto;
     PAF_Resource_DOMGetNodeTable(unk20, 0x800, &unk24);
 }
 
@@ -954,12 +952,12 @@ extern "C" void func_00012530(paf::View *v, s32 a, s32 b, u8 f) {
     }
 }
 
-Class_0016F1E0::Class_0016F1E0(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F1E0::Class_0016F1E0(PafViewJs *view, int x, int y) : PSJSObject(view->ctx) {
     unk20 = x;
     unk24 = y;
-    unk1C = c;
+    unk1C = view;
     unk28 = 0;
-    PSJSValue *s = (PSJSValue *)(c + 0x118);
+    PSJSValue *s = &view->pageProto;
     proto = *s;
 }
 
@@ -988,15 +986,14 @@ struct Lock126C8 {
     ~Lock126C8() { sceKernelResumeDispatchThread(id); }
 };
 struct Obj126C8 : public PSJSObject {
-    void *f1C;
+    PafViewJs *f1C;
     s32 f20;
     s32 f24;
     s32 Method_000126C8(const psjsname &name, PSJSValue *out);
 };
 extern "C" PSJSValue func_000095AC(void *, s32);
 s32 Obj126C8::Method_000126C8(const psjsname &name, PSJSValue *out) {
-    void *ctx = f1C;
-    if (__builtin_expect(*(const s32 *)&name != ((struct PSJSContextObj *) ctx)->unk184, 0)) {
+    if (__builtin_expect(name.impl != f1C->nameRoot.impl, 0)) {
         return PSJSObject::GetAttr(name, out);
     }
     if (out != 0) {
@@ -1051,13 +1048,9 @@ struct DispatchLock_12820 {
     DispatchLock_12820() { state = sceKernelSuspendDispatchThread(); }
     ~DispatchLock_12820() { sceKernelResumeDispatchThread(state); }
 };
-struct View_12820 {
-    u8 pad00[0xF4];
-    s32 count;
-};
 struct Page_12820 {
     u8 pad00[0x1C];
-    View_12820 *view;
+    PafViewJs *view;
     s32 pad20;
     void *page;
     s32 wcount;
@@ -1084,9 +1077,9 @@ s32 Val_12820::Call(void *ctx, Val_12820 *self_v, s32 a2, s32 a3, s32 a4, void *
                 pg->wcount += func_00012A94((s32)pg->page);
                 wc = pg->wcount;
             }
-            pg->view->count += wc;
-            if (pg->view->count > 0x110) {
-                pg->view->count -= wc;
+            pg->view->widgetCount += wc;
+            if (pg->view->widgetCount > 0x110) {
+                pg->view->widgetCount -= wc;
                 void *err = PSJS_BuildValueImpl_Error(*(const PSJSContext *)(ctx), (PSJS_EXCEPTION_TYPE)(0), "number of widgets reached to limit.");
                 (*(PSJSValue *)(ret_v) = (PSJSValueImpl *)(err));
                 return 0;
@@ -1106,21 +1099,21 @@ struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageA
 
 s32 PSJSBuiltins::Dom_Fn1(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
-    s32 o;
+    Class_0016F1E0 *o;
     if (impl != 0 && impl->type == 9) {
-        o = (s32) impl->obj;
+        o = (Class_0016F1E0 *) impl->obj;
     } else {
         o = 0;
     }
     {
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 k = *(s32 *) (o + 0x24);
+        s32 k = o->unk24;
         LkPageActivate lock(t0);
         s32 *r = (s32 *) func_0003F340(k);
         if (*r != 0) {
-            ((paf::View *)*(s32 *) (o + 0x1C))->PageClose((void *)*(s32 *) (o + 0x24));
-            s32 *v = *(s32 **) (o + 0x1C);
-            v[0xF4 / 4] -= *(s32 *) (o + 0x28);
+            ((paf::View *) o->unk1C)->PageClose((void *) o->unk24);
+            PafViewJs *v = o->unk1C;
+            v->widgetCount -= o->unk28;
         }
     }
     *ret = *self;
@@ -1133,16 +1126,16 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_000122CC);
 #if FW_VERSION == 100
 s32 PSJSBuiltins::Dom_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
-    s32 o;
+    Class_0016F1E0 *o;
     if (impl != 0 && impl->type == 9) {
-        o = (s32) impl->obj;
+        o = (Class_0016F1E0 *) impl->obj;
     } else {
         o = 0;
     }
     {
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 b = *(s32 *) (o + 0x24);
-        paf::View *a = *(paf::View **) (o + 0x1C);
+        s32 b = o->unk24;
+        paf::View *a = (paf::View *) o->unk1C;
         LkPageActivate lock(t0);
         a->PageActivate((void *)b);
     }
@@ -1165,10 +1158,10 @@ extern "C" s32 func_00012A94(s32 node) {
     return n;
 }
 
-Class_0016F1A8::Class_0016F1A8(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F1A8::Class_0016F1A8(PafViewJs *view, int x) : PSJSObject(view->ctx) {
     unk20 = x;
-    unk1C = c;
-    proto = *(PSJSValue *)(c + 0x11C);
+    unk1C = view;
+    proto = view->animTableProto;
     PAF_Resource_DOMGetNodeTable(unk20, 0x900, &unk24);
 }
 
@@ -1198,7 +1191,7 @@ struct Name_12C30;
 struct Obj_12C30 {
     u8 pad[0x18];
     PSJSContext *ctx;
-    char *unk1C;
+    PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
     s32 GetAttr1(const Name_12C30 &name, PSJSValue *out);
@@ -1249,11 +1242,11 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012D54);
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012D5C);
 #endif
 
-Class_0016F170::Class_0016F170(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F170::Class_0016F170(PafViewJs *view, int x, int y) : PSJSObject(view->ctx) {
     unk20 = x;
     unk24 = y;
-    unk1C = c;
-    PSJSValue *s = (PSJSValue *)(c + 0x120);
+    unk1C = view;
+    PSJSValue *s = &view->animProto;
     proto = *s;
 }
 
@@ -1306,10 +1299,10 @@ int PSJSBuiltins::Dom_Fn3(const PSJSContext &ctx, const PSJSValue &self, int, in
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_00012E98);
 #endif
 
-Class_0016F138::Class_0016F138(char *c, int x) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F138::Class_0016F138(PafViewJs *view, int x) : PSJSObject(view->ctx) {
     unk20 = x;
-    unk1C = c;
-    proto = *(PSJSValue *)(c + 0x124);
+    unk1C = view;
+    proto = view->soundTableProto;
     PAF_Resource_DOMGetNodeTable(unk20, 0x600, &unk24);
 }
 
@@ -1371,11 +1364,11 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_00013204);
 INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001320C);
 #endif
 
-Class_0016F100::Class_0016F100(char *c, int x, int y) : PSJSObject(*(PSJSContext const *)(c + 0xE8)) {
+Class_0016F100::Class_0016F100(PafViewJs *view, int x, int y) : PSJSObject(view->ctx) {
     unk20 = x;
     unk24 = y;
-    unk1C = c;
-    PSJSValue *s = (PSJSValue *)(c + 0x128);
+    unk1C = view;
+    PSJSValue *s = &view->soundProto;
     proto = *s;
 }
 
@@ -1400,16 +1393,16 @@ M2C_UNK *func_0001333C(void) {
 #if FW_VERSION == 100
 s32 PSJSBuiltins::Dom_Fn4(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
-    s32 o;
+    Class_0016F1E0 *o;
     if (impl != 0 && impl->type == 9) {
-        o = (s32) impl->obj;
+        o = (Class_0016F1E0 *) impl->obj;
     } else {
         o = 0;
     }
     {
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 b = *(s32 *) (o + 0x24);
-        s32 a = *(s32 *) (o + 0x1C);
+        s32 b = o->unk24;
+        PafViewJs *a = o->unk1C;
         LkPageActivate lock(t0);
         func_0000B914((void *) a, b);
     }
@@ -1559,9 +1552,9 @@ PafRbNode *func_00013570(PafRbNode **root) {
     return res;
 }
 
-Class_0016F3B8::Class_0016F3B8(char *c) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk1C(c) {
+Class_0016F3B8::Class_0016F3B8(PafViewJs *view) : PSJSObject(view->ctx), unk1C(view) {
     unk2C = 1;
-    proto = *(PSJSValue *)(c + 0x130);
+    proto = view->timerProto;
 }
 
 s32 func_00013DC8(s32 arg0, s32 arg1) {
@@ -1594,13 +1587,12 @@ struct Val_13E1C {
     Val_13E1C(Impl_13E1C *x) : p(x) { if (p) p->ref++; }
     ~Val_13E1C() { if (p) ((PSJSValueImpl *)(p))->DecRef(); }
 };
-struct Sub_13E1C { u8 pad00[0xE8]; s32 ctx; };
-struct Mgr_13E1C { u8 pad00[0x1C]; Sub_13E1C *sub; s32 list20;     Val_13E1C Create(void *a1, void *a2, s32 a3, void *a4, void *a5);
+struct Mgr_13E1C { u8 pad00[0x1C]; PafViewJs *sub; s32 list20;     Val_13E1C Create(void *a1, void *a2, s32 a3, void *a4, void *a5);
 };
 extern const float D_00137278;
 struct L13D30;
 struct V13D30;
-extern "C" void *func_00014624(void *, Sub_13E1C *, void *, float, void *, void *, void *);
+extern "C" void *func_00014624(void *, PafViewJs *, void *, float, void *, void *, void *);
 extern "C" void func_00014B70(L13D30 *, V13D30 **);
 Val_13E1C Mgr_13E1C::Create(void *a1, void *a2, s32 a3, void *a4, void *a5) {
     void *obj = PSJSObject::operator new(0x38);
@@ -1657,10 +1649,6 @@ struct Owner_13F60 {
     List_13F60 list;
 };
 
-struct Ctx_13F60 {
-    u8 pad0[0xEC];
-    Val_13F60 *fEC;
-};
 
 static inline ListIt_13F60 erase_13F60(List_13F60 *lst, ListIt_13F60 it) {
     ListIt_13F60 ret;
@@ -1679,9 +1667,9 @@ void PSJSObject::OnExecCallback(void *obj, void *ctx_p, void *, bool flag) {
     if (!flag) {
         return;
     }
-    Ctx_13F60 *ctx = (Ctx_13F60 *)ctx_p;
+    PafViewJs *ctx = (PafViewJs *)ctx_p;
     DispatchLock_13F60 lock;
-    Owner_13F60 *o = (Owner_13F60 *)getPtr_13F60(ctx->fEC);
+    Owner_13F60 *o = (Owner_13F60 *)ctx->timer.GetObject();
     for (ListIt_13F60 it = o->list.begin(); it != o->list.end(); ++it) {
         if (obj == getPtr_13F60(*it)) {
             erase_13F60(&o->list, it);
@@ -1714,7 +1702,7 @@ struct List_14048 {
 };
 
 struct Mgr_14048 : PSJSObject {
-    char *f1C;
+    PafViewJs *f1C;
     List_14048 list;
     u8 pad24[8];
     bool active;
@@ -1724,7 +1712,8 @@ struct Mgr_14048 : PSJSObject {
 
 struct A13C38;
 extern "C" int func_00014A78(A13C38 *, float);
-extern "C" void func_00014AD0(char *, int, int, bool);
+class PSJSArray;
+extern "C" void func_00014AD0(PSJSArray *, int, int, bool);
 
 void Mgr_14048::OnExecTick(float dt) {
     if (!this->active) {
@@ -1734,10 +1723,10 @@ void Mgr_14048::OnExecTick(float dt) {
         PSJSObject *o = it.p->val.GetObject();
         switch (func_00014A78((A13C38 *) o, dt)) {
         case 1:
-            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
+            ((PSJSExec *) &this->f1C->exec)->RegistExec((void (*)(void *, void *, void *, bool)) func_00014AD0, o, 0, 0, false);
             break;
         case 2:
-            ((PSJSExec *) (this->f1C + 0xF0))->RegistExec(&PSJSObject::OnExecCallback, o, this->f1C, 0, false);
+            ((PSJSExec *) &this->f1C->exec)->RegistExec(&PSJSObject::OnExecCallback, o, this->f1C, 0, false);
             break;
         }
     }
@@ -1858,12 +1847,6 @@ struct PSJSValueInit_13D58 : PSJSValue {
     PSJSValueInit_13D58() { impl = 0; }
 };
 
-struct CtxWrap_13D58 {
-    u8 pad0[0xE8];
-    PSJSContext ctx;
-    u8 padE8[0x12C - 0xE8 - sizeof(PSJSContext)];
-    PSJSValue proto;
-};
 
 class PSJSArray : public PSJSObject {
 public:
@@ -1874,18 +1857,18 @@ public:
     s32 f2C;
     PSJSValue *elems;
     s32 f34;
-    PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f);
+    PSJSArray(const PafViewJs &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f);
     virtual ~PSJSArray();
 };
 
 extern "C" PSJSValueImpl *func_00030598(const PSJSContext *, PSJSValueImpl *);
 
-PSJSArray::PSJSArray(const CtxWrap_13D58 &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f)
+PSJSArray::PSJSArray(const PafViewJs &w, const PSJSValue *a, const PSJSValue *b, s32 n, PSJSValue *arr, float f)
     : PSJSObject(w.ctx), f1C(f), f20(0),
       f24(func_00030598(&w.ctx, a->impl)),
       f28(func_00030598(&w.ctx, b->impl)),
       f2C(n), elems(0), f34(0) {
-    proto = w.proto;
+    proto = w.timerEventProto;
     if (n != 0) {
         elems = new PSJSValueInit_13D58[n];
         for (s32 i = 0; i < f2C; i++) {
@@ -1948,12 +1931,12 @@ extern "C" int func_00014A78(A13C38 *o, float dt) {
     return 0;
 }
 
-extern "C" void func_00014AD0(char *o, int, int, bool b) {
-    if (b && *(int *) (o + 0x34) == 0) {
+extern "C" void func_00014AD0(PSJSArray *o, int, int, bool b) {
+    if (b && o->f34 == 0) {
         PSJSValue out;
         out.impl = 0;
-        PSJSContext const *ctx = *(PSJSContext const **) (o + 0x18);
-        PSJS_ExecFunc(*ctx, *(PSJSValue const *) (o + 0x24), *(PSJSValue *) (o + 0x28), *(int *) (o + 0x2C), *(PSJSValue **) (o + 0x30), &out);
+        PSJSContext const *ctx = o->context;
+        PSJS_ExecFunc(*ctx, o->f24, o->f28, o->f2C, o->elems, &out);
     }
 }
 
@@ -2022,11 +2005,11 @@ PSJSValueList::~PSJSValueList() {
     PSJSHeap::private_free(head);
 }
 
-Class_0016F6B8::Class_0016F6B8(char *c, int d) : PSJSObject(*(PSJSContext const *)(c + 0xE8)), unk24((PSJSValueImpl *)0) {
-    unk20 = c;
+Class_0016F6B8::Class_0016F6B8(PafViewJs *view, int d) : PSJSObject(view->ctx), unk24((PSJSValueImpl *)0) {
+    unk20 = view;
     unk1C = d;
-    proto = *(PSJSValue *)(c + 0xF8);
-    unk24 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+    proto = view->widgetProto;
+    unk24 = PSJSValueImpl::NewFromPool(view->ctx);
 }
 
 s32 func_00014EF0(s32 arg0, s32 arg1) {
@@ -2056,22 +2039,10 @@ struct DispatchLock_153A8 {
 
 extern "C" s32 func_00033ADC(struct ResNode *, u8 **);
 
-struct Names_153A8 {
-    u8 pad0[0x134];
-    psjsname f134;
-    psjsname f138;
-    psjsname f13C;
-    psjsname f140;
-    s32 sym144;
-    u8 pad148[0x20];
-    s32 sym168;
-    u8 pad16C[0x14];
-    psjsname f180;
-};
 
 struct Obj_153A8 : public PSJSObject {
-    void *f1C;
-    Names_153A8 *f20;
+    PafViewJs *f1C;
+    PafViewJs *f20;
     PSJSValue f24;
     s32 GetAttr1(const psjsname &name, PSJSValue *out);
     void SetAttr1(const psjsname &name, const PSJSValue &val);
@@ -2094,13 +2065,13 @@ static inline bool IsWidgetType(paf::PhWidget *w, const char *type) { return (co
 
 /* the script value of a widget's resource node; only this form of the argument, with a flag that is
    always set, reproduces the original code */
-static inline PSJSValue NodeValue(Names_153A8 *names, paf::PhWidget *w, bool hasNode) {
+static inline PSJSValue NodeValue(PafViewJs *names, paf::PhWidget *w, bool hasNode) {
     return func_000095AC(names, hasNode ? w->node : 0);
 }
 
 s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
-    Names_153A8 *n = f20;
-    if (name == n->f134) {
+    PafViewJs *n = f20;
+    if (name == n->nameVisible) {
         if (out != 0) {
             DispatchLock_153A8 lk;
             paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(f1C);
@@ -2112,7 +2083,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
             }
         }
         return 1;
-    } else if (name == n->f138) {
+    } else if (name == n->nameParent) {
         if (out != 0) {
             u8 *parentNode;
             s32 res = func_00033ADC((struct ResNode *) f1C, &parentNode);    /* result never used: reproduces the original source */
@@ -2122,7 +2093,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
             }
         }
         return 1;
-    } else if (name == n->f13C) {
+    } else if (name == n->nameChildren) {
         if (out != 0) {
             DispatchLock_153A8 lk;
             paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(f1C);
@@ -2160,7 +2131,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
             }
         }
         return 1;
-    } else if (name == n->f180) {
+    } else if (name == n->nameName) {
         if (out != 0) {
             DispatchLock_153A8 lk;
             paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(f1C);
@@ -2181,7 +2152,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
             }
         }
         return 1;
-    } else if (name == n->f140) {
+    } else if (name == n->nameOnInit) {
         if (out != 0) {
             *out = f24;
         }
@@ -2194,8 +2165,8 @@ extern const u16 *PSJS_ClassType_ScriptFunc();
 extern const u16 *PSJS_ClassType_NativeFunc();
 
 void Obj_153A8::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    Names_153A8 *n = f20;
-    if (name == n->f134) {
+    PafViewJs *n = f20;
+    if (name == n->nameVisible) {
         DispatchLock_153A8 lk;
         Widget_153A8 *w = *(Widget_153A8 **)func_0003F340(f1C);
         if (w != 0) {
@@ -2205,9 +2176,9 @@ void Obj_153A8::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 w->Hide();
             }
         }
-    } else if (name == n->f138 || name == n->f13C || name == n->f180) {
+    } else if (name == n->nameParent || name == n->nameChildren || name == n->nameName) {
         return;
-    } else if (name == n->f140) {
+    } else if (name == n->nameOnInit) {
         DispatchLock_153A8 lk;
         f24.Assign(*context, *(PSJSValueImpl * const *)&val);
         Widget_153A8 *w = *(Widget_153A8 **)func_0003F340(f1C);
@@ -2229,20 +2200,20 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_000153A8);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00015538(char *p, int *n) {
-    int *k = ((int **) p)[8];
-    if (n[0] == k[0x134 / 4]) return;
-    if (n[0] == k[0x138 / 4]) return;
-    if (n[0] == k[0x13C / 4]) return;
-    if (n[0] == k[0x180 / 4]) return;
-    if (__builtin_expect(n[0] != k[0x140 / 4], 0)) {
-        ((PSJSObject *) p)->PSJSObject::DelAttr(*(psjsname const *) n);
+extern "C" void func_00015538(Class_0016F6B8 *p, const psjsname *n) {
+    PafViewJs *view = p->unk20;
+    if (n->impl == view->nameVisible.impl) return;
+    if (n->impl == view->nameParent.impl) return;
+    if (n->impl == view->nameChildren.impl) return;
+    if (n->impl == view->nameName.impl) return;
+    if (__builtin_expect(n->impl != view->nameOnInit.impl, 0)) {
+        p->PSJSObject::DelAttr(*n);
         return;
     }
-    ((PSJSValue *) (p + 0x24))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+    p->unk24 = PSJSValueImpl::NewFromPool(*p->context);
     {
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 kk = *(s32 *) (p + 0x1C);
+        s32 kk = p->unk1C;
         LkPageActivate lock(t0);
         paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
         if (w != 0) {
@@ -2274,10 +2245,10 @@ extern "C" void func_00015644(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-Class_0016F680::Class_0016F680(char *c, int d) : Class_0016F6B8(c, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0) {
-    proto = *(PSJSValue *)(c + 0xFC);
-    unk28 = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
-    unk2C = PSJSValueImpl::NewFromPool(*(PSJSContext const *)(c + 0xE8));
+Class_0016F680::Class_0016F680(PafViewJs *view, int d) : Class_0016F6B8(view, d), unk28((PSJSValueImpl *)0), unk2C((PSJSValueImpl *)0) {
+    proto = view->sceneProto;
+    unk28 = PSJSValueImpl::NewFromPool(view->ctx);
+    unk2C = PSJSValueImpl::NewFromPool(view->ctx);
 }
 
 s32 func_00015854(s32 arg0, s32 arg1) {
@@ -2301,7 +2272,7 @@ M2C_UNK *func_0001589C(void) {
 #if FW_VERSION == 100
 struct Obj_158A8 : PSJSObject {
     s32 f1C;
-    char *ctx;
+    PafViewJs *ctx;
     s32 f24;
     PSJSValue f28;
     PSJSValue f2C;
@@ -2311,12 +2282,12 @@ struct Obj_158A8 : PSJSObject {
 extern "C" s32 func_00014F44(void *, const psjsname &, PSJSValue *);
 
 s32 Obj_158A8::GetAttr1(const psjsname &name, PSJSValue *out) {
-    void *nm = *(void **) &name;
-    if (__builtin_expect(nm == *(void **) (ctx + 0x144), 1)) {
+    psjsname_impl *nm = name.impl;
+    if (__builtin_expect(nm == ctx->nameOnCancel.impl, 1)) {
         if (out != NULL) {
             *out = f28;
         }
-    } else if (__builtin_expect(nm == *(void **) (ctx + 0x168), 1)) {
+    } else if (__builtin_expect(nm == ctx->nameOnActivate.impl, 1)) {
         if (out != NULL) {
             *out = f2C;
         }
@@ -2341,8 +2312,8 @@ struct Obj_1590C : public Obj_153A8 {
     void SetAttr1(const psjsname &name, const PSJSValue &val);
 };
 void Obj_1590C::SetAttr1(const psjsname &name, const PSJSValue &val) {
-    s32 k = *(const s32 *)&name;
-    if (k == f20->sym144) {
+    psjsname_impl *k = name.impl;
+    if (k == f20->nameOnCancel.impl) {
         cb28.Assign(*context, val.impl);
         Lock_1590C lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);
@@ -2353,7 +2324,7 @@ void Obj_1590C::SetAttr1(const psjsname &name, const PSJSValue &val) {
                 w->SetCallBack(0x80001, 0, 0);
             }
         }
-    } else if (__builtin_expect(k == f20->sym168, 1)) {
+    } else if (__builtin_expect(k == f20->nameOnActivate.impl, 1)) {
         cb2C.Assign(*context, val.impl);
         Lock_1590C lk;
         paf::PhWidget *w = *(paf::PhWidget **)func_0003F340((s32)f1C);
@@ -2373,21 +2344,21 @@ INCLUDE_ASM("nonmatchings/paf_0101EC", func_0001590C);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00015AAC(char *p, int *n) {
-    int *k = ((int **) p)[8];
-    if (__builtin_expect(n[0] == k[0x144 / 4], 0)) {
-        ((PSJSValue *) (p + 0x28))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+extern "C" void func_00015AAC(Class_0016F680 *p, const psjsname *n) {
+    PafViewJs *view = p->unk20;
+    if (__builtin_expect(n->impl == view->nameOnCancel.impl, 0)) {
+        p->unk28 = PSJSValueImpl::NewFromPool(*p->context);
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 kk = *(s32 *) (p + 0x1C);
+        s32 kk = p->unk1C;
         LkPageActivate lock(t0);
         paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
         if (w != 0) {
             w->SetCallBack(0x80001, 0, 0);
         }
-    } else if (__builtin_expect(n[0] == k[0x168 / 4], 1)) {
-        ((PSJSValue *) (p + 0x2C))->operator=((PSJSValueImpl *) PSJSValueImpl::NewFromPool(*((PSJSContext const **) p)[6]));
+    } else if (__builtin_expect(n->impl == view->nameOnActivate.impl, 1)) {
+        p->unk2C = PSJSValueImpl::NewFromPool(*p->context);
         s32 t0 = sceKernelSuspendDispatchThread();
-        s32 kk = *(s32 *) (p + 0x1C);
+        s32 kk = p->unk1C;
         LkPageActivate lock(t0);
         paf::PhHandler *w = (paf::PhHandler *) *(s32 *) func_0003F340(kk);
         if (w != 0) {
@@ -2449,8 +2420,8 @@ extern "C" void func_00015D28(void *arg0, void *arg1, void *arg2, bool arg3) {
     }
 }
 
-Class_0016F648::Class_0016F648(char *c, int d) : Class_0016F6B8(c, d) {
-    proto = *(PSJSValue *)(c + 0xF8);
+Class_0016F648::Class_0016F648(PafViewJs *view, int d) : Class_0016F6B8(view, d) {
+    proto = view->widgetProto;
 }
 
 s32 func_00015EC0(s32 arg0, s32 arg1) {

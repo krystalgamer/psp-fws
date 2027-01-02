@@ -7,7 +7,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -1147,12 +1146,7 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00003AA0(struct Obj464C *, void (*)(void));
-extern "C" void func_0000399C(MsvPlayerCtrl *);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_000039B4(struct Obj464C *, void (*)(void));
 extern "C" void func_000038B0(MsvPlayerCtrl *);
 #endif
@@ -1167,7 +1161,7 @@ void func_0001FC14(VideoStateObj *arg0) {
 
     } else if (func_00004B24(temp_v0) == 0) {
 #if FW_VERSION >= 150
-        ((void (*)(struct Obj464C *))func_00003AA0)((struct Obj464C *) arg0->unk0C);
+        ((void (*)(struct Obj464C *))func_000039B4)((struct Obj464C *) arg0->unk0C);
 #elif FW_VERSION >= 103
         ((void (*)(struct Obj464C *))func_000039B4)((struct Obj464C *) arg0->unk0C);
 #else
@@ -1175,7 +1169,7 @@ void func_0001FC14(VideoStateObj *arg0) {
 #endif
     } else {
 #if FW_VERSION >= 150
-        ((void (*)(s32, s32))func_0000399C)(arg0->unk0C, 0);
+        ((void (*)(s32, s32))func_000038B0)(arg0->unk0C, 0);
 #elif FW_VERSION >= 103
         ((void (*)(s32, s32))func_000038B0)(arg0->unk0C, 0);
 #else
@@ -1240,7 +1234,7 @@ void func_0001FCF4(VideoStateObj *arg0) {
         temp_v0_2 = func_00004B24(temp_v0);
         if (temp_v0_2 == 4) {
 #if FW_VERSION >= 150
-            func_0000399C((MsvPlayerCtrl *) arg0->unk0C);
+            func_000038B0((MsvPlayerCtrl *) arg0->unk0C);
 #elif FW_VERSION >= 103
             func_000038B0((MsvPlayerCtrl *) arg0->unk0C);
 #else
@@ -1248,7 +1242,7 @@ void func_0001FCF4(VideoStateObj *arg0) {
 #endif
         } else if (temp_v0_2 == 5) {
 #if FW_VERSION >= 150
-            ((void (*)(s32, s32))func_00003AA0)(arg0->unk0C, 0);
+            ((void (*)(s32, s32))func_000039B4)(arg0->unk0C, 0);
 #elif FW_VERSION >= 103
             ((void (*)(s32, s32))func_000039B4)(arg0->unk0C, 0);
 #else
@@ -1306,7 +1300,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 
 #if FW_VERSION == 152
 /* opens an icon and scales it; only 160x120 ones are accepted */
-extern "C" void *func_0001C6B0(const char *path, s32 w, s32 h) {
+extern "C" void *func_0001A300(const char *path, s32 w, s32 h) {
     paf::Image *o = 0;
     if (path) {
         o = paf::Image::Open(path, 0, (paf::ImageFormat)0, 0, 0);
@@ -1447,7 +1441,7 @@ struct RCPtr200C0 {
 
 #if FW_VERSION == 150
 /* opens an icon and scales it; only 160x120 ones are accepted */
-extern "C" void *func_0001C6B0(const char *path, s32 w, s32 h) {
+extern "C" void *func_0001A300(const char *path, s32 w, s32 h) {
     paf::Image *o = 0;
     if (path) {
         o = paf::Image::Open(path, 0, (paf::ImageFormat)0, 0, 0);
@@ -1742,7 +1736,7 @@ void func_0001AA28(VecHeader *arg0, void *arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00002DA8(s32);
 
 void Obj204D0::Method_204D0() {
@@ -1763,32 +1757,7 @@ void Obj204D0::Method_204D0() {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00002DD4(s32);
-
-void Obj204D0::Method_204D0() {
-    if (this->f344 != 0) {
-        s32 st = func_00002DD4(this->f344);
-        if (this->vec.size() != 0) {
-            s32 buf[4];
-            if (func_000036E8(this->f344, buf) != 0) {
-                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
-                    if (it->fn != 0) {
-                        it->fn(buf, it->user);
-                    }
-                }
-            }
-        }
-        if (st != 0 && this->cb340 != 0) {
-            this->cb340(st, this->user344);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001AA28(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;

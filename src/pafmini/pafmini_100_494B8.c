@@ -4,7 +4,9 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define func_000494B8 _decl_func_000494B8
 #include "pafmini_decls.h"
+#undef func_000494B8
 
 extern "C" s32 func_0003EFA4();
 extern "C" void func_0003F408(void);

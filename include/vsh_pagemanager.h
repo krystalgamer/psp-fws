@@ -64,6 +64,9 @@ struct PmCallbacks {
     void (*unk8)(int a);                        /* +0x08 (sysconf 1.00: the region changed) */
     void *unkC[(0x18 - 0xC) / 4];
     void (*unk18)(int a);                       /* +0x18 (sysconf 1.00: before pushing the mode's page) */
+#if FW_VERSION >= 150
+    void (*unk1C)(int a);                       /* +0x1C */
+#endif
 };
 
 /* the page stack of the VSH UI. vshmain exports its methods; vshmain 1.00's D_0002B928 is its vtable

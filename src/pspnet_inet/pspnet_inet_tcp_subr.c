@@ -808,7 +808,6 @@ struct tcpcb *tcp_close(struct tcpcb *tp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", tcp_close);
 #endif
 
-#if FW_VERSION < 282
 s32 tcp_freeq(struct tcpcb *tp) {
     struct ipqent *qe;
     s32 rv = 0;
@@ -822,7 +821,6 @@ s32 tcp_freeq(struct tcpcb *tp) {
     }
     return rv;
 }
-#endif
 
 #if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00022F68);
@@ -889,35 +887,6 @@ void *func_00024C00(int cmd, struct sockaddr *sa, void *v)
 #endif
 
 #if FW_VERSION >= 282
-s32 func_000232C0(struct Unk_func_000232C0_0 *arg0) {
-    s32 var_v0;
-    struct Unk_func_000232C0_temp_v1 *temp_v1;
-    struct Unk_func_000232C0_temp_v1_2 *temp_v1_2;
-    struct Unk_func_000232C0_var_s0 *var_s0;
-
-    var_v0 = 0;
-    var_s0 = arg0->unk4;
-    if (var_s0 != NULL) {
-        do {
-            temp_v1 = var_s0->unk0;
-            if (temp_v1 != NULL) {
-                temp_v1->unk4 = (void **) var_s0->unk4;
-            }
-            *var_s0->unk4 = temp_v1;
-            temp_v1_2 = var_s0->unk14;
-            if (temp_v1_2 != NULL) {
-                temp_v1_2->unk18 = (void **) var_s0->unk18;
-            }
-            *var_s0->unk18 = temp_v1_2;
-            sceNetMFreem(var_s0->unkC);
-            sceNetFreeInternal(var_s0);
-            var_s0 = arg0->unk4;
-            var_v0 = 1;
-        } while (var_s0 != NULL);
-    }
-    return var_v0;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00023344);
 #endif
 
@@ -1063,7 +1032,6 @@ void tcp_notify(struct inpcb *inp, s32 error) {
     sowwakeup(so);
 }
 
-#if FW_VERSION < 282
 void tcp_quench(struct inpcb *inp, s32 errno)
 {
 	struct tcpcb *tp = (struct tcpcb *)inp->inp_ppcb;
@@ -1072,6 +1040,7 @@ void tcp_quench(struct inpcb *inp, s32 errno)
 		tp->snd_cwnd = tp->t_segsz;
 }
 
+#if FW_VERSION < 282
 void tcp_mtudisc_callback(struct in_addr addr) {
     in_pcbnotifyall(&tcbtable, addr, 0x7A, tcp_mtudisc);
 }
@@ -1128,15 +1097,6 @@ u32 tcp_mss_to_advertise(struct ifnet *ifp, s32 af) {
 #endif
 
 #if FW_VERSION >= 282
-void func_00023AB8(struct Unk_func_00023AB8_0 *arg0) {
-    struct Unk_func_00023AB8_temp_v1 *temp_v1;
-
-    temp_v1 = arg0->unk10;
-    if (temp_v1 != NULL) {
-        temp_v1->unk78 = (s32) temp_v1->unk26;
-    }
-}
-
 void tcp_mtudisc_callback(struct in_addr addr) {
     in_pcbnotifyall(&tcbtable, addr, 0x7A, tcp_mtudisc);
 }
@@ -2443,7 +2403,7 @@ void func_00024FB0(struct ifnet *ifp, struct mbuf *m) {
     struct ifqueue *inq = 0;
     u16 protocol;
     s32 s;
-    struct sppp *sp = (struct sppp *)ifp;
+    struct sppp *sp = (struct sppp *)ifp; /* CAST-EXCEPTION: NetBSD 1.6 if_spppsubr.c */
 
     if (ifp->if_flags & IFF_UP) {
         ifp->if_data.ifi_ibytes += m->m_pkthdr.len + sp->pp_framebytes;
@@ -2475,25 +2435,25 @@ void func_00024FB0(struct ifnet *ifp, struct mbuf *m) {
     default:
         if (sp->state[IDX_LCP] == STATE_OPENED) {
             u16 prot = htons(protocol);
-            func_00025638(sp, 0xC021, 8, ++sp->pp_seq[IDX_LCP], m->m_pkthdr.len + 2, &prot);
+            func_00025638(sp, PPP_LCP, 8, ++sp->pp_seq[IDX_LCP], m->m_pkthdr.len + 2, &prot);
         }
         ++ifp->if_data.ifi_noproto;
         goto drop;
-    case 0xC021:
+    case PPP_LCP:
         func_00027304(&lcp, sp, m);
         sceNetMFreem(m);
         return;
-    case 0xC023:
+    case PPP_PAP:
         if (sp->pp_phase >= SPPP_PHASE_AUTHENTICATE)
             func_00026F58(sp, m);
         sceNetMFreem(m);
         return;
-    case 0xC223:
+    case PPP_CHAP:
         if (sp->pp_phase >= SPPP_PHASE_AUTHENTICATE)
             func_00026D7C(sp, m);
         sceNetMFreem(m);
         return;
-    case 0x8021:
+    case PPP_IPCP:
         if (sp->pp_phase == SPPP_PHASE_NETWORK)
             func_00027304(&ipcp, sp, m);
         sceNetMFreem(m);
@@ -2562,7 +2522,7 @@ struct mbuf *sppp_dequeue(struct sppp *sp) {
 
 s32 func_000253FC(struct ifnet *ifp, u32 cmd, void *data) {
     struct ifreq_int *ifr = data;
-    struct sppp *sp = (struct sppp *)ifp;
+    struct sppp *sp = (struct sppp *)ifp; /* CAST-EXCEPTION: NetBSD 1.6 if_spppsubr.c */
     s32 s, error = 0, going_up, going_down;
 
     s = _sce_pspnet_spllock();
@@ -2637,8 +2597,8 @@ void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void 
     if (m == NULL) {
         return;
     }
-    *(u32 *)((u8 *)m + 0x1C) = 0;
-    *(u32 *)((u8 *)m + 0x14) = 0;
+    m->m_pkthdr.aux = NULL;
+    m->m_pkthdr.rcvif = NULL;
     m->m_len = hlen + len + 4;
     m->m_pkthdr.len = hlen + len + 4;
     m->m_type = 1;
@@ -2689,34 +2649,41 @@ void func_00025638(struct sppp *sp, u16 proto, u8 type, u8 ident, u16 len, void 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025638);
 #endif
 
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB0C);
+/* control protocols (names of the functions from their place in the tables) */
+const struct cp lcp = {
+    PPP_LCP, IDX_LCP, CP_LCP, "lcp",
+    sppp_lcp_up, sppp_lcp_down, sppp_lcp_open, sppp_lcp_close,
+    sppp_lcp_TO, sppp_lcp_RCR, sppp_lcp_RCN_rej, sppp_lcp_RCN_nak,
+    sppp_lcp_tlu, sppp_lcp_tld, sppp_lcp_tls, sppp_lcp_tlf,
+    sppp_lcp_scr
+};
 
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", lcp);
+const struct cp ipcp = {
+    PPP_IPCP, IDX_IPCP, CP_NCP, "ipcp",
+    sppp_ipcp_up, sppp_ipcp_down, sppp_ipcp_open, sppp_ipcp_close,
+    sppp_ipcp_TO, sppp_ipcp_RCR, sppp_ipcp_RCN_rej, sppp_ipcp_RCN_nak,
+    sppp_ipcp_tlu, sppp_ipcp_tld, sppp_ipcp_tls, sppp_ipcp_tlf,
+    sppp_ipcp_scr
+};
 
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB20);
+const struct cp pap = {
+    PPP_PAP, IDX_PAP, CP_AUTH, "pap",
+    sppp_null, sppp_null, sppp_pap_open, sppp_pap_close,
+    sppp_pap_TO, 0, 0, 0,
+    sppp_pap_tlu, sppp_pap_tld, sppp_null, sppp_null,
+    sppp_pap_scr
+};
 
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB24);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB4C);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", ipcp);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BB90);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", pap);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BBCC);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002BBD0);
-
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", chap);
+const struct cp chap = {
+    PPP_CHAP, IDX_CHAP, CP_AUTH, "chap",
+    sppp_null, sppp_null, sppp_chap_open, sppp_chap_close,
+    sppp_chap_TO, 0, 0, 0,
+    sppp_chap_tlu, sppp_chap_tld, sppp_null, sppp_null,
+    sppp_chap_scr
+};
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002590C);
-#endif
-
-#if FW_VERSION < 103
-INCLUDE_RODATA("nonmatchings/pspnet_inet_tcp_subr", D_0002DFB4);
 #endif
 
 #if FW_VERSION < 201
@@ -2957,11 +2924,11 @@ void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m) {
             break;
         }
     case 11:
-        if (cp->proto != 0xC021)
+        if (cp->proto != PPP_LCP)
             goto illegal;
         break;
     case 9:
-        if (cp->proto != 0xC021)
+        if (cp->proto != PPP_LCP)
             goto illegal;
         if (sp->state[cp->protoidx] != STATE_OPENED) {
             ++ifp->if_data.ifi_ierrors;
@@ -2975,10 +2942,10 @@ void func_00027304(const struct cp *cp, struct sppp *sp, struct mbuf *m) {
         }
         magic = htonl(sp->lcp_magic);
         memcpy(h + 1, &magic, sizeof magic);
-        func_00025638(sp, 0xC021, 10, ident, len - 4, h + 1);
+        func_00025638(sp, PPP_LCP, 10, ident, len - 4, h + 1);
         break;
     case 10:
-        if (cp->proto != 0xC021)
+        if (cp->proto != PPP_LCP)
             goto illegal;
         if (ident != sp->lcp_echoid) {
             ++ifp->if_data.ifi_ierrors;
@@ -3024,13 +2991,7 @@ void sppp_cp_change_state(const struct cp *cp, struct sppp *sp, s32 newstate) {
 }
 
 #if FW_VERSION < 201
-struct lcp_header {
-    u8 type;
-    u8 ident;
-    u16 len;
-};
-
-s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
+s32 sppp_lcp_RCR(struct sppp *sp, struct lcp_header *h, s32 len) {
     u8 *buf, *r, *p;
     s32 origlen, rlen;
     u32 magic;
@@ -3061,10 +3022,10 @@ s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
         case 3:
             if (len >= 4) {
                 authproto = (p[2] << 8) + p[3];
-                if (authproto == 0xC023 && p[1] != 4) {
+                if (authproto == PPP_PAP && p[1] != 4) {
                     break;
                 }
-                if (authproto == 0xC223 && p[1] != 5) {
+                if (authproto == PPP_CHAP && p[1] != 5) {
                     break;
                 }
                 sp->pp_flags |= 0x10;
@@ -3078,7 +3039,7 @@ s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
     }
 
     if (rlen) {
-        func_00025638(sp, 0xC021, 4, h->ident, rlen, buf);
+        func_00025638(sp, PPP_LCP, 4, h->ident, rlen, buf);
         goto end;
     }
 
@@ -3105,15 +3066,15 @@ s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
             continue;
         case 3:
             authproto = (p[2] << 8) + p[3];
-            if (authproto != 0xC023 && authproto != 0xC223) {
-                sp->myauth_proto = 0xC023;
+            if (authproto != PPP_PAP && authproto != PPP_CHAP) {
+                sp->myauth_proto = PPP_PAP;
                 r[2] = sp->myauth_proto >> 8;
                 r[3] = sp->myauth_proto;
                 l = 4;
                 break;
             }
-            if (authproto == 0xC223 && p[4] != 5) {
-                sp->myauth_proto = 0xC223;
+            if (authproto == PPP_CHAP && p[4] != 5) {
+                sp->myauth_proto = PPP_CHAP;
                 r[2] = sp->myauth_proto >> 8;
                 r[3] = sp->myauth_proto;
                 r[4] = 5;
@@ -3131,13 +3092,13 @@ s32 func_00025FCC(struct sppp *sp, struct lcp_header *h, s32 len) {
 
     if (rlen) {
         if (++sp->fail_counter[0] >= sp->lcp_max_failure) {
-            func_00025638(sp, 0xC021, 4, h->ident, rlen, buf);
+            func_00025638(sp, PPP_LCP, 4, h->ident, rlen, buf);
         } else {
-            func_00025638(sp, 0xC021, 3, h->ident, rlen, buf);
+            func_00025638(sp, PPP_LCP, 3, h->ident, rlen, buf);
         }
     } else {
         sp->fail_counter[0] = 0;
-        func_00025638(sp, 0xC021, 2, h->ident, origlen, h + 1);
+        func_00025638(sp, PPP_LCP, 2, h->ident, origlen, h + 1);
     }
 
 end:
@@ -3145,10 +3106,10 @@ end:
     return (rlen == 0);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00025FCC);
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sppp_lcp_RCR);
 #endif
 
-void func_000263D0(struct sppp *sp, u8 *h, s32 len) {
+void sppp_lcp_RCN_nak(struct sppp *sp, u8 *h, s32 len) {
     u8 *buf, *p;
 
     len -= 4;
@@ -3176,7 +3137,7 @@ void func_000263D0(struct sppp *sp, u8 *h, s32 len) {
     sceNetFreeInternal(buf);
 }
 
-void func_00026500(struct sppp *sp) {
+void sppp_lcp_tlu(struct sppp *sp) {
     s32 i;
     u32 mask;
 
@@ -3228,11 +3189,11 @@ void sppp_lcp_check_and_close(struct sppp *sp) {
     if (sppp_ncp_check(sp)) {
         return;
     }
-    D_0002BB24(sp);
+    lcp.Close(sp);
 }
 
 #if FW_VERSION < 201
-s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
+s32 sppp_ipcp_RCR(struct sppp *sp, struct lcp_header *h, s32 len) {
     u8 *buf, *r, *p;
     s32 origlen, rlen;
 
@@ -3260,7 +3221,7 @@ s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
     }
 
     if (rlen) {
-        func_00025638(sp, 0x8021, 4, h->ident, rlen, buf);
+        func_00025638(sp, PPP_IPCP, 4, h->ident, rlen, buf);
         goto end;
     }
 
@@ -3288,12 +3249,12 @@ s32 func_00026788(struct sppp *sp, struct lcp_header *h, s32 len) {
 
     if (rlen) {
         if (++sp->fail_counter[1] >= sp->lcp_max_failure) {
-            func_00025638(sp, 0x8021, 4, h->ident, rlen, buf);
+            func_00025638(sp, PPP_IPCP, 4, h->ident, rlen, buf);
         } else {
-            func_00025638(sp, 0x8021, 3, h->ident, rlen, buf);
+            func_00025638(sp, PPP_IPCP, 3, h->ident, rlen, buf);
         }
     } else {
-        func_00025638(sp, 0x8021, 2, h->ident, origlen, h + 1);
+        func_00025638(sp, PPP_IPCP, 2, h->ident, origlen, h + 1);
     }
 
 end:
@@ -3301,10 +3262,10 @@ end:
     return (rlen == 0);
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00026788);
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", sppp_ipcp_RCR);
 #endif
 
-void func_00026A94(struct sppp *sp, u8 *h, s32 len) {
+void sppp_ipcp_RCN_nak(struct sppp *sp, u8 *h, s32 len) {
     u8 *p;
 
     len -= 4;
@@ -3333,7 +3294,7 @@ void func_00026A94(struct sppp *sp, u8 *h, s32 len) {
     }
 }
 
-void func_00026C04(struct sppp *sp) {
+void sppp_ipcp_scr(struct sppp *sp) {
     u8 opt[6 + 6 + 6];
     s32 i = 0;
 
@@ -3363,7 +3324,7 @@ void func_00026C04(struct sppp *sp) {
     }
 
     sp->confid[IDX_IPCP] = ++sp->pp_seq[IDX_IPCP];
-    func_00025638(sp, 0x8021, 1, sp->confid[IDX_IPCP], i, &opt);
+    func_00025638(sp, PPP_IPCP, 1, sp->confid[IDX_IPCP], i, &opt);
 }
 
 #if FW_VERSION < 201
@@ -3439,14 +3400,14 @@ void func_00026F58(struct sppp *sp, struct mbuf *m) {
     case 1: /* PAP_REQ: SCE only authenticates itself */
         break;
     case 2:
-        _sce_pspnet_callout_stop((u8 *)sp + 0x1FC);
+        _sce_pspnet_callout_stop(sp->ch[IDX_PAP]);
         s = _sce_pspnet_spllock();
         sp->pp_flags &= ~0x10;
         _sce_pspnet_splunlock(s);
         func_0002757C(sp);
         break;
     case 3:
-        _sce_pspnet_callout_stop((u8 *)sp + 0x1FC);
+        _sce_pspnet_callout_stop(sp->ch[IDX_PAP]);
         break;
     }
 }
@@ -3470,8 +3431,8 @@ void func_00026FF4(const struct cp *cp, struct sppp *sp, u32 type, u32 ident, ..
     }
     m->m_type = 1;
     m->m_flags = 2;
-    *(u32 *)((u8 *)m + 0x1C) = 0;
-    *(u32 *)((u8 *)m + 0x14) = 0;
+    m->m_pkthdr.aux = NULL;
+    m->m_pkthdr.rcvif = NULL;
     m->m_next = NULL;
     m->m_nextpkt = NULL;
     m->m_data = (u8 *)m + 0x30;
@@ -3565,7 +3526,7 @@ void func_00027260(void *dummy) {
                 nmagic = htonl(sp->lcp_magic);
                 sp->pp_seq[IDX_LCP] = seq;
             }
-            func_00025638(sp, 0xC021, 9, sp->lcp_echoid, 4, &nmagic);
+            func_00025638(sp, PPP_LCP, 9, sp->lcp_echoid, 4, &nmagic);
         }
     }
     _sce_pspnet_splunlock(s);
@@ -3711,7 +3672,7 @@ s32 func_0002766C(const u8 *s, s32 max) {
 
 #if FW_VERSION < 201
 void func_000276A4(struct ifnet *ifp) {
-    struct sppp *sp = (struct sppp *)ifp;
+    struct sppp *sp = (struct sppp *)ifp; /* CAST-EXCEPTION: NetBSD 1.6 if_spppsubr.c */
     void (*up)(struct sppp *);
     void (*down)(struct sppp *);
     s32 i;
@@ -3779,39 +3740,21 @@ void func_000277E0(struct sppp *sp) {
     }
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_00029330(InetObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+#if FW_VERSION < 282
+s32 sppp_isempty(struct sppp *sp) {
+    s32 s;
+    s32 empty;
 
-    var_s1 = 0;
-    temp_a0 = _sce_pspnet_spllock();
-    if (arg0->unk130 == 0) {
-        var_s1 = arg0->unkD4 == 0;
-    }
-    _sce_pspnet_splunlock(temp_a0);
-    return var_s1;
-}
-#endif
-
-#if FW_VERSION < 151
-s32 func_00029330(InetObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
-
-    var_s1 = 0;
-    temp_a0 = _sce_pspnet_spllock();
-    if ((arg0->unk130 == 0) && (arg0->unkD4 == 0)) {
-        var_s1 = 1;
-    }
-    _sce_pspnet_splunlock(temp_a0);
-    return var_s1;
+    s = _sce_pspnet_spllock();
+    empty = sp->pp_cpq.ifq_len == 0 && sp->pp_if.if_snd.ifq_len == 0;
+    _sce_pspnet_splunlock(s);
+    return empty;
 }
 #endif
 
 #if FW_VERSION < 250
 s32 func_00029384(struct ifnet *ifp, struct mbuf *m, struct sockaddr *dst, struct rtentry *rt) {
-    struct sppp *sp = (struct sppp *)ifp;
+    struct sppp *sp = (struct sppp *)ifp; /* CAST-EXCEPTION: NetBSD 1.6 if_spppsubr.c */
     struct ppp_header *h = NULL;
     s32 s, rv = 0;
     u16 protocol;
@@ -3912,26 +3855,22 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029384);
 #endif
 
 #if FW_VERSION < 282
-void func_00027C20(void) {
-
+void sppp_null(struct sppp *sp) {
 }
 #else
-s32 func_00027830(struct Unk_func_00027830_0 *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+s32 sppp_isempty(struct sppp *sp) {
+    s32 s;
+    s32 empty;
 
-    var_s1 = 0;
-    temp_a0 = _sce_pspnet_spllock();
-    if (arg0->unk130 == 0) {
-        var_s1 = arg0->unkD4 == 0;
-    }
-    _sce_pspnet_splunlock(temp_a0);
-    return var_s1;
+    s = _sce_pspnet_spllock();
+    empty = sp->pp_cpq.ifq_len == 0 && sp->pp_if.if_snd.ifq_len == 0;
+    _sce_pspnet_splunlock(s);
+    return empty;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00027880);
 
-void func_00027C20(void) {
+void sppp_null(struct sppp *sp) {
 }
 #endif
 
@@ -4123,7 +4062,7 @@ void sppp_lcp_scr(struct sppp *sp) {
         opt[i++] = sp->lcp_mru;
     }
     sp->confid[IDX_LCP] = ++sp->pp_seq[IDX_LCP];
-    func_00025638(sp, 0xC021 /* PPP_LCP */, 1 /* CONF_REQ */, sp->confid[IDX_LCP], i, &opt);
+    func_00025638(sp, PPP_LCP, 1 /* CONF_REQ */, sp->confid[IDX_LCP], i, &opt);
 }
 
 void sppp_ipcp_up(struct sppp *sp) {
@@ -4278,106 +4217,61 @@ void sppp_ipcp_tlu(struct sppp *sp) {
     }
 }
 
-void func_00028758(InetObj *arg0) {
-    arg0->unk270 = (s32) (arg0->unk270 & ~0x10);
+void sppp_ipcp_tld(struct sppp *sp) {
+    sp->ipcp_flags &= ~0x10;
 }
 
-#if FW_VERSION < 282
-void func_00028768(struct Unk_func_00028768_0 *arg0) {
-    arg0->unk254 |= 2;
-}
-#else
-void func_00028768(struct Unk_func_00028768_0 *arg0) {
-    arg0->unk254 = (s32) (arg0->unk254 | 2);
-}
-#endif
-
-void func_00028778(InetObj *arg0) {
-    arg0->unk254 = (s32) (arg0->unk254 & ~2);
+void sppp_ipcp_tls(struct sppp *sp) {
+    sp->lcp_protos |= 1 << IDX_IPCP;
 }
 
-#if FW_VERSION == 103
-void func_0002A2DC(struct sppp *arg0) {
-    arg0->lcp_protos |= 4;
-    if (arg0->myauth_proto == 0xC023) {
-        D_0002BBCC(arg0);
-        _sce_pspnet_callout_reset(arg0->ch[2], arg0->unk394, sppp_pap_TO, arg0);
-        arg0->rst_counter[2] = arg0->unk398;
-    }
+void sppp_ipcp_tlf(struct sppp *sp) {
+    sp->lcp_protos &= ~(1 << IDX_IPCP);
 }
-#endif
 
-#if FW_VERSION < 103
 void sppp_pap_open(struct sppp *sp) {
+#if FW_VERSION >= 103
+    sp->lcp_protos |= 1 << IDX_PAP;
+#endif
     if (sp->myauth_proto == PPP_PAP) {
-        D_0002BBCC(sp);
-        _sce_pspnet_callout_reset(sp->ch[IDX_PAP], sp->unk394, sppp_pap_TO, sp);
+        pap.scr(sp);
+        _sce_pspnet_callout_reset(sp->ch[IDX_PAP], sp->unk394, sppp_pap_my_TO, sp);
         sp->rst_counter[IDX_PAP] = sp->unk398;
     }
 }
-#endif
 
-#if FW_VERSION >= 150
-void sppp_pap_open(struct sppp *arg0) {
-    arg0->lcp_protos |= 4;
-    if (arg0->myauth_proto == 0xC023) {
-        D_0002BBCC(arg0);
-        _sce_pspnet_callout_reset(arg0->ch[2], arg0->unk394, sppp_pap_TO, arg0);
-        arg0->rst_counter[2] = arg0->unk398;
+void sppp_pap_close(struct sppp *sp) {
+    if (sp->state[IDX_PAP] != STATE_CLOSED) {
+        sppp_cp_change_state(&pap, sp, STATE_CLOSED);
     }
-}
-#endif
-
 #if FW_VERSION >= 103
-void func_000287F4(InetObj *arg0) {
-    if (arg0->unk188 != 2) {
-        sppp_cp_change_state(&pap, arg0, STATE_CLOSED);
-    }
-    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x1FC);
-    arg0->unk254 = (s32) (arg0->unk254 & ~4);
-}
-#else
-void func_000287F4(InetObj *arg0) {
-    if (arg0->unk188 != 2) {
-        sppp_cp_change_state(&pap, arg0, STATE_CLOSED);
-    }
-}
+    _sce_pspnet_callout_stop(sp->ch[IDX_PAP]);
+    sp->lcp_protos &= ~(1 << IDX_PAP);
 #endif
-
-#if FW_VERSION < 282
-void func_0002884C(void) {
-
 }
-#else
-void func_0002884C(void) {
-}
-#endif
 
-void sppp_pap_TO(void *arg) {
+void sppp_pap_TO(void *cookie) {
+}
+
+void sppp_pap_my_TO(void *arg) {
     struct sppp *sp = arg;
 
     if (--sp->rst_counter[IDX_PAP] < 0) {
         pap.tld(sp);
         sppp_cp_change_state(&pap, sp, STATE_CLOSED);
     } else {
-        _sce_pspnet_callout_reset((u8 *)sp + 0x1FC, sp->unk394, sppp_pap_TO, sp);
+        _sce_pspnet_callout_reset(sp->ch[IDX_PAP], sp->unk394, sppp_pap_my_TO, sp);
         pap.scr(sp);
     }
 }
 
-#if FW_VERSION < 282
-void func_000288E4(void) {
-
+void sppp_pap_tlu(struct sppp *sp) {
 }
-#else
-void func_000288E4(void) {
-}
-#endif
 
 void sppp_pap_tld(struct sppp *sp) {
     _sce_pspnet_callout_stop(sp->ch[IDX_PAP]);
     sp->lcp_protos &= ~(1 << IDX_PAP);
-    D_0002BB24(sp);
+    lcp.Close(sp);
 }
 
 void sppp_pap_scr(struct sppp *sp) {
@@ -4391,62 +4285,24 @@ void sppp_pap_scr(struct sppp *sp) {
                   sizeof(pwdlen), &pwdlen, (u32)pwdlen, sp->myauth_secret, 0);
 }
 
-#if FW_VERSION == 103
-void func_0002A50C(InetObj *arg0) {
-    arg0->unk254 = (s32) (arg0->unk254 | 8);
-}
+void sppp_chap_open(struct sppp *sp) {
+#if FW_VERSION >= 103
+    sp->lcp_protos |= 1 << IDX_CHAP;
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0002A538(InetObj *arg0) {
-    arg0->unk254 = (s32) (arg0->unk254 | 8);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
-void func_0002A548(InetObj *arg0) {
-    if (arg0->unk18C != 2) {
-        sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
+void sppp_chap_close(struct sppp *sp) {
+    if (sp->state[IDX_CHAP] != STATE_CLOSED) {
+        sppp_cp_change_state(&chap, sp, STATE_CLOSED);
     }
-    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x220);
-    arg0->unk254 = (s32) (arg0->unk254 & ~8);
-}
+#if FW_VERSION >= 103
+    _sce_pspnet_callout_stop(sp->ch[IDX_CHAP]);
+    sp->lcp_protos &= ~(1 << IDX_CHAP);
 #endif
-
-#if FW_VERSION < 282
-void func_0002A4DC(void) {
-
-}
-#else
-void func_000289B0(struct Unk_func_000289B0_0 *arg0) {
-    arg0->unk254 = (s32) (arg0->unk254 | 8);
 }
 
-void func_000289C0(InetObj *arg0) {
-    if (arg0->unk18C != 2) {
-        sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
-    }
-    _sce_pspnet_callout_stop(((u8 *)arg0) + 0x220);
-    arg0->unk254 = (s32) (arg0->unk254 & ~8);
+void sppp_chap_TO(void *cookie) {
 }
-#endif
-
-#if FW_VERSION < 103
-void func_000289C0(InetObj *arg0) {
-    if (arg0->unk18C != 2) {
-        sppp_cp_change_state(&chap, arg0, STATE_CLOSED);
-    }
-}
-
-void func_0002A51C(void) {
-
-}
-#endif
-
-#if FW_VERSION >= 282
-void func_00028A18(void) {
-}
-#endif
 
 void func_00028A20(void *cookie) {
     struct sppp *sp = cookie;
@@ -4475,29 +4331,17 @@ void func_00028A20(void *cookie) {
     _sce_pspnet_callout_reset(sp->ch[IDX_CHAP], sp->unk394, func_00028A20, sp);
 }
 
-#if FW_VERSION < 282
-void func_0002A62C(void) {
-
+void sppp_chap_tlu(struct sppp *sp) {
 }
-#else
-void func_00028B30(void) {
-}
-#endif
 
-void func_00028B38(struct sppp *sp) {
+void sppp_chap_tld(struct sppp *sp) {
     _sce_pspnet_callout_stop(sp->ch[IDX_CHAP]);
     sp->lcp_protos &= ~(1 << IDX_CHAP);
-    D_0002BB24(sp);
+    lcp.Close(sp);
 }
 
-#if FW_VERSION < 282
-void func_0002A67C(void) {
-
+void sppp_chap_scr(struct sppp *sp) {
 }
-#else
-void func_00028B7C(void) {
-}
-#endif
 
 void sppp_to_event(const struct cp *cp, struct sppp *sp) {
     s32 s;
@@ -4662,7 +4506,7 @@ drop:
     sceNetMFreem(m);
 }
 
-s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
+s32 pppoe_ioctl(struct ifnet *ifp, u32 cmd, void *data) {
     switch (cmd) {
     case 0x80146971:
         ((struct pppoe_softc *)ifp)->unk504 = 0;
@@ -4710,11 +4554,11 @@ s32 func_00029108(struct ifnet *ifp, u32 cmd, void *data) {
     return 0;
 }
 #elif FW_VERSION > 152
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029108);
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", pppoe_ioctl);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00029280(void *arg) {
+void pppoe_timeout(void *arg) {
     struct pppoe_softc *sc = arg;
     s32 x;
 
@@ -4725,7 +4569,7 @@ void func_00029280(void *arg) {
         if (func_0002BE00(sc) != 0) {
             sc->sc_padi_retried--;
         }
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         _sce_pspnet_splunlock(x);
         break;
     case 2:
@@ -4736,14 +4580,14 @@ void func_00029280(void *arg) {
             sc->sc_state = 1;
             sc->sc_padr_retried = 0;
             func_0002BE00(sc);
-            _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+            _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
             _sce_pspnet_splunlock(x);
             return;
         }
         if (func_00029460(sc) != 0) {
             sc->sc_padr_retried--;
         }
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         _sce_pspnet_splunlock(x);
         break;
     case 4:
@@ -4754,7 +4598,7 @@ void func_00029280(void *arg) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029280);
+INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", pppoe_timeout);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4886,13 +4730,13 @@ s32 func_0002B24C(struct ifnet *outgoing_if, u32 session, const u8 *dest) {
     return outgoing_if->if_output(outgoing_if, m0, &dst, NULL);
 }
 
-void func_0002B350(struct ifnet *ifp) {
-    struct pppoe_softc *sc = (struct pppoe_softc *)ifp;
+void pppoe_start(struct ifnet *ifp) {
+    struct pppoe_softc *sc = (void *)ifp;
     struct mbuf *m;
     u8 *p;
     u32 len;
 
-    if (func_00029330(ifp))
+    if (sppp_isempty(ifp))
         return;
 
     if (sc->sc_state < 3) {
@@ -5004,13 +4848,13 @@ s32 func_0002B640(const char *ethname) {
     ifp->if_type = 0x17;
     ifp->if_hdrlen = 0x14;
     sc->sc_sppp.pp_flags |= 0x21;
-    ifp->if_ioctl = func_00029108;
+    ifp->if_ioctl = pppoe_ioctl;
     ifp->if_snd.ifq_maxlen = 0x32;
     func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
     _sce_pspnet_callout_init(sc->sc_timeout);
-    ifp->if_start = func_0002B350;
+    ifp->if_start = pppoe_start;
     sc->sc_sppp.pp_tls = func_0002BD24;
-    sc->sc_sppp.pp_tlf = func_0002BDB4;
+    sc->sc_sppp.pp_tlf = pppoe_tlf;
     sc->sc_sppp.pp_framebytes = 6;
     _sce_pspnet_if_attach(ifp);
     func_000276A4(ifp);
@@ -5045,13 +4889,13 @@ s32 func_0002B640(const char *ethname) {
     ifp->if_type = 0x17;
     ifp->if_hdrlen = 0x14;
     sc->sc_sppp.pp_flags |= 0x21;
-    ifp->if_ioctl = func_00029108;
+    ifp->if_ioctl = pppoe_ioctl;
     ifp->if_snd.ifq_maxlen = 0x32;
     func_0002C94C(sc->sc_dest, 0xFF, sizeof(sc->sc_dest));
     _sce_pspnet_callout_init(sc->sc_timeout);
-    ifp->if_start = func_0002B350;
+    ifp->if_start = pppoe_start;
     sc->sc_sppp.pp_tls = func_00029F28;
-    sc->sc_sppp.pp_tlf = func_0002BDB4;
+    sc->sc_sppp.pp_tlf = pppoe_tlf;
     sc->sc_sppp.pp_framebytes = 6;
     _sce_pspnet_if_attach(ifp);
     func_000276A4(ifp);
@@ -5241,7 +5085,7 @@ breakbreak:
         sc->unk504 = pppoe_max_step(sc->unk504, 3);
         sc->sc_padr_retried = 0;
         func_00029460(sc);
-        _sce_pspnet_callout_reset(sc->sc_timeout, 500, func_00029280, sc);
+        _sce_pspnet_callout_reset(sc->sc_timeout, 500, pppoe_timeout, sc);
         break;
     case 0x65: /* PADS */
         if (sc == NULL) {
@@ -5300,7 +5144,7 @@ void func_00029F28(struct pppoe_softc *sc){
         psc->unk504 = n;
         psc->sc_padr_retried = 0;
         err = func_0002BE00(psc);
-        _sce_pspnet_callout_reset(psc->sc_timeout, 500, func_00029280, psc);
+        _sce_pspnet_callout_reset(psc->sc_timeout, 500, pppoe_timeout, psc);
         _sce_pspnet_splunlock(x);
     }
 }
@@ -5327,20 +5171,21 @@ void func_0002BD24(struct pppoe_softc *sc){
         psc->unk504 = n;
         psc->sc_padr_retried = 0;
         err = func_0002BE00(psc);
-        _sce_pspnet_callout_reset(psc->sc_timeout, 500, func_00029280, psc);
+        _sce_pspnet_callout_reset(psc->sc_timeout, 500, pppoe_timeout, psc);
         _sce_pspnet_splunlock(x);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_0002BDB4(InetObj *arg0) {
-    if (arg0->unk4BC < 3) {
+void pppoe_tlf(struct sppp *sp) {
+    struct pppoe_softc *sc = (void *)sp;
 
-    } else {
-        arg0->unk4BC = 4;
-        _sce_pspnet_callout_reset(((u8 *)arg0) + 0x4D8, 2, &func_00029280, arg0);
+    if (sc->sc_state < 3) {
+        return;
     }
+    sc->sc_state = 4;
+    _sce_pspnet_callout_reset(sc->sc_timeout, 2, pppoe_timeout, sc);
 }
 #endif
 
@@ -5427,13 +5272,14 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_00029C28);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A1B0);
 
-void func_0002A244(struct Unk_func_0002A244_0 *arg0) {
-    if (arg0->unk4BC < 3) {
+void pppoe_tlf(struct sppp *sp) {
+    struct pppoe_softc *sc = (void *)sp;
 
-    } else {
-        arg0->unk4BC = 4;
-        _sce_pspnet_callout_reset((u8 *)arg0 + 0x4D8, 2, &func_00029280, arg0);
+    if (sc->sc_state < 3) {
+        return;
     }
+    sc->sc_state = 4;
+    _sce_pspnet_callout_reset(sc->sc_timeout, 2, pppoe_timeout, sc);
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_tcp_subr", func_0002A290);

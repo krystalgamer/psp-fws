@@ -43,34 +43,23 @@ struct rttimer_queue *func_0000D188(u32 timeout)
 }
 #endif
 
-#if FW_VERSION < 282
-void func_0000D25C(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-}
-
-s32 func_0000D264(InetObj *arg0, s32 arg1) {
-    if ((arg0->unk34 & 0x2000) && (arg0->unk80 == arg1)) {
-        func_0000D378((struct rtentry *)arg0);
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D254);
-
-void func_0000D330(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-}
-
-s32 func_0000D338(struct Unk_func_0000D338_0 *arg0, s32 arg1) {
-    if ((arg0->unk34 & 0x2000) && (arg0->unk80 == arg1)) {
-        func_0000D378((struct rtentry *)arg0);
-    }
-    return 0;
-}
 #endif
 
+void rt_timer_queue_change(struct rttimer_queue *rtq, s32 timeout) {
+    rtq->rtq_timeout = timeout;
+}
+
+s32 rtflushclone1(struct rtentry *rt, struct rtentry *parent) {
+    if ((rt->rt_flags & RTF_CLONED) && rt->rt_parent == parent) {
+        rtdeletemsg(rt);
+    }
+    return 0;
+}
+
 #if FW_VERSION < 201
-s32 func_0000D378(struct rtentry *rt) {
+s32 rtdeletemsg(struct rtentry *rt) {
     s32 error;
     struct rt_addrinfo info;
 
@@ -107,7 +96,7 @@ s32 func_0000D378(struct rtentry *rt) {
     return error;
 }
 #else
-INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D378);
+INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", rtdeletemsg);
 #endif
 
 static __inline void rt_adjustcount(int af, int cnt) {
@@ -206,7 +195,6 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #define brdaddr info.rti_info[7]
 #define senderr(e) do { error = (e); goto flush; } while (0)
 
-void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2);
 #endif
 
 #if FW_VERSION < 153
@@ -266,7 +254,7 @@ s32 func_0000D6D0(struct mbuf *m, ...) {
             senderr(0x16);
         error = rtrequest(1, dst, gate, netmask, rtm->rtm_flags, &saved_nrt);
         if (error == 0 && saved_nrt) {
-            func_0000DD34(rtm->rtm_inits, &rtm->rtm_rmx, &saved_nrt->rt_rmx);
+            rt_setmetrics(rtm->rtm_inits, &rtm->rtm_rmx, &saved_nrt->rt_rmx);
             saved_nrt->rt_refcnt--;
             saved_nrt->rt_genmask = genmask;
         }
@@ -349,7 +337,7 @@ s32 func_0000D6D0(struct mbuf *m, ...) {
                     rt->rt_ifp = ifp;
                 }
             }
-            func_0000DD34(rtm->rtm_inits, &rtm->rtm_rmx, &rt->rt_rmx);
+            rt_setmetrics(rtm->rtm_inits, &rtm->rtm_rmx, &rt->rt_rmx);
             if (rt->rt_ifa && rt->rt_ifa->ifa_rtrequest)
                 rt->rt_ifa->ifa_rtrequest(1, rt, gate);
             if (genmask)
@@ -418,31 +406,17 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
 #endif
 
 #if FW_VERSION < 282
-void func_0000DD34(s32 arg0, InetObj *arg1, InetObj *arg2) {
-    if (arg0 & 8) {
-        arg2->unk10 = (s32) arg1->unk10;
-    }
-    if (arg0 & 0x10) {
-        arg2->unk14 = (s32) arg1->unk14;
-    }
-    if (arg0 & 0x20) {
-        arg2->unk18 = (s32) arg1->unk18;
-    }
-    if (arg0 & 0x40) {
-        arg2->unk1C = (s32) arg1->unk1C;
-    }
-    if (arg0 & 0x80) {
-        arg2->unk20 = (s32) arg1->unk20;
-    }
-    if (arg0 & 2) {
-        arg2->unk08 = (s32) arg1->unk08;
-    }
-    if (arg0 & 1) {
-        arg2->unk04 = (s32) arg1->unk04;
-    }
-    if (arg0 & 4) {
-        arg2->unk0C = (s32) arg1->unk0C;
-    }
+void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out) {
+#define metric(f, e) if (which & (f)) out->e = in->e
+    metric(RTV_RPIPE, rmx_recvpipe);
+    metric(RTV_SPIPE, rmx_sendpipe);
+    metric(RTV_SSTHRESH, rmx_ssthresh);
+    metric(RTV_RTT, rmx_rtt);
+    metric(RTV_RTTVAR, rmx_rttvar);
+    metric(RTV_HOPCOUNT, rmx_hopcount);
+    metric(RTV_MTU, rmx_mtu);
+    metric(RTV_EXPIRE, rmx_expire);
+#undef metric
 }
 #endif
 
@@ -470,31 +444,17 @@ void rt_xaddrs(u8 *cp, u8 *cplim, struct rt_addrinfo *rtinfo) {
 #endif
 
 #if FW_VERSION >= 282
-void func_0000DDCC(s32 arg0, struct Unk_func_0000DDCC_1 *arg1, struct Unk_func_0000DDCC_2 *arg2) {
-    if (arg0 & 8) {
-        arg2->unk10 = (s32) arg1->unk10;
-    }
-    if (arg0 & 0x10) {
-        arg2->unk14 = (s32) arg1->unk14;
-    }
-    if (arg0 & 0x20) {
-        arg2->unk18 = (s32) arg1->unk18;
-    }
-    if (arg0 & 0x40) {
-        arg2->unk1C = (s32) arg1->unk1C;
-    }
-    if (arg0 & 0x80) {
-        arg2->unk20 = (s32) arg1->unk20;
-    }
-    if (arg0 & 2) {
-        arg2->unk8 = (s32) arg1->unk8;
-    }
-    if (arg0 & 1) {
-        arg2->unk4 = (s32) arg1->unk4;
-    }
-    if (arg0 & 4) {
-        arg2->unkC = (s32) arg1->unkC;
-    }
+void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out) {
+#define metric(f, e) if (which & (f)) out->e = in->e
+    metric(RTV_RPIPE, rmx_recvpipe);
+    metric(RTV_SPIPE, rmx_sendpipe);
+    metric(RTV_SSTHRESH, rmx_ssthresh);
+    metric(RTV_RTT, rmx_rtt);
+    metric(RTV_RTTVAR, rmx_rttvar);
+    metric(RTV_HOPCOUNT, rmx_hopcount);
+    metric(RTV_MTU, rmx_mtu);
+    metric(RTV_EXPIRE, rmx_expire);
+#undef metric
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000DE58);
@@ -1023,75 +983,26 @@ s32 raw_attach(struct socket *so, s32 proto) {
     return 0;
 }
 
-#if FW_VERSION < 282
-void func_0000ED48(InetRtNode *arg0) {
-    void *temp_a0;
-    void *temp_v1;
+void raw_detach(struct rawcb *rp) {
+    struct socket *so = rp->rcb_socket;
 
-    temp_a0 = arg0->rtflag;
-    ((InetObj *)temp_a0)->unk0C = 0;
-    sofree((s32) temp_a0);
-    temp_v1 = arg0->next;
-    if (temp_v1 != NULL) {
-        ((InetRtNode *)temp_v1)->prev = (void **) arg0->prev;
-    }
-    *arg0->prev = temp_v1;
-    sceNetFreeInternal(arg0);
+    so->so_pcb = NULL;
+    sofree(so);
+    LIST_REMOVE(rp, rcb_list);
+    sceNetFreeInternal(rp);
 }
 
-void func_0000ED94(InetRtNode *arg0) {
-    void *temp_v1;
-    void *temp_v1_2;
+void raw_disconnect(struct rawcb *rp) {
+    struct socket *so = rp->rcb_socket;
 
-    temp_v1 = arg0->rtflag;
-    if (!(((InetRtFlag *)temp_v1)->flags & 1)) {
-
-    } else {
-        ((InetObj *)temp_v1)->unk0C = 0;
-        sofree((s32) temp_v1);
-        temp_v1_2 = arg0->next;
-        if (temp_v1_2 != NULL) {
-            ((InetRtNode *)temp_v1_2)->prev = (void **) arg0->prev;
-        }
-        *arg0->prev = temp_v1_2;
-        sceNetFreeInternal(arg0);
+    if (so->so_state & SS_NOFDREF) {
+        /* raw_detach(rp), expanded inline */
+        so->so_pcb = NULL;
+        sofree(so);
+        LIST_REMOVE(rp, rcb_list);
+        sceNetFreeInternal(rp);
     }
 }
-#else
-void func_0000EDB8(struct Unk_func_0000EDB8_0 *arg0) {
-    struct Unk_func_0000EDB8_temp_a0 *temp_a0;
-    struct Unk_func_0000EDB8_temp_v1 *temp_v1;
-
-    temp_a0 = arg0->unk8;
-    temp_a0->unkC = 0;
-    sofree((s32) temp_a0);
-    temp_v1 = arg0->unk0;
-    if (temp_v1 != NULL) {
-        temp_v1->unk4 = (void **) arg0->unk4;
-    }
-    *arg0->unk4 = temp_v1;
-    sceNetFreeInternal(arg0);
-}
-
-void func_0000EE04(struct Unk_func_0000EE04_0 *arg0) {
-    struct Unk_func_0000EE04_temp_v1 *temp_v1;
-    struct Unk_func_0000EE04_temp_v1_2 *temp_v1_2;
-
-    temp_v1 = arg0->unk8;
-    if (!(temp_v1->unk8 & 1)) {
-
-    } else {
-        temp_v1->unkC = 0;
-        sofree((s32) temp_v1);
-        temp_v1_2 = arg0->unk0;
-        if (temp_v1_2 != NULL) {
-            temp_v1_2->unk4 = (void **) arg0->unk4;
-        }
-        *arg0->unk4 = temp_v1_2;
-        sceNetFreeInternal(arg0);
-    }
-}
-#endif
 
 void func_0000EE68(struct mbuf *m0, ...)
 {
@@ -1192,7 +1103,7 @@ s32 func_0000F040(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, 
 		break;
 
 	case PRU_DETACH:
-		func_0000ED48(rp);
+		raw_detach(rp);
 		break;
 
 	case PRU_BIND:
@@ -1204,7 +1115,7 @@ s32 func_0000F040(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, 
 
 	case PRU_DISCONNECT:
 		soisdisconnected(so);
-		func_0000ED94(rp);
+		raw_disconnect(rp);
 		break;
 
 	case PRU_SHUTDOWN:
@@ -1242,7 +1153,7 @@ s32 func_0000F040(struct socket *so, s32 req, struct mbuf *m, struct mbuf *nam, 
 		}
 		error = (*so->so_proto->pr_output)(m, so);
 		if (nam)
-			func_0000ED94(rp);
+			raw_disconnect(rp);
 		break;
 
 	case PRU_SENSE:
@@ -1300,7 +1211,7 @@ __inline void raw_setpeeraddr(struct rawcb *rp, struct mbuf *nam) {
 #endif
 
 #if FW_VERSION >= 282
-void func_0000F268(void) {
+void raw_init(void) {
     rawcb.lh_first = NULL;
 }
 
@@ -1308,23 +1219,13 @@ s32 func_0000F274(void) {
     return 0;
 }
 
-void func_0000F27C(struct Unk_func_0000F27C_0 *arg0, struct Unk_func_0000F27C_1 *arg1) {
-    u8 *temp_a0;
-    u8 temp_a2;
-
-    temp_a0 = arg0->unk10;
-    temp_a2 = *temp_a0;
-    arg1->unkC = (s32) temp_a2;
-    sceNetBcopy(temp_a0, arg1->unk8, temp_a2);
+void raw_setsockaddr(struct rawcb *rp, struct mbuf *nam) {
+    nam->m_len = rp->rcb_laddr->sa_len;
+    sceNetBcopy(rp->rcb_laddr, mtod(nam, u8 *), nam->m_len);
 }
 
-void func_0000F2A8(struct Unk_func_0000F2A8_0 *arg0, struct Unk_func_0000F2A8_1 *arg1) {
-    u8 *temp_a0;
-    u8 temp_a2;
-
-    temp_a0 = arg0->unkC;
-    temp_a2 = *temp_a0;
-    arg1->unkC = (s32) temp_a2;
-    sceNetBcopy(temp_a0, arg1->unk8, temp_a2);
+void raw_setpeeraddr(struct rawcb *rp, struct mbuf *nam) {
+    nam->m_len = rp->rcb_faddr->sa_len;
+    sceNetBcopy(rp->rcb_faddr, mtod(nam, u8 *), nam->m_len);
 }
 #endif

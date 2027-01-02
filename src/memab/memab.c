@@ -215,7 +215,7 @@ s32 func_000008C4(u32 *buf, u32 *data, u32 len, u64 *iv, u64 *checkIv, void *key
     }
     {
         const s8 *p1 = (const s8 *)buf;
-        const s8 *p2 = (const s8 *)(tag + 0x10);
+        const s8 *p2 = (const s8 *)&tag[0x10];
         s32 i;
         for (i = 0; i < 16; i++) {
             if (*p1 != *p2) {

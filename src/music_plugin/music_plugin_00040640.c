@@ -13,56 +13,56 @@ s32 func_00049E98(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_0004A3A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4);
 }
 
-extern "C" s32 func_00040640(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+s32 Class_0005F880::v0(s32 id, void *out, s32 *err) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
-        *arg3 = 0x1005;
+    if (func_0004CFF8(&m08) == 0) {
+        *err = 0x1005;
     } else {
         var_v1 = 1;
-        if ((func_0004A9E0(arg0 + 0x40CC, arg1, arg2, arg3) == 0) || (((s32 *)arg2)[2] == 0)) {
-            var_v1 = func_00049000(arg0 + 0x4078, arg1, arg2, arg3) != 0;
+        if ((func_0004A9E0((s32) &m40CC, id, (s32) out, err) == 0) || (((s32 *) out)[2] == 0)) {
+            var_v1 = func_00049000((s32) &m4078, id, (s32) out, err) != 0;
         }
     }
     return var_v1;
 }
 
-extern "C" s32 func_000406EC(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+s32 Class_0005F880::v1(s32 id, void *out, s32 *err) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
-        *arg3 = 0x1005;
+    if (func_0004CFF8(&m08) == 0) {
+        *err = 0x1005;
     } else {
-        var_v1 = func_00049E98(arg0 + 0x40DC, arg1, arg2, arg3);
+        var_v1 = func_00049E98((s32) &m40DC, id, (s32) out, err);
     }
     return var_v1;
 }
 
-extern "C" s32 func_00040770(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4) {
+s32 Class_0005F880::GetPicture(s32 a, s32 *offset, s32 *size, s32 *err) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
-        *arg4 = 0x1005;
+    if (func_0004CFF8(&m08) == 0) {
+        *err = 0x1005;
     } else {
-        var_v1 = func_0004A3A8(arg0 + 0x40DC, arg1, arg2, arg3, arg4);
+        var_v1 = func_0004A3A8((s32) &m40DC, a, (s32) offset, (s32) size, err);
     }
     return var_v1;
 }
 
-extern "C" s32 func_00040804(s32 arg0, s32 *arg1, s32 *arg2) {
+s32 Class_0005F880::GetFileSize(s32 *size, s32 *err) {
     s32 r;
-    if (func_0004CFF8((MusicIoBuf4000 *)(arg0 + 8)) == 0) {
+    if (func_0004CFF8(&m08) == 0) {
         r = 0;
-        *arg2 = 0x1005;
+        *err = 0x1005;
     } else {
-        s32 v = func_0004D008((MusicIoBuf4000 *)(arg0 + 8));
+        s32 v = func_0004D008(&m08);
         r = 1;
         if (v >= 0) {
-            *arg1 = v;
-            *arg2 = 0x1000;
+            *size = v;
+            *err = 0x1000;
         }
     }
     return r;
@@ -95,7 +95,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00040640", D_0005F860);
 
 #if FW_VERSION < 201
 extern "C" {
-s32 func_00041260(char *, s32);
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
@@ -104,140 +103,116 @@ s32 func_0004C38C(void *, s32, s32 *);
 typedef u32 (*fn_u32_s32_40878)(s32);
 typedef s32 (*fn_s32_s32_40878)(s32);
 
-struct Obj40878 {
-    u8 pad0[8];
-    u8 f08[0x40E8];
-    u8 f40F0[0x20];
-    u8 f4110[0x38];
-    u8 f4148[0x38];
-    s32 f4180;
-};
 
-extern "C" s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
+s32 Class_0005F880::GetBitRate(u32 *rate, s32 *err) {
+    if (!func_0004CFF8(&m08)) {
         *err = 0x1005;
         return 0;
     }
-    if (obj->f4180 < 0) {
-        if (!func_00041260((char *) obj, (s32) err)) {
+    if (audioEnd < 0) {
+        if (!FindAudioEnd(err)) {
             return 0;
         }
     }
-    if (!func_0004BD18((s32) obj->f40F0, obj->f4180, (s32) err)) {
+    if (!func_0004BD18((s32) &m40F0, audioEnd, (s32) err)) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(obj->f4110, obj->f4180, err)) {
-        if (((((u8 *) func_0004C950((s32) obj->f4110))[7] >> 1) & 1) &&
-            (((u8 *) func_0004C950((s32) obj->f4110))[7] & 1)) {
-            float f = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) obj->f40F0));
-            u8 *p = (u8 *) func_0004C950((s32) obj->f4110);
+    if (func_0004C958(&m4110, audioEnd, err)) {
+        if (((((u8 *) func_0004C950((s32) &m4110))[7] >> 1) & 1) &&
+            (((u8 *) func_0004C950((s32) &m4110))[7] & 1)) {
+            float f = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) &m40F0));
+            u8 *p = (u8 *) func_0004C950((s32) &m4110);
             u32 frames = (p[8] << 24) | (p[9] << 16) | (p[10] << 8) | p[11];
-            f = (f * (float) frames) / (float) ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) obj->f40F0));
-            u8 *p2 = (u8 *) func_0004C950((s32) obj->f4110);
+            f = (f * (float) frames) / (float) ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) &m40F0));
+            u8 *p2 = (u8 *) func_0004C950((s32) &m4110);
             u32 bytes = (p2[12] << 24) | (p2[13] << 16) | (p2[14] << 8) | p2[15];
-            *out = (u32) ((float) bytes / f) * 8;
+            *rate = (u32) ((float) bytes / f) * 8;
             *err = 0x1000;
             return 1;
         }
     }
-    if (func_0004C38C(obj->f4148, obj->f4180, err)) {
-        float f = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) obj->f40F0));
-        u32 frames = ((fn_u32_s32_40878) func_00041DC4)(func_0004C384((s32) obj->f4148));
-        f = (f * (float) frames) / (float) ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) obj->f40F0));
-        u32 bytes = ((fn_u32_s32_40878) func_00041DA8)(func_0004C384((s32) obj->f4148));
-        *out = (u32) ((float) bytes / f) * 8;
+    if (func_0004C38C(&m4148, audioEnd, err)) {
+        float f = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) &m40F0));
+        u32 frames = ((fn_u32_s32_40878) func_00041DC4)(func_0004C384((s32) &m4148));
+        f = (f * (float) frames) / (float) ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) &m40F0));
+        u32 bytes = ((fn_u32_s32_40878) func_00041DA8)(func_0004C384((s32) &m4148));
+        *rate = (u32) ((float) bytes / f) * 8;
         *err = 0x1000;
         return 1;
     }
-    *out = ((fn_u32_s32_40878) func_00041AE4)(func_0004BD10((s32) obj->f40F0));
+    *rate = ((fn_u32_s32_40878) func_00041AE4)(func_0004BD10((s32) &m40F0));
     *err = 0x1000;
     return 1;
 }
 
-extern "C" s32 func_00041260(char *, s32);
-extern "C" s32 func_0004BD18(s32, s32, s32);
-struct Obj_40B88 {
-    u8 pad0[8];
-    u8 f08[0x40E8];
-    u8 f40F0[0x90];
-    s32 f4180;
-};
 
-extern "C" s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
+s32 Class_0005F880::GetSampleRate(u16 *rate, s32 *err) {
+    if (!func_0004CFF8(&m08)) {
         *err = 0x1005;
         return 0;
     }
-    if (obj->f4180 < 0) {
-        if (!func_00041260((char *)obj, (s32)err)) return 0;
+    if (audioEnd < 0) {
+        if (!FindAudioEnd(err)) return 0;
     }
-    if (!func_0004BD18((s32)obj->f40F0, obj->f4180, (s32)err)) {
+    if (!func_0004BD18((s32) &m40F0, audioEnd, (s32)err)) {
         if (*err == 0x1008) *err = 0x1006;
         return 0;
     }
-    *out = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(obj->f40F0));
+    *rate = ((u16 (*)(s32))func_00041B00)(((s32 (*)(void *))func_0004BD10)(&m40F0));
     *err = 0x1000;
     return 1;
 }
 
-struct Obj40C64 {
-    u8 pad0[8];
-    u8 f08[0x40E8];
-    u8 f40F0[0x20];
-    u8 f4110[0x38];
-    u8 f4148[0x38];
-    s32 f4180;
-};
 extern "C" {
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
 }
 
-extern "C" s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err) {
-    if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
+s32 Class_0005F880::GetDuration(u32 *seconds, s32 *err) {
+    if (!func_0004CFF8(&m08)) {
         *err = 0x1005;
         return 0;
     }
-    if (obj->f4180 < 0) {
-        if (!func_00041260((char *) obj, (s32) err)) {
+    if (audioEnd < 0) {
+        if (!FindAudioEnd(err)) {
             return 0;
         }
     }
-    if (!func_0004BD18((s32) obj->f40F0, obj->f4180, (s32) err)) {
+    if (!func_0004BD18((s32) &m40F0, audioEnd, (s32) err)) {
         if (*err == 0x1008) {
             *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(obj->f4110, obj->f4180, err)) {
-        if (((((u8 *) func_0004C950((s32) obj->f4110))[7] >> 1) & 1) &&
-            (((u8 *) func_0004C950((s32) obj->f4110))[7] & 1)) {
-            u8 *p = (u8 *) func_0004C950((s32) obj->f4110);
+    if (func_0004C958(&m4110, audioEnd, err)) {
+        if (((((u8 *) func_0004C950((s32) &m4110))[7] >> 1) & 1) &&
+            (((u8 *) func_0004C950((s32) &m4110))[7] & 1)) {
+            u8 *p = (u8 *) func_0004C950((s32) &m4110);
             u32 frames = ((u32) p[8] << 24) | ((u32) p[9] << 16) | ((u32) p[10] << 8) | p[11];
             float f = (float) frames;
-            float s = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) obj->f40F0));
-            s32 sr = ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) obj->f40F0));
-            *out = (u32) ((f * s) / (float) sr);
+            float s = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) &m40F0));
+            s32 sr = ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) &m40F0));
+            *seconds = (u32) ((f * s) / (float) sr);
             *err = 0x1000;
             return 1;
         }
     }
-    if (func_0004C38C(obj->f4148, obj->f4180, err)) {
-        u32 frames = ((fn_u32_s32_40878) func_00041DC4)(func_0004C384((s32) obj->f4148));
+    if (func_0004C38C(&m4148, audioEnd, err)) {
+        u32 frames = ((fn_u32_s32_40878) func_00041DC4)(func_0004C384((s32) &m4148));
         float f = (float) frames;
-        float s = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) obj->f40F0));
-        s32 sr = ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) obj->f40F0));
-        *out = (u32) ((f * s) / (float) sr);
+        float s = (float) (u16) func_0004178C(*(u32 *) func_0004BD10((s32) &m40F0));
+        s32 sr = ((fn_s32_s32_40878) func_00041B00)(func_0004BD10((s32) &m40F0));
+        *seconds = (u32) ((f * s) / (float) sr);
         *err = 0x1000;
         return 1;
     }
-    s32 rem = obj->f4180 - *(s32 *) func_0004BD08((s32) obj->f40F0);
+    s32 rem = audioEnd - *(s32 *) func_0004BD08((s32) &m40F0);
     float bits = (float) rem * 8.0f;
-    u32 br = ((fn_u32_s32_40878) func_00041AE4)(func_0004BD10((s32) obj->f40F0));
-    *out = (u32) (bits / (float) br);
+    u32 br = ((fn_u32_s32_40878) func_00041AE4)(func_0004BD10((s32) &m40F0));
+    *seconds = (u32) (bits / (float) br);
     *err = 0x1000;
     return 1;
 }
@@ -246,107 +221,99 @@ extern "C" {
 s32 func_0004C958(void *, s32, s32 *);
 s32 func_0004C38C(void *, s32, s32 *);
 }
-struct Self40F30 {
-    u8 pad0[8];
-    u8 sub8[0x40F0 - 8];
-    u8 sub40F0[0x20];
-    u8 sub4110[0x38];
-    u8 sub4148[0x38];
-    s32 fileSize;
-};
 
-extern "C" s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
-    if (func_0004CFF8((MusicIoBuf4000 *)obj->sub8) == 0) {
-        *outErr = 0x1005;
+s32 Class_0005F880::GetFrameCount(u32 *frames, s32 *err) {
+    if (func_0004CFF8(&m08) == 0) {
+        *err = 0x1005;
         return 0;
     }
-    if (obj->fileSize < 0) {
-        if (func_00041260((char *) obj, (s32) outErr) == 0) {
+    if (audioEnd < 0) {
+        if (FindAudioEnd(err) == 0) {
             return 0;
         }
     }
-    if (func_0004BD18((s32) obj->sub40F0, obj->fileSize, (s32) outErr) == 0) {
-        if (*outErr == 0x1008) {
-            *outErr = 0x1006;
+    if (func_0004BD18((s32) &m40F0, audioEnd, (s32) err) == 0) {
+        if (*err == 0x1008) {
+            *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(obj->sub4110, obj->fileSize, outErr) != 0) {
-        u8 *p = (u8 *) func_0004C950((s32) obj->sub4110);
-        *outVal = ((u32) p[8] << 24) | ((u32) p[9] << 16) | ((u32) p[10] << 8) | p[11];
-        *outErr = 0x1000;
+    if (func_0004C958(&m4110, audioEnd, err) != 0) {
+        u8 *p = (u8 *) func_0004C950((s32) &m4110);
+        *frames = ((u32) p[8] << 24) | ((u32) p[9] << 16) | ((u32) p[10] << 8) | p[11];
+        *err = 0x1000;
         return 1;
     }
-    if (func_0004C38C(obj->sub4148, obj->fileSize, outErr) != 0) {
-        *outVal = ((u32 (*)(s32)) func_00041DC4)(func_0004C384((s32) obj->sub4148));
-        *outErr = 0x1000;
+    if (func_0004C38C(&m4148, audioEnd, err) != 0) {
+        *frames = ((u32 (*)(s32)) func_00041DC4)(func_0004C384((s32) &m4148));
+        *err = 0x1000;
         return 1;
     }
-    u32 rem = (u32) obj->fileSize - *(u32 *) func_0004BD08((s32) obj->sub40F0);
-    u32 fsz = (u32) func_00041800(*(s32 *) func_0004BD10((s32) obj->sub40F0));
+    u32 rem = (u32) audioEnd - *(u32 *) func_0004BD08((s32) &m40F0);
+    u32 fsz = (u32) func_00041800(*(s32 *) func_0004BD10((s32) &m40F0));
     u32 q = rem / fsz;
-    *outErr = 0x1000;
-    *outVal = q;
+    *err = 0x1000;
+    *frames = q;
     return 1;
 }
 
-extern "C" s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr) {
-    if (func_0004CFF8((MusicIoBuf4000 *)obj->sub8) == 0) {
-        *outErr = 0x1005;
+s32 Class_0005F880::GetAudioSize(u32 *size, s32 *err) {
+    if (func_0004CFF8(&m08) == 0) {
+        *err = 0x1005;
         return 0;
     }
-    if (obj->fileSize < 0) {
-        if (func_00041260((char *) obj, (s32) outErr) == 0) {
+    if (audioEnd < 0) {
+        if (FindAudioEnd(err) == 0) {
             return 0;
         }
     }
-    if (func_0004BD18((s32) obj->sub40F0, obj->fileSize, (s32) outErr) == 0) {
-        if (*outErr == 0x1008) {
-            *outErr = 0x1006;
+    if (func_0004BD18((s32) &m40F0, audioEnd, (s32) err) == 0) {
+        if (*err == 0x1008) {
+            *err = 0x1006;
         }
         return 0;
     }
-    if (func_0004C958(obj->sub4110, obj->fileSize, outErr) != 0) {
-        if ((((u8 *) func_0004C950((s32) obj->sub4110))[7] >> 1) & 1) {
-            u8 *p = (u8 *) func_0004C950((s32) obj->sub4110);
-            *outVal = ((u32) p[0xC] << 24) | ((u32) p[0xD] << 16) | ((u32) p[0xE] << 8) | p[0xF];
-            *outErr = 0x1000;
+    if (func_0004C958(&m4110, audioEnd, err) != 0) {
+        if ((((u8 *) func_0004C950((s32) &m4110))[7] >> 1) & 1) {
+            u8 *p = (u8 *) func_0004C950((s32) &m4110);
+            *size = ((u32) p[0xC] << 24) | ((u32) p[0xD] << 16) | ((u32) p[0xE] << 8) | p[0xF];
+            *err = 0x1000;
             return 1;
         }
     }
-    if (func_0004C38C(obj->sub4148, obj->fileSize, outErr) != 0) {
-        *outVal = ((u32 (*)(s32)) func_00041DA8)(func_0004C384((s32) obj->sub4148));
-        *outErr = 0x1000;
+    if (func_0004C38C(&m4148, audioEnd, err) != 0) {
+        *size = ((u32 (*)(s32)) func_00041DA8)(func_0004C384((s32) &m4148));
+        *err = 0x1000;
         return 1;
     }
-    u32 rem = (u32) obj->fileSize - *(u32 *) func_0004BD08((s32) obj->sub40F0);
-    *outErr = 0x1000;
-    *outVal = rem;
+    u32 rem = (u32) audioEnd - *(u32 *) func_0004BD08((s32) &m40F0);
+    *err = 0x1000;
+    *size = rem;
     return 1;
 }
 
-extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32, s32);
-extern "C" s32 func_00048E5C(s32, s32);
+extern "C" s32 func_00049C90(Class_00060540_2 *, s32, s32 *);
+extern "C" s32 func_00048E5C(Class_0005FDF0 *, s32 *);
 
-extern "C" s32 func_00041260(char *a0, s32 a1) {
+s32 Class_0005F880::FindAudioEnd(s32 *err) {
     s32 offset = 0;
-    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 0xFF) {
-        if (!func_00049C90((s32)(a0 + 0x4084), 0, a1)) {
+    if (*(s32 *)func_000499CC((s32) &m4084) == 0xFF) {
+        if (!func_00049C90(&m4084, 0, err)) {
             return 0;
         }
     }
-    if (*(s32 *)func_000499CC((s32)(a0 + 0x4084)) == 1) {
-        offset = func_0004B9F8(func_000499D4((s32)(a0 + 0x4084))) + 10;
+    if (*(s32 *)func_000499CC((s32) &m4084) == 1) {
+        offset = func_0004B9F8(func_000499D4((s32) &m4084)) + 10;
     }
-    if (*(s32 *)func_00048D58((s32)(a0 + 0x406C)) == 0xFF) {
-        if (!func_00048E5C((s32)(a0 + 0x406C), a1)) {
+    if (*(s32 *)func_00048D58((s32) &m406C) == 0xFF) {
+        if (!func_00048E5C(&m406C, err)) {
             return 0;
         }
     }
-    if (*(s32 *)func_00048D58((s32)(a0 + 0x406C)) == 1) {
+    if (*(s32 *)func_00048D58((s32) &m406C) == 1) {
         offset += 0x80;
     }
-    *(s32 *)(a0 + 0x4180) = func_0004D008((MusicIoBuf4000 *)(a0 + 8)) - offset;
+    audioEnd = func_0004D008(&m08) - offset;
     return 1;
 }
 #endif

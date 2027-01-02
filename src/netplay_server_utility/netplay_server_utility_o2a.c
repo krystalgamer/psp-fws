@@ -1,10 +1,16 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netplay_server_utility_decls.h"
 
 #if FW_VERSION < 201
+/* inferred: the allocation is tested through a bool (with a direct comparison the compiler would skip the test
+   before the free) */
+static inline bool IsAllocated(const void *p) {
+    return p != 0;
+}
+
 Str_000017D0 &Str_000017D0::operator=(const Str_000017D0 &o) {
     if (buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -402,25 +408,25 @@ s32 func_00001FB4(void) {
     return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
 }
 
-s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00001FD8(s32 size, void *arg, NsuReadFunc read) {
     s32 err;
-    s32 *args;
+    NsuSendJob *args;
     s32 job;
 
     if (D_00004600 < 0) {
         return D_00004600;
     }
-    if ((u32) arg0 > 0x800000) {
+    if ((u32) size > 0x800000) {
         return 0x8010850C;
     }
     err = 0x80108501;
-    args = (s32 *) sce_paf_private_malloc(0xC);
-    if (args == 0) {
+    args = (NsuSendJob *) sce_paf_private_malloc(sizeof(NsuSendJob));
+    if (!IsAllocated(args)) {
         goto fail;
     }
-    args[0] = arg0;
-    args[1] = arg1;
-    args[2] = arg2;
+    args->size = size;
+    args->arg = arg;
+    args->read = read;
     err = 0x80108506;
     job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
     if (job == 0) {
@@ -477,25 +483,25 @@ s32 func_00002468(void) {
     return __builtin_allegrex_min(sceNetAdhocDownloadAbortReplySession(), 0);
 }
 
-s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_0000248C(s32 size, void *arg, NsuReadFunc read) {
     s32 err;
-    s32 *args;
+    NsuSendJob *args;
     s32 job;
 
     if (D_00004600 < 0) {
         return D_00004600;
     }
-    if ((u32) arg0 > 0x800000) {
+    if ((u32) size > 0x800000) {
         return 0x8010860C;
     }
     err = 0x80108601;
-    args = (s32 *) sce_paf_private_malloc(0xC);
-    if (args == 0) {
+    args = (NsuSendJob *) sce_paf_private_malloc(sizeof(NsuSendJob));
+    if (!IsAllocated(args)) {
         goto fail;
     }
-    args[0] = arg0;
-    args[1] = arg1;
-    args[2] = arg2;
+    args->size = size;
+    args->arg = arg;
+    args->read = read;
     err = 0x80108606;
     job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
     if (job == 0) {
@@ -534,22 +540,22 @@ s32 func_00001CC4(s32 arg0) {
     return ret;
 }
 
-s32 func_00001D30(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_00001D30(s32 size, void *arg, NsuReadFunc read) {
     s32 err;
-    s32 *args;
+    NsuSendJob *args;
     s32 job;
 
     if (D_00004600 < 0) {
         return D_00004600;
     }
     err = 0x80108501;
-    args = (s32 *) sce_paf_private_malloc(0xC);
-    if (args == 0) {
+    args = (NsuSendJob *) sce_paf_private_malloc(sizeof(NsuSendJob));
+    if (!IsAllocated(args)) {
         goto fail;
     }
-    args[0] = arg0;
-    args[1] = arg1;
-    args[2] = arg2;
+    args->size = size;
+    args->arg = arg;
+    args->read = read;
     err = 0x80108506;
     job = Job_Start(0, (M2C_UNK *) func_00002DB4, (s32) args, -1, -1, (M2C_UNK *) func_00002E64);
     if (job == 0) {

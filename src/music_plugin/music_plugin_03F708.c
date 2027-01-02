@@ -21,121 +21,110 @@ struct VStr3F708 {
         func_0003F9D8((VStr *)this, &s);
     }
 };
-struct Obj3F708 { s32 unk0; s32 unk4; };
-
-extern "C" VStr3F708 func_0003F708(Obj3F708 *a0) {
+extern "C" VStr3F708 func_0003F708(Class_0005F860 *a0) {
     s32 unused[2];
-    if (a0->unk4 == 0) {
+    if (a0->reader == 0) {
         return VStr3F708(D_0005F850);
     }
-    return VStr3F708(*((const VStr *(*)(s32))func_000405EC)(a0->unk4));
+    return VStr3F708(*a0->reader->GetPath());
 }
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0003F77C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+s32 Class_0005F860::v0(s32 id, void *out) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, s32, long *))vt[2])(obj, arg1, arg2, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->v0(id, out, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F7C0(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+s32 Class_0005F860::v1(s32 id, void *out) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, s32, long *))vt[3])(obj, arg1, arg2, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->v1(id, out, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" void func_00040770(s32, s32, s32, s32, s32 *);
-extern "C" s32 func_0003F804(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 res;
-    if (a0[1] == 0) {
+s32 Class_0005F860::GetPicture(s32 index, s32 *offset, s32 *size) {
+    s32 err;
+    if (reader == 0) {
         return 0x100A;
     }
-    res = -1;
-    func_00040770(a0[1], a1, a2, a3, &res);
-    return res;
+    err = -1;
+    reader->GetPicture(index, offset, size, &err);
+    return err;
 }
 
-extern "C" s32 func_0003F840(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetFileSize(s32 *size) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[4])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetFileSize(size, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F884(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetBitRate(u32 *rate) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[5])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetBitRate(rate, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F8C8(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetSampleRate(u16 *rate) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[6])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetSampleRate(rate, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F90C(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetDuration(u32 *seconds) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[7])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetDuration(seconds, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F950(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetFrameCount(u32 *frames) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[8])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetFrameCount(frames, &err);
+        ret = err;
     }
     return ret;
 }
 
-extern "C" s32 func_0003F994(MusicMainObj *arg0, s32 arg1) {
+s32 Class_0005F860::GetAudioSize(u32 *size) {
     s32 ret = 0x100A;
-    MusicMainObj *obj = (MusicMainObj *)arg0->unk04;
-    if (obj != 0) {
-        s32 *vt = (s32 *)obj->unk00;
-        long sp0 = -1;
-        ((s32 (*)(MusicMainObj *, s32, long *))vt[9])(obj, arg1, &sp0);
-        ret = sp0;
+    Class_0005F880 *p = reader;
+    if (p != 0) {
+        s32 err = -1;
+        p->GetAudioSize(size, &err);
+        ret = err;
     }
     return ret;
 }
