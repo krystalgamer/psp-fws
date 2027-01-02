@@ -2265,9 +2265,9 @@ Class_00041598::Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear)
     c.z = 0.0f;
     c.w = 1.0f;
     this->SetColor(c);
-    this->unk358 = 2;
-    this->unk354 = 0;
-    this->unk34C = 0;
+    this->unk34C.d = 2;
+    this->unk34C.c = 0;
+    this->unk34C.a = 0;
 }
 
 Class_00041598::~Class_00041598() {

@@ -2501,22 +2501,6 @@ void func_00030A50(Yuv_30A50 *, u32 *, bool);
 void func_00031740(u8 *);
 }
 
-struct Yuv_30A50 {
-    u8 pad0[0x400 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
-    u32 w;
-    u32 h;
-    u8 pad408[8];
-    u8 flag;
-    u8 pad411[0x153];
-    u32 d[8];
-    u32 pad584[2];
-    u32 dst[12];
-    u32 size[2];
-};
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
 #endif
 
 #if FW_VERSION == 103
@@ -2530,13 +2514,13 @@ void func_00031740(u8 *);
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Yuv_30A50 {
-    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096];
+    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352];
     u32 w;
     u32 h;
     u8 pad408[8];
@@ -2549,7 +2533,7 @@ struct Yuv_30A50 {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
     if (swap) {
         o->d[0] = src[2];
@@ -2865,19 +2849,6 @@ void func_00030D98(u8 *, Frame_30D98 *);
 void func_00030A50(Yuv_30A50 *, u32 *, bool);
 void func_00031740(u8 *);
 }
-
-struct Yuv_30A50 {
-    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096];
-    u32 w;
-    u32 h;
-    u8 pad408[8];
-    u8 flag;
-    u8 pad411[0x153];
-    u32 d[8];
-    u32 pad584[2];
-    u32 dst[12];
-    u32 size[2];
-};
 
 struct AvcInfo_30D98 {
     u8 flags;

@@ -4219,7 +4219,40 @@ u8 *func_000EBC40(u8 *a0, s16 a1, s16 *a2) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EBC40);
 #endif
 
+#if FW_VERSION < 200
+/* compares two byte strings: their first difference, 1 when b is a proper prefix of a, else 0 */
+s32 func_000EBD94(u8 *a, u8 *b, s32 lenA, s32 lenB) {
+    s16 aLen = lenA;
+    s16 bLen = lenB;
+    s16 i = 0;
+    s16 r;
+    do {
+        s32 aEnded;
+        s32 bEnded;
+        i++;
+        aEnded = i >= aLen && i < bLen;
+        if (*a != *b) {
+            r = *a - *b;
+            break;
+        }
+        bEnded = i >= bLen && i < aLen;
+        if (aEnded) {
+            r = 0;
+            break;
+        }
+        if (bEnded) {
+            r = 1;
+            break;
+        }
+        r = 0;
+        a++;
+        b++;
+    } while (i != aLen);
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EBD94);
+#endif
 
 #if FW_VERSION < 200
 s16 func_000EBE10(u8 *a0, s16 a1, u8 a2, u8 *a3, s16 a4, u8 *a5) {

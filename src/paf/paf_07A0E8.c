@@ -1627,7 +1627,144 @@ ElemDtor_D32DC_150::~ElemDtor_D32DC_150() {
     delete this->f0C;
 }
 
-INCLUDE_ASM("nonmatchings/paf_07A0E8", func_0007BC14);
+extern "C" void func_0007D448(V_000D4F84 *arr, s32 newSize);
+struct Glyph_7BC14 {
+    long x;                        /* 26.6 */
+    s16 l;
+    s16 r;
+};
+struct Style_7BC14 {
+    u8 pad0[0x28];
+    u8 f28[0x14];
+    bool wrap;
+    bool b3D;
+    bool wordWrap;
+    u8 pad3F[0xD4 - 0x3F];
+};
+struct Owner_7BC14 {
+    u8 pad0[0x34];
+    VecU16_000D196C text;
+    u8 pad3C[4];
+    Style_7BC14 style;
+    u8 pad114[0x190 - 0x114];
+    s32 sema;
+};
+struct Alloc_7BC14 {
+    Alloc_7BC14() {}
+    ~Alloc_7BC14() {}
+};
+struct GlyphVec_7BC14 {
+    Glyph_7BC14 *data;
+    s32 n;
+    s32 cap;
+    s32 unkC;
+    GlyphVec_7BC14(const Alloc_7BC14 &al = Alloc_7BC14()) { ((void (*)(void *, const void *))func_0007B43C)(this, &al); }
+    ~GlyphVec_7BC14() { ((void (*)(void *))func_0007B44C)(this); }
+    s32 size() const { return n; }
+    Glyph_7BC14 &operator[](int i) { return data[i]; }
+    void push_back(const Glyph_7BC14 &g) { ((void (*)(void *, const void *))func_0007B5D8)(this, &g); }
+    void resize(s32 k) { ((void (*)(void *, s32))func_0007D448)(this, k); }
+};
+struct Line_7BC14 {
+    Owner_7BC14 *owner;
+    s32 state;
+    u8 pad08[0x8];
+    u32 start;
+    u32 end;
+    s32 f18;
+    Glyph_7BC14 *glyphs;
+    u32 count;
+    long width;
+    u32 Layout(u32 first, s32 maxWidth, long *outWidth);
+};
+extern "C" s32 func_0007A28C(u8 *obj, u16 c);
+extern "C" s32 func_000D1AA4(u8 *obj, u16 c);
+u32 Line_7BC14::Layout(u32 first, s32 maxWidth, long *outWidth) {
+    GlyphVec_7BC14 vec;
+    if (state <= 0) {
+        Style_7BC14 *style = &owner->style;
+        start = first;
+        maxWidth <<= 6;
+        width = 0;
+        count = 0;
+        if (glyphs != 0) {
+            sce_paf_private_free(glyphs);
+            glyphs = 0;
+        }
+        Glyph_7BC14 g;
+        g.x = 0;
+        u16 c = func_000D196C(&owner->text, first, &owner->sema);
+        s32 x = 0;
+        u32 pos = first;
+        while (c != 0) {
+            s32 adv;
+            u32 next = pos + 1;
+            u16 nc = func_000D196C(&owner->text, next, &owner->sema);
+            if (func_000C5BB0(style, 0, c, &g.l, &adv) != 0) {
+                if (g.x + g.l < 0) {
+                    g.x = -g.l;
+                }
+                if (style->wrap && maxWidth != 0 && maxWidth < g.x + g.r) {
+                    if (style->wordWrap) {
+                        u32 q = pos;
+                        while (first < q) {
+                            u32 prev = q - 1;
+                            nc = func_000D196C(&owner->text, prev, &owner->sema);
+                            if (func_0007A28C((u8 *)style, nc) != 0 && func_000D1AA4((u8 *)style, c) != 0) {
+                                break;
+                            }
+                            c = nc;
+                            q = prev;
+                        }
+                        if (first < q && pos != q) {
+                            g = vec[q - first];
+                            pos = q;
+                            vec.resize(q - first);
+                        }
+                    }
+                    break;
+                }
+                x = g.x + adv + func_0007C0CC(style, style->f28, c, nc);
+            } else {
+                g.r = 0;
+                g.l = 0;
+            }
+            vec.push_back(g);
+            if (c == '\n') {
+                break;
+            }
+            pos = next;
+            g.x = x;
+            c = nc;
+        }
+        if (first < pos) {
+            u16 c0 = func_000D196C(&owner->text, pos - 1, &owner->sema);
+            u16 c1 = func_000D196C(&owner->text, pos, &owner->sema);
+            g.x -= func_0007C0CC(style, style->f28, c0, c1);
+        }
+        vec.push_back(g);
+        glyphs = (Glyph_7BC14 *)sce_paf_private_malloc(vec.size() * sizeof(Glyph_7BC14));
+        if (glyphs != 0) {
+            count = vec.size();
+            for (u32 i = 0; i < count; i++) {
+                glyphs[i] = vec[i];
+            }
+        } else {
+            count = 0;
+        }
+        width = glyphs[pos - first].x;
+        if (first < pos) {
+            long r = glyphs[pos - first - 1].x + glyphs[pos - first - 1].r;
+            if (width < r) {
+                width = r;
+            }
+        }
+        pos += func_000D196C(&owner->text, pos, &owner->sema) == '\n';
+        end = pos;
+    }
+    *outWidth = width;
+    return end;
+}
 
 struct Cfg_7A028_150 {
     u8 pad[0x14];

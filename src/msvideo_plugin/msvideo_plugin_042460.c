@@ -1185,12 +1185,11 @@ extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
 extern "C" s32 func_000440F8(u32 *, u32 *, u32, u32);
 #endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, u32 *qHi, u32 *qLo, u32 *rem) {
-    u32 hi = (u32)hi_;
-    u32 lo = (u32)lo_;
+#if FW_VERSION < 201
+extern "C" s32 func_00043E10(s32 hi, s32 lo, s32 div_, u32 *qHi, u32 *qLo, u32 *rem) {
     u32 div = (u32)div_;
     u32 divBit = 0;
+    u32 i;
     u32 sub[2];
     u32 bit[2];
     bit[0] = 0;
@@ -1204,7 +1203,7 @@ extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, u32 *qHi, u32 *qLo, u32
     *qHi = 0;
     *qLo = 0;
     *rem = 0;
-    for (u32 i = 0; i < 32; i++) {
+    for (i = 0; i < 32; i++) {
         u32 t = div & (1U << i);
         if (t) {
             divBit = i;
@@ -1212,26 +1211,26 @@ extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, u32 *qHi, u32 *qLo, u32
     }
     for (;;) {
         u32 curBit = 0;
-        for (u32 i = 0; i < 32; i++) {
+        for (i = 0; i < 32; i++) {
             u32 t = lo & (1U << i);
             if (t) {
                 curBit = i;
             }
         }
-        for (u32 i = 0; i < 32; i++) {
+        for (i = 0; i < 32; i++) {
             u32 t = hi & (1U << i);
             if (t) {
                 curBit = i + 32;
             }
         }
         if (curBit > divBit) {
-            curBit -= divBit;
-            func_0004405C(div, curBit, &sub[0], &sub[1]);
-            func_0004405C(1, curBit, &bit[0], &bit[1]);
+            u32 shift = curBit - divBit;
+            func_0004405C(div, shift, &sub[0], &sub[1]);
+            func_0004405C(1, shift, &bit[0], &bit[1]);
             if (hi < sub[0] || (hi == sub[0] && lo < sub[1])) {
-                curBit--;
-                func_0004405C(div, curBit, &sub[0], &sub[1]);
-                func_0004405C(1, curBit, &bit[0], &bit[1]);
+                u32 less = shift - 1;
+                func_0004405C(div, less, &sub[0], &sub[1]);
+                func_0004405C(1, less, &bit[0], &bit[1]);
             }
             if (func_000440BC(&hi, &lo, sub[0], sub[1]) != 0) {
                 return 0x500D;
@@ -1254,7 +1253,7 @@ extern "C" s32 func_00043E10(s32 hi_, s32 lo_, s32 div_, u32 *qHi, u32 *qLo, u32
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043E10);
 #endif
 
