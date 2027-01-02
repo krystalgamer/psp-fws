@@ -3331,135 +3331,6 @@ u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
-    u16 len;
-    u32 n;
-
-    if (mac->flags & 0x20)
-        return 0;
-    func_00008914(mac, 0x40, &len);
-    n = (len + 3) & 0xFFFC;
-    if (max < n) {
-        func_0000A620(mac, 0x102, n, buf);
-        return 0;
-    }
-    func_00009FA8(mac, 0x102, n, buf);
-    return len;
-}
-
-/* tells the driver thread that the card has an event; -1: not queued */
-static inline s32 wlanNotify(SceWlanSoftc *sc) {
-    SceWlanMsg *msg = func_0000840C(sc, sizeof(SceWlanMsg));
-
-    if (msg == NULL)
-        return -1;
-    msg->cmd = 0x80000001;
-    msg->state = 0;
-    if (sceKernelSendMbx(sc->mbx, msg) != 0) {
-        func_000067B8(sc, msg);
-        return -1;
-    }
-    return 0;
-}
-
-s32 func_0000FAA4(SceWlanMac *mac) {
-    SceWlanMlmeSync *sync;
-    SceWlanSoftc *sc;
-    u8 v;
-    u32 st;
-
-    sync = mac->sync;
-    sc = mac->sc;
-    while (mac->unkB0 != 0) {
-        if (func_000122C8(mac, &st) < 0)
-            st = 0x10;
-        if (st & 0x10)
-            func_0000B1CC(mac);
-        if (st & 2) {
-            if (sync->flags & 4) {
-                func_00010A58(mac);
-                sceKernelSetEventFlag(sync->evf34, 2);
-                func_00010C1C(mac);
-            } else if (sync->unk78 & 1) {
-                func_000152B4(mac, -2);
-                sceKernelSetEventFlag(sync->evf34, 2);
-                if (wlanNotify(sc) < 0)
-                    func_000152B4(mac, 1);
-            }
-        }
-        if (st & 8) {
-            func_00011F5C(mac);
-            v = ~8;
-            func_00009160(mac, 0x54, &v);
-        }
-        if (st & 1)
-            sceKernelSetEventFlag(sync->evf34, 1);
-        if (st & 4)
-            sceKernelSetEventFlag(sync->evf34, 4);
-    }
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000FC6C);
-#endif
-
-#if FW_VERSION < 150
-s32 func_0000F5E4(SceWlanMac *mac) {
-    SceWlanMlmeSync *sync;
-    SceWlanSoftc *sc;
-    SceWlanMsg *msg;
-    u8 v;
-    s32 st;
-
-    mac->unkB0 = 1;
-    sync = mac->sync;
-    sc = mac->sc;
-    do {
-        st = func_00011E2C(mac);
-        if (st & 0x10)
-            func_0000AAB0(mac);
-        if (st & 2) {
-            if (sync->flags & 4) {
-                func_00010A58(mac);
-                sceKernelSetEventFlag(sync->evf34, 2);
-                func_00010C1C(mac);
-            } else if (sync->unk78 & 1) {
-                func_000152B4(mac, -2);
-                sceKernelSetEventFlag(sync->evf34, 2);
-                msg = func_0000840C(sc, sizeof(SceWlanMsg));
-                if (msg != NULL) {
-                    msg->cmd = 0x80000001;
-#if FW_VERSION >= 102
-                    msg->state = 0;
-#endif
-                    if (sceKernelSendMbx(sc->mbx, msg) == 0)
-                        goto sent;
-                    func_000067B8(sc, msg);
-                }
-                func_000152B4(mac, 1);
-            }
-        }
-    sent:
-        if (st & 8) {
-            func_00011F5C(mac);
-            v = ~8;
-            func_00009160(mac, 0x54, &v);
-        }
-        if (st & 1) {
-            sceKernelSetEventFlag(sync->evf34, 1);
-#if FW_VERSION < 102
-            if (sync->flags & 4)
-                func_00010A58(mac);
-#endif
-        }
-        if (st & 4)
-            sceKernelSetEventFlag(sync->evf34, 4);
-    } while (mac->unkB0 != 0);
-    return 0;
-}
-#endif
-
 #if FW_VERSION < 201
 /* requests handled by func_0000F7A0 (the names follow the command numbers) */
 typedef struct {
@@ -3548,13 +3419,506 @@ typedef struct {
     WlanAddr6 group;            /* 0x4E */
     u8 addrs[1][6];             /* 0x54 nAddrs entries */
 } WlanReq301;
+#endif
 
-/* Runs the driver command `type`.  The case order is the original one (seen in the register renaming).
-   `flag` is set in two steps in the 0x108 arm and `id` is a local in case 0x206: only these forms match.
-   Returns 1 if there is nothing to wait for. */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+u32 func_0000F550(SceWlanMac *mac, void *buf, u32 max) {
+    u16 len;
+    u32 n;
+
+    if (mac->flags & 0x20)
+        return 0;
+    func_00008914(mac, 0x40, &len);
+    n = (len + 3) & 0xFFFC;
+    if (max < n) {
+        func_0000A620(mac, 0x102, n, buf);
+        return 0;
+    }
+    func_00009FA8(mac, 0x102, n, buf);
+    return len;
+}
+
+/* tells the driver thread that the card has an event; -1: not queued */
+static inline s32 wlanNotify(SceWlanSoftc *sc) {
+    SceWlanMsg *msg = func_0000840C(sc, sizeof(SceWlanMsg));
+
+    if (msg == NULL)
+        return -1;
+    msg->cmd = 0x80000001;
+    msg->state = 0;
+    if (sceKernelSendMbx(sc->mbx, msg) != 0) {
+        func_000067B8(sc, msg);
+        return -1;
+    }
+    return 0;
+}
+
+s32 func_0000FAA4(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync;
+    SceWlanSoftc *sc;
+    u8 v;
+    u32 st;
+
+    sync = mac->sync;
+    sc = mac->sc;
+    while (mac->unkB0 != 0) {
+        if (func_000122C8(mac, &st) < 0)
+            st = 0x10;
+        if (st & 0x10)
+            func_0000B1CC(mac);
+        if (st & 2) {
+            if (sync->flags & 4) {
+                func_00010A58(mac);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                func_00010C1C(mac);
+            } else if (sync->unk78 & 1) {
+                func_000152B4(mac, -2);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                if (wlanNotify(sc) < 0)
+                    func_000152B4(mac, 1);
+            }
+        }
+        if (st & 8) {
+            func_00011F5C(mac);
+            v = ~8;
+            func_00009160(mac, 0x54, &v);
+        }
+        if (st & 1)
+            sceKernelSetEventFlag(sync->evf34, 1);
+        if (st & 4)
+            sceKernelSetEventFlag(sync->evf34, 4);
+    }
+    return 0;
+}
+
+/* Runs the driver command `type` (1.00-1.03: func_0000F7A0, which ignores most results).  A failed
+   firmware command is reported as -2000.  Returns 1 if there is nothing to wait for. */
+s32 func_0000FC6C(SceWlanMac *mac, s32 type, void *data) {
+    SceWlanMlmeSync *sync = mac->sync;
+    s32 ret = 0;
+    u16 buf[16];
+
+    switch (type) {
+    case 5:
+    case 0xA:
+        break;
+    case 2:
+        if (func_0000D2F4(mac, 0, data) < 0)
+            ret = -2000;
+        break;
+    case 4: {
+        WlanReq4 *req = data;
+
+        ret = func_0000F984(mac, data, req->unk6);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 6: {
+        WlanReq6 *req = data;
+
+        ret = func_0000CFD0(mac, data, req->unk88, req->unk8C, req->unk94);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 7:
+        ret = func_0000B174(mac, data);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 8:
+        ret = func_0000FF9C(mac);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 9:
+        ret = func_00010A20(mac, *(u32 *)data);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 0xB: {
+        WlanReq4 *req = data;
+
+        ret = func_0000FBC4(mac, data, req->unk6);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0xE:
+        ret = func_0000D924(mac, data);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 0x10:
+        ret = func_00010B08(mac);
+        break;
+    case 0x103:
+#if FW_VERSION == 152
+        ret = func_0000DA38(mac, *(s32 *)data);
+#else
+        ret = func_000105B0(mac, *(s32 *)data);
+#endif
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 0x104:
+        ret = func_00010778(mac);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 0x304:
+        ret = func_00010DCC(mac, 1, *(u32 *)data);
+        break;
+    case 0x305:
+        ret = func_0000BC54(mac, 3, data);
+        break;
+    case 0x306:
+        ret = func_0000BC54(mac, 4, data);
+        break;
+    case 0x307:
+        ret = func_0000BC54(mac, 5, data);
+        break;
+    case 0x308:
+        ret = func_0000BC54(mac, 6, data);
+        break;
+    case 0x303:
+        if (sceKernelPollEventFlag(sync->evf38, 0x400, 1, NULL) != 0)
+            ret = -1;
+        else
+            ret = func_0000BC54(mac, 2, NULL);
+        break;
+    case 0x201: {
+        WlanReq201 *req = data;
+
+        req->bssid = *(SceWlanEtherAddr16 *)&sync->bssid;
+        req->unkC = sync->unk14;
+        req->unk10 = sync->unk18;
+        ret = 1;
+        break;
+    }
+    case 0x202: {
+        u32 v = *(u32 *)data;
+        u32 mode = 1;
+
+        if (v == 1) {
+            ret = -1;
+            break;
+        }
+        if (v != 2) {
+            if (v == 3)
+                mode = 0;
+            else if (v == 4)
+                mode = 2;
+        }
+        func_0000B328(mac, mode);
+        break;
+    }
+    case 3: {
+        WlanReq3 *req = data;
+        u32 cap = req->cap;
+        u16 bits;
+
+        bits = ((cap & 0x10000) ? 1 : 0) | ((cap & 0x20000) ? 2 : 0) | ((cap & 0x40000) ? 4 : 0) |
+               ((cap & 0x80000) ? 8 : 0) | ((cap & 0x100000) ? 0x10 : 0) | ((cap & 0x200000) ? 0x20 : 0) |
+               ((cap & 0x400000) ? 0x40 : 0) | ((cap & 0x800000) ? 0x80 : 0) | ((cap & 0x1000000) ? 0x400 : 0) |
+               ((cap & 0x2000000) ? 0x800 : 0) | ((cap & 0x4000000) ? 0x2000 : 0);
+        ret = func_0000F81C(mac, 0, data, req->unk8, req->unkC, bits);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x105:
+    case 0x106: {
+        WlanReq105 *req = data;
+
+        if (type == 0x106) {
+            buf[0] = 0;
+            ret = func_0000F5A8(mac, buf);
+        } else {
+            buf[0] = 1;
+            buf[2] = req->unk1;
+            ret = func_0000F5A8(mac, buf);
+        }
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x109:
+    case 0x10A:
+        ret = func_00010850(mac, type != 0x109, *(u32 *)data);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    case 0x102: {
+        WlanReqKey *req = data;
+        u32 id = req->id;
+        u32 i;
+        u32 key;
+
+        for (i = 0; i < 5; i++) {
+            if (D_000190C4[i].val == id)
+                break;
+        }
+        key = (i < 5) ? (u16)D_000190C4[i].key : 0xFFFF;
+        ret = func_00010464(mac, 0, key & 0xFFFF, req->unk4, req->unk8);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x101: {
+        WlanReqKey *req = data;
+        u32 id = req->id;
+        u32 i;
+        u32 key;
+
+        for (i = 0; i < 5; i++) {
+            if (D_000190C4[i].val == (s32)id)
+                break;
+        }
+        key = (i < 5) ? (u16)D_000190C4[i].key : 0xFFFF;
+        ret = func_00010464(mac, 1, key & 0xFFFF, req->unk4, req->unk8);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x20A:
+    case 0x20B: {
+        WlanReqPair16 *req = data;
+
+        ret = func_00010068(mac, type != 0x20A, req->unk0, req->unk4);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x20C:
+    case 0x20D: {
+        WlanReqPair16 *req = data;
+
+        ret = func_000101BC(mac, type != 0x20C, req->unk0, req->unk4);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x20E:
+    case 0x20F: {
+        WlanReqPair16 *req = data;
+
+        ret = func_00010310(mac, type != 0x20E, req->unk0, req->unk4);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x107:
+    case 0x108: {
+        WlanReqPair *req = data;
+        s32 flag;
+
+        if (type == 0x107) {
+            flag = (req->unk0 != 0);
+            ret = func_0000F6C8(mac, flag, (req->unk4 == 0) ? 1 : (req->unk4 == 1) ? 2 : 0xFFFF);
+        } else {
+            flag = (req->unk0 == 0) ? 2 : 3;
+            ret = func_0000F6C8(mac, flag, 0);
+        }
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0x10B:
+    case 0x10C: {
+        SceWlanU32x3 rates = D_000190EC;
+
+        if (type == 0x10B)
+            ret = func_0000E180(mac, 0, rates.r[*(u32 *)data], 1);
+        else
+            ret = func_0000E180(mac, 1, 0, 0);
+        if (ret < 0)
+            ret = -2000;
+        break;
+    }
+    case 0xC: {
+        s32 mode = 0;
+
+        switch (*(u16 *)data) {
+        case 1:
+            mode = 1;
+            break;
+        case 2:
+            mode = 2;
+            break;
+        case 3:
+            mode = 3;
+            break;
+        }
+        /* `&` on two comparisons: reproduces the original source */
+        if ((sync->unk30 != 3) & (mode == 3)) {
+            sceKernelClearEventFlag(sync->evf38, ~0x400);
+            ret = 1;
+        } else {
+            ret = func_0000E378(mac, mode, 0);
+            if (ret < 0)
+                ret = -2000;
+        }
+        break;
+    }
+    case 0x301: {
+        WlanReq301 *req = data;
+        WlanCmd2AParam *param = func_0000840C(mac->sc, sizeof(WlanCmd2AParam));
+
+        memset(param, 0, sizeof(WlanCmd2AParam));
+        if (req->unk0 == 0)
+            param->cfg.unk0 = 0;
+        else
+            param->cfg.unk0 = 1;
+        param->cfg.unk1 = req->unk1;
+        param->cfg.unk2 = req->nAddrs;
+        param->cfg.unk3 = req->unk3;
+        if (req->unk4 == 0)
+            param->cfg.unk4 = 1;
+        else
+            param->cfg.unk4 = 0;
+        param->cfg.unk5 = req->unk5;
+        param->cfg.unk6 = req->unk6;
+        param->cfg.unk7 = req->unk7;
+        param->cfg.unk8 = req->unk8;
+        param->cfg.unkC = req->unkC;
+        param->cfg.unk10 = req->unk10;
+        __builtin_memcpy(param->cfg.unk12, req->ssid, 32);
+        param->cfg.unk32 = req->unk32;
+        param->cfg.unk38 = req->unk38;
+        if (param->cfg.unk38 != 0)
+            memcpy(param->cfg.unk3A, req->unk3A, req->unk38);
+        param->cfg.unk4A = req->unk4A;
+        param->cfg.unk4C = req->txLen;
+        param->cfg.unk4E = req->group;
+
+        mac->unk104 = 0;
+        memset(mac->unk108, 0, sizeof(mac->unk108));
+        mac->unk148 = 0;
+        mac->unk14A = 0;
+        mac->unk14C = 0;
+        mac->unk150 = mac->sc->unkA2;
+        mac->unk158 = 0;
+        mac->unk15C = 0;
+        ret = func_0000BC54(mac, 0, param);
+        if (ret == 0) {
+            s32 i;
+
+            mac->unk0DC = 0;
+            mac->nAddrs = req->nAddrs;
+            mac->txLen = req->txLen;
+            mac->unk0CC = req->unk4A;
+            mac->unkD2 = req->unk1;
+            *(WlanAddr6 *)&mac->txDst = req->group;
+            mac->bss = func_0000840C(mac->sc, mac->nAddrs * sizeof(SceWlanBssEnt *));
+            for (i = 0; i < mac->nAddrs; i++) {
+                SceWlanQEnt *q = func_00000000(mac->sc, 3);
+
+                mac->bss[i] = q->buf;
+                __builtin_memcpy(mac->bss[i]->bssid, req->addrs[i], 6);
+                mac->bss[i]->len = req->txLen - 0x18;
+                mac->bss[i]->flags = 0;
+                mac->bss[i]->info = (u8 *)mac->bss[i] + sizeof(SceWlanBssEnt);
+                memset(mac->bss[i]->info, 0, mac->bss[i]->len + 0x18);
+                if (i == mac->unkD2)
+                    __builtin_memcpy(mac->bss[i]->info, mac->txDst.addr, 6);
+            }
+        }
+        func_000067B8(mac->sc, param);
+        break;
+    }
+    case 0x302:
+        ret = func_0000BC54(mac, 1, NULL);
+        mac->unk104 = 0;
+        memset(mac->unk108, 0, sizeof(mac->unk108));
+        mac->unk148 = 0;
+        mac->unk14A = 0;
+        mac->unk14C = 0;
+        mac->unk150 = mac->sc->unkA2;
+        mac->unk158 = 0;
+        mac->unk15C = 0;
+        break;
+    case 0x206:
+    case 0x207: {
+        WlanReqPair *req = data;
+        u32 id = req->unk0;
+
+        ret = func_00010BC4(mac, type != 0x206, id, req->unk4 != 0);
+        break;
+    }
+    case 0x208:
+    case 0x209: {
+        WlanReqPair *req = data;
+
+        ret = func_00010CD0(mac, type != 0x208, req->unk0, req->unk4 == 1);
+        break;
+    }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
+s32 func_0000F5E4(SceWlanMac *mac) {
+    SceWlanMlmeSync *sync;
+    SceWlanSoftc *sc;
+    SceWlanMsg *msg;
+    u8 v;
+    s32 st;
+
+    mac->unkB0 = 1;
+    sync = mac->sync;
+    sc = mac->sc;
+    do {
+        st = func_00011E2C(mac);
+        if (st & 0x10)
+            func_0000AAB0(mac);
+        if (st & 2) {
+            if (sync->flags & 4) {
+                func_00010A58(mac);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                func_00010C1C(mac);
+            } else if (sync->unk78 & 1) {
+                func_000152B4(mac, -2);
+                sceKernelSetEventFlag(sync->evf34, 2);
+                msg = func_0000840C(sc, sizeof(SceWlanMsg));
+                if (msg != NULL) {
+                    msg->cmd = 0x80000001;
+#if FW_VERSION >= 102
+                    msg->state = 0;
+#endif
+                    if (sceKernelSendMbx(sc->mbx, msg) == 0)
+                        goto sent;
+                    func_000067B8(sc, msg);
+                }
+                func_000152B4(mac, 1);
+            }
+        }
+    sent:
+        if (st & 8) {
+            func_00011F5C(mac);
+            v = ~8;
+            func_00009160(mac, 0x54, &v);
+        }
+        if (st & 1) {
+            sceKernelSetEventFlag(sync->evf34, 1);
+#if FW_VERSION < 102
+            if (sync->flags & 4)
+                func_00010A58(mac);
+#endif
+        }
+        if (st & 4)
+            sceKernelSetEventFlag(sync->evf34, 4);
+    } while (mac->unkB0 != 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
+/* Runs the driver command `type`.  The case order is the original one (seen in the register renaming).
+   `flag` is set in two steps in the 0x108 arm and `id` is a local in case 0x206: only these forms match.
+   Returns 1 if there is nothing to wait for. */
 s32 func_0000F7A0(SceWlanMac *mac, s32 type, void *data) {
     SceWlanMlmeSync *sync = mac->sync;
     s32 ret = 0;
