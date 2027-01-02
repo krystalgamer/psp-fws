@@ -61,7 +61,48 @@ void sceKernelMemoryExtendSize(void) {
     *(s32 *)0xBC100040 = (*(s32 *)0xBC100040 & ~3) | 2;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_protection", func_000058A8);
+static inline void protectRegsSc(void) {
+    *(volatile u32 *)0xBC000030 = 0;
+    *(volatile u32 *)0xBC000034 = 0;
+    *(volatile u32 *)0xBC000038 = 0x400;
+    *(volatile u32 *)0xBC00003C = 0x4000000;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x60;
+}
+
+static inline void protectRegsMe(void) {
+    *(volatile u32 *)0xBC000030 = 0x300;
+    *(volatile u32 *)0xBC000034 = 0xF00;
+    *(volatile u32 *)0xBC000038 = 0;
+    *(volatile u32 *)0xBC000040 = 0;
+    *(volatile u32 *)0xBC000044 &= ~0x1F;
+    *(volatile u32 *)0xBC000010 = ~0xC;
+    *(volatile u32 *)0xBC000014 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000018 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00001C = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000020 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000024 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC000028 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
+}
+
+void func_000058A8(void) {
+    u32 cpuId;
+
+    if (sceKernelDipsw(10) == 1)
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 2;
+    else
+        *(volatile u32 *)0xBC100040 = (*(volatile u32 *)0xBC100040 & ~3) | 1;
+    *(volatile u32 *)0xBC000000 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000004 = 0xCCCCCCCC;
+    *(volatile u32 *)0xBC000008 = 0xFFFFFFFF;
+    *(volatile u32 *)0xBC00000C = 0xFFFFFFFF;
+    __asm__ __volatile__("mfc0 %0, $22" : "=r"(cpuId));
+    if (cpuId == 0)
+        protectRegsSc();
+    else
+        protectRegsMe();
+}
 
 INCLUDE_RODATA("nonmatchings/sysmem_protection", D_0000E98C);
 

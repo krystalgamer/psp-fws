@@ -402,7 +402,42 @@ typedef struct {
     SceSysmemMemoryPartition *part7; /* 0x2C */
     SceSysmemMemoryPartition *main; /* 0x30 */
     SceSysmemMemoryPartition *userMain; /* 0x34 */
+    u32 unk38[2]; /* 0x38..0x3C */
+    u32 unk40; /* 0x40 */
 } SceSysmemMemInfo100;
+typedef struct {
+    u32 addr; /* 0x00 */
+    u32 size; /* 0x04 */
+    u32 attr; /* 0x08 */
+    SceUID partId; /* 0x0C */
+    u32 unk10[3]; /* 0x10..0x18 */
+} SceSysmemProtectBlock100; /* 0x1C */
+
+typedef struct {
+    u32 unk00; /* 0x00 */
+    u32 numKernelLibs; /* 0x04 */
+    void *kernelLibs[6]; /* 0x08..0x1C */
+    u32 unk20[2]; /* 0x20..0x24 */
+    u32 loadCoreBlock; /* 0x28 */
+    u32 unk2C; /* 0x2C */
+    u32 unk30[6]; /* 0x30..0x44 */
+    u32 initThreadStack; /* 0x48 */
+    u32 unk4C[5]; /* 0x4C..0x5C */
+    void *Kprintf; /* 0x60 */
+} SceSysmemThreadConfig100;
+
+typedef struct {
+    u32 unk00; /* 0x00 */
+    u32 sysmemArgs[14]; /* 0x04..0x38 */
+    s32 dipsLo; /* 0x3C */
+    s32 dipsHi; /* 0x40 */
+    u32 nBlocks; /* 0x44 */
+    SceSysmemProtectBlock100 *memBlocks; /* 0x48 */
+    SceKernelPutchar debugPutchar; /* 0x4C */
+    u32 loadCoreSize; /* 0x50 */
+    SceSysmemThreadConfig100 *threadConf; /* 0x54 */
+} SceSysmemBootConfig100;
+s32 sceKernelSysMemInit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13);
 extern SceSysmemMemInfo100 g_MemInfo_memAddr;
 #else
 extern u32 g_MemInfo_memAddr;
@@ -648,7 +683,11 @@ u32 sceKernelDipswHigh32(void);
 u32 sceKernelDipswLow32(void);
 s32 sceKernelDipswSet(u32 arg0);
 s32 sceKernelDispatchSuspendHandlers(s32 unk);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void sceKernelFillBlock64(void *dst, u32 val, u32 size);
+#else
 void *sceKernelFillBlock64(void *dst, s32 c, u32 size);
+#endif
 s32 sceKernelFillFreeBlock(s32 mpid, u32 c);
 s32 sceKernelFreeHeapMemory(SceUID id, void *addr);
 s32 sceKernelFreePartitionMemory(SceUID id);

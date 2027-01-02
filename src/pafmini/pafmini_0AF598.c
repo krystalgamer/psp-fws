@@ -8159,7 +8159,7 @@ void func_000B4CB4(struct ImeInitParam *p) {
                 if (data == NULL || data == (u8 *)-1 || p->dicts[i].size <= 0 || ((u32)data & 3)) {
                     continue;
                 }
-                if (func_000B5B2C(0, -1, (s32)data, p->dicts[i].size, &D_00122258.dicts[cnt]) == 1) {
+                if (func_000B5B2C(0, -1, data, p->dicts[i].size, &D_00122258.dicts[cnt]) == 1) {
                     cnt++;
                 }
             } else {
@@ -8391,26 +8391,16 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5578);
 #endif
 
 #if FW_VERSION < 200
-struct SubB55E8 {
-    u32 a, b, c, d;
-};
-struct BufB55E8 {
-    u8 pad00[0x44];
-    struct SubB55E8 sub;
-    u8 pad54[0x08];
-    u8 *ptr;
-    u8 pad60[0x20];
-};
 struct ArgB55E8 {
     s32 unk0;
     s32 unk4;
-    s32 unk8;
-    struct SubB55E8 *unkC;
+    u8 *unk8;
+    struct ImeFileOps *unkC;
 };
-s32 func_000B5B2C(s32, s32, s32, s32, void *);
+s32 func_000B5B2C(s32, s32, u8 *, s32, struct ImeWordDict *);
 extern u8 D_00126774[];
 s32 func_000B55E8(struct ArgB55E8 *a0) {
-    struct BufB55E8 buf;
+    struct ImeWordDict buf;
     if (a0 == 0) {
         return 0;
     }
@@ -8418,8 +8408,8 @@ s32 func_000B55E8(struct ArgB55E8 *a0) {
     if (a0->unk0 == -1) {
         return func_000B5B2C(2, -1, a0->unk8, a0->unk4, &buf);
     }
-    buf.ptr = D_00126774;
-    buf.sub = *a0->unkC;
+    buf.buf = D_00126774;
+    buf.file = *a0->unkC;
     return func_000B5B2C(2, a0->unk0, 0, 0, &buf);
 }
 #elif FW_VERSION == 201 || FW_VERSION == 250
@@ -8572,7 +8562,423 @@ void func_000B5B0C(u32 val, u8 *dst) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5B0C);
 #endif
 
+#if FW_VERSION < 200
+/* check a word dictionary (in memory or in a file) and set up dict for it; mode 2 only checks, including every record */
+s32 func_000B5B2C(s32 mode, s32 fileId, u8 *data, s32 size, struct ImeWordDict *dict) {
+    u16 i;
+    u8 *rec;
+    u32 fileSize;
+    u32 unk08;
+    u32 attrOff;
+    u32 attrSize;
+    u32 indexOff;
+    u32 indexSize;
+    u32 wordOff;
+    u32 wordSize;
+    u32 wordCount;
+    u32 words;
+    u32 entrySize;
+    s16 readingLen;
+    s16 maxRecord = 0x45;
+    struct ImeDictHeader *hdr;
+    u8 hdrBuf[0xE0];
+    u8 tail[0x10];
+    u8 key[0x20];
+    u8 buf[0x80];
+    u8 tail2[0x10];
+    u8 key2[0x20];
+    u8 reading[0x20];
+    u8 word[0x70];
+    s32 fd = -1;
+    s16 ret = 0;
+    if (fileId == -1) {
+        if (data == NULL || ((u32)data & 3)) {
+            goto cleanup;
+        }
+        if ((u32)size > 0x10000 || (u32)size < 0xD8) {
+            goto cleanup;
+        }
+        if (mode != 0) {
+            u32 sum;
+            u32 crc;
+            crc = -1;
+            sum = ((data + size)[-4] << 24) + ((data + size)[-3] << 16) + ((data + size)[-2] << 8) + (data + size)[-1];
+            crc = func_000B5890(crc, (s32)data, size - 0xC);
+            if (mode == 2) {
+                u32 crc2;
+                u32 sum2;
+                s16 n;
+                crc2 = crc;
+                n = func_000B5A08(key);
+                crc2 = func_000B5890(crc2, (s32)key, n);
+                func_000B5B0C(crc2, tail);
+                crc2 = -1;
+                crc2 = ~func_000B5890(crc2, (s32)tail, 4);
+                sum2 = ((data + size)[-8] << 24) + ((data + size)[-7] << 16) + ((data + size)[-6] << 8) + (data + size)[-5];
+                if (crc2 != sum2) {
+                    return 0;
+                }
+                crc2 = -1;
+                crc2 = func_000B5890(crc2, (s32)data + 0xC, 0x40);
+                n = func_000B5900(key);
+                crc2 = func_000B5890(crc2, (s32)key, n);
+                sum2 = ((data + size)[-12] << 24) + ((data + size)[-11] << 16) + ((data + size)[-10] << 8) + (data + size)[-9];
+                if (crc2 != sum2) {
+                    return 0;
+                }
+            }
+            crc = ~func_000B5890(crc, (s32)(data + size - 0xC), 8);
+            if (crc != sum) {
+                goto cleanup;
+            }
+        }
+        hdr = (struct ImeDictHeader *)data;
+    } else {
+        if (dict == NULL) {
+            goto cleanup;
+        }
+        if (dict->file.open == 0 || dict->file.close == 0 || dict->file.seek == 0 || dict->file.read == 0) {
+            goto cleanup;
+        }
+        fd = dict->file.open(fileId, 1);
+        if (fd == -1) {
+            goto cleanup;
+        }
+        if (dict->file.seek(fd, 0, 2) > 0x10000) {
+            goto cleanup;
+        }
+        if ((u32)dict->file.seek(fd, 0, 2) < 0xD8) {
+            goto cleanup;
+        }
+        if (mode != 0) {
+            u32 sum;
+            u32 crc = -1;
+            u32 sumB;
+            u32 sumA;
+            s32 left;
+            s32 n;
+            left = dict->file.seek(fd, 0, 2);
+            if (left == -1) {
+                goto cleanup;
+            }
+            if (dict->file.seek(fd, -0xC, 2) == -1) {
+                goto cleanup;
+            }
+            if (dict->file.read(fd, buf, 0xC) != 0xC) {
+                goto cleanup;
+            }
+            sum = (buf[8] << 24) + (buf[9] << 16) + (buf[10] << 8) + buf[11];
+            sumB = (buf[0] << 24) + (buf[1] << 16) + (buf[2] << 8) + buf[3];
+            sumA = (buf[4] << 24) + (buf[5] << 16) + (buf[6] << 8) + buf[7];
+            if (dict->file.seek(fd, 0, 0) == -1) {
+                goto cleanup;
+            }
+            left -= 0xC;
+            while (left > 0) {
+                if ((u32)left > 0x80) {
+                    n = dict->file.read(fd, buf, 0x80);
+                } else {
+                    n = dict->file.read(fd, buf, left);
+                }
+                if (n != 0) {
+                    crc = func_000B5890(crc, (s32)buf, n);
+                    left -= n;
+                } else {
+                    goto cleanup;
+                }
+            }
+            if (mode == 2) {
+                u32 crc2;
+                s16 k;
+                crc2 = crc;
+                k = func_000B5A08(key2);
+                crc2 = func_000B5890(crc2, (s32)key2, k);
+                func_000B5B0C(crc2, tail2);
+                crc2 = -1;
+                crc2 = ~func_000B5890(crc2, (s32)tail2, 4);
+                if (crc2 != sumA) {
+                    return 0;
+                }
+                if (dict->file.seek(fd, 0xC, 0) == -1) {
+                    goto cleanup;
+                }
+                if (dict->file.read(fd, buf, 0x40) != 0x40) {
+                    goto cleanup;
+                }
+                crc2 = -1;
+                crc2 = func_000B5890(crc2, (s32)buf, 0x40);
+                k = func_000B5900(key2);
+                crc2 = func_000B5890(crc2, (s32)key2, k);
+                if (crc2 != sumB) {
+                    return 0;
+                }
+            }
+            if (dict->file.seek(fd, -0xC, 2) == -1) {
+                goto cleanup;
+            }
+            if (dict->file.read(fd, buf, 8) != 8) {
+                goto cleanup;
+            }
+            crc = ~func_000B5890(crc, (s32)buf, 8);
+            if (crc != sum) {
+                goto cleanup;
+            }
+        }
+        if (dict->file.seek(fd, 0, 0) == -1) {
+            goto cleanup;
+        }
+        if (dict->file.read(fd, hdrBuf, 0xD8) != 0xD8) {
+            goto cleanup;
+        }
+        hdr = (struct ImeDictHeader *)hdrBuf;
+    }
+    readingLen = 0;
+    if (hdr->magic != 0x41544144) {
+        goto cleanup;
+    }
+    fileSize = hdr->fileSize;
+    unk08 = hdr->unk08;
+    attrOff = hdr->attrOff;
+    attrSize = hdr->attrSize;
+    indexOff = hdr->indexOff;
+    indexSize = hdr->indexSize;
+    wordOff = hdr->wordOff;
+    wordSize = hdr->wordSize;
+    wordCount = hdr->count;
+    if ((u32)size < fileSize && fileId == -1) {
+        goto cleanup;
+    }
+    if (unk08 == 0) {
+        goto cleanup;
+    }
+    if (attrOff < 0xD8) {
+        goto cleanup;
+    }
+    if (attrOff + attrSize > fileSize) {
+        goto cleanup;
+    }
+    if (indexOff < 0xD8) {
+        goto cleanup;
+    }
+    if (indexOff + indexSize > fileSize) {
+        goto cleanup;
+    }
+    if (wordOff < 0xD8) {
+        goto cleanup;
+    }
+    if (wordOff + wordSize > fileSize) {
+        goto cleanup;
+    }
+    entrySize = 2;
+    if (entrySize == 2 && wordSize > (u32)(maxRecord + 0x7FFF)) {
+        goto cleanup;
+    }
+    if (dict == NULL) {
+        dict = &D_00122258.dicts[0];
+        dict->buf = D_00122258.dictBufs[0];
+        D_00122258.dicts[0].bufLen = 0;
+    }
+    if (attrSize != 0xB0) {
+        goto cleanup;
+    }
+    if (fileId != -1) {
+        if (dict->file.seek(fd, attrOff, 0) == -1) {
+            goto cleanup;
+        }
+        dict->attrBuf = dict->buf;
+        if (dict->file.read(fd, dict->attrBuf, attrSize) != (s32)attrSize) {
+            goto cleanup;
+        }
+    }
+    if (indexOff % entrySize != 0) {
+        goto cleanup;
+    }
+    if ((indexSize - 0x100) % entrySize != 0) {
+        goto cleanup;
+    }
+    {
+        u32 entries = (indexSize - 0x100) / entrySize;
+        u8 *slots;
+        u16 *offs;
+        u16 off;
+        if (fileId != -1) {
+            if (dict->file.seek(fd, indexOff, 0) == -1) {
+                goto cleanup;
+            }
+            dict->leadBuf = dict->buf + 0xB0;
+            if (dict->file.read(fd, dict->leadBuf, indexSize) != (s32)indexSize) {
+                goto cleanup;
+            }
+            dict->buf = dict->buf + indexSize + 0xB0;
+            dict->bufCap = 0x800 - (attrSize + indexSize);
+            if (dict->bufCap < 0x80) {
+                goto cleanup;
+            }
+        }
+        if (fileId == -1) {
+            slots = data + indexOff;
+            offs = (u16 *)(slots + 0x100);
+        } else {
+            slots = dict->leadBuf;
+            offs = (u16 *)(slots + 0x100);
+        }
+        off = offs[0];
+        if (off != 0xFFFF) {
+            goto cleanup;
+        }
+        for (i = 1; i < entries; i++) {
+            off = offs[i];
+            if (off == 0xFFFF) {
+                goto cleanup;
+            }
+            if (off > (u16)wordSize) {
+                goto cleanup;
+            }
+        }
+        for (i = 0; i < 0x100; i++) {
+            if (slots[i] >= entries) {
+                goto cleanup;
+            }
+            if (slots[i] != 0) {
+                off = offs[slots[i]];
+                if (fileId != -1) {
+                    if (dict->file.seek(fd, wordOff + off, 0) == -1) {
+                        goto cleanup;
+                    }
+                    if (dict->file.read(fd, tail2, 3) <= 0) {
+                        goto cleanup;
+                    }
+                    if ((u8)i != tail2[2]) {
+                        goto cleanup;
+                    }
+                } else {
+                    if ((u8)i != (data + (wordOff + off))[2]) {
+                        goto cleanup;
+                    }
+                }
+            }
+        }
+    }
+    if (mode == 2) {
+        rec = data + wordOff;
+        words = 0;
+        i = 0;
+        while (i < wordSize) {
+            s16 len;
+            s16 rlen;
+            s16 wlen;
+            s32 hasTail;
+            u8 flags;
+            s16 got;
+            s16 pos;
+            if (fileId != -1) {
+                if (dict->file.seek(fd, wordOff + i, 0) == -1) {
+                    goto cleanup;
+                }
+                got = dict->file.read(fd, buf, 0x80);
+                if (got <= 0) {
+                    goto cleanup;
+                }
+                rec = buf;
+                pos = 0;
+            } else {
+                got = 0;
+                pos = i;
+            }
+            len = (rec[pos] & ~0x80) + 1;
+            if (fileId != -1) {
+                if (got < len) {
+                    goto cleanup;
+                }
+            }
+            if (len <= 0 || len > maxRecord) {
+                goto cleanup;
+            }
+            hasTail = (u32)~(s8)rec[pos] >> 31;
+            flags = rec[pos + 1];
+            rlen = flags & 0x1F;
+            if (rlen <= 0 || rlen >= 0x11) {
+                goto cleanup;
+            }
+            if (rec[pos + 2] == 0xFF) {
+                if (rlen != 1) {
+                    goto cleanup;
+                }
+            } else {
+                func_000B3D88(rlen, &rec[pos + 2], reading);
+                reading[rlen] = 0;
+                readingLen = rlen;
+            }
+            if (func_000D14A0(reading, 0, 0) != 0) {
+                goto cleanup;
+            }
+            wlen = len - hasTail - rlen - 2;
+            if (!(flags & 0xE0)) {
+                s16 n = func_000B68EC((s32)&rec[pos], reading, readingLen, wlen, &rec[pos + rlen + 2], word);
+                if (n <= 0 || n >= 0x33) {
+                    goto cleanup;
+                }
+                if (func_000D1400(word, 0) != 0) {
+                    goto cleanup;
+                }
+            } else if (flags & 0x20) {
+                if (wlen != 0) {
+                    goto cleanup;
+                }
+            }
+            if (hasTail != 0) {
+                u8 tailByte = rec[pos + rlen + wlen + 2];
+                if (tailByte <= 0 || tailByte >= 0x22) {
+                    goto cleanup;
+                }
+            }
+            i += len;
+            words++;
+        }
+        if (words != wordCount) {
+            goto cleanup;
+        }
+    }
+    if (dict != NULL) {
+        dict->cap = wordSize;
+dict->count = wordCount;
+dict->size = wordSize;
+dict->wideIndex = (entrySize == 4);
+        if (fileId == -1) {
+            dict->attrs = data + attrOff;
+            dict->leadSlots = data + indexOff;
+            dict->index = (s16 *)(data + indexOff + 0x100);
+            dict->base = data + wordOff;
+        } else {
+            dict->attrs = dict->attrBuf;
+            dict->leadSlots = dict->leadBuf;
+            dict->index = (s16 *)(dict->leadBuf + 0x100);
+            dict->base = 0;
+            dict->fileOff = wordOff;
+        }
+    }
+    ret = 1;
+cleanup:
+    if (mode == 0) {
+        dict->fd = -1;
+        if (fd != -1) {
+            if (ret != 0) {
+                dict->fileId = fileId;
+                dict->fd = fd;
+            } else {
+                dict->file.close(fd);
+            }
+        } else {
+            dict->fd = -2;
+        }
+    } else if (fd != -1) {
+        dict->file.close(fd);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5B2C);
+#endif
 
 #if FW_VERSION < 200
 s16 func_000B66C8(s16 mode, u8 *str, s16 no) {
