@@ -2034,23 +2034,33 @@ void sceAtaDisplayReqSense(void) {
 typedef struct { char c[8]; } IpdS8;
 typedef struct { char c[20]; } IpdS20;
 
-void sceAtaDisplayIPD(u8 *p)
+/* identify packet device data, up to the strings that are copied here */
+typedef struct {
+	u16 general;            /* 0x00 */
+	u16 unk2[9];
+	char serial[20];        /* 0x14 */
+	u16 unk28[3];
+	IpdS8 firmware;         /* 0x2E */
+	IpdS20 model[2];        /* 0x36 */
+} AtaIdentifyPacket;
+
+void sceAtaDisplayIPD(AtaIdentifyPacket *p)
 {
 #if FW_VERSION < 152
 	char a[8] = {0};
 
-	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
+	*(IpdS8 *)a = p->firmware;
 	{
 		char b[32] = {0};
 
-		*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
+		*(IpdS20 *)b = p->model[0];
 	}
 #else
 	char a[8] = {0};
 	char b[20] = {0};
 
-	*(IpdS20 *)b = *(IpdS20 *)(p + 0x36);
-	*(IpdS8 *)a = *(IpdS8 *)(p + 0x2E);
+	*(IpdS20 *)b = p->model[0];
+	*(IpdS8 *)a = p->firmware;
 #endif
 }
 #else
