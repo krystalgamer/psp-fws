@@ -5217,6 +5217,180 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
+#elif FW_VERSION == 152
+/* the privilege bits of the module info must agree with the ones of the ~PSP header (name inferred) */
+static inline s32 checkPrivLevel(SceLoadCoreExecFileInfo *info, SceModuleInfo *mi) {
+    if (info->isDecrypted != 0) {
+        if ((mi->modAttribute & 0x1E00) != 0 && (info->modInfoAttribute & 0x1E00) != (mi->modAttribute & 0x1E00))
+            return 0x80020148;
+    } else if ((mi->modAttribute & 0x1E00) != 0) {
+        return 0x80020148;
+    }
+    return 0;
+}
+
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    s32 ret;
+
+    ret = getSceHeaderSize(buf);
+    if (ret < 0)
+        return ret;
+    if (ret > 0)
+        buf += ret;
+    if (execInfo->isDecrypted == 0) {
+        ret = sceKernelCheckExecFile(buf, execInfo);
+        if (ret < 0)
+            return ret;
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+    default:
+        return 0x80020148;
+    case 1:
+        func_000034C4(buf, execInfo);
+        modInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        if (checkPrivLevel(execInfo, modInfo) != 0)
+            return 0x80020148;
+        execInfo->modInfoAttribute |= modInfo->modAttribute & ~0x1E00;
+        if (execInfo->isDecrypted != 0)
+            break;
+        if (execInfo->modInfoAttribute & 0x1000) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x800) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x400) {
+            Kprintf("Cannot load plain USBWLAN module\n");
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1E00) {
+            Kprintf("Cannot load plain PRX 0x%08x\n", execInfo->modInfoAttribute);
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        switch (execInfo->apiType) { /* the refused types are inferred from the compare tree */
+        case 0x10:
+        case 0x110:
+            if (!(execInfo->unkC & 0x10)) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x70:
+        case 0x122:
+            if (sceKernelIsToolMode() == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            if (!(execInfo->unkC & 0x10)) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x0:
+        case 0x11:
+        case 0x20:
+        case 0x21:
+        case 0x30:
+        case 0x51:
+        case 0x52:
+        case 0x100:
+        case 0x120:
+        case 0x121:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x200:
+        case 0x210:
+        case 0x220:
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 3:
+        func_00002C10(buf, execInfo);
+        modInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        if (checkPrivLevel(execInfo, modInfo) != 0)
+            return 0x80020148;
+        execInfo->modInfoAttribute |= modInfo->modAttribute & ~0x1E00;
+        if ((s32)execInfo->topAddr < 0) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1000) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x800) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x400) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1E00) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        switch (execInfo->apiType) { /* the refused types are inferred from the compare tree */
+        case 0x110:
+            if (!(execInfo->unkC & 0x10) && execInfo->isDecrypted == 0) {
+                Kprintf("Cannot load plain ELF from secure device\n");
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x70:
+        case 0x122:
+            if (sceKernelIsToolMode() == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            if (execInfo->unkC & 0x10)
+                return 0;
+            if (execInfo->isDecrypted == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x120:
+            if (execInfo->isDecrypted == 0)
+                return 0x80020148;
+            break;
+        case 0x52:
+            return 0x80020148;
+        case 0x0:
+        case 0x10:
+        case 0x11:
+        case 0x20:
+        case 0x21:
+        case 0x30:
+        case 0x51:
+        case 0x100:
+        case 0x121:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x200:
+        case 0x210:
+        case 0x220:
+        default:
+            return 0x80020148;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
 #endif
@@ -5370,14 +5544,8 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION == 152
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    s32 tag = getTagFromHeader(buf);
+    s32 tag = getSceHeaderSize(buf);
     if (tag < 0)
         return tag;
     if (tag > 0)
@@ -6697,14 +6865,8 @@ done:
 #endif
 
 #if FW_VERSION == 150
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getTagFromHeader(buf) != 0)
+    if (getSceHeaderSize(buf) != 0)
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
@@ -6724,14 +6886,8 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION == 151
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getTagFromHeader(buf) != 0)
+    if (getSceHeaderSize(buf) != 0)
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
