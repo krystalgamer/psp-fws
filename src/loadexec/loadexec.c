@@ -3501,7 +3501,30 @@ s32 func_00001B7C(LoadExecOpt *opt) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00001934);
+s32 func_00002284(s32 apiType);
+
+s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags)
+{
+    LoadExecOpt opt;
+    s32 ret;
+    u32 k1 = shiftK1Noreorder();
+
+    ret = func_00002284(apiType);
+    if (ret < 0)
+        goto out;
+    if (file == NULL) {
+        ret = 0x800200D3;
+        goto out;
+    }
+    ret = func_00001B7C(param);
+    if (ret < 0)
+        goto out;
+    func_000022D8(&opt, flags, param);
+    ret = runLoadExec152(apiType, 0, (s32)file, (s32)&opt, 0);
+out:
+    setK1(k1);
+    return ret;
+}
 
 s32 func_00001D6C(s32 apiType, s32 bufSize, s32 buf, s32 param, s32 flags) {
     LoadExecOpt opt;
@@ -4111,7 +4134,8 @@ s32 LOADEXEC_ACTION(u32 apiType, LoadExecOpt *opt, u32 bufSize, u32 bufOrPath, u
 s32 sceKernelIsIntrContext(void);
 s32 sceKernelGetUserLevel(void);
 
-s32 func_00002284(void) {
+/* apiType is not used; passing it is inferred from the register allocation of func_00001934 */
+s32 func_00002284(s32 apiType) {
     if (sceKernelIsIntrContext() != 0)
         return 0x80020064;
     if (!k1IsUserMode())
