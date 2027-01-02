@@ -4667,7 +4667,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 clus = 0;
     u32 max;
@@ -4922,8 +4922,11 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
             }
         }
         if (next != 0) {
-            if (startClus == 0) {
-                startClus = clus;
+            while (1) { /* once-run loop, inferred: 1.51+ do not schedule across it */
+                if (startClus == 0) {
+                    startClus = clus;
+                }
+                break;
             }
             ret = func_00008EFC(startClus, next - 1, &clus);
             if (D_000276E4->flags & 0x1000) {
@@ -5008,7 +5011,7 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     func_0000B5CC();
     return total / size;
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 271
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011AB4);
 #endif
 
