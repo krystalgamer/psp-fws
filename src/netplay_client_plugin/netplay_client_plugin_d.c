@@ -45,7 +45,7 @@ void func_00006A80(Class_0000E6C0_2 *p) {
 void func_00004D78(NcpPageMgr *arg0) {
     arg0->view->PageCloseAll();
     arg0->unk1C = 0;
-    func_00006D38(((u8 *)arg0) + 0x20);
+    func_00006D38(arg0->unk20);
 }
 
 int PageManager::ReturnTopmenu(int a) {
