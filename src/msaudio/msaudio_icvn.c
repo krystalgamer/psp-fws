@@ -529,147 +529,7 @@ err1:
 done:
     return ret;
 }
-
-s32 func_000061E4(s32 id, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
-{
-    extern u32 D_00008060;
-    u32 mac[4];
-    s32 ret;
-#if FW_VERSION != 100
-    s32 flag = 0;
 #endif
-    u32 v;
-
-    ret = sceMgrMSReadSeqPage(id, seq, 1);
-    if (ret < 0)
-        goto end;
-    ret = 0x80503003;
-    if (D_00008060 == -1)
-        goto end;
-    v = __builtin_allegrex_wsbw(D_00008060 + 1);
-    D_00008060 = v;
-    seq->seqNum.w = v;
-    ret = func_00005A98(id, (s32)mac, seq, a3, 1);
-    if (ret < 0)
-        goto end;
-    sceKernelPowerLock(0);
-#if FW_VERSION == 100
-    ret = sceMgrMSInvalidateICV(id);
-    if (ret < 0) {
-        sceKernelPowerUnlock(0);
-        if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
-            ret = 0;
-        goto end;
-    }
-    ret = sceMgrMSWriteSeqPage(id, seq);
-    if (ret >= 0) {
-        ret = sceMgrMSWriteICV(id, mac, 1);
-        if (ret < 0) {
-            if (ret != (s32)0x80505003)
-                goto unlock;
-        }
-        ret = func_0000637C(id, seq, pool, a3, a4, a5);
-    }
-unlock:
-    sceKernelPowerUnlock(0);
-#else
-    ret = sceMgrMSInvalidateICV(id, 1);
-    if (ret < 0) {
-        if (ret != (s32)0x80505003) {
-            sceKernelPowerUnlock(0);
-            if (ret == (s32)0x80505006 || ret == (s32)0x80505007)
-                ret = 0;
-            goto end;
-        }
-    }
-    ret = sceMgrMSWriteSeqPage(id, seq);
-    if (ret < 0) {
-        sceKernelPowerUnlock(0);
-        return ret;
-    }
-    ret = sceMgrMSWriteICV(id, mac, 1);
-    if (ret < 0) {
-        if (ret != (s32)0x80505003) {
-            sceKernelPowerUnlock(0);
-            return ret;
-        }
-        flag = 0x10;
-    }
-    ret = func_0000637C(id, seq, pool, a3, a4, a5);
-    sceKernelPowerUnlock(0);
-    if (flag == 0)
-        ret = 0;
-#endif
-end:
-    return ret;
-}
-
-s32 func_0000637C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 kicv, s32 rnd)
-{
-	u32 tmp[2];
-	s32 ret;
-	s32 skip;
-
-	skip = (kicv < 0 || rnd == 0);
-	ret = 0;
-	if (!skip) {
-		pool->seqNum = seq->seqNum.w;
-		if (kicv >= 0) {
-			ret = func_00005C18((s32)tmp, seq, pool, a3, kicv, 1);
-			if (ret < 0)
-				return ret;
-			pool->icv[0] = tmp[0];
-			pool->icv[1] = tmp[1];
-		}
-		pool->ekbVersion = rnd;
-		ret = sceMgrMSWritePoolPage(a0, pool);
-		if (ret > skip)
-			ret = skip;
-	}
-	return ret;
-}
-
-INCLUDE_RODATA("nonmatchings/msaudio_icvn", D_00003050);
-
-s32 func_00006414(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5) {
-    s32 ret = func_00005D30(a0, seq, a3);
-
-    if (ret == 1) {
-        if (a4 < 0 || a5 == 0) {
-            ret = 0x80503003;
-        } else {
-            ret = func_00005F4C(a0, seq, pool, a3, a4);
-        }
-    }
-    if ((u32)ret >= 6) {
-        goto done;
-    }
-    switch (ret) {
-    case 0:
-        ret = 0;
-        break;
-    case 1:
-        break;
-    case 2:
-    case 4:
-        ret = func_000061E4(a0, seq, pool, a3, a4, a5);
-        if (ret == (s32)0x80505006 || ret == (s32)0x80505007) {
-            ret = 1;
-        }
-        break;
-    case 5:
-        ret = func_00005780(a0, seq, pool, a3);
-        break;
-    case 3:
-        ret = 0x80503003;
-        break;
-    }
-done:
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION == 152
 
 #if FW_VERSION == 151
 s32 sceMSAudioCalculateICVn(void)
@@ -698,7 +558,6 @@ s32 sceMSAudioCalculateICVn(void) {
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 151
 s32 sceMSAudioUpdateIBD(void)
@@ -883,10 +742,7 @@ out:
 }
 #endif
 
-
-
-
-#if FW_VERSION >= 151
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_0000570C(u32 buf) {
     s32 ret = 0;
     s32 i;
@@ -912,15 +768,11 @@ s32 func_0000570C(u32 buf) {
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
     u32 mac[2];
     u32 flags = 0;
-#if FW_VERSION != 100
     u32 seqNum = 0;
-#endif
     s32 ret;
 
     ret = sceMgrMSReadSeqPage(a0, seq, 0);
@@ -967,15 +819,11 @@ s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
             return ret;
         }
     } else {
-#if FW_VERSION == 100
-        seq->seqNum.w = __builtin_allegrex_wsbw(__builtin_allegrex_wsbw(seq->seqNum.w) + 1);
-#else
         seqNum = seq->seqNum.w;
         seqNum = __builtin_allegrex_wsbw(seqNum);
         seqNum++;
         seqNum = __builtin_allegrex_wsbw(seqNum);
         seq->seqNum.w = seqNum;
-#endif
         memset(seq->macList, 0, 0xFD8);
     }
 
@@ -984,9 +832,7 @@ s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
     } else {
         memset(pool, 0, 0x20);
     }
-#if FW_VERSION != 100
     pool->seqNum = seqNum;
-#endif
 
     ret = func_00005A98(a0, (s32)mac, seq, (s32)a3, 1);
     if (ret < 0) {
@@ -994,11 +840,7 @@ s32 func_00005780(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, void *a3) {
     }
 
     sceKernelPowerLock(0);
-#if FW_VERSION == 100
-    ret = sceMgrMSInvalidateICV(a0);
-#else
     ret = sceMgrMSInvalidateICV(a0, 1);
-#endif
     if (ret < 0) {
         switch (ret) {
         case (s32)0x80504003:
@@ -1044,10 +886,7 @@ ok:
 done:
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00005A98(s32 a0, s32 a1, MgSeqPage *seq, s32 a3, s32 a4) {
     u64 kc;
     u64 iv;
@@ -1115,10 +954,7 @@ free_k1:
     }
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_00005C18(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     s32 failed;
@@ -1158,9 +994,7 @@ out:
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00005D30(s32 a0, MgSeqPage *seq, s32 a2) {
     u32 mac[2];
     s32 flag = 0;
@@ -1226,10 +1060,7 @@ s32 func_00005D30(s32 a0, MgSeqPage *seq, s32 a2) {
 done:
     return ret;
 }
-#endif
 
-
-#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00005F4C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4) {
     u8 mediaId[16];
     u64 mac;
@@ -1328,8 +1159,7 @@ done:
 }
 #endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 func_000061E4(s32 id, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5)
 {
     extern u32 D_00008060;
@@ -1403,10 +1233,7 @@ unlock:
 end:
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_0000637C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 kicv, s32 rnd)
 {
 	u32 tmp[2];
@@ -1431,9 +1258,7 @@ s32 func_0000637C(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 kicv, s
 	}
 	return ret;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msaudio_icvn", D_00003050);
 
 s32 func_00006414(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32 a5) {
@@ -1472,6 +1297,4 @@ s32 func_00006414(s32 a0, MgSeqPage *seq, MgPoolEntry *pool, s32 a3, s32 a4, s32
 done:
     return ret;
 }
-#endif
-
 #endif
