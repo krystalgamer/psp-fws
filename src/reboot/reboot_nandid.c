@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -fno-builtin */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 #include "common.h"
@@ -7,7 +9,7 @@
 #if FW_VERSION >= 150
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = NAND_STATUS;
-    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
+    s32 old = !(v & 0x80);
 
     if (protect) {
         NAND_STATUS = v & ~0x80;
@@ -304,7 +306,7 @@ s32 sceNandResume(void) {
 #if FW_VERSION == 100
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = NAND_STATUS;
-    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
+    s32 old = !(v & 0x80);
     if (protect) {
         v &= ~0x80;
     } else {

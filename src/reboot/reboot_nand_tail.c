@@ -3,6 +3,7 @@
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
 /* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
+/* -mno-split-addresses: see reboot.c */
 /* -mext (1.50, 1.51): compiler-generated ext (r_info bytes, `(hi + 0x8000) >> 16`, jump targets), seh and movn in
    sceKernelApplyElfRelSection, sceKernelApplyPspRelSection and func_00006298 */
 #include "common.h"

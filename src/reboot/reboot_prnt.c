@@ -2,6 +2,7 @@
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
 /* cflags[150,151]: -O2 -frename-registers -mext -mno-split-addresses */ /* compiler-generated ext (flags bit 3 in prnt) */
+/* -mno-split-addresses: see reboot.c */
 #include "common.h"
 #include "reboot_decls.h"
 

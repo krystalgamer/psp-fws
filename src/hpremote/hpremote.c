@@ -1,9 +1,8 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "hpremote_decls.h"
@@ -465,13 +464,13 @@ s32 func_00000484(SceSize args, void *argp) {
                 if (changed & 0x300) {
                     D_00002080.connectPending = 1;
 #if FW_VERSION < 150
-                    D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
-                    D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+                    D_00002080.connect[0] = (key >> 8) & 1;
+                    D_00002080.connect[2] = (key >> 9) & 1;
 #endif
                 }
 #if FW_VERSION >= 150
-                D_00002080.connect[0] = __builtin_allegrex_ext(key, 8, 1);
-                D_00002080.connect[2] = __builtin_allegrex_ext(key, 9, 1);
+                D_00002080.connect[0] = (key >> 8) & 1;
+                D_00002080.connect[2] = (key >> 9) & 1;
 #endif
                 if (changed & D_00002080.idleCancelKey) {
                     if (sceSysconGetHoldSwitch() == 0) {

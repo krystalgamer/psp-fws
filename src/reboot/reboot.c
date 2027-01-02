@@ -1,10 +1,14 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
-/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses -g */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
+/* cflags[100]: -O2 -mno-split-addresses */
+/* cflags: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses -g */
+/* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
+/* -mno-split-addresses: needed by reboot.c, reboot_001CB4.c, reboot_002D0C.c, reboot_nand.c, reboot_nand_tail.c and
+   reboot_prnt.c. Evidence: without it functions of each of these units differ at every version. (-mmips-as gives the
+   same code in reboot_nand.c, so the bytes do not tell the two apart.) */
 /* -mext (1.50, 1.51): func_000011B4 has compiler-generated ext for the flag tests (ext $t8,$t1,3,1), as prnt has.
    -g (1.50, 1.51): func_00000784 clears a global right before a jal whose delay slot is a nop; only the block label
    that -g keeps stops the store from filling it. */
-/* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "k1.h"
 #include "reboot_decls.h"
@@ -304,7 +308,7 @@ void sceKernelAssert(s32 test, u32 lvl) {
 }
 #else
 void sceKernelAssert(s32 test, s32 lvl) {
-    s32 cur = __builtin_allegrex_ext(func_00001D14(), 8, 2);
+    s32 cur = (func_00001D14() >> 8) & 3;
 
     if (test != 0) {
         return;

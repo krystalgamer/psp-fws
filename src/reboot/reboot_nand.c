@@ -3,6 +3,7 @@
 /* compiler[150,151]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses -g */
 /* cflags[150,151]: -O2 -frename-registers -mno-split-addresses -g */
+/* -mno-split-addresses: see reboot.c */
 /* -g: as in 1.00; func_000040CC stores to 0x30(reg) right before a jal whose delay slot is a nop, which only the
    block label kept by -g explains */
 /* -g: cc1 marks the start of the block with its own local in func_000040CC with a label, which keeps the
