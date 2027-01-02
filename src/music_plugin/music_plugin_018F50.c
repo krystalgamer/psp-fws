@@ -122,62 +122,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_00061038);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
-#endif
 
-#if FW_VERSION == 152
-void *func_00019878(MusicMainListNode **arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *temp_v0_2;
-    MusicMainListNode *var_a0;
-    MusicMainListNode *var_v0;
-    MusicMainListNode *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = (MusicMainListNode *)var_a0->next;
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = (MusicMainListNode *)var_v1->next;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 150
-void *func_00019974(MusicMainListNode **arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *temp_v0_2;
-    MusicMainListNode *var_a0;
-    MusicMainListNode *var_v0;
-    MusicMainListNode *var_v1;
-
-    var_a0 = *arg0;
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = (MusicMainListNode *)var_a0->next;
-        if (temp_v0 != NULL) {
-            var_v1 = temp_v0;
-            do {
-                temp_v0_2 = (MusicMainListNode *)var_v1->next;
-                var_a0 = var_v1;
-                var_v1 = temp_v0_2;
-            } while (temp_v0_2 != NULL);
-        }
-        var_v0 = var_a0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 103
-void *func_0001AB94(MusicMainListNode **arg0) {
+void *func_000183B8(void **arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *temp_v0_2;
     MusicMainListNode *var_a0;
