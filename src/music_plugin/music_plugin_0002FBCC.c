@@ -1855,7 +1855,143 @@ s32 func_0003B1B0(Class_0005CF20 *track);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00032768);
+/* in/out block of the memory stick driver's "read entry with long name" ioctl */
+struct Reader1AB24;
+extern "C" s32 func_0001AB24(Reader1AB24 *reader, const u16 *name);
+struct LongDirEntry32768 {
+    MusicDirEntry *entry;
+    u16 longName[256];
+    s32 useLongName;
+};
+/* the two directory entries "." and ".." */
+static inline bool isDotEntry(const char *name) {
+    bool skip = false;
+    for (u32 i = 0; i < 2; i++) {
+        if (sce_paf_private_strcmp(name, D_00061B58[i]) == 0) {
+            skip = true;
+            break;
+        }
+    }
+    return skip;
+}
+s32 Class_00062130_b3::Method_32768(s32 flags) {
+    DeviceLock lock((SceUID *) unk84);
+    if ((flags & 2) == 0) {
+        return 0;
+    }
+    s32 ret = Virtual2C();
+    if (ret < 0) {
+        return ret;
+    }
+    {
+        TrackIds playlistIds;
+        ret = func_00033988((void *) GetPath(), &playlistIds);
+        if (ret == 0 && func_0002CAA4(0) == 0) {
+            TrackIds groupIds;
+            s32 total = 0;
+            s32 added = 0;
+            ret = func_00033AA8((void *) GetPath(), (Arr33AA8 *) &groupIds, &total);
+            if (ret == 0) {
+                Class_0005CFA0 path((s32) GetPath());
+                const char *format = func_0001B66C(&path, "/HIFI/GP%05X.MSF");
+                if (format != 0 && total == playlistIds.arr.count) {
+                    char groupPath[0x410];
+                    added = 1;
+                    for (u32 i = 0; i < groupIds.arr.count; i++) {
+                        Class_0005F6E8_2 *node = new Class_0005F6E8_2();
+                        if (node != 0) {
+                            s32 id = *groupIds.At(i);
+                            sce_paf_private_sprintf(groupPath, format, id);
+                            func_0001A128(node, groupPath);
+                            func_0001A66C(this, node);
+                        }
+                    }
+                }
+            }
+            if (added == 0) {
+                Class_0005CFA0 path((s32) GetPath());
+                const char *listPath = func_0001B66C(&path, D_0005E5E4);
+                SceIoStat st;
+                if (listPath != 0 && sceIoGetstat(listPath, &st) == 0) {
+                    Class_0005F758 *node = new Class_0005F758();
+                    if (node != 0) {
+                        func_0001A128(node, listPath);
+                        func_0001A66C(this, node);
+                    }
+                }
+            }
+        }
+        Class_0005CFA0 path((s32) "msoem0:");
+        const char *musicPath = func_0001B66C(&path, "/PSP/MUSIC");
+        s32 folders = 0;
+        SceIoStat st;
+        if (musicPath != 0) {
+            unk88 = sce_paf_private_strlen((s32) musicPath);
+        }
+        if (musicPath != 0 && sceIoGetstat(musicPath, &st) == 0) {
+            s32 dir = sceIoDopen(musicPath);
+            if (dir >= 0) {
+                MusicDirEntry entry;
+                char shortName[0x110];
+                LongDirEntry32768 longEntry;
+                for (;;) {
+                    entry.priv = shortName;
+                    longEntry.entry = &entry;
+                    longEntry.longName[0] = 0;
+                    longEntry.useLongName = 1;
+                    ret = sceIoIoctl(dir, 0x02425051, &longEntry, sizeof(longEntry), NULL, 0);
+                    if (ret == 0) {
+                        break;
+                    }
+                    if (ret < 0) {
+                        break;
+                    }
+                    if (isDotEntry(shortName)) {
+                        continue;
+                    }
+                    if (entry.mode & 0x4000) {
+                        continue;
+                    }
+                    if (folders < 1000 && (entry.mode & 0x1000)) {
+                        Class_0005CFA0 itemPath((s32) musicPath);
+                        const char *name = func_0001B66C(&itemPath, shortName);
+                        if (name != 0) {
+                            Class_0005F658 *node = new Class_0005F658();
+                            if (node != 0) {
+                                func_0001A128(node, name);
+                                if (longEntry.longName[0] != 0) {
+                                    func_0001AB24((Reader1AB24 *) node, longEntry.longName);
+                                }
+                                func_0001A66C(this, node);
+                                folders++;
+                                continue;
+                            }
+                        }
+                    } else if (children.Size() < 999 && (entry.mode & 0x2000)) {
+                        Class_0005CFA0 itemPath((s32) musicPath);
+                        const char *name = func_0001B66C(&itemPath, shortName);
+                        if (name != 0) {
+                            const char *ext = GetExtension(&itemPath);
+                            if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
+                                Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC4);
+                                func_0003B1B0(track);
+                                /* tested through a flag: a direct test of track does not match */
+                                if (track != 0) {
+                                    func_0001A128(track, name);
+                                    if (longEntry.longName[0] != 0) { func_0001AB24((Reader1AB24 *) track, longEntry.longName); }
+                                    func_0001A66C(this, track);
+                                }
+                            }
+                        }
+                    }
+                }
+                sceIoDclose(dir);
+            }
+        }
+        Virtual3C();
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
