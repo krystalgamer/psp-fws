@@ -1,7 +1,7 @@
 /* 1.5x object: assert handler and access checks; boundary from the order of its literals in .rodata */
 /* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
    has 32 ins and no movz/movn */
-/* cflags[150,151,152]: -O2 -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -42,7 +42,7 @@ static inline s32 checkAccessBits(s32 access, u32 readBit, u32 writeBit, volatil
 }
 
 s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access) {
-    u32 phys = __builtin_allegrex_ext(addr, 0, 29);
+    u32 phys = addr & 0x1FFFFFFF;
     u32 memSize = 0;
 
     if (addr == 0) {

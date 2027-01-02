@@ -1,7 +1,7 @@
 /* 1.5x object: block.c (name from its __FILE__ literal); boundary from the order of its literals in .rodata */
 /* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
    has 32 ins and no movz/movn */
-/* cflags[150,151,152]: -O2 -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -314,7 +314,7 @@ s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info) {
     seg = findSeg(blk->part, (u32)blk->addr);
     {
         u32 used = seg->used;
-        u32 locked = __builtin_allegrex_ext(seg->word8, 1, 1);
+        u32 locked = (seg->word8 >> 1) & 1;
         tmp.size = sizeof(tmp);
         tmp.used = used;
         tmp.sizeLocked = locked;

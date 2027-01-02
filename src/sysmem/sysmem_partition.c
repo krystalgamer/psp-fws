@@ -1,7 +1,7 @@
 /* 1.5x object: partition.c (name from its __FILE__ literal); boundary from the order of its literals in .rodata */
 /* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
    has 32 ins and no movz/movn */
-/* cflags[150,151,152]: -O2 -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -59,7 +59,7 @@ SceSysmemMemoryPartition *AddrToCB(u32 addr)
 
     partitionAssert(addr != 0, D_0000AED8, "AddrToCB", 129);
     part = g_MemInfo_partList;
-    a = __builtin_allegrex_ext(addr, 0, 29);
+    a = addr & 0x1FFFFFFF;
     while (1) {
         if (part == NULL) {
             Kprintf(D_0000AF04, "AddrToCB", 135, addr);
