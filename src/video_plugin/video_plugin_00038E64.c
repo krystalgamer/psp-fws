@@ -3305,7 +3305,8 @@ s32 VidQueOwner_68::Post_0003B878() {
 #endif
 
 #if FW_VERSION < 201
-/* step of the trick play modes: every (n * 2 + 2)th entry; names inferred */
+/* step of the trick play modes: every (n * 2 + 2)th entry. The names are inferred and the constants are placeholders:
+   the code only shows that it is an enum type of its own */
 enum PlayStep { PLAY_STEP_0, PLAY_STEP_1, PLAY_STEP_2 };
 
 struct Obj3CB64 {
