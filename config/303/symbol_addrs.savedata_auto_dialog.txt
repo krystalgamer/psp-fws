@@ -203,8 +203,6 @@ D_0001B064_v303 = 0x0001B064; // rom:0x1B104
 D_0001C100_v303 = 0x0001C100; // rom:0x1C1A0
 D_0001C23C_v303 = 0x0001C23C;
 // shared names (tools/add_version.py) end
-sceSystemFileGetValue = 0x000177EC; // type:func
-sceSystemFileFree = 0x00019028; // type:func
 sysFileTypeToString = 0x00012FD8; // type:func
 sysFileParseNumber = 0x00013290; // type:func
 sysFileParseBits = 0x00013360; // type:func

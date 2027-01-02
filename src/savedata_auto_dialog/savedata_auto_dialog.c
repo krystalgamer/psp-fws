@@ -8506,7 +8506,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000176EC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00017760);
 
-void sceSystemFileGetValue(s32 arg0, M2C_UNK arg1) {
+void func_000177EC(s32 arg0, M2C_UNK arg1) {
     func_000176EC(arg1, arg0);
 }
 
@@ -8645,7 +8645,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018F7C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018FDC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileFree);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019028);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019074);
 
