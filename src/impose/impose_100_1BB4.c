@@ -365,11 +365,7 @@ void func_00003B40(s32 x, s32 y, s32 width, s32 height)
     u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
     s32 i;
     s32 j;
-#if FW_VERSION == 100
     u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
-#else
-    u64 fill = 0x9CE79CE79CE79CE7ULL;
-#endif
     for (j = 0; j < height; j++) {
         for (i = 0; i < width / 4; i += 2) {
             dst[0] = fill;
