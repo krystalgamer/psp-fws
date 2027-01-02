@@ -593,7 +593,7 @@ extern "C" void func_0001DB84(paf::PhWidget *w) {
     }
     paf::PhWidget *list = (paf::PhWidget *)D_0001A9C0->FindWidget("info_list");
     func_0000FA40((paf::PhInfoList *)list);
-    if (*(s32 *)((u8 *)D_0003089C + 0x24) != 0) {
+    if (D_0003089C->unk24 != 0) {
         func_0000FD5C(list);
     } else {
         if (D_0003089C->unk70 != 0) {

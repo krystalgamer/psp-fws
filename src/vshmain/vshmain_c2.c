@@ -2648,7 +2648,7 @@ void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
     m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
     m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
     if (item->unk0 == 0x14) {
-        Str_0000F020 s(*(const u16 **)((u8 *)m + 0xA8));
+        Str_0000F020 s(m->disc.unk1C.buf);
         m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
     } else {
         Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
@@ -3369,7 +3369,7 @@ extern "C" void func_0000C7D8(MgrC7D8 *m, s32 err, s32) {
     case 7: name = D_0002A77C; break;
     case 9: name = D_0002A864; break;
     }
-    void *w = *(void **)((u8 *)m->xmbar + 0x1D0);
+    void *w = m->xmbar->unk1D0;
     sceVshCommonGui_1A6F3382(w, Str_0000F020(scePaf_BB3CBD19(m->unkD0, name.buf, -1)), 2, (void *)func_0000C99C, 0, 0, m);
     vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(m->view, D_0002A718, -1));
     vsh::ShowButtonNavigation_Back(true);
@@ -3531,8 +3531,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
     if (m->unk70 != NULL) {
         m->unk70->InitPos();
     }
-    s32 a0 = *(s32 *)((u8 *)m + 0xA0);
-    s32 a4 = *(s32 *)((u8 *)m + 0xA4);
+    s32 a0 = m->disc.unk14;
+    s32 a4 = m->disc.unk18;
     s32 lim = a0;
     lim <?= a4;
     s32 ver;
@@ -5134,19 +5134,11 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00011C28(Unk_D_0003089C *m) {
-#if FW_VERSION == 152
-    if ((*(s32 (**)(void))(*(u8 **)((u8 *)m + 0x32C) + 0x5C))() != 2) {
+    if (m->unkB8->unk5C() != 2) {
         return -0x3F2;
     }
-    *(s32 *)((u8 *)m + 0xB4) = (*(s32 (**)(void))(*(u8 **)((u8 *)m + 0x32C) + 0x64))();
-    func_0001E5E4((s32)((u8 *)m + 0xB8));
-#else
-    if ((*(s32 (**)(void))(*(u8 **)((u8 *)m + 0x328) + 0x5C))() != 2) {
-        return -0x3F2;
-    }
-    *(s32 *)((u8 *)m + 0xB0) = (*(s32 (**)(void))(*(u8 **)((u8 *)m + 0x328) + 0x64))();
-    func_0001E5E4((s32)((u8 *)m + 0xB4));
-#endif
+    m->unk102_84 = m->unkB8->unk64();
+    func_0001E5E4(&m->dims);
     return 0;
 }
 
@@ -6364,7 +6356,7 @@ void func_0000E30C(VshMainObj *arg0, s32 arg1) {
     func_0000F360(&arg0->unk1C, 0);
     func_0000F360(&arg0->unk20, 0);
     func_0000EFE0(&arg0->unk24, 0);
-    func_0000F000((s32 *)(((u8 *)arg0) + 0x28), 0);
+    func_0000F000(&arg0->unk28, 0);
     func_0001CA20((s32) arg0);
     arg0->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
     arg0->unk08 = sce_paf_private_memalign(0x10, 0x38400);
@@ -6374,11 +6366,11 @@ void func_0000E30C(VshMainObj *arg0, s32 arg1) {
 void func_0001C6D8(VshMainObj *obj, s32 arg1) {
     obj->unk00 = -1;
     obj->unk14 = arg1;
-    func_0000F360((s32 *)((u8 *)obj + 0x18), 0);
-    func_0000F360((s32 *)((u8 *)obj + 0x1C), 0);
-    func_0000F360((s32 *)((u8 *)obj + 0x20), 0);
-    func_0000EFE0((s32 *)((u8 *)obj + 0x24), 0);
-    func_0000F000((s32 *)((u8 *)obj + 0x28), 0);
+    func_0000F360(&obj->unk18, 0);
+    func_0000F360(&obj->unk1C, 0);
+    func_0000F360(&obj->unk20, 0);
+    func_0000EFE0(&obj->unk24, 0);
+    func_0000F000(&obj->unk28, 0);
     func_0001CA20((s32) obj);
     obj->unk04 = sce_paf_private_memalign(0x10, 0x7F800);
     obj->unk08 = sce_paf_private_memalign(0x10, 0x38400);
