@@ -48,7 +48,7 @@ s32 func_00007118(const char *s) {
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
 #define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
 
-s32 func_0000714C(s16 *work, const char *fmt_arg, __builtin_va_list ap) {
+s32 kprnt(s16 *work, const char *fmt_arg, __builtin_va_list ap) {
     char numbuf[21];
     s32 n;
     s32 count;
@@ -391,7 +391,7 @@ void sceKernelAssert(s32 test, s32 lvl) {
     Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
 }
 
-s32 func_00007A38(s32 arg0, s32 arg1) {
+s32 DipswInit(s32 arg0, s32 arg1) {
     D_0000C83C = arg0;
     D_0000C840 = arg1;
     return 0;

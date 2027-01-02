@@ -22,11 +22,11 @@ s32 sceKernelDipswAll(void) {
 }
 
 s32 sceKernelDipswSet(u32 arg0) {
-    return func_0000AAD8(arg0, 1);
+    return DipswSet(arg0, 1);
 }
 
 s32 sceKernelDipswClear(u32 arg0) {
-    return func_0000AAD8(arg0, 0);
+    return DipswSet(arg0, 0);
 }
 
 s32 sceKernelDipswCpTime(void) {
@@ -55,7 +55,7 @@ s32 sceKernelSm1ReferOperations(void) {
     return D_0000FB8C;
 }
 
-s32 func_0000AAD8(u32 bit, s32 set) {
+s32 DipswSet(u32 bit, s32 set) {
     u32 oldK1 = shiftK1();
     s32 ret;
 
@@ -90,7 +90,7 @@ static inline s32 isUserAddr(const void *p) {
 }
 
 /* the formatter behind Kprintf; USER: called for a user program, which may not print kernel strings */
-s32 func_0000AB74(s16 *work, const char *fmt_arg, __builtin_va_list ap, s32 user) {
+s32 kprnt(s16 *work, const char *fmt_arg, __builtin_va_list ap, s32 user) {
     char numbuf[21];
     s32 count;
     u32 uval = 0;

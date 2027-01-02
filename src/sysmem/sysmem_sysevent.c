@@ -6,7 +6,7 @@
 #include "sysmem_decls.h"
 #include "sysmem_link.h"
 
-s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 obj_do_delete2(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
 
     if (head != NULL) {
@@ -39,16 +39,16 @@ s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 static const char D_0000BA94[] = "Basic";
 static const char D_0000BA9C[] = "MetaBasic";
 
-void func_00007C98(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName) {
+void InitUidBasic(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName) {
     s32 oldIntr = suspendIntr();
-    func_00006C10(root, rootName, metaRoot, metaRootName);
+    InitUidRoot(root, rootName, metaRoot, metaRootName);
     func_000054E4((u8 *)basicName, (u8 *)D_0000BA94);
     func_000054E4((u8 *)metaBasicName, (u8 *)D_0000BA9C);
-    func_00006D84(g_uidTypeList.root, basic, metaBasic, basicName, metaBasicName, 4, D_0000F448, NULL, &g_uidTypeList.basic);
+    _sceKernelCreateUIDtypeInherit_sub(g_uidTypeList.root, basic, metaBasic, basicName, metaBasicName, 4, D_0000F448, NULL, &g_uidTypeList.basic);
     resumeIntr(oldIntr);
 }
 
-s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 obj_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead **head;
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
     head = UID_CB_TO_DATA(uid, g_uidTypeList.basic, SceSysmemHoldHead *);
@@ -130,7 +130,7 @@ s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32
     return ret;
 }
 
-s32 func_00006620(void) {
+s32 sceKernelSysEventInit(void) {
     g_sysEventHandlers = NULL;
     return 0;
 }
@@ -181,7 +181,7 @@ SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
     return g_sysEventHandlers;
 }
 
-s32 func_00008284(void) {
+s32 sceKernelSuspendInit(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 32; i++) {
@@ -213,7 +213,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     return var_v0;
 }
 
-s32 func_0000832C(s32 type) {
+s32 sceKernelPowerLockForUser(s32 type) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -240,7 +240,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     return var_v0;
 }
 
-s32 func_000083B8(s32 type) {
+s32 sceKernelPowerUnlockForUser(s32 type) {
     s32 var_v0;
 
     var_v0 = 0;

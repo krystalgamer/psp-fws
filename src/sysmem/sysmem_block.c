@@ -42,10 +42,10 @@ static inline void *allocPartitionMemory(SceSysmemMemoryPartition *part, s32 typ
         memoryAssert((addr & 0xFF) == 0, D_0000B194, D_0000B19C, 165);
         memoryAssert((size & 0xFF) == 0, D_0000B194, D_0000B19C, 166);
     }
-    ret = func_00002D28(part, type, size, addr);
+    ret = _allocSysMemory(part, type, size, addr);
     if (ret == NULL)
         return NULL;
-    func_000032A0(part);
+    updateSmemCtlBlk(part);
     return ret;
 }
 
@@ -193,7 +193,7 @@ s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
                     cur->next = save;
                 }
                 seg = prevSeg;
-                func_000032A0(memBlock->part);
+                updateSmemCtlBlk(memBlock->part);
             } else {
                 prevSeg->size -= leftSegs;
             }
@@ -213,7 +213,7 @@ s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
                     newSeg = tmp;
                     cur = cur->next;
                 }
-                func_000032A0(memBlock->part);
+                updateSmemCtlBlk(memBlock->part);
             } else {
                 prevSeg->size += leftSegs;
             }
@@ -234,7 +234,7 @@ s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
                     cur = save;
                     next = next->next;
                 }
-                func_000032A0(memBlock->part);
+                updateSmemCtlBlk(memBlock->part);
             } else {
                 seg->next->offset += rightSegs;
                 seg->next->size -= rightSegs;
@@ -257,7 +257,7 @@ s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
                     newSeg = tmp;
                     cur = cur->next;
                 }
-                func_000032A0(memBlock->part);
+                updateSmemCtlBlk(memBlock->part);
             } else {
                 seg->next->offset -= rightSegs;
                 seg->next->size += rightSegs;
@@ -416,7 +416,7 @@ s32 SysMemForKernel_2F3B7611(SceUID blockId) {
     return 0;
 }
 
-void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+void *_allocSysMemory(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
     SceSysmemSeg seg; /* piece split off; goes in front of cur */
     SceSysmemSeg tmp;
     SceSysmemSeg *cur;
@@ -594,7 +594,7 @@ insert:
     return (void *)(part->addr + offset);
 }
 
-void func_000032A0(SceSysmemMemoryPartition *part) {
+void updateSmemCtlBlk(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
     SceSysmemCtlBlk *cur;
 
@@ -604,7 +604,7 @@ void func_000032A0(SceSysmemMemoryPartition *part) {
         ctl = cur;
     }
     if ((s32)ctl->segs[16].size > 0) {
-        SceSysmemCtlBlk *newCtl = func_00002D28(MpidToCB(1), 0, 0x100, 0);
+        SceSysmemCtlBlk *newCtl = _allocSysMemory(MpidToCB(1), 0, 0x100, 0);
         ctl->next = newCtl;
         if (newCtl != NULL) {
             u32 i;
@@ -626,12 +626,12 @@ void func_000032A0(SceSysmemMemoryPartition *part) {
     if (cur != NULL && ctl->segs[16].size == 0) {
         ctl->segs[19].next = NULL;
         ctl->next = NULL;
-        func_00003D28(MpidToCB(1), cur);
+        _freeSysMemory(MpidToCB(1), cur);
     }
 }
 
 #if FW_VERSION == 150
-void func_000033E4(void) {
+void MemoryBlockServiceInit(void) {
     if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3A0, NULL, &g_MemBlockType) != 0) {
         Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
         sceKernelAssert(0, 0);
@@ -640,7 +640,7 @@ void func_000033E4(void) {
 #endif
 
 #if FW_VERSION == 151
-void func_000033E4(void) {
+void MemoryBlockServiceInit(void) {
     if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F360, NULL, &g_MemBlockType) != 0) {
         Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
         sceKernelAssert(0, 0);
@@ -649,7 +649,7 @@ void func_000033E4(void) {
 #endif
 
 #if FW_VERSION == 152
-void func_000033E4(void) {
+void MemoryBlockServiceInit(void) {
     if (sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3C0, NULL, &g_MemBlockType) != 0) {
         Kprintf(D_0000B174, D_0000B194, "MemoryBlockServiceInit", 74);
         sceKernelAssert(0, 0);
@@ -657,7 +657,7 @@ void func_000033E4(void) {
 }
 #endif
 
-void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+void *_AllocPartitionMemory(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
     void *ret;
 
     if (type == 2 && (addr & 0xFF) != 0) {
@@ -669,10 +669,10 @@ void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr
         memoryAssert((addr & 0xFF) == 0, D_0000B194, D_0000B19C, 165);
         memoryAssert((size & 0xFF) == 0, D_0000B194, D_0000B19C, 166);
     }
-    ret = func_00002D28(part, type, size, addr);
+    ret = _allocSysMemory(part, type, size, addr);
     if (ret == NULL)
         return NULL;
-    func_000032A0(part);
+    updateSmemCtlBlk(part);
     return ret;
 }
 
@@ -732,9 +732,9 @@ s32 _FreePartitionMemory(void *addr) {
             }
         }
     }
-    ret = func_00003D28(part, addr);
+    ret = _freeSysMemory(part, addr);
     if (ret == 0) {
-        func_000032A0(part);
+        updateSmemCtlBlk(part);
     }
     return ret;
 }
@@ -868,11 +868,11 @@ u32 sceKernelGetBlockHeadAddrUser(SceUID id) {
     return (u32)blk->addr;
 }
 
-void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr) {
+void sceKernelProtectMemoryBlock(SceSysmemMemoryPartition *part, u32 addr) {
     findSeg(part, addr)->isProtected = 1;
 }
 
-s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr) {
+s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr) {
     char name[32];
     s32 offset;
     SceSysmemSeg *seg;
@@ -962,7 +962,7 @@ s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr) {
     return 0;
 }
 
-s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk;
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
     blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
@@ -985,14 +985,14 @@ static inline s32 freePartitionMemory(void *addr) {
             }
         }
     }
-    ret = func_00003D28(part, addr);
+    ret = _freeSysMemory(part, addr);
     if (ret == 0) {
-        func_000032A0(part);
+        updateSmemCtlBlk(part);
     }
     return ret;
 }
 
-s32 func_0000421C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
     s32 ret;
     if (blk->addr != NULL) {
@@ -1005,7 +1005,7 @@ s32 func_0000421C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_resize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 left = __builtin_va_arg(ap, s32);
     s32 right = __builtin_va_arg(ap, s32);
     s32 ret = sceKernelResizeMemoryBlock(uid->uid, left, right);
@@ -1015,7 +1015,7 @@ s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_sizelock(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = sceKernelSizeLockMemoryBlock(uid->uid);
     if (ret != 0) {
         return ret;
@@ -1023,7 +1023,7 @@ s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_querymeminfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     u32 addr = __builtin_va_arg(ap, u32);
     SceUID *partId = __builtin_va_arg(ap, SceUID *);
     SceUID *blockId = __builtin_va_arg(ap, SceUID *);
@@ -1031,7 +1031,7 @@ s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_queryblkinfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = sceKernelQueryMemoryBlockInfo(uid->uid, __builtin_va_arg(ap, void *));
     if (ret != 0) {
         return ret;
@@ -1050,7 +1050,7 @@ static inline u32 blockHeadAddr(SceUID id) {
     return (u32)blk->addr;
 }
 
-s32 func_00004434(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 block_do_getheadaddr(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     void **out;
     u32 addr;
     s32 ret;

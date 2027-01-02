@@ -10,7 +10,7 @@
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
 
-void func_000049E0(SceSysmemLowheap *lh, u32 size) {
+void initheap(SceSysmemLowheap *lh, u32 size) {
     u32 nblocks, cnt;
     SceSysmemLowheapBlock *first, *end;
 
@@ -31,7 +31,7 @@ void func_000049E0(SceSysmemLowheap *lh, u32 size) {
     end->count = 0;
 }
 
-void *func_0000405C(SceSysmemLowheap *lowh, u32 size, u32 align) {
+void *hmalloc(SceSysmemLowheap *lowh, u32 size, u32 align) {
     SceSysmemLowheapBlock *start;
     SceSysmemLowheapBlock *cur;
     SceSysmemLowheapBlock *prev;
@@ -123,7 +123,7 @@ done:
     return ret;
 }
 
-s32 func_000041A8(SceSysmemLowheap *lh, void *ptr) {
+s32 hfree(SceSysmemLowheap *lh, void *ptr) {
     SceSysmemLowheapBlock *blk = (SceSysmemLowheapBlock *)ptr - 1;
     SceSysmemLowheapBlock *cur;
     s32 cnt;
@@ -171,7 +171,7 @@ s32 func_000041A8(SceSysmemLowheap *lh, void *ptr) {
     return 0;
 }
 
-s32 func_00004A38(SceSysmemLowheap *lowh) {
+s32 checkheapnouse(SceSysmemLowheap *lowh) {
     if (lowh == NULL || lowh->addr != (u32)lowh - 1) {
         return 0;
     }

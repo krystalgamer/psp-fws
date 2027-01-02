@@ -479,6 +479,8 @@ M2C_UNK D_0000DEB4();
 #if FW_VERSION == 152
 M2C_UNK D_0000DED4();
 #endif
+s32 DipswInit(s32 arg0, s32 arg1);
+s32 DipswSet(u32 bit, s32 set);
 s32 FreeSceUIDHoldElement(void *arg0);
 s32 FreeSceUIDHoldHead(void *arg0);
 s32 FreeSceUIDnamestr(void *arg0);
@@ -503,6 +505,7 @@ s32 SysMemForKernel_EF2EE8C1(void);
 void SysMemUserForUser_9697CD32(void);
 void SysMemUserForUser_E6581468(void);
 void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align);
+void *_AllocPartitionMemory(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
 s32 _CreateHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out);
 void _DeleteHeap(SceSysmemHeap *heap);
 s32 _DeleteMemoryPartition(SceSysmemMemoryPartition *part);
@@ -510,28 +513,26 @@ s32 _FreeHeapMemory(SceSysmemHeap *heap, void *addr);
 s32 _FreePartitionMemory(void *addr);
 s32 _HeapTotalFreeSize(SceSysmemHeap *heap);
 void _QueryMemoryInfo(u32 addr, SceUID *partId, SceUID *blockId);
+void *_allocSysMemory(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
 s32 _freeSysMemory(SceSysmemMemoryPartition *part, void *addr);
 void _memset32(void *dst, u32 size, u32 c);
 s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr);
 s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *namePtr, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
 void bcmp(s32 arg0, s32 arg1, s32 arg2);
 void bcopy(s32 arg0, s32 arg1);
-void func_00000724(void);
-s32 func_00000BC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000CC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000D80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_getheadaddr(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_queryblkinfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_querymeminfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_resize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 block_do_sizelock(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 checkheapnouse(SceSysmemLowheap *lowh);
 s32 func_00000E9C(SceSysmemHeap *heap);
 void func_00000EA0(SceSysmemHeap *heap);
-void func_00000F60(void);
-s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_000011F4(void);
 s32 func_00001200(void);
 s32 func_000013E4(SceSysmemMemoryPartition *part);
-#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
-s32 func_000014A8(s32 arg0);
-#endif
 #if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
 s32 func_0000152C(void);
 #endif
@@ -540,45 +541,17 @@ s32 func_00001644(void);
 #endif
 s32 func_00001650(void);
 s32 func_0000165C(void);
-s32 func_000017D8(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_000017E0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00001A80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001B24(s32, s32);
-s32 func_00001B6C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00001B74(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 u32 func_00001CC0(SceUID id);
 u32 func_00001D10(SceUID id);
 SceUID func_00001D60(u32 addr);
 SceUID func_00001DC8(u32 addr);
-void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
-void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
-void func_00002EC4(SceSysmemMemoryPartition *part, u32 addr);
-void *func_000031E4(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
-void func_000032A0(SceSysmemMemoryPartition *part);
-void func_0000373C(void);
-void func_00003BC4(SceSysmemMemoryPartition *part);
-s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr);
-s32 func_00003D50(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00003ED4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00003F14(SceUID id);
 u32 func_00003FBC(SceUID id);
-s32 func_000041A8(SceSysmemLowheap *lowh, void *addr);
 void func_00004238(s32 arg0, s32 arg1);
-s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_0000435C(SceSysmemLowheap *lowh);
 void func_0000437C(void);
 void func_000043DC(void);
-s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00004788(SceSysmemUidCB *arg0, SceSysmemUidCB *arg1, s32 arg2, s32 arg3);
-s32 func_000048E0(SceSysmemLowheap *lowh);
-void func_000049E0(SceSysmemLowheap *lowh, u32 size);
-s32 func_00004A38(SceSysmemLowheap *lowh);
-s32 func_00004A60(SceSysmemLowheap *lowh);
 void func_00005430(u8 *arg0, u8 *arg1);
 void func_0000547C(u8 *arg0, u8 *arg1, u32 arg2);
 void func_000054E4(u8 *arg0, u8 *arg1);
@@ -588,56 +561,46 @@ s32 func_000058DC(u8 *arg0);
 s32 func_00005DBC(const char *s1, const char *s2);
 void func_00006080(u8 *arg0, u8 *arg1);
 void func_000065F8(u8 *arg0, u8 *arg1);
-s32 func_00006620(void);
-void func_00006C10(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName);
-s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *namePtr, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
 void *func_000070E0(const void *s, s32 c, s32 n);
 s32 func_00007118(const char *s);
-s32 func_00007A38(s32 arg0, s32 arg1);
 #if FW_VERSION < 150
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, volatile u32 *val);
 #else
 s32 func_00007AE4(u32 mode, u32 maskA, u32 maskB, u32 *val);
 #endif
-s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00008160(void);
-s32 func_00008284(void);
-#if FW_VERSION < 150
-s32 func_0000832C(void);
-#else
-s32 func_0000832C(s32 type);
-#endif
-#if FW_VERSION < 150
-s32 func_000083B8(void);
-#else
-s32 func_000083B8(s32 type);
-#endif
 s32 func_00009498(void);
 s32 func_00009554(void);
-s32 func_00009610(SceSysmemPtrPair *arg0);
 s32 func_0000A5D0(s32 arg0);
 s32 func_0000A5FC(s32 arg0);
 s32 func_0000A6B4(s32 arg0);
-s32 func_0000AA28(s32 arg0, s32 arg1);
-s32 func_0000AAD8(u32 bit, s32 set);
-s32 func_0000AD04(s32 arg0, s32 arg1);
-#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
-s32 func_0000C524(SceSysmemPtrPair *arg0);
-#endif
 s32 func_0000C690(void);
 void func_0000C88C(u8 *arg0, u8 *arg1, u32 arg2);
 s32 func_0000C994(s32 arg0);
 s32 func_0000E3C4(s32, s32);
 M2C_UNK *get_ctype_table(void);
+s32 heap_do_alloc(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 heap_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 heap_do_free(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 heap_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 heap_do_totalfreesize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 hfree(SceSysmemLowheap *lowh, void *addr);
+s32 htotalfreesize(SceSysmemLowheap *lowh);
+void initheap(SceSysmemLowheap *lowh, u32 size);
 s32 memcmp(s32, s32, s32);
 s32 memmove(s32, s32);
 s32 obj_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_do_doseNotRecognize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 obj_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_do_isKindOf(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_do_isMemberOf(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_do_name(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_do_type(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 partition_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 partition_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 partition_do_maxfreememsize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 partition_do_querypartinfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 partition_do_resize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 #if FW_VERSION < 150
 s32 resumeIntr(s32);
 #else
@@ -708,6 +671,7 @@ s32 sceKernelGetInitialRandomValue(void);
 s32 sceKernelGetMEeDramSaveAddr(void);
 u32 sceKernelGetModel(void);
 void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info);
+s32 sceKernelGetSysmemIdList(SceSysmemPtrPair *arg0);
 s32 sceKernelGetSystemStatus(void);
 s32 sceKernelGetUIDcontrolBlock(SceUID id, SceSysmemUidCB **uidOut);
 s32 sceKernelGetUIDcontrolBlockWithType(SceUID id, SceSysmemUidCB *type, SceSysmemUidCB **outUid);
@@ -735,8 +699,19 @@ void sceKernelMemoryCloseSize(s32 arg0);
 void sceKernelMemoryExtendSize(void);
 void sceKernelMemoryShrinkSize(void);
 s32 sceKernelPowerLock(s32 arg0);
+#if FW_VERSION < 150
+s32 sceKernelPowerLockForUser(void);
+#else
+s32 sceKernelPowerLockForUser(s32 type);
+#endif
 s32 sceKernelPowerTick(s32 type);
 s32 sceKernelPowerUnlock(s32 arg0);
+#if FW_VERSION < 150
+s32 sceKernelPowerUnlockForUser(void);
+#else
+s32 sceKernelPowerUnlockForUser(s32 type);
+#endif
+void sceKernelProtectMemoryBlock(SceSysmemMemoryPartition *part, u32 addr);
 u32 sceKernelQueryBlockSize(void *addr);
 s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info);
 s32 sceKernelQueryMemoryPartitionInfo(s32 mpid, SceSysmemPartitionInfo *info);
@@ -772,7 +747,9 @@ s32 sceKernelSetUmdData(u8 *arg0);
 s32 sceKernelSizeLockMemoryBlock(SceUID id);
 s32 sceKernelSm1ReferOperations(void);
 s32 sceKernelSm1RegisterOperations(s32 arg0);
+s32 sceKernelSuspendInit(void);
 s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler);
+s32 sceKernelSysEventInit(void);
 void sceKernelSysMemDump(void);
 void sceKernelSysMemDumpBlock(void);
 u32 sceKernelSysMemMaxFreeMemSize(void);
@@ -789,6 +766,7 @@ s32 strnlen(const char *s, s32 max);
 s32 suspendIntr(void);
 void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2);
 s32 uidStrnlen(const char *s, s32 max);
+void updateSmemCtlBlk(SceSysmemMemoryPartition *part);
 void wmemclear(void *dst, u32 size);
 
 #endif

@@ -7,7 +7,7 @@
 #include "k1.h"
 #include "sysmem_decls.h"
 
-void *func_00004554(SceSysmemLowheap *lowh, u32 size, u32 align) {
+void *hmalloc(SceSysmemLowheap *lowh, u32 size, u32 align) {
     SceSysmemLowheapBlock *start;
     SceSysmemLowheapBlock *cur;
     SceSysmemLowheapBlock *prev;
@@ -105,7 +105,7 @@ fail:
     return NULL;
 }
 
-s32 func_000046D4(SceSysmemLowheap *lh, void *ptr) {
+s32 hfree(SceSysmemLowheap *lh, void *ptr) {
     SceSysmemLowheapBlock *blk = (SceSysmemLowheapBlock *)ptr - 1;
     SceSysmemLowheapBlock *cur;
     s32 cnt;
@@ -153,7 +153,7 @@ s32 func_000046D4(SceSysmemLowheap *lh, void *ptr) {
     return 0;
 }
 
-void func_000049E0(SceSysmemLowheap *lh, u32 size) {
+void initheap(SceSysmemLowheap *lh, u32 size) {
     u32 nblocks, cnt;
     SceSysmemLowheapBlock *first, *end;
 
@@ -174,13 +174,13 @@ void func_000049E0(SceSysmemLowheap *lh, u32 size) {
     end->count = 0;
 }
 
-s32 func_00004A38(SceSysmemLowheap *lowh) {
+s32 checkheapnouse(SceSysmemLowheap *lowh) {
     if (lowh == NULL || lowh->addr != (u32)lowh - 1) {
         return 0;
     }
     return lowh->busyBlocks == 0;
 }
 
-s32 func_000048E0(SceSysmemLowheap *lowh) {
+s32 htotalfreesize(SceSysmemLowheap *lowh) {
     return (((lowh->size - 0x10) >> 3) - lowh->busyBlocks) * 8 - 8;
 }

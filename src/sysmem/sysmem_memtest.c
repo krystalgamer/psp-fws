@@ -104,7 +104,7 @@ void sceKernelSysMemDumpTail(void) {
     }
 }
 
-s32 func_0000AA28(s32 arg0, s32 arg1) {
+s32 DipswInit(s32 arg0, s32 arg1) {
     D_0000FB84 = arg0;
     D_0000FB88 = arg1;
     return 0;

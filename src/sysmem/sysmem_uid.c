@@ -168,7 +168,7 @@ s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 
     return ret;
 }
 
-/* body of func_0000710C, also inlined into sceKernelCreateUID */
+/* body of _sceKernelCreateUID_sub, also inlined into sceKernelCreateUID */
 static inline s32 createUidSub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
     linkAddTail(&type->link, &uid->link);
     uid->name = name;
@@ -286,7 +286,7 @@ SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB
     return NULL;
 }
 
-void func_00006C10(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
+void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
     s32 oldIntr = suspendIntr();
 
     g_uidTypeList.root = root;
@@ -317,7 +317,7 @@ void func_00006C10(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoo
     resumeIntr(oldIntr);
 }
 
-s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
     parent->meta->next.numChild++;
     uidType->meta = metaUidType;
     uidType->uid = MAKE_UID(uidType, g_uidTypeList.count);
@@ -413,7 +413,7 @@ s32 sceKernelGetUIDtype(SceUID id) {
     return uid->meta->uid;
 }
 
-s32 func_0000710C(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
+s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
     return createUidSub(type, uid, name, attr);
 }
 
