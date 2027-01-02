@@ -2229,8 +2229,12 @@ public:
 class Class_00062328 : public Class_0005FD70 {
 public:
     Class_0005E548 *unk84;
-    u8 *unk88;
+    char *unk88; /* the playlist file of the folder, if there is one */
+    s32 unk8C;   /* length of the folder's path */
     virtual ~Class_00062328();
+    s32 Method_3E960(s32 flags);
+    void SetM3uPath(const char *path);
+    void AddTrack(const char *path);
 };
 #endif
 
@@ -2321,10 +2325,14 @@ public:
 class Class_00063FF8 : public Class_0005FD70 {
 public:
     Class_0005E548 *unk88;
-    u8 *unk8C;
-    s32 unk90;
-    u8 *unk94;
+    char *unk8C; /* the playlist file of the folder, if there is one */
+    s32 unk90;   /* length of the folder's path */
+    u16 *unk94;  /* long name of the playlist file */
     virtual ~Class_00063FF8();
+    s32 Method_3F7B8(s32 flags);
+    void SetM3uPath(const char *path);
+    void SetM3uName(const u16 *name);
+    void AddTrack(const char *path);
 };
 #endif
 
