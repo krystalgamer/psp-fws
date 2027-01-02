@@ -503,12 +503,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AAA0);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AAB8);
 #endif
 
-#if FW_VERSION >= 280 && FW_VERSION < 300
-#endif
-
-#if FW_VERSION < 280 || (FW_VERSION >= 300 && FW_VERSION < 330)
-#endif
-
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/dd_helper", D_00012DC0);
 
@@ -807,7 +801,9 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AB14);
 
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/dd_helper", D_00012F40);
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000116C);
 #endif
 
@@ -817,7 +813,9 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AB40);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00001374);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00001574);
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AB70);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AB8C);
@@ -963,7 +961,9 @@ void func_0000178C(s32 arg0) {
 void func_0000178C(s32 arg0) {
     func_000031E8(arg0 + 0xC, arg0 + 0x78);
 }
-#else
+#endif
+
+#if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_000029F4);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_000132CC);
@@ -1296,7 +1296,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00002740);
 #if FW_VERSION >= 300
 Class_00013880::~Class_00013880() {
 }
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_00002800);
 #endif
 
@@ -1312,7 +1314,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000029D4);
 
 #if FW_VERSION != 271
 INCLUDE_ASM("nonmatchings/dd_helper", func_00002ABC);
-#else
+#endif
+
+#if FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/dd_helper", func_000027CC);
 #endif
 
@@ -1331,27 +1335,8 @@ s32 func_00002B2C(DdObj *arg0, s32 arg1) {
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AFD0);
 
-#if FW_VERSION >= 330
-#endif
-
-#if FW_VERSION >= 280 && FW_VERSION < 300
-#endif
-
-#if FW_VERSION >= 310 && FW_VERSION < 330
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 310
-#endif
-
-#if FW_VERSION == 271
-#endif
-
-#if FW_VERSION < 271
-#endif
-
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/dd_helper", D_00013880);
-
 #endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000AFE8);
@@ -1392,7 +1377,9 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00003110);
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_000068D4);
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_000031E8);
 #endif
 
@@ -1480,7 +1467,9 @@ s32 func_00007BDC(s32 arg0, DdStr *arg1) {
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_00013930);
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_00003BB8);
 
 void func_00003BE4(struct Unk_func_00003BE4_0 *arg0) {
@@ -1782,7 +1771,9 @@ void func_000059FC(s32 *arg0) {
         sce_paf_private_free((void *) temp_v0);
     }
 }
-#else
+#endif
+
+#if FW_VERSION < 350
 void func_000059FC(s32 *arg0) {
     s32 temp_v0;
 
@@ -1806,7 +1797,9 @@ void func_00005A2C(s32 *arg0) {
         sce_paf_private_free((void *) temp_v0);
     }
 }
-#else
+#endif
+
+#if FW_VERSION < 350
 void func_00005A2C(s32 *arg0) {
     s32 temp_v0;
 
@@ -2097,7 +2090,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00007630);
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000766C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B400);
-
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B418);
 
@@ -2465,18 +2457,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000762C);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007668);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B3F0);
-#endif
 
-#if FW_VERSION >= 330
-#endif
-
-#if FW_VERSION == 282
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 330
-#endif
-
-#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B408);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000076B0);
@@ -2599,7 +2580,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B304);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B32C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4C0);
-
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B360);
 
@@ -2759,7 +2739,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00011E2C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B698);
 
-
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B6B0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00011E74);
@@ -2839,7 +2818,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00012964);
 INCLUDE_ASM("nonmatchings/dd_helper", func_00012984);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B790);
-
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000129A4);
 
@@ -2990,17 +2968,8 @@ Class_0002B880::~Class_0002B880() {
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B830);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B880);
-
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00013798);
 
@@ -3256,25 +3225,9 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B98C);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B998);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B9A8);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002B9F8);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BA08);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00015440);
@@ -3386,21 +3339,11 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002BBF0_2D2Ev);
 INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002BBF0_2D1Ev);
 
 INCLUDE_ASM("nonmatchings/dd_helper", _ZN16Class_0002BBF0_2D0Ev);
-#endif
 
-#if FW_VERSION >= 350
 void func_00016870(DdTaskObj *arg0) {
     arg0->view04->paf::View::PageActivate(arg0->page0C);
 }
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-void func_00016870(DdTaskObj *arg0) {
-    arg0->view04->paf::View::PageActivate(arg0->page0C);
-}
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00016890);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00016910);
@@ -3474,15 +3417,7 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BBD0);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BBDC);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BBF0);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BC18);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BC24);
@@ -3957,15 +3892,7 @@ void func_00018BD0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BCE8);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00018BEC);
 
 void func_00018CB4(void) {
@@ -4107,15 +4034,7 @@ Class_0002BE40::~Class_0002BE40() {
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BDE0);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00019E4C);
 
 s32 func_00019EF0(DdObj *arg0, s32 arg1) {
@@ -4272,15 +4191,7 @@ void func_0001B110(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BE40);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BE50);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001B130);
@@ -4423,23 +4334,12 @@ void func_0001C780(DdPageObj *obj) {
     func_0001CAC8((s32) obj);
     obj->view08->paf::View::PageOpen(obj->page10, 0, 0);
 }
-#endif
 
-#if FW_VERSION >= 350
 void func_0001C7B8(DdPageObj *arg0) {
     vsh::BusyIcon_Inc();
     arg0->view08->paf::View::PageActivate(arg0->page10);
 }
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-void func_0001C7B8(DdPageObj *arg0) {
-    vsh::BusyIcon_Inc();
-    arg0->view08->paf::View::PageActivate(arg0->page10);
-}
-#endif
-
-#if FW_VERSION >= 330
 void func_0001C7E8(DdPageObj *arg0) {
     arg0->view08->paf::View::PageInactivate(arg0->page10);
     vsh::BusyIcon_Dec();
@@ -4596,25 +4496,9 @@ void func_0001D424(DdObj *arg0) {
 
 #if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BF38);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BFA0);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BFB0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001D468);
@@ -4820,25 +4704,9 @@ void func_0001EE5C(DdObj *arg0) {
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001EE6C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C078);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C0A8);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001EEAC);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001F038);
@@ -4903,9 +4771,7 @@ void func_0001F910(DdTaskObj *arg0) {
     arg0->unk14 = 0x80000100;
     arg0->unk18 = 0;
 }
-#endif
 
-#if FW_VERSION >= 350
 void func_0001F92C(DdTaskObj *arg0) {
     if (arg0->unk1C != 1) {
         arg0->view04->paf::View::PageActivate(arg0->page0C);
@@ -4913,19 +4779,7 @@ void func_0001F92C(DdTaskObj *arg0) {
         func_0001F9C8((s32) arg0);
     }
 }
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-void func_0001F92C(DdTaskObj *arg0) {
-    if (arg0->unk1C != 1) {
-        arg0->view04->paf::View::PageActivate(arg0->page0C);
-    } else {
-        func_0001F9C8((s32) arg0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 330
 void func_0001F96C(DdObj *arg0) {
     s32 temp_v0;
 
@@ -5009,15 +4863,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002C198D1Ev);
 INCLUDE_ASM("nonmatchings/dd_helper", _ZN14Class_0002C198D0Ev);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C160);
-#endif
 
-#if FW_VERSION >= 330 && FW_VERSION < 350
-#endif
-
-#if FW_VERSION >= 350
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_000200C0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0002013C);
@@ -5033,7 +4879,9 @@ void func_00020190(DdObj *arg0) {
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000024A8);
-#else
+#endif
+
+#if FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/dd_helper", func_00007C00);
 #endif
 
@@ -5097,9 +4945,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B46C);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B494);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4C0);
-#endif
-
-#if FW_VERSION >= 300 && FW_VERSION < 330
 #endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B4C8);
@@ -5293,7 +5138,9 @@ s32 func_00009BB8(s32 arg0, void *arg1, s32 arg2) {
 
 #if FW_VERSION >= 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_0001043C);
-#else
+#endif
+
+#if FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009BE0);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_00009D6C);
@@ -5304,10 +5151,6 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_00009F14);
 #endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B538);
-
-#if FW_VERSION == 282
-#else
-#endif
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0000B540);
 
@@ -5501,7 +5344,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C6A4);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C6C8);
 
-
 INCLUDE_ASM("nonmatchings/dd_helper", func_00023444);
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000235C8);
@@ -5669,12 +5511,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C870);
 #endif
 
 #if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
-#if FW_VERSION >= 340
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CA58);
 #endif
 
@@ -5744,15 +5580,7 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002C9E0);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CA88);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CAA0);
-#endif
 
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CAC0);
 #endif
 
@@ -5798,29 +5626,13 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CB64);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CB8C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CBA0);
-#endif
 
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CBC0);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CBCC);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CBF0);
-#endif
 
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CC10);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CC24);
@@ -5836,15 +5648,7 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CC74);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CC8C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CCA0);
-#endif
 
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
-#if FW_VERSION >= 330
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CCC0);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CCCC);
@@ -5852,12 +5656,6 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CCCC);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CCF0);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CD10);
-#endif
-
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
 #endif
 
 #if FW_VERSION >= 340
@@ -6137,19 +5935,12 @@ INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CE88);
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002CEA0);
 #endif
 
-#if FW_VERSION >= 340
-#endif
-
-#if FW_VERSION == 330
-#endif
-
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002D570);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002D57C);
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002D5A0);
-
 #endif
 
 #if FW_VERSION >= 330
