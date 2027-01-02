@@ -88,7 +88,37 @@ extern "C" char *func_0001B780(Class_0005CFA0 *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B780);
+/* the directory name of the path in buf, cut off there (NULL: not a path of this kind, or an empty name) */
+extern "C" char *func_0001B780(Class_0005CFA0 *arg0) {
+    char *name;
+    s8 *p;
+    s32 first;
+
+    if (func_0001BA54(arg0) == 0) {
+        name = 0;
+        goto end;
+    }
+    sce_paf_private_strcpy(arg0->unk408, (char *)arg0->buf);
+    p = sce_paf_private_strrchr((s32)arg0->unk408, '/');
+    if (p == 0) {
+        name = 0;
+        goto end;
+    }
+    *p = 0;
+    p = sce_paf_private_strrchr((s32)arg0->unk408, '/');
+    if (p == 0) {
+        name = arg0->unk408;
+    } else {
+        p++;
+        first = *p;
+        name = 0;
+        if (first != 0) {
+            name = (char *)p;
+        }
+    }
+end:
+    return name;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

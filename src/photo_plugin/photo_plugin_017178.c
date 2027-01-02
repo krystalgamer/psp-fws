@@ -3227,16 +3227,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030374);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003038C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000303AC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023644);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030474);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003048C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304B4);
 #endif
 
 #if FW_VERSION == 150
@@ -3255,16 +3245,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030374);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003038C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000303AC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000236F4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030474);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003048C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304B4);
 #endif
 
 #if FW_VERSION == 103
@@ -3283,16 +3263,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030374);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003038C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000303AC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000248DC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030474);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003048C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304B4);
 #endif
 
 #if FW_VERSION >= 350
@@ -3327,7 +3297,238 @@ void func_000191D0(struct Unk_D_00031B40 *v) {
 }
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* lay the picture out again for the current zoom, rotation and position, and decode the visible part */
+void Unk_D_00031B40::UpdateView() {
+    if (unk4->GetType() != 0) {
+        return;
+    }
+    PhPhoto *item = unk4;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
+    }
+    paf::PhWidget *wRoot = image;
+    if (wRoot == 0) {
+        return;
+    }
+    paf::PhWidget *wPlane = wRoot->GetChild(0);
+    if (wPlane == 0) {
+        return;
+    }
+    paf::PhWidget *wShadow = wPlane->GetChild(0);
+    paf::PhWidget *wBase = wPlane->GetChild(1);
+    paf::PhWidget *wMain = wPlane->GetChild(2);
+    paf::PhWidget *wChild3 = wPlane->GetChild(3);
+    paf::PhWidget *wChild4 = wPlane->GetChild(4);
+    if ((wBase == 0) | (wMain == 0)) {
+        return;
+    }
+    if ((wShadow == 0) | (wChild3 == 0)) {
+        return;
+    }
+    if (wChild4 == 0) {
+        return;
+    }
+    paf::ImageExtent imgSz = func_0001A430(item);
+    float scale = func_0001DBA4(this);
+    PhSizeC fitSz = func_0001B2F8(this);
+    paf::ImageExtent scaledSz;
+    if (unk1C_103 != 0) {
+        scaledSz = paf::ImageExtent((s32) ((float) imgSz.w * scale), (s32) ((float) imgSz.h * scale));
+    } else {
+        scaledSz = func_000104AC(imgSz.w, imgSz.h, fitSz.w, fitSz.h, D_000246FC);
+        scale = (float) scaledSz.w / (float) imgSz.w;
+        wRoot->SetScale(vec4(scale, scale, 1.0f, 1.0f));
+    }
+    paf::ImageExtent decSz;
+    unkC = scaledSz.w;
+    unk10 = scaledSz.h;
+    SetRot5534(wRoot, vec4(0.0f, 0.0f, (float) (-unk14) * 3.141592741f * 0.5f, 1.0f));
+
+    float off = 3.0f / scale;
+    float shX, shY;
+    switch (unk14) {
+    case 1:
+        shX = off;
+        shY = off;
+        break;
+    case 2:
+        shX = -off;
+        shY = off;
+        break;
+    case 3:
+        shX = -off;
+        shY = -off;
+        break;
+    case 0:
+    default:
+        shX = off;
+        shY = -off;
+        break;
+    }
+    wShadow->SetPos(vec4(shX, shY, 0.0f, 1.0f));
+
+    u16 orient = ((PhOrientItem *) item)->GetOrient();
+    PhSizeC baseSz(0, 0);
+    switch (orient) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        baseSz = PhSizeC(imgSz.w, imgSz.h);
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        baseSz = PhSizeC(imgSz.h, imgSz.w);
+        break;
+    }
+
+    paf::SurfaceRCPtr<paf::Surface> texBase(0);
+    wBase->vfuncAC(&texBase, 0);
+    if (texBase.ptr == 0 && D_00031C44 == 0) {
+        vec4 rot = func_00010D60(orient);
+        SetRot5534(wBase, rot);
+        SetRot5534(wMain, rot);
+        wShadow->SetSize(vec4((float) (scaledSz.w + 0x16), (float) (scaledSz.h + 0x16), 0.0f, 1.0f));
+        float inv = 1.0f / scale;
+        wShadow->SetScale(vec4(inv, inv, inv, 1.0f));
+        wBase->SetSize(vec4((float) baseSz.w, (float) baseSz.h, 0.0f, 1.0f));
+        wBase->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        Show5534(wChild3, true);
+        Show5534(wChild4, true);
+        wChild3->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        wChild4->SetPos(vec4(-2.0f / scale, 2.0f / scale, 0.0f, 1.0f));
+        wChild3->SetScale(vec4(inv, inv, inv, 1.0f));
+        wChild4->SetScale(vec4(inv, inv, inv, 1.0f));
+        D_00031C44 = func_00011C94(item, (void *) func_0000605C, wPlane, true);
+    }
+    paf::SurfaceRCPtr<paf::Surface> texMain(0);
+    wMain->vfuncAC(&texMain, 0);
+    if (texMain.ptr == 0) {
+        Show5534(wMain, false);
+    }
+
+    vec4 pos = wPlane->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    Rect5534 rect;
+    rect.x = 0; rect.y = 0; rect.w = 0; rect.h = 0;
+    CbArg5534 *cbArg = (CbArg5534 *) ::operator new(0x20);
+    if (scaledSz.w > fitSz.w || scaledSz.h > fitSz.h) {
+        s32 px, py;
+        switch (orient) {
+        case 0:
+        case 1:
+        default:
+            px = (s32) pos.x;
+            py = (s32) pos.y;
+            break;
+        case 2:
+            px = -(s32) pos.x;
+            py = (s32) pos.y;
+            break;
+        case 3:
+            px = -(s32) pos.x;
+            py = -(s32) pos.y;
+            break;
+        case 4:
+            px = (s32) pos.x;
+            py = -(s32) pos.y;
+            break;
+        case 8:
+            px = (s32) pos.y;
+            py = -(s32) pos.x;
+            break;
+        case 7:
+            px = (s32) pos.y;
+            py = (s32) pos.x;
+            break;
+        case 6:
+            px = -(s32) pos.y;
+            py = (s32) pos.x;
+            break;
+        case 5:
+            px = -(s32) pos.y;
+            py = -(s32) pos.x;
+            break;
+        }
+        s32 vw, vh;
+        switch (orient) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        default:
+            vw = (s32) ((float) fitSz.w / scale);
+            vh = (s32) ((float) fitSz.h / scale);
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            vw = (s32) ((float) fitSz.h / scale);
+            vh = (s32) ((float) fitSz.w / scale);
+            break;
+        }
+        s32 cw = min5534(vw, baseSz.w);
+        s32 ch = min5534(vh, baseSz.h);
+        rect.w = cw;
+        rect.h = ch;
+        rect.x = (baseSz.w - cw) / 2 - px;
+        rect.y = (baseSz.h - ch) / 2 + py;
+        float sx = (float) cw * scale;
+        float sy = (float) ch * scale;
+        vec4 sz(sx, sy, 0.0f, 1.0f);
+        cbArg->w0 = wMain;
+        cbArg->w4 = wPlane;
+        cbArg->w8 = wRoot;
+        decSz = paf::ImageExtent((s32) sx, (s32) sy);
+        cbArg->size10 = sz;
+    } else {
+        PhSizeC full(0, 0);
+        switch (orient) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        default:
+            full = PhSizeC(scaledSz.w, scaledSz.h);
+            break;
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            full = PhSizeC(scaledSz.h, scaledSz.w);
+            break;
+        }
+        decSz = paf::ImageExtent(full.w, full.h);
+        wPlane->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        vec4 sz((float) decSz.w, (float) decSz.h, 0.0f, 1.0f);
+        cbArg->w0 = wMain;
+        cbArg->w4 = wPlane;
+        cbArg->w8 = wRoot;
+        cbArg->size10 = sz;
+    }
+    D_00031C40 = func_000118C0((s32) getBuf5534(item->GetFile()->GetPath()), decSz.w, decSz.h, *(Quad *) &rect, (void *) func_00006294, (s32) cbArg, false);
+    if (unk1E != 0) {
+        func_0001D564(this);
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030474);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_0003048C);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304A4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000304B4);
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00019258);
 #endif
 
@@ -8999,7 +9200,68 @@ void func_0000D9C8(PhListOwner2 *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D9C8);
+void func_0000D9C8(PhListOwner2 *o) {
+    if (o->items->state < 4) {
+        InputDevice_PspPad_Lock();
+        vsh::BusyIcon_Inc();
+        o->busy = true;
+        func_0000529C((s32) o->items, (s32) func_0000D990, (s32) o);
+        return;
+    }
+    PhItem *it = func_0000EE48(o);
+    if (it == NULL) {
+        return;
+    }
+    PhItem *sel = NULL;
+    PhItem *cur;
+    if (it->IsBusy() != 0) {
+        if (it->state < 4) {
+            InputDevice_PspPad_Lock();
+            vsh::BusyIcon_Inc();
+            o->busy = true;
+            func_0000529C((s32) it, (s32) func_0000D990, (s32) o);
+            return;
+        }
+        if (it->v14() == 0) {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D70, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        cur = it;
+    } else {
+        sel = it;
+        cur = (PhItem *) it->data;
+        switch (func_0001A984((PhFmtItem *) sel)) {
+        case -1: {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023DB8, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        case -2:
+        default: {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D94, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        case 2:
+        case 3:
+            break;
+        }
+    }
+    if (cur == NULL) {
+        return;
+    }
+    if (PhGetSlideShow() != NULL) {
+        func_00020F80(0, 1);
+    }
+    func_00020EB8((s32) cur, sel);
+    if (D_00031DE0 != NULL) {
+        func_0000C548(false);
+    } else {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D50, -1));
+        func_00010424((s32) &msg, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

@@ -378,7 +378,59 @@ extern "C" s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32 le
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00017DF8);
+extern "C" s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32 len) {
+    if (len * 2 > 0x400) {
+        len = 0x1FE;
+    }
+    if (tag == NULL) {
+        return 0;
+    }
+    u8 *src = tag->data;
+    s32 ret = 0;
+    switch (tag->enc) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+        ret = func_000181A8((u16 *)obj, len, src);
+        break;
+    case 3:
+        ret = func_000181A8((u16 *)obj, len, src);
+        break;
+    case 0x81:
+    case 0x90:
+        ret = sceCccSJIStoUTF16(obj->buf, 0x400, src);
+        break;
+    case 0xF0:
+        switch (obj->m804) {
+        case 0x90:
+            ret = sceCccSJIStoUTF16(obj->buf, 0x400, src);
+            break;
+        default:
+        case 3:
+            ret = func_000181A8((u16 *)obj, len, src);
+            break;
+        }
+        break;
+    case 0x84:
+        ret = func_0001810C(obj, len, (u16 *)src);
+        break;
+    case 0x1084:
+        ret = func_00018084(obj, len, (const u16 *)src);
+        break;
+    case 0x2084:
+        if (*(u16 *)src == 0xFEFF) {
+            ret = func_00018084(obj, len, (const u16 *)src);
+        } else if (*(u16 *)src == 0xFFFE) {
+            ret = func_0001810C(obj, len, (u16 *)src);
+        }
+        break;
+    case 0x3084:
+        ret = sceCccUTF8toUTF16(obj->buf, 0x400, src);
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

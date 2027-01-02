@@ -65,6 +65,7 @@ segments:
       - [0x65B8, c, reboot_008F5C]
       - [0x11304, c, reboot_nandid]
       - [0x12C84, c, reboot_012C04]
+      - [0x131EC, c, reboot_sysreg]
       - [0x13B58, c, reboot_udivdi3]
       - [0x140CC, c, reboot_umoddi3]
       - { start: 0x14678, type: prxpad, order: .text }
