@@ -65,12 +65,12 @@ s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
     return ret;
 }
 
-s32 func_0002DAB0(s32 *arg0) {
+s32 func_0002DAB0(Class_0005E088 *evf) {
     s32 r = -1;
     u32 sp;
-    if (arg0[1] > 0) {
+    if (evf->id > 0) {
         sp = 0;
-        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+        r = sceKernelCancelEventFlag(evf->id, -1, &sp);
     }
     return r;
 }
@@ -192,12 +192,12 @@ s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
     return ret;
 }
 
-s32 func_0002DAB0(s32 *arg0) {
+s32 func_0002DAB0(Class_0005E088 *evf) {
     s32 r = -1;
     u32 sp;
-    if (arg0[1] > 0) {
+    if (evf->id > 0) {
         sp = 0;
-        r = sceKernelCancelEventFlag(arg0[1], -1, &sp);
+        r = sceKernelCancelEventFlag(evf->id, -1, &sp);
     }
     return r;
 }
