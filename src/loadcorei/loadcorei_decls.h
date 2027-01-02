@@ -457,10 +457,6 @@ typedef struct {
 } SceLoadCoreBootModuleInfo100; /* 0x20 */
 
 typedef struct {
-    u32 unk0[7]; /* 0x1C = 28 bytes */
-} SceLoadCoreProtectInfo100;
-
-typedef struct {
     u32 memBase; /* 0x0 */
     u32 memSize; /* 0x4 */
     s32 loadedModules; /* 0x8 */
@@ -468,8 +464,8 @@ typedef struct {
     SceLoadCoreBootModuleInfo100 *modules; /* 0x10 */
     u32 unk14; /* 0x14 */
     u32 unk18; /* 0x18 */
-    s32 numProtects; /* 0x1C */
-    SceLoadCoreProtectInfo100 *protects; /* 0x20 */
+    u32 numBlocks; /* 0x1C */
+    SceLoadCoreAllocBlock *blocks; /* 0x20 */
     u32 unk24[7]; /* 0x24..0x3F -> 0x40 total */
 } SceLoadCoreBootInfo100;
 
