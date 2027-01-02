@@ -9,13 +9,11 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32)) func_00021ADC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION < 201
 extern char D_00064B60[]; /* TODO type */
 extern char D_00064B70[]; /* TODO type */
 extern char D_00064B80[]; /* TODO type */
@@ -144,10 +142,6 @@ void Class_00048C70::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000222C4(s32 arg0, s32 arg1, s32 arg2) {
-    ((void (*)(s32, s32, s32)) func_00021ADC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
-}
-
 Class_00048C70::Class_00048C70()
     : Class_00064400((s32) D_00064B70, (s32) D_00064B60),
       m48(D_00064B80),

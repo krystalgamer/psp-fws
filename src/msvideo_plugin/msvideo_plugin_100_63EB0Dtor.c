@@ -140,40 +140,6 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
-
-void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
-    if (!this->f10) return;
-    this->f70 = mode;
-    if (this->w24 != 0) {
-        SetVisOff(this->w24);
-    }
-    if (this->w28 != 0) {
-        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
-        SetVisOn(this->w28);
-        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
-    }
-    if (this->w14 != 0) {
-        this->w14->SetTimeout(0x3000002, 3000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
-    }
-    if (this->w50 != 0) {
-        paf::SurfaceRCPtr<paf::Surface> tex;
-        if (mode == 5) {
-            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
-            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
-        }
-        float z = 0.0f;
-        float gap = 3.0f;
-        if (tex.ptr != 0) {
-            SetVisOn(this->w50);
-            this->w50->SetTex(tex, 0);
-            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, 1.0f));
-            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + gap, z, z, 1.0f));
-        } else {
-            SetVisOff(this->w50);
-            this->w28->SetPosNow(this->v40);
-        }
-    }
-}
 #endif
 
 #if FW_VERSION == 100
@@ -310,7 +276,9 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
+#endif
 
+#if FW_VERSION < 201
 void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
     if (!this->f10) return;
     this->f70 = mode;
@@ -344,9 +312,7 @@ void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct WidgetSet1CBB4 {
     u8 pad0[0x14];
     paf::PhHandler *handler;

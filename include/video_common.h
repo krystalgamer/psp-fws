@@ -31,24 +31,161 @@ typedef struct Mp4EdtsBox {
     s32 elstSize;
 } Mp4EdtsBox;
 
+/* an entry of the 'dref' box */
+typedef struct Mp4UrlBox {
+    s32 size;
+    u32 type;
+    u8 version;
+    u8 flags[3];
+    s32 location;                   /* char *; held in an int */
+    u16 index;
+    u16 pad12;
+} Mp4UrlBox;
+
+typedef struct Mp4DrefBox {
+    s32 size;
+    u32 type;
+    u8 version;
+    u8 flags[3];
+    u32 count;
+    s32 unk10;
+    Mp4UrlBox *entries;
+} Mp4DrefBox;
+
 typedef struct Mp4DinfBox {
     s32 size;
-    u8 pad04[4];
-    s32 drefSize;
+    u32 type;
+    Mp4DrefBox dref;
 } Mp4DinfBox;
+
+/* a box of other data behind a 12 byte head ('esds') */
+typedef struct Mp4DataBox {
+    u32 size;
+    u8 pad04[8];
+    s32 data;                       /* held in an int */
+} Mp4DataBox;
+
+/* an entry of the 'stsd' box */
+typedef struct Mp4SampleDesc {
+    u32 size;
+    s32 format;
+    u8 pad08[6];
+    u16 drefIndex;
+    u32 handler;                    /* 'vide', 'soun' */
+    s32 dref;                       /* Mp4UrlBox *; held in an int */
+    u8 pad18[8];
+    void *sampleEntry;
+    Mp4DataBox *esds;
+    Mp4DataBox *boxes[3];
+} Mp4SampleDesc;
+
+typedef struct Mp4StsdBox {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 flags[3];
+    u32 count;
+    u16 capacity;
+    u16 pad1A;
+    Mp4SampleDesc *entries;
+    void *parent;
+} Mp4StsdBox;
+
+/* one chunk of an MP4 sample table (stts, stsc, stsz, stco...): count rows of cols words */
+typedef struct SampleTable {
+    u32 count;
+    u32 cap;
+    u32 cols;
+    struct SampleTable *next;
+    u32 *data;
+} SampleTable;
+
+/* one box of the sample table with the position of the last lookup */
+typedef struct TableCursor {
+    u32 size;
+    u32 type;
+    u8 version;
+    u8 flags[3];
+    u32 sampleSize;                 /* stsz: the size when all samples have the same */
+    u32 count;
+    SampleTable *rows;
+    u32 curIdx;
+    u32 curSample;                  /* first sample of row curIdx */
+    u32 curTime;                    /* start time of row curIdx */
+} TableCursor;
+
+/* the part of the tables that is in memory */
+typedef struct MediaChunk {
+    u32 firstSample;
+    u32 firstChunk;
+    u32 startTime;
+    u32 duration;
+    u8 pad10[0x24];
+    u32 minSample;
+    u32 unk38;
+    u32 minChunk;
+} MediaChunk;
 
 typedef struct Mp4StblBox {
     s32 size;
-    u8 pad04[4];
-    s32 stsdSize;
+    u32 type;
+    Mp4StsdBox stsd;
+    TableCursor stts;
+    TableCursor stss;
+    TableCursor stsc;
+    TableCursor stsz;
+    TableCursor stco;
+    TableCursor ctts;
+    u8 loaded;
+    u8 padFD[3];
+    Mp4SampleDesc *entries;         /* the same as stsd.entries */
+    void *trak;
+    MediaChunk *chunk;
 } Mp4StblBox;
 
+/* one item of the 'MTDT' box */
+typedef struct Mp4MetaItem {
+    u16 size;
+    u16 unk02;
+    u32 type;
+    u16 lang;                       /* packed ISO 639-2 code, 0x55C4 = "und" */
+    u16 encoding;
+    void *data;
+} Mp4MetaItem;
+
+typedef struct Mp4MetaBox {
+    s32 size;
+    u32 type;
+    u16 count;
+    u16 unk0A;
+    u32 unk0C;
+    Mp4MetaItem *items;
+} Mp4MetaBox;
+
+typedef struct Mp4TitleItem {
+    u16 size;
+    u16 unk02;
+    u32 unk04;
+    u16 unk08;
+    u16 unk0A;
+    char text[0x20];
+} Mp4TitleItem;
+
+typedef struct Mp4TitleBox {
+    s32 size;
+    u32 type;
+    u16 count;
+    u16 unk0A;
+    u32 unk0C;
+    Mp4TitleItem *items;
+} Mp4TitleBox;
+
+/* the user data of a movie or a track */
 typedef struct Mp4UdtaBox {
     s32 size;
     u8 pad04[0x14];
-    s32 sub18Size;
-    u8 pad1C[0x10];
-    s32 sub2CSize;
+    Mp4TitleBox titles;
+    Mp4MetaBox meta;
 } Mp4UdtaBox;
 
 typedef struct Mp4MinfBox {
@@ -58,22 +195,23 @@ typedef struct Mp4MinfBox {
     u8 pad0C[0x10];
     s32 smhdSize;
     u8 pad20[0xC];
-    s32 dinfSize;
-    u8 pad30[0x1C];
-    s32 stblSize;
-    u8 pad50[0x108];
-    s32 *extStbl;
+    Mp4DinfBox dinf;
+    Mp4StblBox stbl;
+    Mp4StblBox *extStbl;            /* the sample table of the fragments */
 } Mp4MinfBox;
 
 typedef struct Mp4MdiaBox {
     s32 size;
     u8 pad04[4];
     s32 mdhdSize;
-    u8 pad0C[0x24];
+    u8 pad0C[0x10];
+    u32 timescale;
+    u32 duration;
+    u8 pad24[0xC];
     s32 hdlrSize;
     u8 pad34[0x1C];
     char hdlrName[0x44];
-    s32 minfSize;
+    Mp4MinfBox minf;
 } Mp4MdiaBox;
 
 typedef struct Mp4TrakBox {
@@ -86,17 +224,13 @@ typedef struct Mp4TrakBox {
     u32 unk24;
     u32 duration;
     u8 pad2C[0x50];
-    s32 edtsSize;
-    u32 unk80;
-    u32 elst;
+    Mp4EdtsBox edts;
     u8 pad88[0x8];
     u32 elstCount;
     u32 unk94;
-    s32 mdiaSize;
-    u8 pad9C[0x1E8];
-    void *f284;
-    s32 *udta;
-    s32 *tref;
+    Mp4MdiaBox mdia;
+    Mp4UdtaBox *udta;
+    Mp4TrefBox *tref;
     u32 unk290;
     void *parent;
 } Mp4TrakBox;
@@ -872,6 +1006,29 @@ typedef struct PsLL {
     s32 count;
     PsLN *head;
 } PsLL;
+
+/* a thread of the OSW layer; the name is in the assert strings */
+typedef struct taskManagementItem {
+    s32 arg;
+    char name[0x20];
+    void *entry;
+    s32 priority;
+    s32 stackSize;
+    s32 task;                       /* the id: the address of a word of its own */
+    s32 threadId;
+#ifdef __cplusplus
+    bool running;
+#else
+    u8 running;
+#endif
+} taskManagementItem;
+
+/* a mutex of the OSW layer; the name is in the assert strings */
+typedef struct MutexParam {
+    s32 sema;
+    s32 evf;
+    s32 owner;
+} MutexParam;
 
 typedef struct IntrusiveNode8 {
     s32 unk0;

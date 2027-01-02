@@ -3014,14 +3014,14 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00064630);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00025BF4);
 
-s32 func_00025CC4(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_00025CC4(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
@@ -3065,17 +3065,17 @@ s32 func_00026384(s32 arg0) {
     return 0;
 }
 
-s32 *func_000263B0(s32 arg0) {
-    void *sp0;
-    s32 *var_s0;
-    s32 temp_v0;
+s32 *func_000263B0(s32 task) {
+    s32 index;
+    s32 *name;
+    taskManagementItem *item;
 
-    var_s0 = &D_00065D4C;
-    temp_v0 = func_00025D5C(arg0, &sp0);
-    if (temp_v0 != 0) {
-        var_s0 = temp_v0 + 4;
+    name = &D_00065D4C;
+    item = func_00025D5C(task, &index);
+    if (item != 0) {
+        name = (s32 *) item->name;
     }
-    return var_s0;
+    return name;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000263E8);
@@ -3114,14 +3114,14 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_000648E4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0002667C);
 
-s32 func_0002674C(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002674C(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }

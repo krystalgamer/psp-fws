@@ -996,39 +996,6 @@ struct K1F9F8 {
     s32 pad[3];
 };
 extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
-
-s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
-    s32 r = 1;
-    s32 ret = 0;
-    u32 k = ev->unk8;
-    if (!((k >> 8) & 0x80)) {
-        u32 f = this->flags;
-        ret = 1;
-        if (!(f & 0xF)) {
-            switch (k & 0xFF) {
-            case 0x50:
-                this->v2();
-                break;
-            case 0x51:
-                this->v3();
-                break;
-            case 0x52:
-                this->flags = f | 1;
-                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
-                break;
-            case 0x53:
-                this->flags = f | 4;
-                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
-                break;
-            default:
-                r = 0;
-                break;
-            }
-            ret = r;
-        }
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION < 201
@@ -1073,7 +1040,7 @@ extern "C" const K1F9F8 D_000481C0;
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_0004B728);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
     s32 r = 1;
     s32 ret = 0;
@@ -1106,9 +1073,7 @@ s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
     s32 ret = 1;
     switch (ev->key) {

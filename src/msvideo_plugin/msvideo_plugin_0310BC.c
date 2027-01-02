@@ -321,7 +321,7 @@ public:
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 Class_00049058::Class_00049058()
     : Class_00049100(),
       Class_00064400_NV((s32)D_00065084, (s32)D_00065090),
@@ -377,9 +377,7 @@ Class_00049058::Class_00049058()
     buf9C.SetMax(MAX_USED_49058);
     buf23C.SetMax(MAX_USED_49058);
 }
-#endif
 
-#if FW_VERSION < 201
 struct Reader49058 {
     virtual void v0();
     virtual void v4();
@@ -406,62 +404,6 @@ Class_00049058::~Class_00049058() {
 #endif
 
 #if FW_VERSION == 100
-Class_00049058::Class_00049058()
-    : Class_00049100(),
-      Class_00064400_NV((s32)D_00065084, (s32)D_00065090),
-      buf9C(4, 0x18000),
-      buf23C(NUM_AUDIO_49058, 0x800),
-      lock394(),
-      cond3A8(D_00065078) {
-    f390 = 1;
-    state36C = 0;
-    p90 = 0;
-    p94 = 0;
-    f391 = 0;
-    p38C = 0;
-    sce_paf_private_memset(&f39C, 0xFF, 4);
-    sce_paf_private_memset(&f3A0, 0xFF, 4);
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        void *p1 = &items1[i];
-        buf9C.lock10.Lock();
-        if (i >= 0) {
-            buf9C.p00[i].f04 = p1;
-            buf9C.lock10.Unlock();
-        }
-        void *m1 = &metas1[i];
-        buf9C.lock10.Lock();
-        if (i < 0) {
-            buf9C.lock10.Unlock();
-        } else {
-            buf9C.p00[i].f20 = m1;
-            buf9C.lock10.Unlock();
-        }
-        items1[i].f24 = &subs1[i];
-        items1[i].f28 = f370;
-    }
-    for (i = 0; i < NUM_AUDIO_49058; i++) {
-        void *p2 = &items2[i];
-        buf23C.lock10.Lock();
-        if (i >= 0) {
-            buf23C.p00[i].f04 = p2;
-            buf23C.lock10.Unlock();
-        }
-        void *m2 = &metas2[i];
-        buf23C.lock10.Lock();
-        if (i < 0) {
-            buf23C.lock10.Unlock();
-        } else {
-            buf23C.p00[i].f20 = m2;
-            buf23C.lock10.Unlock();
-        }
-        items2[i].f10 = &subs2[i];
-        items2[i].f14 = 0;
-    }
-    buf9C.SetMax(MAX_USED_49058);
-    buf23C.SetMax(MAX_USED_49058);
-}
-
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
     func_00028B6C(this);
@@ -1264,31 +1206,6 @@ struct Obj283D8 {
 };
 
 extern "C" s32 func_00034A3C(void *, const char *);
-
-s32 Class_00049058::Method_283D8(const char *str) {
-    func_000250D4((VideoStateObj *)&this->lock394);
-    if (sce_paf_private_strlen((s32)str) == 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->lock394));
-        return -1;
-    }
-    if (this->p90 == 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->lock394));
-        return -1;
-    }
-    if (func_000294D8((s32 **)&this->p94) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->lock394));
-        return -1;
-    }
-    if (func_00034A3C(this->p94, str) != 0) {
-        func_000250F0((VideoStateObj *)((s32)&this->lock394));
-        return -1;
-    }
-    func_000287A4(this, 0, 1);
-    this->state36C = 1;
-    func_00033944(this);
-    func_000250F0((VideoStateObj *)((s32)&this->lock394));
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 100
@@ -1545,7 +1462,9 @@ struct Obj283D8 {
 };
 
 extern "C" s32 func_00034A3C(void *, const char *);
+#endif
 
+#if FW_VERSION < 201
 s32 Class_00049058::Method_283D8(const char *str) {
     func_000250D4((VideoStateObj *)&this->lock394);
     if (sce_paf_private_strlen((s32)str) == 0) {
@@ -1570,9 +1489,7 @@ s32 Class_00049058::Method_283D8(const char *str) {
     func_000250F0((VideoStateObj *)((s32)&this->lock394));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00028498(MsvPafWorker *arg0, s32 arg1) {
     s32 var_v1;
 

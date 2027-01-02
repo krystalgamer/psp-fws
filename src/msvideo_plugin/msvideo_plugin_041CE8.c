@@ -83,7 +83,6 @@ struct Obj41DD4 {
 };
 
 extern "C" {
-void func_0005D68C(s32);
 void func_00043850(Obj41DD4 *);
 }
 
@@ -109,7 +108,7 @@ extern "C" s32 func_00041DD4(Obj41DD4 *arg0, u32 arg1) {
                 Trk41DD4 *prev = (Trk41DD4 *) func_00042278((s32) arg0, i - 1);
                 prev->f8 = (Trk41DD4 *)func_00042278((s32) arg0, i)->next;
             }
-            func_0005D68C((s32) t);
+            func_0005D68C((Mp4TrakBox *) t);
             arg0->f8--;
             u32 maxId = 0;
             for (u32 j = 0; j < arg0->f8; j++) {
@@ -135,7 +134,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_041CE8", func_00041DD4);
 #if FW_VERSION < 201
 struct N41F88 { u8 pad[8]; s32 next; };
 struct O41F88 { u8 pad[8]; u32 n; u8 pad2[0x74]; s32 head; };
-extern "C" void func_0005D68C(s32);
 
 extern "C" s32 func_00041F88(O41F88 *o, u32 i) {
     if (o == 0) return 4;
@@ -147,7 +145,7 @@ extern "C" s32 func_00041F88(O41F88 *o, u32 i) {
         N41F88 *prev = (N41F88 *)func_00042278((s32)o, i - 1);
         prev->next = (s32)func_00042278((s32)o, i)->next;
     }
-    func_0005D68C((s32)e);
+    func_0005D68C(e);
     o->n--;
     return 0;
 }

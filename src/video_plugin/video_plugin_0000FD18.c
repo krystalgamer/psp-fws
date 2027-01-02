@@ -2585,66 +2585,6 @@ struct Evt126E4 {
 };
 
 extern "C" void func_0000250C(void);
-
-extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
-    if ((evt->code >> 8) & 0x80) {
-        return;
-    }
-    VideoOsdCtrl *g = D_00045B04;
-    if (g == 0 || g->player == 0 || g->unk38 != 0) {
-        return;
-    }
-    if (g->unk2C != 0 && func_00010E4C((KO10E4C *) g->unk2C, (paf::PhEvent *) evt) != 0) {
-        VideoOsdCtrl *g2 = D_00045B04;
-        if ((((Sub2C_126E4 *) g2->unk2C)->f4 & 5) != 0 && g2->dispRect != 0) {
-            ((paf::PhDispatcher *) g2->dispRect)->SetEventIgnore(0x90, 0.0f, true);
-        }
-        return;
-    }
-    s32 player = (s32) D_00045B04->player;
-    func_000116B4();
-    switch (evt->key) {
-    case 27:
-    case 28:
-        if (D_00045B04->unk10 != 0) {
-            func_00011D70();
-        }
-        break;
-    case 5:
-    case 6:
-        if (D_00045B04->unk28 != 0 && ((VideoPlayerApp *) D_00045B04->unk28)->appBusy) {
-            break;
-        }
-        CLOSE_OSD(0);
-        func_0000250C();
-        break;
-    case 7:
-        CLOSE_OSD(0);
-        if (func_0000D48C(player) == 0) {
-            if (func_0000E84C(player) == 0) {
-                func_0000D6FC((struct ObjD6FC *)player);
-            } else {
-                func_0000D56C(player);
-            }
-            func_0000D4C8(player);
-        }
-        break;
-    case 29:
-        CLOSE_OSD(0);
-        if (func_0000FD34() != 0) {
-            func_00011D70();
-        }
-        break;
-    case 30:
-        CLOSE_OSD(0);
-        func_0000E170(player);
-        break;
-    case 31:
-        CLOSE_OSD(0);
-        func_0000E02C(player);
-        break;
-    }
-}
 #endif
 
 #if FW_VERSION < 201
@@ -2737,7 +2677,9 @@ extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
 
 #if FW_VERSION == 103
 extern "C" void func_0000250C(void);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_000126E4(void *arg0, Evt126E4 *evt) {
     if ((evt->code >> 8) & 0x80) {
         return;

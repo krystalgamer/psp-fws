@@ -217,30 +217,16 @@ extern "C" void func_00032B88(s32 key, paf::PhEvent *ev, Q32B88 *t) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
-void func_00032BF4(s32 arg0, P32 *arg1) {
-    if (arg1->b8 != 0x1A) {
-        arg1->m4 = (arg1->m4 & 0xFFF0FFFF) | 0x40000;
-    }
-}
-#endif
-
-#if FW_VERSION < 201
 struct Obj_33764; extern "C" void func_00033764(struct Obj_33764 *, s32, P32 *);
 struct Q32 { u8 pad[0x460]; s32 tab[0x13]; };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00032BF4(s32 arg0, P32 *arg1) {
     if (arg1->b8 != 0x1A) {
         arg1->m4 = (arg1->m4 & 0xFFF0FFFF) | 0x40000;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00032C24(s32 key, P32 *p, Q32 *q) {
     if (p->b8 != 0x1A) {
         p->m4 = (p->m4 & 0xFFF0FFFF) | 0x40000;
@@ -605,51 +591,7 @@ static inline Item33558 *cast_33558(Item33558 *it, Item33558 *&slot) {
     }
     return NULL;
 }
-#endif
 
-#if FW_VERSION == 100
-void Obj33558::Method_33558(s32 idx, void *arg2) {
-    Obj33558 *self = this;
-    if ((u32) idx >= 0x13) {
-        return;
-    }
-    s32 w = (s32) self->tab[idx];
-    if (w == 0) {
-        return;
-    }
-    if (D_00044860[self->f500][idx] == 0) {
-        return;
-    }
-    if (self->f504 != 0 && D_0004489C[idx] == 0) {
-        return;
-    }
-    if (idx == 0 && self->f508 == 0) {
-        return;
-    }
-    if (idx == 2 && self->f509 == 0) {
-        return;
-    }
-    ((Item33558 *) w)->f340 = 1;
-    if (idx == 11) {
-        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0003349C, 0);
-    } else if (idx == 10) {
-        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0003349C, 0);
-    }
-    if (self->tab[idx]->v04() == D_0004599C) {
-        Item33558 *x = cast_33558(self->tab[idx], self->tab[idx]);
-        if (x != NULL) {
-            x->f358 ^= 1;
-            s32 val = x->vC8();
-            self->f4AC->vB0(val, 0);
-        }
-    }
-    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev.unk8 = idx;
-    self->DoCallBack(0x80001, &ev);
-}
-#endif
-
-#if FW_VERSION < 201
 struct Item_33764 {
     u8 pad0[0x340];
     u8 f340;
@@ -661,7 +603,7 @@ struct Obj_33764 : public paf::PhHandler {
 };
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION < 150
 void Obj33558::Method_33558(s32 idx, void *arg2) {
     Obj33558 *self = this;
     if ((u32) idx >= 0x13) {
@@ -1210,40 +1152,6 @@ s32 func_00033EE0(s32 init, s32 prio) {
 
 /* 1.0f + 2 zero words (rest of D_000449C8 after 0.5f emitted by func_00033EE0) */
 extern const u32 D_000449CC_v100[3] = { 0x3F800000, 0, 0 };
-
-void func_00033F68(void) {
-    func_00033EE0(1, 0xFFFF);
-}
-
-extern "C" int func_00033F88(paf::PhWidget *arg0, const char *arg1) {
-    if (D_00045994 == (s32) arg1) {
-        return 1;
-    }
-    return arg0->paf::PhWidget::IsInherit(arg1);
-}
-
-s32 func_00033FB4(void) {
-    return D_00045994;
-}
-
-Class_00044AA8::~Class_00044AA8() {
-    ((VWStr *) ((s32) ((u8 *) this + 0x334)))->~VWStr();
-}
-
-extern "C" int func_00034040(paf::PhButton *arg0, const char *arg1) {
-    if (D_00045998 == (s32) arg1) {
-        return 1;
-    }
-    return arg0->paf::PhButton::IsInherit(arg1);
-}
-
-s32 func_0003406C(void) {
-    return D_00045998;
-}
-
-s32 func_00034078(s32 arg0) {
-    return arg0 + 0x334;
-}
 #endif
 
 #if FW_VERSION < 201
@@ -1286,7 +1194,9 @@ s32 func_00033EE0(s32 init, s32 prio) {
 }
 
 extern "C" const u32 D_000477F0_pad[3] = { 0x3F800000, 0, 0 };
+#endif
 
+#if FW_VERSION < 150
 void func_00033F68(void) {
     func_00033EE0(1, 0xFFFF);
 }
@@ -1320,9 +1230,7 @@ s32 func_0003406C(void) {
 s32 func_00034078(s32 arg0) {
     return arg0 + 0x334;
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_00034080(u8 *o, s32 a1) {
     paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
     paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
@@ -2191,9 +2099,7 @@ struct Dlg34F20 {
 };
 
 extern "C" s32 sceVshCommonGui_1A6F3382(paf::PhWidget *, const VWStr34F20 &, s32, void (*)(s32, s32 *), s32, s32, Dlg34F20 *);
-#endif
 
-#if FW_VERSION == 100
 void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
     Dlg34F20 *self = this;
     if (!self->active) {
@@ -2228,60 +2134,14 @@ void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
     self->cb = cb;
 }
 
-void func_000350A0(u8 *arg0) {
-    if (arg0[0x10] != 0) {
-        func_000350D0((s32) arg0);
-    }
-}
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_000350D0(s32 a0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
-    Dlg34F20 *self = this;
-    if (!self->active) {
-        return;
-    }
-    s32 type;
-    switch (flags & 0xF0) {
-    case 0x10:
-        type = 4;
-        break;
-    case 0x20:
-        type = 0;
-        break;
-    default:
-        type = ((flags & 1) != 0) ? 2 : 3;
-        break;
-    }
-    s32 opt1 = ((flags & 8) != 0) ? 2 : 0;
-    s32 opt2 = 0;
-    if ((flags & 0x100) != 0) {
-        opt2 = 1;
-    }
-    paf::PhWidget *scene = (self->scene != 0 && self->scene->vIsInherit(paf::PhScene::WidgetType())) ? self->scene : 0;
-    self->dlg = sceVshCommonGui_1A6F3382(scene, VWStr34F20(text), type, func_00034EE8, opt1, opt2, self);
-    if ((flags & 1) != 0) {
-        vsh::ShowButtonNavigation_Back(true);
-    }
-    if ((flags & 2) != 0) {
-        vsh::ShowButtonNavigation_Enter(true);
-    }
-    self->res = -1;
-    self->cb = cb;
-}
 
 void func_000350A0(u8 *arg0) {
     if (arg0[0x10] != 0) {
         func_000350D0((s32) arg0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_000350D0(s32 a0) {
     s32 f;
     func_00005884(a0);
@@ -2292,34 +2152,18 @@ void func_000350D0(s32 a0) {
     }
     *(s32 *)(a0 + 0x24) = 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00035114(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);
     return 1;
 }
 
-Class_00044E58::~Class_00044E58() {
-    D_0004637C = 0;
-}
-#endif
-
-#if FW_VERSION < 201
 extern "C" {
 extern const char D_00044E70[];
 extern const char D_00044E80[];
 extern const char D_00044E90[];
 extern const char D_00044EA0[];
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00035114(void) {
-    vsh::ShowButtonNavigation_Enter((bool) 0);
-    vsh::ShowButtonNavigation_Back((bool) 0);
-    return 1;
 }
 
 Class_00044E58::~Class_00044E58() {

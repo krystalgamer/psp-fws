@@ -210,49 +210,11 @@ s32 Class_00043B98::Method_28DB0(AvSyncOut *out) {
 
 // symbol: func_00028F68
 
-s32 VidQueOwner_14::Post_00028F68(s32 a1) {
-    CMsg msg;
-
-    msg.type = 5;
-    msg.arg0 = a1;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
-
 // symbol: func_00028FA4
-
-s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
-    CMsg msg;
-
-    msg.type = 6;
-    msg.arg0 = a1;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
 
 extern "C" s32 func_00028FE0(VidDemuxWorker *a0);
 
-s32 func_00028FE0(VidDemuxWorker *a0) {
-    a0->mutex.Lock();
-    if (*(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
-        ((VidQueOwner_14 *)*(s32 *)((u8 *)a0 + (0x40 + LAYOUT_103_P4 + LAYOUT_150_M4)))->Post_00028000(*(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)));
-        *(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
-    }
-    a0->mutex.Unlock();
-    return 0;
-}
-
 // symbol: func_0002903C
-
-void Class_00043B98::SetPictureSource(Class_00043B00 *src) {
-    s32 observer = (s32)this + PAF_BASE_SIZE;
-    m40 = (VidQueOwner_14 *)src;
-    func_0002B9C0(observer, (s32)&src->m160, 1);
-}
 
 // symbol: func_00029064
 #endif
@@ -915,7 +877,9 @@ s32 Class_00043B98::Method_28DB0(AvSyncOut *out) {
     m48.Unlock();
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 VidQueOwner_14::Post_00028F68(s32 a1) {
     CMsg msg;
 
@@ -937,9 +901,13 @@ s32 VidQueOwner_14::Post_00028FA4(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
 extern "C" s32 func_00028FE0(VidDemuxWorker *a0);
+#endif
 
+#if FW_VERSION < 150
 s32 func_00028FE0(VidDemuxWorker *a0) {
     a0->mutex.Lock();
     if (*(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
@@ -1111,15 +1079,13 @@ extern "C" s32 func_0002B1A8(Worker2B1A8 *w) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void Class_00043B98::SetPictureSource(Class_00043B00 *src) {
     s32 observer = (s32)this + PAF_BASE_SIZE;
     m40 = (VidQueOwner_14 *)src;
     func_0002B9C0(observer, (s32)&src->m160, 1);
 }
-#endif
 
-#if FW_VERSION < 201
 void Class_00043B98::SetNodeSource(Class_00043A60 *src) {
     s32 observer = (s32)this + PAF_BASE_SIZE;
     m44 = (VidQueOwner_14 *)src;

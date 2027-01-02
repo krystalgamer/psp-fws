@@ -367,32 +367,6 @@ struct Obj3A47C {
 };
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
-    if (a3 == 0 && a1 == 0) {
-        return 0x2005;
-    }
-    if (a3 == 0) {
-        a1--;
-    }
-    s32 r = func_0003DE90((s32)&a0->unk178, a1, (s32)a2, a4, (s32)a5, 1);
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r != 0) {
-        if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-            return 8;
-        }
-        return r;
-    }
-    if (a3 == 0) {
-        (*a5)++;
-    }
-    (*a2)++;
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
 #endif
@@ -404,29 +378,6 @@ struct Obj3A540 {
     u8 pad0[0x178];
     s32 unk178;
 };
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
-    u32 a1 = (u32)a1_;
-    if (a1 == 0) {
-        return 0x2009;
-    }
-    if (a1 == 1 && a2 == 0) {
-        return 0x2008;
-    }
-    s32 r = func_0004CD8C((s32)&a0->unk178, a1 - 1, a2, (s32)a3, a4, 1);
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-        return 8;
-    }
-    if (r == 0) {
-        (*a3)++;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -441,29 +392,6 @@ struct Sub3A5D8 {
     u8 pad0[0x20];
     s32 unk20;
 };
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5D8 *a3) {
-    u32 a1 = (u32)a1_;
-    if (a1 == 0) {
-        return 0x2009;
-    }
-    s32 r = func_0003DF58((s32)&a0->unk178, a1 - 1, a2, (s32)a3, 1);
-    if (r == 0) {
-        if (func_0003522C((s32)&a0->unk180, a3->unk20, (s32)&a3->unk20) != 0) {
-            return 0x2003;
-        }
-        return 0;
-    }
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-        return 8;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -504,9 +432,7 @@ struct Trk_2D800 {
     u8 pad0[0x290];
     void *p290;
 };
-#endif
 
-#if FW_VERSION == 152
 extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
     if (a3 == 0 && a1 == 0) {
         return 0x2005;
@@ -572,28 +498,7 @@ extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
-extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
-    if ((*arg0)->pE4 != 0) {
-        if ((*arg0)->pE4->p0 != 0) {
-            func_00041C08((*arg0)->pE4->p0);
-        }
-        func_00041C08((*arg0)->pE4);
-    }
-    u32 n = (*arg0)->cnt8;
-    for (u32 i = 0; i < n; i++) {
-        Trk_2D800 *t = (Trk_2D800 *) func_00042278((s32) *arg0, i);
-        if (t != 0 && t->p290 != 0) {
-            func_00041C08(t->p290);
-        }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
 struct Obj2D8C0Item {
     u8 pad[0x2A4];
     s32 p2A4;
@@ -610,74 +515,6 @@ struct Obj2D8C0 {
     Obj2D8C0Inner *p0;
     void Method_2D8C0();
 };
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
-    if (a3 == 0 && a1 == 0) {
-        return 0x2005;
-    }
-    if (a3 == 0) {
-        a1--;
-    }
-    s32 r = func_0003DE90((s32)&a0->unk178, a1, (s32)a2, a4, (s32)a5, 1);
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r != 0) {
-        if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-            return 8;
-        }
-        return r;
-    }
-    if (a3 == 0) {
-        (*a5)++;
-    }
-    (*a2)++;
-    return 0;
-}
-
-extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
-    u32 a1 = (u32)a1_;
-    if (a1 == 0) {
-        return 0x2009;
-    }
-    if (a1 == 1 && a2 == 0) {
-        return 0x2008;
-    }
-    s32 r = func_0004CD8C((s32)&a0->unk178, a1 - 1, a2, (s32)a3, a4, 1);
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-        return 8;
-    }
-    if (r == 0) {
-        (*a3)++;
-    }
-    return r;
-}
-
-extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5D8 *a3) {
-    u32 a1 = (u32)a1_;
-    if (a1 == 0) {
-        return 0x2009;
-    }
-    s32 r = func_0003DF58((s32)&a0->unk178, a1 - 1, a2, (s32)a3, 1);
-    if (r == 0) {
-        if (func_0003522C((s32)&a0->unk180, a3->unk20, (s32)&a3->unk20) != 0) {
-            return 0x2003;
-        }
-        return 0;
-    }
-    if (r == 7) {
-        return 0x2003;
-    }
-    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
-        return 8;
-    }
-    return r;
-}
 
 extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
     if ((*arg0)->pE4 != 0) {
@@ -695,9 +532,7 @@ extern "C" s32 func_0002D800(Obj_2D800 **arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 void Obj2D8C0::Method_2D8C0() {
     if (this != 0 && this->p0 != 0 && this->p0->pFC != 0) {
         func_00041C08(this->p0->pFC);

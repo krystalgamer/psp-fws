@@ -20,7 +20,7 @@ extern "C" s32 func_0002DA5C(s32 *out) {
     *out = 0;
     if (n > 0) {
         do {
-            OswTask *e = func_0002DD18(&D_00045BA8, i);
+            taskManagementItem *e = func_0002DD18(&D_00045BA8, i);
             i++;
             if (e->threadId == tid) {
                 *out = e->task;
@@ -38,32 +38,32 @@ s32 func_0002DAF4(s32 arg0) {
 #endif
 
 #if FW_VERSION < 150
-M2C_UNK *func_0002DB20(s32 arg0) {
-    void *sp0;
-    M2C_UNK *var_s0;
-    s32 temp_v0;
+M2C_UNK *func_0002DB20(s32 task) {
+    s32 index;
+    M2C_UNK *name;
+    taskManagementItem *item;
 
-    var_s0 = &D_0004595C;
-    temp_v0 = func_0002D4DC(arg0, &sp0);
-    if (temp_v0 != 0) {
-        var_s0 = temp_v0 + 4;
+    name = &D_0004595C;
+    item = func_0002D4DC(task, &index);
+    if (item != 0) {
+        name = (M2C_UNK *) item->name;
     }
-    return var_s0;
+    return name;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 *func_0002DB20(s32 arg0) {
-    void *sp0;
-    s32 *var_s0;
-    s32 temp_v0;
+s32 *func_0002DB20(s32 task) {
+    s32 index;
+    s32 *name;
+    taskManagementItem *item;
 
-    var_s0 = &D_0004595C;
-    temp_v0 = func_0002D4DC(arg0, &sp0);
-    if (temp_v0 != 0) {
-        var_s0 = temp_v0 + 4;
+    name = &D_0004595C;
+    item = func_0002D4DC(task, &index);
+    if (item != 0) {
+        name = (s32 *) item->name;
     }
-    return var_s0;
+    return name;
 }
 #endif
 
@@ -75,11 +75,11 @@ extern "C" s32 func_0002DB58(s32, s32);
 
 extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     if (obj != 0) {
-        *(s32 *) (obj + 0x28) = arg1;
-        if (*(u8 *) (obj + 0x38) != 0) {
-            if (sceKernelChangeThreadPriority(*(s32 *) (obj + 0x34), arg1) != 0) return -5;
+        obj->priority = arg1;
+        if (obj->running != 0) {
+            if (sceKernelChangeThreadPriority(obj->threadId, arg1) != 0) return -5;
         }
         return 0;
     }
@@ -103,8 +103,8 @@ extern "C" s32 sceKernelReferThreadStatus(s32, void *);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
-    u32 tmp;
-    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
+    s32 tmp;
+    taskManagementItem *e = func_0002D4DC(taskId, &tmp);
     if (e != 0) {
         if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
             return -5;
@@ -120,8 +120,8 @@ extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
 #if FW_VERSION < 150
 extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
-    u32 tmp;
-    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
+    s32 tmp;
+    taskManagementItem *e = func_0002D4DC(taskId, &tmp);
     if (e != 0) {
         if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
             return -5;
@@ -152,18 +152,18 @@ void func_0002DCF8(void) {
     func_0002DC5C(0, 0xFFFF);
 }
 
-OswTask *func_0002DD18(void *arg0, s32 arg1) {
-    s32 *temp_v0;
-    s32 var_v0;
+taskManagementItem *func_0002DD18(PsLL *list, s32 index) {
+    PsLN *node;
+    s32 v;
 
-    temp_v0 = (s32 *) func_0002DEBC((s32) arg0, arg1);
-    if (temp_v0 != NULL) {
-        var_v0 = *temp_v0;
+    node = func_0002DEBC(list, index);
+    if (node != NULL) {
+        v = node->v;
     } else {
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = taskManagementItem*]", &D_00044518, 0x7E, &D_0004453C);
-        var_v0 = 0;
+        v = 0;
     }
-    return (OswTask *) var_v0;
+    return (taskManagementItem *) v;
 }
 
 extern "C" s32 func_0002DD68(PsLL *l, s32 v) {
@@ -225,14 +225,14 @@ extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
     return r;
 }
 
-s32 func_0002DEBC(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002DEBC(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
