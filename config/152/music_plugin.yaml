@@ -163,7 +163,11 @@ segments:
       - { start: 0x5E5C8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x5EAC8, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x5EE18, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x5EE1C, type: .rodata, name: music_plugin_00002048, linker_section: .ctors }
+      - { start: 0x5EE20, type: rodata, name: ctors_5EE20, linker_section: .ctors }
       - { start: 0x5EE3C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x5EE40, type: .rodata, name: music_plugin_00002048, linker_section: .dtors }
+      - { start: 0x5EE44, type: rodata, name: dtors_5EE44, linker_section: .dtors }
       - { start: 0x5EE60, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x5EE64, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5EE98, .rodata, music_plugin]
@@ -229,6 +233,8 @@ segments:
     bss_size: 0x15FC
     subsegments:
       - [0x65780, data, music_plugin_data]
-      - { start: 0x6610C, type: bss, vram: 0x66080 }
+      - { start: 0x6610C, type: bss, vram: 0x66080, name: bss_66080 }
+      - { start: 0x6610C, type: .bss, vram: 0x660A0, name: music_plugin_00002048 }
+      - { start: 0x6610C, type: bss, vram: 0x6633C, name: bss_6633C }
   - [0x6610C, bin, elf_trailer]
   - [0x93C44]

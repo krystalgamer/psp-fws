@@ -8853,11 +8853,10 @@ extern "C" void func_0000BB6C(void) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" paf::PhWidget *D_000661CC;
 
 extern "C" void func_0000BB6C(void) {
     const float t = 200.0f;
-    D_000661CC->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    D_00061E40->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     D_00061E04->fnA8(3);
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
 }
@@ -13238,21 +13237,9 @@ extern "C" s32 func_00011FE4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
-
-void func_00001250(void) {
-    func_000011C4(1, 0xFFFF);
-}
-
-void func_00001270(void) {
-    func_000011C4(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
-/* this TU's globals (.bss 0x61D20-0x61FA8, in definition order); the list positions, the lists and the
-   surfaces are constructed and destroyed by its static initialization (func_000011C4 = 0x12194,
+#if FW_VERSION < 201
+/* this TU's globals (.bss 0x61D20-0x61FA8 at 1.00, in definition order); the list positions, the lists and the
+   surfaces are constructed and destroyed by its static initialization (func_000011C4 = 0x12194 at 1.00,
    called by _GLOBAL__I/_D func_00001250/func_00001270 from .ctors/.dtors) */
 PosEntryB3CC D_00061D20[2] = {
     {
@@ -13279,6 +13266,10 @@ IconJobList D_00061DD8;
 
 s32 D_00061DE4;
 
+#if FW_VERSION >= 103
+s32 D_00061DF8;
+#endif
+
 s32 D_00061DE8;
 
 s32 D_00061DEC;
@@ -13287,7 +13278,9 @@ s32 D_00061DF0;
 
 s32 D_00061DF4;
 
+#if FW_VERSION == 100
 s32 D_00061DF8;
+#endif
 
 paf::View *D_00061DFC;
 
@@ -13299,11 +13292,25 @@ Ops61E08 *D_00061E08;
 
 s32 D_00061E0C;
 
+#if FW_VERSION >= 150
+paf::SurfacePool *D_00066810;
+#endif
+
 s32 D_00061E10;
 
 s32 D_00061E14;
 
 s32 D_00061E18;
+
+#if FW_VERSION >= 103
+u8 D_00064B1C;
+
+#if FW_VERSION == 103
+bool D_00064B1D;
+#endif
+
+u8 D_00061E30;
+#endif
 
 MusicPlayerObj *D_00061E1C;
 
@@ -13315,13 +13322,21 @@ s32 D_00061E28;
 
 u8 D_00061E2C;
 
+#if FW_VERSION >= 103
+u8 D_00064B31;
+#endif
+
 u8 D_00061E2D;
 
+#if FW_VERSION == 100
 u8 D_00061E2E;
 
 bool D_00061E2F;
 
 u8 D_00061E30;
+#else
+u8 D_00064B33;
+#endif
 
 u8 D_00061E31;
 
@@ -13330,6 +13345,10 @@ bool D_00061E32;
 u8 D_00061E33;
 
 MusicDbRef D_00061E34;
+
+#if FW_VERSION >= 103
+s32 D_00064B3C;
+#endif
 
 vsh::MessageDialog *D_00061E38;
 
@@ -13363,11 +13382,19 @@ paf::SurfaceRCPtr<paf::Surface> D_00061F50;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F54;
 
+#if FW_VERSION >= 103
+paf::SurfaceRCPtr<paf::Surface> D_00064C60;
+#endif
+
 paf::SurfaceRCPtr<paf::Surface> D_00061F58;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F5C;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F60;
+
+#if FW_VERSION >= 150
+paf::SurfaceRCPtr<paf::Surface> D_00066974;
+#endif
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F64;
 
