@@ -4,6 +4,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION < 201
 extern Str_0000389C D_0002570C;     /* the photo folder below the root path */
@@ -1507,7 +1508,7 @@ void Class_00024F70::ScanDir(void *job) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (PhJobCanceled(job)) {
+            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
                 sceIoDclose(fd);
                 return;
             }
@@ -1526,7 +1527,7 @@ void Class_00024F70::ScanDir(void *job) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (PhJobCanceled(job)) {
+            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
                 sceIoDclose(fd);
                 return;
             }
