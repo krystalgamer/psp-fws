@@ -56,7 +56,8 @@ public:
 /* vtable _ZTV14Class_0001D098 is data (vptr = label - 8 + 8) */
 class Class_0001D098 {
 public:
-    u8 pad04[0xAF];
+    u8 pad04[0x8C];
+    u8 unk90[0x23];
     u8 unkB3;
     virtual ~Class_0001D098();
 };
@@ -66,7 +67,8 @@ public:
 /* vtable _ZTV14Class_0001EF10 is data (vptr = label - 8 + 8) */
 class Class_0001EF10 {
 public:
-    u8 pad04[0xAB];
+    u8 pad04[0x8C];
+    u8 unk90[0x1F];
     u8 unkAF;
     virtual ~Class_0001EF10();
 };
@@ -85,6 +87,8 @@ public:
 /* vtable _ZTV14Class_0001F298 is data (vptr = label - 8 + 8) */
 class Class_0001F298 {
 public:
+    u8 unk04[0x10];
+    u8 unk14[0x10];
     Class_0001F298();
     virtual ~Class_0001F298();
 };
@@ -94,9 +98,9 @@ public:
 /* vtable _ZTV14Class_0001F2A8 is data (vptr = label - 8 + 8) */
 class Class_0001F2A8 {
 public:
-    u8 pad04[0x10];
+    u8 unk04[0x10];
     s32 unk14;
-    u8 pad18[0x10];
+    u8 unk18[0x10];
     s32 unk28;
     s32 unk2C;
     Class_0001F2A8();
@@ -181,7 +185,8 @@ public:
 /* vtable _ZTV14Class_0001FE40 is data (vptr = label - 8 + 8) */
 class Class_0001FE40 {
 public:
-    u8 pad4[0xAF];
+    u8 pad4[0x8C];
+    u8 unk90[0x23];
     s8 unkB3;
     virtual ~Class_0001FE40();
 };
@@ -322,12 +327,19 @@ struct Unk_func_00006000_0 {
 };
 
 struct Unk_func_00006008_0 {
-    u8 pad0[0x14];
+    u8 pad0[0x4];
+    u8 unk4[0x10];
     s32 unk14;
+    u8 unk18[4];
 };
 
 struct Unk_func_00006040_0 {
-    u8 pad0[0x78];
+    u8 pad0[0x10];
+    u8 unk10[0x10];
+    u8 unk20[0x10];
+    u8 unk30[0x10];
+    u8 unk40[0x10];
+    u8 unk50[0x28];
     s32 unk78;
     s32 unk7C;
 };
@@ -536,6 +548,7 @@ struct Unk_func_000184B8_0 {
     s32 unk4;
     s32 unk8;
     s32 unkC;
+    u8 unk10[4];
 };
 
 struct Unk_func_000187D4_0 {
@@ -687,7 +700,12 @@ struct Unk_music_common_907343F3_0 {
 };
 
 struct Unk_music_common_9370D7F7_0 {
-    u8 pad0[0x78];
+    u8 pad0[0x10];
+    u8 unk10[0x10];
+    u8 unk20[0x10];
+    u8 unk30[0x10];
+    u8 unk40[0x10];
+    u8 unk50[0x28];
     s32 unk78;
     s32 unk7C;
 };
@@ -700,7 +718,12 @@ struct Unk_music_common_D29A7B4B_0 {
 };
 
 struct Unk_music_common_DD1980DD_0 {
-    u8 pad0[0x78];
+    u8 pad0[0x10];
+    u8 unk10[0x10];
+    u8 unk20[0x10];
+    u8 unk30[0x10];
+    u8 unk40[0x10];
+    u8 unk50[0x28];
     s32 unk78;
 #if FW_VERSION >= 310
     u8 pad7C[0x20];
