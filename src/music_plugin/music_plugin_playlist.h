@@ -68,12 +68,57 @@ static inline MusicDeviceNode *GetDevice(Class_0005CF20 *node) {
     return 0;
 }
 
-/* created by func_00000180, deleted by func_000020C4 */
+/* members of the database (constructors and destructors are out of line, called by address name) */
+template <class T> struct MusicDbAlloc {
+    u8 pad[0x10];
+    MusicDbAlloc() {}
+};
+struct MusicDbList {
+    MusicList list;
+    s32 unk8;
+    MusicDbList(const MusicDbAlloc<s32> &a = MusicDbAlloc<s32>()) { ((void (*)(void *, const void *)) func_000181E0)(this, &a); }
+    ~MusicDbList() { func_0001821C((MusicMainListNode **) this); }
+};
+struct MusicDbMap {
+    VMap map;
+    s32 unk8;
+    MusicDbMap(const MusicDbAlloc<VMapPair> &a = MusicDbAlloc<VMapPair>()) { ((void (*)(void *, const void *)) func_00018274)(this, &a); }
+    ~MusicDbMap() { func_00018290((s32) this); }
+};
+/* a Class_0005CE78 with its text buffer */
+struct MusicDbText {
+    void *vt;
+    u8 buf[0x800];
+    MusicDbText() : vt(&D_0005CE78) {}
+    ~MusicDbText() { vt = &D_0005CE78; }
+};
+/* created by func_00000180, deleted by func_000020C4 (member names inferred) */
 struct MusicDatabase {
+    MusicDbList nodes;          /* 0x000 */
+    MusicDbMap infos;           /* 0x00C */
+    s32 unk18;
+    s32 unk1C;
+    s32 unk20;
+    MusicDbText text;           /* 0x024 */
+    s32 unk828;
+    paf::SurfacePool *pool1;
+    paf::SurfacePool *pool2;
 #if FW_VERSION >= 103
-    u8 pad0[0x860];
+    s32 heap1;
+    s32 heap2;
+#endif
+    s32 unk834;
+    s32 unk838;
+    s32 unk83C;
+    s32 unk840;
+    s32 unk844;
+    s32 pool1Size;
+    s32 pool2Size;
+    s32 unk850;
+#if FW_VERSION < 103
+    s32 unk854;
 #else
-    u8 pad0[0x858];
+    s32 unk85C;
 #endif
     MusicDatabase(s32 lang, s32 a, s32 b, s32 c);
     ~MusicDatabase();

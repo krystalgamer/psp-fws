@@ -6,22 +6,16 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-struct IoFile4CF60 {
-    char pad[0x405C];
-    volatile s32 h;
-    volatile s32 size;
-};
-
-s32 func_0004CF60(IoFile4CF60 *f) {
+s32 func_0004CF60(Class_00060948 *f) {
     s32 st[24];
-    s32 r = sceIoGetstat(*(char **)((u8 *)f + 0x4050), st);
+    s32 r = sceIoGetstat(f->unk4050.b.buf, st);
     if (r < 0) {
-        f->size = -1;
+        f->f4060 = -1;
         return r;
     }
-    f->size = st[2];
-    f->h = sceIoOpen(*(char **)((u8 *)f + 0x4050), 1, 0x100);
-    return f->h;
+    f->f4060 = st[2];
+    f->f405C = sceIoOpen(f->unk4050.b.buf, 1, 0x100);
+    return f->f405C;
 }
 #else
 INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004CF60);

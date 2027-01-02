@@ -121,7 +121,7 @@ void func_0000019C(paf::View *view) {
         }
     }
 #if FW_VERSION >= 103
-    ((s32 *) view)[0x98 / 4] = 0;
+    view->unk94 = 0;
 #endif
 }
 #endif
@@ -1038,13 +1038,13 @@ s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
         } else {
 #if FW_VERSION == 100
             {
-                paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
+                paf::PhWidget *plane = root->unk1D0;
                 UpdWStrLocal s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
                 sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) func_000003D4, 0, 1, 0);
             }
 #else
             {
-                paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
+                paf::PhWidget *plane = root->unk1D0;
                 VWStr s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
                 s32 unused[4]; /* real wstring is larger than 8-byte VWStr */
                 sceVshCommonGui_1A6F3382(plane, &s, 0, (void (*)(s32, s32 *)) func_000003D4, 4, 1, 0);

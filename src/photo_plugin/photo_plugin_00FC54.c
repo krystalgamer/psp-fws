@@ -884,7 +884,7 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
         surf->Copy(0, ibuf.ptr, order, pitch);
 
         w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
-        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
         w->KillTimerCB(0x1000002);
     }
 }

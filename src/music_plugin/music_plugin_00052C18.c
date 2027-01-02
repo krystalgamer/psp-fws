@@ -6,11 +6,11 @@
 
 #if FW_VERSION <= 152
 Class_00060EB8::~Class_00060EB8() {
-    func_0002DC5C((volatile s32 *) &this->sema28);
+    func_0002DC5C(&this->sema28);
     this->unk3C = 0xFFF1FFFF;
     this->unk20 = -1;
-    func_0002DA7C((MusicMainObj *) &this->evf30, -1);
-    func_0002DC98((s32) &this->sema28);
+    func_0002DA7C(&this->evf30, -1);
+    func_0002DC98(&this->sema28);
     func_0002DDA8(this->unk24, &this->evf140, &this->sema148, (void *) &this->unk150);
 }
 #endif

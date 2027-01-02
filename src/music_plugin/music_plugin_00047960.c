@@ -498,8 +498,8 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
             obj->unk8064 = func_00047784(obj, status);
             return obj->unk8064;
         }
-        u32 tag = func_0001E000((u8 *)buf);
-        s32 size = func_0001E000((u8 *)(buf + 4));
+        u32 tag = func_0001E000(buf);
+        s32 size = func_0001E000(buf + 4);
         if (tag != 0x54585858) {
             if (tag == 0x47454F42) {
                 if (size <= SIZE_MAX_48124) {

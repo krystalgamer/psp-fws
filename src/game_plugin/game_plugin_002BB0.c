@@ -2702,6 +2702,9 @@ struct GpRbPair150 {
     s32 pad1;
     Str_00000EA0 second;
 };
+struct GpRbPairNode : GpRbNode {
+    GpRbPair150 pair;
+};
 
 extern "C" void func_000065B8(void **tree) {
     GpRbNode *node = (GpRbNode *) func_00006664(tree);
@@ -2719,7 +2722,7 @@ extern "C" void func_000065B8(void **tree) {
                     parent->right = 0;
                 }
             }
-            ((GpRbPair150 *) ((u8 *) node + 0x0C))->~GpRbPair150();
+            ((GpRbPairNode *) node)->pair.~GpRbPair150();
             sce_paf_private_free2(node);
             node = parent;
         }
@@ -3365,6 +3368,9 @@ struct GpRbPair102 {
     s32 pad1;
     Str_00000EA0 second;
 };
+struct GpRbPairNode : GpRbNode {
+    GpRbPair102 pair;
+};
 
 extern "C" void *func_00005E88(void **arg0);
 extern "C" void func_00005DDC(void **tree);
@@ -3389,7 +3395,7 @@ extern "C" void func_00005DDC(void **tree) {
                     parent->right = 0;
                 }
             }
-            ((GpRbPair102 *) ((u8 *) node + 0x0C))->~GpRbPair102();
+            ((GpRbPairNode *) node)->pair.~GpRbPair102();
             sce_paf_private_free2(node);
             node = parent;
         }

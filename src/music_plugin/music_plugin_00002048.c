@@ -166,7 +166,7 @@ extern "C" void func_000020C4(void) {
         }
     }
     if (D_000613D5 == 0) {
-        func_0001E368((MusicMainObj *) func_0001E318());
+        func_0001E368(func_0001E318());
     }
     if (D_00061E1C != 0) {
         MusicPlayMode mode;
@@ -356,7 +356,7 @@ extern "C" void func_000020C4(void) {
         }
     }
     if (D_000613D5 == 0) {
-        func_0001F980((void *) func_0001E318());
+        func_0001F980(func_0001E318());
     }
     if (D_00061E1C != 0) {
         MusicPlayMode mode;
@@ -668,7 +668,7 @@ extern "C" s32 func_000029B8(s32 mode) {
             }
             node->v8();
             D_000613D5 = 0;
-            func_0001F960((MusicThreadCtrl *) func_0001E318());
+            func_0001F960(func_0001E318());
         }
         func_00003228(1);
 #if FW_VERSION == 103
@@ -676,7 +676,7 @@ extern "C" s32 func_000029B8(s32 mode) {
 #endif
         D_00061E14 = node->f08;
         if (D_00061E14 == 0) {
-            func_0001F980((void *) func_0001E318());
+            func_0001F980(func_0001E318());
             D_000613D5 = 1;
             return -1;
         }
@@ -854,7 +854,7 @@ extern "C" s32 func_00002900(s32 mode) {
             }
             node->v8();
             D_000613D5 = 0;
-            func_0001F960((MusicThreadCtrl *) func_0001E318());
+            func_0001F960(func_0001E318());
         }
         func_00003228(1);
 #if FW_VERSION == 103
@@ -862,7 +862,7 @@ extern "C" s32 func_00002900(s32 mode) {
 #endif
         D_00061E14 = node->f08;
         if (D_00061E14 == 0) {
-            func_0001F980((void *) func_0001E318());
+            func_0001F980(func_0001E318());
             D_000613D5 = 1;
             return -1;
         }
@@ -2786,7 +2786,7 @@ extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
 
 #if FW_VERSION == 100
 extern "C" void func_000046F8(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
-    ((s32 (*)(paf::PhWidget *, s32, float)) (*(void ***) w)[0x54 / 4])(w, 1, 0.0f);
+    w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
     w->SetCallBack(0x80004, func_00004B6C, arg2);
     w->SetCallBack(0x10001, func_00004C00, arg2);
@@ -2838,7 +2838,7 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
     if (D_000613D0 > 0) {
         list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0));
         list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos0);
-        ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
+        list->SetFocus(0, false);
         if (D_000613D0 >= 2) {
             paf::PhWidget *prev2 = D_00061E44->GetChild(D_000613D0 - 1);
             prev2->SetPos(D_00061D20[D_000613D0 - 2].pos2);
@@ -2975,7 +2975,7 @@ extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         break;
     case 0x400:
         if (arg1->unkC == 0 && D_000613D5 == 0) {
-            func_0001E368((MusicMainObj *) func_0001E318());
+            func_0001E368(func_0001E318());
             a = 1;
             D_000613D5 = a;
 call:
@@ -5125,10 +5125,9 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
         xl->UpdateItem(D_00061E18);
     }
     sceVshCommonGui_ADB52779(0);
-    paf::PhWidget *p = *(paf::PhWidget **)((u8 *) w + 0x1D0);
+    paf::PhWidget *p = w->unk1D0;
     paf::PhWidget *c = (paf::PhWidget *) p->FindChild((const char *) &D_0005BE58, 0);
-    typedef void (*VfnB8)(paf::PhWidget *, s32, s32);
-    (*(VfnB8 *)(*(u8 **)c + 0xB8))(c, 0, 0);
+    c->SetFocus(0, false);
 }
 #endif
 
@@ -8701,7 +8700,7 @@ extern "C" void func_0000B7E8(s32 kind) {
         if (D_000613D5 != 0) {
             return;
         }
-        func_0001F980((void *) func_0001E318());
+        func_0001F980(func_0001E318());
         D_000613D5 = 1;
         break;
     }
@@ -8851,7 +8850,7 @@ extern "C" void func_0000B7E8(s32 arg0) {
         paf::PhWidget *root = (paf::PhWidget *) D_00061DFC->PageRoot(top);
         if ((paf::PhWidget *) D_00061E44 != root) {
             vsh::OptionMenu::Close((paf::View *) D_00061DFC, root->name, NULL);
-            void *p1c8 = *(void **) ((u8 *) D_00061DFC + 0x1C8);
+            void *p1c8 = D_00061DFC->unk1C8;
             paf::PhWidget *r2 = (paf::PhWidget *) D_00061DFC->PageRoot(p1c8);
             if (root != r2) {
                 r2->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0000B2E0, p1c8);
@@ -10041,7 +10040,7 @@ struct WStrDAB4 {
 };
 
 static inline s32 setTextDAB4(paf::PhWidget *w, const WStrDAB4 &s, s32 id) {
-    return ((s32 (*)(paf::PhWidget *, const WStrDAB4 &, s32)) (*(void ***) w)[0xB0 / 4])(w, s, id);
+    return w->vfuncB0(&s, id);
 }
 #endif
 
@@ -10166,8 +10165,7 @@ struct ItemECC8 {
 };
 struct WWidgetECC8 : public paf::PhWidget {
     void SetStyleV(s32 a, s32 b, const vec4 &v) {
-        typedef void (*Fn)(paf::PhWidget *, s32, s32, const vec4 &);
-        ((Fn) (*(void ***) this)[0x84 / 4])(this, a, b, v);
+        vfunc84(a, b, v);
     }
 };
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
@@ -12093,7 +12091,7 @@ extern "C" void func_000101A8(void) {
     w3->SetAnim(0x1000003, 200.0f, 200.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     void *curItem = (void *)func_00016774(D_00061E34, D_00061E20, D_00061E24);
     paf::PhXmItem *xmItem = WIDGET_CAST_101A8(paf::PhXmItem, D_00061E48->FindChild((const char *)D_0005C124, 0));
-    ((void (*)(void *, s32, float))(*(void ***)xmItem)[0x54 / 4])(xmItem, 1, 0.0f);
+    xmItem->vfunc54(1, 0.0f);
     xmItem->KillTimerCB(0x1000003);
     if (playerList != NULL) {
         xmItem->SetTimeout(3, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00009BA8, playerList);
@@ -12260,7 +12258,7 @@ extern "C" void func_000108B4(void) {
         list->Redraw(cur);
     }
     list->FocusIn(0.0f);
-    ((void (*)(paf::PhXmList *, s32, s32)) (*(void ***) list)[0xB8 / 4])(list, 0, 0);
+    list->SetFocus(0, false);
     list->SetPos(D_00061D20[D_000613D0].pos3);
     list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
     list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));

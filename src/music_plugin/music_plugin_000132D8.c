@@ -3,42 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
-
-#if FW_VERSION < 201
-extern s32 D_0005CE78;
-
-struct VAlloc155E8 { u8 pad[0x10]; };
-
-struct Obj155E8 {
-    u8 list0[0xC];
-    u8 listC[0xC];
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    void *vt24;
-    u8 pad28[0x800];
-    s32 unk828;
-    void *pool1;
-    void *pool2;
-#if FW_VERSION >= 103
-    s32 heap1;
-    s32 heap2;
-#endif
-    s32 unk834;
-    s32 unk838;
-    s32 unk83C;
-    s32 unk840;
-    s32 unk844;
-    s32 pool1_sz;
-    s32 pool2_sz;
-    s32 unk850;
-#if FW_VERSION >= 103
-    ~Obj155E8();
-#endif
-    void Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4);
-    void Method_15720(s32 a1, s32 a2, s32 a3, s32 a4);
-};
-#endif
+#include "music_plugin_playlist.h"
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
@@ -99,7 +64,7 @@ extern "C" void func_00013390(LH132D8 *arg0) {
 
 extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
-    s32 *q = (s32 *)((u8 *)n + 8);
+    s32 *q = &n->val;     /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }
@@ -122,7 +87,7 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
 
 extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
-    s32 *q = (s32 *)((u8 *)n + 8);
+    s32 *q = &n->val;     /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }
@@ -233,8 +198,10 @@ void func_00013794(VArr13794 *a, s32 n) {
     a->capacity = n;
 }
 
-extern "C" ListNodeC *func_00013858(ListNodeC *arg0) {
-    ListNodeC *p = arg0;
+/* the root of a tree of nodes */
+extern "C" void *func_00013858(void *item) {
+    ListNodeC *node = static_cast<ListNodeC *>(item);
+    ListNodeC *p = node;
     for (;;) {
         ListNodeC *n = p->next;
         if (!n) {
@@ -1285,68 +1252,49 @@ extern "C" s32 func_000145A8(void);
 extern "C" s32 func_000145CC(void);
 extern "C" s32 Heap_Create(s32 flags, s32 size, s32 mem);
 #endif
-static inline __attribute__((always_inline)) void init_155E8(Obj155E8 *self, s32 a1, s32 a2, s32 a3, s32 a4) {
-    VAlloc155E8 al0;
-    ((void (*)(void *, const void *))func_000181E0)(self->list0, &al0);
-    VAlloc155E8 al1;
-    ((void (*)(void *, const void *))func_00018274)(self->listC, &al1);
-    self->vt24 = &D_0005CE78;
-    self->unk18 = a4;
-    self->unk1C = a2;
-    self->unk20 = a3;
-    self->unk828 = a1;
-    self->unk83C = 0x40;
-    self->unk840 = 0x1E0;
-    self->unk844 = 0x110;
+MusicDatabase::MusicDatabase(s32 lang, s32 a, s32 b, s32 c) {
+    unk18 = c;
+    unk1C = a;
+    unk20 = b;
+    unk828 = lang;
+    unk83C = 0x40;
+    unk840 = 0x1E0;
+    unk844 = 0x110;
 #if FW_VERSION < 150
-    self->unk850 = 0x280;
+    unk850 = 0x280;
 #else
-    self->unk850 = 0x2D0;
+    unk850 = 0x2D0;
 #endif
-    self->unk834 = 0;
-    self->unk838 = 0;
+    unk834 = 0;
+    unk838 = 0;
     void *p1 = (void *)func_0001456C();
     if (__builtin_expect(p1 != 0, 1)) {
-        void *pool = operator new(0x1C);
-        new (pool) paf::SurfacePool(p1, 0x300000, 0);
-        self->pool1 = pool;
-        self->pool1_sz = 0x300000;
+        pool1 = new paf::SurfacePool(p1, 0x300000, 0);
+        pool1Size = 0x300000;
     } else {
-        self->pool1_sz = 0;
+        pool1Size = 0;
     }
     void *p2 = (void *)func_00014588();
     if (__builtin_expect(p2 != 0, 1)) {
-        void *pool = operator new(0x1C);
-        new (pool) paf::SurfacePool(p2, 0x219000, 0);
-        self->pool2 = pool;
-        self->pool2_sz = 0x219000;
+        pool2 = new paf::SurfacePool(p2, 0x219000, 0);
+        pool2Size = 0x219000;
     } else {
-        self->pool2_sz = 0;
+        pool2Size = 0;
     }
 #if FW_VERSION >= 103
     s32 h1 = func_000145A8();
     if (__builtin_expect(h1 != 0, 1)) {
-        self->heap1 = Heap_Create(0, 0x10C800, h1);
+        heap1 = Heap_Create(0, 0x10C800, h1);
     } else {
-        self->pool1_sz = 0;
+        pool1Size = 0;
     }
     s32 h2 = func_000145CC();
     if (__builtin_expect(h2 != 0, 1)) {
-        self->heap2 = Heap_Create(0, 0x100000, h2);
+        heap2 = Heap_Create(0, 0x100000, h2);
     } else {
-        self->pool2_sz = 0;
+        pool2Size = 0;
     }
 #endif
-}
-#endif
-
-#if FW_VERSION < 201
-void Obj155E8::Method_155E8(s32 a1, s32 a2, s32 a3, s32 a4) {
-    init_155E8(this, a1, a2, a3, a4);
-}
-
-void Obj155E8::Method_15720(s32 a1, s32 a2, s32 a3, s32 a4) {
-    init_155E8(this, a1, a2, a3, a4);
 }
 #endif
 
@@ -1355,9 +1303,6 @@ struct RbIt34 {
     s32 n;
     RbIt34() {}
     RbIt34(const RbIt34 &o) : n(o.n) {}
-};
-struct VObj36 {
-    virtual ~VObj36();
 };
 extern "C" MusicListIter func_000182AC(MusicList *, MusicListIter, MusicListIter);
 static inline MusicListIter lbegin(MusicList *l) {
@@ -1374,44 +1319,19 @@ extern "C" void func_00018340(void *, RbIt34 *, RbIt34 *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00015858(MusicList *l) {
-    func_000182AC(l, lbegin(l), lend(l));
+MusicDatabase::~MusicDatabase() {
+    func_000182AC(&nodes.list, lbegin(&nodes.list), lend(&nodes.list));
     RbIt34 a;
     RbIt34 b;
-    a.n = (s32)func_000183B8((void **)((u8 *)l + 0xC));
+    a.n = (s32) func_000183B8((void **) &infos);
     b.n = 0;
-    func_00018340((u8 *)l + 0xC, &a, &b);
-    VObj36 *p = *(VObj36 **)((u8 *)l + 0x82C);
-    if (__builtin_expect(p != 0, 0)) {
-        delete p;
+    func_00018340(&infos, &a, &b);
+    if (__builtin_expect(pool1 != 0, 0)) {
+        delete pool1;
     }
-    p = *(VObj36 **)((u8 *)l + 0x830);
-    if (__builtin_expect(p != 0, 0)) {
-        delete p;
+    if (__builtin_expect(pool2 != 0, 0)) {
+        delete pool2;
     }
-    *(s32 *)((u8 *)l + 0x24) = (s32)&D_0005CE78;
-    func_00018290((s32)((u8 *)l + 0xC));
-    func_0001821C((MusicMainListNode **)l);
-}
-
-extern "C" void func_0001592C(MusicList *l) {
-    func_000182AC(l, lbegin(l), lend(l));
-    RbIt34 a;
-    RbIt34 b;
-    a.n = (s32)func_000183B8((void **)((u8 *)l + 0xC));
-    b.n = 0;
-    func_00018340((u8 *)l + 0xC, &a, &b);
-    VObj36 *p = *(VObj36 **)((u8 *)l + 0x82C);
-    if (__builtin_expect(p != 0, 0)) {
-        delete p;
-    }
-    p = *(VObj36 **)((u8 *)l + 0x830);
-    if (__builtin_expect(p != 0, 0)) {
-        delete p;
-    }
-    *(s32 *)((u8 *)l + 0x24) = (s32)&D_0005CE78;
-    func_00018290((s32)((u8 *)l + 0xC));
-    func_0001821C((MusicMainListNode **)l);
 }
 
 s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -1424,17 +1344,13 @@ s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern "C" void func_00017464(s32);
 extern "C" s32 Heap_Destroy(s32);
 
-struct VObj15858 {
-    virtual ~VObj15858();
-};
-
-Obj155E8::~Obj155E8() {
+MusicDatabase::~MusicDatabase() {
     func_00017464((s32) this);
     if (pool1 != NULL) {
-        delete (VObj15858 *) pool1;
+        delete pool1;
     }
     if (pool2 != NULL) {
-        delete (VObj15858 *) pool2;
+        delete pool2;
     }
     if (heap1 != 0) {
         Heap_Destroy(heap1);
@@ -1442,9 +1358,6 @@ Obj155E8::~Obj155E8() {
     if (heap2 != 0) {
         Heap_Destroy(heap2);
     }
-    vt24 = &D_0005CE78;
-    func_00018290((s32) listC);
-    func_0001821C((MusicMainListNode **) list0);
 }
 #endif
 
@@ -1459,15 +1372,8 @@ s32 func_00015A00(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" const u16 *func_00018954(void *conv, s32 text, s32 max);
-extern "C" void func_000130D8(void *, const void *);
-#if FW_VERSION < 150
-extern const char D_0005FB60[];
-#else
-extern const u16 D_0005CD2C[];
-#endif
-
+#if FW_VERSION < 201
+extern "C" s32 func_000130D8(void *, const void *);
 struct StrAlloc15A64 {
     StrAlloc15A64() {}
     ~StrAlloc15A64() {}
@@ -1480,8 +1386,16 @@ struct WStr15A64 {
     WStr15A64(const WStr15A64 &o) { b.buf = &PRX_ZERO; len = 0; func_000130D8(this, &o); }
 };
 
-extern "C" WStr15A64 func_00015A64(Obj155E8 *db, s32 item, s32 kind, s32 max) {
-    const u16 *text = func_00018954(&db->vt24, func_00015A00((s32) db, item, 2, kind, 0), max);
+#if FW_VERSION >= 103
+extern "C" const u16 *func_00018954(void *conv, s32 text, s32 max);
+#if FW_VERSION < 150
+extern const char D_0005FB60[];
+#else
+extern const u16 D_0005CD2C[];
+#endif
+
+extern "C" WStr15A64 func_00015A64(MusicDatabase *db, s32 item, s32 kind, s32 max) {
+    const u16 *text = func_00018954(&db->text, func_00015A00((s32) db, item, 2, kind, 0), max);
     if (text == NULL) {
 #if FW_VERSION < 150
         return WStr15A64((const u16 *) D_0005FB60);
@@ -1493,6 +1407,7 @@ extern "C" WStr15A64 func_00015A64(Obj155E8 *db, s32 item, s32 kind, s32 max) {
     delete[] (u16 *) text;
     return s;
 }
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -1623,6 +1538,24 @@ extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
 s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_00017F9C(arg0, arg1 + 0x24, func_00015A00(arg1, arg2, 2, arg3, 0), arg4);
     return arg0;
+}
+
+/* the texts of an item, read into the cache when they are not there */
+struct ItemTexts15ACC {
+    s32 unk0;
+    WStr15A64 text4;
+    s32 unkC;
+    WStr15A64 text10;
+};
+
+extern "C" WStr15A64 func_00015ACC(MusicDatabase *db, s32 item) {
+    func_00016CEC((s32) db, item);
+    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text4;
+}
+
+extern "C" WStr15A64 func_00015B3C(MusicDatabase *db, s32 item) {
+    func_00016CEC((s32) db, item);
+    return ((ItemTexts15ACC *) func_000183F0((u8 *) &db->infos, &item))->text10;
 }
 #endif
 

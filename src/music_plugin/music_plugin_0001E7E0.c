@@ -2074,7 +2074,7 @@ extern "C" s32 func_0001E0C8(u8 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-Class_0005D138::Class_0005D138() : unk4(0), unk5(0), unk8(-1), unkC(-1) {
+Class_0005D138::Class_0005D138() : unk04(0), unk05(0), unk08(-1), unk0C(-1) {
 }
 
 Class_0005D138::~Class_0005D138() {
@@ -2090,24 +2090,19 @@ extern char D_0005D0E8[];
 
 #if FW_VERSION == 100
 Class_0005D138_2::Class_0005D138_2()
-    : unk4(0), unk5(0), evfA(D_0005D084), semaA(D_0005D0A4), evfB(D_0005D0C0), semaB(D_0005D0E8), unk2C(0) {
+    : unk04(0), unk05(0), evfA(D_0005D084), semaA(D_0005D0A4), evfB(D_0005D0C0), semaB(D_0005D0E8), unk2C(0) {
 }
 
 Class_0005D138_2::~Class_0005D138_2() {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
-s32 *func_0001E318(void) {
-    return (s32 *)&D_00062058;
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
+MusicThreadCtrl *func_0001E318(void) {
+    return &D_00062058;
 }
 #endif
 
-#if FW_VERSION == 152
-M2C_UNK *func_0001E318(void) {
-    return (M2C_UNK *)&D_00062058;
-}
-#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
@@ -2116,14 +2111,14 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
 #endif
 
 #if FW_VERSION == 103
-Class_0005D138::Class_0005D138() : unk4(0), unk5(0), unk8(-1), unkC(-1) {
+Class_0005D138::Class_0005D138() : unk04(0), unk05(0), unk08(-1), unk0C(-1) {
 }
 
 Class_0005D138::~Class_0005D138() {
 }
 
-s32 *func_0001E318(void) {
-    return (s32 *)&D_00062058;
+MusicThreadCtrl *func_0001E318(void) {
+    return &D_00062058;
 }
 #endif
 
@@ -2150,22 +2145,21 @@ extern "C" s32 func_0001E324(s32 *arg0) {
     return func_0002DCD4(D_0005D10C, arg0 + 2, (void *) func_0001E3D0, 4, &self, 0x64, 0x1000);
 }
 
-void func_0001E368(MusicMainObj *arg0) {
-    s32 temp_s1;
+void func_0001E368(MusicThreadCtrl *arg0) {
+    Class_0005E098 *sema = &arg0->semaA;
 
-    temp_s1 = (s32) &arg0->unk14;
-    func_0002DC5C(temp_s1);
-    ((MusicThreadCtrl *)arg0)->unk05 = 1;
-    func_0002DA7C((MusicMainObj *)(&arg0->unk0C), -1U);
-    func_0002DC98(temp_s1);
-    func_0002DDA8(arg0->unk08, (s32) &arg0->unk1C, (s32) &arg0->unk24, (s32) &arg0->unk2C);
+    func_0002DC5C(sema);
+    arg0->unk05 = true;
+    func_0002DA7C(&arg0->evfA, -1U);
+    func_0002DC98(sema);
+    func_0002DDA8(arg0->thread, &arg0->evfB, &arg0->semaB, &arg0->unk2C);
 }
 #endif
 
 #if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-extern "C" void func_0001E488(struct PowerSaverTimer *);
+extern "C" void func_0001E488(MusicThreadCtrl *);
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1);
 #endif
 
@@ -2322,19 +2316,18 @@ extern "C" void func_0001F988(void) {
 
 #if FW_VERSION == 100
 void func_0001E42C(MusicThreadCtrl *arg0) {
-    s32 temp_s1;
+    Class_0005E098 *sema = &arg0->semaA;
 
-    temp_s1 = (s32)((u8 *)arg0 + 0x14);
-    func_0002DC5C((volatile s32 *)temp_s1);
-    arg0->unk04 = 0;
-    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0xC), 1U);
-    func_0002DC98(temp_s1);
+    func_0002DC5C(sema);
+    arg0->unk04 = false;
+    func_0002DA7C(&arg0->evfA, 1U);
+    func_0002DC98(sema);
 }
 #endif
 
 #if FW_VERSION < 201
-u8 func_0001E47C(void *arg0) {
-    return *(volatile u8 *) ((u8 *) arg0 + 4);
+u8 func_0001E47C(MusicThreadCtrl *arg0) {
+    return arg0->unk04;
 }
 #endif
 
@@ -2475,44 +2468,35 @@ extern "C" void func_0001FAA0(MusicThreadCtrl *umd) {
 
 #if FW_VERSION < 201
 /* the state of the "UMDAudioPowerSaverTimerThread" */
-struct PowerSaverTimer {
-    void *vt;
-    volatile bool expired; /* no wake-up for 15 seconds */
-    volatile bool quit;
-    u8 pad06[2];
-    s32 thread;
-    s32 cond[2];
-    s32 mutex[2];
-};
 extern "C" s32 func_0002D9D0(void *cond, void *mutex, s32, u32 *timeout);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0001E488(PowerSaverTimer *timer) {
+extern "C" void func_0001E488(MusicThreadCtrl *timer) {
     bool on = true;
 again:
-    func_0002DC5C(timer->mutex);
-    if (timer->quit) goto out;
+    func_0002DC5C(&timer->semaA);
+    if (timer->unk05) goto out;
     {
         u32 timeout = 15000000;
-        if (!timer->expired) {
-            func_0002D9D0(timer->cond, timer->mutex, 1, &timeout);
+        if (!timer->unk04) {
+            func_0002D9D0(&timer->evfA, &timer->semaA, 1, &timeout);
             if (timeout == 0) {
-                timer->expired = on;
-            } else if (timer->expired) {
-                timer->quit = on;
+                timer->unk04 = on;
+            } else if (timer->unk04) {
+                timer->unk05 = on;
             }
         } else {
-            func_0002D9D0(timer->cond, timer->mutex, 1, 0);
-            if (timer->expired) {
-                timer->quit = on;
+            func_0002D9D0(&timer->evfA, &timer->semaA, 1, 0);
+            if (timer->unk04) {
+                timer->unk05 = on;
             }
         }
     }
-    func_0002DC98((s32) timer->mutex);
+    func_0002DC98(&timer->semaA);
     goto again;
 out:
-    func_0002DC98((s32) timer->mutex);
+    func_0002DC98(&timer->semaA);
 }
 #endif
 

@@ -306,12 +306,12 @@ extern "C" s32 func_0002CF3C(MusicMainObj *arg0) {
     return 0;
 }
 
-u8 func_0002CF84(void *arg0, s32 arg1) {
+u8 func_0002CF84(Class_0005E038_2 *arg0, s32 arg1) {
     u8 r;
-    if (arg1 < 0 || *(s32 *)((u8 *)arg0 + 0x14) < arg1 + 1) {
+    if (arg1 < 0 || arg0->unk14 < arg1 + 1) {
         r = 0;
     } else {
-        r = *(u8 *)(*(s32 *)((u8 *)arg0 + 0xC) + arg1);
+        r = ((u8 *) arg0->unkC)[arg1];
     }
     return r;
 }
@@ -427,7 +427,7 @@ s32 Self2D258::Init() {
     if (__builtin_expect((self->unk1C & 0xFF00U) > 0x100U, 0)) {
         return 0x80040004;
     }
-    self->unk20 = func_0002CF84(self, 8);
+    self->unk20 = func_0002CF84((Class_0005E038_2 *) self, 8);
     if (self->unk24 != 0) {
         delete[] self->unk24;
         self->unk24 = 0;

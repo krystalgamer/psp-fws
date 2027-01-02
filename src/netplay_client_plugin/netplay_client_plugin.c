@@ -1681,9 +1681,6 @@ void func_00005240(struct Unk_func_00005240_0 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 201
 Class_0000E6C0::~Class_0000E6C0() {
-#if FW_VERSION != 100
-    func_000004B0((s32) ((u8 *) this + 0x20));
-#endif
 }
 #endif
 
@@ -2054,7 +2051,7 @@ INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006A80);
 void func_00004D78(NcpPageMgr *arg0) {
     arg0->view->PageCloseAll();
     arg0->unk1C = 0;
-    func_00006D38(((u8 *)arg0) + 0x20);
+    func_00006D38(arg0->unk20);
 }
 #endif
 
@@ -2062,7 +2059,7 @@ void func_00004D78(NcpPageMgr *arg0) {
 void func_00006AA0(struct Unk_func_00006AA0_0 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_00006D38((u8 *)arg0 + 0x20);
+    func_00006D38(arg0->unk20);
 }
 #endif
 
@@ -2117,7 +2114,6 @@ void func_00006E54(Arr_00006CF4 *a) {
 INCLUDE_ASM("nonmatchings/netplay_client_plugin", func_00006EC8);
 
 Class_0000E6C0_2::~Class_0000E6C0_2() {
-    func_000004B0((s32) ((u8 *) this + 0x20));
 }
 #endif
 

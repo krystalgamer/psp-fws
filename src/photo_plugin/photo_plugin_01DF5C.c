@@ -140,11 +140,7 @@ Class_00025040::~Class_00025040() {
 }
 
 s32 func_0001FCBC(PhotoVer150M8 *arg0) {
-#if FW_VERSION == 103
-    return *(s32 *)((u8 *)arg0 + 0x50);
-#else
     return arg0->unk54;
-#endif
 }
 
 s32 func_0001FCC4(void) {

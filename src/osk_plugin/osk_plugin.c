@@ -8424,7 +8424,7 @@ s32 func_0000DEB4(OskInputBox *arg0) {
 
     var_a1 = 0;
     if (arg0->unk4 != 1) {
-        func_0000D3A4(((u8 *)arg0) + 0x18);
+        func_0000D3A4((s32) arg0->unk18);
         func_0000DD68((s32) arg0);
         func_0000DF88((s32) arg0);
         var_a1 = 1;
@@ -8760,7 +8760,7 @@ s32 func_0000D2AC(struct Unk_func_0000D2AC_0 *arg0) {
 
     var_a1 = 0;
     if (arg0->unk4 != 1) {
-        func_0000C79C((u8 *)arg0 + 0x18);
+        func_0000C79C((s32) arg0->unk18);
         func_0000D160((s32) arg0);
         func_0000D380((s32) arg0);
         var_a1 = 1;

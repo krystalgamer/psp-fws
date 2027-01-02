@@ -42,6 +42,7 @@ typedef struct NcpPageMgr {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+    s32 unk20[3];           /* the page stack (Arr_00006CF4) */
 } NcpPageMgr;
 
 
@@ -386,6 +387,7 @@ struct Unk_func_00006AA0_0 {
     paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
+    s32 unk20[3];
 };
 
 struct Unk_func_00006CF4_0 {
@@ -601,9 +603,17 @@ public:
     virtual ~Class_0000E6C0();
 };
 #else
+/* the page stack, with its out-of-line destructor */
+extern "C" s32 func_000004B0(s32);
+struct NcpPageStack {
+    s32 unk0[3];
+    ~NcpPageStack() { func_000004B0((s32) this); }
+};
 /* vtable _ZTV16Class_0000E6C0_2 is data (vptr = label - 8 + 8) */
 class Class_0000E6C0_2 {
 public:
+    s32 unk4[7];
+    NcpPageStack pages;         /* 0x20 */
     virtual ~Class_0000E6C0_2();
     virtual void vfunc8();
     virtual void vfuncC();
@@ -621,6 +631,8 @@ public:
 /* vtable _ZTV14Class_0000E6C0 is data (vptr = label - 8 + 8) */
 class Class_0000E6C0 {
 public:
+    s32 unk4[7];
+    NcpPageStack pages;         /* 0x20 */
     virtual ~Class_0000E6C0();
 };
 #endif

@@ -8,13 +8,6 @@
 #include "common.h"
 #include "common_gui_decls.h"
 
-#if FW_VERSION < 201
-/* paf::PhWidget's parent (+0x1CC in 1.00) is not declared in paf.h yet */
-static inline paf::PhWidget *ParentOf(paf::PhWidget *w) {
-    return *(paf::PhWidget **)((u8 *)w + 0x1CC);
-}
-#endif
-
 #if FW_VERSION == 100
 vsh::ContentInfo::ContentInfo(paf::PhWidget *parent, void *model, int type)
     : unk0(parent), unk4(0), unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(0),
@@ -37,7 +30,7 @@ vsh::ContentInfo::ContentInfo(paf::PhWidget *parent, void *model, int type)
     if (model != 0) {
         unk14 = new paf::PhModel(unk0, 0);
         if (unk14 != 0) {
-            ParentOf(unk14)->ReorderChildren(unk14, 0, 0x10);
+            unk14->parent->ReorderChildren(unk14, 0, 0x10);
             unk14->SetModel(model, 0);
             unk14->SetPos(vec4(241.0f, 0.0f, 0.0f, 1.0f));
             unk14->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -46,7 +39,7 @@ vsh::ContentInfo::ContentInfo(paf::PhWidget *parent, void *model, int type)
     } else {
         unk8 = new paf::PhPlane(unk0, 0);
         if (unk8 != 0) {
-            ParentOf(unk8)->ReorderChildren(unk8, 0, 0x10);
+            unk8->parent->ReorderChildren(unk8, 0, 0x10);
             unk8->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
             unk8->SetSize(vec4(480.0f, 272.0f, 0.0f, 1.0f));
             unk8->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -189,7 +182,7 @@ vsh::ContentInfo::ContentInfo(paf::PhWidget *parent, void *model, int type, paf:
             unk14 = new paf::PhModel(unk0, 0);
         }
         if (unk14 != 0) {
-            ParentOf(unk14)->ReorderChildren(unk14, 0, 0x10);
+            unk14->parent->ReorderChildren(unk14, 0, 0x10);
             unk14->SetModel(model, 0);
             unk14->SetPos(vec4(241.0f, 0.0f, 0.0f, 1.0f));
             unk14->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -200,7 +193,7 @@ vsh::ContentInfo::ContentInfo(paf::PhWidget *parent, void *model, int type, paf:
             unk8 = new paf::PhPlane(unk0, 0);
         }
         if (unk8 != 0) {
-            ParentOf(unk8)->ReorderChildren(unk8, 0, 0x10);
+            unk8->parent->ReorderChildren(unk8, 0, 0x10);
             unk8->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
             unk8->SetSize(vec4(480.0f, 272.0f, 0.0f, 1.0f));
             unk8->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -293,7 +286,7 @@ vsh::ContentInfo::ContentInfo(int type, paf::PhWidget *bg, paf::PhWidget *parent
         unk8 = new paf::PhPlane(bg, 0);
     }
     if (unk8 != 0) {
-        ParentOf(unk8)->ReorderChildren(unk8, 0, 0x10);
+        unk8->parent->ReorderChildren(unk8, 0, 0x10);
         unk8->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
         unk8->SetSize(vec4(480.0f, 272.0f, 0.0f, 1.0f));
         unk8->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -1029,7 +1022,7 @@ int vsh::ContentInfo::SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie,
         return -1001;
     }
     unk18->vfunc68(0xD, movie.ptr != 0);
-    if (__builtin_expect(movie.ptr != 0 && *(u32 *)((u8 *) movie.ptr + 0x10) <= 0x7D000, 1)) {
+    if (__builtin_expect(movie.ptr != 0 && movie.ptr->size <= 0x7D000, 1)) {
         unk18->SetMovie(movie);
         if (b) {
             unk18->SetChannels(0x11);

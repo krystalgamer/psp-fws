@@ -1269,7 +1269,7 @@ void func_000032A0(Class_00004490_2 *p) {
 void func_000025E4(NsuPageMgr *arg0) {
     arg0->view->PageCloseAll();
     arg0->unk1C = 0;
-    func_00003558((u8 *)arg0 + 0x20);
+    func_00003558(arg0->unk20);
 }
 #endif
 
@@ -1277,7 +1277,7 @@ void func_000025E4(NsuPageMgr *arg0) {
 void func_000032C0(struct Unk_func_000032C0_0 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_00003558((u8 *)arg0 + 0x20);
+    func_00003558(arg0->unk20);
 }
 #endif
 

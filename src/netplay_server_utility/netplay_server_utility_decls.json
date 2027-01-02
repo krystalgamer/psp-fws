@@ -224,7 +224,7 @@
     "Unk_func_00001F24_0": "struct Unk_func_00001F24_0 {\n    u8 pad0[0x4];\n    paf::View *unk4;\n};",
     "Unk_func_00001F40_0": "struct Unk_func_00001F40_0 {\n    u8 pad0[0x4];\n    paf::View *unk4;\n};",
     "Unk_func_00001F5C_0": "struct Unk_func_00001F5C_0 {\n    u8 pad0[0x4];\n    paf::View *unk4;\n};",
-    "Unk_func_000032C0_0": "struct Unk_func_000032C0_0 {\n    u8 pad0[0x4];\n    paf::View *unk4;\n    u8 pad8[0x14];\n    s32 unk1C;\n};",
+    "Unk_func_000032C0_0": "struct Unk_func_000032C0_0 {\n    u8 pad0[0x4];\n    paf::View *unk4;\n    u8 pad8[0x14];\n    s32 unk1C;\n    s32 unk20[3];\n};",
     "Unk_func_00003514_0": "struct Unk_func_00003514_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
     "VArrElem": "#ifdef __cplusplus\n#if FW_VERSION < 201\ntypedef Str_000005CC VArrElem;\n#else\n/* an array element type with a trivial (inlined, empty) destructor; real type unknown */\nstruct VArrElem {\n    s32 v;\n    ~VArrElem() {}\n};\n#endif\n#endif",
     "VStr": "#ifdef __cplusplus\nextern \"C\" char PRX_ZERO;\n/* a string-like buffer (empty = the PRX_ZERO sentinel), real name unknown */\nclass VStr {\npublic:\n    char *buf;\n    s32 len;\n    VStr &Assign(const char *s, s32 n);\n#if FW_VERSION < 201\n    VStr &Assign(const char *s) __asm__(\"func_000036E8\");\n#endif\n    VStr &operator=(const VStr &o) __asm__(\"func_0000385C\");\n};\n#endif",

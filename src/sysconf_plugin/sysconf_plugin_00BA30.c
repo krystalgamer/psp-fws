@@ -1393,7 +1393,7 @@ extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u3
     paf::Image::ImageBuffer image = img->ToBuffer(true);
     u16 align = attr->align;
     void *mem = ::operator new(sizeof(paf::Surface));
-    paf::SurfacePool *pool = *(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8);
+    paf::SurfacePool *pool = D_0001F31C.view->unk1B4;
     ImageMode mode = attr->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
                                                   false, img->GetBufferSize().h);
@@ -1418,12 +1418,12 @@ extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u3
             case 1:
             case 2: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 1);
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(D_0001F31C.view->unk1B4, img->clutMode, clutData.size >> 1);
                 break;
             }
             case 3: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 2);
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(D_0001F31C.view->unk1B4, img->clutMode, clutData.size >> 2);
                 break;
             }
             }
@@ -1566,6 +1566,13 @@ const char *func_00017728(SysconfPageMgr *mgr)
 }
 #endif
 
+#if FW_VERSION >= 150
+/* the callback table has one more entry from 1.50 (to go into vsh_pagemanager.h) */
+struct SysconfPmCallbacks : public PmCallbacks {
+    void (*unk1C)(int a);
+};
+#endif
+
 #if FW_VERSION < 201
 s32 func_000177D0(SysconfPageMgr *mgr)
 {
@@ -1585,7 +1592,7 @@ s32 func_000177D0(SysconfPageMgr *mgr)
 #if FW_VERSION < 150
         mgr->callbacks->unk18(1);
 #else
-        ((void (*)(s32)) ((void **) mgr->callbacks)[0x1C / 4])(1);
+        ((SysconfPmCallbacks *) mgr->callbacks)->unk1C(1);
 #endif
     case 4:
         break;

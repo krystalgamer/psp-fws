@@ -5369,13 +5369,13 @@ s32 Class_0005E768::Load() {
     return 0;
 }
 
-s32 Class_0005E718::Method_361BC(Arr_00013558 *arr) {
+s32 Class_0005E768::Method_361BC(Arr_00013558 *arr) {
     arr->Clear();
     s32 off = 0x350;
-    s32 cnt = *(s32 *)((u8 *)this + 0x2C);
+    s32 cnt = unk2C;
     for (; cnt > 0; cnt--) {
         s32 v = this->GetU16(off);
-        if (v > 0 && v <= *(s32 *)((u8 *)this + 0x2C)) {
+        if (v > 0 && v <= unk2C) {
             u32 n = arr->count;
             bool found = false;
             for (u32 i = 0; i < n; i++) {

@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -16,7 +16,7 @@ void func_0001B4A4(MusicMainObj *arg0, s32 arg1) {
     arg0->unk408 = 0;
     temp_s1 = ((u8 *)arg0) + 4;
     sce_paf_private_memset(temp_s1, 0, 0x401);
-    if (arg1 != 0) {
+    if (likely(arg1 != 0)) {
         func_0001BAB8((s32) arg0, (s32) temp_s1, 0x401, arg1);
     }
 }
@@ -28,7 +28,7 @@ void func_0001B518(MusicMainObj *arg0, s32 arg1) {
     arg0->unk408 = 0;
     temp_s1 = ((u8 *)arg0) + 4;
     sce_paf_private_memset(temp_s1, 0, 0x401);
-    if (arg1 != 0) {
+    if (likely(arg1 != 0)) {
         func_0001BAB8((s32) arg0, (s32) temp_s1, 0x401, arg1);
     }
 }
@@ -50,7 +50,7 @@ s32 func_0001B800(void) {
     s8 *p;
 
     s = func_0001B850();
-    if (s != 0) {
+    if (likely(s != 0)) {
         p = sce_paf_private_strrchr(s, '.');
         if (p != NULL) {
             p += 1;
@@ -87,9 +87,9 @@ s32 func_0001B920(s32 arg0) {
 
     temp_v0 = func_0001B850();
     var_v0 = 0;
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         temp_v0_2 = sce_paf_private_strrchr(temp_v0, 0x2E);
-        if (temp_v0_2 != NULL) {
+        if (likely(temp_v0_2 != NULL)) {
             *temp_v0_2 = 0;
         }
         var_v0 = temp_v0;
@@ -203,7 +203,7 @@ s32 func_0001C370(struct Obj1C1A0 *arg0) {
 
     var_v1 = 0;
     temp_v0 = ((MusicVer201 *)arg0)->unk08;
-    if (temp_v0 != 0) {
+    if (likely(temp_v0 != 0)) {
         var_v1 = func_000164F0(((MusicMainObj *)arg0)->unk04, (struct Node34 *)temp_v0);
     }
     return var_v1;
@@ -215,7 +215,7 @@ s32 func_0001C410(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EB4C(0, 0);
     }
     return var_v1;
@@ -238,7 +238,7 @@ s32 func_0001C44C(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EBC8();
     }
     return var_v1;
@@ -248,7 +248,7 @@ s32 func_0001C480(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EC08();
     }
     return var_v1;
@@ -258,7 +258,7 @@ s32 func_0001C4B4(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EC48();
     }
     return var_v1;
@@ -268,7 +268,7 @@ s32 func_0001C4E8(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EC88(0, 0);
     }
     return var_v1;
@@ -286,7 +286,7 @@ s32 func_0001C604(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EDBC();
     }
     return var_v1;
@@ -296,7 +296,7 @@ s32 func_0001C638(MusicPlayerObj *arg0) {
     s32 var_v1;
 
     var_v1 = 0x80040A01;
-    if (arg0->unk08 != 0) {
+    if (likely(arg0->unk08 != 0)) {
         var_v1 = func_0001EDFC();
     }
     return var_v1;
@@ -581,8 +581,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_000102D4);
 #endif
 
 #if FW_VERSION == 201
-s32 *func_0001E318(void) {
-    return (s32 *)&D_00062058;
+MusicThreadCtrl *func_0001E318(void) {
+    return (MusicThreadCtrl *) &D_00062058;
 }
 #endif
 
@@ -630,8 +630,8 @@ void func_0001F848(void) {
 
 }
 
-u8 func_0001E47C(void *arg0) {
-    return *(volatile u8 *) ((u8 *) arg0 + 4);
+u8 func_0001E47C(MusicThreadCtrl *arg0) {
+    return arg0->unk04;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F85C);

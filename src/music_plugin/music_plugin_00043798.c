@@ -8,9 +8,9 @@
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00042204(MusicWorkerLoop *arg0) {
     s32 r = 0;
-    if (arg0->unkC[2] >= 0 && func_0002DC50((MusicMainObj *)arg0->unkC) != 0) {
-        if (func_0002D9C4((MusicMainObj *)arg0->unk4) != 0 && func_0002DC50((MusicMainObj *)arg0->unk2C) != 0) {
-            if (func_0002D9C4((MusicMainObj *)arg0->unk24) != 0) {
+    if (arg0->unkC[2] >= 0 && func_0002DC50((Class_0005E098 *) arg0->unkC) != 0) {
+        if (func_0002D9C4((Class_0005E088 *) arg0->unk4) != 0 && func_0002DC50((Class_0005E098 *) arg0->unk2C) != 0) {
+            if (func_0002D9C4((Class_0005E088 *) arg0->unk24) != 0) {
                 r = 1;
             }
         }
@@ -36,7 +36,7 @@ extern "C" s32 func_0002D9D0(void *, void *, s32, s32);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_000422C8(MusicWorkerLoop *arg0) {
-    func_0002DC5C(arg0->unkC);
+    func_0002DC5C((Class_0005E098 *) arg0->unkC);
     for (;;) {
         if (arg0->unk18 != 0)
             break;
@@ -54,7 +54,7 @@ extern "C" void func_000422C8(MusicWorkerLoop *arg0) {
         }
         func_0002D9D0(arg0->unk4, arg0->unkC, D_00061C68, 0);
     }
-    func_0002DC98((s32)arg0->unkC);
+    func_0002DC98((Class_0005E098 *) arg0->unkC);
 }
 #endif
 
@@ -83,11 +83,11 @@ extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
 
 extern "C" void func_00042470(MusicWorkerLoop *arg0, s32 arg1, s32 arg2) {
     if (D_000630D8 != 0) {
-        func_0002DC5C(arg0->unkC);
+        func_0002DC5C((Class_0005E098 *) arg0->unkC);
         arg0->unk1C = arg2;
         arg0->unk20 = arg1;
-        func_0002DA7C((MusicMainObj *)arg0->unk4, D_00061C68);
-        func_0002DC98((s32)arg0->unkC);
+        func_0002DA7C((Class_0005E088 *) arg0->unk4, D_00061C68);
+        func_0002DC98((Class_0005E098 *) arg0->unkC);
     }
 }
 
@@ -98,44 +98,44 @@ void func_000424F4(s32 arg) {
 }
 
 void func_00042528(s32 arg0, s32 arg1) {
-    func_0002DC5C((s32) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     D_000630F4 = D_00061C58;
     D_00061C64 = arg1;
-    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C6C);
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DA7C(&D_000630EC, D_00061C6C);
+    func_0002DC98(&D_000630E4);
 }
 
 void func_00042594(s32 arg0, s32 arg1) {
-    func_0002DC5C((s32) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     D_000630F4 = D_00061C59;
     D_00061C64 = arg1;
-    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C70);
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DA7C(&D_000630EC, D_00061C70);
+    func_0002DC98(&D_000630E4);
 }
 
 void func_00042600(s32 arg0, s32 arg1) {
-    func_0002DC5C((s32) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     D_000630F4 = D_00061C5A;
     D_00061C64 = arg1;
-    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C74);
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DA7C(&D_000630EC, D_00061C74);
+    func_0002DC98(&D_000630E4);
 }
 
 void func_0004266C(s32 arg0, s32 arg1) {
-    func_0002DC5C((s32) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     D_000630F4 = D_00061C5B;
     D_00061C64 = arg1;
-    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C78);
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DA7C(&D_000630EC, D_00061C78);
+    func_0002DC98(&D_000630E4);
 }
 
 void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002DC5C((s32) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     D_000630F4 = D_00061C5C;
     D_00061C60 = arg1;
     D_00061C64 = arg2;
-    func_0002DA7C((MusicMainObj *)(&D_000630EC), D_00061C7C);
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DA7C(&D_000630EC, D_00061C7C);
+    func_0002DC98(&D_000630E4);
 }
 #endif
 
@@ -189,7 +189,7 @@ extern "C" s32 func_00042858(void) {
     if (obj == 0) {
         return 0x9624;
     }
-    func_0002DC5C((volatile s32 *)&D_000630E4);
+    func_0002DC5C(&D_000630E4);
     func_00053380((s32) D_000630D0);
     func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
     s32 ret = 0x960E;
@@ -214,7 +214,7 @@ extern "C" s32 func_00042858(void) {
             ret = 0x8300;
             break;
     }
-    func_0002DC98((s32)&D_000630E4);
+    func_0002DC98(&D_000630E4);
     if (ret != 0) {
         return ret;
     }
@@ -245,7 +245,7 @@ extern "C" s32 func_00042858(void) {
     if (obj == 0) {
         return 0x9624;
     }
-    func_0002DC5C((volatile s32 *)&D_000630E4);
+    func_0002DC5C(&D_000630E4);
     func_00053380((MusicMainObj *)(D_000630D0));
     func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C70, 0);
     switch ((u32)D_00061C64) {
@@ -263,7 +263,7 @@ extern "C" s32 func_00042858(void) {
         default:
             return 0x8300;
     }
-    func_0002DC98((s32)&D_000630E4);
+    func_0002DC98(&D_000630E4);
     if (func_00043470(obj, (MusicPluginVt **)D_000630D0) != 0) {
         return 0x8300;
     }
@@ -291,11 +291,11 @@ extern "C" s32 func_000429A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 dir, s32 cb1, s
             return 0x9619;
         }
     }
-    func_0002DC5C((volatile s32 *) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     s32 r = func_000532B4(D_000630D0, a0, a1, a2, a3);
     s32 ret;
     if (r != 0) {
-        func_0002DC98((s32) &D_000630E4);
+        func_0002DC98(&D_000630E4);
         switch (r) {
             case 4:
                 ret = 0x9624;
@@ -335,7 +335,7 @@ extern "C" s32 func_000429A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 dir, s32 cb1, s
             ret = 0x8300;
             break;
     }
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DC98(&D_000630E4);
     return ret;
 }
 
@@ -343,11 +343,11 @@ extern "C" s32 func_00042B60(void) {
     if (D_000630D0 == 0) {
         return 0x961D;
     }
-    func_0002DC5C((volatile s32 *) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     s32 ret = 0x8300;
     s32 r = func_00053380((MusicMainObj *)(D_000630D0));
     if (r != 0) {
-        func_0002DC98((s32) &D_000630E4);
+        func_0002DC98(&D_000630E4);
         if (r == 4) {
             ret = 0x9624;
         }
@@ -376,7 +376,7 @@ extern "C" s32 func_00042B60(void) {
             ret = 0x8300;
             break;
     }
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DC98(&D_000630E4);
     return ret;
 }
 #endif
@@ -424,11 +424,11 @@ extern "C" s32 func_00042D34(s32 dir, s32 val) {
         }
         val = -val;
     }
-    func_0002DC5C((volatile s32 *) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     s32 r = func_0005340C((MusicMainObj *)(D_000630D0), val);
     s32 ret;
     if (r != 0) {
-        func_0002DC98((s32) &D_000630E4);
+        func_0002DC98(&D_000630E4);
         switch (r) {
             case 4:
                 ret = 0x9624;
@@ -465,7 +465,7 @@ extern "C" s32 func_00042D34(s32 dir, s32 val) {
             ret = 0x8300;
             break;
     }
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DC98(&D_000630E4);
     return ret;
 }
 #endif
@@ -482,9 +482,9 @@ extern "C" s32 func_00042E88(s32 *out) {
     if (D_000630D0 == 0) {
         return 0x961D;
     }
-    func_0002DC5C((volatile s32 *) &D_000630E4);
+    func_0002DC5C(&D_000630E4);
     if (func_000534E0((s32) D_000630D0) != 0) {
-        func_0002DC98((s32) &D_000630E4);
+        func_0002DC98(&D_000630E4);
         return 0x8300;
     }
     func_0002D9D0(&D_000630EC, &D_000630E4, D_00061C7C, 0);
@@ -510,7 +510,7 @@ extern "C" s32 func_00042E88(s32 *out) {
             ret = 0x8300;
             break;
     }
-    func_0002DC98((s32) &D_000630E4);
+    func_0002DC98(&D_000630E4);
     return ret;
 }
 #endif
@@ -820,7 +820,8 @@ struct Sub4392C {
 };
 struct Self4392C {
     u8 pad0[0x14];
-    s32 lock14[3];
+    Class_0005E098 lock14;
+    s32 unk1C;
     s32 state20;
     u8 pad24[0x24];
     s32 unk48;
@@ -852,9 +853,9 @@ s32 Self4392C::Method_4392C(const char *path) {
     if (path == 0) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) this->lock14);
+    func_0002DC5C(&this->lock14);
     if (this->state20 != 2) {
-        func_0002DC98((s32) this->lock14);
+        func_0002DC98(&this->lock14);
         return 0x21;
     }
     if (this->unk58 != 0) {
@@ -868,7 +869,7 @@ s32 Self4392C::Method_4392C(const char *path) {
             if (this->unk58 == this->unk5C) {
                 this->unk5C = 0;
             }
-            func_0002DC98((s32) this->lock14);
+            func_0002DC98(&this->lock14);
             func_00059320(20000);
             return 0;
         }
@@ -889,7 +890,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         if (cmp == 0) {
             this->unk58 = this->unk5C;
             this->unk5C = 0;
-            func_0002DC98((s32) this->lock14);
+            func_0002DC98(&this->lock14);
             return 0;
         }
         delete this->unk5C;
@@ -900,11 +901,11 @@ s32 Self4392C::Method_4392C(const char *path) {
     func_0004D6E0(obj, &tmp);
     this->unk58 = obj;
     if (obj == 0) {
-        func_0002DC98((s32) this->lock14);
+        func_0002DC98(&this->lock14);
         return 4;
     }
     this->unk48 = -1;
-    func_0002DC98((s32) this->lock14);
+    func_0002DC98(&this->lock14);
     return 0;
 }
 #endif
@@ -915,9 +916,9 @@ s32 Self4392C::Method_4392C(const char *path) {
     if (path == 0) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) this->lock14);
+    func_0002DC5C(&this->lock14);
     if (this->state20 != 2) {
-        func_0002DC98((s32) this->lock14);
+        func_0002DC98(&this->lock14);
         return 0x21;
     }
     if (this->unk58 != 0) {
@@ -928,7 +929,7 @@ s32 Self4392C::Method_4392C(const char *path) {
             cmp = sce_paf_private_strcmp(*s, tmp.b.buf);
         }
         if (cmp == 0) {
-            func_0002DC98((s32) this->lock14);
+            func_0002DC98(&this->lock14);
             return 0;
         }
         delete this->unk58;
@@ -945,7 +946,7 @@ s32 Self4392C::Method_4392C(const char *path) {
         if (cmp == 0) {
             this->unk58 = this->unk5C;
             this->unk5C = 0;
-            func_0002DC98((s32) this->lock14);
+            func_0002DC98(&this->lock14);
             return 0;
         }
         delete this->unk5C;
@@ -956,11 +957,11 @@ s32 Self4392C::Method_4392C(const char *path) {
     func_0004D6E0(obj, &tmp);
     this->unk58 = obj;
     if (obj == 0) {
-        func_0002DC98((s32) this->lock14);
+        func_0002DC98(&this->lock14);
         return 4;
     }
     this->unk48 = -1;
-    func_0002DC98((s32) this->lock14);
+    func_0002DC98(&this->lock14);
     return 0;
 }
 #endif
@@ -988,8 +989,8 @@ struct MuFile43B24 {
 
 struct Self43B24 {
     u8 pad0[0x14];
-    volatile s32 lock;
-    u8 pad18[0x58 - 0x18];
+    Class_0005E098 lock;
+    u8 pad1C[0x58 - 0x1C];
     MuFile43B24 *current;
     MuFile43B24 *file;
 };
@@ -1011,18 +1012,18 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     VStr43B24 s(path);
     obj->file = new MuFile43B24(s);
     if (obj->file == 0) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 4;
     }
     s32 tmp20 = 0;
     u32 tmp24 = (u32) -1;
     if (func_0004DA5C((s32) obj->file) < 0) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x11;
     }
     if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
         func_0004DA78((s32) obj->file);
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0;
     }
     s32 err;
@@ -1033,7 +1034,7 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     default: err = -1; break;
     }
     func_0004DA78((s32) obj->file);
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     return err;
 }
 #endif
@@ -1060,13 +1061,13 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
             cmp = sce_paf_private_strcmp(*name, tmp.b.buf);
         }
         if (cmp == 0) {
-            func_0002DC98((s32) &obj->lock);
+            func_0002DC98(&obj->lock);
             return 0;
         }
         if (samePath(((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->file),
                      ((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->current))) {
             obj->file = obj->current;
-            func_0002DC98((s32) &obj->lock);
+            func_0002DC98(&obj->lock);
             return 0;
         }
         func_0004DA78((s32) obj->file);
@@ -1082,18 +1083,18 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     VStr43B24 s(path);
     obj->file = new MuFile43B24(s);
     if (obj->file == 0) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 4;
     }
     s32 tmp20 = 0;
     u32 tmp24 = (u32) -1;
     if (func_0004DA5C((s32) obj->file) < 0) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x11;
     }
     if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
         func_0004DA78((s32) obj->file);
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0;
     }
     s32 err;
@@ -1104,7 +1105,7 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     default: err = -1; break;
     }
     func_0004DA78((s32) obj->file);
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     return err;
 }
 #endif
@@ -1124,26 +1125,26 @@ s32 func_00043CC4(MusicMainObj *arg0) {
 }
 
 extern "C" s32 func_00043CCC(char *arg0, s32 arg1) {
-    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return 0x21;
     }
     *(s32 *)(arg0 + 0x40) = arg1;
     *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((s32)(arg0 + 0x14));
+    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
     return 0;
 }
 
 extern "C" s32 func_00043D48(char *arg0, s32 arg1) {
-    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return 0x21;
     }
     *(s32 *)(arg0 + 0x44) = arg1;
     *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((s32)(arg0 + 0x14));
+    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
     return 0;
 }
 
@@ -1156,38 +1157,38 @@ s32 func_00043DCC(MusicMainObj *arg0) {
 }
 
 extern "C" s32 func_00043DD4(char *arg0) {
-    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x48) >= 0) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return *(s32 *)(arg0 + 0x48);
     }
     if (*(s32 *)(arg0 + 0x58) == 0) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return -1;
     }
     if (func_0004DA5C(*(s32 *)(arg0 + 0x58)) < 0) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return -1;
     }
     s32 tmp = -1;
     if (func_0004DAB0(*(s32 *)(arg0 + 0x58), (s32 *)(arg0 + 0x48), &tmp) == 0) {
         func_0004DA78(*(s32 *)(arg0 + 0x58));
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return -1;
     }
     func_0004DA78(*(s32 *)(arg0 + 0x58));
-    func_0002DC98((s32)(arg0 + 0x14));
+    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
     return *(s32 *)(arg0 + 0x48);
 }
 
 extern "C" s32 func_00043E88(char *arg0) {
-    func_0002DC5C((volatile s32 *)(arg0 + 0x14));
+    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((s32)(arg0 + 0x14));
+        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
         return 0x21;
     }
     *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((s32)(arg0 + 0x14));
+    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
     return 0;
 }
 

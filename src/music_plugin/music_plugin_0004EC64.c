@@ -30,19 +30,24 @@ Class_000609C0_3::~Class_000609C0_3() {
 #endif
 
 #if FW_VERSION < 201
-void func_0004EE10(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0004EE10(MuAudioOut *arg0, s32 arg1) {
+    arg0->f08 = arg1;
 }
 #endif
 
+#if FW_VERSION < 150
+#define SEMA_4EE18 unk34
+#else
+#define SEMA_4EE18 unk40
+#endif
 #if FW_VERSION < 152
-s32 func_0004EE18(MusicMainObj *arg0) {
+s32 func_0004EE18(MuAudioOut *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50((MusicMainObj *)(((u8 *)arg0) + (0x34 + LAYOUT_150_P12))) != 0) {
-        if (arg0->unk14 != 0) {
-            if (arg0->unk18 != 0) {
+    if (func_0002DC50(&arg0->SEMA_4EE18) != 0) {
+        if (arg0->f14 != 0) {
+            if (arg0->f18 != 0) {
                 var_v1 = 1;
             }
         }
@@ -81,13 +86,13 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0004EE18(MusicMainObj *arg0) {
+s32 func_0004EE18(MuAudioOut *arg0) {
     s32 var_a0;
 
     var_a0 = 0;
-    if (func_0002DC50((MusicMainObj *)(((u8 *)arg0) + 0x40)) != 0) {
-        if (arg0->unk14 != 0) {
-            var_a0 = arg0->unk18 != 0;
+    if (func_0002DC50(&arg0->unk40) != 0) {
+        if (arg0->f14 != 0) {
+            var_a0 = arg0->f18 != 0;
         }
     }
     return var_a0;
@@ -142,12 +147,12 @@ extern "C" s32 func_00030618(s32);
 
 #if FW_VERSION == 100
 s32 func_0004EF10(Class_000609C0_2 *obj) {
-    func_0002DC5C((volatile s32 *)&obj->unk34);
+    func_0002DC5C((Class_0005E098 *) &obj->unk34);
     obj->f30 = -1;
     obj->f20 = 0;
     obj->f1C = -1;
     func_00030618(obj->f28);
-    func_0002DC98((s32)&obj->unk34);
+    func_0002DC98((Class_0005E098 *) &obj->unk34);
 }
 #endif
 
@@ -191,16 +196,16 @@ MusicPluginVt **func_0004EF08(MusicMainObj *arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
 extern "C" s32 func_0004EF10(Class_000609C0_2 *obj) {
-    func_0002DC5C((volatile s32 *)&obj->unk34);
+    func_0002DC5C((Class_0005E098 *) &obj->unk34);
     obj->f30 = -1;
     obj->f20 = 0;
     obj->f1C = -1;
     func_00030618(obj->f28);
-    func_0002DC98((s32)&obj->unk34);
+    func_0002DC98((Class_0005E098 *) &obj->unk34);
 }
 #else
 extern "C" s32 func_0004EF10(Class_000609C0_3 *obj) {
-    func_0002DC5C((volatile s32 *) &obj->unk40);
+    func_0002DC5C((Class_0005E098 *) &obj->unk40);
     obj->f24 = 0;
     obj->f20 = -1;
     obj->f3C = -1;
@@ -208,7 +213,7 @@ extern "C" s32 func_0004EF10(Class_000609C0_3 *obj) {
         obj->f2C = 0;
         obj->f28 = 0;
     }
-    func_0002DC98((s32) &obj->unk40);
+    func_0002DC98((Class_0005E098 *) &obj->unk40);
 }
 #endif
 #endif
@@ -232,7 +237,7 @@ struct S_4EF84 {
     volatile s32 w20;
     s32 w24;
     u8 pad28[0xC];
-    volatile s32 lock34;
+    Class_0005E098 lock34;
 };
 #endif
 
@@ -248,17 +253,17 @@ s32 func_0004EF84(struct S_4EF84 *obj, s32 out_i) {
     }
     func_0002DC5C(&obj->lock34);
     if (obj->w20 < 0) {
-        func_0002DC98((s32) &obj->lock34);
+        func_0002DC98(&obj->lock34);
         *out = 0;
         return 0x42;
     }
     if (obj->w20 >= obj->w10) {
-        func_0002DC98((s32) &obj->lock34);
+        func_0002DC98(&obj->lock34);
         *out = 0;
         return -1;
     }
     *out = &obj->w18[obj->w20];
-    func_0002DC98((s32) &obj->lock34);
+    func_0002DC98(&obj->lock34);
     return 0;
 }
 #endif
@@ -289,7 +294,7 @@ struct Self4F050 {
     s32 ch;      /* 0x28 */
     Listener4F050 *listener; /* 0x2C */
     s32 lastTime; /* 0x30 */
-    s32 lock;    /* 0x34 */
+    Class_0005E098 lock;    /* 0x34 */
 };
 extern "C" {
 s32 func_000304BC(s32, s32, s32, s32, s32);
@@ -319,9 +324,9 @@ extern "C" s32 func_0004F050(struct Self4F050 *obj, struct Buf4F050 *buf) {
     if (idx >= obj->count) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) &obj->lock);
+    func_0002DC5C(&obj->lock);
     if (idx != obj->tail) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x44;
     }
     if (obj->count == idx + 1) {
@@ -341,7 +346,7 @@ extern "C" s32 func_0004F050(struct Self4F050 *obj, struct Buf4F050 *buf) {
             obj->head = idx;
         }
     }
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     s32 rate = buf->rate;
     s32 samples = buf->samples;
     s32 data = buf->data;
@@ -377,7 +382,7 @@ struct S_4F27C {
     s32 w20;
     Cb_4F27C *w24;
     u8 pad28[0xC];
-    volatile s32 lock34;
+    Class_0005E098 lock34;
 };
 #endif
 
@@ -392,18 +397,18 @@ s32 func_0004F27C(struct S_4F27C *obj, s32 out_i) {
     }
     func_0002DC5C(&obj->lock34);
     if (obj->w1C < 0) {
-        func_0002DC98((s32) &obj->lock34);
+        func_0002DC98(&obj->lock34);
         *out = 0;
         return 0x43;
     }
     if (obj->w1C >= obj->w10) {
-        func_0002DC98((s32) &obj->lock34);
+        func_0002DC98(&obj->lock34);
         *out = 0;
         obj->w24->vC();
         return -1;
     }
     *out = &obj->w18[obj->w1C];
-    func_0002DC98((s32) &obj->lock34);
+    func_0002DC98(&obj->lock34);
     return 0;
 }
 #endif
@@ -465,7 +470,7 @@ struct Self4F410 {
     volatile s32 tail;
     Sem4F410 *sem;
     u8 pad28[0x34 - 0x28];
-    volatile s32 lock;
+    Class_0005E098 lock;
 };
 #endif
 
@@ -490,7 +495,7 @@ extern "C" s32 func_0004F410(struct Self4F410 *obj, struct Elem4F410 *elem) {
     }
     func_0002DC5C(&obj->lock);
     if (idx != obj->head) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x44;
     }
     if (obj->count == idx + 1) {
@@ -513,7 +518,7 @@ extern "C" s32 func_0004F410(struct Self4F410 *obj, struct Elem4F410 *elem) {
     if (obj->head < 0 && obj->cb != 0) {
         obj->cb->v8(3, obj, 0);
     }
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     obj->sem->Signal();
     return 0;
 }
@@ -529,24 +534,24 @@ extern "C" s32 func_0004EF84(Class_000609C0_3 *obj, s32 out_i) {
         *out = 0;
         return -1;
     }
-    func_0002DC5C((volatile s32 *) &obj->unk40);
+    func_0002DC5C((Class_0005E098 *) &obj->unk40);
     if (obj->f24 < 0) {
-        func_0002DC98((s32) &obj->unk40);
+        func_0002DC98((Class_0005E098 *) &obj->unk40);
         *out = 0;
         return 0x42;
     }
     if (obj->f2C + obj->f28 >= 16) {
-        func_0002DC98((s32) &obj->unk40);
+        func_0002DC98((Class_0005E098 *) &obj->unk40);
         *out = 0;
         return 0x42;
     }
     if (obj->f24 >= obj->f10) {
-        func_0002DC98((s32) &obj->unk40);
+        func_0002DC98((Class_0005E098 *) &obj->unk40);
         *out = 0;
         return -1;
     }
     *out = &obj->f18[obj->f24];
-    func_0002DC98((s32) &obj->unk40);
+    func_0002DC98((Class_0005E098 *) &obj->unk40);
     return 0;
 }
 
@@ -564,7 +569,7 @@ struct Self4F050_150 {
     s32 ch;      /* 0x34 */
     Listener4F050 *listener; /* 0x38 */
     s32 lastTime; /* 0x3C */
-    s32 lock;    /* 0x40 */
+    Class_0005E098 lock;    /* 0x40 */
 };
 
 extern "C" s32 func_0004F050(Self4F050_150 *obj, struct Buf4F050 *buf) {
@@ -588,9 +593,9 @@ extern "C" s32 func_0004F050(Self4F050_150 *obj, struct Buf4F050 *buf) {
     if (idx >= obj->count) {
         return 0xF1;
     }
-    func_0002DC5C((volatile s32 *) &obj->lock);
+    func_0002DC5C(&obj->lock);
     if (idx != obj->tail) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x44;
     }
     s32 lead = 0;
@@ -617,7 +622,7 @@ extern "C" s32 func_0004F050(Self4F050_150 *obj, struct Buf4F050 *buf) {
             }
         }
     }
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     s32 rate = buf->rate;
     s32 samples = buf->samples;
     s32 data = buf->data;
@@ -662,7 +667,7 @@ struct S_4F27C_150 {
     u8 pad24[0xC];
     Cb_4F27C *w30;
     u8 pad34[0xC];
-    volatile s32 lock40;
+    Class_0005E098 lock40;
 };
 s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
@@ -674,18 +679,18 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     }
     func_0002DC5C(&obj->lock40);
     if (obj->w20 < 0) {
-        func_0002DC98((s32) &obj->lock40);
+        func_0002DC98(&obj->lock40);
         *out = 0;
         return 0x43;
     }
     if (obj->w20 >= obj->w10) {
-        func_0002DC98((s32) &obj->lock40);
+        func_0002DC98(&obj->lock40);
         *out = 0;
         obj->w30->vC();
         return -1;
     }
     *out = &obj->w18[obj->w20];
-    func_0002DC98((s32) &obj->lock40);
+    func_0002DC98(&obj->lock40);
     return 0;
 }
 
@@ -714,7 +719,7 @@ struct Ring53400 {
     volatile s32 pending;
     Sema53400 *sema;
     u8 pad34[0xC];
-    volatile s32 lock;
+    Class_0005E098 lock;
 };
 extern "C" s32 func_00053400(Ring53400 *ring, s32 id) {
     s32 ret;
@@ -724,7 +729,7 @@ extern "C" s32 func_00053400(Ring53400 *ring, s32 id) {
         if (ring->index >= 0) {
             if (ring->entries[ring->index].id == id) {
                 volatile s32 index = ring->index;
-                func_0002DC98((s32) &ring->lock);
+                func_0002DC98(&ring->lock);
                 if (ring->Play(&ring->entries[index]) != 0) {
                     return 0x8300;
                 }
@@ -732,14 +737,14 @@ extern "C" s32 func_00053400(Ring53400 *ring, s32 id) {
             }
             for (s32 i = 0; i < ring->spin; i++) {
             }
-            func_0002DC98((s32) &ring->lock);
+            func_0002DC98(&ring->lock);
             return 0x8300;
         }
-        func_0002DC98((s32) &ring->lock);
+        func_0002DC98(&ring->lock);
         return 0;
     }
     ring->pending--;
-    func_0002DC98((s32) &ring->lock);
+    func_0002DC98(&ring->lock);
     ring->sema->Wait();
     return 0;
 }
@@ -758,7 +763,7 @@ struct Self4F410_150 {
     volatile s32 queuedSilence;
     Sem4F410 *sem;
     u8 pad34[0x40 - 0x34];
-    volatile s32 lock;
+    Class_0005E098 lock;
 };
 
 extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
@@ -781,7 +786,7 @@ extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
     }
     func_0002DC5C(&obj->lock);
     if (idx != obj->head) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x44;
     }
     if (obj->count == idx + 1) {
@@ -805,7 +810,7 @@ extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
     if (obj->head < 0 && obj->cb != 0) {
         obj->cb->v8(3, obj, 0);
     }
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     obj->sem->Signal();
     return 0;
 }
@@ -822,7 +827,7 @@ struct S_4F27C_150 {
     u8 pad24[0xC];
     Cb_4F27C *w30;
     u8 pad34[0xC];
-    volatile s32 lock40;
+    Class_0005E098 lock40;
 };
 s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
@@ -834,18 +839,18 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     }
     func_0002DC5C(&obj->lock40);
     if (obj->w20 < 0) {
-        func_0002DC98((s32) &obj->lock40);
+        func_0002DC98(&obj->lock40);
         *out = 0;
         return 0x43;
     }
     if (obj->w20 >= obj->w10) {
-        func_0002DC98((s32) &obj->lock40);
+        func_0002DC98(&obj->lock40);
         *out = 0;
         obj->w30->vC();
         return -1;
     }
     *out = &obj->w18[obj->w20];
-    func_0002DC98((s32) &obj->lock40);
+    func_0002DC98(&obj->lock40);
     return 0;
 }
 
@@ -874,7 +879,7 @@ struct Ring53400 {
     volatile s32 pending;
     Sema53400 *sema;
     u8 pad34[0xC];
-    volatile s32 lock;
+    Class_0005E098 lock;
 };
 extern "C" s32 func_00052D78(Ring53400 *ring, s32 id) {
     s32 ret;
@@ -884,7 +889,7 @@ extern "C" s32 func_00052D78(Ring53400 *ring, s32 id) {
         if (ring->index >= 0) {
             if (ring->entries[ring->index].id == id) {
                 volatile s32 index = ring->index;
-                func_0002DC98((s32) &ring->lock);
+                func_0002DC98(&ring->lock);
                 if (ring->Play(&ring->entries[index]) != 0) {
                     return 0x8300;
                 }
@@ -892,14 +897,14 @@ extern "C" s32 func_00052D78(Ring53400 *ring, s32 id) {
             }
             for (s32 i = 0; i < ring->spin; i++) {
             }
-            func_0002DC98((s32) &ring->lock);
+            func_0002DC98(&ring->lock);
             return 0x8300;
         }
-        func_0002DC98((s32) &ring->lock);
+        func_0002DC98(&ring->lock);
         return 0;
     }
     ring->pending--;
-    func_0002DC98((s32) &ring->lock);
+    func_0002DC98(&ring->lock);
     ring->sema->Wait();
     return 0;
 }
@@ -918,7 +923,7 @@ struct Self4F410_150 {
     volatile s32 queuedSilence;
     Sem4F410 *sem;
     u8 pad34[0x40 - 0x34];
-    volatile s32 lock;
+    Class_0005E098 lock;
 };
 
 extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
@@ -941,7 +946,7 @@ extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
     }
     func_0002DC5C(&obj->lock);
     if (idx != obj->head) {
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return 0x44;
     }
     if (obj->count == idx + 1) {
@@ -965,7 +970,7 @@ extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
     if (obj->head < 0 && obj->cb != 0) {
         obj->cb->v8(3, obj, 0);
     }
-    func_0002DC98((s32) &obj->lock);
+    func_0002DC98(&obj->lock);
     obj->sem->Signal();
     return 0;
 }

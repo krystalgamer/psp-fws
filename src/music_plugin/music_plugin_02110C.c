@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-gcse -fno-cse-follow-jumps */
+/* cflags: -O2 -fno-gcse */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -30,8 +30,8 @@ extern "C" s32 func_0002110C(s32 a0, s32 a1) {
                             if (__builtin_expect(((s32 (*)(s32, s32))func_00020150)(D_000617D0, 0) == 0, 0)) {
                                 s32 flag;
                                 if (func_00020564(&flag, D_000617F4, 0xC, 0x11, -1) == 0) {
-                                    if (__builtin_expect((flag & 4) != 0, 1)) {
-                                        ret = 0;
+                                    ret = 0;
+                                    if ((flag & 4) != 0) {
                                         goto done;
                                     }
                                     ret = 0x9624;

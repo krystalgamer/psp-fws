@@ -6,17 +6,17 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-void func_00051C04(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk24 = arg1;
+void func_00051C04(Class_00060CE8_2 *arg0, s32 arg1) {
+    arg0->f24 = arg1;
 }
 
-s32 func_00051C0C(MusicMainObj *arg0) {
+s32 func_00051C0C(Class_00060CE8_2 *arg0) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (func_0002DC50((MusicMainObj *)(((u8 *)arg0) + 0x2C)) != 0) {
-        if (arg0->unk0C != 0) {
-            if (arg0->unk10 != 0) {
+    if (func_0002DC50(&arg0->unk2C) != 0) {
+        if (arg0->f0C != 0) {
+            if (arg0->f10 != 0) {
                 var_v1 = 1;
             }
         }
@@ -48,7 +48,7 @@ struct AudioBufQueue {
     AudioBufVObj *f20;
     AudioBufCb *f24;
     s32 f28;
-    volatile s32 lock2C;
+    Class_0005E098 lock2C;
     void Method_51C58();
     s32 Method_51CCC(void **out);
     s32 Method_51DC4(AudioBufElem *ptr);
@@ -61,7 +61,7 @@ void AudioBufQueue::Method_51C58() {
     *(volatile s32 *) &this->f28 = -1;
     this->f18 = 0;
     this->f14 = -1;
-    func_0002DC98((s32) &this->lock2C);
+    func_0002DC98(&this->lock2C);
 }
 
 u32 func_00051CA4(MusicMainObj *arg0) {
@@ -87,17 +87,17 @@ s32 AudioBufQueue::Method_51CCC(void **out) {
     }
     func_0002DC5C(&this->lock2C);
     if (this->f18 < 0) {
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         *out = 0;
         this->f20->v3();
         return 0x42;
     }
     if (this->f18 < this->f08) {
         *out = this->f10 + this->f18 * 0x28;
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         return 0;
     }
-    func_0002DC98((s32) &this->lock2C);
+    func_0002DC98(&this->lock2C);
     goto fail;
 }
 
@@ -124,7 +124,7 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     }
     func_0002DC5C(&this->lock2C);
     if (idx != this->f18) {
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         return 0x44;
     }
     if (this->f08 == idx + 1) {
@@ -144,7 +144,7 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
             this->f14 = idx;
         }
     }
-    func_0002DC98((s32) &this->lock2C);
+    func_0002DC98(&this->lock2C);
     this->f20->v2();
     if (this->f24 != 0) {
         if (this->f28 < 0) {
@@ -172,16 +172,16 @@ s32 AudioBufQueue::Method_51FE4(void **out) {
     }
     func_0002DC5C(&this->lock2C);
     if (this->f14 < 0) {
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         *out = 0;
         return 0x43;
     }
     if (this->f14 < this->f08) {
         *out = this->f10 + this->f14 * 0x28;
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         return 0;
     }
-    func_0002DC98((s32) &this->lock2C);
+    func_0002DC98(&this->lock2C);
     *out = 0;
     this->f1C->v3();
     return -1;
@@ -207,7 +207,7 @@ s32 AudioBufQueue::Method_520D8(AudioBufElem *ptr) {
     }
     func_0002DC5C(&this->lock2C);
     if (idx != this->f14) {
-        func_0002DC98((s32) &this->lock2C);
+        func_0002DC98(&this->lock2C);
         return 0x44;
     }
     if (this->f08 == idx + 1) {
@@ -227,7 +227,7 @@ s32 AudioBufQueue::Method_520D8(AudioBufElem *ptr) {
             this->f18 = idx;
         }
     }
-    func_0002DC98((s32) &this->lock2C);
+    func_0002DC98(&this->lock2C);
     this->f1C->v2();
     return 0;
 }
