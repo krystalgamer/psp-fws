@@ -8,71 +8,59 @@
 #include "reboot_decls.h"
 
 s32 func_00001CB4(void) {
-    return D_00016DEC;
+    return g_debugEcho;
 }
 
-s32 func_00001CC0(s32 arg0) {
-    D_00016DEC = arg0;
-    return arg0;
+s32 func_00001CC0(s32 echo) {
+    g_debugEcho = echo;
+    return echo;
 }
 
-s32 func_00001CD0(u32 arg0, s32 arg1) {
-    D_00017140 = arg0;
-    D_00017144 = arg1;
+s32 func_00001CD0(u32 dipsw, s32 cpTime) {
+    g_dipsw = dipsw;
+    g_dipswCpTime = cpTime;
     return 0;
 }
 
-#if FW_VERSION == 100
 s32 func_00001CE8(u32 bit) {
     if (bit < 32) {
-        return (D_00017140 >> bit) & 1;
+        return (g_dipsw >> bit) & 1;
     }
     return 0x80020001;
 }
-#else
-s32 func_00001CE8(u32 arg0) {
-    s32 var_a0;
-
-    var_a0 = 0x80020001;
-    if (arg0 < 0x20U) {
-        var_a0 = ((u32) D_00017140 >> arg0) & 1;
-    }
-    return var_a0;
-}
-#endif
 
 s32 func_00001D14(void) {
-    return D_00017140;
+    return g_dipsw;
 }
 
 #if FW_VERSION == 100
 s32 func_00001D20(u32 bit) {
     if (bit < 32) {
-        return D_00017140 |= 1 << bit;
+        return g_dipsw |= 1 << bit;
     }
     return 0x80020001;
 }
 #else
-void func_00001D20(s32 arg0) {
-    func_00001D80(arg0, 1);
+void func_00001D20(s32 bit) {
+    func_00001D80(bit, 1);
 }
 
-void func_00001D3C(s32 arg0) {
-    func_00001D80(arg0, 0);
+void func_00001D3C(s32 bit) {
+    func_00001D80(bit, 0);
 }
 #endif
 
 s32 func_00001D58(void) {
-    return D_00017144;
+    return g_dipswCpTime;
 }
 
-s32 func_00001D64(s32 arg0) {
-    D_00017148 = arg0;
+s32 func_00001D64(s32 ops) {
+    g_sm1Ops = ops;
     return 0;
 }
 
 s32 func_00001D74(void) {
-    return D_00017148;
+    return g_sm1Ops;
 }
 
 #if FW_VERSION >= 150
@@ -88,14 +76,14 @@ s32 func_00001D80(u32 bit, s32 *set) {
         return 0x80020001;
     }
     if (set != NULL) {
-        D_00017140 |= 1 << bit;
+        g_dipsw |= 1 << bit;
     } else {
-        D_00017140 &= ~(1 << bit);
+        g_dipsw &= ~(1 << bit);
     }
     if (k1IsUserMode()) {
-        ret = D_00017140 & 0xF0FF04FF;
+        ret = g_dipsw & 0xF0FF04FF;
     } else {
-        ret = D_00017140;
+        ret = g_dipsw;
     }
     setK1(oldK1);
     return ret;
@@ -421,23 +409,11 @@ void *func_0000298C(void *dst, const void *src, s32 n) {
     return dst;
 }
 
-void func_00002A00(u8 *arg0, u8 *arg1) {
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_v0;
-
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_v0 = *var_a1;
-    if (var_v0 != 0) {
-        do {
-            *var_a0 = var_v0;
-            var_a1 += 1;
-            var_v0 = *var_a1;
-            var_a0 += 1;
-        } while (var_v0 != 0);
+void func_00002A00(char *dst, const char *src) {
+    while (*src != '\0') {
+        *dst++ = *src++;
     }
-    *var_a0 = 0;
+    *dst = '\0';
 }
 #endif
 
@@ -451,24 +427,11 @@ void func_00002A28(void *dst, u32 size) {
     }
 }
 
-void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2) {
-    u32 var_a4;
-    u8 *var_a0;
-    u8 *var_a1;
-    u8 var_a3;
+void func_00002A4C(char *dst, const char *src, u32 max) {
+    u32 i;
 
-    var_a0 = arg0;
-    var_a1 = arg1;
-    var_a3 = *var_a1;
-    var_a4 = 0;
-    if ((var_a3 != 0) & (arg2 != 0)) {
-        do {
-            *var_a0 = var_a3;
-            var_a1 += 1;
-            var_a4 += 1;
-            var_a3 = *var_a1;
-            var_a0 += 1;
-        } while ((var_a3 != 0) & (var_a4 < arg2));
+    for (i = 0; (*src != '\0') & (i < max); i++) {
+        *dst++ = *src++;
     }
 }
 

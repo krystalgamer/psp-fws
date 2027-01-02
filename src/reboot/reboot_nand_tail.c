@@ -39,12 +39,12 @@ static inline void write_u32_unaligned(void *p, u32 val) {
 }
 
 #if FW_VERSION == 100
-s32 func_00003AC8(s32 arg0) {
-    D_00014EE4 = arg0;
+s32 func_00003AC8(SceRebootDecrypt handler) {
+    g_rebootDecrypt = handler;
     return 0;
 }
 
-s32 func_00004B70(u32 *hdr, s32 arg1) {
+s32 func_00004B70(u32 *hdr, s32 size) {
     s32 ret = 0;
     s32 res;
 
@@ -53,10 +53,10 @@ s32 func_00004B70(u32 *hdr, s32 arg1) {
             Kprintf("Cannot handle plain psp configuration file.\n");
         res = -1;
         ret = res;
-    } else if (D_00014EE4 == NULL) {
+    } else if (g_rebootDecrypt == NULL) {
         res = 0x8002013A;
     } else {
-        ((s32 (*)(u32 *, s32, s32 *))D_00014EE4)(hdr, arg1, &ret);
+        g_rebootDecrypt(hdr, size, &ret);
         res = ret;
     }
     return res;
@@ -70,17 +70,15 @@ void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
     execInfo->isDecrypted = 0;
 }
 
-s32 func_00003B68(s32 arg0, SceLoadCoreExecFileInfo *arg1) {
-    s32 temp_v0;
-    s32 var_v0;
+s32 func_00003B68(void *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret = 0x8002013A;
 
-    var_v0 = 0x8002013A;
-    if (D_00014EE4 != NULL) {
-        temp_v0 = D_00014EE4(arg0, arg1->execSize);
-        func_00003B50(arg1, temp_v0);
-        var_v0 = temp_v0;
+    if (g_rebootDecrypt != NULL) {
+        s32 res = ((s32 (*)(void *, u32))g_rebootDecrypt)(buf, execInfo->execSize);
+        func_00003B50(execInfo, res);
+        ret = res;
     }
-    return var_v0;
+    return ret;
 }
 
 static __inline__ void rbCalcCodeSize(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
@@ -123,9 +121,9 @@ s32 func_00003BC4_v100(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
             if (ret < 0)
                 return ret;
             if (ret == 0x8002013A) {
-                if (D_00014EE4 == NULL)
+                if (g_rebootDecrypt == NULL)
                     return 0;
-                ret = ((s32 (*)(RbPspHeader *, u32, u32 *))D_00014EE4)(hdr, execInfo->execSize, &newSize);
+                ret = g_rebootDecrypt(hdr, execInfo->execSize, &newSize);
                 func_00003B50(execInfo, ret);
                 return ret;
             }
@@ -787,7 +785,7 @@ void func_00005290(u32 *p, s32 n) {
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 151
-s32 func_00004B70(u32 *hdr, s32 arg1) {
+s32 func_00004B70(u32 *hdr, s32 size) {
     s32 ret = 0;
     s32 res;
 
@@ -796,10 +794,10 @@ s32 func_00004B70(u32 *hdr, s32 arg1) {
             Kprintf("Cannot handle plain psp configuration file.\n");
         res = -1;
         ret = res;
-    } else if (D_00017334 == NULL) {
+    } else if (g_rebootDecrypt == NULL) {
         res = 0x8002013A;
     } else {
-        ((s32 (*)(u32 *, s32, s32 *))D_00017334)(hdr, arg1, &ret);
+        g_rebootDecrypt(hdr, size, &ret);
         res = ret;
     }
     return res;
@@ -1411,8 +1409,8 @@ s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel,
 #endif
 
 #if FW_VERSION >= 150
-s32 func_00003AC8(s32 arg0) {
-    D_00017334 = arg0;
+s32 func_00003AC8(SceRebootDecrypt handler) {
+    g_rebootDecrypt = handler;
     return 0;
 }
 #endif
@@ -1546,8 +1544,8 @@ static inline void setDecrypted(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
 static inline s32 decryptFile(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo, u32 *newSize) {
     s32 ret;
 
-    if (D_00017334 != NULL) {
-        ret = ((s32 (*)(RbPspHeader *, u32, u32 *))D_00017334)(hdr, execInfo->execSize, newSize);
+    if (g_rebootDecrypt != NULL) {
+        ret = g_rebootDecrypt(hdr, execInfo->execSize, newSize);
         setDecrypted(execInfo, ret);
     } else {
         ret = 0x8002013A;
@@ -1590,9 +1588,9 @@ s32 func_00006298(RbPspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
         if (ret < 0)
             return ret;
         if (ret == 0x8002013A) {
-            if (D_00017334 == NULL)
+            if (g_rebootDecrypt == NULL)
                 return 0;
-            ret = ((s32 (*)(RbPspHeader *, u32, u32 *))D_00017334)(hdr, execInfo->execSize, buf);
+            ret = g_rebootDecrypt(hdr, execInfo->execSize, buf);
             setDecrypted(execInfo, ret);
         } else if (ret == 0) {
             return 0;

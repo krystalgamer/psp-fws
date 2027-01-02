@@ -11,8 +11,8 @@ INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002C58);
 
 INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002C80);
 
-s32 func_00002CB8(s32 arg0) {
-    return arg0 == 0;
+s32 func_00002CB8(s32 value) {
+    return value == 0;
 }
 
 INCLUDE_ASM("nonmatchings/reboot_002A4C", func_00002CC0);
