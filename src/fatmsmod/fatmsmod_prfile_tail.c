@@ -630,7 +630,7 @@ s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     D_00027DD8 = rec;
     if (__builtin_expect(path != NULL, 1)) {
         rec->drive = '\0';
-        if (__builtin_expect(func_00004E68(path) >= 0x104, 0)) {
+        if (func_00004E68(path) >= 0x104) {
             D_00019E08 = 0x16;
             return -1;
         }
@@ -738,7 +738,7 @@ s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
                         break;
                     }
                     cnt++;
-                    if (__builtin_expect(func_000086E8(cl, &cl) == -1, 0)) {
+                    if (func_000086E8(cl, &cl) == -1) {
                         s32 err = D_00019E04;
                         if (err == 0) {
                             D_00019E04 = 0x1C;

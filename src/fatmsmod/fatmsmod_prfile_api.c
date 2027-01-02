@@ -12,132 +12,8 @@
 #if FW_VERSION < 150
 /* counts the used and free slots of the root directory: FAT32 gives the number of deleted and never-used entries plus the
    room the free clusters can still add, FAT16 only the free entries of the fixed root directory */
-
-s32 func_0000C3C0(u32 *count) {
-    u32 done;
-    u32 clus;
-    u32 secPerClus, bytesPerSec;
-    u32 sectors, entPerSec, n;
-    u32 freeEnts, found, ents;
-    u32 sector, off, step;
-    u16 cnt, i, idx;
-    s32 ret;
-    s8 *p;
-
-    func_0000A128();
-    if (!(D_00027CC8[(s8)D_000193F8 - 'A']->vol->flags & 1)) {
-        D_00019E08 = 0xD;
-        ret = -1; /* a plain "return -1" predicts the branch differently */
-        return ret;
-    }
-    D_00027800 = &D_00027934;
-    found = 0;
-    secPerClus = D_0002790C.sectorsPerCluster;
-    D_00027DD4 = D_00027934.unk58;
-    bytesPerSec = D_0002790C.bytesPerSector;
-    if (D_000276E4->flags & 0x1000) {
-        D_00019E0C = D_000193F8;
-        if (D_00019E14[(s8)D_000193F8 - 'A'] >= 0) {
-            if (func_0000D67C() == -1) {
-                return -1;
-            }
-        }
-        n = D_00019E14[(s8)D_000193F8 - 'A'] & 0x7FFFFFFF;
-        if ((n >> 12) < secPerClus) {
-            sectors = n * secPerClus;
-            entPerSec = bytesPerSec >> 5;
-            if ((sectors >> 12) < entPerSec) {
-                freeEnts = sectors * entPerSec;
-                goto count_root;
-            }
-        }
-        *count = 0x1000;
-        return 0;
-
-    count_root:
-        sector = clus = D_0002790C.rootCluster;
-        sector = func_00007BB0(sector);
-        if (sector == 0) {
-            D_00019E08 = 0x1C;
-            return -1;
-        }
-        func_0000BAF8(sector);
-        while (1) {
-            for (off = 0; off < secPerClus; off += step, sector += step) {
-                if (func_00007C30(0, 0, 0, NULL, sector, &done) == -1) {
-                    func_0000793C(&D_0001BCE8, 0, 0x214);
-                    D_00019E08 = D_00019E04;
-                    return -1;
-                }
-                func_0000BC38(D_0002790C.rootCluster, "\\");
-                step = func_00007BD4(sector);
-                p = (s8 *)D_00027DD4;
-                cnt = (bytesPerSec * step) >> 5;
-                for (i = 0; i < cnt; i++, p += 0x20) {
-                    if (*p == (s8)0xE5) {
-                        freeEnts++;
-                        if (freeEnts >= 0x1000) {
-                            *count = 0x1000;
-                            return 0;
-                        }
-                    } else if (*p == 0) {
-                        freeEnts += cnt - i;
-                        if (freeEnts >= 0x1000) {
-                            *count = 0x1000;
-                            return 0;
-                        }
-                        break;
-                    }
-                }
-            }
-            if (func_00008EFC(clus, 1, &clus) == -1) {
-                if (D_00019E04 == 0) {
-                    D_00019E04 = 0x1C;
-                }
-                D_00019E08 = D_00019E04;
-                return -1;
-            }
-            if (clus == 0x0FFFFFFF) {
-                break;
-            }
-            sector = func_00007BB0(clus);
-        }
-        *count = freeEnts;
-        return 0;
-    }
-
-    sector = D_0001BCC4.rootStart;
-    idx = 0;
-    func_0000BAF8(sector);
-    ents = D_0002790C.rootEntries;
-    for (off = 0; off < (ents << 5) / bytesPerSec; off += step, sector += step) {
-        if (func_00007C30(0, 0, 0, NULL, sector, &done) == -1) {
-            func_0000793C(&D_0001BCE8, 0, 0x214);
-            D_00019E08 = D_00019E04;
-            return -1;
-        }
-        func_0000BC38(0, "\\");
-        step = func_00007BD4(sector);
-        p = (s8 *)D_00027DD4;
-        cnt = (bytesPerSec * step) >> 5;
-        for (i = 0; i < cnt; i++, p += 0x20) {
-            if (*p == (s8)0xE5) {
-                found++;
-            } else if (*p == 0) {
-                found = ents - idx;
-                *count = found;
-                return 0;
-            } else {
-                idx++;
-            }
-        }
-    }
-    *count = found;
-    return 0;
-}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
 #if FW_VERSION < 201
 s32 func_0000C3C0(u32 *count) {
     u32 done;
@@ -261,9 +137,10 @@ s32 func_0000C3C0(u32 *count) {
     *count = found;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000C3C0);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000C3C0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -490,9 +367,7 @@ s32 func_0000CC88(void) {
 
 #if FW_VERSION < 150
 /* Formats a drive: the driver formats the medium, then the FATs, the root directory and FSInfo are written. */
-#endif
 
-#if FW_VERSION < 150
 s32 func_0000CC94(s8 drive, s32 arg) {
     s8 no;
     s32 freeCl;
@@ -833,13 +708,7 @@ s32 func_0000CC94(s8 drive, s32 arg) {
         }
         D_00019E18[d] = v | 0x80000000;
     }
-#if FW_VERSION == 100
-    D_00027CC4[d] = 2;
-#elif FW_VERSION == 102
-    D_00027DC4[d] = 2;
-#else
     D_00029D08[d] = 2;
-#endif
     if (D_0002790C.unk1E & 1) {
         D_000276E4->cwdSector = 0;
     } else if (!(D_000276E4->flags & 0x1000)) {
@@ -904,9 +773,7 @@ s32 func_0000CC94(s8 drive, s32 arg) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000CC94);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00017164);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00017A14);
@@ -1004,31 +871,42 @@ s32 func_0000D558(s8 drive, PfDiskInfo *info) {
 }
 #endif
 
-#if FW_VERSION < 200
-#if FW_VERSION == 100
+#if FW_VERSION < 102
 #define PF_CL_HINT D_00027CC4
 #define PF_SCAN_ACTIVE D_00019E24
-#elif FW_VERSION == 102
+#endif
+
+#if FW_VERSION == 102
 extern s8 D_00019F24;
 #define PF_CL_HINT D_00027DC4
 #define PF_SCAN_ACTIVE D_00019F24
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern s8 D_00019FA4;
 #define PF_CL_HINT D_00027E44
 #define PF_SCAN_ACTIVE D_00019FA4
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern s8 D_0001BC68;
 #define PF_CL_HINT D_00029D08
 #define PF_SCAN_ACTIVE D_0001BC68
-#elif FW_VERSION == 151
+#endif
+
+#if FW_VERSION == 151
 extern s8 D_0001BAA8;
 #define PF_CL_HINT D_00029D08
 #define PF_SCAN_ACTIVE D_0001BAA8
-#else
+#endif
+
+#if FW_VERSION == 152
 extern s8 D_0001BAE8;
 #define PF_CL_HINT D_00029D08
 #define PF_SCAN_ACTIVE D_0001BAE8
 #endif
+
+#if FW_VERSION < 201
 s32 func_0000D67C(void) {
     u32 clus;
     u32 startClus;
@@ -1090,7 +968,7 @@ s32 func_0000D67C(void) {
 #undef PF_SCAN_ACTIVE
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000D67C);
 #endif
 
@@ -1121,7 +999,6 @@ s32 func_0001815C(s8 drive, PfVolLabel *label) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 200
 #if FW_VERSION == 102
 extern s8 D_00027C94;
 extern s32 D_00027A20;
@@ -1132,7 +1009,9 @@ extern s32 D_00027A8C;
 #define PF_E318_BUF D_0001D7E4
 #define PF_E318_CNT D_00027A8C
 #define PF_CL_HINT D_00027DC4
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern s8 D_00027D14;
 extern s32 D_00027A20;
 extern u8 D_0001D864[];
@@ -1143,7 +1022,9 @@ extern u32 D_00027E44[1];
 #define PF_E318_BUF D_0001D864
 #define PF_E318_CNT D_00027B0C
 #define PF_CL_HINT D_00027E44
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern s8 D_00029BD8;
 extern s32 D_00029964;
 extern u8 D_0001F528[];
@@ -1153,7 +1034,9 @@ extern s32 D_000299D0;
 #define PF_E318_BUF D_0001F528
 #define PF_E318_CNT D_000299D0
 #define PF_CL_HINT D_00029D08
-#elif FW_VERSION == 151
+#endif
+
+#if FW_VERSION == 151
 extern s8 D_00029A18;
 extern s32 D_000297A4;
 extern u8 D_0001F528[];
@@ -1163,7 +1046,9 @@ extern s32 D_000299D0;
 #define PF_E318_BUF D_0001F528
 #define PF_E318_CNT D_000299D0
 #define PF_CL_HINT D_00029D08
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 extern s8 D_00029A58;
 extern s32 D_000297A4;
 extern u8 D_0001F3A8[];
@@ -1175,6 +1060,7 @@ extern s32 D_00029850;
 #define PF_CL_HINT D_00029D08
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000D950(FatDirEnt **outDe, u32 *outSector) {
     static const char kSlash[] = "\\";
     u32 buf;
@@ -1254,12 +1140,13 @@ s32 func_0000D950(FatDirEnt **outDe, u32 *outSector) {
     *outSector = foundSector;
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000D950);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-
 s32 func_00018570(s8 drive) {
     u8 buf[16];
 
@@ -1275,8 +1162,9 @@ s32 func_00018570(s8 drive) {
     }
     return 0;
 }
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000DCF4(const char *path) {
     s8 kind;
     char pathBuf[0x104];
@@ -1464,12 +1352,11 @@ err_unlock:
     func_0000B650();
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000DCF4);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000DCF4);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00019430);
 #endif
 
@@ -1574,19 +1461,20 @@ s32 func_0000E318(PfDrive **drives) {
     func_0000793C(&D_0001BCE8, 0, 0x214);
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000E318);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 271
-
 s32 func_0000E5E8(void) {
     D_00019E28.word = 0;
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000E5F8(const char *path) {
     char pathBuf[0x110];
     u32 cluster;
@@ -1749,178 +1637,11 @@ s32 func_0000E5F8(const char *path) {
     func_0000B650();
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION < 201
-s32 func_0000E5F8(const char *path) {
-    char pathBuf[0x110];
-    u32 cluster;
-    s32 len;
-    s32 clusIdx;
-    u32 sector;
-    s32 secIdx;
-    u32 readSectors;
-    s32 numEntries;
-    s32 entryIdx;
-    u8 *ent;
-    s32 ret;
-
-    if (path == NULL || (u32)func_00004E68(path) >= 0x104) {
-        D_00019E08 = 0x16;
-        return -1;
-    }
-    func_000079CC(pathBuf, path);
-    if (func_0000B71C(D_00027804, pathBuf) == -1) {
-        D_00019E08 = 2;
-        return -1;
-    }
-    len = func_00004E68(pathBuf);
-    if (pathBuf[1] == ':') {
-        if (pathBuf[2] == '\\') {
-            if (__builtin_expect(len + 1 >= 0x104, 1)) {
-                D_00019E08 = 0x16;
-                return -1;
-            }
-        } else if (pathBuf[2] == '/') {
-            if (__builtin_expect(len + 1 >= 0x104, 1)) {
-                D_00019E08 = 0x16;
-                return -1;
-            }
-        }
-    }
-    if (pathBuf[1] == ':' && pathBuf[2] != '\\' && pathBuf[2] != '/') {
-        if (__builtin_expect(len + 2 >= 0x104, 1)) {
-            D_00019E08 = 0x16;
-            return -1;
-        }
-    }
-    if (pathBuf[0] == '\\') {
-        if (len + 3 >= 0x104) {
-            D_00019E08 = 0x16;
-            return -1;
-        }
-    } else if (pathBuf[0] == '/') {
-        if (len + 3 >= 0x104) {
-            D_00019E08 = 0x16;
-            return -1;
-        }
-    }
-    if (func_0000B440(pathBuf, 3) == -1) {
-        func_0000B650();
-        return -1;
-    }
-    if (func_0000B1D8(&D_00027934, 1) == -1) {
-        func_0000B650();
-        return -1;
-    }
-    if ((s8)D_000193FC == (s8)D_000193F8 && (u32)D_00027908 == (u32)D_00027934.unk2C) {
-        D_00019E08 = 0xD;
-        func_0000B650();
-        return -1;
-    }
-    if ((D_00027934.de.attr & 0x19) != 0x10) {
-        D_00019E08 = 0xD;
-        func_0000B650();
-        return -1;
-    }
-    func_0000793C(&D_0001BCE8, 0, 0x214);
-    cluster = D_00027934.unk2C;
-    clusIdx = 0;
-    do {
-        sector = func_00007BB0(cluster);
-        secIdx = 0;
-        readSectors = D_0001BCC4.rootSectors;
-        while (secIdx < (s16)D_0002790C.sectorsPerCluster) {
-            u32 avail = func_00007BD4(sector);
-            if (avail < readSectors) {
-                readSectors = avail;
-            }
-            if (func_0000A698((void *)D_00027DD4, sector, readSectors) == -1) {
-                D_00027800->sector = 0;
-                D_00019E08 = D_00019E04;
-                func_0000B650();
-                return -1;
-            }
-            D_00027934.sector = sector;
-            numEntries = (D_0002790C.bytesPerSector >> 5) * readSectors;
-            ent = (u8 *)D_00027DD4;
-            if (secIdx == 0 && clusIdx == 0) {
-                ent += 0x40;
-                numEntries -= 2;
-            }
-            for (entryIdx = 0; entryIdx < numEntries; entryIdx++) {
-                if (ent[0] == 0xE5) {
-                    ent += 0x20;
-                    continue;
-                }
-                if (ent[0] == 0) {
-                    entryIdx = numEntries + 1;
-                }
-                if ((s8)ent[0xB] == 0xF) {
-                    ent += 0x20;
-                    continue;
-                }
-                secIdx = D_0002790C.sectorsPerCluster;
-                break;
-            }
-            if (entryIdx > numEntries) {
-                break;
-            }
-            secIdx += readSectors;
-            sector += readSectors;
-        }
-        if (entryIdx < numEntries) {
-            D_00019E08 = 0xD;
-            func_0000B650();
-            return -1;
-        }
-        if (entryIdx != numEntries) {
-            break;
-        }
-        if (func_00008EFC(cluster, 1, &cluster) == -1) {
-            if (D_00019E04 == 0) {
-                break;
-            }
-            D_00019E08 = D_00019E04;
-            func_0000B650();
-            return -1;
-        }
-        clusIdx++;
-    } while (cluster < D_0001BCC4.clusterCount);
-
-    D_00027934.de.name[0] = (char)0xE5;
-    if (func_00007814(&D_00027934) == -1) {
-        func_0000B650();
-        return -1;
-    }
-    if (func_0000A460(D_00027934.index, D_00027934.unk38, D_00027934.unk34, 0, 0) == -1) {
-        func_0000B650();
-        return -1;
-    }
-    if (func_00009DC0() == -1) {
-        D_00019E08 = D_00019E04;
-        func_0000B650();
-        return -1;
-    }
-    if (func_00009B3C(D_00027934.unk2C) == -1) {
-        D_00019E08 = D_00019E04;
-        func_0000B650();
-        return -1;
-    }
-    ret = func_00009BF0();
-    if (ret != 0) {
-        D_00019E08 = D_00019E04;
-    }
-    func_0000B650();
-    return ret;
-}
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000E5F8);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000E5F8);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001A1B8);
 #endif
 
@@ -1938,7 +1659,7 @@ void func_0001A630(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000EA3C(s8 drive) {
     static const char kSlash[] = "\\";
     static const char kEmpty[] = "";
@@ -1992,12 +1713,12 @@ s32 func_0000EA3C(s8 drive) {
     func_0000B5CC();
     return ret;
 }
+
+static const char kEc18Slash[];
+static const char kEc18Empty[];
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-static const char kEc18Slash[];
-static const char kEc18Empty[];
-
 s32 func_0000EC18(s8 drive, char *label) {
     FatDirEnt de;
     char name[12] = "           ";
@@ -2211,15 +1932,9 @@ s32 func_0000EC18(s8 drive, char *label) {
     func_0000B5CC();
     return ret;
 }
-
-static const char kEc18Slash[] = "\\";
-static const char kEc18Empty[4] = "";
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-static const char kEc18Slash[];
-static const char kEc18Empty[];
-
 s32 func_0000EC18(s8 drive, char *label) {
     FatDirEnt de;
     char name[12] = "           ";
@@ -2433,7 +2148,9 @@ s32 func_0000EC18(s8 drive, char *label) {
     func_0000B5CC();
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 200
 static const char kEc18Slash[] = "\\";
 static const char kEc18Empty[4] = "";
 #endif
@@ -2530,7 +2247,7 @@ s32 func_0000F2CC(const char *path, PfDate *cdate, PfTime *ctime, PfDate *mdate,
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F2CC);
 #endif
 
@@ -2624,7 +2341,7 @@ void func_0000F58C(u8 hi, u8 lo, u8 *out0, u8 *out1) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F58C);
 #endif
 
@@ -2703,11 +2420,9 @@ void func_0001A620(u8 lo, u8 hi, u8 *out1, u8 *out2) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001A620);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001A620);
+
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024BA0);
 
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024BA4);
@@ -2867,7 +2582,7 @@ void func_00010C6C(u8 lo, u8 hi, u8 *out0, u8 *out1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000F7D8(PfFile *fp) {
     s32 err;
 
@@ -2923,7 +2638,7 @@ s32 func_0000F7D8(PfFile *fp) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000F8A4(PfFile *fp) {
     s32 i;
 
@@ -2961,7 +2676,7 @@ s32 func_0000F8A4(PfFile *fp) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0000F8F8(PfFile *fp) {
     s32 i;
 
@@ -3155,13 +2870,7 @@ after_open:
     func_0000B650();
     return fp;
 }
-#endif
 
-#if FW_VERSION == 200
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000F95C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000FD04(PfFile *fp) {
     fp->flags = 0x80;
     fp->unk54++;
@@ -3225,9 +2934,7 @@ s32 func_0000FE34(PfDirCursor *cur) {
         return -1;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 curCl;
     u32 got;
@@ -3346,130 +3053,7 @@ u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
     func_0000B5CC();
     return total / size;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-u32 func_0000FF1C(u8 *buf, u32 size, u32 count, PfFile *fp) {
-    u32 curCl;
-    u32 got;
-    s8 mode;
-    u32 clIdx;
-    u32 rem;
-    u32 pos;
-    u32 fsize;
-    u16 bps;
-    u16 spc;
-    u32 secOff;
-    u32 byteOff;
-    u32 secInCl;
-    u32 total;
-    u8 *dst;
-    s32 ret;
-
-    if (size == 0 || count == 0) {
-        return 0;
-    }
-    ret = -1;
-    if (func_0000ABF8(fp) == ret) {
-        return 0;
-    }
-    ret = 0; /* not used after this: reproduces the original source */
-    if (!(fp->unk48 & 5)) {
-        fp->unk50 = 0xD;
-        D_00019E08 = 0xD;
-        func_0000B5CC();
-        return 0;
-    }
-    if (0xFFFFFFFFU / size < count) {
-        fp->unk50 = 0x16;
-        D_00019E08 = 0x16;
-        func_0000B5CC();
-        return 0;
-    }
-    rem = size * count;
-    pos = fp->pos;
-    fsize = fp->size;
-    dst = buf;
-    if (pos >= fsize) {
-        fp->unk50 = 0xD;
-        D_00019E08 = 0xD;
-        func_0000B5CC();
-        return 0;
-    }
-    if (fsize - pos < rem) {
-        rem = ((fsize - pos) / size) * size;
-        if (rem == 0) {
-            func_0000B5CC();
-            return 0;
-        }
-    }
-    bps = D_0002790C.bytesPerSector;
-    spc = D_0002790C.sectorsPerCluster;
-    secOff = pos / bps;
-    byteOff = pos % bps;
-    clIdx = secOff / spc;
-    if (((fp->unk24 != 0) ? func_00008EFC(fp->unk24, fp->unk28, &curCl)
-                          : func_00008EFC(fp->unk2C, clIdx, &curCl)) == -1) {
-        if (D_00019E04 == 0) {
-            D_00019E04 = 0x1C;
-        }
-        fp->unk50 = D_00019E04;
-        D_00019E08 = D_00019E04;
-        func_0000B5CC();
-        return 0;
-    }
-    secInCl = secOff % spc;
-    if (secInCl == 0 && byteOff == 0 && (rem / bps) >= spc) {
-        secInCl = spc;
-    }
-    mode = 2;
-    total = 0;
-    do {
-        u32 sector;
-        if (secInCl == spc) {
-            s32 res = func_00008028(mode, rem, dst, curCl, &curCl, &got, clIdx);
-            secInCl = 0;
-            dst += got;
-            total += got;
-            rem -= got;
-            if (res == -1) {
-                fp->unk50 = D_00019E04;
-                D_00019E08 = D_00019E04;
-                break;
-            }
-            if (rem == 0) {
-                break;
-            }
-        }
-        mode = 0;
-        sector = func_00007BB0(curCl);
-        byteOff += secInCl * bps;
-        if (func_00007C30(0, byteOff, rem, dst, sector, &got) == -1) {
-            fp->unk50 = D_00019E04;
-            D_00019E08 = D_00019E04;
-            func_0000B5CC();
-            return 0;
-        }
-        byteOff = 0;
-        secInCl = spc;
-        rem -= got;
-        total += got;
-        dst += got;
-    } while (rem != 0);
-
-    fp->pos += total;
-    fp->unk24 = curCl;
-    if (fp->pos % (bps * spc) != 0) {
-        fp->unk28 = 0;
-    } else {
-        fp->unk28 = 1;
-    }
-    func_0000B5CC();
-    return total / size;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 struct PfFindRec10238 {
     s8 drive; /* 0x0 */
     char pattern[0x100]; /* 0x1 */
@@ -3501,6 +3085,7 @@ struct PfFindRec10238 {
     u8 ntres; /* 0x342 */
     u8 pad343;
 };
+#endif
 
 #if FW_VERSION == 102
 extern PfFindRec10238 *D_00027ED8;
@@ -3515,7 +3100,9 @@ extern char D_00027FE0[0x100];
 #define PF_FIND_CC0 D_00027DC0
 #define PF_FIND_FLG D_000280E0
 #define PF_FIND_BUF D_00027FE0
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern PfFindRec10238 *D_00029E1C;
 extern char D_00029E20[0x104];
 extern char D_00029E21[];
@@ -3528,7 +3115,9 @@ extern char D_00029F24[0x100];
 #define PF_FIND_CC0 D_00029D04
 #define PF_FIND_FLG D_0002A024
 #define PF_FIND_BUF D_00029F24
-#elif FW_VERSION == 151
+#endif
+
+#if FW_VERSION == 151
 extern PfFindRec10238 *D_00029C5C;
 extern char D_00029C60[0x104];
 extern char D_00029C61[];
@@ -3541,7 +3130,9 @@ extern char D_00029D64[0x100];
 #define PF_FIND_CC0 D_00029B44
 #define PF_FIND_FLG D_00029E64
 #define PF_FIND_BUF D_00029D64
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 extern PfFindRec10238 *D_00029C9C;
 extern char D_00029CA0[0x104];
 extern char D_00029CA1[];
@@ -3554,7 +3145,9 @@ extern char D_00029DA4[0x100];
 #define PF_FIND_CC0 D_00029B84
 #define PF_FIND_FLG D_00029EA4
 #define PF_FIND_BUF D_00029DA4
-#else
+#endif
+
+#if FW_VERSION == 103
 extern PfFindRec10238 *D_00027F58;
 extern char D_00027F5C[0x104];
 extern char D_00027F5D[];
@@ -3569,6 +3162,7 @@ extern char D_00028060[0x100];
 #define PF_FIND_BUF D_00028060
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     s32 attr = attr_i;
     char shortBuf[12];
@@ -3582,7 +3176,7 @@ s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     PF_FIND_REC = rec;
     if (__builtin_expect(path != NULL, 1)) {
         rec->drive = '\0';
-        if (__builtin_expect(func_00004E68(path) >= 0x104, 0)) {
+        if (func_00004E68(path) >= 0x104) {
             D_00019E08 = 0x16;
             return -1;
         }
@@ -3690,7 +3284,7 @@ s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
                         break;
                     }
                     cnt++;
-                    if (__builtin_expect(func_000086E8(cl, &cl) == -1, 0)) {
+                    if (func_000086E8(cl, &cl) == -1) {
                         s32 err = D_00019E04;
                         if (err == 0) {
                             D_00019E04 = 0x1C;
@@ -3795,11 +3389,11 @@ s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     func_0000B650();
     return 0;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010238);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010238);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001D1FC);
 #endif
 
@@ -3817,7 +3411,7 @@ void func_0001DA7C(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 152
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00010A64(PfDirCursor *cur) {
     char lfnBuf[0x10];
     char shortName[0x10];
@@ -4122,11 +3716,11 @@ s32 func_00010A64(PfDirCursor *cur) {
     PF_FIND_REC->unk10C = D_0001BCE8.unk4;
     return 0;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010A64);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010A64);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001E46C);
 #endif
 
@@ -4144,138 +3738,7 @@ void func_0001EE2C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00011430(const char *pat, const char *str, s32 arg2){
-    s8 mode = (s8)arg2;
-    s32 matched = 0;
-    s32 starPatIdx = -1;
-    s32 starStrIdx = -1;
-    s32 starMode = 0;
-    s32 savedCh = 0;
-    s32 dotCount = 0;
-    s32 pi = 0;
-    s32 si = 0;
-    s8 pc, sc;
-
-    do {
-        s8 c = pat[pi++];
-        if (c == '.') {
-            dotCount++;
-        }
-        if (c == '\0') {
-            break;
-        }
-    } while (1);
-
-    pi = 0;
-    do {
-        pc = func_00004BBC(pat[pi]);
-        sc = func_00004BBC(str[si]);
-        if (sc == 0) {
-            if (pc == '.' && dotCount < 2) {
-                pi++;
-                continue;
-            }
-        }
-        if (pc == '*') {
-            pi++;
-            starPatIdx = pi;
-            starStrIdx = si;
-            matched = 0;
-            if (pat[pi] == '\0') {
-                return 0;
-            }
-            starMode = 1;
-            if (mode == 1 && dotCount < 2 && pat[pi] == '.') {
-                pi++;
-                do {
-                    if (str[si] == '.') {
-                        si++;
-                        starMode = 0;
-                        break;
-                    }
-                    starMode = 2;
-                    if (str[si] == '\0') {
-                        break;
-                    }
-                    si++;
-                } while (1);
-            }
-        } else if (pc == '?'
-                   || (!func_0000A7C0((const u8 *)&pat[pi]) && !func_0000A7C0((const u8 *)&str[si]) && pc == sc)
-                   || (func_0000A7C0((const u8 *)&pat[pi]) == 1 && func_0000A7C0((const u8 *)&str[si]) == 1
-                       && pat[pi] == str[si] && pat[pi + 1] == str[si + 1])) {
-            if (matched == 0) {
-                if ((pat[pi + 1] == '\0' && func_0000A7C0((const u8 *)&pat[pi]) == 0)
-                    || (pat[pi + 2] == '\0' && func_0000A7C0((const u8 *)&pat[pi]) == 1)) {
-                    if (pat[pi] != '?') {
-                        if (str[si + 2] != '\0' && func_0000A7C0((const u8 *)&str[si]) == 1) {
-                            pi -= 2;
-                        }
-                        pc = 1;
-                    }
-                }
-                matched = 1;
-                starPatIdx = pi;
-                starStrIdx = si;
-                if (starMode == 1) {
-                    savedCh = sc;
-                }
-            } else {
-                if (pat[pi + 1] == '\0') {
-                    if (str[si + 1] == '\0') {
-                        return 0;
-                    }
-                    if (savedCh == sc) {
-                        pi--;
-                    } else {
-                        savedCh = 0;
-                    }
-                }
-            }
-            if (func_0000A7C0((const u8 *)&pat[pi]) == 1) {
-                pi++;
-            }
-            if (func_0000A7C0((const u8 *)&str[si]) == 1) {
-                si++;
-            }
-            pi++;
-            si++;
-        } else {
-            if (matched == 1) {
-                if (starMode == 0) {
-                    return -1;
-                }
-                si = starStrIdx;
-                pi = starPatIdx;
-                pc = 1;
-                matched = 0;
-            } else if (starPatIdx == -1) {
-                return -1;
-            }
-            if (func_0000A7C0((const u8 *)&str[si]) == 1) {
-                si++;
-            }
-            if (starMode == 2 || starMode == 0) {
-                return -1;
-            }
-            si++;
-        }
-        if (pc == 0) {
-            break;
-        }
-        if (sc == 0 && starMode != 2) {
-            return -1;
-        }
-    } while (1);
-    if (sc != 0) {
-        return -1;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 s32 func_00011430(const char *pat, const char *str, s32 arg2){
     s8 mode = (s8)arg2;
     s32 matched = 0;
@@ -4418,67 +3881,35 @@ void func_0001F448(s32 arg0, s32 arg1, s8 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000117FC(char *dst, const char *entry) {
-    s32 i;
-    s32 spaceStart = -1;
-
-    for (i = 0; i < 11; i++) {
-        if (entry[i] != ' ') {
-            if (i == 8 && !(entry[11] & 8)) {
-                *dst++ = '.';
-                spaceStart = -1;
-            } else if (spaceStart != -1) {
-                for (; spaceStart < i; spaceStart++) {
-                    if (spaceStart == 8 && !(entry[11] & 8)) {
-                        *dst++ = '.';
-                    }
-                    *dst++ = entry[spaceStart];
-                }
-                spaceStart = -1;
-            }
-            *dst++ = entry[i];
-        } else {
-            if (spaceStart == -1 || i == 8) {
-                spaceStart = i;
-            }
-        }
-    }
-    *dst = '\0';
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
-void func_000117FC(char *dst, const char *entry) {
-    s32 i;
-    s32 spaceStart = -1;
-
-    for (i = 0; i < 11; i++) {
-        if (entry[i] != ' ') {
-            if (i == 8 && !(entry[11] & 8)) {
-                *dst++ = '.';
-                spaceStart = -1;
-            } else if (spaceStart != -1) {
-                for (; spaceStart < i; spaceStart++) {
-                    if (spaceStart == 8 && !(entry[11] & 8)) {
-                        *dst++ = '.';
-                    }
-                    *dst++ = entry[spaceStart];
-                }
-                spaceStart = -1;
-            }
-            *dst++ = entry[i];
-        } else {
-            if (spaceStart == -1 || i == 8) {
-                spaceStart = i;
-            }
-        }
-    }
-    *dst = '\0';
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 271
+void func_000117FC(char *dst, const char *entry) {
+    s32 i;
+    s32 spaceStart = -1;
+
+    for (i = 0; i < 11; i++) {
+        if (entry[i] != ' ') {
+            if (i == 8 && !(entry[11] & 8)) {
+                *dst++ = '.';
+                spaceStart = -1;
+            } else if (spaceStart != -1) {
+                for (; spaceStart < i; spaceStart++) {
+                    if (spaceStart == 8 && !(entry[11] & 8)) {
+                        *dst++ = '.';
+                    }
+                    *dst++ = entry[spaceStart];
+                }
+                spaceStart = -1;
+            }
+            *dst++ = entry[i];
+        } else {
+            if (spaceStart == -1 || i == 8) {
+                spaceStart = i;
+            }
+        }
+    }
+    *dst = '\0';
+}
+
 s32 func_000118E4(const char *s)
 {
     s32 ret = 0;
@@ -4513,7 +3944,7 @@ void func_0001F5E8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
     s32 i;
     u32 newPos;
@@ -4588,86 +4019,11 @@ s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION < 201
-s32 func_00011910(PfFile *file, s32 offset, s32 whence) {
-    s32 i;
-    u32 newPos;
-    PfDrive *drv;
-    PfGeometry *geom;
-    u32 clusBytes;
-    u32 curClus;
-    u32 newClus;
-
-    func_0000A128();
-    for (i = 0; i < 10; i++) {
-        if (file == &D_0001BEFC[i]) {
-            break;
-        }
-    }
-    if (i == 10) {
-        D_00019E08 = 9;
-        return -1;
-    }
-    if (file->flags >= 0) {
-        file->unk50 = 9;
-        D_00019E08 = 9;
-        return -1;
-    }
-    if (whence == 1) {
-        newPos = file->pos;
-    } else if (whence == 0) {
-        newPos = 0;
-    } else if (whence == 2) {
-        newPos = file->size;
-    } else {
-        file->unk50 = 0x16;
-        D_00019E08 = 0x16;
-        return -1;
-    }
-    if (offset >= 0) {
-        if (~newPos < (u32)offset) {
-            file->unk50 = 0x16;
-            D_00019E08 = 0x16;
-            return -1;
-        }
-        newPos += offset;
-    } else {
-        u32 neg = (~(u32)offset & 0x7FFFFFFF) + 1;
-        if (newPos < neg) {
-            file->unk50 = 0x16;
-            D_00019E08 = 0x16;
-            return -1;
-        }
-        newPos -= neg;
-    }
-    drv = D_00027CC8[file->drive - 'A'];
-    geom = drv->geometry;
-    clusBytes = geom->bytesPerSector * geom->sectorsPerCluster;
-    if (file->pos == 0) {
-        curClus = 0;
-    } else if (file->unk24 != 0) {
-        curClus = file->pos / clusBytes - file->unk28;
-    } else {
-        curClus = (file->pos - 1) / clusBytes;
-    }
-    newClus = newPos / clusBytes;
-    if (newClus < curClus) {
-        file->unk24 = 0;
-    } else if (curClus < newClus) {
-        file->unk28 = newClus - curClus;
-    } else {
-        file->unk28 = 0;
-    }
-    file->pos = newPos;
-    return 0;
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 #endif
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 152
+#if FW_VERSION >= 102 && FW_VERSION < 200
 u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 clus = 0;
     u32 max;
@@ -5011,7 +4367,9 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     func_0000B5CC();
     return total / size;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 271
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011AB4);
 #endif
 
@@ -5103,11 +4461,9 @@ s32 func_00012480(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012480);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012480);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00020690);
 #endif
 
@@ -5146,7 +4502,7 @@ s32 func_00012710(s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00012788(void) {
     char shortName[0x10];
     char *name;
@@ -5212,81 +4568,11 @@ s32 func_00012788(void) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION < 201
-s32 func_00012788(void) {
-    char shortName[0x10];
-    char *name;
-    char *p;
-    char *q;
-    s32 i;
-    s32 mb;
-
-    p = (char *)&D_000193FE;
-    name = D_00027B98;
-    q = D_00027804;
-    if (D_00027B98[0] == '\0') {
-        func_000117FC(shortName, (const char *)&D_00027934);
-        name = shortName;
-    }
-    for (i = 0; i < 11; i++) {
-        mb = 0;
-        while (1) {
-            if ((s8)D_000193FC != (s8)D_000193F8 && i == 0) {
-                break;
-            }
-            if (*p++ != '\\') {
-                break;
-            }
-            if (*q++ != '\\') {
-                break;
-            }
-            if (*q == '\0') {
-                q = name;
-            }
-            if (*p == '\0') {
-                break;
-            }
-            while (1) {
-                if (mb == 0) {
-                    if (func_0000A7C0((const u8 *)p) != 0) {
-                        mb = 1;
-                    } else if (*p == '\\') {
-                        if (*q == '\0') {
-                            return 1;
-                        }
-                        break;
-                    }
-                } else {
-                    mb = 0;
-                }
-                if (*p != *q && *q != 5) {
-                    break;
-                }
-                p++;
-                q++;
-            }
-        }
-        while (i < 10) {
-            PfFile *f = &D_0001BEFC[i];
-            if ((s8)f->unk54 != 0 && (s8)D_000193F8 == f->drive) {
-                p = f->path;
-                q = D_00027804;
-                break;
-            }
-            i++;
-        }
-    }
-    return 0;
-}
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012788);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012788);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00020C0C);
 
 void func_00020DC8(void) {
@@ -5298,7 +4584,7 @@ void func_00020DC8(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00012964(char *oldPath, char *newPath) {
     u8 kind;
     char savedShort[0x10];
@@ -5585,303 +4871,11 @@ s32 func_00012964(char *oldPath, char *newPath) {
     func_0000B650();
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00012964(char *oldPath, char *newPath) {
-    u8 kind;
-    char savedShort[0x10];
-    FatDirEnt savedDe;
-    char oldBuf[0x110];
-    char newBuf[0x110];
-    char *paths[2];
-    s32 nameIdx;
-    s32 oldLfnCnt;
-    s32 newLfnCnt;
-    s32 oldIndex;
-    s32 oldSec;
-    s32 dirClus;
-    s32 i;
-    s32 ret;
-    s32 notFound;
-    s32 clus;
-    s8 index;
-    s32 sec;
-    s8 pos;
-    s8 c;
-    s8 index2;
-    s32 clus2;
-    s32 sec2;
-    s8 type;
-    char *p;
-
-    paths[0] = oldPath;
-    paths[1] = newPath;
-    for (i = 0; i < 2; i++) {
-        if (paths[i] == NULL || (u32)func_00004E68(paths[i]) >= 0x104) {
-            D_00019E08 = 0x16;
-            return -1;
-        }
-    }
-    paths[0] = oldBuf;
-    paths[1] = newBuf;
-    func_000079CC(paths[0], oldPath);
-    func_000079CC(paths[1], newPath);
-    if (oldBuf[0] == '\0' || newBuf[0] == '\0') {
-        D_00019E08 = 2;
-        func_0000B650();
-        return -1;
-    }
-    if (func_0000B71C(D_00027804, paths[0]) == -1) {
-        D_00019E08 = 2;
-        return -1;
-    }
-    i = func_00004E68(paths[1]);    /* i reused as the length: reproduces the original source */
-    pos = i;
-    p = paths[1];
-    while (i != 0) {
-        if (func_0000A7C0((const u8 *)p) != 0) {
-            p++;
-            i--;
-        } else if (*p == '\\') {
-            break;
-        }
-        i--;
-        p++;
-    }
-    if (i != 0) {
-        /* the new name has a directory part: "path." */
-        paths[1][pos] = '.';
-        paths[1][pos + 1] = '\0';
-        if (func_0000B71C(D_00027804, paths[1]) == -1) {
-            D_00019E08 = 2;
-            return -1;
-        }
-    }
-    if (func_0000B440(oldBuf, 3) == -1) {
-        return -1;
-    }
-    oldLfnCnt = 0;
-    newLfnCnt = 0;
-    for (i = 0; i < 2; i++) {
-        if (i == 1) {
-            if (func_00007A5C(D_00027804, D_000276FC) != 0 || (s8)D_000193F8 != D_00019E0C) {
-                D_00019E08 = 0x16;
-                func_0000B650();
-                return -1;
-            }
-        }
-        if (i == 0) {
-            if (D_00027B98[0] == '\0') {
-                func_00007718(D_00027934.de.name, D_00027C99, 8);
-                func_00007718(D_00027934.de.ext, D_00027C99 + 8, 3);
-                D_00027934.unk5C = 0;
-            } else {
-                func_00007718(&D_00027934.unk5C, D_00027B98, 0x100);
-                if (D_00027C98.kind == 1) {
-                    func_00007718(D_00027934.de.name, D_00027C98.name, 8);
-                    func_00007718(D_00027934.de.ext, D_00027C98.ext, 3);
-                }
-            }
-        }
-        func_00006148(D_00027C99, &nameIdx, &kind);
-        if (kind & 2) {
-            if (i == 0) {
-                D_00019E08 = 0xD;
-            } else {
-                D_00019E08 = 0x11;
-            }
-            func_0000B650();
-            return -1;
-        }
-        func_00007AB4(D_00027934.path, D_000276FC, 0x104);
-        if (D_00027B98[0] == '\0' || (i == 0 && (((u8 *)D_00027C99)[-1] & 1) != 0)) {
-            ret = func_00006414(&D_00027934, D_00027B98, 3, 0);
-            if (ret == -1) {
-                if (i == 0) {
-                    if (D_00019E04 == 0) {
-                        D_00019E04 = 2;
-                    }
-                } else {
-                    if (func_0000A460(D_00027934.index, D_00027934.unk38, dirClus, 0, 0) == -1) {
-                        func_0000B650();
-                        return -1;
-                    }
-                    ret = func_00007814(&D_00027934);
-                }
-                if (ret != 0) {
-                    D_00019E08 = D_00019E04;
-                    func_0000B650();
-                    return -1;
-                }
-            } else if (i == 1) {
-                if (oldSec == D_00027934.unk38 && oldIndex == D_00027934.index) {
-                    if (func_00007814(&D_00027934) == -1) {
-                        func_0000B650();
-                        return -1;
-                    }
-                    if (newLfnCnt < oldLfnCnt) {
-                        if (func_0000A460(D_00027934.index, D_00027934.unk38, dirClus, oldLfnCnt, newLfnCnt) == -1) {
-                            func_0000B650();
-                            return -1;
-                        }
-                    }
-                } else {
-                    if (func_00012710(i) != 0) {
-                        return -1;
-                    }
-                }
-            } else {
-                if (func_00012710(i) != 0) {
-                    return -1;
-                }
-            }
-        } else {
-            clus = D_00027934.unk34;
-            notFound = func_00006414(&D_00027934, D_00027B98, 5, 0) == -1;
-            if (i == 0) {
-                if (notFound) {
-                    if (D_00019E04 == 0) {
-                        D_00019E04 = 2;
-                    }
-                    D_00019E08 = D_00019E04;
-                    func_0000B650();
-                    return -1;
-                }
-                if (func_00012710(i) != 0) {
-                    return -1;
-                }
-            } else {
-                if (notFound || (oldSec == D_00027934.unk38 && oldIndex == D_00027934.index)) {
-                    if (oldLfnCnt < newLfnCnt) {
-                        func_00007718(&savedDe, &D_00027934, 0x20);
-                        if (func_00006414(&D_00027934, D_00027B98, 8, (s8)newLfnCnt) == -1) {
-                            if (D_00019E04 == 0) {
-                                D_00019E04 = 0x1C;
-                            }
-                            func_00012710(i);
-                            return -1;
-                        }
-                        index = D_00027934.index;
-                        sec = D_00027934.unk38;
-                        c = D_00027934.de.name[0];
-                        if (func_0000A460(oldIndex, oldSec, dirClus, 0, 0) == -1) {
-                            func_0000B650();
-                            return -1;
-                        }
-                        D_00027934.de.name[0] = (char)0xE5;
-                        D_00027934.index = oldIndex;
-                        D_00027934.unk38 = oldSec;
-                        if (func_00007814(&D_00027934) == -1) {
-                            func_0000B650();
-                            return -1;
-                        }
-                        if (func_00009DC0() == -1) {
-                            D_00019E08 = D_00019E04;
-                            func_0000B650();
-                            return -1;
-                        }
-                        D_00027934.index = index;
-                        D_00027934.unk38 = sec;
-                        D_00027934.de.name[0] = c;
-                        if (func_00013240(D_00027934.unk34, savedShort, &savedDe, newLfnCnt) == -1) {
-                            D_00019E08 = D_00019E04;
-                            func_0000B650();
-                            return -1;
-                        }
-                    } else {
-                        if (func_00013240(clus, savedShort, &savedDe, newLfnCnt) == -1) {
-                            D_00019E08 = D_00019E04;
-                            func_0000B650();
-                            return -1;
-                        }
-                        if (newLfnCnt < oldLfnCnt) {
-                            if (func_0000A460(D_00027934.index, D_00027934.unk38, dirClus, oldLfnCnt, newLfnCnt) == -1) {
-                                func_0000B650();
-                                return -1;
-                            }
-                        }
-                    }
-                } else {
-                    if (D_00019E04 == 0) {
-                        D_00019E04 = 0x11;
-                    }
-                    func_00012710(i);
-                    return -1;
-                }
-            }
-        }
-        if (i == 0) {
-            if (D_00027934.de.attr & 0x10) {
-                if (func_00012788() != 0) {
-                    D_00019E08 = 0xD;
-                    func_0000B650();
-                    return -1;
-                }
-            }
-            oldSec = D_00027934.unk38;
-            oldIndex = D_00027934.index;
-            if (D_00027B98[0] != '\0') {
-                if (D_00027C98.kind != 2) {
-                    oldLfnCnt = func_0000764C();
-                }
-                func_00007718(&savedDe, &D_00027934, 0x20);
-            }
-            if (func_0000AE30(newBuf) == -1) {
-                func_0000B650();
-                return -1;
-            }
-            func_00007AB4(D_00027934.path, D_000276FC, 0x104);
-            D_00027934.unk44 = D_000276E4->unk1C;
-            func_00007718(savedShort, &D_00027934, 0xB);
-            if (D_00027B98[0] != '\0') {
-                func_00007718(&D_00027934.unk5C, D_00027CCC, 0x100);
-                newLfnCnt = func_0000764C();
-                if (D_00027C98.kind == 1) {
-                    func_00007718(D_00027934.de.name, D_00027C98.name, 8);
-                    func_00007718(D_00027934.de.ext, D_00027C98.ext, 3);
-                }
-            } else {
-                func_00007718(D_00027934.de.name, D_00027C99, 8);
-                func_00007718(D_00027934.de.ext, D_00027C99 + 8, 3);
-                D_00027934.unk5C = 0;
-            }
-            dirClus = D_00027934.unk34;
-            func_00007718(&savedDe, &D_00027934, 0x20);
-            type = D_00027C98.kind;
-            clus2 = D_00027934.unk34;
-            sec2 = D_00027934.unk38;
-            index2 = D_00027934.index;
-            if (func_00005118() == -1) {
-                if (D_00019E04 == 0) {
-                    D_00019E04 = 2;
-                }
-                D_00019E08 = D_00019E04;
-                func_0000B650();
-                return -1;
-            }
-            func_00007718(&D_00027934, &savedDe, 0x20);
-            D_00027934.unk34 = clus2;
-            D_00027934.unk38 = sec2;
-            D_00027934.index = index2;
-            D_00027C98.kind = type;
-        }
-    }
-    ret = func_00009DC0();
-    if (ret != 0) {
-        D_00019E08 = D_00019E04;
-    }
-    func_0000B650();
-    return ret;
-}
-
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00012964);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_000216E0);
 
 void func_00022054(char *oldPath, char *newPath) {
@@ -5893,7 +4887,7 @@ void func_00022054(char *oldPath, char *newPath) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_00013240(s32 a0, const char *name, const FatDirEnt *src, s32 nEntries) {
     char buf[0x100];
     PfDirCursor *cur;
@@ -5949,24 +4943,32 @@ void func_00022314(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
-#if FW_VERSION < 200
 #if FW_VERSION == 102
 extern char D_0001BEF8[0x104];
 #define PF_SPLIT_PATH D_0001BEF8
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern char D_0001BF78[0x104];
 #define PF_SPLIT_PATH D_0001BF78
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern char D_0001DC3C[0x104];
 #define PF_SPLIT_PATH D_0001DC3C
-#elif FW_VERSION == 151
+#endif
+
+#if FW_VERSION == 151
 extern char D_0001DA7C[0x104];
 #define PF_SPLIT_PATH D_0001DA7C
-#else
+#endif
+
+#if FW_VERSION == 152
 extern char D_0001DABC[0x104];
 #define PF_SPLIT_PATH D_0001DABC
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 200
 s32 func_0001337C(PfSplitReq *req) {
     u8 kind;
     char buf[0x110];
@@ -6365,12 +5367,13 @@ s32 func_0001337C(PfSplitReq *req) {
     func_0000B650();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001337C);
-#endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0001337C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 200
 void func_00013E3C(void) {
     PfDirCursor *cur;
 
@@ -6391,7 +5394,7 @@ void func_00013E3C(void) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00013E3C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DC0);
 #endif
 
@@ -6521,7 +5524,7 @@ s32 func_00013EE0(PfFindRec *st, u32 cmd, s32 attr) {
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00013EE0);
 #endif
 
@@ -6544,7 +5547,7 @@ s32 func_00014220(s32 attr) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0002329C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00015884(s32 *arg0) {
     s32 mode = *arg0;
 
@@ -6555,11 +5558,7 @@ s32 func_00015884(s32 *arg0) {
     D_0001B128 = mode;
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00015884);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000158BC(s32 *arg0) {
     s32 mode = D_0001B128;
 
@@ -6571,11 +5570,11 @@ s32 func_000158BC(s32 *arg0) {
     *arg0 = mode;
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_000158BC);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_000158BC);
+
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00023368);
 
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00023384);
