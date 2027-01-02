@@ -827,7 +827,7 @@ s32 _HeapTotalFreeSize(SceSysmemHeap *heap) {
     s32 total = 0;
     SceSysmemHeapBlock *cur = heap->firstBlock->next;
     while (1) {
-        total += func_0000435C(cur + 1);
+        total += func_0000435C((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock) {
             break;
         }
@@ -866,7 +866,7 @@ s32 sceKernelHeapTotalFreeSize(SceUID id) {
     total = 0;
     cur = heap->firstBlock->next;
     while (1) {
-        total += func_000048E0(cur + 1);
+        total += func_000048E0((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock) {
             break;
         }
@@ -893,7 +893,7 @@ s32 sceKernelHeapTotalFreeSize(SceUID id) {
     total = 0;
     cur = heap->firstBlock->next;
     while (1) {
-        total += func_00004A60(cur + 1);
+        total += func_00004A60((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock) {
             break;
         }
@@ -1109,12 +1109,11 @@ s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 
 #if FW_VERSION >= 330
-s32 func_00000D80(SceSysmemObj *arg0, s32 arg1, s32 arg2, s32 ** arg3) {
-    s32 *temp_s0;
+s32 func_00000D80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    s32 *out = __builtin_va_arg(ap, s32 *);
 
-    temp_s0 = *arg3;
-    *temp_s0 = func_00000E9C(((u8 *)arg0) + (g_HeapType->size * 4));
-    return arg0->unkC;
+    *out = func_00000E9C(UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap));
+    return uid->uid;
 }
 #endif
 
@@ -1137,7 +1136,7 @@ s32 func_00000E0C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 
     cur = heap->firstBlock->next;
     for (;;) {
-        total += func_000048E0((SceSysmemObj *)(cur + 1));
+        total += func_000048E0((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock)
             break;
         cur = cur->next;
@@ -1156,7 +1155,7 @@ s32 func_00000E18_v150(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 fun
 
     cur = heap->firstBlock->next;
     for (;;) {
-        total += func_000048E0((SceSysmemObj *)(cur + 1));
+        total += func_000048E0((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock)
             break;
         cur = cur->next;
@@ -1788,12 +1787,12 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00001B6C(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B6C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
-s32 func_00001B74(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B74(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
 s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
@@ -1907,12 +1906,12 @@ void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", func_000016EC);
 
-s32 func_000017D8(struct Unk_func_000017D8_0 *arg0) {
-    return arg0->unkC;
+s32 func_000017D8(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
-s32 func_000017E0(struct Unk_func_000017E0_0 *arg0) {
-    return arg0->unkC;
+s32 func_000017E0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000017E8);
@@ -2260,7 +2259,7 @@ INCLUDE_ASM("nonmatchings/sysmem", func_000035F4);
 
 #if FW_VERSION >= 201
 void func_0000373C(void) {
-    sceKernelCreateUIDtype((s32) "SceSysMemMemoryBlock", 0xC, (s32) &D_0000F3F0, 0, (s32) &g_MemBlockType);
+    sceKernelCreateUIDtype("SceSysMemMemoryBlock", sizeof(SceSysmemMemoryBlock), D_0000F3F0, NULL, &g_MemBlockType);
 }
 #endif
 
@@ -2497,11 +2496,8 @@ u32 sceKernelGetBlockHeadAddr(SceUID id) {
 #endif
 
 #if FW_VERSION < 150
-void func_00002EC4(s32 arg0, s32 arg1) {
-    SceSysmemObj *temp_v0;
-
-    temp_v0 = AddrToSeg(arg0, arg1);
-    temp_v0->unk8 = (s32) (temp_v0->unk8 | 1);
+void func_00002EC4(SceSysmemMemoryPartition *part, u32 addr) {
+    AddrToSeg(part, addr)->isProtected = 1;
 }
 
 s32 SysMemForKernel_2F3B7611(SceUID blockId) {
@@ -3073,8 +3069,8 @@ s32 func_00004A38(SceSysmemLowheap *lowh) {
     return lowh->busyBlocks == 0;
 }
 
-s32 func_00004A60(struct Unk_func_00004A60_0 *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
+s32 func_00004A60(SceSysmemLowheap *lowh) {
+    return (((lowh->size - 0x10) >> 3) - lowh->busyBlocks) * 8 - 8;
 }
 #endif
 

@@ -4,55 +4,6 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceSysmemObj {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    u8 pad10[2];
-    s8 unk12;
-    u8 pad13[0xF];
-    s8 unk22;
-    u8 pad23[0x2E];
-    s8 unk51;
-    u8 pad52[2];
-    s32 unk54;
-} SceSysmemObj;
-
-typedef struct SceSysmemBootInfo {
-    u8 pad0[0x68];
-    s32 unk68;
-    s32 unk6C;
-    s32 unk70;
-} SceSysmemBootInfo;
-
-typedef struct SceSysmemKdebugOps {
-    void *unk0;
-    s32 (*op04)();
-    s32 (*op08)();
-    s32 (*op0C)();
-    s32 (*op10)();
-    s32 (*op14)();
-    s32 (*op18)();
-    s32 (*op1C)(s32, void **, s32 *);
-    s32 (*op20)(s32, void **, s32 *);
-    s32 (*op24)(s32);
-} SceSysmemKdebugOps;
-
-typedef struct SceSysmemPtrPair {
-    M2C_UNK *first;
-    M2C_UNK *second;
-} SceSysmemPtrPair;
-
-
-#if FW_VERSION == 102 || FW_VERSION == 103
-#define func_000070E0 memchr
-#endif
-
-#if FW_VERSION == 102 || FW_VERSION == 103
-#define func_00007118 strlen
-#endif
-
 struct D_0000F8C4_s {
     volatile s32 unk0;
     volatile s32 unk4;
@@ -70,30 +21,12 @@ struct D_0000F8C4_s {
     volatile s32 unk64;
 };
 
-/* __LINE__ of the original sysmem.c (assert / Kprintf messages), relative to 1.00 */
-#if FW_VERSION == 100
-#define SYSMEM_C_LINE(n) (n)
-#elif FW_VERSION == 102 || FW_VERSION == 103
-#define SYSMEM_C_LINE(n) ((n) + 2)
-#elif FW_VERSION == 150 || FW_VERSION == 151
-#define SYSMEM_C_LINE(n) ((n) + 5)
-#elif FW_VERSION == 152
-#define SYSMEM_C_LINE(n) ((n) + 7)
-#elif FW_VERSION == 201
-#define SYSMEM_C_LINE(n) ((n) + 24)
-#elif FW_VERSION == 250
-#define SYSMEM_C_LINE(n) ((n) + 52)
-#elif FW_VERSION == 260
-#define SYSMEM_C_LINE(n) ((n) + 67)
-#elif FW_VERSION == 270 || FW_VERSION == 271
-#define SYSMEM_C_LINE(n) ((n) + 68)
-#else
-#define SYSMEM_C_LINE(n) ((n) + 278)
-#endif
+typedef void (*SceKernelAssertHandler)(s32 unk);
+
+typedef s32 (*SceKernelDebugIoHandler)(s32 fd, void *data, s32 len);
 
 typedef s32 (*SceKernelKprintfHandler)(void *arg, const char *fmt, __builtin_va_list ap);
-typedef s32 (*SceKernelDebugIoHandler)(s32 fd, void *data, s32 len);
-typedef void (*SceKernelAssertHandler)(s32 unk);
+
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
 typedef struct SceSysEventHandler {
@@ -107,32 +40,48 @@ typedef struct SceSysEventHandler {
     s32 reserved[9]; /* 0x1C */
 } SceSysEventHandler;
 
-typedef struct SceSysmemHeapBlock {
-    struct SceSysmemHeapBlock *next; /* 0x0 */
-    struct SceSysmemHeapBlock *prev; /* 0x4 */
-    /* followed by the low heap */
-} SceSysmemHeapBlock;
-typedef struct {
-    s32 size; /* 0x0: bit 0 = attr */
-    s32 partId; /* 0x4 */
-    SceSysmemHeapBlock *firstBlock; /* 0x8 */
-} SceSysmemHeap; /* 1.00-2.xx: 12 bytes (6.60 adds partAddr/partSize) */
+typedef struct SceSysmemBootInfo {
+    u8 pad0[0x68];
+    s32 unk68;
+    s32 unk6C;
+    s32 unk70;
+} SceSysmemBootInfo;
 
 typedef struct {
     u32 size; /* 0x0 */
     u32 align; /* 0x4 */
 } SceSysmemHeapAllocOption;
 
+typedef struct SceSysmemHeapBlock {
+    struct SceSysmemHeapBlock *next; /* 0x0 */
+    struct SceSysmemHeapBlock *prev; /* 0x4 */
+    /* followed by the low heap */
+} SceSysmemHeapBlock;
+
+typedef struct {
+    s32 size; /* 0x0: bit 0 = attr */
+    s32 partId; /* 0x4 */
+    SceSysmemHeapBlock *firstBlock; /* 0x8 */
+} SceSysmemHeap; /* 1.00-2.xx: 12 bytes (6.60 adds partAddr/partSize) */
+
+typedef struct SceSysmemKdebugOps {
+    void *unk0;
+    s32 (*op04)();
+    s32 (*op08)();
+    s32 (*op0C)();
+    s32 (*op10)();
+    s32 (*op14)();
+    s32 (*op18)();
+    s32 (*op1C)(s32, void **, s32 *);
+    s32 (*op20)(s32, void **, s32 *);
+    s32 (*op24)(s32);
+} SceSysmemKdebugOps;
+
 typedef struct SceSysmemLink {
     struct SceSysmemLink *next; /* 0x0 */
     struct SceSysmemLink *prev; /* 0x4 */
 } SceSysmemLink;
-typedef struct {
-    SceSysmemLink hold0; /* 0x00 */
-    SceSysmemLink hold1; /* 0x08 */
-    s32 count1; /* 0x10 */
-    s32 count2; /* 0x14 */
-} SceSysmemHoldHead; /* 0x18 */
+
 typedef struct {
     SceSysmemLink hold0; /* 0x00 */
     SceSysmemLink hold1; /* 0x08 */
@@ -140,10 +89,18 @@ typedef struct {
     struct SceSysmemUidCB *uid0; /* 0x14 */
 } SceSysmemHoldElement; /* 0x18 */
 
+typedef struct {
+    SceSysmemLink hold0; /* 0x00 */
+    SceSysmemLink hold1; /* 0x08 */
+    s32 count1; /* 0x10 */
+    s32 count2; /* 0x14 */
+} SceSysmemHoldHead; /* 0x18 */
+
 typedef struct SceSysmemLowheapBlock {
     struct SceSysmemLowheapBlock *next; /* 0x0 */
     u32 count; /* 0x4: in 8-byte units */
 } SceSysmemLowheapBlock;
+
 typedef struct {
     u32 addr; /* 0x0: address of this structure - 1 */
     u32 size; /* 0x4 */
@@ -164,6 +121,33 @@ typedef struct {
     u32 addr; /* 0x0C */
     u32 memSize; /* 0x10 */
 } SceSysmemMemoryBlockInfo; /* 1.00 */
+
+typedef struct SceSysmemObj {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[2];
+    s8 unk12;
+    u8 pad13[0xF];
+    s8 unk22;
+    u8 pad23[0x2E];
+    s8 unk51;
+    u8 pad52[2];
+    s32 unk54;
+} SceSysmemObj;
+
+typedef struct {
+    u32 size; /* 0x0 */
+    u32 startAddr; /* 0x4 */
+    u32 memSize; /* 0x8 */
+    u32 attr; /* 0xC */
+} SceSysmemPartitionInfo;
+
+typedef struct SceSysmemPtrPair {
+    M2C_UNK *first;
+    M2C_UNK *second;
+} SceSysmemPtrPair;
 
 typedef struct SceSysmemSeg {
     struct SceSysmemSeg *next; /* 0x0 */
@@ -191,10 +175,19 @@ typedef struct SceSysmemSeg {
     }; /* 0x8 */
 #endif
 } SceSysmemSeg; /* 1.00: 12 bytes */
+
+typedef struct {
+    u32 info; /* 0x0: segment count (init) or segment address */
+    u32 size; /* 0x4: bit 0 = free, bit 1 = control block */
+    u32 gen; /* 0x8: partition unk18 at init */
+    SceSysmemSeg *curSeg; /* 0xC */
+} SceSysMemoryInfo;
+
 typedef struct SceSysmemCtlBlk {
     struct SceSysmemCtlBlk *next; /* 0x0 */
     SceSysmemSeg segs[20]; /* 0x4 */
 } SceSysmemCtlBlk; /* 1.00: 0xF4 */
+
 typedef struct SceSysmemMemoryPartition {
     struct SceSysmemMemoryPartition *next; /* 0x00 */
     u32 addr; /* 0x04 */
@@ -210,19 +203,6 @@ typedef struct SceSysmemMemoryPartition {
     u32 ctlBlkCount; /* 0x14 */
     volatile unsigned long unk18; /* 0x18 */
 } SceSysmemMemoryPartition; /* 1.00: 0x1C (UID data) */
-typedef struct {
-    u32 size; /* 0x0 */
-    u32 startAddr; /* 0x4 */
-    u32 memSize; /* 0x8 */
-    u32 attr; /* 0xC */
-} SceSysmemPartitionInfo;
-
-typedef struct {
-    u32 info; /* 0x0: segment count (init) or segment address */
-    u32 size; /* 0x4: bit 0 = free, bit 1 = control block */
-    u32 gen; /* 0x8: partition unk18 at init */
-    SceSysmemSeg *curSeg; /* 0xC */
-} SceSysMemoryInfo;
 
 typedef struct {
     s32 (*handler)(s32 unk, void *param); /* 0x0 */
@@ -230,23 +210,6 @@ typedef struct {
     void *param; /* 0x8 */
 } SceSysmemSuspendHandler;
 
-struct Unk_func_000017D8_0 {
-    u8 pad0[0xC];
-    s32 unkC;
-};
-
-struct Unk_func_000017E0_0 {
-    u8 pad0[0xC];
-    s32 unkC;
-};
-
-struct Unk_func_00004A60_0 {
-    u8 pad0[0x4];
-    s32 unk4;
-    s32 unk8;
-};
-
-struct SceSysmemUidLookupFunc;
 typedef struct SceSysmemUidCB {
     SceSysmemLink link; /* 0x00: instances of a type; list head in the type itself */
     struct SceSysmemUidCB *meta; /* 0x08: the type */
@@ -263,6 +226,8 @@ typedef struct SceSysmemUidCB {
     struct SceSysmemUidLookupFunc *funcTable; /* 0x20 */
 } SceSysmemUidCB; /* size 0x24 */
 
+typedef s32 (*SceSysmemUidFunc)(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+
 typedef struct {
     SceSysmemUidCB *root; /* 0x0 */
     SceSysmemUidCB *metaRoot; /* 0x4 */
@@ -270,118 +235,11 @@ typedef struct {
     s32 count; /* 0xC */
 } SceSysmemUidList;
 
-typedef s32 (*SceSysmemUidFunc)(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 typedef struct SceSysmemUidLookupFunc {
     s32 id;
     SceSysmemUidFunc func;
 } SceSysmemUidLookupFunc;
 
-#define UID_LINK_TO_CB(l) ((SceSysmemUidCB *)(l))
-#define UIDCB(id) ((SceSysmemUidCB *)(0x88000000 | (((u32)(id) >> 7) << 2)))
-#define UID_CB_TO_DATA(uid, typeStruct, type) ((type *)((u8 *)(uid) + (typeStruct)->size * 4))
-
-extern M2C_UNK D_0000A6E4;
-extern M2C_UNK D_0000A734;
-extern char D_0000AB40[];
-extern char D_0000AB60[];
-extern char D_0000AB68[];
-extern char D_0000AED8[];
-extern char D_0000AEE4[];
-extern char D_0000AF04[];
-extern char D_0000AF60[];
-extern char D_0000B174[];
-extern char D_0000B194[];
-extern char D_0000B19C[];
-extern char D_0000BF10[];
-extern char D_0000BF1C[];
-extern SceSysmemUidLookupFunc D_0000C290[];
-extern SceSysmemUidLookupFunc D_0000C2E8[];
-extern SceSysmemUidLookupFunc D_0000C2F8[];
-extern s32 D_0000C518;
-extern SceSysmemKdebugOps *D_0000C528;
-extern SceKernelPutchar D_0000C82C;
-extern s32 D_0000C83C;
-extern s32 D_0000C840;
-extern s32 D_0000C844;
-extern s32 D_0000C848;
-extern s32 D_0000C888;
-extern u32 D_0000C8F8[11];
-#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
-extern M2C_UNK D_0000D484;
-#endif
-#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
-extern M2C_UNK D_0000D4D4;
-#endif
-extern char D_0000DA30[];
-extern char D_0000DCCC[];
-extern char D_0000E5E0[];
-extern char D_0000E620[];
-extern char D_0000EABC[];
-extern char D_0000EAF8[];
-extern char D_0000EB1C[];
-extern char D_0000ECFC[];
-extern SceSysmemUidLookupFunc D_0000F300[];
-extern SceSysmemUidLookupFunc D_0000F340[];
-extern SceSysmemUidLookupFunc D_0000F360[];
-extern SceSysmemUidLookupFunc D_0000F390[];
-extern SceSysmemUidLookupFunc D_0000F3A0[];
-extern SceSysmemUidLookupFunc D_0000F3C0[];
-extern M2C_UNK D_0000F3F0;
-extern SceSysmemUidLookupFunc D_0000F448[];
-extern s32 D_0000F868;
-extern s32 D_0000F878;
-extern SceSysmemKdebugOps *D_0000F87C;
-extern s32 D_0000F8B8;
-extern struct D_0000F8C4_s D_0000F8C4;
-extern u8 D_0000F8DC;
-extern M2C_UNK D_0000F8DD;
-extern s32 D_0000F930;
-extern SceSysmemKdebugOps *D_0000F934;
-extern s32 D_0000FB84;
-extern s32 D_0000FB88;
-extern s32 D_0000FB8C;
-extern SceKernelPutchar D_0000FB90;
-extern s32 D_0000FB9C;
-extern s32 D_0000FBA0;
-extern s32 D_0000FBE0;
-extern s32 D_0000FC3C;
-extern s32 D_0000FC40;
-extern s32 D_0000FC44;
-extern SceKernelPutchar D_0000FC48;
-extern u32 D_0000FC50[11];
-extern s32 D_0000FC54;
-extern s32 D_0000FC58;
-extern s32 D_0000FC90;
-extern s32 D_0000FF24;
-extern s32 D_00010244;
-extern u8 D_00010250;
-extern u8 D_00010260;
-#if FW_VERSION == 260
-extern u8 D_0001028C;
-#endif
-extern s32 D_000109D4;
-extern s32 D_00010AF0;
-extern s32 D_00010CBC;
-extern s32 D_00013258;
-extern s32 D_00013688;
-extern s32 D_00013908;
-extern s32 D_0001390C;
-extern s32 D_00013910;
-extern s32 D_00013948;
-extern s32 D_00013980;
-extern s32 D_00013BAC;
-extern SceKernelPutchar D_00013EB8;
-extern SceSysmemMemoryPartition *D_000140E0;
-extern s32 D_00014134;
-extern s32 D_0001413C;
-extern s32 D_00014264;
-extern s32 D_00014268;
-extern SceSysmemHeap EHeap4UID;
-extern s32 HeapCBUid;
-extern SceSysmemUidLookupFunc g_HeapFuncs[];
-extern SceSysmemUidCB *g_HeapType;
-extern SceSysmemUidLookupFunc g_MemBlockFuncs[];
-extern SceSysmemUidCB *g_MemBlockType;
 #if FW_VERSION < 201
 typedef struct {
     u32 memAddr; /* 0x00 */
@@ -438,6 +296,152 @@ extern SceSysmemMemInfo100 g_MemInfo_memAddr;
 #else
 extern u32 g_MemInfo_memAddr;
 #endif
+
+#define UID_CB_TO_DATA(uid, typeStruct, type) ((type *)((u8 *)(uid) + (typeStruct)->size * 4))
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define func_00007118 strlen
+#endif
+
+#define UIDCB(id) ((SceSysmemUidCB *)(0x88000000 | (((u32)(id) >> 7) << 2)))
+
+#define UID_LINK_TO_CB(l) ((SceSysmemUidCB *)(l))
+
+struct SceSysmemUidLookupFunc;
+
+/* __LINE__ of the original sysmem.c (assert / Kprintf messages), relative to 1.00 */
+#if FW_VERSION == 100
+#define SYSMEM_C_LINE(n) (n)
+#elif FW_VERSION == 102 || FW_VERSION == 103
+#define SYSMEM_C_LINE(n) ((n) + 2)
+#elif FW_VERSION == 150 || FW_VERSION == 151
+#define SYSMEM_C_LINE(n) ((n) + 5)
+#elif FW_VERSION == 152
+#define SYSMEM_C_LINE(n) ((n) + 7)
+#elif FW_VERSION == 201
+#define SYSMEM_C_LINE(n) ((n) + 24)
+#elif FW_VERSION == 250
+#define SYSMEM_C_LINE(n) ((n) + 52)
+#elif FW_VERSION == 260
+#define SYSMEM_C_LINE(n) ((n) + 67)
+#elif FW_VERSION == 270 || FW_VERSION == 271
+#define SYSMEM_C_LINE(n) ((n) + 68)
+#else
+#define SYSMEM_C_LINE(n) ((n) + 278)
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+#define func_000070E0 memchr
+#endif
+
+extern M2C_UNK D_0000A6E4;
+extern M2C_UNK D_0000A734;
+extern char D_0000AB40[];
+extern char D_0000AB60[];
+extern char D_0000AB68[];
+extern char D_0000AED8[];
+extern char D_0000AEE4[];
+extern char D_0000AF04[];
+extern char D_0000AF60[];
+extern char D_0000B174[];
+extern char D_0000B194[];
+extern char D_0000B19C[];
+extern char D_0000BF10[];
+extern char D_0000BF1C[];
+extern SceSysmemUidLookupFunc D_0000C290[];
+extern SceSysmemUidLookupFunc D_0000C2E8[];
+extern SceSysmemUidLookupFunc D_0000C2F8[];
+extern s32 D_0000C518;
+extern SceSysmemKdebugOps *D_0000C528;
+extern SceKernelPutchar D_0000C82C;
+extern s32 D_0000C83C;
+extern s32 D_0000C840;
+extern s32 D_0000C844;
+extern s32 D_0000C848;
+extern s32 D_0000C888;
+extern u32 D_0000C8F8[11];
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D484;
+#endif
+#if FW_VERSION == 152 || FW_VERSION == 151 || FW_VERSION == 150
+extern M2C_UNK D_0000D4D4;
+#endif
+extern char D_0000DA30[];
+extern char D_0000DCCC[];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000E098[]; /* "block.c:%s:%04d:type arg illegal: type=%d \n" */
+#endif
+extern char D_0000E5E0[];
+extern char D_0000E620[];
+extern char D_0000E98C[]; /* "sceKernelSetDdrMemoryProtection" */
+extern char D_0000EABC[];
+extern char D_0000EAF8[];
+extern char D_0000EB1C[];
+extern char D_0000ECFC[];
+extern SceSysmemUidLookupFunc D_0000F300[];
+extern SceSysmemUidLookupFunc D_0000F340[];
+extern SceSysmemUidLookupFunc D_0000F360[];
+extern SceSysmemUidLookupFunc D_0000F390[];
+extern SceSysmemUidLookupFunc D_0000F3A0[];
+extern SceSysmemUidLookupFunc D_0000F3C0[];
+extern SceSysmemUidLookupFunc D_0000F3E0[];
+extern SceSysmemUidLookupFunc D_0000F3F0[];
+extern SceSysmemUidLookupFunc D_0000F438[];
+extern SceSysmemUidLookupFunc D_0000F448[];
+extern s32 D_0000F868;
+extern s32 D_0000F878;
+extern SceSysmemKdebugOps *D_0000F87C;
+extern s32 D_0000F8B8;
+extern struct D_0000F8C4_s D_0000F8C4;
+extern u8 D_0000F8DC;
+extern M2C_UNK D_0000F8DD;
+extern s32 D_0000F930;
+extern SceSysmemKdebugOps *D_0000F934;
+extern s32 D_0000FB84;
+extern s32 D_0000FB88;
+extern s32 D_0000FB8C;
+extern SceKernelPutchar D_0000FB90;
+extern s32 D_0000FB9C;
+extern s32 D_0000FBA0;
+extern s32 D_0000FBE0;
+extern s32 D_0000FC3C;
+extern s32 D_0000FC40;
+extern s32 D_0000FC44;
+extern SceKernelPutchar D_0000FC48;
+extern u32 D_0000FC50[11];
+extern s32 D_0000FC54;
+extern s32 D_0000FC58;
+extern s32 D_0000FC90;
+extern s32 D_0000FF24;
+extern s32 D_00010244;
+extern u8 D_00010250;
+extern u8 D_00010260;
+#if FW_VERSION == 260
+extern u8 D_0001028C;
+#endif
+extern s32 D_000109D4;
+extern s32 D_00010AF0;
+extern s32 D_00010CBC;
+extern s32 D_00013258;
+extern s32 D_00013688;
+extern s32 D_00013908;
+extern s32 D_0001390C;
+extern s32 D_00013910;
+extern s32 D_00013948;
+extern s32 D_00013980;
+extern s32 D_00013BAC;
+extern SceKernelPutchar D_00013EB8;
+extern SceSysmemMemoryPartition *D_000140E0;
+extern s32 D_00014134;
+extern s32 D_0001413C;
+extern s32 D_00014264;
+extern s32 D_00014268;
+extern SceSysmemHeap EHeap4UID;
+extern s32 HeapCBUid;
+extern SceSysmemUidLookupFunc g_HeapFuncs[];
+extern SceSysmemUidCB *g_HeapType;
+extern SceSysmemUidLookupFunc g_MemBlockFuncs[];
+extern SceSysmemUidCB *g_MemBlockType;
 extern u32 g_MemInfo_memSize;
 extern SceSysmemMemoryPartition *g_MemInfo_partList;
 extern SceSysmemMemoryPartition *g_MemPartKernel;
@@ -516,9 +520,9 @@ void func_00000724(void);
 s32 func_00000BC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000CC0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000D30(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000D80(SceSysmemObj *arg0, s32 arg1, s32 arg2, s32 ** arg3);
+s32 func_00000D80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00000E18(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_00000E9C(s32);
+s32 func_00000E9C(SceSysmemHeap *heap);
 void func_00000EA0(SceSysmemHeap *heap);
 void func_00000F60(void);
 s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
@@ -536,20 +540,21 @@ s32 func_00001644(void);
 #endif
 s32 func_00001650(void);
 s32 func_0000165C(void);
-s32 func_000017D8(struct Unk_func_000017D8_0 *arg0);
-s32 func_000017E0(struct Unk_func_000017E0_0 *arg0);
+s32 func_000017D8(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 func_000017E0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001A80(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001B24(s32, s32);
-s32 func_00001B6C(SceSysmemObj *arg0);
-s32 func_00001B74(SceSysmemObj *arg0);
+s32 func_00001B6C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
+s32 func_00001B74(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 u32 func_00001CC0(SceUID id);
 u32 func_00001D10(SceUID id);
 SceUID func_00001D60(u32 addr);
 SceUID func_00001DC8(u32 addr);
 void *func_00001EAC(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
-void func_00002EC4(s32 arg0, s32 arg1);
+void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
+void func_00002EC4(SceSysmemMemoryPartition *part, u32 addr);
 void *func_000031E4(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
 void func_000032A0(SceSysmemMemoryPartition *part);
 void func_0000373C(void);
@@ -562,7 +567,7 @@ u32 func_00003FBC(SceUID id);
 s32 func_000041A8(SceSysmemLowheap *lowh, void *addr);
 void func_00004238(s32 arg0, s32 arg1);
 s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
-s32 func_0000435C(SceSysmemObj *lowheap);
+s32 func_0000435C(SceSysmemLowheap *lowh);
 void func_0000437C(void);
 void func_000043DC(void);
 s32 func_000044C0(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
@@ -570,10 +575,10 @@ s32 func_00004500(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 s32 func_00004538(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00004574(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap);
 s32 func_00004788(SceSysmemUidCB *arg0, SceSysmemUidCB *arg1, s32 arg2, s32 arg3);
-s32 func_000048E0(SceSysmemObj *arg0);
+s32 func_000048E0(SceSysmemLowheap *lowh);
 void func_000049E0(SceSysmemLowheap *lowh, u32 size);
 s32 func_00004A38(SceSysmemLowheap *lowh);
-s32 func_00004A60(struct Unk_func_00004A60_0 *arg0);
+s32 func_00004A60(SceSysmemLowheap *lowh);
 void func_00005430(u8 *arg0, u8 *arg1);
 void func_0000547C(u8 *arg0, u8 *arg1, u32 arg2);
 void func_000054E4(u8 *arg0, u8 *arg1);
@@ -690,6 +695,7 @@ s32 sceKernelFreePartitionMemory(SceUID id);
 s32 sceKernelGetAWeDramSaveAddr(void);
 s32 sceKernelGetAllowReplaceUmd(s32 *arg0);
 u32 sceKernelGetBlockHeadAddr(SceUID id);
+u32 sceKernelGetBlockHeadAddrUser(SceUID id);
 s32 sceKernelGetCompiledSdkVersion(void);
 s32 sceKernelGetCompilerVersion(void);
 s32 sceKernelGetDNAS(void);
@@ -784,19 +790,5 @@ s32 suspendIntr(void);
 void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2);
 s32 uidStrnlen(const char *s, s32 max);
 void wmemclear(void *dst, u32 size);
-
-u32 sceKernelGetBlockHeadAddrUser(SceUID id);
-
-void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
-
-extern SceSysmemUidLookupFunc D_0000F3E0[];
-
-extern SceSysmemUidLookupFunc D_0000F438[];
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern char D_0000E098[]; /* "block.c:%s:%04d:type arg illegal: type=%d \n" */
-#endif
-
-extern char D_0000E98C[]; /* "sceKernelSetDdrMemoryProtection" */
 
 #endif

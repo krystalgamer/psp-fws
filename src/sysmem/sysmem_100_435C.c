@@ -18,8 +18,8 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
     }
 }
 
-s32 func_0000435C(SceSysmemObj *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
+s32 func_0000435C(SceSysmemLowheap *lowh) {
+    return (((lowh->size - 0x10) >> 3) - lowh->busyBlocks) * 8 - 8;
 }
 
 void func_0000437C(void) {
@@ -108,7 +108,7 @@ void func_000046D0(void) {
     SYSMEM_DBG_LED(0x01010012);
     _CreateHeap(MpidToCB(1), 0x2000, 1, &heapBlk);
     SYSMEM_DBG_LED(0x01010013);
-    func_00002EC4((s32)MpidToCB(1), (s32)heapBlk);
+    func_00002EC4(MpidToCB(1), (u32)heapBlk);
     EHeap4UID.size = 0x2000;
     EHeap4UID.partId = 1;
     EHeap4UID.firstBlock = heapBlk;

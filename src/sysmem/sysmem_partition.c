@@ -440,12 +440,12 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00001B6C(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B6C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
-s32 func_00001B74(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B74(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
 #if FW_VERSION == 150

@@ -294,14 +294,14 @@ s32 func_00009E40(void) {
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     D_0000C8E0.part = kernelPart;
     *blk = D_0000C8E0;
-    func_00002EC4((s32)blk->part, (s32)blk->addr);
+    func_00002EC4(blk->part, (u32)blk->addr);
 
     ret = sceKernelCreateUID(g_MemBlockType, "Block Managing Structure", k1IsUserMode() ? 0xFF : 0, &uidBlk);
     sysmemAssert(ret == 0, "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(678));
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     D_0000C8EC.part = kernelPart;
     *blk = D_0000C8EC;
-    func_00002EC4((s32)blk->part, (s32)blk->addr);
+    func_00002EC4(blk->part, (u32)blk->addr);
 
     sceKernelGetUIDcontrolBlockWithType(func_00001458("OtherKernelPartition", D_0000C868.attr, D_0000C868.addr, D_0000C868.size), g_PartType, &uidOther);
     part = UID_CB_TO_DATA(uidOther, g_PartType, SceSysmemMemoryPartition);

@@ -181,6 +181,6 @@ s32 func_00004A38(SceSysmemLowheap *lowh) {
     return lowh->busyBlocks == 0;
 }
 
-s32 func_000048E0(SceSysmemObj *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
+s32 func_000048E0(SceSysmemLowheap *lowh) {
+    return (((lowh->size - 0x10) >> 3) - lowh->busyBlocks) * 8 - 8;
 }
