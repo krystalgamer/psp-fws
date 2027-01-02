@@ -721,9 +721,7 @@ s32 func_0001A37C(char *buf, u32 size, s32 a) {
 
 s32 func_0001A3E4(s32 fd, s32 a) {
     SfWriter w;
-    u16 f;
-
-    f = fd;
+    u16 f = fd;
     w.write = func_00019514;
     w.ctx = &f;
     return func_00019798(&w, a);
@@ -1479,9 +1477,7 @@ extern "C" s32 func_0001F664(s32 a0, s32 a1) {
 
 #if FW_VERSION < 282
 s32 func_00022D64(s32 size) {
-    s32 uid;
-
-    uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
+    s32 uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
     return uid;
 }
 
@@ -1518,9 +1514,7 @@ void *func_00022DF4(s32 size) {
 s32 func_00022EB0(void *p) {
     s32 vpl;
     s32 ret;
-    SfBlockHeader *h;
-
-    h = (SfBlockHeader *) ((char *) p - 0x20);
+    SfBlockHeader *h = (SfBlockHeader *) ((char *) p - 0x20);
     if (func_000231F4(h->magic, D_000256F0) != 0) {
         return -1;
     }
@@ -1573,18 +1567,14 @@ s32 func_00023050(const char *a, const char *b, u32 n) {
 }
 
 char *func_00023120(char *dst, const char *src) {
-    char *d;
-
-    d = dst;
+    char *d = dst;
     while ((*d++ = *src++) != 0) {
     }
     return dst;
 }
 
 s32 func_00023194(const char *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     while (*s++ != 0) {
         n++;
     }

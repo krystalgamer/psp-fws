@@ -2280,7 +2280,7 @@ void func_0000FD50(Class_00020098Ex *o);
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 M2C_UNK func_0000FEAC(s32);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o);
-void func_0000FF94(void **arg0);
+void func_0000FF94(struct VList *list);
 void func_0000FFEC(VList *arg0);
 void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2);
 void func_000100B0(SuOptionMenu *arg0);

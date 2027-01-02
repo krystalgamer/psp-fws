@@ -16,9 +16,7 @@ extern "C" s32 func_00014188(SuSfoData *sfo) {
     u32 sz;
     SfEntryRef *ref;
     s32 ret;
-    s32 r;
-
-    r = func_00011F2C(sfo->sfo, D_00020530[7], &ptr, &sz);
+    s32 r = func_00011F2C(sfo->sfo, D_00020530[7], &ptr, &sz);
     if (r < 0) {
 #if FW_VERSION >= 102
         ret = r == (s32)0x80083006 ? 0x80083004 : 0x80083007;
@@ -181,9 +179,7 @@ void func_000145FC(SuStateObj *arg0) {
 
 s32 func_0001A618(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
     u8 ctx[0x30];
-    s32 ret;
-
-    ret = 0x80082002;
+    s32 ret = 0x80082002;
     if (sceSdSetIndex(ctx, mode) < 0) {
         return ret;
     }
@@ -268,13 +264,11 @@ s32 func_0001486C(const char *s, char *out, s32 size) {
 }
 
 s32 func_0001492C(void *arg0) {
-    s32 var_v0;
-
-    var_v0 = -0x1000;
+    s32 ret = -0x1000;
     if (arg0 != NULL) {
-        var_v0 = ((SdSaveParam *)(arg0))->unk100;
+        ret = ((SdSaveParam *)(arg0))->unk100;
     }
-    return var_v0;
+    return ret;
 }
 
 namespace {

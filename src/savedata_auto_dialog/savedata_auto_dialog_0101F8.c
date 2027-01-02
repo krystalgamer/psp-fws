@@ -70,16 +70,14 @@ s32 Obj_10238::Find(const CStr_10238 &name) {
 }
 
 void func_00010304(Class_000201C8 *arg0) {
-    VStrArray *temp_s1;
-
-    temp_s1 = &arg0->unk20;
-    if (temp_s1->count == 0) {
+    VStrArray *obj20 = &arg0->unk20;
+    if (obj20->count == 0) {
         arg0->unk1C = 0;
     } else {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    temp_s1->Clear();
+    obj20->Clear();
 }
 
 void func_00010354(SuStateObj *arg0, s32 arg1, s32 arg2) {

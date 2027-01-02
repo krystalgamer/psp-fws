@@ -127,31 +127,31 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FA18);
 
 #if FW_VERSION == 100
 void func_00005EB4(void) {
-    SuStateObj *temp_s0;
-    temp_s0 = (SuStateObj *)(D_00020A20);
-    func_0000C524(temp_s0->unk30, 0, (s32) "page_listdata");
-    func_0000C524(temp_s0->unk30, 2, (s32) "savedata_title_text");
-    func_0000C524(temp_s0->unk30, 3, (s32) "detail_text");
-    func_0000C524(temp_s0->unk30, 4, (s32) "detail_sub_text");
-    func_0000C524(temp_s0->unk30, 5, (s32) "mini_title_name");
-    func_0000C524(temp_s0->unk30, 6, (s32) "mini_size");
-    func_0000C524(temp_s0->unk30, 7, (s32) "mini_makedate");
-    func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
+    SuStateObj *app;
+    app = (SuStateObj *)(D_00020A20);
+    func_0000C524(app->unk30, 0, (s32) "page_listdata");
+    func_0000C524(app->unk30, 2, (s32) "savedata_title_text");
+    func_0000C524(app->unk30, 3, (s32) "detail_text");
+    func_0000C524(app->unk30, 4, (s32) "detail_sub_text");
+    func_0000C524(app->unk30, 5, (s32) "mini_title_name");
+    func_0000C524(app->unk30, 6, (s32) "mini_size");
+    func_0000C524(app->unk30, 7, (s32) "mini_makedate");
+    func_0000623C((void *) app, func_00001870((void *) app));
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005EB4(void) {
-    SuStateObj *temp_s0;
-    temp_s0 = (SuStateObj *)(D_00020A20);
-    func_0000C524(temp_s0->unk30, 0, (s32) "page_listdata");
-    func_0000C524(temp_s0->unk30, 2, (s32) "savedata_title_text");
-    func_0000C524(temp_s0->unk30, 3, (s32) "detail_text");
-    func_0000C524(temp_s0->unk30, 4, (s32) "detail_sub_text");
-    func_0000C524(temp_s0->unk30, 5, (s32) "mini_title_name");
-    func_0000C524(temp_s0->unk30, 6, (s32) "mini_size");
-    func_0000C524(temp_s0->unk30, 7, (s32) "mini_makedate");
-    func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
+    SuStateObj *app;
+    app = (SuStateObj *)(D_00020A20);
+    func_0000C524(app->unk30, 0, (s32) "page_listdata");
+    func_0000C524(app->unk30, 2, (s32) "savedata_title_text");
+    func_0000C524(app->unk30, 3, (s32) "detail_text");
+    func_0000C524(app->unk30, 4, (s32) "detail_sub_text");
+    func_0000C524(app->unk30, 5, (s32) "mini_title_name");
+    func_0000C524(app->unk30, 6, (s32) "mini_size");
+    func_0000C524(app->unk30, 7, (s32) "mini_makedate");
+    func_0000623C((void *) app, func_00001870((void *) app));
 }
 #endif
 
@@ -206,22 +206,20 @@ void func_00005F78(void) {
 
 #if FW_VERSION < 150
 s32 func_00006038(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0;
+    s32 ret;
+    s32 ret2 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        temp_v0 = func_0000618C((SuPageCtx *)arg0, func_00001870(arg0));
-        var_v1 = temp_v0;
-        if (temp_v0 >= 0) {
+        ret = func_0000618C((SuPageCtx *)arg0, func_00001870(arg0));
+        ret2 = ret;
+        if (ret >= 0) {
 #if FW_VERSION >= 102
-            var_v1 = func_000067C8(arg0, arg1);
+            ret2 = func_000067C8(arg0, arg1);
 #else
-            var_v1 = func_000067C8(arg0);
+            ret2 = func_000067C8(arg0);
 #endif
         }
     }
-    return var_v1;
+    return ret2;
 }
 #endif
 
@@ -436,18 +434,18 @@ void func_0000456C(M2C_UNK arg0) {
 
 #if FW_VERSION == 100
 void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
-    SuAppCtx *temp_s0;
-    void **temp_a0;
+    SuAppCtx *app;
+    void **pageMgr;
 
-    temp_s0 = (SuAppCtx *)D_00020A20;
-    if (temp_s0 != 0) {
+    app = (SuAppCtx *)D_00020A20;
+    if (app != 0) {
         if (arg1_->code != -1) {
-            if (temp_s0->state >= 3) {
-                func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
-                func_0000C82C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
-                temp_a0 = temp_s0->pageMgr;
-                ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-                func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
+            if (app->state >= 3) {
+                func_0000C6BC(app->widgetMap, arg0->unk1CC);
+                func_0000C82C((SuAskDialog *)app->widgetMap, arg0->unk1CC, arg1_->code);
+                pageMgr = app->pageMgr;
+                ((M2C_UNK (*)(void **, void *))((SuVt *)(*pageMgr))->fn0C)(pageMgr, arg0);
+                func_00005970((s32) app->pageMgr, (s32) arg0);
             }
         }
     }
@@ -456,17 +454,17 @@ void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
-    SuAppCtx *temp_s0;
-    void **temp_a0;
+    SuAppCtx *app;
+    void **pageMgr;
 
-    temp_s0 = (SuAppCtx *)D_00020A20;
-    if (temp_s0 != 0) {
+    app = (SuAppCtx *)D_00020A20;
+    if (app != 0) {
         if (arg1_->code != -1) {
-            func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
-            func_0000C82C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
-            temp_a0 = temp_s0->pageMgr;
-            ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
-            func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
+            func_0000C6BC(app->widgetMap, arg0->unk1CC);
+            func_0000C82C((SuAskDialog *)app->widgetMap, arg0->unk1CC, arg1_->code);
+            pageMgr = app->pageMgr;
+            ((M2C_UNK (*)(void **, void *))((SuVt *)(*pageMgr))->fn0C)(pageMgr, arg0);
+            func_00005970((s32) app->pageMgr, (s32) arg0);
         }
     }
 }

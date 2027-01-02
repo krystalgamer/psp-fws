@@ -36,10 +36,10 @@ void func_00002D74(s32 a0) {
 
 #if FW_VERSION < 201
 extern "C" void func_00002EB0(SuPageCtx *arg0, s32 arg1) {
-    SuHost *temp_a0;
+    SuHost *host;
     if (arg0 == NULL) return;
-    temp_a0 = arg0->host;
-    if (temp_a0->GetView24()->PageRoot("page_info") == 0) return;
+    host = arg0->host;
+    if (host->GetView24()->PageRoot("page_info") == 0) return;
     if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
     if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
 }
@@ -108,10 +108,8 @@ extern "C" void func_00003A80(s32 a, paf::PhEvent *ev) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002F7C(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
-    switch (temp_v1) {                              /* irregular */
+    s32 obj30 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
+    switch (obj30) {                              /* irregular */
     case 1:
         func_00009528(arg0, arg1, (s32) D_00022EE0);
         break;
@@ -129,10 +127,8 @@ extern "C" s32 func_00008E70(s32, s32, s32);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00002C0C(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
-    switch (temp_v1) {                              /* irregular */
+    s32 obj30 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
+    switch (obj30) {                              /* irregular */
     case 1:
         func_00008E70(arg0, arg1, (s32) D_00022EE0);
         break;
@@ -167,14 +163,14 @@ extern "C" s32 func_000063BC(void *a, void *b, s32 c);
 extern "C" s32 func_00006DD8(void *a, void *b, s32 c);
 
 extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
-    SuHost *temp_a0;
+    SuHost *host2;
     void *page;
     if (arg0 == NULL) return 0;
-    temp_a0 =  arg0->host;
+    host2 =  arg0->host;
 #if FW_VERSION < 150
-    page = temp_a0->GetView24()->PageRoot("page_operate");
+    page = host2->GetView24()->PageRoot("page_operate");
 #else
-    page = temp_a0->GetView24()->PageRoot("page_operate");
+    page = host2->GetView24()->PageRoot("page_operate");
 #endif
     if (page == 0) return 0;
     switch (arg0->host->mode30) {

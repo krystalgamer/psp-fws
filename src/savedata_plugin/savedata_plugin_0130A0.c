@@ -6,25 +6,15 @@
 
 #if FW_VERSION >= 282
 void func_000130A0(VList *list) {
-    VListNode *temp_v0;
-    VListNode *var_v1;
-    VListNode *temp_s0;
-    VListNode *var_v0;
-
-    var_v1 = list->head;
-    var_v0 = var_v1->next;
-    if (var_v0 != var_v1) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = list->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
+    VListNode *node = list->head->next;
+    while (node != list->head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        node = next;
     }
-    var_v1->next = var_v1;
+    list->head->next = list->head;
     list->count = 0;
-    temp_v0 = list->head;
-    temp_v0->prev = temp_v0;
+    list->head->prev = list->head;
 }
 #endif
 
@@ -177,16 +167,14 @@ s32 func_00011024(void) {
 }
 
 void func_00011110(Class_00022B58 *arg0) {
-    VStrArray *temp_s1;
-
-    temp_s1 = &arg0->unk20;
-    if (temp_s1->count == 0) {
+    VStrArray *obj20 = &arg0->unk20;
+    if (obj20->count == 0) {
         arg0->unk1C = 0;
     } else {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    temp_s1->Clear();
+    obj20->Clear();
 }
 
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
@@ -430,18 +418,18 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022778);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_000128E4(SpPageFlags *arg0, SdSaveParam *arg1) {
-    s32 var_v1;
-    u8 temp_a0;
-    u8 temp_v0;
+    s32 ret;
+    u8 pos;
+    u8 size;
 
-    var_v1 = 0;
+    ret = 0;
     if (arg1 != NULL) {
-        temp_a0 = arg0->unk4C;
-        if ((temp_a0 != 0) && ((temp_v0 = arg1->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
-            var_v1 = 0;
+        pos = arg0->unk4C;
+        if ((pos != 0) && ((size = arg1->unkA30, ret = 1, (size == 0)) || (pos >= size))) {
+            ret = 0;
         }
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -475,18 +463,18 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022738);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013ABC);
 
 s32 func_00013C24(struct Unk_func_00013C24_0 *arg0, struct Unk_func_00013C24_1 *arg1) {
-    s32 var_v1;
-    u8 temp_a0;
-    u8 temp_v0;
+    s32 ret;
+    u8 pos;
+    u8 size;
 
-    var_v1 = 0;
+    ret = 0;
     if (arg1 != NULL) {
-        temp_a0 = arg0->unk4C;
-        if ((temp_a0 != 0) && ((temp_v0 = arg1->unkA30, var_v1 = 1, (temp_v0 == 0)) || (temp_a0 >= temp_v0))) {
-            var_v1 = 0;
+        pos = arg0->unk4C;
+        if ((pos != 0) && ((size = arg1->unkA30, ret = 1, (size == 0)) || (pos >= size))) {
+            ret = 0;
         }
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -881,9 +869,7 @@ s32 func_00013E50(SuRdr *p) {
 }
 
 s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
-    s32 var_v0;
-
-    var_v0 = 0x80084002;
+    s32 ret = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
             *arg2 = arg0->unk138;
@@ -891,9 +877,9 @@ s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
         if (arg1 != NULL) {
             *arg1 = arg0->unk134;
         }
-        var_v0 = 0;
+        ret = 0;
     }
-    return var_v0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013EBC);
@@ -1031,25 +1017,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001603C);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 s32 func_00016100(s32 arg0) {
-    s32 var_v0;
-
-    var_v0 = func_00015EAC();
-    if (var_v0 >= 0) {
-        var_v0 = func_0001603C(arg0);
+    s32 ret = func_00015EAC();
+    if (ret >= 0) {
+        ret = func_0001603C(arg0);
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 201
 s32 func_00016100(s32 arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80083015;
+    s32 ret = 0x80083015;
     if (func_00015EAC() >= 0) {
-        var_v1 = func_0001603C(arg0);
+        ret = func_0001603C(arg0);
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -1115,10 +1097,8 @@ s32 func_00016800(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016810);
 
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-
-    temp_a1 = arg1 * 2;
-    *arg0 = (*arg0 & ~(3 << temp_a1)) | (arg2 << temp_a1);
+    s32 size = arg1 * 2;
+    *arg0 = (*arg0 & ~(3 << size)) | (arg2 << size);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016850);
@@ -1166,10 +1146,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000162E8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001654C);
 
 void func_000155D8(s32 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-
-    temp_a1 = arg1 * 2;
-    *arg0 = (*arg0 & ~(3 << temp_a1)) | (arg2 << temp_a1);
+    s32 size = arg1 * 2;
+    *arg0 = (*arg0 & ~(3 << size)) | (arg2 << size);
 }
 
 void func_000155FC(s32 *arg0, s32 arg1) {
@@ -1181,10 +1159,8 @@ void func_000155FC(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001656C);
 
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2) {
-    s32 temp_a1;
-
-    temp_a1 = arg1 * 2;
-    *arg0 = (*arg0 & ~(3 << temp_a1)) | (arg2 << temp_a1);
+    s32 size = arg1 * 2;
+    *arg0 = (*arg0 & ~(3 << size)) | (arg2 << size);
 }
 
 void func_0001696C(s32 *arg0, s32 arg1) {
@@ -1264,13 +1240,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016C28_v201);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_00016D90(SdSaveParam *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0x80084002;
+    s32 ret = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = arg0->unk100;
+        ret = arg0->unk100;
     }
-    return var_v0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016DA8);
@@ -1286,13 +1260,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016E1C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016E58);
 
 s32 func_00016E64(void) {
-    s32 var_a0;
-
-    var_a0 = 0;
+    s32 ret = 0;
     if (((SuStateObj *)&D_000213E4)->unk00 != 0) {
-        var_a0 = ((SuStateObj *)&D_000213E4)->unk04;
+        ret = ((SuStateObj *)&D_000213E4)->unk04;
     }
-    return var_a0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016E84);
@@ -1328,13 +1300,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00017B64);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016D6C);
 
 s32 func_00016ED4(struct Unk_func_00016ED4_0 *arg0) {
-    s32 var_v0;
-
-    var_v0 = 0x80084002;
+    s32 ret = 0x80084002;
     if (arg0 != NULL) {
-        var_v0 = arg0->unk100;
+        ret = arg0->unk100;
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -1356,13 +1326,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016FA8);
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
 s32 func_00016FA8(void) {
-    s32 var_a0;
-
-    var_a0 = 0;
+    s32 ret = 0;
     if (D_00023028.unk0 != 0) {
-        var_a0 = D_00023028.unk4;
+        ret = D_00023028.unk4;
     }
-    return var_a0;
+    return ret;
 }
 #endif
 
@@ -1456,13 +1424,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001851C);
 
 #if FW_VERSION >= 351
 M2C_UNK *func_00018A44(s32 arg0) {
-    M2C_UNK *var_v0;
-
-    var_v0 = NULL;
+    M2C_UNK *ret = NULL;
     if ((arg0 & 0xFF) == 0) {
-        var_v0 = &D_00022B18;
+        ret = &D_00022B18;
     }
-    return var_v0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00018A60);
@@ -1530,13 +1496,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000195F8);
 
 #if FW_VERSION == 271
 M2C_UNK *func_00018A1C(s32 arg0) {
-    M2C_UNK *var_v0;
-
-    var_v0 = NULL;
+    M2C_UNK *ret = NULL;
     if ((arg0 & 0xFF) == 0) {
-        var_v0 = &D_00022B20_v271;
+        ret = &D_00022B20_v271;
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -1566,13 +1530,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000189EC);
 
 #if FW_VERSION >= 282 && FW_VERSION < 351
 M2C_UNK *func_00018A44(s32 arg0) {
-    M2C_UNK *var_v0;
-
-    var_v0 = NULL;
+    M2C_UNK *ret = NULL;
     if ((arg0 & 0xFF) == 0) {
-        var_v0 = &D_00022B18;
+        ret = &D_00022B18;
     }
-    return var_v0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00018A60);
@@ -1715,17 +1677,17 @@ void VStrArray::PushBack(const VStr &s) {
 }
 
 void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
-    s32 temp_v0;
+    s32 data;
     s32 temp_v1;
 
     ((Str_00011150 *) ((arg0->unk0 + (arg0->unk4 * 0xC)) - 0xC))->~Str_00011150();
     temp_v1 = arg0->unk4 - 1;
-    temp_v0 = arg0->unk8;
+    data = arg0->unk8;
     arg0->unk4 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
+    if (temp_v1 >= (data - 0x14)) {
 
     } else {
-        func_000190E0((s32) arg0, temp_v0 - 0xA);
+        func_000190E0((s32) arg0, data - 0xA);
     }
 }
 

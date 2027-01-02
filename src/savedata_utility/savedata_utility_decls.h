@@ -3275,7 +3275,7 @@ s32 func_0000F968(SuStateObj *arg0);
 void func_0000F970(Class_00025348 *o);
 u32 func_0000F9CC(SuStateObj *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
-void func_0000FBB4(void **arg0);
+void func_0000FBB4(struct VList *list);
 void ***func_0000FC68(void ***arg0, SuVec *arg1, void **arg2);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
@@ -3562,7 +3562,7 @@ void func_00016E94(s32 w, s32 arg1, s32 arg2, s32 arg);
 #endif
 void func_00016EC0(s32 a, s32 b, s32 c, Class_00024FA8 *o);
 s32 func_00016F4C(s32);
-void func_00017010(void **arg0);
+void func_00017010(struct VList *list);
 void func_00017068(VList *list);
 void ***func_000170C4(void ***arg0, struct Unk_func_000170C4_1 *arg1, void **arg2);
 void func_000172AC(M2C_UNK **arg0);

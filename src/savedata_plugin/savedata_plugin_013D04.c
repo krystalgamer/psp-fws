@@ -131,9 +131,7 @@ extern "C" extern const char D_0002292C[];
 
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_00013040(void) {
-    s32 r;
-
-    r = func_00015068(D_0002292C);
+    s32 r = func_00015068(D_0002292C);
     if (r != 1) {
         if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
             r = sceIoMkdir(D_0002292C, 0x1FF);
@@ -164,9 +162,7 @@ extern "C" extern const char D_0002293C[];
 
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_00013040(void) {
-    s32 r;
-
-    r = func_00015068(D_0002293C);
+    s32 r = func_00015068(D_0002293C);
     if (r != 1) {
         if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
             r = sceIoMkdir(D_0002293C, 0x1FF);
@@ -778,32 +774,32 @@ fail:
 
 #if FW_VERSION < 103
 s32 func_00014358(const char *name, void *out) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
     sce_paf_private_sprintf(path, D_000213F8, D_000227EC, name, D_000213EC);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         return r;
     }
-    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    sce_paf_private_memcpy(out, &st.st_mtime, 0x10);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00014358(const char *name, void *out) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
     sce_paf_private_sprintf(path, D_00022800, D_000227EC, name);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         return r;
     }
-    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    sce_paf_private_memcpy(out, &st.st_mtime, 0x10);
     return 0;
 }
 #endif
@@ -816,7 +812,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_000213F8);
 
 #if FW_VERSION < 201
 s32 func_000143D4(const char *pFilePath, s32 *size) {
-    u8 st[0x60];
+    SceIoStat st;
     s32 r;
 
     if (pFilePath == NULL) {
@@ -830,12 +826,12 @@ s32 func_000143D4(const char *pFilePath, s32 *size) {
         sce_paf_private___assert(D_00022838, 0x306, "sceSdGetFileSize", "pFilePath != NULL");
 #endif
     }
-    r = sceIoGetstat(pFilePath, st);
+    r = sceIoGetstat(pFilePath, &st);
     if (r != 0) {
         *size = 0;
         return r;
     }
-    *size = *(s32 *) (st + 8);
+    *size = (s32) st.st_size;
     return 0;
 }
 #endif
@@ -854,7 +850,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022838);
 
 #if FW_VERSION < 201
 s32 func_0001445C(const char *pDirName, const char *pFileName, s32 *size) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
@@ -881,12 +877,12 @@ s32 func_0001445C(const char *pDirName, const char *pFileName, s32 *size) {
 #endif
     }
     sce_paf_private_sprintf(path, D_000213F8, D_000227EC, pDirName, pFileName);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         *size = 0;
         return r;
     }
-    *size = *(s32 *) (st + 8);
+    *size = (s32) st.st_size;
     return 0;
 }
 #endif

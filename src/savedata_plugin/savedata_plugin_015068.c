@@ -9,9 +9,7 @@
 #if FW_VERSION < 152
 s32 func_00015068(const char *path) {
     u8 stat[0x58];
-    s32 ret;
-
-    ret = sceIoGetstat(path, stat);
+    s32 ret = sceIoGetstat(path, stat);
     if (ret < 0) {
         return ret;
     }
@@ -22,9 +20,7 @@ s32 func_00015068(const char *path) {
 #if FW_VERSION == 152
 extern "C" s32 func_00015068(const char *path) {
     u8 stat[0x58];
-    s32 ret;
-
-    ret = sceIoGetstat(path, stat);
+    s32 ret = sceIoGetstat(path, stat);
     if (ret < 0) {
         return ret;
     }

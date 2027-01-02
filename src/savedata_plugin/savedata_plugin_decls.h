@@ -3055,7 +3055,7 @@ s32 func_00010814(SuListPage *page, s32 idx);
 s32 func_00012AB0(SuListPage *page, s32 idx);
 s32 func_00010994(SuStateObj *arg0);
 void func_0001099C(Class_000227B8Ex *o);
-void func_00010BE0(void **arg0);
+void func_00010BE0(struct VList *list);
 s32 func_00010C38(s32);
 void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_00011004(Class_00022B58 *arg0);
@@ -3133,7 +3133,7 @@ void func_00012ECC(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg);
 void func_00012ECC(s32 w, s32 arg1, s32 arg2, s32 arg);
 #endif
 void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o);
-void func_00013048(void **arg0);
+void func_00013048(struct VList *list);
 void func_000130A0(VList *list);
 extern "C" void func_000130FC(VList *a0, Class_000212C0 *const *a1);
 void func_0001317C(VList *l, Class_000212C0 *const *v);

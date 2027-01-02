@@ -117,14 +117,14 @@ s32 func_000069B0(SuPageCtx *arg0)
 #if FW_VERSION < 150
 {
     s32 temp_a1;
-    s32 var_v0;
+    s32 ret;
     s32 var_v1;
 
     func_0000F76C((SuStateObj *)(arg0->pageMgr), 1);
     temp_a1 = (s32) arg0->unk54;
-    var_v0 = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_00004EB0((struct Sd4EB0Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
-        var_v1 = var_v0;
+    ret = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((ret < 0) || (ret = func_00004EB0((struct Sd4EB0Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (ret < 0))) {
+        var_v1 = ret;
     }
     return var_v1;
 }
@@ -633,17 +633,15 @@ extern const float D_0001FC2C = 200.0f;
 
 #if FW_VERSION < 150
 s32 func_00007458(SuStateObj *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 0;
+    s32 ret = 0;
     if (Job_isCanceled(arg1) == 0) {
 #if FW_VERSION >= 102
-        var_v1 = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800, 0, 0);
+        ret = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800, 0, 0);
 #else
-        var_v1 = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800);
+        ret = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800);
 #endif
     }
-    return var_v1;
+    return ret;
 }
 #endif
 

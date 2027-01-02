@@ -272,16 +272,14 @@ s32 func_000062B0(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
 
 u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2) {
     s32 temp_v1;
-    u32 var_a3;
-
-    var_a3 = 0;
+    u32 ret = 0;
     if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (arg1->unk00 != 0)) {
         temp_v1 = arg1->unk04;
         if (temp_v1 != 0) {
-            var_a3 = (u32) ((temp_v1 + arg2) - 1) / arg2;
+            ret = (u32) ((temp_v1 + arg2) - 1) / arg2;
         }
     }
-    return var_a3;
+    return ret;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024F40);
