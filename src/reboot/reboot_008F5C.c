@@ -1377,7 +1377,7 @@ s32 func_00008D1C(SceIoIob *iob) {
     u32 oldK1 = shiftK1Noreorder();
     s32 unitNum;
     UFatUnit *unit;
-    void *buf;
+    UFatBuf *buf;
 
     if (k1IsUserMode()) {
         Kprintf("lfatfs.c:%s:returns SCE_ERROR_ERRNO_EACCESS\n", "ufat_umount");
@@ -1402,9 +1402,9 @@ s32 func_00008D1C(SceIoIob *iob) {
         return 0x80010018;
     }
     func_0000E178();
-    for (buf = D_00017350; buf != NULL; buf = *(void **)buf) {
-        if (*(UFatUnit **)((u8 *)buf + 8) == unit) {
-            *(s32 *)((u8 *)buf + 0x10) = -1;
+    for (buf = D_00017350; buf != NULL; buf = buf->next) {
+        if (buf->unit == unit) {
+            buf->sector = -1;
         }
     }
     unit->flags &= ~1;
@@ -2854,11 +2854,11 @@ s32 func_0000BDB0(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
             if (n > 0) {
                 UFatBuf *b;
                 s32 bytes;
-                for (b = D_00017350; b != NULL; b = *(UFatBuf **)b) {
-                    if (*(UFatUnit **)((u8 *)b + 8) == unit) {
-                        s32 bsec = *(s32 *)((u8 *)b + 0x10);
+                for (b = D_00017350; b != NULL; b = b->next) {
+                    if (b->unit == unit) {
+                        s32 bsec = b->sector;
                         if (bsec >= sec && bsec < sec + n) {
-                            *(s32 *)((u8 *)b + 0x10) = -1;
+                            b->sector = -1;
                         }
                     }
                 }

@@ -104,7 +104,7 @@ s32 func_0000477C(u8 *buf, u32 size, u32 *newsize) {
         goto cleanup;
     }
     {
-        REBOOT_MEMCMP(ret, D_00014EA8, (const char *)(buf + 0xD0), 4);
+        REBOOT_MEMCMP(ret, D_00014EA8, (const char *)&buf[0xD0], 4);
         if (ret != 0) {
             ret = -3;
             goto cleanup;
@@ -145,7 +145,7 @@ s32 func_0000477C(u8 *buf, u32 size, u32 *newsize) {
             goto restore;
         }
 
-        REBOOT_MEMCMP(ret, (const char *)buf, (const char *)(D_00014D04 + 0xD4), 0x14);
+        REBOOT_MEMCMP(ret, (const char *)buf, (const char *)&D_00014D04[0xD4], 0x14);
         if (ret != 0) {
             ret = -3;
             goto restore;
@@ -154,7 +154,7 @@ s32 func_0000477C(u8 *buf, u32 size, u32 *newsize) {
         for (i = 0; i < 0x70; i++)
             buf[0x40 + i] ^= D_00014E54[0x14 + i];
 
-        if (func_00004670((u32 *)(buf + 0x2C), 0x70) < 0) {
+        if (func_00004670((u32 *)&buf[0x2C], 0x70) < 0) {
             ret = -1;
             goto restore;
         }
