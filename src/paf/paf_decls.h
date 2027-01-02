@@ -2488,6 +2488,7 @@ struct Unk_func_0000EA94_0 {
 struct Unk_func_0000EB14_0 {
     u8 pad0[0x8];
     s32 unk8;
+    s32 unkC;
 };
 
 struct Unk_func_0000EB48_0 {

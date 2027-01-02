@@ -47,9 +47,11 @@ void func_0000CC8C(struct Unk_func_0000CC8C_0 *arg0) {
 }
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1930);
 
 INCLUDE_RODATA("nonmatchings/pafmini_00CC38", D_000D1940);
+#endif
 
 #if FW_VERSION < 201
 extern const char D_000FD9F8[40] = "unknown animation function type. - %d\n";

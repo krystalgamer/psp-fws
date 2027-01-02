@@ -3,6 +3,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* lang: c++ */
+/* data-align: 16 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"
@@ -226,3 +227,8 @@ void func_0000E33C(struct PafAnimTimer *arg0) {
     }
 }
 #endif
+
+/* the vtables of PhEvent and its first subclass; their destructors are above */
+INCLUDE_RODATA("nonmatchings/pafmini_00DC60", D_000D1930);
+
+INCLUDE_RODATA("nonmatchings/pafmini_00DC60", D_000D1940);

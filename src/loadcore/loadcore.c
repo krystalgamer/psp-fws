@@ -6258,12 +6258,83 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
 INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION < 152
+/* the address range that the segments of a ~PSP file span */
+static inline void calcCodeSize(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
+    u32 end;
+    s32 i;
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
+    if (execInfo->execAttribute & 2)
+        execInfo->elfType = 3;
+    else
+        execInfo->elfType = 1;
+    execInfo->topAddr = hdr->segAddress[0];
+    execInfo->modCodeSize = 0;
+    end = 0;
+    for (i = 0; i < hdr->nSegments; i++) {
+        if (hdr->segAddress[i] < execInfo->topAddr)
+            execInfo->topAddr = hdr->segAddress[i];
+        if (end < hdr->segAddress[i] + hdr->segSize[i])
+            end = hdr->segAddress[i] + hdr->segSize[i];
+    }
+    execInfo->modCodeSize = end - execInfo->topAddr;
+}
+
+static inline void setDecryptResult(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
+    if (ret == 0)
+        execInfo->isDecrypted = 1;
+    else
+        execInfo->isDecrypted = 0;
+}
+
+s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
+{
+    u32 buf[4];
+    s32 ret;
+
+    execInfo->isDecrypted = 0;
+    if (((u32)hdr & 0x3F) != 0)
+        return 0;
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->entry;
+        if (hdr->modInfoOffset < 0) {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = BITS(hdr->modInfoOffset, 0, 31);
+        } else {
+            execInfo->isKernelMod = 1;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == 0) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        ret = func_00004490(hdr, execInfo, buf);
+        if (ret < 0)
+            return ret;
+        if (ret == 0x8002013A) {
+            if (D_000075B4 == NULL)
+                return 0;
+            ret = ((s32 (*)(PspHeader *, u32, u32 *))D_000075B4)(hdr, execInfo->execSize, buf);
+            setDecryptResult(execInfo, ret);
+        } else if (ret == 0) {
+            return 0;
+        }
+        return ret;
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152

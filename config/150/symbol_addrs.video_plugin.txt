@@ -2064,7 +2064,7 @@ func_00029910_v150 = 0x00029910; // type:func rom:0x29990
 func_0002B0C4_v150 = 0x0002B0C4; // type:func rom:0x2B144
 func_0002B9C0_v150 = 0x0002B9C0; // type:func rom:0x2BA40
 func_0002E704_v150 = 0x0002E704; // type:func rom:0x2E784
-func_00034BB8_v150 = 0x00034BB8; // type:func rom:0x34C38
+_ZN9VidScreen9DrawStripEihb = 0x00034BB8; // type:func rom:0x34C38
 // shared names (tools/add_version.py) end
 _ZN14Class_00043FF0D2Ev = 0x0002D944; // type:func
 _ZN14Class_00043FF0D1Ev = 0x0002D954; // type:func

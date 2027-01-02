@@ -576,7 +576,7 @@ public:
     virtual int vfuncCC(int item);
     virtual void vfuncD0(s32, s32);
     void Redraw();
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhList(PhWidget *parent, PhAppear *appear);
 #endif
     int SetItemNum(int);
@@ -624,7 +624,7 @@ public:
 
 class PhMenuList : public PhList {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhMenuList(PhWidget *parent, PhAppear *appear);
 #endif
     virtual ~PhMenuList();
@@ -661,6 +661,10 @@ public:
     float unk6F4;
     u8 pad6F8[4];
     PhWidget *unk6FC;
+#else
+    s32 unk6D4;
+    float unk6D8[10];
+    PhWidget *unk700;
 #endif
 #else
     u8 unk350[0x6D0 - sizeof(PhList)];
@@ -771,7 +775,7 @@ class PhSRender;
 
 class PhScroll : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhScroll(PhWidget *parent, PhAppear *appear);
 #endif
     static const char *WidgetType();
@@ -877,7 +881,7 @@ class PhSRender;
 
 class PhProgress : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhProgress(PhWidget *parent, PhAppear *appear);
     s32 unk330;
     float unk334;
@@ -895,7 +899,7 @@ public:
 
 class PhIPAddr : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhIPAddr(PhWidget *parent);
 #endif
     static const char *WidgetType();
@@ -935,7 +939,7 @@ public:
 
 class PhXmBar : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhXmBar(PhWidget *parent, PhAppear *appear);
 #endif
     static const char *WidgetType();
