@@ -1502,13 +1502,13 @@ void Class_00024F70::ScanDir(void *job) {
     s32 fd;
 
     dent.d_private = priv;
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         while (sceIoDread(fd, pd) > 0) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -1521,13 +1521,13 @@ void Class_00024F70::ScanDir(void *job) {
         }
         sceIoDclose(fd);
     }
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         while (sceIoDread(fd, pd) > 0) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
