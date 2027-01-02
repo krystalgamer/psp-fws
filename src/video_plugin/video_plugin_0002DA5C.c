@@ -10,9 +10,6 @@
 extern PsLL D_00045B9C;
 extern PsLL D_00045BA8;
 
-
-
-
 extern "C" s32 sceKernelGetThreadId(void);
 
 #if FW_VERSION < 201
@@ -55,22 +52,7 @@ M2C_UNK *func_0002DB20(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 *func_0002DB20(s32 arg0) {
-    void *sp0;
-    s32 *var_s0;
-    s32 temp_v0;
-
-    var_s0 = &D_0004A708;
-    temp_v0 = func_0002D4DC(arg0, &sp0);
-    if (temp_v0 != 0) {
-        var_s0 = temp_v0 + 4;
-    }
-    return var_s0;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 *func_0002DB20(s32 arg0) {
     void *sp0;
     s32 *var_s0;
@@ -108,44 +90,17 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
 #endif
     return -5;
 }
-#endif
 
-#if FW_VERSION == 150
 struct SceKernelThreadInfo_2D {
     u32 pad0[0x10];
     u32 currentPriority;
     u32 pad1[0xB];
 };
 
-
 extern "C" s32 sceKernelReferThreadStatus(s32, void *);
-
-extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
-    SceKernelThreadInfo_2D info;
-    u32 tmp;
-    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
-    if (e != 0) {
-        if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
-            return -5;
-        }
-        *out = info.currentPriority;
-    } else {
-        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
-    }
-    return 0;
-}
 #endif
 
-#if FW_VERSION == 152
-struct SceKernelThreadInfo_2D {
-    u32 pad0[0x10];
-    u32 currentPriority;
-    u32 pad1[0xB];
-};
-
-
-extern "C" s32 sceKernelReferThreadStatus(s32, void *);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
     u32 tmp;
@@ -163,14 +118,6 @@ extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
 #endif
 
 #if FW_VERSION < 150
-struct SceKernelThreadInfo_2D {
-    u32 pad0[0x10];
-    u32 currentPriority;
-    u32 pad1[0xB];
-};
-
-extern "C" s32 sceKernelReferThreadStatus(s32, void *);
-
 extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
     u32 tmp;
@@ -600,19 +547,6 @@ s32 func_0003089C(s32 *arg0, s32 *arg1) {
     arg1[1] = b + 6;
     return 0;
 }
-
-extern "C" s32 func_000308E8(ClipTable *t, s32 idx, ClipRecord **out) {
-    if (idx < 0 || idx >= t->count) {
-        return 6;
-    }
-    *out = t->items;
-    if (idx > 0) {
-        do {
-            ++*out;
-        } while (--idx != 0);
-    }
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -623,7 +557,9 @@ s32 func_0002FD88(s32 *arg0, s32 *arg1) {
     arg1[1] = b + 6;
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002FDD4(ClipTable *t, s32 idx, ClipRecord **out) {
     if (idx < 0 || idx >= t->count) {
         return 6;
@@ -689,134 +625,46 @@ extern "C" s32 func_0002E704(s32 a0, s32 idx, Rec_2E704 *out) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" {
-    extern const char D_000445E4[];
-    char *sce_paf_private_strcpy(char *, const char *);
-    char *sce_paf_private_strcat(char *, const char *);
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" {
-    extern const char D_000445E4[];
-    char *sce_paf_private_strcpy(char *, const char *);
-    char *sce_paf_private_strcat(char *, const char *);
-}
-
-extern "C" s32 func_0002E7D0(const char *name, u8 *dir, u32 *out) {
-    char buf[0x100];
-    sce_paf_private_strcpy(buf, (const char *)(dir + 8));
-    sce_paf_private_strcat(buf, D_000445E4);
-    sce_paf_private_strcat(buf, name);
-    sce_paf_private_strcat(buf, ".MPS");
-    void *fp = ((void *(*)(const char *))func_0002DF54)(buf);
-    s32 ret = 0;
-    if (fp == 0) {
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 2) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    *out = ((u32 (*)(void *))func_0002E058)(fp) >> 11;
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 0) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *))func_0002DFC8)(fp) == 1) {
-        ret = 5;
-    }
-done:
-    ((void (*)(void *))func_0002DFC8)(fp);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
-extern "C" {
-    extern const char D_000445E4[];
-    char *sce_paf_private_strcpy(char *, const char *);
-    char *sce_paf_private_strcat(char *, const char *);
-}
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-extern "C" s32 func_0002E7D0(const char *name, u8 *dir, u32 *out) {
-    char buf[0x100];
-    sce_paf_private_strcpy(buf, (const char *)(dir + 8));
-    sce_paf_private_strcat(buf, D_000445E4);
-    sce_paf_private_strcat(buf, name);
-    sce_paf_private_strcat(buf, ".MPS");
-    void *fp = ((void *(*)(const char *))func_0002DF54)(buf);
-    s32 ret = 0;
-    if (fp == 0) {
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 2) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    *out = ((u32 (*)(void *))func_0002E058)(fp) >> 11;
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 0) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *))func_0002DFC8)(fp) == 1) {
-        ret = 5;
-    }
-done:
-    ((void (*)(void *))func_0002DFC8)(fp);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445D4);
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_0002E7D0(const char *name, u8 *dir, u32 *out) {
-    char buf[0x100];
-    sce_paf_private_strcpy(buf, (const char *)(dir + 8));
-    sce_paf_private_strcat(buf, D_000445E4);
-    sce_paf_private_strcat(buf, name);
-    sce_paf_private_strcat(buf, ".MPS");
-    void *fp = ((void *(*)(const char *))func_0002DF54)(buf);
-    s32 ret = 0;
-    if (fp == 0) {
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 2) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    *out = ((u32 (*)(void *))func_0002E058)(fp) >> 11;
-    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 0) != 0) {
-        ((void (*)(void *))func_0002DFC8)(fp);
-        ret = 2;
-        goto done;
-    }
-    if (((s32 (*)(void *))func_0002DFC8)(fp) == 1) {
-        ret = 5;
-    }
-done:
-    ((void (*)(void *))func_0002DFC8)(fp);
-    return ret;
-}
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445D4);
-#endif
-
 #if FW_VERSION < 201
+extern "C" {
+    extern const char D_000445E4[];
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+}
+
+extern "C" s32 func_0002E7D0(const char *name, u8 *dir, u32 *out) {
+    char buf[0x100];
+    sce_paf_private_strcpy(buf, (const char *)(dir + 8));
+    sce_paf_private_strcat(buf, D_000445E4);
+    sce_paf_private_strcat(buf, name);
+    sce_paf_private_strcat(buf, ".MPS");
+    void *fp = ((void *(*)(const char *))func_0002DF54)(buf);
+    s32 ret = 0;
+    if (fp == 0) {
+        ret = 2;
+        goto done;
+    }
+    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 2) != 0) {
+        ((void (*)(void *))func_0002DFC8)(fp);
+        ret = 2;
+        goto done;
+    }
+    *out = ((u32 (*)(void *))func_0002E058)(fp) >> 11;
+    if (((s32 (*)(void *, s32, s32))func_0002E03C)(fp, 0, 0) != 0) {
+        ((void (*)(void *))func_0002DFC8)(fp);
+        ret = 2;
+        goto done;
+    }
+    if (((s32 (*)(void *))func_0002DFC8)(fp) == 1) {
+        ret = 5;
+    }
+done:
+    ((void (*)(void *))func_0002DFC8)(fp);
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445D4);
+
 extern "C" {
     extern const char D_000445A4[];
     extern const char D_000445C4[];
@@ -1010,43 +858,7 @@ extern "C" s32 func_0002EBD0(u32 *in, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00030DE8(VideoTagBuf *arg0, s8 *arg1) {
-    u8 *temp_a2;
-
-    temp_a2 = arg0->data;
-    arg1[0] = (s8) (temp_a2[0] >> 4);
-    arg1[1] = (s8) (temp_a2[0] & 0xF);
-    arg1[2] = (s8) (temp_a2[1] >> 4);
-    arg1[3] = (s8) (temp_a2[1] & 1);
-    return 0;
-}
-
-s32 func_00030E24(VideoTagBuf *arg0, s8 *arg1) {
-    u8 *temp_s0;
-
-    temp_s0 = arg0->data;
-    arg1[0] = (s8) (temp_s0[0] >> 4);
-    sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    ((u8 *)arg1)[3] = temp_s0[4];
-    arg1[4] = (s8) (temp_s0[5] >> 4);
-    arg1[5] = (s8) (temp_s0[5] & 0xF);
-    return 0;
-}
-
-s32 func_00030E90(VideoTagBuf *arg0, s8 *arg1) {
-    u8 *temp_s0;
-
-    temp_s0 = arg0->data;
-    arg1[0] = (s8) (temp_s0[0] >> 4);
-    sce_paf_private_memcpy(arg1 + 1, (s32) (temp_s0 + 2), 2);
-    arg1[3] = (s8) (temp_s0[5] >> 4);
-    arg1[4] = (s8) (temp_s0[5] & 1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_000302D4(VideoTagBuf *arg0, s8 *arg1) {
     u8 *temp_a2;
 
@@ -1292,9 +1104,7 @@ s32 func_0002EFB8(s32 arg0) {
     func_0002F328(arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002EBD0(u32 *, s32 *);
 
 struct Out2EFD8 {
@@ -1445,23 +1255,9 @@ void func_0002F30C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
-#endif
-
-#if FW_VERSION == 150
-void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
-#endif
-
-#if FW_VERSION == 103
-void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
-#endif
-
-#if FW_VERSION == 100
-void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
-#endif
-
 #if FW_VERSION < 201
+void func_0002F328(void *p) { if (p) { sce_paf_private_free(p); } }
+
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_000445E4);
 
 extern "C" void png_error(s32, s32);
@@ -1671,163 +1467,7 @@ done:
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" {
-extern u8 *D_0004AB90[];
-extern u8 D_0004B310[];
-void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height);
-}
-
-extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
-    PngReadCtx ctx;
-    PngColor plte[16];
-    u8 trns[16];
-    PngClutMap map;
-    u32 width, height;
-    s32 bitDepth, colorType, interlace;
-    void *pltePtr;
-    s32 numPlte;
-    void *trnsPtr;
-    s32 numTrns;
-    void *trnsColor;
-    void *pngPtr;
-    void *infoPtr;
-    s32 ret = 0;
-
-    ctx.buf = src;
-    ctx.pos = 0;
-    ctx.size = srcSize;
-    ctx.err = 0;
-
-    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
-    if (pngPtr == 0) {
-        return -1;
-    }
-    infoPtr = png_create_info_struct(pngPtr);
-    if (infoPtr == 0) {
-        ret = -1;
-        goto done;
-    }
-    if (sce_paf_private_setjmp(pngPtr) != 0) {
-        ret = -1;
-        goto done;
-    }
-    png_set_read_fn(pngPtr, &ctx, func_0002F348);
-    png_set_sig_bytes(pngPtr, 0);
-    png_read_info(pngPtr, infoPtr);
-    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
-    out->width = width;
-    out->height = height;
-    png_set_packswap(pngPtr);
-    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
-    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
-    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
-    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
-    map = D_000445F8;
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        s32 idx = map.v[i];
-        out->clut[i].r = plte[idx].r;
-        out->clut[i].g = plte[idx].g;
-        out->clut[i].b = plte[idx].b;
-        out->clut[i].a = trns[idx];
-    }
-    png_read_update_info(pngPtr, infoPtr);
-    {
-        u8 **rowPtrs = D_0004AB90;
-        for (i = 0; i < (s32)height; i++) {
-            rowPtrs[i] = D_0004B310 + ((width + 1) >> 1) * i;
-        }
-        png_read_image(pngPtr, rowPtrs);
-    }
-    png_read_end(pngPtr, infoPtr);
-done:
-    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
-    out->bufSize = (height * width) >> 1;
-    func_0003143C(dst, D_0004B310, width, height);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" {
-extern u8 *D_0004A9B0[];
-extern u8 D_0004B130[];
-void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height);
-}
-
-extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
-    PngReadCtx ctx;
-    PngColor plte[16];
-    u8 trns[16];
-    PngClutMap map;
-    u32 width, height;
-    s32 bitDepth, colorType, interlace;
-    void *pltePtr;
-    s32 numPlte;
-    void *trnsPtr;
-    s32 numTrns;
-    void *trnsColor;
-    void *pngPtr;
-    void *infoPtr;
-    s32 ret = 0;
-
-    ctx.buf = src;
-    ctx.pos = 0;
-    ctx.size = srcSize;
-    ctx.err = 0;
-
-    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
-    if (pngPtr == 0) {
-        return -1;
-    }
-    infoPtr = png_create_info_struct(pngPtr);
-    if (infoPtr == 0) {
-        ret = -1;
-        goto done;
-    }
-    if (sce_paf_private_setjmp(pngPtr) != 0) {
-        ret = -1;
-        goto done;
-    }
-    png_set_read_fn(pngPtr, &ctx, func_0002F348);
-    png_set_sig_bytes(pngPtr, 0);
-    png_read_info(pngPtr, infoPtr);
-    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
-    out->width = width;
-    out->height = height;
-    png_set_packswap(pngPtr);
-    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
-    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
-    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
-    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
-    map = D_000445F8;
-    s32 i;
-    for (i = 0; i < 16; i++) {
-        s32 idx = map.v[i];
-        out->clut[i].r = plte[idx].r;
-        out->clut[i].g = plte[idx].g;
-        out->clut[i].b = plte[idx].b;
-        out->clut[i].a = trns[idx];
-    }
-    png_read_update_info(pngPtr, infoPtr);
-    {
-        u8 **rowPtrs = D_0004A9B0;
-        for (i = 0; i < (s32)height; i++) {
-            rowPtrs[i] = D_0004B130 + ((width + 1) >> 1) * i;
-        }
-        png_read_image(pngPtr, rowPtrs);
-    }
-    png_read_end(pngPtr, infoPtr);
-done:
-    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
-    out->bufSize = (height * width) >> 1;
-    func_0003143C(dst, D_0004B130, width, height);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
 extern u8 *D_00048A30[];
 extern u8 D_000491B0[];

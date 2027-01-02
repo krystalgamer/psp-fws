@@ -9,31 +9,12 @@
 #include "video_plugin_decls.h"
 #include "likely.h"
 
-#if FW_VERSION == 152
-void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002AC00(arg0 - 0x3C, arg1, arg2);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00028BE0(arg0 - 0x3C, arg1, arg2, arg3);
 }
 
-void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
-    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
-    arg0->unk04 = func_0002F2E0(arg1 + 2);
-}
-
-void func_0002B318(s32 *arg0, const u8 *arg1) {
-    s32 temp_v0;
-
-    temp_v0 = arg1[0] << 8;
-    *arg0 = temp_v0;
-    *arg0 = temp_v0 | arg1[1];
-}
-#endif
-
-#if FW_VERSION == 150
-void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002AC00(arg0 - 0x3C, arg1, arg2);
-}
-
-void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
+void func_0002A80C(VideoStateObj *arg0, s32 arg1) {
     arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
     arg0->unk04 = func_0002F2E0(arg1 + 2);
 }
@@ -233,31 +214,10 @@ void func_000292CC(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_000308E8(ClipTable *, s32, ClipRecord **);
-
-extern "C" s32 func_0002B4A4(ClipSource *obj, s32 idx, ClipInfo *out) {
-    ClipRecord *rec;
-    s32 err = func_000308E8(&obj->clips, idx, &rec);
-    if (err != 0) {
-        return err;
-    }
-    out->kind = rec->kind;
-    out->nameLen = rec->nameLen;
-    sce_paf_private_memcpy(out->name, rec->name, out->nameLen);
-    out->name[out->nameLen] = 0;
-    out->pts = func_0002F2C8((s32) rec->pts);
-    func_0002B2CC((VideoStateObj *) out->time, (s32) rec->time);
-    out->flag = rec->flag;
-    out->pos = func_0002F2E0((s32) rec->pos);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002FDD4(ClipTable *, s32, ClipRecord **);
 
-extern "C" s32 func_0002A9E4(ClipSource *obj, s32 idx, ClipInfo *out) {
+extern "C" s32 func_0002B4A4(ClipSource *obj, s32 idx, ClipInfo *out) {
     ClipRecord *rec;
     s32 err = func_0002FDD4(&obj->clips, idx, &rec);
     if (err != 0) {
@@ -273,9 +233,7 @@ extern "C" s32 func_0002A9E4(ClipSource *obj, s32 idx, ClipInfo *out) {
     out->pos = func_0002F2E0((s32) rec->pos);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002B548(VideoDemuxObj *arg0) {
     return arg0->unk304;
 }
@@ -286,9 +244,7 @@ s32 func_000292F0(s32 arg0, s32 *arg1) {
     *arg1 = sce_paf_private_atoi((char *)(arg0 + 0x130));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct PsLL;
 extern "C" {
     s32 func_0002E4B8(void *, void *);
@@ -298,9 +254,7 @@ extern "C" {
     s32 func_0002A73C(PsLL *, s32);
     s32 func_0002E704(void *, s32, void *);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
     s32 func_0002E144(const char *, void *);
     s32 func_0002E3F8(VideoStateObj *, s32 *);
@@ -357,10 +311,6 @@ done:
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
 #if FW_VERSION == 100
 s32 Mp4PlaylistMgr::Method_29320(u8 *a1) {
     s32 count = 0;
@@ -414,11 +364,9 @@ done:
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
 #if FW_VERSION < 201
+s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
+
 extern "C" s32 func_0002951C(s32 a) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
     Mp4PlaylistMgr *m = (Mp4PlaylistMgr *)operator new(0x138);
@@ -498,7 +446,7 @@ s32 func_00029630(Mp4PlaylistMgr *arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
     char *sce_paf_private_strcpy(char *, const char *);
     char *sce_paf_private_strcat(char *, const char *);
@@ -507,53 +455,6 @@ extern "C" {
     s32 sceIoDclose(s32);
     s32 func_0002A8E0(PsLL *, s32);
 }
-
-
-struct DirEnt29694 {
-    s32 unk0;
-    s32 unk4;
-    s32 size;
-    u8 padC[0x58 - 0xC];
-    char name[0x100];
-    u8 pad158[0x160 - 0x158];
-};
-
-s32 Mp4PlaylistMgr::Method_29694() {
-    err = 0;
-    char path[0x100];
-    DirEnt29694 dir;
-    sce_paf_private_strcpy(path, (const char *)((s32 *)this + 3));
-    sce_paf_private_strcat(path, "STREAM/");
-    s32 fd = sceIoDopen(path);
-    if (fd < 0) {
-        err = 0xA;
-    } else {
-        s32 r;
-        while ((r = sceIoDread(fd, &dir)) > 0) {
-            u8 *entry = (u8 *)::operator new(0x104);
-            *(s32 *)(entry + 0x100) = dir.size;
-            sce_paf_private_strcpy((char *)entry, dir.name);
-            func_0002A8E0(&list10C, (s32)entry);
-        }
-        if (r < 0) err = 0xA;
-        if (fd >= 0) {
-            sceIoDclose(fd);
-        }
-    }
-    return err;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" {
-    char *sce_paf_private_strcpy(char *, const char *);
-    char *sce_paf_private_strcat(char *, const char *);
-    s32 sceIoDopen(const char *);
-    s32 sceIoDread(s32, void *);
-    s32 sceIoDclose(s32);
-    s32 func_0002A8E0(PsLL *, s32);
-}
-
 
 struct DirEnt29694 {
     s32 unk0;
@@ -597,18 +498,7 @@ extern "C" void func_0002B97C(s32 arg0) {
     new ((void *) (arg0 + 0x124)) Class_00043F40();
     func_0002E110((VideoStateObj *)(arg0 + 4));
 }
-#endif
 
-#if FW_VERSION == 152
-void func_0002B8F0(s32 arg0) {
-    new ((void *) (arg0 + 0x10C)) Class_00043F60();
-    new ((void *) (arg0 + 0x118)) Class_00043F50();
-    new ((void *) (arg0 + 0x124)) Class_00043F40();
-    func_0002E110((VideoStateObj *)(arg0 + 4));
-}
-#endif
-
-#if FW_VERSION == 150
 void func_0002B9C0_v150(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
     new ((void *) (arg0 + 0x118)) Class_00043F50();
@@ -618,50 +508,6 @@ void func_0002B9C0_v150(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" {
-    char *sce_paf_private_strcpy(char *, const char *);
-    char *sce_paf_private_strcat(char *, const char *);
-    s32 sceIoDopen(const char *);
-    s32 sceIoDread(s32, void *);
-    s32 sceIoDclose(s32);
-    s32 func_0002A8E0(PsLL *, s32);
-}
-
-
-struct DirEnt29694 {
-    s32 unk0;
-    s32 unk4;
-    s32 size;
-    u8 padC[0x58 - 0xC];
-    char name[0x100];
-    u8 pad158[0x160 - 0x158];
-};
-
-s32 Mp4PlaylistMgr::Method_29694() {
-    err = 0;
-    char path[0x100];
-    DirEnt29694 dir;
-    sce_paf_private_strcpy(path, (const char *)((s32 *)this + 3));
-    sce_paf_private_strcat(path, "STREAM/");
-    s32 fd = sceIoDopen(path);
-    if (fd < 0) {
-        err = 0xA;
-    } else {
-        s32 r;
-        while ((r = sceIoDread(fd, &dir)) > 0) {
-            u8 *entry = (u8 *)::operator new(0x104);
-            *(s32 *)(entry + 0x100) = dir.size;
-            sce_paf_private_strcpy((char *)entry, dir.name);
-            func_0002A8E0(&list10C, (s32)entry);
-        }
-        if (r < 0) err = 0xA;
-        if (fd >= 0) {
-            sceIoDclose(fd);
-        }
-    }
-    return err;
-}
-
 extern "C" void func_0002AEBC(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
     new ((void *) (arg0 + 0x118)) Class_00043F50();
@@ -766,9 +612,7 @@ s32 Mp4PlaylistMgr::Method_29694() {
     }
     return err;
 }
-#endif
 
-#if FW_VERSION == 100
 void Mp4PlaylistMgr::Method_29768(const char *path) {
     new ((void *)&list10C) Class_00043F60();
     new ((void *)&list118) Class_00043F50();
@@ -924,11 +768,11 @@ void func_00029C38(s32 arg0) {
     func_0002A9A4(arg0 + 0x118);
     func_0002A97C(arg0 + 0x10C);
 }
+
+extern "C" s32 *func_00029CE8(s32 t, s32 name);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 *func_00029CE8(s32 t, s32 name);
-
 extern "C" s32 func_0002A43C(Mp4PlaylistObj *, void *, void *);
 
 extern "C" s32 func_0002AC68(PsLL *l, s32 v);
@@ -952,10 +796,6 @@ extern "C" s32 *func_0002B264(Mp4PlaylistMgr *mgr, s32 name) {
     func_0002AC68((PsLL *) &mgr->list124, (s32) fresh);
     return (s32 *) fresh;
 }
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 *func_00029CE8(s32 t, s32 name);
 #endif
 
 #if FW_VERSION < 201
@@ -1039,28 +879,7 @@ void func_00029E9C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00029EAC(s32 arg0, s32 *tag) {
-    s8 info1B[0x10];
-    s8 info10[0x10];
-    s8 infoB1[0x10];
-
-    switch (tag[1]) {
-    case 0x1B:
-        func_00030DE8((VideoTagBuf *) tag, info1B);
-        break;
-    case 0x10:
-    case 0xA0:
-        func_00030E24((VideoTagBuf *) tag, info10);
-        break;
-    case 0xB1:
-        func_00030E90((VideoTagBuf *) tag, infoB1);
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00029EAC(s32 arg0, s32 *tag) {
     s8 info1B[0x10];
     s8 info10[0x10];
@@ -1079,46 +898,6 @@ extern "C" void func_00029EAC(s32 arg0, s32 *tag) {
         break;
     }
 }
-
-struct R2F23C_29EAC {
-    s32 lo;
-    s32 hi;
-};
-
-
-extern "C" {
-    R2F23C_29EAC func_0002F23C(s32);
-    s32 func_0002F268(s32, u32 *);
-}
-#endif
-
-#if FW_VERSION == 150
-struct R2F23C_29EAC {
-    s32 lo;
-    s32 hi;
-};
-
-
-extern "C" {
-    R2F23C_29EAC func_0002F23C(s32);
-    s32 func_0002F268(s32, u32 *);
-}
-
-void Mp4PlaylistMgr::Method_29EAC(void **a1) {
-    u32 out;
-    s32 i = 0;
-    void *tbl = *a1;
-    if (*(s32 *)((u8 *)tbl + 8) > 0) {
-        u32 *p = &out;
-        do {
-            R2F23C_29EAC r;
-            r = func_0002F23C(func_0002F224((VideoStateObj *)(tbl), i));
-            func_0002F268(func_0002F224((VideoStateObj *)(*a1), i), p);
-            i++;
-            tbl = *a1;
-        } while (i < *(s32 *)((u8 *)tbl + 8));
-    }
-}
 #endif
 
 #if FW_VERSION == 100
@@ -1127,7 +906,7 @@ void func_00029EA4(void) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
 struct R2F23C_29EAC {
     s32 lo;
     s32 hi;
@@ -1137,31 +916,7 @@ extern "C" {
     R2F23C_29EAC func_0002F23C(s32);
     s32 func_0002F268(s32, u32 *);
 }
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-void Mp4PlaylistMgr::Method_29EAC(void **a1) {
-    u32 out;
-    s32 i = 0;
-    void *tbl = *a1;
-    if (*(s32 *)((u8 *)tbl + 8) > 0) {
-        u32 *p = &out;
-        do {
-            R2F23C_29EAC r;
-            r = func_0002F23C(func_0002F224((VideoStateObj *)(tbl), i));
-            func_0002F268(func_0002F224((VideoStateObj *)(*a1), i), p);
-            i++;
-            tbl = *a1;
-        } while (i < *(s32 *)((u8 *)tbl + 8));
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
-#if FW_VERSION == 100
 void Mp4PlaylistMgr::Method_29EAC(void **a1) {
     u32 out;
     s32 i = 0;
@@ -1179,9 +934,7 @@ void Mp4PlaylistMgr::Method_29EAC(void **a1) {
 }
 
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
 
-#if FW_VERSION < 201
 struct PsLL;
 extern "C" {
     s32 func_0002EC84(void *, s32, void *);
@@ -1290,11 +1043,6 @@ void func_0002C308(VideoStateObj *arg0) {
     new ((void *) ((s32) (((u8 *)arg0) + 0x20))) Class_00043F20();
     arg0->unk1C = 0;
 }
-
-void func_0002C334(VideoStateObj *arg0) {
-    new ((void *) ((s32) (((u8 *)arg0) + 0x20))) Class_00043F20();
-    arg0->unk1C = 0;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -1302,8 +1050,10 @@ void func_0002B848(VideoStateObj *arg0) {
     new ((void *) ((s32) (((u8 *)arg0) + 0x20))) Class_00043F20();
     arg0->unk1C = 0;
 }
+#endif
 
-void func_0002B874(VideoStateObj *arg0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002C334(VideoStateObj *arg0) {
     new ((void *) ((s32) (((u8 *)arg0) + 0x20))) Class_00043F20();
     arg0->unk1C = 0;
 }
@@ -1918,25 +1668,9 @@ extern "C" s32 func_0002AF60(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#endif
 
-#if FW_VERSION == 152
 extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
-#endif
 
-#if FW_VERSION == 150
-extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
-#endif
-
-#if FW_VERSION == 103
-extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
-#endif
-
-#if FW_VERSION == 100
-extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002B02C(s32 arg0, s32 arg1) {
     s32 p;
     if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {

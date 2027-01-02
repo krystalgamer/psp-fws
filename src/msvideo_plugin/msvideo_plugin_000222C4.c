@@ -6,7 +6,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -42,7 +41,6 @@ Class_00048C70::Class_00048C70()
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -51,7 +49,6 @@ Class_00048C70::~Class_00048C70() {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -173,10 +170,8 @@ Class_00048C70::~Class_00048C70() {
 void func_00022594(s32 arg0) {
     D_0004E518 = arg0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00025280(MsvList68 *arg0) {
+void func_000225A0(MsvList68 *arg0) {
     MsvNodeC0 *var_v0;
 
     var_v0 = arg0->head;
@@ -194,30 +189,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B70);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B80);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B90);
-#endif
 
-#if FW_VERSION == 103
-void func_00024708(MsvList68 *arg0) {
-    MsvNodeC0 *var_v0;
-
-    var_v0 = arg0->head;
-    if (var_v0 != NULL) {
-        do {
-            var_v0 = var_v0->next;
-        } while (var_v0 != NULL);
-    }
-}
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B60);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B70);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B80);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B90);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* an item for the second queue arrived */
 inline void Class_00048C70::AddNode(AvSyncNode *node) {
     m48.Lock();
@@ -317,19 +289,11 @@ struct MsvDemuxWorker {
 
 #if FW_VERSION < 201
 extern "C" s32 func_00024184(s32);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00027EBC(s32);
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 func_00027344(s32);
+extern "C" s32 func_000250DC(s32);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_000250DC(s32);
-
 extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     s32 r;
     a0->mutex.Lock();
@@ -508,11 +472,7 @@ extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     *((u8 *)a0 + 0x54) = 1;
     r = func_00024184(*(s32 *)((u8 *)a0 + 0x44));
     if (r == 0) {
-#if FW_VERSION >= 150
-        r = func_00027EBC(*(s32 *)((u8 *)a0 + 0x48));
-#else
-        r = func_00027344(*(s32 *)((u8 *)a0 + 0x48));
-#endif
+        r = func_000250DC(*(s32 *)((u8 *)a0 + 0x48));
     }
     a0->mutex.Unlock();
     return r;
@@ -688,7 +648,6 @@ void func_00022BE4(s32 arg0, s32 arg1) {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -700,20 +659,17 @@ void func_00022BE4(s32 arg0, s32 arg1) {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"

@@ -13,9 +13,7 @@ void func_00036F5C(s32 arg0) {
 void func_00036F68(s32 arg0) {
 
 }
-#endif
 
-#if FW_VERSION < 201
 extern s32 D_0004639C;
 extern s32 D_000463A0;
 extern s32 D_00046394;
@@ -84,7 +82,7 @@ struct Obj36F70 {
     Cx_00043A98 m124;
     s32 Method_3797C(s32 *out);
 };
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
 
 /* thread: counts the vertical blanks between the pictures */
 extern "C" void func_00036F70(struct Obj36F70 *obj) {
@@ -123,7 +121,7 @@ extern "C" void func_00036F70(struct Obj36F70 *obj) {
             if (obj->fD8 >= 9) {
 #if FW_VERSION >= 103
                 if (obj->f80 != 0) {
-                    if (func_0002E6C4(obj->evf64_103, 1, 0x11, 0) != 0) {
+                    if (func_0003F0D0(obj->evf64_103, 1, 0x11, 0) != 0) {
                         obj->fD8;
                     }
                     obj->f81 = 0;
@@ -162,9 +160,7 @@ extern "C" void func_00036F70(struct Obj36F70 *obj) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Args371C8 { s32 f0; s32 f4; s32 f8; s32 fC; u8 f10; u8 f11; };
 struct VidPlayerThread {
     u8 pad0[0x14];
@@ -456,12 +452,12 @@ s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
 extern "C" s32 func_000363C8(s32);
 
 extern "C" s32 func_00039C2C(Class_00043250_Sub *o) {
     s32 r = 0;
-    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf64_103, 1, 0x11, 0) == 0) {
         return 8;
     }
     o->mtx58.Lock();
@@ -509,7 +505,7 @@ extern "C" s32 func_00039C2C(Class_00043250_Sub *o) {
 
 extern "C" s32 func_00039D34(Class_00043250_Sub *o) {
     s32 r = 0;
-    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf64_103, 1, 0x11, 0) == 0) {
         return 8;
     }
     o->mtx58.Lock();
@@ -548,7 +544,7 @@ extern "C" s32 func_00039D34(Class_00043250_Sub *o) {
 
 extern "C" s32 func_00039E2C(Class_00043250_Sub *o) {
     s32 r = 0;
-    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf64_103, 1, 0x11, 0) == 0) {
         return 8;
     }
     o->mtx58.Lock();
@@ -594,7 +590,7 @@ extern "C" s32 func_00039F2C(Class_00043250_Sub *o, s32 a1, s32 a2) {
     u8 notify = a1;
     u8 back = a2;
     s32 r = 0;
-    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf64_103, 1, 0x11, 0) == 0) {
         return 8;
     }
     o->mtx58.Lock();
@@ -643,9 +639,7 @@ extern "C" s32 func_00039F2C(Class_00043250_Sub *o, s32 a1, s32 a2) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_000378A0(s32 arg0) {
     s32 p = arg0 + (0x58 + LAYOUT_103_P4);
     func_0002C600((VideoStateObj *)(p));
@@ -846,9 +840,7 @@ s32 func_00037A4C(u8 *a) {
     func_0002C61C((VideoStateObj *)(a + 0x5C));
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_00037A98
 
 /* choose the picture to show at this vblank; called once per frame by the owner */
@@ -1545,7 +1537,7 @@ s32 Class_00043250_Sub::Method_38488(s32 mode, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
     s32 mode;
     if (pic == 0) {
@@ -1602,7 +1594,9 @@ void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 152
 void Class_00043250_Sub::Method_3878C(u8 backward) {
     s32 start = this->mE0;
     start += !backward;
@@ -1662,65 +1656,6 @@ void Class_00043250_Sub::Method_3878C(u8 backward) {
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 150
-void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
-    s32 mode;
-    if (pic == 0) {
-        pic = &this->m90;
-    }
-    mode = 0x40;
-    switch (this->m60) {
-    case 0:
-        if (this->m90.unk14) {
-            if (this->m90.unk04 == AV_TRICK_2) {
-                mode = this->m90.unk08 + 15;
-            } else if (this->m90.unk04 == AV_TRICK_3) {
-                mode = this->m90.unk08 + 31;
-            } else {
-                mode = 1;
-            }
-        } else {
-            mode = 1;
-        }
-        break;
-    case 1:
-        break;
-    case 2:
-        mode = 2;
-        break;
-    case 3:
-        mode = 3;
-        break;
-    default:
-        mode = 3;
-        break;
-    }
-    {
-        AvFrameEvent event;
-        s32 frame, unk04;
-        event.time = 0;
-        frame = this->mDC;
-        unk04 = pic->unk14;
-        event.mode = mode;
-        event.unk04 = unk04;
-        event.frame = frame;
-        event.unk10 = arg1;
-        event.unk14 = arg3;
-        this->m4C->v5C();
-        this->m4C->v28(pic->unk18, pic->unk1C, &event.time);
-        this->m4C->v60();
-        if ((u32) event.time >= 3004) {
-            this->mE4 = false;
-        } else {
-            this->mE4 = true;
-        }
-        if (this->f50 != NULL) {
-            this->f50->v3(&event);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
 void Class_00043250_Sub::Method_3878C(u8 backward) {
     s32 i = this->mE0;
     i += !backward;
@@ -2008,24 +1943,7 @@ void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
     }
     cb->fn(cb->a4, cb->a8, &out);
 }
-#endif
 
-#if FW_VERSION == 103
-struct Out_38CFC {
-    long f0;
-    s32 f4;
-    char name[0x18];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    s32 f2C;
-};
-
-
-extern "C" s32 func_000378D4(Class_00043250_Sub *);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Out_38CFC {
     long f0;
     s32 f4;

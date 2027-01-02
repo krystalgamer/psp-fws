@@ -7,7 +7,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -363,17 +362,15 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
     }
     return 0;
 }
-
-extern "C" s32 func_00020064(s32, s32);
 #endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
+#if FW_VERSION < 201
 extern "C" s32 func_00020064(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00014094(Obj134E8 *o, s32 *out) {
-    s32 ready = func_0002024C(&o->ev, 1, 1, 0);
+    s32 ready = func_00041F48(&o->ev, 1, 1, 0);
     s32 r = 1;
     if (ready == 0) return 8;
     if (out != 0) {
@@ -453,7 +450,7 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
 }
 
 extern "C" s32 func_000137E0(Obj134E8 *o, s32 *out) {
-    s32 ready = func_0002024C(&o->ev, 1, 1, 0);
+    s32 ready = func_00041F48(&o->ev, 1, 1, 0);
     s32 r = 1;
     if (ready == 0) return 8;
     if (out != 0) {
