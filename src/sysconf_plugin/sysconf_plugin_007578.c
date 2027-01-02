@@ -136,21 +136,24 @@ void func_00007578(paf::PhXmList *list, void *arg, s32 item)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_000131A8_v102[];
 extern "C" s32 D_0001319C_v102[];
 extern "C" const u16 D_000117C0[];
 #define TBL_7578_TYPE D_000131A8_v102
 #define TBL_7578_KEYS D_0001319C_v102
 #define STR_7578_EMPTY D_000117C0
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_000144EC[];
 extern "C" const u16 D_000129CC[];
 #define TBL_7578_TYPE D_000144EC
 #define TBL_7578_KEYS D_000130DC
 #define STR_7578_EMPTY D_000129CC
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00007578(paf::PhXmList *list, void *arg, s32 item)
 {
     Str_00000B48 label = Str_00000B48(VAlloc());
@@ -283,9 +286,7 @@ void func_00007A84(paf::PhWidget *w)
 {
     func_00016A7C(WIDGET_CAST(paf::PhXmList, func_0000DA94(w)), 0);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000B6E4(paf::PhWidget *w)
 {
     D_0001F5A0 = paf::WidgetCast<paf::PhXmList>(w);
@@ -297,9 +298,7 @@ void func_0000B6E4(paf::PhWidget *w)
     D_0001F5A0->Redraw(D_0001F5A8);
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00007B84(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -317,15 +316,18 @@ void func_0000B79C(paf::PhHandler *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_0001319C_v102[];
 #define KEYS_7B80 D_0001319C_v102
 extern "C" void func_00007B80(paf::PhWidget *w)
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define KEYS_7B80 D_000130DC
 extern "C" void func_00007E80(paf::PhWidget *w)
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 {
     paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
 
@@ -441,10 +443,11 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_000129CC);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB84);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_0001319C_v102[];
 #endif
+
+#if FW_VERSION < 201
 void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     static const char snd[] = "snd_decide";
@@ -458,9 +461,7 @@ void func_00007EBC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00007F68(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     func_0000D660(paf::WidgetCast<paf::PhMenuList>(w), arg, e->unkC);
@@ -499,9 +500,7 @@ void func_00007FD8(u16 *inText, u16 *desc, u16 *outText, s32 outTextLength, SceU
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB9C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BBAC);
-#endif
 
-#if FW_VERSION < 201
 void func_000080C8(SysconfStrTable *t)
 {
     SysconfIoStat st;
@@ -693,9 +692,7 @@ void func_0000C280(Str_00000B48 *out)
 }
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BC58);
-#endif
 
-#if FW_VERSION < 201
 void func_0000C354(Str_00000B48 *out)
 {
     static const char hourKey[] = "msgshare_time_hour";
@@ -842,36 +839,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE10);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011980);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE38);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE54);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BF70);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BF94);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BFAC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BFCC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BFE0);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011A24);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BFE4);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BFF4);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C018);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C048);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C090);
-#endif
-
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_000119B4);
 
@@ -880,13 +847,17 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_000119C8);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BDF8);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE10);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE38);
 #endif
 
 #if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011980);
+#endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BE54);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BF70);
@@ -912,7 +883,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C048);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C090);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 150
 /* the jump table of func_00009A94 */
 #endif
 
@@ -939,9 +910,7 @@ void func_0000CA48(void)
     D_0001F5C0->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     D_0001F31C.Pop();
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000CB08(void)
 {
     s32 status = 0;
@@ -956,9 +925,7 @@ s32 func_0000CB08(void)
     return 0;
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000CBBC(void)
 {
     s32 type;
@@ -976,9 +943,7 @@ s32 func_0000CBBC(void)
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000CC1C(void)
 {
     s32 val = 0;
@@ -1014,9 +979,7 @@ s32 func_0000CCB0(void)
     sceIoClose(fd);
     return val;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000CD40(void)
 {
     u8 info[0x60];
@@ -1244,9 +1207,7 @@ void func_00008FCC(s32 result, paf::PhWidget *w, void *arg, s32 err)
 #endif
     vsh::BusyIcon_Dec();
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000D09C(s32 result)
 {
     if (result == 0) {
@@ -1273,9 +1234,7 @@ void func_0000D09C(s32 result)
     D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
     D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009264(s32 result, paf::PhXmList *w)
 {
     if (result == 0) {
@@ -1307,7 +1266,7 @@ void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     vsh_595F8E64();
 }
@@ -1387,9 +1346,7 @@ void func_0000DB34(s32 result, paf::PhWidget *w, void *arg, s32 err)
 #endif
     vsh::BusyIcon_Dec();
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000DC60(s32 result)
 {
     if (result == 0) {
@@ -1416,9 +1373,7 @@ void func_0000DC60(s32 result)
     D_0001F5C0->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
     D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000973C(s32 result, paf::PhXmList *w)
 {
     if (result == 0) {
@@ -1442,9 +1397,7 @@ void func_0000973C(s32 result, paf::PhXmList *w)
         D_0001F5C0->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_000098E0(paf::PhWidget *w)
 {
     if (D_000152D0.result == 2) {
@@ -1465,15 +1418,13 @@ void func_000098E0(paf::PhWidget *w)
         w->KillTimerCB(0x3000003);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009A78(void) {
     InputDevice_PspPad_Unlock();
 }
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 150
 void func_00009A94(paf::PhXmList *w) {
     D_0001F5D4 = w->GetFocus();
     if (D_0001F5D4 < 0 || D_0001F5D4 >= 7) {
@@ -1671,10 +1622,11 @@ void func_00009A94(paf::PhXmList *w) {
     }
     }
 }
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
 #endif
 
+#if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const s32 D_00014538[];
@@ -1756,19 +1708,19 @@ extern "C" void func_0000A4EC(paf::PhXmList *list, s32 arg, s32 item)
 }
 #endif
 
-#if FW_VERSION <= 103
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
-
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011AEC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0DC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0F0);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012504);
 #endif
 
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C228);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C248);
@@ -1782,9 +1734,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C56C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5BC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
-#endif
 
-#if FW_VERSION < 150
 void func_00009FB8(paf::PhXmList *list, void *arg, s32 item)
 {
     Str_00000B48Local label;
@@ -2329,7 +2279,7 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     switch ((u8) e->unk8) {
@@ -2350,9 +2300,7 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         break;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000A840(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if ((u16) e->type == 0x401 && e->unkC == 0 && D_00015344 != 0) {
@@ -2386,9 +2334,7 @@ void func_0000AAA8(paf::PhWidget *w)
 {
     func_00016A7C(WIDGET_CAST(paf::PhXmList, func_0000DA94(w)), 0);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000FD18(paf::PhWidget *w)
 {
     D_0001F5C0 = paf::WidgetCast<paf::PhXmList>(w);
@@ -2400,9 +2346,7 @@ void func_0000FD18(paf::PhWidget *w)
     D_0001F5C0->Redraw(D_0001F5D4);
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000ABA8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -2433,20 +2377,23 @@ void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 102
 extern "C" void func_0000A3F8(paf::PhWidget *, paf::PhTimer *, s32, void *);
 #endif
-#if FW_VERSION >= 103
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" paf::PhInfoList *D_00015C54;
 extern "C" s32 D_00015C68;
 extern "C" s32 D_00015C78;
 #endif
-#if FW_VERSION >= 150
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 sceKernelPowerLock(s32);
 extern "C" const char D_00012F4C[];
 extern "C" s32 func_00009420(void);
 #endif
+
+#if FW_VERSION < 201
 void func_0000ACD8(paf::PhWidget *w) {
     w->SetCallBack(0x10001, func_0000A748, 0);
     switch (D_0001F5D4) {
@@ -2714,9 +2661,7 @@ void func_0000B5C0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000B74C(void) {
 
 }
@@ -2749,9 +2694,7 @@ extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* this TU's globals (.bss 0x16650-0x16804 in 1.50, 0x165E0-0x16794 in 1.51, 0x16620-0x167D4 in 1.52);
    constructed and destroyed by static initialization (func_0000B870 / func_00013C8C / func_00013D68) */
 paf::SurfaceRCPtr<paf::Surface> D_00016650;
@@ -2785,7 +2728,7 @@ extern "C" void func_0000BBB0(paf::PhWidget *w, paf::PhEvent *e) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION < 150
 /* this TU's globals (.bss 0x15228-0x153D8 in 1.00, 0x152E8-0x15490 in 1.02, 0x15C6C-0x15E14 in 1.03);
    the surface pointers and the string table are constructed and destroyed by its static initialization
    (func_0000B870, called by _GLOBAL__I/_D func_00013C8C/func_00013D68 from .ctors/.dtors) */
