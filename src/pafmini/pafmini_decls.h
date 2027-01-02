@@ -5855,10 +5855,10 @@ inline PSJSValue::~PSJSValue() { if (impl) impl->DecRef(); }
 /* vtable _ZTV14Class_000FDC50 is data (D_000FDC50 - 8) */
 class Class_000FDC50 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDC50(char *, int, int);
+    Class_000FDC50(struct PafViewJs *, int, int);
     virtual ~Class_000FDC50();
 };
 #endif
@@ -5867,10 +5867,10 @@ public:
 /* vtable _ZTV14Class_000FDC88 is data (D_000FDC88 - 8) */
 class Class_000FDC88 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDC88(char *, int);
+    Class_000FDC88(struct PafViewJs *, int);
     virtual ~Class_000FDC88();
 };
 #endif
@@ -5879,10 +5879,10 @@ public:
 /* vtable _ZTV14Class_000FDCC0 is data (D_000FDCC0 - 8) */
 class Class_000FDCC0 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDCC0(char *, int, int);
+    Class_000FDCC0(struct PafViewJs *, int, int);
     virtual ~Class_000FDCC0();
 };
 #endif
@@ -5891,10 +5891,10 @@ public:
 /* vtable _ZTV14Class_000FDCF8 is data (D_000FDCF8 - 8) */
 class Class_000FDCF8 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDCF8(char *, int);
+    Class_000FDCF8(struct PafViewJs *, int);
     virtual ~Class_000FDCF8();
 };
 #endif
@@ -5903,11 +5903,11 @@ public:
 /* vtable _ZTV14Class_000FDD30 is data (D_000FDD30 - 8) */
 class Class_000FDD30 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
     s32 unk28;
-    Class_000FDD30(char *, int, int);
+    Class_000FDD30(struct PafViewJs *, int, int);
     virtual ~Class_000FDD30();
 };
 #endif
@@ -5916,10 +5916,10 @@ public:
 /* vtable _ZTV14Class_000FDD68 is data (D_000FDD68 - 8) */
 class Class_000FDD68 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDD68(char *, int);
+    Class_000FDD68(struct PafViewJs *, int);
     virtual ~Class_000FDD68();
 };
 #endif
@@ -5929,7 +5929,7 @@ public:
 class Class_000FDDA0 : public PSJSObject {
 public:
     s32 *unk1C;
-    Class_000FDDA0(char *, s32 *);
+    Class_000FDDA0(struct PafViewJs *, s32 *);
     virtual ~Class_000FDDA0();
 };
 #endif
@@ -5948,10 +5948,10 @@ public:
 /* vtable _ZTV14Class_000FDDD8 is data (D_000FDDD8 - 8) */
 class Class_000FDDD8 : public PSJSObject {
 public:
-    char *unk1C;
+    struct PafViewJs *unk1C;
     s32 unk20;
     s32 unk24;
-    Class_000FDDD8(char *, int);
+    Class_000FDDD8(struct PafViewJs *, int);
     virtual ~Class_000FDDD8();
 };
 #endif
@@ -5960,8 +5960,8 @@ public:
 /* vtable _ZTV14Class_000FDE10 is data (D_000FDE10 - 8) */
 class Class_000FDE10 : public PSJSObject {
 public:
-    Class_000FDE10(char *, int);
-    char *unk1C;
+    Class_000FDE10(struct PafViewJs *, int);
+    struct PafViewJs *unk1C;
     s32 unk20;
     PSJSValue unk24;
     PSJSValue unk28;
@@ -5975,11 +5975,11 @@ public:
 /* vtable _ZTV14Class_000FDF08 is data (D_000FDF08 - 8) */
 class Class_000FDF08 : public PSJSObject {
 public:
-    s32 unk1C;
+    struct PafViewJs *unk1C;
     PSJSValueList unk20;
     s32 unk28;
     u8 unk2C;
-    Class_000FDF08(char *);
+    Class_000FDF08(struct PafViewJs *);
     virtual ~Class_000FDF08();
 };
 #endif
@@ -5989,7 +5989,7 @@ public:
    emitted with the vtable, stays asm: func_00018618/func_00018690) */
 class Class_000FE208 : public PSJSObject {
 public:
-    Class_000FE208(char *, int);
+    Class_000FE208(struct PafViewJs *, int);
     s32 unk1C;
     s32 unk20;
     PSJSValue unk24;
@@ -6001,7 +6001,7 @@ public:
 /* vtable _ZTV14Class_000FE128 is data (D_000FE128 - 8) */
 class Class_000FE128 : public Class_000FE208 {
 public:
-    Class_000FE128(char *, int);
+    Class_000FE128(struct PafViewJs *, int);
     PSJSValue unk28;
     PSJSValue unk2C;
     PSJSValue unk30;
@@ -6018,7 +6018,7 @@ public:
 /* vtable _ZTV14Class_000FE160 is data (D_000FE160 - 8) */
 class Class_000FE160 : public Class_000FE208 {
 public:
-    Class_000FE160(char *, int);
+    Class_000FE160(struct PafViewJs *, int);
     PSJSValue unk28;
     virtual ~Class_000FE160();
 };
@@ -6028,7 +6028,7 @@ public:
 /* vtable _ZTV14Class_000FE198 is data (D_000FE198 - 8) */
 class Class_000FE198 : public Class_000FE208 {
 public:
-    Class_000FE198(char *, int);
+    Class_000FE198(struct PafViewJs *, int);
     virtual ~Class_000FE198();
 };
 #endif
@@ -6037,7 +6037,7 @@ public:
 /* vtable _ZTV14Class_000FE1D0 is data (D_000FE1D0 - 8) */
 class Class_000FE1D0 : public Class_000FE208 {
 public:
-    Class_000FE1D0(char *, int);
+    Class_000FE1D0(struct PafViewJs *, int);
     PSJSValue unk28;
     PSJSValue unk2C;
     virtual ~Class_000FE1D0();

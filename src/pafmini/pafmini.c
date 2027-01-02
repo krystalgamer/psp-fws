@@ -15,6 +15,7 @@
 
 #define PAFMINI_MAIN_OWN 1
 #include "pafmini_decls.h"
+#include "pafmini_viewjs.h"
 
 #if FW_VERSION < 201
 struct V_23A8; struct E_23A8; struct Ss_2F1C; struct V_000029F8; struct N24F0; struct NC74C; struct TTree_C63C;
@@ -5259,22 +5260,22 @@ PSJSValue View_8E78::Method(void *key) {
         t = (s32)paf::PhScene::WidgetType();
         if (__builtin_expect(w->GetWidgetType() == t, 1)) {
             obj = PSJSObject::operator new(0x30);
-            ::new (obj) Class_000FE1D0((char *)self, (int)key);
+            ::new (obj) Class_000FE1D0((PafViewJs *)self, (int)key);
         } else {
             t = (s32)paf::PhButton::WidgetType();
             if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                 obj = PSJSObject::operator new(0x48);
-                ::new (obj) Class_000FE128((char *)self, (int)key);
+                ::new (obj) Class_000FE128((PafViewJs *)self, (int)key);
             } else {
                 t = (s32)paf::PhPlane::WidgetType();
                 if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                     obj = PSJSObject::operator new(0x2C);
-                    ::new (obj) Class_000FE160((char *)self, (int)key);
+                    ::new (obj) Class_000FE160((PafViewJs *)self, (int)key);
                 } else {
                     t = paf::PhWidget::WidgetType();
                     if (__builtin_expect(w->GetWidgetType() == t, 1)) {
                         obj = PSJSObject::operator new(0x28);
-                        ::new (obj) Class_000FE198((char *)self, (int)key);
+                        ::new (obj) Class_000FE198((PafViewJs *)self, (int)key);
                     } else {
                         goto ret_undef;
                     }
@@ -5362,7 +5363,7 @@ Val_90C0 Self_90C0::GetVal(s32 key) {
         {
             RCPtr_90C0 tmp;
             ((void (*)(RCPtr_90C0 *, RCPtr_90C0 *))func_0000A8D8)(&tmp, &rc);
-            ::new (obj) Class_000FDDA0((char *)this, (int *)&tmp);
+            ::new (obj) Class_000FDDA0((PafViewJs *)this, (int *)&tmp);
         }
         PSJSValueImpl *impl = PSJSValueImpl::NewFromPool(*(const PSJSContext *)(this->ctx), (PSJSObject *)(obj));
         *((PSJSValue *(*)(void *, void *))func_0000BBF8)(this->map, &key) = impl;
@@ -5386,7 +5387,7 @@ s32 ** View_9268::Method(s32 **out, char *self, s32 key) {
         out[0] = v;
         if (v) v[0]++;
     } else {
-        Class_000FDD30 *o = new Class_000FDD30(self, *(s32 *)(self + 0x50 + PAF_P4_150), key);
+        Class_000FDD30 *o = new Class_000FDD30((PafViewJs *)self, ((PafViewJs *)self)->resource, key);
         s32 *v = (s32 *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(self + 0xE8 + PAF_P4_150), (PSJSObject *)(o)));
         ((PSJSValue *)(((s32 * (*)(char *, s32 *))func_0000BBF8)(self + 0x198 + PAF_P4_150, &key)))->operator=((PSJSValueImpl *)(v));
         out[0] = v;
@@ -5409,31 +5410,8 @@ extern const char D_0010D77C[], D_0010D8CC[], D_0010D9DC[], D_0010DB1C[],
     D_0010D6C8[], D_0010D708[], D_0010D728[], D_0010D74C[];
 }
 
-struct View_9350 {
+struct View_9350 : PafViewJs {
     s32 Method(void *a1, u32 a2);
-    u8 pad0[0x50 + PAF_P4_150];
-    s32 f50;
-    u8 pad54[0xE8 - 0x54];
-    PSJSContext ctx;
-    PSJSValue fEC;
-    u8 padF0[4];
-    s32 fF4;
-    PSJSValue fF8;
-    PSJSValue fFC;
-    PSJSValue f100;
-    PSJSValue f104;
-    PSJSValue f108;
-    PSJSValue f10C;
-    PSJSValue f110;
-    PSJSValue f114;
-    PSJSValue f118;
-    PSJSValue f11C;
-    PSJSValue f120;
-    PSJSValue f124;
-    PSJSValue f128;
-    PSJSValue f12C;
-    PSJSValue f130;
-    psjsname names[21];
 };
 
 static inline void assign_name_9350(psjsname &dst, const psjsname &src) {
@@ -5467,77 +5445,77 @@ s32 View_9350::Method(void *a1, u32 a2) {
     if (*(void **)&this->ctx == 0) {
         return 0;
     }
-    this->fF8 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->fFC = PSJS_BuildValueImpl_Object(this->ctx);
-    func_00031D44(&this->fFC, &this->fF8);
-    this->f100 = PSJS_BuildValueImpl_Object(this->ctx);
-    func_00031D44(&this->f100, &this->fF8);
-    this->f104 = PSJS_BuildValueImpl_Object(this->ctx);
-    func_00031D44(&this->f104, &this->fF8);
-    this->f108 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f10C = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f110 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f114 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f118 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f11C = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f120 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f124 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f128 = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f12C = PSJS_BuildValueImpl_Object(this->ctx);
-    this->f130 = PSJS_BuildValueImpl_Object(this->ctx);
+    this->widgetProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->sceneProto = PSJS_BuildValueImpl_Object(this->ctx);
+    func_00031D44(&this->sceneProto, &this->widgetProto);
+    this->planeProto = PSJS_BuildValueImpl_Object(this->ctx);
+    func_00031D44(&this->planeProto, &this->widgetProto);
+    this->buttonProto = PSJS_BuildValueImpl_Object(this->ctx);
+    func_00031D44(&this->buttonProto, &this->widgetProto);
+    this->resourceProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->textureTableProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->textureProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->pageTableProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->pageProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->animTableProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->animProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->soundTableProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->soundProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->timerEventProto = PSJS_BuildValueImpl_Object(this->ctx);
+    this->timerProto = PSJS_BuildValueImpl_Object(this->ctx);
 
-    assign_name_9350(this->names[0], psjsname(this->ctx, D_000FD6D4, 7));
-    assign_name_9350(this->names[1], psjsname(this->ctx, D_000FD6E4, 6));
-    assign_name_9350(this->names[2], psjsname(this->ctx, D_000FD6F4, 8));
-    assign_name_9350(this->names[3], psjsname(this->ctx, D_000FD708, 6));
-    assign_name_9350(this->names[4], psjsname(this->ctx, D_000FD718, 8));
-    assign_name_9350(this->names[5], psjsname(this->ctx, D_000FD72C, 7));
-    assign_name_9350(this->names[6], psjsname(this->ctx, D_000FD73C, 6));
-    assign_name_9350(this->names[7], psjsname(this->ctx, D_000FD74C, 9));
-    assign_name_9350(this->names[8], psjsname(this->ctx, D_000FD760, 10));
-    assign_name_9350(this->names[9], psjsname(this->ctx, D_000FD778, 11));
-    assign_name_9350(this->names[10], psjsname(this->ctx, D_000FD790, 12));
-    assign_name_9350(this->names[11], psjsname(this->ctx, D_000FD7AC, 9));
-    assign_name_9350(this->names[12], psjsname(this->ctx, D_000FD7C0, 11));
-    assign_name_9350(this->names[13], psjsname(this->ctx, D_000FD7D8, 10));
-    assign_name_9350(this->names[14], psjsname(this->ctx, D_000FD7F0, 11));
-    assign_name_9350(this->names[15], psjsname(this->ctx, D_000FD808, 12));
-    assign_name_9350(this->names[16], psjsname(this->ctx, D_000FD824, 9));
-    assign_name_9350(this->names[17], psjsname(this->ctx, D_000FD838, 9));
-    assign_name_9350(this->names[18], psjsname(this->ctx, D_000FD84C, 10));
-    assign_name_9350(this->names[19], psjsname(this->ctx, D_000FD864, 4));
-    assign_name_9350(this->names[20], psjsname(this->ctx, D_000FD870, 4));
+    assign_name_9350(this->nameVisible, psjsname(this->ctx, D_000FD6D4, 7));
+    assign_name_9350(this->nameParent, psjsname(this->ctx, D_000FD6E4, 6));
+    assign_name_9350(this->nameChildren, psjsname(this->ctx, D_000FD6F4, 8));
+    assign_name_9350(this->nameOnInit, psjsname(this->ctx, D_000FD708, 6));
+    assign_name_9350(this->nameOnCancel, psjsname(this->ctx, D_000FD718, 8));
+    assign_name_9350(this->nameTexture, psjsname(this->ctx, D_000FD72C, 7));
+    assign_name_9350(this->nameOnPush, psjsname(this->ctx, D_000FD73C, 6));
+    assign_name_9350(this->nameOnFocusIn, psjsname(this->ctx, D_000FD74C, 9));
+    assign_name_9350(this->nameOnFocusOut, psjsname(this->ctx, D_000FD760, 10));
+    assign_name_9350(this->nameOnFocusLeft, psjsname(this->ctx, D_000FD778, 11));
+    assign_name_9350(this->nameOnFocusRight, psjsname(this->ctx, D_000FD790, 12));
+    assign_name_9350(this->nameOnFocusUp, psjsname(this->ctx, D_000FD7AC, 9));
+    assign_name_9350(this->nameOnFocusDown, psjsname(this->ctx, D_000FD7C0, 11));
+    assign_name_9350(this->nameOnActivate, psjsname(this->ctx, D_000FD7D8, 10));
+    assign_name_9350(this->nameStringtable, psjsname(this->ctx, D_000FD7F0, 11));
+    assign_name_9350(this->nameTexturetable, psjsname(this->ctx, D_000FD808, 12));
+    assign_name_9350(this->namePagetable, psjsname(this->ctx, D_000FD824, 9));
+    assign_name_9350(this->nameAnimtable, psjsname(this->ctx, D_000FD838, 9));
+    assign_name_9350(this->nameSoundtable, psjsname(this->ctx, D_000FD84C, 10));
+    assign_name_9350(this->nameName, psjsname(this->ctx, D_000FD864, 4));
+    assign_name_9350(this->nameRoot, psjsname(this->ctx, D_000FD870, 4));
 
     func_0001FA58(&this->ctx);
 #if FW_VERSION >= 150
-    scePaf_DBD69B7B(&this->ctx, &this->fF8, D_000FAF6C);
-    scePaf_DBD69B7B(&this->ctx, &this->fFC, D_000FB0BC);
-    scePaf_DBD69B7B(&this->ctx, &this->f100, D_000FB1CC);
-    scePaf_DBD69B7B(&this->ctx, &this->f104, D_000FB30C);
-    scePaf_DBD69B7B(&this->ctx, &this->f118, D_000FAEA8);
-    scePaf_DBD69B7B(&this->ctx, &this->f120, D_000FAEE8);
-    scePaf_DBD69B7B(&this->ctx, &this->f128, D_000FAF08);
-    scePaf_DBD69B7B(&this->ctx, &this->f130, D_000FAF3C);
+    scePaf_DBD69B7B(&this->ctx, &this->widgetProto, D_000FAF6C);
+    scePaf_DBD69B7B(&this->ctx, &this->sceneProto, D_000FB0BC);
+    scePaf_DBD69B7B(&this->ctx, &this->planeProto, D_000FB1CC);
+    scePaf_DBD69B7B(&this->ctx, &this->buttonProto, D_000FB30C);
+    scePaf_DBD69B7B(&this->ctx, &this->pageProto, D_000FAEA8);
+    scePaf_DBD69B7B(&this->ctx, &this->animProto, D_000FAEE8);
+    scePaf_DBD69B7B(&this->ctx, &this->soundProto, D_000FAF08);
+    scePaf_DBD69B7B(&this->ctx, &this->timerProto, D_000FAF3C);
 #else
-    scePaf_DBD69B7B(&this->ctx, &this->fF8, D_0010D77C);
-    scePaf_DBD69B7B(&this->ctx, &this->fFC, D_0010D8CC);
-    scePaf_DBD69B7B(&this->ctx, &this->f100, D_0010D9DC);
-    scePaf_DBD69B7B(&this->ctx, &this->f104, D_0010DB1C);
-    scePaf_DBD69B7B(&this->ctx, &this->f118, D_0010D6C8);
-    scePaf_DBD69B7B(&this->ctx, &this->f120, D_0010D708);
-    scePaf_DBD69B7B(&this->ctx, &this->f128, D_0010D728);
-    scePaf_DBD69B7B(&this->ctx, &this->f130, D_0010D74C);
+    scePaf_DBD69B7B(&this->ctx, &this->widgetProto, D_0010D77C);
+    scePaf_DBD69B7B(&this->ctx, &this->sceneProto, D_0010D8CC);
+    scePaf_DBD69B7B(&this->ctx, &this->planeProto, D_0010D9DC);
+    scePaf_DBD69B7B(&this->ctx, &this->buttonProto, D_0010DB1C);
+    scePaf_DBD69B7B(&this->ctx, &this->pageProto, D_0010D6C8);
+    scePaf_DBD69B7B(&this->ctx, &this->animProto, D_0010D708);
+    scePaf_DBD69B7B(&this->ctx, &this->soundProto, D_0010D728);
+    scePaf_DBD69B7B(&this->ctx, &this->timerProto, D_0010D74C);
 #endif
 
-    if (this->f50 != 0) {
-        Class_000FDE10 *obj = new Class_000FDE10((char *)this, this->f50);
+    if (this->resource != 0) {
+        Class_000FDE10 *obj = new Class_000FDE10(this, this->resource);
         this->ctx.RegistGlobal(D_000FD884, PSJSValueImpl::NewFromPool(this->ctx, obj));
     }
-    Class_000FDF08 *obj2 = new Class_000FDF08((char *)this);
+    Class_000FDF08 *obj2 = new Class_000FDF08(this);
     PSJSValueImpl *val = PSJSValueImpl::NewFromPool(this->ctx, obj2);
-    this->fEC = val;
+    this->timer = val;
     this->ctx.RegistGlobal(D_000FD87C, val);
-    this->fF4 = 0;
+    this->widgetCount = 0;
     return 1;
 }
 #endif
