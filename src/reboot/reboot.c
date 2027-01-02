@@ -3,27 +3,29 @@
 /* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
 /* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
+#include "k1.h"
 #include "reboot_decls.h"
 
 #if FW_VERSION == 100
 s32 FlashInitialize(void) {
+#else
+static inline s32 FlashInitialize(void) {
+#endif
     if (func_00006FA4(0) < 0) {
         Kprintf("flash.c:%s:sceBootLfatfsMount failed\n", "FlashInitialize");
         return 0x80020001;
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 typedef struct BootLoadFile {
     const char *path;
     u32 buf;
     s32 size;
 } BootLoadFile;
 
-extern s32 D_00014CD0;
-extern u32 D_00014990;
+extern s32 D_00017120;
+extern u32 D_00016DE0;
 s32 func_000070A4(const char *path);
 s32 func_000072BC(u32 buf, s32 size);
 
@@ -33,8 +35,8 @@ s32 func_00000000(BootLoadFile *info) {
     s32 chunk = 0x8000;
     s32 n;
 
-    if (D_00014CD0 == 0) {
-        D_00014CD0 = 1;
+    if (D_00017120 == 0) {
+        D_00017120 = 1;
         ret = FlashInitialize();
         if (ret < 0) {
             Kprintf("flash.c:%s:flash initialize failed: 0x%08x\n", "sceKernelBootLoadFileFlash", ret);
@@ -47,12 +49,12 @@ s32 func_00000000(BootLoadFile *info) {
         info->size = 0;
         return ret;
     }
-    D_00014990 = ((D_00014990 + 0x3F) >> 6) << 6;
-    info->buf = D_00014990;
+    D_00016DE0 = ((D_00016DE0 + 0x3F) >> 6) << 6;
+    info->buf = D_00016DE0;
     do {
-        n = func_000072BC(D_00014990, chunk);
+        n = func_000072BC(D_00016DE0, chunk);
         total += n;
-        D_00014990 += n;
+        D_00016DE0 += n;
     } while (n >= chunk);
     info->size = total;
     ret = func_0000725C();
@@ -62,79 +64,12 @@ s32 func_00000000(BootLoadFile *info) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/reboot", func_00000768);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/reboot", func_00000000);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/reboot", D_000146A4);
-
-INCLUDE_RODATA("nonmatchings/reboot", D_000146CC);
-
-INCLUDE_RODATA("nonmatchings/reboot", D_000146DC);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/reboot", D_00014764);
-
-INCLUDE_RODATA("nonmatchings/reboot", D_0001478C);
-
-INCLUDE_RODATA("nonmatchings/reboot", D_0001479C);
-#endif
-
-#if FW_VERSION >= 150
-/* FlashInitialize; its strings are the INCLUDE_RODATA blobs above */
-#endif
-
-#if FW_VERSION == 150
-extern const char D_000146A4[];
-extern const char D_000146CC[];
-#endif
-
-#if FW_VERSION == 151
-extern const char D_00014764[];
-extern const char D_0001478C[];
-#endif
 
 #if FW_VERSION >= 150
 s32 func_0000015C(void) {
-    if (func_00006FA4(0) < 0) {
-#if FW_VERSION == 150
-        Kprintf(D_000146A4, D_000146CC);
-#else
-        Kprintf(D_00014764, D_0001478C);
-#endif
-        return 0x80020001;
-    }
-    return 0;
+    return FlashInitialize();
 }
 #endif
-
-#if FW_VERSION == 100
-typedef struct RebootArg {
-    u32 unk0;
-    u32 unk4;
-    u32 unk8;
-    char *strC;   /* 0x0C */
-    u32 unk10;
-    u32 unk14;
-    char *str18;  /* 0x18 */
-    char *str1C;  /* 0x1C */
-    u32 flags;    /* 0x20 */
-} RebootArg;
-
-typedef struct RebootState {
-    RebootArg arg;       /* 0x000 */
-    char bufC[0x100];    /* 0x024 */
-    char buf18[0x100];   /* 0x124 */
-    char buf1C[0x100];   /* 0x224 */
-} RebootState;
 
 /* module to load */
 typedef struct RebootEntry {
@@ -163,6 +98,26 @@ typedef struct RebootParam {
     u32 unk34;
     char *unk38;        /* 0x38 */
 } RebootParam;
+
+#if FW_VERSION == 100
+typedef struct RebootArg {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    char *strC;   /* 0x0C */
+    u32 unk10;
+    u32 unk14;
+    char *str18;  /* 0x18 */
+    char *str1C;  /* 0x1C */
+    u32 flags;    /* 0x20 */
+} RebootArg;
+
+typedef struct RebootState {
+    RebootArg arg;       /* 0x000 */
+    char bufC[0x100];    /* 0x024 */
+    char buf18[0x100];   /* 0x124 */
+    char buf1C[0x100];   /* 0x224 */
+} RebootState;
 
 extern RebootState D_00016784;
 
@@ -564,6 +519,13 @@ typedef struct {
 } RebootFileInfo;
 #endif
 
+/* 1.00 calls the file loader through the wrapper func_00000768 */
+#if FW_VERSION == 100
+#define BOOT_LOAD_FILE(info) func_00000768(info)
+#else
+#define BOOT_LOAD_FILE(info) func_00000000((BootLoadFile *)(info))
+#endif
+
 #if FW_VERSION < 151
 s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
     RebootFileInfo info;
@@ -572,7 +534,7 @@ s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
     func_00003AC8(func_0000477C);
     if (arg1 != NULL) {
         info.path = "/kd/pspcnf_tbl.txt";
-        if (func_00000768(&info) >= 0 && info.size != 0) {
+        if (BOOT_LOAD_FILE(&info) >= 0 && info.size != 0) {
             char *p = D_00016AA8;
             info.path = arg1;
             D_00016EB0[0] = 0;
@@ -590,7 +552,7 @@ s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
     arg0[0x38 / 4] = (u32)arg3;
 load:
     info.path = arg2;
-    ret = func_00000768(&info);
+    ret = BOOT_LOAD_FILE(&info);
     if (ret < 0) {
         return ret;
     }
@@ -649,7 +611,24 @@ void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
 #else
 INCLUDE_ASM("nonmatchings/reboot", func_00000554);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000700);
+/* switch to the new stack and jump to the module entry; the new $sp is computed in $2 and lost, as the asm does
+   not tell the compiler that it uses $2 */
+static inline void callWithStack(u32 entry, s32 argSize, void *argp, u32 sp) {
+    sp -= 0x40;
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "move $2, %0\n\t"
+        "move $4, %1\n\t"
+        "move $5, %2\n\t"
+        "jr $2\n\t"
+        "move $29, %3\n\t"
+        ".set reorder"
+        : : "r"(entry), "r"(argSize), "r"(argp), "r"(sp));
+}
+
+void func_00000700(u32 entry, s32 argSize, void *argp, u32 sp) {
+    callWithStack(entry, argSize, argp, sp);
+}
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000784);
 
@@ -759,7 +738,6 @@ INCLUDE_RODATA("nonmatchings/reboot", D_0001484C);
 
 INCLUDE_RODATA("nonmatchings/reboot", D_0001486C);
 
-#if FW_VERSION == 100
 /* start parameter of sysmem */
 typedef struct {
     u32 unk0;
@@ -802,27 +780,29 @@ typedef struct {
     u8 pad[0xC0 - sizeof(SceLoadCoreExecFileInfo)];
 } RbExecFileInfo;
 
-extern RbExecFileInfo D_00016FB0[2];
+extern RbExecFileInfo D_00019408[2];
 extern const char D_0001484C[];
 extern const char D_0001486C[];
-s32 func_000041DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
-s32 func_0000447C(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 func_00004FC4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 func_0000526C(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 void func_00003F18(void);
 void func_00003B48(void);
+#if FW_VERSION == 100
 void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp);
+#endif
 
 s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
     u32 args[12];
-    SceLoadCoreExecFileInfo *info = &D_00016FB0[idx].info;
+    SceLoadCoreExecFileInfo *info = &D_00019408[idx].info;
     RebootEntry *mod = &bootParam->list[idx];
     u8 *buf = mod->buf;
     s32 ret;
 
     info->modeAttribute = 0;
     info->apiType = 0;
-    func_000041DC(buf, info);
-    ret = func_0000447C(buf, info);
+    func_00004FC4(buf, info);
+    ret = func_0000526C(buf, info);
     if (ret < 0) {
         Kprintf("../loadexec/boot.c:%s:sceKernelProbeExecutableObject failed 0x%08x\n", "kactivate", ret);
     } else if (info->elfType == 1) {
@@ -831,7 +811,7 @@ s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
             Kprintf(D_0001484C, D_0001486C, "kactivate", 0x224);
             sceKernelAssert(ok, 0);
         }
-        if ((*(u16 *)((u8 *)info + 0x58) & 0x1000) != 0) {
+        if ((info->modInfoAttribute & 0x1000) != 0) {
             info->topAddr = mod->loadAddr;
         } else {
             Kprintf("../loadexec/boot.c:%s:nModule %d, nLoad %d\n", "kactivate", idx, bootParam->count);
@@ -846,8 +826,8 @@ s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
     if (idx == 1) {
         sysParam->importsInfo = info->importsInfo;
         sysParam->importsSize = info->importsSize;
-        sysParam->execInfo0 = &D_00016FB0[0];
-        sysParam->execInfo1 = &D_00016FB0[1];
+        sysParam->execInfo0 = &D_00019408[0];
+        sysParam->execInfo1 = &D_00019408[1];
         sysParam->decryptFn = func_0000477C;
     }
     func_00003F18();
@@ -858,16 +838,18 @@ s32 func_00000E48(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
     } else if (idx == 1) {
         args[0] = (u32)bootParam;
         args[1] = (u32)sysParam;
+#if FW_VERSION == 100
         func_00000E4C(info->entryAddr, 8, args, (u32)sysParam->stackTop);
+#else
+        callWithStack(info->entryAddr, 8, args, (u32)sysParam->stackTop);
+        __asm__ volatile("nop"); /* in the original after the stack switch, not in func_00000700 */
+#endif
     } else {
         Kprintf(D_0001484C, D_0001486C, "kactivate", 0x25D);
         sceKernelAssert(0, 0);
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot", func_00000E48);
-#endif
 
 #if FW_VERSION == 100
 extern RbSysMemParam D_00016CA8;
@@ -960,7 +942,26 @@ u32 func_000010CC(char **pp) {
 
 INCLUDE_ASM("nonmatchings/reboot", func_000011B4);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00001AAC);
+/* Kprintf for callers outside the kernel */
+s32 func_00001AAC(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 oldIntr;
+    s32 ret = 0;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && (s32)fmt < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    __builtin_va_start(ap, fmt);
+    oldIntr = func_00002C2C();
+    if (D_00016DE4 != NULL) {
+        ret = D_00016DE4(D_00016DE8, fmt, ap, 1);
+    }
+    func_00002C58(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 
 s32 Kprintf(const char *fmt, ...) {
     __builtin_va_list ap;

@@ -1,5 +1,5 @@
 // function starts pinned by tools/split_tu.py
-func_00000768 = 0x00000000; // type:func
+func_00000000 = 0x00000000; // type:func
 func_0000015C = 0x0000015C; // type:func
 sceKernelRegisterAssertHandler = 0x000003BC; // type:func
 func_00000450 = 0x00000450; // type:func

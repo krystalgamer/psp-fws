@@ -268,7 +268,7 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015050);
 extern const char D_000150A4[];
 extern const char D_000150C4[];
 
-s32 func_000041DC(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 func_00004FC4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 hasSce = 0;
     s32 ret;
 
@@ -353,14 +353,14 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150A4);
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_000150C4);
 
-s32 func_0000447C(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+s32 func_0000526C(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 ret;
 
     if (func_00003DD8((SceHeader *)buf) != 0) {
         buf += 0x40;
     }
     if (execInfo->isDecrypted == 0) {
-        ret = func_000041DC(buf, execInfo);
+        ret = func_00004FC4(buf, execInfo);
         if (ret < 0) {
             return ret;
         }
@@ -1135,6 +1135,8 @@ s32 func_00005BD4(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u3
 
 static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
     unsigned long *end;
+    unsigned long *p;
+    unsigned long *q;
 
     if (dst == src)
         return;
@@ -1143,10 +1145,10 @@ static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size)
         while (src < end)
             *dst++ = *src++;
     } else {
-        end = src + (size >> 2);
-        dst += size >> 2;
-        while (src < end)
-            *--dst = *--end;
+        q = dst + (size >> 2);
+        p = src + (size >> 2);
+        while (src < p)
+            *--q = *--p;
     }
 }
 
