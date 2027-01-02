@@ -1011,11 +1011,7 @@ static inline char *cutText(Class_0005E078 *entry) {
 /* read the texts of a UMD track (title, artist, genre, picture) from the disc's 04CNTINF.DAT */
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00031164);
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 Class_0005E500_2::Method_31164() {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -1128,7 +1124,7 @@ s32 Class_0005E500_2::Method_31164() {
 #else
                     s32 track = func_0002DEC4(entry);
                     if (track > 0) {
-                        func_0002DD3C(device, track, &unk78);
+                        ret = func_0002DD3C(device, track, &unk78);
                     }
 #endif
                 }
