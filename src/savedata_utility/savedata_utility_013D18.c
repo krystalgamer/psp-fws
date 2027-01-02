@@ -24,14 +24,6 @@ struct C868Buf {
     u32 size;
 };
 
-struct C868View {
-    u8 pad0[0x1B4];
-#if FW_VERSION >= 103
-    s32 unk103_1B4;
-#endif
-    paf::SurfacePool *pool;
-};
-
 namespace paf {
 enum ImageFormat {};
 
@@ -433,12 +425,12 @@ extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -467,10 +459,10 @@ extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -529,12 +521,12 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -558,10 +550,10 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -597,12 +589,12 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -631,10 +623,10 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -676,12 +668,12 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -710,10 +702,10 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {

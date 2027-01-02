@@ -166,26 +166,6 @@ struct D894Buf {
     u32 size;
 };
 
-struct D894View {
-    u8 pad0[0x1B4];
-#if FW_VERSION >= 103
-    s32 unk103_1B4;
-#endif
-    paf::SurfacePool *pool;
-};
-
-struct D894Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual D894View *GetView();
-};
-
-struct D894Obj {
-    u8 pad0[0x1C];
-    D894Host *m1C;
-};
-
 namespace paf {
 enum ImageFormat {};
 
@@ -423,12 +403,12 @@ extern "C" s32 func_0000EA70(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = ((D894View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = ((D894View *)o->host->GetView24())->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -457,10 +437,10 @@ extern "C" s32 func_0000EA70(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((D894View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((D894View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -501,7 +481,7 @@ extern "C" void func_0000ED90(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
+extern "C" s32 func_0000D894(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;
@@ -520,12 +500,12 @@ extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -549,10 +529,10 @@ extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -573,7 +553,7 @@ extern "C" void func_0000DC30(paf::PhWidget *, struct SpDC30Obj *);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+extern "C" s32 func_0000D894(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;
@@ -592,12 +572,12 @@ extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool = o->host->GetView24()->unk1B4;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool2 = o->host->GetView24()->unk1B4;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -626,10 +606,10 @@ extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->host->GetView24()->unk1B4, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {

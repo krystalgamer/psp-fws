@@ -515,20 +515,21 @@ struct Vec12 {
     Elem12 &back() { return (*this)[count - 1]; }
 };
 
-/* the same with 20-byte records */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+/* one open dialog of the result manager: the timer that polls it, its result and who to tell (names inferred) */
+typedef void (*SuDialogCb)(s32 arg, s32 result);
+struct SuDialogTimer {
+    paf::PhWidget *widget;
+    s32 timerId;
+    s32 result;
+    SuDialogCb cb;
+    s32 cbArg;
 };
-struct Vec20 {
-    Elem20 *data;
+struct SuDialogTimerVec {
+    SuDialogTimer *data;
     s32 count;
     s32 capacity;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
+    SuDialogTimer &operator[](s32 i) { return data[i]; }
+    SuDialogTimer &back() { return (*this)[count - 1]; }
 };
 
 /* a callback with its two arguments */
@@ -536,6 +537,7 @@ struct SuCb12 {
     void (*fn)(void *, void *);
     void *a;
     void *b;
+    ~SuCb12() {}
 };
 struct SuCbVec {
     SuCb12 *data;
@@ -543,9 +545,11 @@ struct SuCbVec {
     s32 capacity;
 };
 
+extern "C" void *sce_paf_private_malloc2(u32 size);
+
 /* one job of the job manager */
 struct SuJobEntry {
-    void *job;
+    void *job;                  /* Job_Start's handle; the matching code needs a pointer here */
     s32 state;
     void (*cb)(s32, s32);
     s32 cbArg0;
@@ -569,14 +573,25 @@ struct SuJobIter {
         return t;
     }
     SuJobEntry *operator->() const { return &p->val; }
+    SuJobEntry &operator*() const { return p->val; }
 };
 struct SuJobList {
     SuJobNode *head;
-    s32 count;
+    unsigned long count;
     s32 unk8;
     SuJobIter begin() { return SuJobIter(head->next); }
     SuJobIter end() { return SuJobIter(head); }
+    SuJobIter begin() const { return SuJobIter(head->next); }
+    SuJobIter end() const { return SuJobIter(head); }
     SuJobIter erase(SuJobIter pos);
+    static inline SuJobNode *createNode(const SuJobEntry &v) {
+        SuJobNode *n = (SuJobNode *) sce_paf_private_malloc2(sizeof(SuJobNode));
+        SuJobEntry *p = &n->val;
+        if (p != 0) {
+            *p = v;
+        }
+        return n;
+    }
 };
 struct SuJobQueues {
     SuJobList *data;
@@ -600,16 +615,23 @@ struct SuJobMgr {
 
 /* SuPageCtx.unk14: shows the results (names inferred) */
 struct SuResultMgr {
-    void *vptr;
+    virtual void GetText(s32 id, s32 result, void *out);    /* the message of a result */
+    virtual void GetButtons(s32 result, s32 *out);          /* the dialog's button type */
+#if FW_VERSION >= 150
+    virtual void vslot08(s32 result);
+#endif
+    virtual void vslot0C();
+    virtual void vslot10();
+    virtual void ShowNext();
     SuVec results;              /* 0x04 */
     s32 unk10;
     s32 unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;
-    u8 unk21;
+    bool unk21;
     u8 pad22[2];
-    Vec20 timers;               /* 0x24 a dialog timer with its result and callback */
+    SuDialogTimerVec timers;    /* 0x24 a dialog timer with its result and callback */
     s32 unk30;
     s32 unk34;
     struct SuPageCtx *unk38;
@@ -626,7 +648,7 @@ struct SuListPage {
     u8 pad08[4];
     SuPageList list;
     u8 pad14[0x10];
-    Vec20 timers;
+    SuDialogTimerVec timers;
     u8 pad30[8];
     SuPageCtx *ctx;
     u8 pad3C[0x14];

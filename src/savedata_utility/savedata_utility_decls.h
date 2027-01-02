@@ -30,8 +30,6 @@ struct SdDSF_18498;
 struct Sd_13C30;
 struct SuA720;
 struct SuSfoWrap;
-struct Vec12Ptr;
-struct Vec20Full;
 struct Wrap573C;
 
 extern "C" {
@@ -1263,14 +1261,6 @@ typedef struct SuDlgParam {
     u8 unk20[0x10];
     s32 mode;       /* 0x30 */
 } SuDlgParam;
-
-typedef struct SuElem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} SuElem20;
 
 #include "savedata_common.h"
 
@@ -3138,7 +3128,7 @@ void func_00009F14(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 void func_00009FF4(SuResultMgr *mgr, paf::PhWidget *w);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
-void func_0000A190(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000A190(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 void func_0000A1BC(SuResultMgr *mgr, s32 result);
 void func_0000A230(SuStateObj *arg0);
 void func_0000A25C(paf::PhHandler *arg0);
@@ -3146,7 +3136,7 @@ s32 func_0000A260(SuUtil1C_271 *arg0);
 s32 func_0000A290(paf::PhHandler *arg0);
 void func_0000A2E0(SuVec *arg0);
 s32 func_0000A378(SuWidget *arg0, u32 arg1);
-void func_0000A428(SuStateObj *arg0);
+void func_0000A428(SuDialogTimerVec *v);
 void func_0000A46C(SuVec *arr, const s32 *v);
 void func_0000A8E8(SuJobEntry *entry);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -3157,7 +3147,7 @@ void func_0000A940(paf::PhWidget *w, SuPageCtx *o, u8 sel);
 #else
 s32 func_0000A940(s32, s32, s32);
 #endif
-void func_0000A990(s32 arg0);
+void func_0000A990(SuJobMgr *mgr);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, SuJobMgr *p, s32 b, s32 flag);
 s32 func_0000ABD8(SuJobMgr *mgr);
@@ -3167,7 +3157,7 @@ s32 func_0000A9AC(struct SuJobMgr *mgr, s32 job);
 s32 func_0000A9AC(void);
 #endif
 void InputDevice_PspPad_Lock(void);
-void func_0000AC34(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg);
+void func_0000AC34(SuJobMgr *mgr, s32 job, void (*cb)(s32, s32), s32 cbArg);
 void func_0000ADC4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b);
 void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);
 s32 func_0000AEF0(s32, s32);
@@ -3179,14 +3169,14 @@ void func_0000AF9C(void);
 void func_0000AFB8(M2C_UNK **arg0);
 void func_0000AFE0(M2C_UNK **arg0);
 void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1);
-void ***func_0000B360(void ***arg0, SuVec *arg1, void **arg2);
-void func_0000B3C8(SuStateObj *arg0);
+SuJobNode **func_0000B360(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
+void func_0000B3C8(SuCbVec *v);
 void func_0000B560(struct Unk_func_0000B560_0 *arg0);
 s32 func_0000B580(Class_0001FC80 *o, s32 job);
 s32 func_0000B580_v250(s32, s32);
 s32 func_0000B634(s32, s32);
 void func_0000B644(void);
-void func_0000B734(struct Vec12Ptr *a, s32 n);
+void func_0000B734(SuCbVec *v, s32 n);
 void func_0000B818(void);
 void func_0000B834(void);
 void func_0000B850(void);
@@ -3224,15 +3214,15 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 void func_0000BDD0(void);
 #endif
 #if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
-void func_0000BE0C(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000BE0C(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 #else
-void func_0000BE0C(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000BE0C(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 #endif
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
 void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d);
-void ***func_0000BEFC(void ***arg0, SuVec *arg1, void **arg2);
+SuJobNode **func_0000BEFC(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
 void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3);
 struct SuC0F8Obj;
 s32 func_0000C0F8(struct SuC0F8Obj *, M2C_UNK, s32);
@@ -3247,18 +3237,6 @@ s32 func_0000C620(SuStateObj *arg0);
 s32 func_0000C698(void);
 void func_0000C69C(s32 arg0);
 #if FW_VERSION < 201 && defined(__cplusplus)
-struct C10654_1C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual u8 *v9();
-};
 struct C10654 {
     virtual void v0();
     virtual void v1();
@@ -3277,7 +3255,7 @@ struct C10654 {
     s32 f34;
     s32 f38;
     void *cb[4];
-    void *f4C;
+    paf::SurfacePool *pool4C;
     u8 f50;
     s32 Init(s32 arg1, s32 arg2);
 };
@@ -3296,7 +3274,7 @@ s32 func_0000CD18(s32, s32);
 void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0);
 s32 func_0000CF6C(s32);
 s32 func_0000CFD4(struct Unk_func_0000CFD4_0 *arg0);
-void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2);
+SuJobNode **func_0000CFF0(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
 void func_0000D154(paf::PhWidget *page, SuPageCtx *arg0, u8 a2);
 void func_0000D1C8(s32 *arg0, s32 *arg1);
 void func_0000D1E8(VList *l, Class_00025160 *const *v);
@@ -3414,7 +3392,7 @@ void func_00011978(M2C_UNK **arg0);
 s32 func_000119A0_v250(s32, s32, s32, s32, s32);
 s32 func_00011B44(s32, s32, s32, s32, s32);
 M2C_UNK func_00011BDC(s32);
-void func_00011CB0(u8 *w, paf::PhTimer *t, int id, struct Ctx_11CB0 *ctx);
+void func_00011CB0(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuPageCtx *ctx);
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
@@ -3424,12 +3402,12 @@ s32 func_00011F2C(SfFile *f, const char *key, void **val, s32 *len);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
 M2C_UNK func_00011FAC(void *);
 s32 func_00011FF4(const char *path, u32 size);
-void func_00012000(SuVec *arr, const void *e);
-void func_000120A4(struct Unk_func_000120A4_0 *arg0);
+void func_00012000(SuDialogTimerVec *v, const SuDialogTimer *e);
+void func_000120A4(SuDialogTimerVec *v);
 #if FW_VERSION < 201
-void func_000120E8(struct Vec20Full *obj, s32);
+void func_000120E8(SuDialogTimerVec *obj, s32);
 #else
-s32 func_000120E8(struct Vec20Full *obj, s32);
+s32 func_000120E8(SuDialogTimerVec *obj, s32);
 #endif
 void func_000121E0(void);
 void func_000121E8(void);
@@ -3438,9 +3416,9 @@ void func_000121F0(struct VArr121F0 *, s32);
 s32 func_0001233C(void);
 void func_00012344(s32 arg0, s32 arg1);
 s32 func_00012368(const char *name, s32 chunk);
-void func_00012434(SuStateObj *arg0, s32 arg1, s32 arg2);
+void func_00012434(SuJobEntry *e, void *job, s32 state);
 void func_0001244C(SuJobMgr *mgr, s32 x);
-void func_0001249C(s32 arg0);
+void func_0001249C(SuJobMgr *mgr);
 s32 func_000124D0(SuUtilFlags *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000124E0(SuStateObj *arg0, s32 flags);
@@ -3457,32 +3435,30 @@ s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 s32 func_00012950(SuRdr *p);
 void func_00012B78(SuList *l);
-void func_00012BB4(void **arg0);
-void func_00012C0C(VList *list);
+void func_00012BB4(SuJobList *list);
+void func_00012C0C(SuJobList *list);
 s32 func_00012C64(SuRdr *p);
-void func_00012C68(Vec12 *arg0, const void * e);
+void func_00012C68(SuJobQueues *v, const SuJobList *e);
 #if FW_VERSION < 201
 s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
 s32 func_00012CD0(SuRdr *o, char *buf, s32 size);
-s32 func_00012CF0(SuStateObj *obj);
+void func_00012CF0(SuJobQueues *v);
 s32 func_00012D4C(SuRdr *p, const char *dir);
 s32 func_00012E04(s32, s32, s32, s32);
 s32 func_00012E54(SuRdr *p, const char *dir);
-struct List20;
-struct Val20;
-void func_00012E6C(struct List20 *dst, const struct Val20 *src);
+void func_00012E6C(SuJobList *l, const SuJobEntry *e);
 void func_00012ED4(SuStateObj *arg0);
-void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2);
+SuJobNode **func_00012F10(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
 s32 func_00012F58(s32 a, s32 b);
-void func_00012F78(Vec12 *arg0, const SuCb12 * e);
+void func_00012F78(SuCbVec *v, const SuCb12 *e);
 s32 func_00012F88(s32 a, s32 b);
 s32 func_00012FB8(s32 a, s32 b);
 s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b);
-s32 func_0001300C(Vec12 *a, s32);
+void func_0001300C(SuJobQueues *v, s32 n);
 s32 func_00013098(const char *dir, const char *file);
 s32 func_000130FC(const char *name);
-void func_0001311C(struct List20 *dst, const struct List20 *src);
+void func_0001311C(SuJobList *dst, const SuJobList *src);
 s32 func_000131B8(s32 arg0, u32 arg1);
 s32 func_000131C8(const char *path, s32 depth);
 void func_000132F0(void);

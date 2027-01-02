@@ -385,7 +385,7 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00007510(s32 arg0, SuPageCtx *ctx);
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 /* the size of the save data is known: ask whether to start, or report a broken entry */
 extern "C" void func_00006688(s32 cancelled, SuPageCtx *ctx, s32 job, u32 code) {
     if (ctx == 0) {
@@ -611,7 +611,7 @@ extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" s32 func_0000A984(SuDialogFlag *o);
 /* the load job is done: show the result page or report what went wrong */
 extern "C" void func_00006A64(s32 cancelled, SuPageCtx *ctx, s32 job, u32 code) {
@@ -1080,7 +1080,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" s32 func_00008AC8(s32 cancel, SuPageCtx *ctx);
 extern "C" s32 func_0000A984(SuDialogFlag *o);
 /* the save job is done: say so, or ask or report what went wrong */
@@ -1154,7 +1154,7 @@ extern "C" void func_00006D58(s32 cancelled, SuPageCtx *ctx, s32 job, u32 err) {
     }
 }
 #else
-extern "C" void func_0000B22C(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000B22C(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx);
 static inline void SetBusy(SuAskDialog *dlg, bool on) {
     func_0000F778(dlg, on);
@@ -1306,7 +1306,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_00006D58(s32 cancelled, SuPageCtx *ctx, s32 job, u32 err);
 extern "C" s32 D_00023150;
 extern "C" s32 func_000078EC(SuPageCtx *ctx, s32 job);
@@ -2974,7 +2974,7 @@ struct SdDelItem {
     u8 pad14[8];
     void *sub;
 };
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_0000E924(void *dlg, s32 parent, s32 msg, s32 kind, s32 cb, s32 a5, s32 a6, s32 ctx);
 extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
 extern "C" void func_000091A4(s32 a, struct Sd91A4 *o);

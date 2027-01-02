@@ -1907,12 +1907,12 @@ Class_0001FE30::~Class_0001FE30() {
 #endif
 
 #if FW_VERSION < 150
-void func_0000A2DC(SuStateObj *arg0, s32 arg1) {
-    arg0->unk10 = 0;
-    arg0->unk04 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk00 = arg1;
+void func_0000A2DC(SuDialogTimer *t, paf::PhWidget *w) {
+    t->cbArg = 0;
+    t->timerId = 0;
+    t->result = 0;
+    t->cb = 0;
+    t->widget = w;
 }
 
 void func_0000A2F4(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3) {
@@ -1938,19 +1938,19 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE18);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_0000A434(u8 *w, paf::PhTimer *t, int id, struct Ctx_A434 *ctx);
+extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuPageCtx *ctx);
 #endif
 
 #if FW_VERSION < 150
-void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
-    SuElem20 e;
-    void *p;
-    func_0000A2DC((SuStateObj *)(&e), (s32) w);
-    p = (char *) o + 0x24;
-    e.unk4 = ((SuStateObj *)p)->unk04 + 0x12C;
-    e.unk10 = c;
-    func_0000A764(p, &e);
-    w->SetInterval(e.unk4, 16.0f, func_0000A434, ((SuPageCtx *)o)->list);
+void func_0000A358(SuListPage *page, paf::PhWidget *w, s32 cbArg) {
+    SuDialogTimer e;
+    SuDialogTimerVec *arr;
+    func_0000A2DC(&e, w);
+    arr = &page->timers;
+    e.timerId = arr->count + 0x12C;
+    e.cbArg = cbArg;
+    func_0000A764(arr, &e);
+    w->SetInterval(e.timerId, 16.0f, func_0000A434, page->ctx);
 }
 #endif
 
@@ -1968,9 +1968,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE24);
 
 #if FW_VERSION < 150
 void func_0000A3D4(SuResultMgr *mgr, paf::PhWidget *w) {
-    Vec20 *v = &mgr->timers;
-    w->KillTimerCB(v->back().unk4);
-    func_0000A808((SuStateObj *)(v));
+    SuDialogTimerVec *v = &mgr->timers;
+    w->KillTimerCB(v->back().timerId);
+    func_0000A808(v);
     mgr->unk20 = 0;
 }
 #endif
@@ -1981,58 +1981,24 @@ struct StrTmp_A434 {
     u8 pad8[8];
     StrTmp_A434(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
-struct Ent_A434 {
-    void *widget;
-    u32 f04;
-    void *f08;
-    u32 f0C, f10;
-};
-struct Vec20_A434 {
-    Ent_A434 *data;
-    s32 count;
-    Ent_A434 &operator[](s32 i) { return data[i]; }
-    Ent_A434 &back() { return (*this)[count - 1]; }
-};
-struct St_A434 {
-    virtual void v00(s32, void *, void *);
-    virtual void v04(void *, s32 *);
-    u8 pad4[0x1D];
-    bool flag21;
-    u8 pad22[2];
-    Vec20_A434 arr;
-};
-struct V1C_A434 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual s32 v24();
-};
-struct Ctx_A434 {
-    u8 pad0[0x14];
-    St_A434 *st;
-    u32 f18;
-    V1C_A434 *f1C;
-    u8 pad20[0xC];
-    void *f2C;
-};
 #endif
 
 #if FW_VERSION < 150
-extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) {
-    St_A434 *st = ctx->st;
-    Ent_A434 &e = st->arr.back();
+extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
+    SuResultMgr *mgr = ctx->unk14;
+    SuDialogTimer &e = mgr->timers.back();
     if (w != e.widget) return;
-    if (st->flag21) return;
+    if (mgr->unk21) return;
     StrTmp_A434 str;
-    if (ctx != 0 && e.f08 != 0) {
-        V1C_A434 *v1c = ctx->f1C;
+    if (ctx != 0 && e.result != 0) {
+        SuHost *host = ctx->host;
         s32 val = 2;
-        st->flag21 = true;
-        s32 id = v1c->v24();
-        st->v00(id, e.f08, &str);
-        st->v04(e.f08, &val);
+        mgr->unk21 = true;
+        s32 id = (s32)host->GetView24();
+        mgr->GetText(id, e.result, &str);
+        mgr->GetButtons(e.result, &val);
         func_0000CAE4(2, 1);
-        func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
+        func_0000CB64((SuStateObj *)ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
 
@@ -2044,29 +2010,29 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
 #endif
 }
 
-void func_0000A570(SuResultMgr *mgr, s32 result, s32 cb) {
-    Elem20 *e;
+void func_0000A570(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
+    SuDialogTimer *e;
 
     mgr->unk21 = 0;
     e = &mgr->timers.back();
-    e->unk8 = result;
-    e->unkC = cb;
+    e->result = result;
+    e->cb = cb;
 }
 
 void func_0000A59C(SuResultMgr *mgr, s32 result) {
     if (mgr->unk18 != 0) {
         func_0000A84C(&mgr->results, &result);
-        ((void (*)(void *))((SuVt *)mgr->vptr)->fn10)(mgr);
+        mgr->ShowNext();
     }
 }
 
 void func_0000A5F0(s32 a, SuPageCtx *ctx) {
-    Elem20 *e = &ctx->unk14->timers.back();
-    if (e->unkC != 0) {
+    SuDialogTimer *e = &ctx->unk14->timers.back();
+    if (e->cb != 0) {
         func_0000CAE4(2, 0);
-        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+        e->cb(e->cbArg, e->result);
     }
-    e->unk8 = 0;
+    e->result = 0;
     ctx->unk14->unk21 = 0;
 }
 #endif
@@ -2091,7 +2057,7 @@ Arr_0000A6C0::Arr_0000A6C0(const VAlloc_0000A6C0 &) : data(NULL), count(0), capa
 }
 
 Arr_0000A6C0::~Arr_0000A6C0() {
-    Elem20 *d = data;
+    SuDialogTimer *d = data;
 
     if (d != NULL) {
         s32 i;
@@ -2103,11 +2069,11 @@ Arr_0000A6C0::~Arr_0000A6C0() {
 }
 
 void Arr_0000A6C0::Clear() {
-    Elem20 *p = this->data;
+    SuDialogTimer *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~Elem20();
+            p[i].~SuDialogTimer();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -2116,34 +2082,21 @@ void Arr_0000A6C0::Clear() {
     }
 }
 
-void func_0000A764(SuVec *obj, const void *e)
-{
-    SuElem20 *slot;
-    s32 n = obj->count;
-
-    if (obj->capacity < n + 1) {
-        func_0000A8C8((s32) obj, obj->capacity + 10);
-        n = obj->count;
+void func_0000A764(SuDialogTimerVec *v, const SuDialogTimer *e) {
+    if (v->capacity < v->count + 1) {
+        func_0000A8C8(v, v->capacity + 10);
     }
-    slot = (SuElem20 *)obj->data + n;
-    if (slot != 0) {
-        *slot = *(const SuElem20 *) e;
-        n = obj->count;
+    SuDialogTimer *p = &v->data[v->count];
+    if (p != 0) {
+        *p = *e;
     }
-    obj->count = n + 1;
+    v->count++;
 }
 
-void func_0000A808(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
-
-    } else {
-        func_0000A8C8((s32) arg0, temp_v1 - 0xA);
+void func_0000A808(SuDialogTimerVec *v) {
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_0000A8C8(v, v->capacity - 10);
     }
 }
 
@@ -2160,28 +2113,23 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
 #endif
 
 #if FW_VERSION < 201
-struct Vec20Full {
-    Elem20 *data;
-    s32 count;
-    s32 cap;
-};
 #endif
 
 #if FW_VERSION < 150
-void func_0000A8C8(struct Vec20Full *obj, s32 n) {
+void func_0000A8C8(SuDialogTimerVec *obj, s32 n) {
     if (obj->data == NULL) {
-        obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-        obj->cap = n;
+        obj->data = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+        obj->capacity = n;
         return;
     }
-    Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-    Elem20 *old;
+    SuDialogTimer *p = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+    SuDialogTimer *old;
     s32 i = 0;
     if (i < obj->count) {
         old = obj->data;
         do {
-            Elem20 *dst = &p[i];
-            const Elem20 &src = old[i];
+            SuDialogTimer *dst = &p[i];
+            const SuDialogTimer &src = old[i];
             if (dst != NULL) {
                 *dst = src;
             }
@@ -2191,11 +2139,11 @@ void func_0000A8C8(struct Vec20Full *obj, s32 n) {
         old = obj->data;
     }
     for (s32 j = 0; j < obj->count; j++) {
-        old[j].~Elem20();
+        old[j].~SuDialogTimer();
     }
     sce_paf_private_free2(old);
     obj->data = p;
-    obj->cap = n;
+    obj->capacity = n;
 }
 #endif
 
@@ -2250,12 +2198,12 @@ void func_0000ACC8(SuJobEntry *entry) {
     entry->cbArg1 = 0;
 }
 
-void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk04 = arg2;
-    arg0->unk10 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk00 = arg1;
+void func_0000ACE0(SuJobEntry *e, void *job, s32 state) {
+    e->state = state;
+    e->cbArg1 = 0;
+    e->cb = 0;
+    e->cbArg0 = 0;
+    e->job = job;
 }
 
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -2283,17 +2231,17 @@ s32 func_0000BA3C(SuStateObj *arg0) {
 
 #if FW_VERSION < 150
 void func_0000AD20(SuJobMgr *mgr, s32 x) {
-    SuList l;
+    SuJobList l;
     SuList l2;
-    ((void (*)(SuList *, SuList *)) func_0000B554)(&l, &l2);
-    func_0000B5E8((VList *)((Unk_func_00012C0C_0 *) &l));
+    ((void (*)(SuJobList *, SuList *)) func_0000B554)(&l, &l2);
+    func_0000B5E8(&l);
     mgr->jobId = 0;
-    func_0000B644((Vec12 *)&mgr->queues, &l);
-    func_0000B590((void **) &l);
+    func_0000B644(&mgr->queues, &l);
+    func_0000B590(&l);
 }
 
-void func_0000AD70(s32 arg0) {
-    func_0000B6CC((SuStateObj *)(arg0 + 8));
+void func_0000AD70(SuJobMgr *mgr) {
+    func_0000B6CC(&mgr->queues);
 }
 #endif
 
@@ -2363,7 +2311,7 @@ extern "C" void func_0000AF2C(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B7A8((SuStateObj *)(v));
+                func_0000B7A8(v);
                 p->jobId = 0;
             }
         }
@@ -2388,7 +2336,7 @@ extern "C" void func_0000AF2C(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B7A8((SuStateObj *)(v));
+                func_0000B7A8(v);
                 p->jobId = 0;
             }
         }
@@ -2408,17 +2356,17 @@ s32 func_0000AFB8(SuJobMgr *mgr) {
 }
 
 void func_0000AFC4(SuJobMgr *mgr, s32 job) {
-    Elem20 t;
-    func_0000ACE0((SuStateObj *)(&t), job, 1);
-    func_0000B7EC((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+    SuJobEntry t;
+    func_0000ACE0(&t, (void *) job, 1);
+    func_0000B7EC(&mgr->queues.back(), &t);
 }
 
-void func_0000B014(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg) {
-    Elem20 t;
-    func_0000ACE0((SuStateObj *)(&t), job, 1);
-    t.unk8 = cb;
-    t.unkC = cbArg;
-    func_0000B7EC((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+void func_0000B014(SuJobMgr *mgr, s32 job, void (*cb)(s32, s32), s32 cbArg) {
+    SuJobEntry t;
+    func_0000ACE0(&t, (void *) job, 1);
+    t.cb = cb;
+    t.cbArg0 = cbArg;
+    func_0000B7EC(&mgr->queues.back(), &t);
 }
 #endif
 
@@ -2476,7 +2424,7 @@ void func_0000B1A4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b) 
         e.fn = fn;
         e.a = a;
         e.b = b;
-        func_0000B888((Vec12 *)(v), &e);
+        func_0000B888(v, &e);
     } else if (last == n) {
         SuCb12 *p = &v->data[n];
         p->fn = fn;

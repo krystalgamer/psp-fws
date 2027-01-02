@@ -84,7 +84,7 @@ extern "C" void func_00006CF8(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
     }
 }
 
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_0000283C(SuPageCtx *ctx, s32 err);
 extern "C" void func_00000B18(SuPageCtx *ctx, s32 err);
 extern "C" s32 D_00023150;
