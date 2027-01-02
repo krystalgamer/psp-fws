@@ -47,7 +47,7 @@ struct Oma47C28 {
     u8 unk805C[4];
     volatile f32 unk8060;
     volatile s32 unk8064;
-    volatile s32 unk8068;
+    s32 unk8068;
     s32 Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc);
     s32 Method_48568(const u8 *buf, s32 maxLen, s32 enc);
     s32 Method_4870C(s32 *out);
@@ -69,6 +69,9 @@ s32 func_00047784(void *, s32);
 s32 func_00048124(Oma47C28 *obj);
 }
 #endif
+
+/* the current frame is volatile only where the header check resets it: that store stays ahead of the load after it */
+#define VOLATILE_S32(x) (*(volatile s32 *)&(x))
 
 #if FW_VERSION == 100
 extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
@@ -151,7 +154,52 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047A00);
+extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
+    s32 r = func_00047C28(obj);
+    *outErr = func_000476D8((s32)obj, r);
+    if (r < 0) {
+        return 0;
+    }
+    if (frameIdx < 0 || frameIdx > (s32)obj->unk8054) {
+        *outErr = 5;
+        return 0;
+    }
+    u32 off = frameIdx * obj->unk8048 + obj->unk8038 + obj->unk803C;
+    u32 size = obj->unk8048;
+    s32 lastFrame = obj->unk8054;
+    obj->unk8068 = frameIdx;
+    if (frameIdx == lastFrame) {
+        /* the last frame may be shorter */
+        size = (u32)func_000562E8((MusicIoBuf8000 *)obj->base4) - off;
+        if (obj->unk8040 != 0x4002900 || size == 0) {
+            *outErr = 5;
+            return 0;
+        }
+    }
+    s32 status;
+    u8 *src = func_000564A0(obj->base4, off, size, 0, &status);
+    if (status != 0x1000) {
+        *outErr = func_0004771C(obj, status);
+        return 0;
+    }
+    if (obj->unk8040 == 0x4002900) {
+        u8 *dst = out->buf;
+        for (u32 i = 0; i < size; ) {
+            dst[i] = src[i + 1];
+            i++;
+            dst[i] = src[i - 1];
+            i++;
+        }
+    } else {
+        sce_paf_private_memcpy(out->buf, src, size);
+    }
+    out->size = size;
+    out->sampleRate = obj->unk8044;
+    out->samplesPerFrame = obj->unk8050;
+    out->msPerFrame = obj->unk8060;
+    out->unk14 = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -289,7 +337,7 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
             return obj->unk8064;
         }
         obj->unk8040 = (u32)codec;
-        obj->unk8068 = 0;
+        VOLATILE_S32(obj->unk8068) = 0;
         return obj->unk8064;
     }
     case 0xF0000001U:
@@ -400,7 +448,7 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
             return obj->unk8064;
         }
         obj->unk8040 = (u32)codec;
-        obj->unk8068 = 0;
+        VOLATILE_S32(obj->unk8068) = 0;
         return obj->unk8064;
     }
     case 0xF0000001U:
