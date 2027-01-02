@@ -981,7 +981,7 @@ s32 sceMpegAvcDecodeStop(SceMpeg *mp, s32 width, void *_bufs, int *num){
 			param.buf[1] = (void *)buf694->bufs.p[1];
 			param.buf[3] = (void *)buf694->bufs.p[3];
 			param.buf[5] = (void *)buf694->bufs.p[5];
-			param.buf[7] = (void *)buf694->bufs.p[7];
+			param.buf7 = buf694->bufs.p[7];
 #if FW_VERSION >= 150
 			buf694++;
 #endif
@@ -1272,7 +1272,58 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000017D0);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001BC4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150 || FW_VERSION == 152
+/* what has to be added to the decoder's addresses, per plane group (never written by this module) */
+extern int D_00008A00[4];
+s32 sceMpegBaseYCrCbCopy(SceMpegYCbCrBuf *dst, CscAvcParam *src, s32 flags);
+
+/* hands the decoded pictures out: as an index if the buffer asks for it, else as a copy */
+s32 func_00001874(SceMpeg *mp, SceMpegYCbCrBuf **ppBuf, s32 *piInit) {
+    MpegSys *sys;
+    Buf694 *buf694;
+    VideoInfo *info;
+    CscAvcParam param;
+    s32 i;
+    s32 ret = 0;
+
+    sys = mp->sys;
+    buf694 = sys->buf694;
+    info = sys->info;
+    *piInit = info->unk20;
+    for (i = 0; i < *piInit; i++, buf694++) {
+        SceMpegYCbCrBuf *dst = ppBuf[i];
+
+        if (dst == NULL)
+            return 0x806101FE;
+        dst->unk00[1] = (u32)info->unk8 >> 4;
+        dst->unk00[0] = (u32)info->unkC >> 4;
+        dst->unk00[2] = 0;
+        dst->unk00[3] = 0;
+        if (dst->p10 == 2) {
+            dst->unk30[0] = i;
+        } else {
+            CscBufs *src = &buf694->bufs;
+
+            param.height = info->unk8;
+            param.width = info->unkC;
+            param.unk8 = 0;
+            param.unkC = 0;
+            param.buf[0] = (void *)(src->p[0] + D_00008A00[0]);
+            param.buf[2] = (void *)(src->p[2] + D_00008A00[0]);
+            param.buf[4] = (void *)(src->p[4] + D_00008A00[2]);
+            param.buf[6] = (void *)(src->p[6] + D_00008A00[2]);
+            param.buf[1] = (void *)(src->p[1] + D_00008A00[1]);
+            param.buf[3] = (void *)(src->p[3] + D_00008A00[1]);
+            param.buf[5] = (void *)(src->p[5] + D_00008A00[3]);
+            param.buf7 = src->p[7] + D_00008A00[3];
+            ret = sceMpegBaseYCrCbCopy(dst, &param, 3);
+            if (ret != 0)
+                break;
+        }
+    }
+    return ret;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001874);
 #endif
 

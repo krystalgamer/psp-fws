@@ -304,7 +304,8 @@ typedef struct CscAvcParam {
 	unsigned int height;
 	int unk8;
 	int unkC;
-	void *buf[8];
+	void *buf[7];
+	int buf7;	/* an int, not a pointer: inferred from the order of the loads in func_00001874 */
 } CscAvcParam;
 
 int sceMpegBaseCscAvc(void *dst, int unk, int width, CscAvcParam *param);
