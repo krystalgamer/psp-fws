@@ -4114,7 +4114,7 @@ void func_00002AF0(paf::PhWidget *w)
     }
 }
 
-void func_00002B8C(paf::PhWidget *w)
+extern "C" void func_00002B8C(paf::PhWidget *w)
 {
     if (D_000160F0 != 0) {
         return;
@@ -4265,7 +4265,7 @@ extern const char D_0000E17C[];
 extern const char D_0000E18C[];
 /* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped;
    with a system language other than Japanese (0) the left-pad and line-direction help widgets are disabled */
-void func_00003044(paf::PhWidget *root)
+extern "C" void func_00003044(paf::PhWidget *root)
 {
     if (D_000160F0 != 0) {
         return;
@@ -4304,7 +4304,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003974(s32 arg);
 
-void func_00003340(OskWidget *w, s32 idx)
+extern "C" void func_00003340(OskWidget *w, s32 idx)
 {
     D_00016040 = D_0000F140->FindWidget(D_0000D528[idx].sw);
     D_00016044 = D_0000F140->FindWidget(D_0000D528[idx].base);
@@ -4781,7 +4781,7 @@ extern const char D_0000D51C[];     /* "help_MARU_text" */
 extern const char D_0000D52C[];     /* "help_BATSU_text" */
 
 /* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped */
-void func_00002B8C(paf::PhWidget *root)
+extern "C" void func_00002B8C(paf::PhWidget *root)
 {
     if (D_00010450 != 0) {
         return;
@@ -4827,7 +4827,7 @@ void func_000027A4(paf::PhWidget *root)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002C20(OskWidget *w, s32 idx)
+extern "C" void func_00002C20(OskWidget *w, s32 idx)
 {
     D_0000F200 = D_0000F140->FindWidget(D_0000D528[idx].sw);
     D_0000F204 = D_0000F140->FindWidget(D_0000D528[idx].base);
@@ -5191,7 +5191,7 @@ extern "C" const char D_000120F4[];
 extern "C" const char D_0000E234[];
 extern "C" const char D_0000E1AC[];
 
-void func_0000338C(void) {
+extern "C" void func_0000338C(void) {
     if (D_000160F0 != 0) {
         return;
     }
@@ -5222,7 +5222,7 @@ extern "C" const char D_000120F4[];
 extern "C" const char D_0000D388[];
 extern "C" const char D_0000D300[];
 
-void func_0000338C(void) {
+extern "C" void func_0000338C(void) {
     if (D_00010450 != 0) {
         return;
     }
@@ -5253,7 +5253,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000338C);
 #endif
 
 #if FW_VERSION == 100
-void func_0000338C(void) {
+extern "C" void func_0000338C(void) {
     void *sp0;
     paf::PhWidget *temp_v0;
     paf::PhWidget *temp_v0_2;
@@ -5598,7 +5598,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003AFC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000042FC(OskWidget *w)
+extern "C" void func_000042FC(OskWidget *w)
 {
     s8 kind;
     s32 found;
@@ -5704,7 +5704,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00005810);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00004B30(paf::PhWidget *w)
+extern "C" void func_00004B30(paf::PhWidget *w)
 {
     s8 kind;
     s32 found;
