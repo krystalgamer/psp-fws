@@ -240,9 +240,7 @@ end:
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libhttp", func_00000000);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpIsRequestInCache);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSendRequestInCacheFirstMode);
@@ -254,35 +252,21 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpAbortRequest);
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpReadData);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpSendRequest);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateTemplate);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteTemplate);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateConnection);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateConnectionWithURL);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteConnection);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequest);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateRequestWithURL);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteRequest);
 #endif
 
@@ -392,17 +376,10 @@ int sceHttpAbortRequest(int req_id) {
     SceHttpReq *req = NULL;
     int ret;
 
-#if FW_VERSION < 150
-    if (D_0000DCCC.inited != 1) {
-        ret = 0x80431001;
-    } else {
-        ret = GetHttpReq(req_id, &req);
-#else
     if (HTTP_STATE() != 1) {
         ret = 0x80431001;
     } else {
         ret = func_00009638(req_id, &req);
-#endif
         if (ret >= 0) {
             SceHttpConn *conn;
             if (req->redirect_con != NULL)
@@ -968,9 +945,7 @@ free_buf:
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION == 150
 void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
 
 void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
@@ -986,7 +961,9 @@ typedef struct {
     const char *unk1C;   /* 0x1C */
     void *buf;           /* 0x20 */
 } SceHttpDigest100;
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 151
 int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
 
 int func_00007F54(char *out, SceSize *out_len, SceSize cap,
@@ -1110,445 +1087,7 @@ out_free:
 }
 #endif
 
-#if FW_VERSION == 102
-void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
-
-void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
-
-typedef struct {
-    const char *realm;   /* 0x00 */
-    const char *qop;     /* 0x04 */
-    const char *nonce;   /* 0x08 */
-    const char *unk0C;   /* 0x0C */
-    const char *opaque;  /* 0x10 */
-    const char *alg;     /* 0x14 */
-    const char *unk18;   /* 0x18 */
-    const char *unk1C;   /* 0x1C */
-    void *buf;           /* 0x20 */
-} SceHttpDigest100;
-
-int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
-
-int func_00007F54(char *out, SceSize *out_len, SceSize cap,
-                  const char *user, const char *pass, const char *uri,
-                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
-    char ha1[0x20];
-    char hentity[0x20];
-    char resp[0x30];
-    char cnonce[0x30];
-    SceSize needed = 0;
-    SceHttpDigest100 digest = {0};
-    SceSize pos = 0;
-    int write = (out != NULL);
-    const char *method_str;
-    int ret;
-
-    ret = func_000083B0(&digest, auth);
-    if (ret < 0) {
-        goto out_free;
-    }
-    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
-        ret = 0x804311FE;
-        goto out_free;
-    }
-    switch (method) {
-    case 0:
-        method_str = "GET";
-        break;
-    case 2:
-        method_str = "HEAD";
-        break;
-    case 1:
-        method_str = "POST";
-        break;
-    case 7:
-        method_str = "CONNECT";
-        break;
-    case 3:
-        method_str = "OPTIONS";
-        break;
-    case 5:
-        method_str = "DELETE";
-        break;
-    case 4:
-        method_str = "PUT";
-        break;
-    case 6:
-        method_str = "TRACE";
-        break;
-    default:
-        ret = 0x8043106B;
-        goto out_free;
-    }
-
-    if (entity != NULL) {
-        func_00008D10(entity, entity_len, hentity);
-    }
-    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
-    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
-    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
-
-    if (auth->proxy == 1) {
-        pos = 6;
-    }
-    pos += 7;
-    if (write == 1) {
-        func_0000C030(out, "Digest ", cap);
-    }
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
-        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
-        if (ret < 0) goto out_free;
-        pos += needed;
-    }
-
-    if (write == 1) {
-        out[pos] = '\0';
-    }
-    pos++;
-    if (out_len != NULL) {
-        *out_len = pos;
-    }
-
-out_free:
-    if (digest.buf != NULL) {
-        _sceHttpFreeInternal(digest.buf);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
-
-void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
-
-typedef struct {
-    const char *realm;   /* 0x00 */
-    const char *qop;     /* 0x04 */
-    const char *nonce;   /* 0x08 */
-    const char *unk0C;   /* 0x0C */
-    const char *opaque;  /* 0x10 */
-    const char *alg;     /* 0x14 */
-    const char *unk18;   /* 0x18 */
-    const char *unk1C;   /* 0x1C */
-    void *buf;           /* 0x20 */
-} SceHttpDigest100;
-
-int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
-
-int func_00007F54(char *out, SceSize *out_len, SceSize cap,
-                  const char *user, const char *pass, const char *uri,
-                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
-    char ha1[0x20];
-    char hentity[0x20];
-    char resp[0x30];
-    char cnonce[0x30];
-    SceSize needed = 0;
-    SceHttpDigest100 digest = {0};
-    SceSize pos = 0;
-    int write = (out != NULL);
-    const char *method_str;
-    int ret;
-
-    ret = func_000083B0(&digest, auth);
-    if (ret < 0) {
-        goto out_free;
-    }
-    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
-        ret = 0x804311FE;
-        goto out_free;
-    }
-    switch (method) {
-    case 0:
-        method_str = "GET";
-        break;
-    case 2:
-        method_str = "HEAD";
-        break;
-    case 1:
-        method_str = "POST";
-        break;
-    case 7:
-        method_str = "CONNECT";
-        break;
-    case 3:
-        method_str = "OPTIONS";
-        break;
-    case 5:
-        method_str = "DELETE";
-        break;
-    case 4:
-        method_str = "PUT";
-        break;
-    case 6:
-        method_str = "TRACE";
-        break;
-    default:
-        ret = 0x8043106B;
-        goto out_free;
-    }
-
-    if (entity != NULL) {
-        func_00008D10(entity, entity_len, hentity);
-    }
-    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
-    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
-    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
-
-    if (auth->proxy == 1) {
-        pos = 6;
-    }
-    pos += 7;
-    if (write == 1) {
-        func_0000C030(out, "Digest ", cap);
-    }
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
-        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
-        if (ret < 0) goto out_free;
-        pos += needed;
-    }
-
-    if (write == 1) {
-        out[pos] = '\0';
-    }
-    pos++;
-    if (out_len != NULL) {
-        *out_len = pos;
-    }
-
-out_free:
-    if (digest.buf != NULL) {
-        _sceHttpFreeInternal(digest.buf);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 151
-void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
-
-void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
-
-typedef struct {
-    const char *realm;   /* 0x00 */
-    const char *qop;     /* 0x04 */
-    const char *nonce;   /* 0x08 */
-    const char *unk0C;   /* 0x0C */
-    const char *opaque;  /* 0x10 */
-    const char *alg;     /* 0x14 */
-    const char *unk18;   /* 0x18 */
-    const char *unk1C;   /* 0x1C */
-    void *buf;           /* 0x20 */
-} SceHttpDigest100;
-
-int func_00001AC0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
-
-int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
-
-int func_00007F54(char *out, SceSize *out_len, SceSize cap,
-                  const char *user, const char *pass, const char *uri,
-                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
-    char ha1[0x20];
-    char hentity[0x20];
-    char resp[0x30];
-    char cnonce[0x30];
-    SceSize needed = 0;
-    SceHttpDigest100 digest = {0};
-    SceSize pos = 0;
-    int write = (out != NULL);
-    const char *method_str;
-    int ret;
-
-    ret = func_00001AC0(&digest, auth);
-    if (ret < 0) {
-        goto out_free;
-    }
-    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
-        ret = 0x804311FE;
-        goto out_free;
-    }
-    switch (method) {
-    case 0:
-        method_str = "GET";
-        break;
-    case 2:
-        method_str = "HEAD";
-        break;
-    case 1:
-        method_str = "POST";
-        break;
-    case 7:
-        method_str = "CONNECT";
-        break;
-    case 3:
-        method_str = "OPTIONS";
-        break;
-    case 5:
-        method_str = "DELETE";
-        break;
-    case 4:
-        method_str = "PUT";
-        break;
-    case 6:
-        method_str = "TRACE";
-        break;
-    default:
-        ret = 0x8043106B;
-        goto out_free;
-    }
-
-    if (entity != NULL) {
-        func_00008D10(entity, entity_len, hentity);
-    }
-    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
-    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
-    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
-
-    if (auth->proxy == 1) {
-        pos = 6;
-    }
-    pos += 7;
-    if (write == 1) {
-        func_0000C030(out, "Digest ", cap);
-    }
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
-    if (ret < 0) goto out_free;
-    pos += needed;
-
-    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
-        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
-        if (ret < 0) goto out_free;
-        pos += needed;
-    }
-
-    if (write == 1) {
-        out[pos] = '\0';
-    }
-    pos++;
-    if (out_len != NULL) {
-        *out_len = pos;
-    }
-
-out_free:
-    if (digest.buf != NULL) {
-        _sceHttpFreeInternal(digest.buf);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
-
-void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
-
-typedef struct {
-    const char *realm;   /* 0x00 */
-    const char *qop;     /* 0x04 */
-    const char *nonce;   /* 0x08 */
-    const char *unk0C;   /* 0x0C */
-    const char *opaque;  /* 0x10 */
-    const char *alg;     /* 0x14 */
-    const char *unk18;   /* 0x18 */
-    const char *unk1C;   /* 0x1C */
-    void *buf;           /* 0x20 */
-} SceHttpDigest100;
-
+#if FW_VERSION >= 151 && FW_VERSION < 201
 int func_00001AC0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
 
 int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
@@ -1926,9 +1465,7 @@ end:
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
 extern const char D_0001746C[];
 extern const char D_0000DA48[];
 #endif
@@ -2312,28 +1849,7 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetCookie);
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpAddCookie);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000050F4(_SceHttpReqHeaderList *list) {
-    _SceHttpReqHeaderList *next;
-
-    while (list != NULL) {
-        if (list->field_name != NULL) {
-            _sceHttpFreeInternal(list->field_name);
-            list->field_name = NULL;
-        }
-        if (list->field_value != NULL) {
-            _sceHttpFreeInternal(list->field_value);
-            list->field_value = NULL;
-        }
-        next = list->next;
-        list->next = NULL;
-        _sceHttpFreeInternal(list);
-        list = next;
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 102 && FW_VERSION < 271
 void func_000050F4(_SceHttpReqHeaderList *list) {
     _SceHttpReqHeaderList *next;
 
@@ -4882,24 +4398,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009700);
 INCLUDE_ASM("nonmatchings/libhttp", func_000097A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000097A4(SceHttpConn *con) {
-    if (con->ssl != NULL) {
-        SSL_shutdown(con->ssl);
-        SSL_clear(con->ssl);
-        SSL_set_session(con->ssl, NULL);
-        SSL_set_bio(con->ssl, NULL, NULL);
-        SSL_free(con->ssl);
-        con->ssl = NULL;
-    }
-    if (con->ssl_ctx != NULL) {
-        SSL_CTX_free(con->ssl_ctx);
-        con->ssl_ctx = NULL;
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000097A4(SceHttpConn *con) {
     if (con->ssl != NULL) {
         SSL_shutdown(con->ssl);
@@ -5086,9 +4585,6 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009CA4);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A02C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 201
 int func_00009D54(void *name, const char *host) {
     int count;
@@ -5110,7 +4606,7 @@ int func_00009D54(void *name, const char *host) {
             if (oidStr == NULL) {
                 oidStr = "<UNKNOWN>";
             }
-            if (__builtin_expect(strcmp(oidStr, "commonName") == 0, 0)) {
+            if (strcmp(oidStr, "commonName") == 0) {
 #if FW_VERSION >= 151
                 if ((int)strlen(host) == dataLen && func_0000D1A8(data, host, dataLen) == 0) {
 #else
@@ -5244,9 +4740,7 @@ static const unsigned char httpsScheme[] = "https";
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000F640);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000F648);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B3BC);
 #endif
 
@@ -5258,8 +4752,7 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000B040);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000B46C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_0000584C(SceHttpReq *req) {
     SceHttpAuth100 auth;
     char userBuf[256];
@@ -5398,7 +4891,9 @@ err:
         _sceHttpFreeInternal(hostname);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 s32 func_0000584C(SceHttpReq *req) {
     SceHttpAuth100 auth;
     char userBuf[256];
@@ -5522,6 +5017,7 @@ end:
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00005CAC(SceHttpReq *req) {
     s32 ret;
 
@@ -5605,8 +5101,9 @@ err:
         _sceHttpFreeInternal(ce);
     }
 }
+#endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00005EF4(SceHttpReq *req) {
     SceUriElement100 elem;
     SceSize size = 0;
@@ -5738,7 +5235,9 @@ end:
         _sceHttpFreeInternal(host);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 s32 func_00005EF4(SceHttpReq *req) {
     SceUriElement100 elem;
     SceSize size = 0;
@@ -6071,7 +5570,6 @@ char *func_00006734(const unsigned char *base, const unsigned char *location) {
 err:
     return NULL;
 }
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7314,9 +6812,7 @@ end:
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetProxy);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableCache);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnableExternalCache);

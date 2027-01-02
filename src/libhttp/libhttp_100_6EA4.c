@@ -201,7 +201,6 @@ void func_000073F4(SceHttpMd5Entry *entry, const char *value) {
     _sceHttpFreeInternal(copy);
 }
 
-#if FW_VERSION == 100
 int _try_connect(SceHttpConn *con) {
     s32 sock;
     s32 ret = 0;
@@ -266,9 +265,6 @@ fail_sock:
     con->sock_id = 0;
     goto out;
 }
-#else
-INCLUDE_ASM("nonmatchings/libhttp_100_6EA4", _try_connect);
-#endif
 
 int _try_build_header(SceUChar8 **out, SceHttpReq *request) {
     int ret = 0;
@@ -2297,7 +2293,7 @@ int func_00009D54(void *name, const char *host) {
             if (oidStr == NULL) {
                 oidStr = "<UNKNOWN>";
             }
-            if (__builtin_expect(strcmp(oidStr, "commonName") == 0, 0)) {
+            if (strcmp(oidStr, "commonName") == 0) {
                 if ((int)strlen(host) == dataLen && func_0000BED4(data, host, dataLen) == 0) {
                     matched = 1;
                 }
