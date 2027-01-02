@@ -1,10 +1,9 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw -mext */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags[100,102,103,150]: -O2 -frename-registers -mulsw */
-/* cflags: -O2 -frename-registers */
 /* -mext in 1.51/1.52: isCbAccessible's (attr >> 1) & 1 is a compiler-made `ext` in scePowerRegisterCallback (0x358 in
    1.51, 0x378 in 1.52), as in threadman 1.51/1.52; 1.50 tests the bit with `andi` and a branch */
 #include "common.h"
@@ -1226,7 +1225,7 @@ s32 _scePowerSuspendOperation(s32 mode) {
     resumePtr = (resumePtr & 0x00FFFFF8) | 0x89000000;
     g_Resume.savedCode[0] = *(u32 *)resumePtr;
     g_Resume.savedCode[1] = *(u32 *)(resumePtr + 4);
-    *(u32 *)resumePtr = 0x0C000000 | __builtin_allegrex_ext((u32)_scePowerResumePoint, 2, 26); /* jal _scePowerResumePoint */
+    *(u32 *)resumePtr = 0x0C000000 | (((u32)_scePowerResumePoint >> 2) & 0x3FFFFFF); /* jal _scePowerResumePoint */
     *(u32 *)(resumePtr + 4) = 0; /* nop */
     resumePtr ^= digest[0] ^ digest[1] ^ digest[2] ^ digest[3] ^ digest[4];
     sceSysconWriteScratchPad(0xC, &resumePtr, sizeof(resumePtr));

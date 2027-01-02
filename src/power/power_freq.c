@@ -1,10 +1,9 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags[100]: -O2 -frename-registers -mulsw -mext */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags[100]: -O2 -frename-registers -mulsw */
-/* cflags: -O2 -frename-registers */
 /* -mext in 1.51/1.52: as power.c */
 #include "common.h"
 #include "k1.h"
@@ -1628,7 +1627,7 @@ s32 scePowerIsBatteryCharging(void) {
     } else if (sceSysconIsAcSupplied() == 0) {
         ret = 0;
     } else {
-        ret = __builtin_allegrex_ext(g_Battery.powerSupplyStatus, 7, 1);
+        ret = (g_Battery.powerSupplyStatus >> 7) & 1;
     }
     setK1(oldK1);
     return ret;
@@ -1752,7 +1751,7 @@ s32 scePowerGetBatteryChargingStatus(void) {
     } else if (g_Battery.batteryForbidChargingNetCounter != 0) {
         ret = 2;
     } else {
-        ret = __builtin_allegrex_ext(g_Battery.powerSupplyStatus, 7, 1);
+        ret = (g_Battery.powerSupplyStatus >> 7) & 1;
     }
     setK1(oldK1);
     return ret;

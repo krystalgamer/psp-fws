@@ -1,10 +1,10 @@
 /* compiler[270,271]: 1.9.2 */
-/* cflags[270,271]: -O2 -frename-registers -mext */
-/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[150]: 1.5.1-nocmov */
+/* cflags[150,151,152,201,250,260]: -O2 -frename-registers -fno-builtin -mext */
 /* cflags[100,102,103]: -O2 -fno-builtin */
-/* cflags[151,152]: -O2 -frename-registers -fno-builtin -mext */
-/* cflags: -O2 -frename-registers -fno-builtin */
+/* cflags: -O2 -frename-registers -mext */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
 #include "k1.h"
 #include "k1_buf.h"
@@ -760,7 +760,7 @@ s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata
         setK1(oldK1);
         return 0x800200D3;
     }
-    if (k1IsUserMode() && __builtin_allegrex_ext(cmd, 15, 1)) {
+    if (k1IsUserMode() && ((cmd >> 15) & 1)) {
         Kprintf(D_000046AC, D_000046D8);
         setK1(oldK1);
         return 0x800200D1;
@@ -3336,7 +3336,7 @@ s32 do_ioctl(SceUID fd, s32 cmd, void *indata, s32 inlen, void *outdata, s32 out
         setK1(oldK1);
         return 0x800200D3;
     }
-    if (k1IsUserMode() && __builtin_allegrex_ext(cmd, 15, 1)) {
+    if (k1IsUserMode() && ((cmd >> 15) & 1)) {
         Kprintf(D_000046AC, "do_ioctl");
         setK1(oldK1);
         return 0x800200D1;

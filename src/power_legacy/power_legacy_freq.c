@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[102,103]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "power_legacy_decls.h"
@@ -874,7 +876,7 @@ s32 scePowerGetBatteryChargingStatus(void) {
     } else if (g_Battery.batteryForbidChargingNetCounter != 0) {
         ret = 2;
     } else {
-        ret = __builtin_allegrex_ext(g_Battery.powerSupplyStatus, 7, 1);
+        ret = (g_Battery.powerSupplyStatus >> 7) & 1;
     }
     setK1(oldK1);
     return ret;
