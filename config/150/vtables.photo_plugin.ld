@@ -146,3 +146,4 @@ _ZTV11PhItemView1 = D_00024568 - 8;
 _ZTV11PhItemView0 = D_00024578 - 8;
 func_000186D0 = _ZN14Unk_D_00031B4011UpdateGuideEPKc;
 func_00019258 = _ZN14Unk_D_00031B4010UpdateViewEv;
+func_0001E97C = _ZN9PhScanCtx4ScanEPv;
