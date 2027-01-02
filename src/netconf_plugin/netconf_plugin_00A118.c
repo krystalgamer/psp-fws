@@ -52,7 +52,6 @@ void func_0000AC0C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
     }
 }
-
 #endif
 
 #if FW_VERSION < 103
@@ -217,39 +216,11 @@ s32 func_0000A720(paf::PhWidget *w, s32 a)
 }
 #endif
 
-#if FW_VERSION == 152
-extern const char D_00013100[];
-
-extern const char D_00013110[];
-
-s32 func_0000A720(paf::PhWidget *w, s32 a)
-{
-    s32 r;
-
-    switch (func_000018A0()) {
-    case 1: {
-        const u16 *t = (const u16 *) func_0000D230("msgnetconf_wep", -1);
-        VWStrLocal s;
-        s.str.Assign(t);
-        r = w->vfuncB0(&s.str, a);
-        break;
-    }
-    case 0:
-    default: {
-        const u16 *t = (const u16 *) func_0000D230("msgnetconf_none", -1);
-        VWStrLocal s;
-        s.str.Assign(t);
-        r = w->vfuncB0(&s.str, a);
-        break;
-    }
-    }
-    return r;
-}
-#endif
-
 #if FW_VERSION == 150
 inline bool operator<(const Str_000032BC &a, const Str_000032BC &b);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char D_00013100[];
 
 extern const char D_00013110[];
@@ -297,15 +268,17 @@ s32 func_0000A7DC(paf::PhWidget *w, s32 a)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 #define NC_MASK_TEXT D_00013120_v152
 extern const u16 D_00013120_v152[]; /* "********" */
-#else
+#endif
+
+#if FW_VERSION == 150
 #define NC_MASK_TEXT D_000131C0_v150
 extern const u16 D_000131C0_v150[]; /* "********" */
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000A7DC(paf::PhWidget *w, s32 a)
 {
     u32 info[0x20];
@@ -404,15 +377,17 @@ s32 func_0000A98C(paf::PhWidget *w, s32 a)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 extern const u16 D_00013120_v152[]; /* "********" */
 #define NC_MASK_TEXT D_00013120_v152
-#else
+#endif
+
+#if FW_VERSION == 150
 extern const u16 D_000131C0_v150[]; /* "********" */
 #define NC_MASK_TEXT D_000131C0_v150
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000A98C(paf::PhWidget *w, s32 a)
 {
     u32 info[0x20];
@@ -590,18 +565,10 @@ s32 func_0000AEE4(paf::PhWidget *w, s32 a)
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013120_v152);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_000131C0_v150);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 #endif
 
 #if FW_VERSION < 103
@@ -636,13 +603,13 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F54);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F64);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F74);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
+
 s32 func_0000B018(paf::PhWidget *w, s32 a)
 {
     u32 info[0x20];

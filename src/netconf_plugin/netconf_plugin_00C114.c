@@ -65,11 +65,13 @@ void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
 
 extern "C" s32 D_00014358;
+#endif
 
+#if FW_VERSION == 150
 extern "C" volatile s32 D_00014424;
 
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
@@ -92,10 +94,6 @@ void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
-
-extern "C" s32 D_00014358;
-
 extern "C" volatile s32 D_00014384;
 
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
@@ -751,9 +749,11 @@ void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
 inline bool operator<(const Str_000032BC &a, const Str_000032BC &b);
+#endif
 
+#if FW_VERSION == 150
 extern "C" s32 func_0000D348(void);
 
 extern "C" void func_0000D774(void);
@@ -786,8 +786,6 @@ void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
 #endif
 
 #if FW_VERSION == 152
-inline bool operator<(const Str_000032BC &a, const Str_000032BC &b);
-
 s32 func_0000DAC4(void);
 
 extern "C" s32 func_0000D348(void);
@@ -822,8 +820,6 @@ void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
 #endif
 
 #if FW_VERSION == 103
-inline bool operator<(const Str_000032BC &a, const Str_000032BC &b);
-
 s32 func_0000D6C8(void);
 
 extern "C" void func_0000D348(void);

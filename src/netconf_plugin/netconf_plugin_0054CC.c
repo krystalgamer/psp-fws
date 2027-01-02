@@ -169,31 +169,7 @@ void func_00009110(void) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);

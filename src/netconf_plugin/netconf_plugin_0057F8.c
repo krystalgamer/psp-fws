@@ -500,32 +500,20 @@ void func_00005E9C(NcWidget *arg0) {
 
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_000121E8);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011588);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
+#endif
 
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00012230);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011588);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
-
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 #endif

@@ -59,32 +59,7 @@ extern "C" s32 func_00002F6C(void)
 }
 #endif
 
-#if FW_VERSION == 103
-void func_00002BD0(void) {
-    s32 temp_s0;
-
-    if ((D_00013DB0 & 0x80) == 0) {
-        temp_s0 = paf::Framework::Instance()->locale;
-        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) temp_s0));
-        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) temp_s0));
-        vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) temp_s0));
-        D_0001307C = 0;
-        D_00013DB0 = 0;
-        if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
-            D_00013DB0 |= 1;
-        }
-        if (((s32) vsh::ShowButtonNavigation_Back((bool) 0)) != 0) {
-            D_00013DB0 |= 2;
-        }
-        if (((s32) vsh::ShowButtonNavigation_Option((bool) 0)) != 0) {
-            D_00013DB0 |= 8;
-        }
-        D_00013DB0 |= 0x80;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002BD0(void) {
     s32 temp_s0;
 
@@ -268,16 +243,18 @@ void func_00005798(void)
         func_00005A9C();
     }
 }
+#endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011E54);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011E68);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011E7C_v152);
-#else
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011EF4);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011F08);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_00011F1C);
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -402,30 +379,6 @@ void func_00005BBC(void)
     func_00002C68();
     func_00002F20();
 }
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CF8C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CFAC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CFC4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CFE0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D000);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D020);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D03C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D058);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D078);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D084);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D098);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D0A8);
 #endif
 
 #if FW_VERSION == 102
@@ -455,7 +408,9 @@ void func_00005BBC(void)
     D_000130AC = 0;
     func_00002F20();
 }
+#endif
 
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CF8C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001CFAC);
@@ -479,9 +434,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D084);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D098);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D0A8);
-#endif
 
-#if FW_VERSION < 150
 void func_00005C24(u32 mode)
 {
     if (D_000130A0 == 0 || D_000130A4 == 0) {
@@ -812,9 +765,11 @@ s32 func_000037E0(paf::PhWidget *w, const char *s, s32 n, s32 a)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" int sce_paf_private_toupper(int c);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003C34(paf::PhWidget *w, s32 a)
 {
     char addr[0x14];
@@ -829,8 +784,6 @@ extern "C" void func_00003C34(paf::PhWidget *w, s32 a)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" int sce_paf_private_toupper(int c);
-
 extern "C" void func_00003A94(paf::PhWidget *w, s32 a)
 {
     char addr[0x14];
@@ -874,9 +827,7 @@ s32 func_00006538(paf::PhWidget *w, s32 v, s32 a)
     VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
     return w->vfuncB0(&text, a);
 }
-#endif
 
-#if FW_VERSION < 201
 /* static-init globals (the module's icon and title; func_00006668/3B24/3B44 are their init/destroy and end
    this object; the string methods and SurfaceRCPtr instances that follow are netconf_plugin_003B64.c) */
 paf::SurfaceRCPtr<paf::Surface> D_0002065C;

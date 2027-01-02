@@ -207,27 +207,13 @@ void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION == 150
 extern const char D_00012E64[];
-
-void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
-{
-    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
-    s32 sel = l->unk6D0;
-
-    if (((e->unk8 >> 8) & 0x80) == 0) {
-        func_0000D284("snd_decide");
-        func_00002C90(0);
-        if (sel == 0) {
-            func_0000DBB0("page_testing_apnet", NETCONF_FADE_MS);
-        } else {
-            func_0000D9FC(NETCONF_FADE_MS);
-        }
-    }
-}
 #endif
 
 #if FW_VERSION == 152
 extern const char D_00012DC4[];
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
