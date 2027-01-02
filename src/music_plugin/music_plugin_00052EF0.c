@@ -8,11 +8,12 @@ void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
 
-extern "C" s32 func_00052EF8(char *arg0) {
+/* whether the pipeline got its thread, event flags and semaphores */
+extern "C" s32 func_00052EF8(Class_00060EB8 *pipeline) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50((Class_0005E098 *) (arg0 + 0x28)) != 0) {
-        if (func_0002D9C4((Class_0005E088 *) (arg0 + 0x30)) != 0 && func_0002DC50((Class_0005E098 *) (arg0 + 0x148)) != 0) {
-            if (func_0002D9C4((Class_0005E088 *) (arg0 + 0x140)) != 0) {
+    if (pipeline->unk24 >= 0 && func_0002DC50(&pipeline->sema28) != 0) {
+        if (func_0002D9C4(&pipeline->evf30) != 0 && func_0002DC50(&pipeline->sema148) != 0) {
+            if (func_0002D9C4(&pipeline->evf140) != 0) {
                 r = 1;
             }
         }
@@ -20,20 +21,20 @@ extern "C" s32 func_00052EF8(char *arg0) {
     return r;
 }
 
-MusicPluginVt **func_00052F7C(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk08;
+Class_00060D70 *func_00052F7C(Class_00060EB8 *pipeline) {
+    return pipeline->reader;
 }
 
-MusicPluginVt **func_00052F84(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk10;
+Class_00060D70 *func_00052F84(Class_00060EB8 *pipeline) {
+    return pipeline->decoder;
 }
 
-MusicPluginVt **func_00052F8C(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk18;
+MuAudioOut *func_00052F8C(Class_00060EB8 *pipeline) {
+    return pipeline->unk18;
 }
 
-MusicPluginVt **func_00052F94(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk0C;
+Class_00060CE8_2 *func_00052F94(Class_00060EB8 *pipeline) {
+    return pipeline->ring;
 }
 
 s32 func_00052F9C(void) {

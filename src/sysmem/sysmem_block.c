@@ -419,7 +419,187 @@ s32 SysMemForKernel_2F3B7611(SceUID blockId) {
     return 0;
 }
 
+#if FW_VERSION >= 151
+void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+    SceSysmemSeg seg; /* piece split off; goes in front of cur */
+    SceSysmemSeg tmp;
+    SceSysmemSeg *cur;
+    SceSysmemSeg *fit;
+    u32 nblocks;
+    u32 pos;
+    u32 max;
+    u32 offset;
+#if FW_VERSION >= 151
+    u32 blocks; /* unpacked from the segment's size word */
+#endif
+
+    memoryAssert(part != NULL, D_0000B194, "_allocSysMemory", 0x36A);
+    nblocks = (size + 0xFF) >> 8;
+    if (nblocks == 0) {
+        Kprintf("block.c:%s:Illegal allocate size (=0)\n", "_allocSysMemory");
+        return NULL;
+    }
+    switch (type) {
+    case 0:
+        for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+            if (!cur->used && cur->size >= nblocks) {
+                break;
+            }
+        }
+        if (cur == NULL) {
+            max = 0;
+            for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+#if FW_VERSION == 150
+                if (!cur->used && cur->size >= max) {
+                    max = cur->size;
+                }
+#else
+                if (!cur->used) {
+                    blocks = cur->word8;
+                    blocks >>= 2;
+                    if (blocks >= max) {
+                        max = blocks;
+                    }
+                }
+#endif
+            }
+            Kprintf("block.c:%s:Low: no more space, can not alloc \n", "_allocSysMemory");
+            Kprintf("block.c:%s:Low: request nblocks %u (max %u)\n", "_allocSysMemory", nblocks, max);
+            return NULL;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        offset = cur->offset << 8;
+        seg = *cur;
+        cur->isProtected = 0;
+        cur->sizeLocked = 0;
+        cur->size = nblocks;
+        cur->used = 1;
+        seg.offset += nblocks;
+        seg.size -= nblocks;
+        cur = cur->next;
+        goto insert;
+    case 1:
+        fit = NULL;
+        for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+            if (!cur->used && cur->size >= nblocks) {
+                fit = cur;
+            }
+        }
+        cur = fit;
+        if (cur == NULL) {
+            max = 0;
+            for (cur = part->firstCtlBlk->segs; cur != NULL; cur = cur->next) {
+#if FW_VERSION == 150
+                if (!cur->used && cur->size >= max) {
+                    max = cur->size;
+                }
+#else
+                if (!cur->used) {
+                    blocks = cur->word8;
+                    blocks >>= 2;
+                    if (blocks >= max) {
+                        max = blocks;
+                    }
+                }
+#endif
+            }
+            Kprintf("block.c:%s:High: no more space, can not alloc \n", "_allocSysMemory");
+            Kprintf("block.c:%s:High: request nblocks %u (max %u)\n", "_allocSysMemory", nblocks, max);
+            return NULL;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        cur->size -= nblocks;
+        seg.offset = cur->offset + cur->size;
+        seg.size = nblocks;
+        seg.used = 1;
+        seg.isProtected = 0;
+        seg.sizeLocked = 0;
+        offset = seg.offset << 8;
+        cur = cur->next;
+        goto insert;
+    case 2:
+        offset = (addr & 0x1FFFFFFF) - (part->addr & 0x1FFFFFFF);
+        if ((offset & 0xFF) != 0) {
+            Kprintf("block.c:%s:%s: Illigal alloc address or size, offset=0x%x\n", "_allocSysMemory", "SCE_KERNEL_SMEM_Addr", offset);
+            return NULL;
+        }
+        pos = offset >> 8;
+        for (cur = part->firstCtlBlk->segs;; cur = cur->next) {
+            if (cur == NULL || pos < cur->offset) {
+                Kprintf("block.c:%s:SCE_KERNEL_SMEM_Addr: can not alloc 0x%08x\n", "_allocSysMemory", pos);
+                Kprintf("block.c:%s:offset 0x%08x, size 0x%08x\n", "_allocSysMemory", offset, size);
+                return NULL;
+            }
+            if (!cur->used && cur->offset + cur->size >= pos + nblocks) {
+                break;
+            }
+        }
+        if (cur->offset < pos) {
+            u32 rest = cur->offset + cur->size - pos;
+
+            part->ctlBlkCount++;
+            cur->size -= rest;
+            seg.offset = cur->offset + cur->size;
+            seg.size = rest;
+            seg.used = 0;
+            seg.isProtected = 0;
+            seg.sizeLocked = 0;
+            cur = cur->next;
+            fit = cur;
+            while (seg.size > 0) {
+                tmp = *cur;
+                *cur = seg;
+                cur->next = tmp.next;
+                seg = tmp;
+                cur = cur->next;
+            }
+            cur = fit;
+        }
+        if (cur->size == nblocks) {
+            cur->used = 1;
+            cur->isProtected = 0;
+            cur->sizeLocked = 0;
+            return (void *)(part->addr + (cur->offset << 8));
+        }
+        part->ctlBlkCount++;
+        offset = cur->offset << 8;
+        seg = *cur;
+        cur->isProtected = 0;
+        cur->sizeLocked = 0;
+        cur->size = nblocks;
+        cur->used = 1;
+        seg.offset += nblocks;
+        seg.size -= nblocks;
+        cur = cur->next;
+        goto insert;
+    default:
+        return NULL;
+    }
+insert:
+    while (seg.size > 0) {
+        tmp = *cur;
+        *cur = seg;
+        cur->next = tmp.next;
+        seg = tmp;
+        cur = cur->next;
+    }
+    return (void *)(part->addr + offset);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_block", func_00002D28);
+#endif
 
 void func_000032A0(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
@@ -617,7 +797,42 @@ INCLUDE_RODATA("nonmatchings/sysmem_block", D_0000E5E0);
 
 INCLUDE_RODATA("nonmatchings/sysmem_block", D_0000E620);
 
-INCLUDE_ASM("nonmatchings/sysmem_block", sceKernelQueryBlockSize);
+u32 sceKernelQueryBlockSize(void *addr) {
+    SceSysmemMemoryPartition *part;
+    SceSysmemSeg *seg;
+    s32 oldIntr;
+    u32 ret = -1;
+    s32 off;
+    u32 val; /* segment offset in the search, then the free flag */
+    u32 size;
+
+    oldIntr = suspendIntr();
+    part = AddrToCB((u32)addr);
+    memoryAssert(part != NULL, D_0000B194, "sceKernelQueryBlockSize", 654);
+    if (part == NULL) {
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    off = ((u32)addr & 0x1FFFFFFF) - (part->addr & 0x1FFFFFFF);
+    seg = part->firstCtlBlk->segs;
+    while (seg != NULL) {
+        val = seg->offset;
+        if (off >= (s32)(val << 8) && off < (s32)((val + seg->size) << 8)) {
+            break;
+        }
+        seg = seg->next;
+    }
+    if (seg != NULL) {
+        val = seg->used;
+        val = !val;
+        size = seg->word8;
+        size >>= 2;
+        ret = val << 31;
+        ret |= size << 8;
+    }
+    resumeIntr(oldIntr);
+    return ret;
+}
 
 u32 sceKernelGetBlockHeadAddr(SceUID id) {
     SceSysmemUidCB *uid;

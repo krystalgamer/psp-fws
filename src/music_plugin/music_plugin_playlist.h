@@ -56,9 +56,6 @@ static inline const char *GetExtension(Class_0005CFA0 *path) {
     return ((const char *(*)(void *)) func_0001B800)(path);
 }
 
-static inline bool IsStorage(const Class_0005CF20 *node) {
-    return node->unk58 == 0x80;
-}
 /* the device a node belongs to, NULL if it is not on a storage device */
 static inline MusicDeviceNode *GetDevice(Class_0005CF20 *node) {
     Class_0005CF20 *root = node->unkC != 0 ? (Class_0005CF20 *) func_00013858(node->unkC) : node;

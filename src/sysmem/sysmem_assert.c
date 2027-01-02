@@ -10,7 +10,29 @@ void sceKernelRegisterAssertHandler(s32 arg0) {
     g_assertHandler = (SceKernelAssertHandler)arg0;
 }
 
+#if FW_VERSION >= 151
+void sceKernelAssert(s32 test, s32 lvl) {
+    s32 dipLvl = sceKernelDipswAll();
+
+    dipLvl >>= 8;
+    dipLvl &= 3;
+    if (test != 0) {
+        return;
+    }
+    if (lvl < dipLvl) {
+        if (g_assertHandler != NULL) {
+            g_assertHandler(0);
+            return;
+        }
+        Kprintf("There is no assert handler, stop\n");
+        for (;;) {
+        }
+    }
+    Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_assert", sceKernelAssert);
+#endif
 
 static inline s32 checkAccessBits(s32 access, u32 readBit, u32 writeBit, volatile u32 *reg) {
     if ((access & 1) != 0 && (*reg & readBit) != 0) {

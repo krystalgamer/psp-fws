@@ -144,28 +144,10 @@ s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
 #endif
 
 #if FW_VERSION < 201
-void func_00051510(s32 *arg0) {
-    func_000507B0((MusicMainObj *)arg0);
-    arg0[0] = (s32) D_00060C48;
-    arg0[1] = (s32) (D_00060C48 + 0x54);
+Class_00060C48::Class_00060C48() {
 }
 
-void func_00051548(s32 *arg0) {
-    func_000507B0((MusicMainObj *)arg0);
-    arg0[0] = (s32) D_00060C48;
-    arg0[1] = (s32) (D_00060C48 + 0x54);
-}
-
-void func_00051580(s32 *arg0) {
-    ((void (*)(void *))func_00050708)(arg0);
-    arg0[0] = (s32) &D_00060C48;
-    arg0[1] = (s32) &D_00060C48 + 0x54;
-}
-
-void func_000515B8(s32 *arg0) {
-    ((void (*)(void *))func_00050708)(arg0);
-    arg0[0] = (s32) &D_00060C48;
-    arg0[1] = (s32) &D_00060C48 + 0x54;
+Class_00060C48::Class_00060C48(s32 arg1) : Class_00060BC0(arg1) {
 }
 
 Class_00060C48::~Class_00060C48() {

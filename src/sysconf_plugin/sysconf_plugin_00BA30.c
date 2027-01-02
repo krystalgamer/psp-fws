@@ -1057,7 +1057,7 @@ struct ScCritLock {
     ~ScCritLock() { ((paf::CriticalSection *)&PRX_ZERO)->Leave(); }
 };
 
-void func_0000EBEC(s32 err, SysconfListReq *req, s32 a, s32 code)
+void func_0000DEF4(s32 err, SysconfListReq *req, s32 a, s32 code)
 {
     if (err == 0) {
         if (code != 0) {
@@ -1105,15 +1105,7 @@ void func_00016BEC(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00016BEC(void *arg0) {
-    InputDevice_PspPad_Lock();
-    vsh::BusyIcon_Inc();
-    Job_Start(0, (s32 (*)()) func_0000DED0, (s32) arg0, -1, -1, func_0000EBEC);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00016BEC(void *arg0) {
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();

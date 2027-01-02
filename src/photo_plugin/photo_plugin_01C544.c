@@ -1017,7 +1017,7 @@ extern "C" s32 func_0001DAB0(PhEntryUser *u) {
 }
 
 /* true for a file without the owner's write permission bit */
-extern "C" s32 func_0001FA80(void *path) {
+extern "C" s32 func_0001DBF8(void *path) {
     PhIoStat st;
     s32 ret = 1;
 
@@ -1029,13 +1029,13 @@ extern "C" s32 func_0001FA80(void *path) {
 
 extern "C" bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
-        if (func_0001FA80(u->entry->child->GetName().buf) != 0) {
+        if (func_0001DBF8(u->entry->child->GetName().buf) != 0) {
             return true;
         }
         Arr_0001F8C4 list(u->entry->items);
 
         for (u32 i = 0; i < list.Size(); i++) {
-            if (func_0001FA80(list.At(i)->GetName().buf) != 0) {
+            if (func_0001DBF8(list.At(i)->GetName().buf) != 0) {
                 return true;
             }
         }

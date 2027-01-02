@@ -117,16 +117,16 @@ Class_0005E038_2::~Class_0005E038_2() {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0002CCF0(u8 *arg0, const char *arg1) {
+extern "C" s32 func_0002CCF0(Class_0005E058 *file, const char *path) {
     s32 r = 0x80070057;
-    if (arg1 != 0) {
+    if (path != 0) {
         r = 0x8000FFFF;
-        if (arg0[4] == 0) {
-            s32 fd = sceIoOpen(arg1, 1, 0);
-            *(s32 *)(arg0 + 8) = fd;
+        if (file->unk4 == 0) {
+            s32 fd = sceIoOpen(path, 1, 0);
+            file->unk8 = fd;
             r = 0x80070005;
             if (fd >= 0) {
-                arg0[4] = 1;
+                file->unk4 = 1;
                 r = 0;
             }
         }

@@ -27,14 +27,15 @@ s32 func_0001BA00(s32 arg0, const char *s) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION < 201
-extern "C" s32 func_0001BA54(char *arg0) {
+/* buffer for the results of the path functions, made when it is needed */
+extern "C" s32 func_0001BA54(Class_0005CFA0 *path) {
     s32 r = 1;
-    if (*(s32 *)(arg0 + 0x408) == 0) {
-        s32 t = (s32)::operator new[](0x401);
-        *(s32 *)(arg0 + 0x408) = t;
+    if (path->unk408 == 0) {
+        char *buf = new char[0x401];
+        path->unk408 = buf;
         r = 0;
-        if (t != 0) {
-            sce_paf_private_memset((void *)t, 0, 0x401);
+        if (buf != 0) {
+            sce_paf_private_memset(buf, 0, 0x401);
             r = 1;
         }
     }
@@ -203,7 +204,7 @@ extern "C" {
 s32 func_0001D144(void *);
 #else
 s32 func_0001D144(MusicPlayerObj *, s32);
-s32 func_0001D5F8(s32 *, s32, s32 *);
+s32 func_0001D5F8(MusicPlayerObj *, s32, s32 *);
 s32 func_000154B8(s32);
 #if FW_VERSION < 150
 s32 func_0001CCB0(MusicPlayerObj *, s32 *);
@@ -244,7 +245,7 @@ extern "C" s32 func_0001BE08(MusicPlayerObj *player, s32 group, s32 *pos, u8 dir
         s32 wanted = group;
         group = func_0001D144(player, group);
         s32 track = 0;
-        s32 r = func_0001D5F8((s32 *) player, group, &track);
+        s32 r = func_0001D5F8(player, group, &track);
         if (func_000154B8(r) == 3) {
             return r;
         }
@@ -341,7 +342,7 @@ extern "C" s32 func_0001C518(MusicPlayerObj *player, s32 group, s32 *pos, u8 dir
             s32 wanted = group;
             group = func_0001D144(player, group);
             s32 track = 0;
-            err = func_0001D5F8((s32 *) player, group, &track);
+            err = func_0001D5F8(player, group, &track);
             if (func_000154B8(err) == 3) {
                 return err;
             }
