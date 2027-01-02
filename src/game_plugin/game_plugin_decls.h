@@ -146,13 +146,6 @@ typedef struct GameFadeIface {
     s32 (*unk5C)(void);                 /* +0x5C */
 } GameFadeIface;
 
-/* D_00011590: callbacks supplied by the host (1.00) */
-typedef struct GameHostFuncs {
-    void *unk00[6];
-    void (*unk18)(s32 code);    /* +0x18 */
-    void (*unk1C)(s32 code);    /* +0x1C */
-} GameHostFuncs;
-
 /* the interface a page publishes (View::GetInterface(1)) */
 typedef struct GameIface {
     void (*unk0)(s32 a, void (*cb)(void), s32 b);
@@ -577,13 +570,7 @@ namespace vsh {
         void *Lock(const char *name);
         void Unlock(const char *name);
     };
-    class ContentInfo {
-    public:
-        void DeleteMotion(float time, float delay);
-
-        u8 unk00[0x2C];
-        s32 unk2C;              /* +0x2C (1.50): 2 while the focused entry's info is shown */
-    };
+    class ContentInfo;
 }
 }
 #endif
@@ -703,6 +690,41 @@ public:
     void *heap;             /* +0x0C */
     u32 size;               /* +0x10 */
 };
+extern "C++" {
+namespace paf {
+class PhXmList;
+}
+namespace vsh {
+    /* the content information panel of common_gui (layout: src/common_gui) */
+    class ContentInfo {
+    public:
+#if FW_VERSION < 150
+        ContentInfo(paf::PhWidget *parent, void *model, int type);
+#else
+        ContentInfo(paf::PhWidget *parent, void *model, int type, paf::PhXmList *list);
+#endif
+        ~ContentInfo();
+        void Show(float time, float delay);
+        void Home(float time, float delay);
+        void Menu(float time, float delay);
+        void Info(float time, float delay);
+        void Delete(float time, float delay);
+        void Hide(float time, float delay);
+        void DeleteMotion(float time, float delay);
+        int SetMusic(const paf::MiconRCPtr<Mp_00000AA8> &music);
+        int SetMovie(const paf::MiconRCPtr<Mp_00000A78> &movie, bool b);
+        int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int type);
+
+        u8 unk00[0x2C];
+        s32 unk2C;              /* +0x2C (1.50): 2 while the focused entry's info is shown */
+#if FW_VERSION < 150
+        u8 unk30[0x60 - 0x30];
+#else
+        u8 unk30[0x70 - 0x30];
+#endif
+    };
+}
+}
 /* the job that reads an entry's data (same layout as Class_00011880) */
 class GameDataJob : public GameJob {
 public:
@@ -1079,9 +1101,6 @@ extern paf::View *D_00011580;
 extern paf::View *D_00011584;
 #endif
 extern GameFadeIface *D_0001158C;
-extern GameHostFuncs *D_00011590;
-extern GameHostFuncs *D_00012970;
-extern GameHostFuncs *D_00012990;
 extern s32 D_00011594;
 #ifdef __cplusplus
 extern Class_00011F38 D_000115B0;
@@ -1102,7 +1121,7 @@ extern GameExitCb *D_00011670;
 #ifdef __cplusplus
 extern paf::PhXmList *D_00011674_v100;
 #endif
-extern s32 D_00011678;
+extern vsh::ContentInfo *D_00011678;
 extern s32 D_0001167C;
 extern bool D_00011680;
 extern s32 D_00011684;
@@ -1808,24 +1827,14 @@ M2C_UNK scePaf_39E62C88(s32, s32, M2C_UNK, M2C_UNK);
 #ifdef __cplusplus
 const u16 *scePaf_BB3CBD19(paf::View *view, const char *name, s32 a2);
 #endif
-void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_1A6F3382(paf::PhWidget *plane, Str_00000E88 *msg, s32 type, void (*cb)(s32 result, paf::PhWidget *plane), s32 a4, s32 a5, void *arg);
 #endif
-void sceVshCommonGui_1BCCB74A(s32 gui, float time, float delay);
-void sceVshCommonGui_4016357A(s32 gui, float time, float delay);
-void sceVshCommonGui_57F57F40(s32 gui);
-void sceVshCommonGui_5D36BCE6(s32 gui, float time, float delay);
-void sceVshCommonGui_61A1FA3A(s32 gui, float time, float delay);
 #ifdef __cplusplus
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
 s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e, s32 f);
 #endif
-void sceVshCommonGui_9C50A821(s32 gui, float time, float delay);
 #ifdef __cplusplus
-void sceVshCommonGui_566AA22F(s32 gui, const paf::SurfaceRCPtr<paf::Surface> &tex, s32 idx);
-void sceVshCommonGui_72C75A14(s32 gui, const paf::MiconRCPtr<Mp_00000AA8> &icon);
-void sceVshCommonGui_C4D809CB(s32 gui, const paf::MiconRCPtr<Mp_00000A78> &icon, s32 flag);
 #endif
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonUtil_622815DD(M2C_UNK *, M2C_UNK *);

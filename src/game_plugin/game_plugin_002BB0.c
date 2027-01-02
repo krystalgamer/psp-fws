@@ -36,7 +36,7 @@ void func_00002BB0(float time, float delay)
     GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_00011674_v100->GetFocus());
     if (e != 0) {
         if (e->jobB.IsDone()) {
-            sceVshCommonGui_1BCCB74A(D_00011678, time, 0.0f);
+            D_00011678->Show(time, 0.0f);
         }
     }
 }
@@ -60,7 +60,7 @@ void func_00002C88(float t)
     D_0001153C = 0;
     D_00011674_v100->HideFade(t, true, 0);
     GameLabelFade(D_00011674_v100, 0.0f, t);
-    sceVshCommonGui_4016357A(D_00011678, t, 0.0f);
+    D_00011678->Hide(t, 0.0f);
 }
 #endif
 
@@ -78,7 +78,7 @@ void func_00002D08(float t)
 #endif
     D_00011674_v100->SetOtherItemAlpha(0.0f, t, 0.0f);
     D_00011674_v100->SetLabelAlpha(0.0f, t, 0.0f);
-    sceVshCommonGui_5D36BCE6(D_00011678, t, 0.0f);
+    D_00011678->Info(t, 0.0f);
 }
 #endif
 
@@ -93,9 +93,9 @@ void func_00002D88(float t)
     D_0001153C = 0;
     list->SetOtherItemAlpha(0.0f, t, 0.0f);
     D_00011674_v100->SetLabelAlpha(0.0f, t, 0.0f);
-    sceVshCommonGui_9C50A821(D_00011678, t, 0.0f);
+    D_00011678->Delete(t, 0.0f);
 #if FW_VERSION >= 150
-    sceVshCommonGui_4016357A(D_00011678, t, 0.0f);
+    D_00011678->Hide(t, 0.0f);
 #endif
 }
 #endif
@@ -115,8 +115,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00002FAC);
 extern "C" {
 extern char D_00011990[];
 extern char D_000119A0[];
-void sceVshCommonGui_35D57A35(void *, void *, s32, s32);
-void sceVshCommonGui_DE027583(void *, void *, s32, s32, paf::PhXmList *);
 }
 
 /* the text item of the "no game" message */
@@ -139,9 +137,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
     handler->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00002A98, 0);
     D_00011680 = 0;
     D_00011674_v100 = WCAST_2E24(paf::PhXmList, D_0001157C.view->FindWidget(D_00011990));
-    void *obj = ::operator new(0x60);
-    sceVshCommonGui_35D57A35(obj, handler, 0, 0x10);
-    D_00011678 = (s32)obj;
+    D_00011678 = new vsh::ContentInfo(handler, 0, 0x10);
     ((paf::PhXmList *)(D_00011674_v100))->SetItemType(7, 0xFFFF);
     D_00011674_v100->HideFade(0.0f, true, 0);
     Sub115B0_2E24 *m = (Sub115B0_2E24 *)&D_000115B0;
@@ -208,16 +204,10 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
 #endif
     D_00011674_v100 = WCAST_2E24(paf::PhXmList, D_0001157C.view->FindWidget(D_00011990));
 #if FW_VERSION < 150
-    void *obj = ::operator new(0x60);
+    D_00011678 = new vsh::ContentInfo(handler, 0, 0x10);
 #else
-    void *obj = ::operator new(0x70);
+    D_00011678 = new vsh::ContentInfo(handler, 0, 0x10, D_00011674_v100);
 #endif
-#if FW_VERSION < 150
-    sceVshCommonGui_35D57A35(obj, handler, 0, 0x10);
-#else
-    sceVshCommonGui_DE027583(obj, handler, 0, 0x10, D_00011674_v100);
-#endif
-    D_00011678 = (s32)obj;
     ((paf::PhXmList *)(D_00011674_v100))->SetItemType(7, 0xFFFF);
     D_00011674_v100->HideFade(0.0f, true, 0);
     Sub115B0_2E24 *m = (Sub115B0_2E24 *)&D_000115B0;
@@ -234,7 +224,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
 #if FW_VERSION < 150
         D_0001157C.callbacks->unk18(3);
 #else
-        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(3);
+        D_0001157C.callbacks->unk1C(3);
 #endif
         D_00011674_v100->ShowFade(200.0f, true, 0);
         D_00011674_v100->SetItemNum(cnt);
@@ -267,7 +257,7 @@ extern "C" void func_00002E24(paf::PhWidget *handler) {
 #if FW_VERSION < 150
         D_0001157C.callbacks->unk18(1);
 #else
-        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(1);
+        D_0001157C.callbacks->unk1C(1);
 #endif
         D_00011674_v100->ShowFade(200.0f, true, 0);
         D_00011674_v100->SetItemNum(1);
@@ -382,7 +372,7 @@ void func_000035B4(paf::PhWidget *w, paf::PhEvent *e, void *)
 {
     s32 data = e->unkC;
     s32 id = e->unk10;
-    sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+    D_00011678->Hide(200.0f, 0.0f);
 #if FW_VERSION >= 150
     if (!(u8) w->KillTimerCB(id + 0x10000000)) {
         func_00002A60(w, func_000029F0, (void *) data);
@@ -429,7 +419,7 @@ void func_00003698(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
         D_00011674_v100->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
         D_00011674_v100->FocusOut(200.0f);
-        sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+        D_00011678->Menu(200.0f, 0.0f);
 #if FW_VERSION == 100
         D_0001157C.callbacks->unk18(8);
 #elif FW_VERSION < 150
@@ -545,7 +535,7 @@ void func_000038E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_00011674_v100->ShowItems(200.0f, 0.0f);
         D_00011674_v100->FocusIn(200.0f);
         D_00011674_v100->BlinkStart(0.0f);
-        sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
+        D_00011678->Home(200.0f, 0.0f);
 #if FW_VERSION >= 150
         ((void (*)(s32)) ((void **) D_0001157C.callbacks)[7])(3);
 #else
@@ -572,7 +562,7 @@ void func_00003A5C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_00011674_v100->ShowItems(200.0f, 0.0f);
         D_00011674_v100->FocusIn(200.0f);
         D_00011674_v100->BlinkStart(0.0f);
-        sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
+        D_00011678->Home(200.0f, 0.0f);
 #if FW_VERSION >= 150
         ((void (*)(s32)) ((void **) D_0001157C.callbacks)[7])(3);
 #else
@@ -956,7 +946,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011C0C);
 #if FW_VERSION < 201
 void func_000042D8(void)
 {
-    sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+    D_00011678->Menu(200.0f, 0.0f);
     D_0001157C.view->PageClose(D_00011AFC);
 #if FW_VERSION == 102 || FW_VERSION == 103
     func_000074B4(true);
@@ -994,10 +984,10 @@ void func_000043A4(void)
     D_00011674_v100->ShowItems(200.0f, 0.0f);
     D_00011674_v100->FocusIn(200.0f);
     D_00011674_v100->BlinkStart(0.0f);
-    sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
+    D_00011678->Home(200.0f, 0.0f);
     if (D_000115B8 > 0) {
 #if FW_VERSION >= 150
-        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(3);
+        D_0001157C.callbacks->unk1C(3);
 #else
         D_0001157C.callbacks->unk18(3);
 #endif
@@ -1006,7 +996,7 @@ void func_000043A4(void)
         list->SetPos_ontimer(vec4(-58.0f, 0.0f, 0.0f, 1.0f), 0);
         list->KillTimerCB(0x1000001);
 #if FW_VERSION >= 150
-        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(1);
+        D_0001157C.callbacks->unk1C(1);
 #else
         D_0001157C.callbacks->unk18(1);
 #endif
@@ -1167,8 +1157,8 @@ void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
             func_00006330(&D_000115B0, req->item->id);
 #endif
             D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
-            ((vsh::ContentInfo *) D_00011678)->DeleteMotion(200.0f, 0.0f);
-            sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
+            D_00011678->DeleteMotion(200.0f, 0.0f);
+            D_00011678->Hide(200.0f, 0.0f);
             GameHideLabel(D_00011688_v100);
             GameHideLabel(D_0001168C);
             GameHideLabel(D_00011690);
@@ -1900,7 +1890,7 @@ void func_00005580(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #else
         D_00011674_v100->InfoExit(200.0f, 0.0f);
 #endif
-        sceVshCommonGui_61A1FA3A(D_00011678, 200.0f, 0.0f);
+        D_00011678->Menu(200.0f, 0.0f);
 #if FW_VERSION == 100
         D_0001157C.view->PageClose(D_00010DC8);
 #else
@@ -2652,7 +2642,7 @@ extern "C" void func_00006128(paf::PhWidget *w)
         } else {
             w->SetCallBack(0x80004, 0, 0);
             D_00011DA0 = 1;
-            ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(10);
+            D_0001157C.callbacks->unk1C(10);
             func_00005C68(scene);
         }
     } else {
