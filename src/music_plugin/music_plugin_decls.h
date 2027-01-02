@@ -124,6 +124,16 @@ typedef struct MusicPlayerObj {
 } MusicPlayerObj;
 #endif
 
+#if defined(__cplusplus) && FW_VERSION < 201
+/* the disc drive's power saver: a timer thread at 1.00, the running read from 1.03 */
+#if FW_VERSION < 103
+class Class_0005D138_2;
+typedef Class_0005D138_2 MusicThreadCtrl;
+#else
+class Class_0005D138;
+typedef Class_0005D138 MusicThreadCtrl;
+#endif
+#else
 typedef struct MusicThreadCtrl {
     void *vt;
 #ifdef __cplusplus
@@ -137,6 +147,7 @@ typedef struct MusicThreadCtrl {
     volatile s32 unk08;         /* first and last sector of the running read, -1 = none */
     volatile s32 unk0C;
 } MusicThreadCtrl;
+#endif
 
 typedef struct MusicPath40C {
     void *vt;
@@ -494,11 +505,10 @@ public:
 #if FW_VERSION >= 103 && FW_VERSION < 201
     Class_0005D138();
     virtual ~Class_0005D138();
-    volatile u8 unk4;
-    volatile u8 unk5;
-    u8 pad6[2];
-    volatile s32 unk8;
-    volatile s32 unkC;
+    volatile bool unk04;
+    volatile bool unk05;        /* a read is running */
+    volatile s32 unk08;         /* first and last sector of the running read, -1 = none */
+    volatile s32 unk0C;
 #else
     virtual ~Class_0005D138();
 #endif
@@ -671,11 +681,7 @@ public:
 #endif
 
     virtual ~Class_0005E098();
-#if FW_VERSION <= 152
     volatile s32 id;    /* semaphore */
-#else
-    s32 id;   /* semaphore */
-#endif
 };
 #endif
 
@@ -686,9 +692,9 @@ public:
 #if FW_VERSION == 100
     Class_0005D138_2();
     virtual ~Class_0005D138_2();
-    u8 unk4;
-    volatile u8 unk5;
-    u8 pad6[6];
+    volatile bool unk04;        /* no wake-up for 15 seconds */
+    volatile bool unk05;        /* quit */
+    s32 thread;
     Class_0005E088 evfA;
     Class_0005E098 semaA;
     Class_0005E088 evfB;
@@ -828,7 +834,6 @@ public:
     u8 GetU8(s32 off);
     s32 GetU16(s32 off);
     s32 GetU32(s32 off);
-    s32 Method_361BC(Arr_00013558 *arr);
 };
 #endif
 
@@ -868,6 +873,7 @@ class Class_0005E768 : public Class_0005E798 {
 public:
     s32 unk28;
     s32 unk2C;
+    s32 Method_361BC(Arr_00013558 *arr);
     Class_0005E768();
     virtual ~Class_0005E768();
     virtual s32 Load();
@@ -1229,6 +1235,26 @@ struct MusicXingHeader {
     char raw[0x10];
     char valid;
 };
+/* Fraunhofer's VBRI header (big endian) */
+struct VbriHeader {
+    u8 magic[4];                /* "VBRI" */
+    u8 version[2];
+    u8 delay[2];
+    u8 quality[2];
+    u8 bytes[4];
+    u8 frames[4];
+    u8 entries[2];
+    u8 scale[2];
+    u8 entrySize[2];
+    u8 framesPerEntry[2];
+};
+struct Id3v2Header {
+    u8 magic[3];                /* "ID3" */
+    u8 version;
+    u8 revision;
+    u8 flags;
+    u8 size[4];
+};
 struct MusicVbriHeader {
     char raw[0x1A];
     char valid;
@@ -1575,6 +1601,11 @@ public:
 #endif
 
 #ifdef __cplusplus
+#if FW_VERSION < 150
+typedef Class_000609C0_2 MuAudioOut;
+#else
+typedef Class_000609C0_3 MuAudioOut;
+#endif
 /* vtable _ZTV16Class_00060CE8_2 is data (vptr = label - 8 + 8) */
 #if FW_VERSION <= 152
 struct RingEntry51918 {
@@ -2053,6 +2084,9 @@ public:
 class Class_000610F0 {
 public:
     s32 unk4;
+#if FW_VERSION <= 152
+    MusicMpegHeader unk8;
+#endif
     Class_000610F0();
     virtual ~Class_000610F0();
 };
@@ -2133,7 +2167,6 @@ public:
 #if FW_VERSION <= 152
 class Class_00060968 : public Class_00061168, public Class_000610F0 {
 public:
-    u8 pad0C[0x8];
     Class_00060948 m14;
     Class_0005FDF0 m4078;
     Class_00060540_2 m4084;
@@ -6080,7 +6113,7 @@ s32 func_000155BC(MusicMainObj *arg0, s32 arg1);
 s32 func_000155C8(void);
 s32 func_00015A00(MusicDbRef, s32, s32, s32, s32);
 #if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
-struct WStr15A64 func_00015A64(struct Obj155E8 *db, s32 item, s32 kind, s32 max);
+struct WStr15A64 func_00015A64(struct MusicDatabase *db, s32 item, s32 kind, s32 max);
 #else
 s32 func_00015A64(MusicDbRef arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #endif
@@ -6295,10 +6328,10 @@ s32 func_0001E0C8(u8 *);
 void func_0001E224(M2C_UNK **arg0);
 void func_0001E274(s32 **arg0);
 void func_0001E2C4(s32 **arg0);
-s32 *func_0001E318(void);
-void func_0001E368(MusicMainObj *arg0);
+MusicThreadCtrl *func_0001E318(void);
+void func_0001E368(MusicThreadCtrl *arg0);
 void func_0001E42C(MusicThreadCtrl *arg0);
-u8 func_0001E47C(void *arg0);
+u8 func_0001E47C(MusicThreadCtrl *arg0);
 s32 func_0001E554(s32, s32);
 void func_0001E5D0(void);
 void func_0001E5F0(void);
@@ -6367,7 +6400,7 @@ void func_0001F5C4(void);
 #endif
 s32 func_0001F5CC(u8 *arg0, u32 arg1);
 void func_0001F5FC(void);
-void func_0001F5FC_v152(struct MusicThreadCtrl *);
+void func_0001F5FC_v152(MusicThreadCtrl *);
 s32 func_0001F654(s32 arg0);
 s32 func_0001F680(s32 arg0);
 s32 func_0001F6AC(s32 arg0);
@@ -6679,16 +6712,16 @@ void func_0002D950(s32 **arg0);
 void func_0002D98C(void *arg0, void *arg1);
 void func_0002D9A4(void *arg0, void *arg1);
 s32 func_0002D9BC(s32 arg0);
-s32 func_0002D9C4(MusicMainObj *arg0);
-s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1);
+s32 func_0002D9C4(Class_0005E088 *evf);
+s32 func_0002DA7C(Class_0005E088 *evf, u32 bits);
 s32 func_0002DAB0(s32 *arg0);
 void func_0002DBBC(void *arg0);
 void func_0002DBE4(void *arg0);
 void func_0002DC0C(s32 **arg0);
 s32 func_0002DC48(s32 arg0);
-s32 func_0002DC50(MusicMainObj *arg0);
-s32 func_0002DC5C(volatile s32 *arg0);
-s32 func_0002DC98(s32);
+s32 func_0002DC50(Class_0005E098 *sema);
+s32 func_0002DC5C(Class_0005E098 *sema);
+s32 func_0002DC98(Class_0005E098 *sema);
 void func_0002DD6C(s32, s32, s32);
 M2C_UNK func_0002DDA8(s32, void *, void *, void *);
 s32 func_0002DDE0(void);
@@ -7057,28 +7090,28 @@ s32 func_00041AE4(s32 *arg0);
 s32 func_00041B00(s32 *arg0);
 void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00041BDC(s32 arg0);
-s32 func_00041C04(MusicFlags *arg0);
-s32 func_00041C18(MusicFlags *arg0);
-s32 func_00041C2C(MusicFlags *arg0);
-void func_00041C40(s32 arg0);
-u32 func_00041C5C(s32 arg0);
-s32 func_00041C78(s32 arg0);
-void func_00041C94(s32 arg0);
-void func_00041CB0(s32 arg0);
-s32 func_00041CCC(s32 arg0);
+s32 func_00041C04(VbriHeader *hdr);
+s32 func_00041C18(VbriHeader *hdr);
+s32 func_00041C2C(VbriHeader *hdr);
+void func_00041C40(VbriHeader *hdr);
+u32 func_00041C5C(VbriHeader *hdr);
+s32 func_00041C78(VbriHeader *hdr);
+void func_00041C94(VbriHeader *hdr);
+void func_00041CB0(VbriHeader *hdr);
+s32 func_00041CCC(VbriHeader *hdr);
 u8 func_00041D4C(MusicFlags *arg0);
-void func_00041D54(void *arg0);
-void func_00041D70(void *arg0);
+void func_00041D54(VbriHeader *arg0);
+void func_00041D70(VbriHeader *arg0);
 s32 func_00041D74(s32);
-void func_00041D8C(void *arg0);
-void func_00041DA8(s32 arg0);
-u32 func_00041DC4(s32 arg0);
-s32 func_00041DE0(s32 arg0);
+void func_00041D8C(VbriHeader *arg0);
+void func_00041DA8(VbriHeader *arg0);
+u32 func_00041DC4(VbriHeader *arg0);
+s32 func_00041DE0(VbriHeader *arg0);
 s32 func_00041DE8(void);
-void func_00041DFC(s32 arg0);
-void func_00041E18(s32 arg0);
+void func_00041DFC(VbriHeader *arg0);
+void func_00041E18(VbriHeader *arg0);
 s32 func_00041E28(void);
-s32 func_00041E34(s32 arg0);
+s32 func_00041E34(VbriHeader *arg0);
 s32 func_00041E64(s32);
 void func_00042010(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00042288(s32 arg0, s32 *arg1);
@@ -7279,7 +7312,7 @@ s32 func_0004AD0C(const void *p);
 s32 func_0004AD44(s32 arg0);
 s32 func_0004AD6C(MusicFlags *arg0);
 u8 func_0004AD84(MusicFlags *arg0);
-void func_0004AD8C(s32 arg0);
+void func_0004AD8C(const Id3v2Header *hdr);
 s32 func_0004AFCC(const u8 *p);
 const char *func_0004AF78(s32 arg0);
 s32 func_0004B03C(s32 arg0);
@@ -7299,7 +7332,7 @@ s32 func_0004B9C0(MusicFlags *arg0);
 s32 func_000257B4(char *arg0);
 s32 func_00025864(s32 arg0);
 s32 func_00017D28(MusicDbRef arg0, s32 arg1, u8 arg2);
-u8 func_0002CF84(void *arg0, s32 arg1);
+u8 func_0002CF84(Class_0005E038_2 *arg0, s32 arg1);
 void func_0004C200(s32 *arg0);
 void func_0004C230(s32 *arg0, s32 arg1, s32 arg2);
 void func_0004C260(s32 *arg0, s32 arg1, s32 arg2);
@@ -7459,7 +7492,7 @@ void func_0004CED4(M2C_UNK **arg0);
 void func_0004CEFC(M2C_UNK **arg0);
 void func_0004CF24(s32 **arg0);
 struct IoFile4CF60;
-s32 func_0004CF60(struct IoFile4CF60 *);
+s32 func_0004CF60(Class_00060948 *f);
 s32 func_0004CFC8(MusicIoBuf4000 *arg0);
 u32 func_0004CFF8(MusicIoBuf4000 *arg0);
 s32 func_0004D008(MusicIoBuf4000 *arg0);
@@ -7482,8 +7515,8 @@ void func_0004E74C(s32 arg0);
 void func_0004E768(s32 arg0);
 s32 func_0004ECF0(s32);
 s32 func_0004ED7C(s32);
-void func_0004EE10(MusicMainObj *arg0, s32 arg1);
-s32 func_0004EE18(MusicMainObj *arg0);
+void func_0004EE10(MuAudioOut *arg0, s32 arg1);
+s32 func_0004EE18(MuAudioOut *arg0);
 s32 func_0004EEC0(MusicMainObj *arg0);
 void func_0004EF00(MusicRingCtx *arg0, s32 arg1);
 s32 func_0004EF08(MusicRingCtx *arg0);
@@ -7566,8 +7599,8 @@ s32 func_00051620(s32);
 s32 func_00051650(s32);
 void func_00051690(s32 arg0);
 void func_000516AC(s32 arg0);
-void func_00051C04(MusicMainObj *arg0, s32 arg1);
-s32 func_00051C0C(MusicMainObj *arg0);
+void func_00051C04(Class_00060CE8_2 *arg0, s32 arg1);
+s32 func_00051C0C(Class_00060CE8_2 *arg0);
 u32 func_00051CA4(MusicMainObj *arg0);
 u32 func_00051CB4(MusicMainObj *arg0);
 s32 func_00051CC4(MusicMainObj *arg0);

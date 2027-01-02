@@ -835,8 +835,8 @@ u8 func_0004AD84(MusicFlags *arg0) {
     return arg0->unk05;
 }
 
-void func_0004AD8C(s32 arg0) {
-    func_0004AFCC((const u8 *)(arg0 + 6));
+void func_0004AD8C(const Id3v2Header *hdr) {
+    func_0004AFCC(hdr->size);
 }
 
 extern "C" const char *func_0004ADA8(s32 id, u16 ver) {

@@ -35,7 +35,7 @@ extern "C" void func_00012FA0(LH12FA0 *arg0) {
 #if FW_VERSION < 201
 extern "C" void func_00012FFC(LH12FA0 *arg0, s32 *arg1) {
     LN12FA0 *n = (LN12FA0 *)sce_paf_private_malloc2(12);
-    s32 *q = (s32 *)((u8 *)n + 8);
+    s32 *q = &n->val;     /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }

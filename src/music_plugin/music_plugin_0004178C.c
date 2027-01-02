@@ -332,40 +332,40 @@ s32 func_00041BDC(s32 arg0) {
     return sce_paf_private_memcmp(arg0, (s32) "VBRI", 4) == 0;
 }
 
-s32 func_00041C04(MusicFlags *arg0) {
-    return (arg0->unk04 << 8) | arg0->unk05;
+s32 func_00041C04(VbriHeader *hdr) {
+    return (hdr->version[0] << 8) | hdr->version[1];
 }
 
-s32 func_00041C18(MusicFlags *arg0) {
-    return (arg0->unk06 << 8) | arg0->unk07;
+s32 func_00041C18(VbriHeader *hdr) {
+    return (hdr->delay[0] << 8) | hdr->delay[1];
 }
 
-s32 func_00041C2C(MusicFlags *arg0) {
-    return (arg0->unk08 << 8) | arg0->unk09;
+s32 func_00041C2C(VbriHeader *hdr) {
+    return (hdr->quality[0] << 8) | hdr->quality[1];
 }
 
-void func_00041C40(s32 arg0) {
-    func_0001E000((u8 *)(arg0 + 0xA));
+void func_00041C40(VbriHeader *hdr) {
+    func_0001E000(hdr->bytes);
 }
 
-u32 func_00041C5C(s32 arg0) {
-    return func_0001E000((u8 *)(arg0 + 0xE));
+u32 func_00041C5C(VbriHeader *hdr) {
+    return func_0001E000(hdr->frames);
 }
 
-s32 func_00041C78(s32 arg0) {
-    return func_0001E0C8((u8 *)(arg0 + 0x12));
+s32 func_00041C78(VbriHeader *hdr) {
+    return func_0001E0C8(hdr->entries);
 }
 
-void func_00041C94(s32 arg0) {
-    func_0001E0C8((u8 *)(arg0 + 0x14));
+void func_00041C94(VbriHeader *hdr) {
+    func_0001E0C8(hdr->scale);
 }
 
-void func_00041CB0(s32 arg0) {
-    func_0001E0C8((u8 *)(arg0 + 0x16));
+void func_00041CB0(VbriHeader *hdr) {
+    func_0001E0C8(hdr->entrySize);
 }
 
-s32 func_00041CCC(s32 arg0) {
-    return func_0001E0C8((u8 *)(arg0 + 0x18));
+s32 func_00041CCC(VbriHeader *hdr) {
+    return func_0001E0C8(hdr->framesPerEntry);
 }
 
 extern "C" s32 func_00041CE8(char *arg0, char *arg1) {

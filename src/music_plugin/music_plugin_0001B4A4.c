@@ -581,8 +581,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_000102D4);
 #endif
 
 #if FW_VERSION == 201
-s32 *func_0001E318(void) {
-    return (s32 *)&D_00062058;
+MusicThreadCtrl *func_0001E318(void) {
+    return (MusicThreadCtrl *) &D_00062058;
 }
 #endif
 
@@ -630,8 +630,8 @@ void func_0001F848(void) {
 
 }
 
-u8 func_0001E47C(void *arg0) {
-    return *(volatile u8 *) ((u8 *) arg0 + 4);
+u8 func_0001E47C(MusicThreadCtrl *arg0) {
+    return arg0->unk04;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F85C);

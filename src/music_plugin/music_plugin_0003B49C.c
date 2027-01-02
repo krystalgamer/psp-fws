@@ -636,10 +636,16 @@ extern "C" s32 func_0003DD28(Track3EE3C *track, s32 *size, s32 *offset) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003BD78(void *arg0) {
+struct PathObj3BD78 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_0003BD78(PathObj3BD78 *arg0) {
     s32 r = 0x8000FFFF;
-    char *p = *(char **)((u8 *)arg0 + 0x10);
-    if (!p) p = (char *)arg0 + 0x14;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
     if (p) {
         if (func_0003E870(p)) {
             r = sceIoRemove(p) < 0 ? 0x80070005 : 0;

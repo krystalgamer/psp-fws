@@ -41,10 +41,10 @@ INCLUDE_RODATA("nonmatchings/music_plugin_044830", D_0005FBF0);
 
 #if FW_VERSION < 201
 Class_0005FC48::~Class_0005FC48() {
-    func_0002DC5C((volatile s32 *) &sema);
+    func_0002DC5C(&sema);
     m18 = 1;
-    func_0002DA7C((MusicMainObj *)(&evf), -1);
-    func_0002DC98((s32) &sema);
+    func_0002DA7C((Class_0005E088 *) &evf, -1);
+    func_0002DC98(&sema);
     func_0002DDA8(thid, &evf2, &sema2, (void *) &m34);
 }
 #endif

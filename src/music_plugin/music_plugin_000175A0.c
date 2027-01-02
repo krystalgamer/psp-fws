@@ -839,7 +839,7 @@ MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
     MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
-    s32 *q = (s32 *) ((u8 *) n + 8);
+    s32 *q = &n->value;   /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }
@@ -1339,7 +1339,7 @@ MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
     MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
-    s32 *q = (s32 *) ((u8 *) n + 8);
+    s32 *q = &n->value;   /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }
@@ -1839,7 +1839,7 @@ MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
     MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
-    s32 *q = (s32 *) ((u8 *) n + 8);
+    s32 *q = &n->value;   /* placement new of the value (checks for NULL) */
     if (q != 0) {
         *q = *arg1;
     }

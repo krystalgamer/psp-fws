@@ -10,9 +10,9 @@ void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
 
 extern "C" s32 func_00052EF8(char *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x28)) != 0) {
-        if (func_0002D9C4((MusicMainObj *)(arg0 + 0x30)) != 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x148)) != 0) {
-            if (func_0002D9C4((MusicMainObj *)(arg0 + 0x140)) != 0) {
+    if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50((Class_0005E098 *) (arg0 + 0x28)) != 0) {
+        if (func_0002D9C4((Class_0005E088 *) (arg0 + 0x30)) != 0 && func_0002DC50((Class_0005E098 *) (arg0 + 0x148)) != 0) {
+            if (func_0002D9C4((Class_0005E088 *) (arg0 + 0x140)) != 0) {
                 r = 1;
             }
         }
@@ -57,20 +57,21 @@ struct TaskSink532B4 {
     virtual void v24(s32, s32 what);
 };
 struct Obj532B4 {
-    u8 pad0[0x1C];
+    u8 pad0[0x18];
+    s32 w18;
     TaskSink532B4 *unk1C;
     u32 mode;
     s32 w24;
-    volatile s32 m28; /* lock */
-    u8 pad2C[4];
-    s32 m30; /* condition */
-    u8 pad34[8];
+    Class_0005E098 m28; /* lock */
+    Class_0005E088 m30; /* condition */
+    u8 pad38[4];
     s32 w3C; /* command; 0x10000: none, 0xFFF1FFFF: quit */
     u8 m40[0xC];
     s32 w4C;
     s32 w50;
     s32 w54;
-    u8 pad58[0xD4];
+    s32 w58;
+    u8 pad5C[0xD0];
     s32 queue;
 };
 struct TaskEvent532B4 {
@@ -79,7 +80,7 @@ struct TaskEvent532B4 {
     s32 unk8;
 };
 extern "C" {
-s32 func_0002D9D0(void *cond, volatile s32 *lock, s32 mask, u32 *timeout);
+s32 func_0002D9D0(void *cond, void *lock, s32 mask, u32 *timeout);
 s32 func_00052538(s32 *queue, TaskEvent532B4 *ev);
 void func_00054154(Obj532B4 *task, TaskEvent532B4 *ev);
 void func_00054160(Obj532B4 *task, TaskEvent532B4 *ev);
@@ -120,37 +121,37 @@ void func_00052FF4(Obj532B4 *task) {
         if (func_00052538(&task->queue, &ev) == 0) {
             switch (task->mode) {
             case 1:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054154(task, &ev);
                 break;
             case 2:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054160(task, &ev);
                 break;
             case 0x41:
             case 0x42:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054600(task, &ev);
                 break;
             case 0x110:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054508(task, &ev);
                 break;
             case 0x200:
             case 0x220:
             case 0x240:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_000542D4(task, &ev);
                 break;
             case 0x1200:
             case 0x1210:
             case 0x1220:
             case 0x1240:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054960(task, &ev);
                 break;
             default:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 break;
             }
             func_0002DC5C(&task->m28);
@@ -162,15 +163,15 @@ void func_00052FF4(Obj532B4 *task) {
                 task->w3C = 0x10000;
                 switch (task->mode) {
                 case 1:
-                    func_0002DC98((s32) &task->m28);
+                    func_0002DC98(&task->m28);
                     func_0005354C(task, cmd);
                     break;
                 case 2:
-                    func_0002DC98((s32) &task->m28);
+                    func_0002DC98(&task->m28);
                     func_000538AC(task, cmd);
                     break;
                 case 0x200:
-                    func_0002DC98((s32) &task->m28);
+                    func_0002DC98(&task->m28);
                     func_00053B24(task, cmd);
                     break;
                 /* identical arms: reproduces the original source (the constants of these cases are kept in registers) */
@@ -179,13 +180,13 @@ void func_00052FF4(Obj532B4 *task) {
                 case 0x110:
                 case 0x220:
                 case 0x240:
-                    func_0002DC98((s32) &task->m28);
+                    func_0002DC98(&task->m28);
                     if (task->unk1C != 0) {
                         task->unk1C->Notify(0x21);
                     }
                     break;
                 default:
-                    func_0002DC98((s32) &task->m28);
+                    func_0002DC98(&task->m28);
                     if (task->unk1C != 0) {
                         task->unk1C->Notify(0x21);
                     }
@@ -195,7 +196,7 @@ void func_00052FF4(Obj532B4 *task) {
             }
         }
     }
-    func_0002DC98((s32) &task->m28);
+    func_0002DC98(&task->m28);
 }
 #endif
 
@@ -226,37 +227,37 @@ void func_00052FF4(Obj532B4 *task) {
         if (func_00052538(&task->queue, &ev) == 0) {
             switch (task->mode) {
             case 1:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054154(task, &ev);
                 break;
             case 2:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054160(task, &ev);
                 break;
             case 0x41:
             case 0x42:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054600(task, &ev);
                 break;
             case 0x110:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054508(task, &ev);
                 break;
             case 0x200:
             case 0x220:
             case 0x240:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_000542D4(task, &ev);
                 break;
             case 0x1200:
             case 0x1210:
             case 0x1220:
             case 0x1240:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00054960(task, &ev);
                 break;
             default:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 break;
             }
             func_0002DC5C(&task->m28);
@@ -269,15 +270,15 @@ void func_00052FF4(Obj532B4 *task) {
             task->w3C = 0x10000;
             switch (task->mode) {
             case 1:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_0005354C(task, cmd);
                 break;
             case 2:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_000538AC(task, cmd);
                 break;
             case 0x200:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 func_00053B24(task, cmd);
                 break;
             /* identical arms: reproduces the original source (the constants of these cases are kept in registers) */
@@ -290,7 +291,7 @@ void func_00052FF4(Obj532B4 *task) {
             case 0x1210:
             case 0x1220:
             case 0x1240:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 switch (cmd) {
                 case 0x10001:
                     if (task->unk1C != 0) {
@@ -315,7 +316,7 @@ void func_00052FF4(Obj532B4 *task) {
                 }
                 break;
             default:
-                func_0002DC98((s32) &task->m28);
+                func_0002DC98(&task->m28);
                 switch (cmd) {
                 case 0x10001:
                     if (task->unk1C != 0) {
@@ -343,7 +344,7 @@ void func_00052FF4(Obj532B4 *task) {
             func_0002DC5C(&task->m28);
         }
     }
-    func_0002DC98((s32) &task->m28);
+    func_0002DC98(&task->m28);
 }
 #endif
 
@@ -359,33 +360,33 @@ extern "C" s32 func_000532B4(Obj532B4 *a, void *a1, s32 a2, s32 a3, s32 a4) {
     a->w4C = a2;
     a->w50 = a3;
     a->w54 = a4;
-    func_0002DA7C((MusicMainObj *)(&a->m30), 1);
-    func_0002DC98((s32)&a->m28);
+    func_0002DA7C(&a->m30, 1);
+    func_0002DC98(&a->m28);
     return 0;
 }
 
-extern "C" s32 func_00053380(MusicMainObj *arg0) {
-    if (arg0->unk24 < 0) return 4;
-    MusicPluginVt **o = (MusicPluginVt **)arg0->unk18;
+extern "C" s32 func_00053380(Obj532B4 *task) {
+    if (task->w24 < 0) return 4;
+    MusicPluginVt **o = (MusicPluginVt **) task->w18;
     if (((s32 (*)(MusicPluginVt **))(*o)->fn14)(o) != 0) return -1;
-    void *t = (u8 *)arg0 + 0x28;
-    func_0002DC5C(t);
-    arg0->unk3C = 0x10002;
-    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0x30), 1);
-    func_0002DC98(t);
+    Class_0005E098 *lock = &task->m28;
+    func_0002DC5C(lock);
+    task->w3C = 0x10002;
+    func_0002DA7C(&task->m30, 1);
+    func_0002DC98(lock);
     return 0;
 }
 
-extern "C" s32 func_0005340C(MusicMainObj *arg0, s32 arg1) {
-    if (arg0->unk24 < 0) return 4;
+extern "C" s32 func_0005340C(Obj532B4 *task, s32 arg1) {
+    if (task->w24 < 0) return 4;
     if (arg1 == 0) return 0xF1;
     if ((u32)(arg1 + 0x13) >= 0x27U) return 0xF1;
-    void *t = (u8 *)arg0 + 0x28;
-    func_0002DC5C(t);
-    arg0->unk3C = 0x10004;
-    arg0->unk58 = arg1;
-    func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 0x30), 1);
-    func_0002DC98(t);
+    Class_0005E098 *lock = &task->m28;
+    func_0002DC5C(lock);
+    task->w3C = 0x10004;
+    task->w58 = arg1;
+    func_0002DA7C(&task->m30, 1);
+    func_0002DC98(lock);
     return 0;
 }
 
@@ -401,13 +402,13 @@ extern "C" s32 func_0005349C(s32 *arg0, s32 arg1) {
     return r;
 }
 
-extern "C" s32 func_000534E0(s32 *arg0) {
+extern "C" s32 func_000534E0(Obj532B4 *task) {
     s32 r = 4;
-    if (arg0[9] >= 0) {
-        func_0002DC5C(arg0 + 10);
-        arg0[0xF] = 0x10005;
-        func_0002DA7C((MusicMainObj *)(arg0 + 0xC), 1);
-        func_0002DC98((s32)(arg0 + 10));
+    if (task->w24 >= 0) {
+        func_0002DC5C(&task->m28);
+        task->w3C = 0x10005;
+        func_0002DA7C(&task->m30, 1);
+        func_0002DC98(&task->m28);
         r = 0;
     }
     return r;
@@ -535,8 +536,8 @@ struct Self5354C {
     Obj1C_5354C *unk1C;
     s32 state; /* 0x20 */
     u8 pad24[4];
-    s32 lock; /* 0x28 */
-    u8 pad2C[0xC];
+    Class_0005E098 lock; /* 0x28 */
+    u8 pad30[8];
     u16 unk38;
     u8 pad3A[6];
     s32 unk40;
@@ -603,7 +604,7 @@ void Self5354C::Method_5354C(s32 cmd) {
             }
         } else {
             if (D_00061CCC != (D_00061CCC & mask)) {
-                func_0002DC5C((volatile s32 *) &this->lock);
+                func_0002DC5C(&this->lock);
                 Msg5354C msg;
                 msg.unk0 = -1;
                 if (r1 != 0) {
@@ -618,7 +619,7 @@ void Self5354C::Method_5354C(s32 cmd) {
                 }
                 msg.unkA = this->unk38;
                 func_00052430(this->queue, &msg);
-                func_0002DC98((s32) &this->lock);
+                func_0002DC98(&this->lock);
             }
             this->state = 0x110;
         }
@@ -999,8 +1000,7 @@ struct Obj53CB8 {
     u8 pad14[0x4];
     Derived0_53CB8 *p18;
     u8 pad1C[0xC];
-    s32 lock28;
-    u8 pad2C[0x4];
+    Class_0005E098 lock28;
     s32 ev30;
     u8 pad34[0x4];
     volatile u16 flags38;
@@ -1114,9 +1114,9 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
         break;
     }
     if (needNotify) {
-        func_0002DA7C((MusicMainObj *)(&this->ev30), 2);
+        func_0002DA7C((Class_0005E088 *) &this->ev30, 2);
     }
-    func_0002DC98((s32)&this->lock28);
+    func_0002DC98(&this->lock28);
 }
 
 extern "C" void func_00054154(Obj532B4 *task, TaskEvent532B4 *ev) {
@@ -1545,7 +1545,7 @@ void Self54600::Method_54600(Msg542D4 msg) {
                 this->state20 = 1;
             } else {
                 if (D_00061CCC != (D_00061CCC & mask)) {
-                    func_0002DC5C((volatile s32 *)&this->unk28);
+                    func_0002DC5C((Class_0005E098 *) &this->unk28);
                     Ev54600 ev;
                     ev.a = -1;
                     if (r8 != 0) {
@@ -1560,7 +1560,7 @@ void Self54600::Method_54600(Msg542D4 msg) {
                     }
                     ev.d = this->unk38;
                     func_00052430(&this->unk12C, &ev);
-                    func_0002DC98((s32)&this->unk28);
+                    func_0002DC98((Class_0005E098 *) &this->unk28);
                 }
                 this->state20 = 0x42;
             }

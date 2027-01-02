@@ -40,8 +40,8 @@ s32 func_00058888(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002D9C4(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002D9C4(Class_0005E088 *evf) {
+    return evf->id > 0;
 }
 
 s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
@@ -49,22 +49,20 @@ s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
     u32 outBits = 0;
     s32 ret = sceKernelClearEventFlag(this->evf, 0);
     if (ret != 0) return ret;
-    func_0002DC98(mtx);
+    func_0002DC98((Class_0005E098 *) mtx);
     ret = sceKernelWaitEventFlag(this->evf, bits, 0x11, &outBits, timeout);
-    func_0002DC5C(mtx);
+    func_0002DC5C((Class_0005E098 *) mtx);
     return ret;
 }
 
-s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
+s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
+    s32 ret = -1;
+    s32 id = evf->id;
 
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (temp_v0 > 0) {
-        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    if (id > 0) {
+        ret = sceKernelSetEventFlag(id, bits);
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0002DAB0(s32 *arg0) {
@@ -95,23 +93,22 @@ s32 func_00058B14(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002DC50(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002DC50(Class_0005E098 *sema) {
+    return sema->id > 0;
 }
 
-s32 func_0002DC5C(volatile s32 *arg0) {
+s32 func_0002DC5C(Class_0005E098 *sema) {
     s32 r = -1;
-    if (arg0[1] > 0) {
-        r = sceKernelWaitSema(arg0[1], 1, 0);
+    if (sema->id > 0) {
+        r = sceKernelWaitSema(sema->id, 1, 0);
     }
     return r;
 }
 
-s32 func_0002DC98(s32 arg0) {
-    volatile s32 *p = (volatile s32 *)arg0;
+s32 func_0002DC98(Class_0005E098 *sema) {
     s32 r = -1;
-    if (p[1] > 0) {
-        r = sceKernelSignalSema(p[1], 1);
+    if (sema->id > 0) {
+        r = sceKernelSignalSema(sema->id, 1);
     }
     return r;
 }
@@ -174,8 +171,8 @@ s32 func_0002D9BC(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002D9C4(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002D9C4(Class_0005E088 *evf) {
+    return evf->id > 0;
 }
 
 s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
@@ -183,22 +180,20 @@ s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
     u32 outBits = 0;
     s32 ret = sceKernelClearEventFlag(this->evf, 0);
     if (ret != 0) return ret;
-    func_0002DC98(mtx);
+    func_0002DC98((Class_0005E098 *) mtx);
     ret = sceKernelWaitEventFlag(this->evf, bits, 0x11, &outBits, timeout);
-    func_0002DC5C(mtx);
+    func_0002DC5C((Class_0005E098 *) mtx);
     return ret;
 }
 
-s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
+s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
+    s32 ret = -1;
+    s32 id = evf->id;
 
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (temp_v0 > 0) {
-        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    if (id > 0) {
+        ret = sceKernelSetEventFlag(id, bits);
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0002DAB0(s32 *arg0) {
@@ -229,23 +224,22 @@ s32 func_00059188(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002DC50(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002DC50(Class_0005E098 *sema) {
+    return sema->id > 0;
 }
 
-s32 func_0002DC5C(volatile s32 *arg0) {
+s32 func_0002DC5C(Class_0005E098 *sema) {
     s32 r = -1;
-    if (arg0[1] > 0) {
-        r = sceKernelWaitSema(arg0[1], 1, 0);
+    if (sema->id > 0) {
+        r = sceKernelWaitSema(sema->id, 1, 0);
     }
     return r;
 }
 
-s32 func_0002DC98(s32 arg0) {
-    volatile s32 *p = (volatile s32 *)arg0;
+s32 func_0002DC98(Class_0005E098 *sema) {
     s32 r = -1;
-    if (p[1] > 0) {
-        r = sceKernelSignalSema(p[1], 1);
+    if (sema->id > 0) {
+        r = sceKernelSignalSema(sema->id, 1);
     }
     return r;
 }
@@ -308,8 +302,8 @@ s32 func_0002D9BC(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002D9C4(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002D9C4(Class_0005E088 *evf) {
+    return evf->id > 0;
 }
 
 s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
@@ -317,22 +311,20 @@ s32 Obj2D9D0::Method_2D9D0(void *mtx, u32 bits, u32 *timeout) {
     u32 outBits = 0;
     s32 ret = sceKernelClearEventFlag(this->evf, 0);
     if (ret != 0) return ret;
-    func_0002DC98(mtx);
+    func_0002DC98((Class_0005E098 *) mtx);
     ret = sceKernelWaitEventFlag(this->evf, bits, 0x11, &outBits, timeout);
-    func_0002DC5C(mtx);
+    func_0002DC5C((Class_0005E098 *) mtx);
     return ret;
 }
 
-s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
+s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
+    s32 ret = -1;
+    s32 id = evf->id;
 
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (temp_v0 > 0) {
-        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    if (id > 0) {
+        ret = sceKernelSetEventFlag(id, bits);
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0002DAB0(s32 *arg0) {
@@ -363,23 +355,22 @@ s32 func_0005768C(s32 arg0) {
     return arg0;
 }
 
-s32 func_0002DC50(MusicMainObj *arg0) {
-    return arg0->unk04 > 0;
+s32 func_0002DC50(Class_0005E098 *sema) {
+    return sema->id > 0;
 }
 
-s32 func_0002DC5C(volatile s32 *arg0) {
+s32 func_0002DC5C(Class_0005E098 *sema) {
     s32 r = -1;
-    if (arg0[1] > 0) {
-        r = sceKernelWaitSema(arg0[1], 1, 0);
+    if (sema->id > 0) {
+        r = sceKernelWaitSema(sema->id, 1, 0);
     }
     return r;
 }
 
-s32 func_0002DC98(s32 arg0) {
-    volatile s32 *p = (volatile s32 *)arg0;
+s32 func_0002DC98(Class_0005E098 *sema) {
     s32 r = -1;
-    if (p[1] > 0) {
-        r = sceKernelSignalSema(p[1], 1);
+    if (sema->id > 0) {
+        r = sceKernelSignalSema(sema->id, 1);
     }
     return r;
 }

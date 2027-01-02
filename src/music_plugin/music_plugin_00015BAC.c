@@ -184,7 +184,7 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
             }
         } else {
             if (func_000163DC((s32)obj, (MusicMainObj *)item) != 0) {
-                func_0001E42C((MusicThreadCtrl *)func_0001E318());
+                func_0001E42C(func_0001E318());
             }
             img = paf::Image::Open(path, NULL, (paf::ImageFormat)0, meta->offset, meta->length);
         }
@@ -729,7 +729,7 @@ extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
     if (t != 0) {
         arg1 = (MusicMainObj *)func_00013858((ListNodeC *)t);
     }
-    return *(s32 *)((u8 *)arg1 + 0x84) == 2;
+    return arg1->unk84 == 2;
 }
 #endif
 

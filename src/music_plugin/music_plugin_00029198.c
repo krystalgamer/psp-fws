@@ -3057,11 +3057,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029198);
 typedef struct MusicOmaParser {
     u8 pad0[0x114];
     s32 sampleCount;
-    u8 pad118[0x14];
+    u8 pad118[8];
+    u16 unk120;
+    u16 unk122;
+    u8 pad124[8];
     u8 codec;
     u8 sub;
     s8 flag;
-    u8 pad12F[0x2D];
+    u8 pad12F[5];
+    u8 codecInfo[0x28];         /* 0x134: the codec bytes of the header (size inferred) */
     u16 unk15C;
 } MusicOmaParser;
 
@@ -3073,7 +3077,7 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
 
     temp_s0 = arg1[0x34C];
     arg0->sampleCount = (s32) ((arg1[0x18] << 0x18) | (arg1[0x19] << 0x10) | (arg1[0x1A] << 8) | arg1[0x1B]);
-    func_0002716C((const u8 *) arg1, (s32 *)&sp0, (u8 *)arg0 + 0x134);
+    func_0002716C((const u8 *) arg1, (s32 *)&sp0, arg0->codecInfo);
     arg0->flag = 0;
     arg0->codec = (u8)(u32)sp0;
     if (func_00024D50((s32) sp0) != 0) {
@@ -3084,7 +3088,7 @@ void func_00029198(MusicOmaParser *arg0, u8 *arg1) {
     if (temp_v0 < 8U) {
         arg0->sub = (s8) (temp_s0 >> 7);
     }
-    func_000277EC((s32) ((u8 *)arg0 + 0x122), (s32) ((u8 *)arg0 + 0x120), (s32) temp_v0);
+    func_000277EC((s32) &arg0->unk122, (s32) &arg0->unk120, (s32) temp_v0);
 }
 #endif
 
@@ -3192,7 +3196,7 @@ extern "C" s32 func_0002924C(MusicStreamState *dst, u8 *slot) {
 
 #if FW_VERSION < 152 || (FW_VERSION >= 201 && FW_VERSION < 260)
 s32 func_0002944C(MusicOmaParser *arg0) {
-    func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, (s32) ((u8 *)arg0 + 0x134));
+    func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, (s32) arg0->codecInfo);
     arg0->unk15C = (u16) (arg0->unk15C | 8);
     return 0;
 }
@@ -3200,7 +3204,7 @@ s32 func_0002944C(MusicOmaParser *arg0) {
 
 #if FW_VERSION == 152
 s32 func_0002944C(MusicOmaParser *arg0) {
-    func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, (u8 *)arg0 + 0x134);
+    func_0002F3B4((s32) arg0->codec, (s32) arg0->sub, arg0->codecInfo);
     arg0->unk15C = (u16) (arg0->unk15C | 8);
     return 0;
 }
@@ -5593,16 +5597,14 @@ s32 func_00058890(MusicMainObj *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00043F90);
 
-s32 func_0002DA7C(MusicMainObj *arg0, u32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
+s32 func_0002DA7C(Class_0005E088 *evf, u32 bits) {
+    s32 ret = -1;
+    s32 id = evf->id;
 
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (temp_v0 > 0) {
-        var_v1 = sceKernelSetEventFlag(temp_v0, arg1);
+    if (id > 0) {
+        ret = sceKernelSetEventFlag(id, bits);
     }
-    return var_v1;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00044070);
@@ -5645,10 +5647,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00044208);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00058B1C);
 
-s32 func_0002DC5C(volatile s32 *arg0) {
+s32 func_0002DC5C(Class_0005E098 *sema) {
     s32 r = -1;
-    if (arg0[1] > 0) {
-        r = sceKernelWaitSema(arg0[1], 1, 0);
+    if (sema->id > 0) {
+        r = sceKernelWaitSema(sema->id, 1, 0);
     }
     return r;
 }

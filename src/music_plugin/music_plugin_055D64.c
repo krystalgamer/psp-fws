@@ -111,7 +111,7 @@ enum ReadStatus {
 struct Seek5AB0C {
     Self56128 file;
     s32 unk20034;
-    volatile s32 lock;          /* +0x20038 */
+    Class_0005E098 lock;        /* +0x20038 */
     void Request(s32 mode, s32 offset, s32 length);
     void *Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outErr);
 };
@@ -187,7 +187,7 @@ void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
         break;
     }
     this->file.f8024 = mode;
-    func_0002DC98((s32) &this->lock);
+    func_0002DC98(&this->lock);
 }
 
 /* first and last sector the drive has cached (names inferred) */
@@ -244,7 +244,7 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
         s32 bp = this->file.f8004;
         if (pos >= this->file.f8004 && pos + len <= this->file.f8004 + this->file.f8008) {
             *outErr = READ_OK;
-            func_0002DC98((s32) &this->lock);
+            func_0002DC98(&this->lock);
             return &this->file.buf[pos - bp];
         }
     }
@@ -267,7 +267,7 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
     s32 lbaStart = this->file.f8020 + pos / 2048;
     s32 lbaAhead = this->file.f8020 + (pos + this->file.f802C) / 2048 - 1;
     s32 lbaEnd = this->file.f8020 + this->file.size / 2048;
-    MusicThreadCtrl *umd = (MusicThreadCtrl *) func_0001E318();
+    MusicThreadCtrl *umd = func_0001E318();
     s32 start = 0;
     s32 first = -1;
     s32 last = -1;
@@ -308,7 +308,7 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
     }
     if (sceIoLseek(this->file.fd, pos, 0) < 0) {
         *outErr = READ_SEEK_ERROR;
-        func_0002DC98((s32) &this->lock);
+        func_0002DC98(&this->lock);
         return 0;
     }
     s32 nRead;
@@ -320,7 +320,7 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
     func_0001FAA0(umd);
     if (nRead < 0) {
         *outErr = READ_IO_ERROR;
-        func_0002DC98((s32) &this->lock);
+        func_0002DC98(&this->lock);
         return 0;
     }
     if (nRead < len) {
@@ -328,17 +328,17 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
             this->file.f8004 = pos;
             this->file.f8008 = nRead;
             *outErr = READ_RANGE;
-            func_0002DC98((s32) &this->lock);
+            func_0002DC98(&this->lock);
             return 0;
         }
         *outErr = READ_RANGE;
-        func_0002DC98((s32) &this->lock);
+        func_0002DC98(&this->lock);
         return 0;
     }
     this->file.f8004 = pos;
     this->file.f8008 = nRead;
     *outErr = READ_OK;
-    func_0002DC98((s32) &this->lock);
+    func_0002DC98(&this->lock);
     return this->file.buf + (offset - pos);
 }
 
@@ -378,12 +378,9 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_000610F0::Class_000610F0() : unk4(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 8));
-
 }
 
 Class_000610F0::~Class_000610F0() {
-    func_00041A80((s32) ((u8 *) (u8 *) this + 8));
 }
 
 void func_00056B9C(VecHeader *arg0) {
@@ -568,7 +565,7 @@ struct Devctl56314 {
 #if FW_VERSION == 100
 void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     Devctl56314 cmd;
-    func_0002DC5C((volatile s32 *) &D_00063144);
+    func_0002DC5C(&D_00063144);
     this->f8024 = a1;
     switch (this->f8024) {
     case 1:
@@ -607,7 +604,7 @@ void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     cmd.f18 = 0;
     this->f8030 = -1;
     vshIoDevctl((M2C_UNK *) &D_00061090, 0x01E180D6, (s32) &cmd, 0x1C, 0, 0);
-    func_0002DC98((s32) &D_00063144);
+    func_0002DC98(&D_00063144);
 }
 
 // symbol: func_000564A0
@@ -642,12 +639,12 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
         offset = pos;
     }
 
-    func_0002DC5C((volatile s32 *) &D_00063144);
+    func_0002DC5C(&D_00063144);
     if (this->f8004 >= 0) {
         s32 bp = this->f8004;
         if (pos >= this->f8004 && pos + len <= this->f8004 + this->f8008) {
             *outErr = 0x1000;
-            func_0002DC98((s32) &D_00063144);
+            func_0002DC98(&D_00063144);
             return &this->buf[pos - bp];
         }
     }
@@ -701,14 +698,14 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
 
     if (sceIoLseek(this->fd, pos, 0) < 0) {
         *outErr = 0x1004;
-        func_0002DC98((s32) &D_00063144);
+        func_0002DC98(&D_00063144);
         return 0;
     }
 
     s32 nRead = sceIoRead(this->fd, this->buf, 0x8000);
     if (nRead < 0) {
         *outErr = 0x1003;
-        func_0002DC98((s32) &D_00063144);
+        func_0002DC98(&D_00063144);
         return 0;
     }
 
@@ -720,18 +717,18 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
         this->f8004 = pos;
         *outErr = 0x1000;
         this->f8008 = nRead;
-        func_0002DC98((s32) &D_00063144);
+        func_0002DC98(&D_00063144);
         return this->buf + (offset - pos);
     }
     if (nRead > 0) {
         this->f8004 = pos;
         *outErr = 0x1007;
         this->f8008 = nRead;
-        func_0002DC98((s32) &D_00063144);
+        func_0002DC98(&D_00063144);
         return 0;
     }
     *outErr = 0x1007;
-    func_0002DC98((s32) &D_00063144);
+    func_0002DC98(&D_00063144);
     return 0;
 }
 
@@ -796,12 +793,9 @@ void func_00056A88(void) {
 }
 
 Class_000610F0::Class_000610F0() : unk4(-1) {
-    func_00041A6C((MusicFlagObj *)((u8 *) this + 8));
-
 }
 
 Class_000610F0::~Class_000610F0() {
-    func_00041A80((s32) ((u8 *) (u8 *) this + 8));
 }
 
 void func_00056B9C(VecHeader *arg0) {

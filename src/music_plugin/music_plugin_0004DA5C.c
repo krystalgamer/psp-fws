@@ -5,7 +5,7 @@
 
 #if FW_VERSION < 201
 s32 func_0004DA5C(s32 arg0) {
-    return func_0004CF60((struct IoFile4CF60 *)(arg0 + 0x14));
+    return func_0004CF60((Class_00060948 *)(arg0 + 0x14));
 }
 #endif
 

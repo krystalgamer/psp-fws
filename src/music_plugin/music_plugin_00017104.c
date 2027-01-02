@@ -20,7 +20,7 @@ struct Obj17104 {
 extern "C" s32 func_00017104(s32 arg0, Obj17104 *obj) {
     s32 r;
     if (func_000163DC(arg0, (MusicMainObj *)obj) != 0) {
-        func_0001E42C((MusicThreadCtrl *)func_0001E318());
+        func_0001E42C(func_0001E318());
     }
     switch (obj->kind) {
     case 1:

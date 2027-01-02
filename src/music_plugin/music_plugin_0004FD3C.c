@@ -60,23 +60,23 @@ struct Obj_4FD94 {
 void Obj_4FD94::Method_4FD94() {
     s32 prev = 2;
     while (1) {
-        func_0002DC5C(&this->f10);
+        func_0002DC5C((Class_0005E098 *) &this->f10);
         if (this->state == 2) {
             if (prev != 2) {
                 prev = 2;
                 if (this->cb) this->cb->v08(2, this, 0);
             }
             func_0002D9D0(&this->f08, (void *)&this->f10, 1, 0);
-            func_0002DC98(&this->f10);
+            func_0002DC98((Class_0005E098 *) &this->f10);
         } else if (this->state == 3) {
-            func_0002DC98(&this->f10);
+            func_0002DC98((Class_0005E098 *) &this->f10);
             break;
         } else if (this->state == 1) {
             if (prev != 1) {
                 prev = 1;
                 if (this->cb) this->cb->v08(1, this, 0);
             }
-            func_0002DC98(&this->f10);
+            func_0002DC98((Class_0005E098 *) &this->f10);
             this->v18();
         }
     }
@@ -121,9 +121,9 @@ s32 func_000501DC(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x18;
-    func_0002DC5C(temp_s1);
-    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 4U);
-    func_0002DC98(temp_s1);
+    func_0002DC5C((Class_0005E098 *) temp_s1);
+    func_0002DA7C((Class_0005E088 *) (arg0 + 0x10), 4U);
+    func_0002DC98((Class_0005E098 *) temp_s1);
     return 0;
 }
 
@@ -131,9 +131,9 @@ s32 func_0005022C(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x18;
-    func_0002DC5C(temp_s1);
-    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 4U);
-    func_0002DC98(temp_s1);
+    func_0002DC5C((Class_0005E098 *) temp_s1);
+    func_0002DA7C((Class_0005E088 *) (arg0 + 0x10), 4U);
+    func_0002DC98((Class_0005E098 *) temp_s1);
     return 0;
 }
 
@@ -141,9 +141,9 @@ s32 func_0005027C(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x18;
-    func_0002DC5C(temp_s1);
-    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 2U);
-    func_0002DC98(temp_s1);
+    func_0002DC5C((Class_0005E098 *) temp_s1);
+    func_0002DA7C((Class_0005E088 *) (arg0 + 0x10), 2U);
+    func_0002DC98((Class_0005E098 *) temp_s1);
     return 0;
 }
 
@@ -151,9 +151,9 @@ s32 func_000502CC(s32 arg0) {
     s32 temp_s1;
 
     temp_s1 = arg0 + 0x18;
-    func_0002DC5C(temp_s1);
-    func_0002DA7C((MusicMainObj *)(arg0 + 0x10), 2U);
-    func_0002DC98(temp_s1);
+    func_0002DC5C((Class_0005E098 *) temp_s1);
+    func_0002DA7C((Class_0005E088 *) (arg0 + 0x10), 2U);
+    func_0002DC98((Class_0005E098 *) temp_s1);
     return 0;
 }
 
@@ -205,9 +205,9 @@ struct Self5031C {
     u8 pad4[4];
     u8 unk8[4];
     Cb5031C *cb;
-    u8 cond[8];
-    s32 lock;
-    u8 pad1C[0x20];
+    Class_0005E088 cond;
+    Class_0005E098 lock;
+    u8 pad20[0x1C];
     Src5031C *src;
     Sink5031C *sink;
 };
@@ -225,14 +225,14 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     }
     ret = obj->v1C();
     if (ret != 0) {
-        func_0002DC5C((volatile s32 *) &obj->lock);
+        func_0002DC5C(&obj->lock);
         if (obj->cb != 0) {
             obj->cb->v8(-1, obj->unk8, ret);
         }
         if (func_0004FED0((MusicMainObj *)obj->unk8) != 0) {
-            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
         }
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return ret;
     }
     void *outBuf;
@@ -240,14 +240,14 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     s32 paused = 0;
     outBuf = 0;
     for (;;) {
-        func_0002DC5C((volatile s32 *) &obj->lock);
+        func_0002DC5C(&obj->lock);
         if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-            func_0002DC98((s32) &obj->lock);
+            func_0002DC98(&obj->lock);
             break;
         }
         if (obj->sink->v20(&outBuf) == 0x42) {
-            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         if (obj->src->v28(&inBuf) == 0x43) {
@@ -255,8 +255,8 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
             if (obj->cb != 0) {
                 obj->cb->v8(3, obj->unk8, 0);
             }
-            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         if (paused != 0) {
@@ -265,47 +265,47 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
                 obj->cb->v8(4, obj->unk8, 0);
             }
         }
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         ret = obj->v24(inBuf, outBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         ret = obj->src->v2C(inBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         ret = obj->sink->v24(outBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
+            func_0002DC98(&obj->lock);
         }
     }
     ret = obj->v20();
@@ -327,14 +327,14 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     }
     ret = obj->v1C();
     if (ret != 0) {
-        func_0002DC5C((volatile s32 *) &obj->lock);
+        func_0002DC5C(&obj->lock);
         if (obj->cb != 0) {
             obj->cb->v8(-1, obj->unk8, ret);
         }
         if (func_0004FED0((MusicMainObj *)obj->unk8) != 0) {
-            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
         }
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         return ret;
     }
     void *outBuf;
@@ -342,14 +342,14 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     s32 paused = 0;
     outBuf = 0;
     for (;;) {
-        func_0002DC5C((volatile s32 *) &obj->lock);
+        func_0002DC5C(&obj->lock);
         if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-            func_0002DC98((s32) &obj->lock);
+            func_0002DC98(&obj->lock);
             break;
         }
         if (obj->sink->v20(&outBuf) == 0x42) {
-            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         if (obj->src->v28(&inBuf) == 0x43) {
@@ -357,8 +357,8 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
             if (obj->cb != 0) {
                 obj->cb->v8(3, obj->unk8, 0);
             }
-            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         if (paused != 0) {
@@ -367,47 +367,47 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
                 obj->cb->v8(4, obj->unk8, 0);
             }
         }
-        func_0002DC98((s32) &obj->lock);
+        func_0002DC98(&obj->lock);
         ret = obj->v24(inBuf, outBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 1, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         ret = obj->src->v2C(inBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 3, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 3, 0);
+            func_0002DC98(&obj->lock);
             continue;
         }
         ret = obj->sink->v24(outBuf);
         if (ret != 0) {
-            func_0002DC5C((volatile s32 *) &obj->lock);
+            func_0002DC5C(&obj->lock);
             if (obj->cb != 0) {
                 obj->cb->v8(-1, obj->unk8, ret);
             }
             if (func_0004FED0((MusicMainObj *)obj->unk8) == 0) {
-                func_0002DC98((s32) &obj->lock);
+                func_0002DC98(&obj->lock);
                 break;
             }
-            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
-            func_0002DC98((s32) &obj->lock);
+            func_0002D9D0(&obj->cond, &obj->lock, 5, 0);
+            func_0002DC98(&obj->lock);
         }
     }
     ret = obj->v20();
