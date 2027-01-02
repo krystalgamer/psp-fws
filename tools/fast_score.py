@@ -24,8 +24,10 @@ usage: tools/fast_score.py MODULE VERSION FUNC FILE [options]
   from the unit, when the variant defines them itself.
 
 Output: "words-off  register-blind-distance  variant".  The best variant is
-written to tmp/scratch/fast/best_FUNC_VERSION.c.  Branch targets inside the
-function are not compared: a score of 0 still has to be built.
+written to tmp/scratch/fast/best_FUNC_VERSION.c.  Words-off counts different
+instructions, branch targets, symbol+offset references and missing or extra
+words, so 0 means the function matches; the rodata it emits is not compared
+(build the module to check that).
 """
 import sys,os,re,random,time,itertools,subprocess,hashlib,difflib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import carry_lab as L, carry_vt as T
@@ -90,6 +92,10 @@ class Fast:
         s.pre=None; s.n=0
         L.tgt_ann(s.V,s.a); s.cache={}
         s.TW,s.TA=L.tgt_ann(s.V,s.a)
+        # the length from the split asm: the annotated words can run into the padding or the next function
+        g=glob.glob(f'tmp/asm/{v}/{mod}/nonmatchings/*/{fn}.s')
+        m=re.search(r'nonmatching '+re.escape(fn)+r', (0x[0-9A-F]+)',open(g[0]).read()) if g else None
+        if m: s.TW=s.TW[:int(m[1],16)//4]
     def cpp(s,txt):
         a=s.args[0]
         q=subprocess.run(['cpp','-P','-undef','-nostdinc','-Iinclude','-Isrc','-I'+os.path.dirname(s.p),f'-DVERSION={s.v}',f'-DFW_VERSION={s.v}','-DFW_VARIANT=0','-D__GNUC__=3','-D_LANGUAGE_C','-D__psp__','-D__mips__',*a,'-'],input=txt,capture_output=True,text=True)
@@ -115,15 +121,26 @@ class Fast:
         if not c: return 999,999,'no function'
         r=min((L.cmp_func(s.V,s.a,O,n)[0],n) for n in c)
         mw,ma=L.build_words(O,r[1])
+        r=(r[0]+s.more(mw,ma),r[1])
         if r[0]==0:
             b=[x for x in L.cmp_func(s.V,s.a,O,r[1])[2] if x[0] in('LIT','BAD') and not str(x[1]).startswith('_ZN')]
             if b: return 0,len(b),'RELOC '+str(b)[:200]
-        return r[0],s.masked(mw,ma),''
+        return r[0],s.masked(mw,ma),f'len {len(mw)}/{len(s.TW)}'
+    def more(s,mw,ma):
+        """what cmp_func leaves out: branch targets, the length, and the offset of references to known symbols"""
+        n=abs(len(mw)-len(s.TW))+sum(isbr(x) and isbr(y) and (x^y)&0xffff!=0 for x,y in zip(mw,s.TW))
+        for i,x in ma.items():
+            a=s.V.sym.get(x[1]) if x[0]=='L' and not x[1].startswith('.') else None
+            if a and i in s.TA and s.TA[i][0]=='L' and s.TA[i][1]!=a+x[2]: n+=1
+        return n
     def masked(s,mw,ma):
         def nm(w,a): return [mk(x) for x in L.norm(w,a)]
         A,B=nm(s.TW,s.TA),nm(mw,ma)
         if len(A)==len(B) and A==B: return 0
         sm=difflib.SequenceMatcher(None,A,B,autojunk=False); m=sum(b.size for b in sm.get_matching_blocks()); return len(A)+len(B)-2*m
+def isbr(w):
+    op=w>>26
+    return op in(1,4,5,6,7,20,21,22,23) or op==17 and (w>>21&31)==8
 def mk(w):
     op=w>>26
     if op==0:
