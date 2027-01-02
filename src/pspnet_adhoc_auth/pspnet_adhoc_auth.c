@@ -1091,7 +1091,6 @@ out:
 }
 #endif
 
-
 #if FW_VERSION >= 201 && FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00001A80);
 #endif
@@ -1317,67 +1316,7 @@ INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045A4);
 INCLUDE_RODATA("nonmatchings/pspnet_adhoc_auth", D_000045AC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
-void func_000027F8(AuthCtx *ctx, char *buf, int len)
-{
-	struct authhdr *h;
-	unsigned short l;
-	int locked;
-	Peer *peer;
-	int r;
-
-	if (memcmp(ctx->mac.data, buf + 6, 6) == 0)
-		return;
-	h = (struct authhdr *)(buf + 0x10);
-	if (h->ver != 1)
-		return;
-	if (h->type == 0 || h->type > 8)
-		return;
-	memcpy(&l, h->len, 2);
-	l = ntohs16(l);
-	if (l != D_000045AC[h->type])
-		return;
-	if (len < l + 0x14)
-		return;
-	locked = func_00003FBC();
-	peer = func_00003E04(ctx, (unsigned char *)buf + 6);
-	switch (h->type) {
-	case 2:
-		func_00002694(ctx, peer, buf);
-		break;
-	case 3:
-		func_00002934(ctx, peer, buf);
-		break;
-	case 4:
-		func_000032C4(ctx, peer, buf);
-		break;
-	case 5:
-		func_00003540(ctx, peer, buf);
-		break;
-	case 6:
-		func_000037C8(ctx, peer, buf);
-		break;
-	case 7:
-		if (peer == 0)
-			break;
-		if (memcmp(buf, D_00003F80, 6) == 0)
-			r = sceMemab_driver_4DF566D3(&peer->sa, 0, 0, buf + 0x14, 0, 0);
-		else
-			r = sceMemab_driver_B54E1AA7(&peer->sa, 0, 0, buf + 0x14, 0, 0);
-		if (r < 0)
-			break;
-		func_00003E5C(ctx, peer, 0);
-		func_00003BB0(ctx, peer);
-		break;
-	case 8:
-		func_00003970(ctx, peer, buf);
-		break;
-	}
-	func_00003AC8(locked);
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000027F8(AuthCtx *ctx, char *buf, int len)
 {
 	struct authhdr *h;
@@ -1488,9 +1427,7 @@ void func_00002694(AuthCtx *ctx, Peer *peer, char *pkt)
 	sceKernelCpuResumeIntr(s);
 	func_00003E5C(ctx, peer, 1);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 /* order of the own and the peer address */
 static inline int addrCmp(AuthCtx *ctx, Peer *peer)
 {
@@ -1811,7 +1748,9 @@ s32 func_0000361C(struct alarmarg *arg) {
     arg->peer->alarm[PEER_TIMER_KEEPALIVE] = 0;
     return 0;
 }
-#elif FW_VERSION >= 340
+#endif
+
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003A54);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003AAC);
@@ -1843,7 +1782,7 @@ void func_00003BB0(AuthCtx *ctx, Peer *peer)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003BB0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00003674(AuthCtx *ctx, Peer *peer, const unsigned char *mac, const unsigned char *key)
 {
 	memset(peer, 0, sizeof(Peer));
@@ -1877,34 +1816,6 @@ INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003E34);
 
 #if FW_VERSION >= 201 && FW_VERSION < 303
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003BC8);
-#endif
-
-#if FW_VERSION == 152
-void func_00003674(AuthCtx *ctx, Peer *peer, const unsigned char *mac, const unsigned char *key)
-{
-	memset(peer, 0, sizeof(Peer));
-	peer->sa.mac = *(const EtherAddr *)mac;
-	memcpy(&peer->key, key, sizeof(AuthKey));
-
-	peer->arg[PEER_TIMER_RETRY].peer = peer;
-	peer->arg[PEER_TIMER_RETRY].msg.peer = peer;
-	peer->arg[PEER_TIMER_KEEPALIVE].peer = peer;
-	peer->arg[PEER_TIMER_KEEPALIVE].msg.peer = peer;
-	peer->arg[PEER_TIMER_TIMEOUT].peer = peer;
-	peer->arg[PEER_TIMER_TIMEOUT].msg.peer = peer;
-	peer->arg[PEER_TIMER_RETRY].msg.type = 1;
-	peer->arg[PEER_TIMER_KEEPALIVE].msg.type = 4;
-	peer->arg[PEER_TIMER_TIMEOUT].msg.type = 5;
-	peer->state = 0;
-	peer->arg[PEER_TIMER_RETRY].ctx = ctx;
-	peer->arg[PEER_TIMER_KEEPALIVE].ctx = ctx;
-	peer->arg[PEER_TIMER_TIMEOUT].ctx = ctx;
-	peer->next = NULL;
-	peer->prev = ctx->last;
-	*ctx->last = peer;
-	ctx->last = &peer->next;
-	ctx->npeers++;
-}
 #endif
 
 #if FW_VERSION >= 303

@@ -470,7 +470,6 @@ struct sa *func_00001848(const unsigned char *mac)
 	return p;
 }
 
-#if FW_VERSION == 100
 typedef struct {
     s32 unk0;
     s32 mbxId;
@@ -540,9 +539,6 @@ s32 func_00001B84(SceSize args, void *argp) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/n25d", func_00001B84);
-#endif
 
 void func_00001CE4(AuthCtx *ctx)
 {
@@ -626,7 +622,7 @@ void func_00001A34(AuthCtx *ctx, Peer *peer)
     if (peer != NULL) {
         if (peer->state != 5)
             goto out;
-        if (__builtin_expect(ctx->unk0 == 2, 0) || __builtin_expect(sceAdhocBBAuth1(&peer->sa, data.bb) < 0, 0)) {
+        if ((ctx->unk0 == 2) || __builtin_expect(sceAdhocBBAuth1(&peer->sa, data.bb) < 0, 0)) {
             func_00003E5C(ctx, peer, 0);
             func_00003BB0(ctx, peer);
             goto out;
@@ -680,11 +676,7 @@ void func_000021D8(AuthCtx *ctx, Peer *peer)
 	int s;
 
 	locked = func_00003FBC();
-#if FW_VERSION == 100
 	if (peer != NULL && peer->state == 4) {
-#else
-	if (peer != NULL && peer->state == 4 && ctx->unk0 != 2) {
-#endif
 		char hdr[0x20] = {0};
 		unsigned int data[4];
 
@@ -709,7 +701,6 @@ out:
 	func_00003AC8(locked);
 }
 
-#if FW_VERSION == 100
 void func_00001FE8(AuthCtx *ctx, Peer *peer)
 {
 	int locked;
@@ -782,17 +773,6 @@ struct mbuf *func_0000268C(AuthCtx *ctx, unsigned char type, const void *data)
 	m->m_pkthdr.len = m->m_len;
 	return m;
 }
-#else
-INCLUDE_ASM("nonmatchings/n25d", func_00001FE8);
-
-INCLUDE_ASM("nonmatchings/n25d", func_00002520);
-
-INCLUDE_ASM("nonmatchings/n25d", func_0000268C);
-
-INCLUDE_RODATA("nonmatchings/n25d", D_0000459C);
-
-INCLUDE_RODATA("nonmatchings/n25d", D_000045A0);
-#endif
 
 INCLUDE_RODATA("nonmatchings/n25d", D_00003F80);
 
@@ -856,7 +836,6 @@ void func_000027F8(AuthCtx *ctx, char *buf, int len)
 	func_00003AC8(locked);
 }
 
-#if FW_VERSION == 100
 void func_00002694(AuthCtx *ctx, Peer *peer, char *pkt)
 {
 	AuthBuf buf;
@@ -1067,15 +1046,6 @@ void func_00003540(AuthCtx *ctx, Peer *peer, char *pkt)
 	sceKernelCpuResumeIntr(s2);
 	func_00003E5C(ctx, peer, 4);
 }
-#else
-INCLUDE_ASM("nonmatchings/n25d", func_00002694);
-
-INCLUDE_ASM("nonmatchings/n25d", func_00002934);
-
-INCLUDE_ASM("nonmatchings/n25d", func_000032C4);
-
-INCLUDE_ASM("nonmatchings/n25d", func_00003540);
-#endif
 
 void func_000037C8(AuthCtx *ctx, Peer *peer, char *pkt)
 {
@@ -1234,9 +1204,7 @@ void func_00003BB0(AuthCtx *ctx, Peer *peer)
 		return;
 	cancelAlarm(&peer->alarm[PEER_TIMER_KEEPALIVE]);
 	cancelAlarm(&peer->alarm[PEER_TIMER_RETRY]);
-#if FW_VERSION == 100
 	cancelAlarm(&peer->alarm[PEER_TIMER_DELAY]);
-#endif
 	cancelAlarm(&peer->alarm[PEER_TIMER_TIMEOUT]);
 	if (peer->next != NULL)
 		peer->next->prev = peer->prev;
