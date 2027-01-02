@@ -77,7 +77,8 @@ typedef struct DdObj {
     s32 unk60;
     u8 pad64[0x10];
     s32 unk74;
-    u8 pad78[0x18];
+    u8 pad78[0xC];
+    u8 unk84[0xC];
     s32 unk90;
     s32 unk94;
     s32 unk98;
@@ -117,7 +118,7 @@ typedef struct DdTaskObj {
     u8 pad1E[6];
     s32 unk24;
     s32 unk28;
-    u8 pad2C[8];
+    u8 unk2C[0x8];
     s32 unk34;
     u8 pad38[4];
     u8 unk3C;
@@ -268,7 +269,7 @@ public:
 /* vtable _ZTV14Class_0002BE40 is data (vptr = label - 8 + 8) */
 class Class_0002BE40 {
 public:
-    u8 pad04[0x0C];
+    u8 unk04[0xC];
     s32 httpTmpl;
     virtual ~Class_0002BE40();
 };
@@ -377,7 +378,8 @@ class Class_0000B3F0 : public Class_0002C198 {
 public:
     u8 pad04[0x1C];
     void *tempFilePath;
-    u8 pad24[0xA0];
+    u8 pad24[0x58];
+    u8 unk7C[0x48];
     s32 apctlHandler;
     s32 eventFlag;
     virtual ~Class_0000B3F0();
@@ -392,7 +394,12 @@ public:
     s32 apctlHandler;
     u8 pad0C[0x14];
     void *tempFilePath;
-    u8 pad24[0xD8];
+    u8 pad24[0x58];
+    u8 unk7C[0x34];
+    u8 unkB0[0xC];
+    u8 unkBC[0xC];
+    u8 unkC8[0xC];
+    u8 unkD4[0x28];
     s32 eventFlag;
     virtual ~Class_0002B698();
 };
@@ -570,7 +577,8 @@ struct Unk_func_00000964_1 {
 };
 
 struct Unk_func_00001138_0 {
-    u8 pad0[0xC0];
+    u8 pad0[0xC];
+    u8 unkC[0xB4];
     s32 unkC0;
     u8 padC4[0x8];
     s32 unkCC;
@@ -583,7 +591,8 @@ struct Unk_func_00001138_0 {
 };
 
 struct Unk_func_000014E0_0 {
-    u8 pad0[0x6C];
+    u8 pad0[0xC];
+    u8 unkC[0x60];
     s32 unk6C;
     u8 pad70[0x24];
     s32 unk94;
@@ -639,6 +648,7 @@ struct Unk_func_00005908_1 {
     u8 pad14[0xC];
     u8 unk20;
     u8 unk21;
+    u8 unk22[4];
 };
 
 struct Unk_func_000060F0_1 {
@@ -647,7 +657,8 @@ struct Unk_func_000060F0_1 {
 };
 
 struct Unk_func_0000694C_0 {
-    u8 pad0[0x24];
+    u8 pad0[0xC];
+    u8 unkC[0x18];
     s32 unk24;
     u8 pad28[0x18];
     s32 unk40;

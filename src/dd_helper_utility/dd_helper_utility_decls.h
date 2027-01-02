@@ -81,6 +81,8 @@ public:
 /* vtable _ZTV16Class_00004AC8_2 is data (vptr = label - 8 + 8) */
 class Class_00004AC8_2 {
 public:
+    u8 pad04[0x4];
+    u8 unk08[4];
     virtual ~Class_00004AC8_2();
 };
 #endif
@@ -89,6 +91,8 @@ public:
 /* vtable _ZTV14Class_00004AF0 is data (vptr = label - 8 + 8) */
 class Class_00004AF0 {
 public:
+    u8 unk04[0xC];
+    u8 unk10[4];
     virtual ~Class_00004AF0();
 };
 #endif
@@ -150,7 +154,8 @@ struct Unk_func_000008C4_1 {
 };
 
 struct Unk_func_00001120_0 {
-    u8 pad0[0x24];
+    u8 pad0[0xC];
+    u8 unkC[0x18];
     s32 unk24;
 };
 
