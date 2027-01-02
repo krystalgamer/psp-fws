@@ -91,3 +91,7 @@ loadrelelf = 0x00005EAC; // type:func
 g_bootFlags = 0x00017128;
 D_00019100 = 0x00019100;
 D_0001927C = 0x0001927C;
+sceKernelMemset = 0x00001E20; // type:func
+sceKernelMemset32 = 0x00002050; // type:func
+sceKernelMemmove = 0x00002294; // type:func
+sceKernelFillBlock64 = 0x00002B44; // type:func

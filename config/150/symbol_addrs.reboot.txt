@@ -453,3 +453,7 @@ D_00018BDC = 0x00018B1C;
 D_00019100 = 0x00019040;
 D_0001927C = 0x000191BC;
 D_0001712C = 0x0001706C;
+sceKernelMemset = 0x00001E20; // type:func
+sceKernelMemset32 = 0x00002050; // type:func
+sceKernelMemmove = 0x00002294; // type:func
+sceKernelFillBlock64 = 0x00002B44; // type:func
