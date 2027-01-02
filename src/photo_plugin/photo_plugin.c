@@ -1224,12 +1224,12 @@ void func_000011A0(s32 arg0, PhotoObj *arg1) {
 
 #if FW_VERSION < 201
 // symbol: func_00001038_v100
-extern "C" void func_00001038_v100(paf::PhWidget *w, s32 *ev);
+extern "C" void func_00001038_v100(paf::PhWidget *w, paf::PhEvent *ev);
 #endif
 
 #if FW_VERSION == 100
-void func_00001038_v100(paf::PhWidget *w, s32 *ev) {
-    u32 k = ev[2];
+void func_00001038_v100(paf::PhWidget *w, paf::PhEvent *ev) {
+    u32 k = ev->unk8;
 
     if ((k >> 8) & 0x80) {
         return;
@@ -3283,18 +3283,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_0000738C);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000075E0);
 
 Class_0002F000::~Class_0002F000() {
-    s32 *var_v1 = this->unk38;
-    if (var_v1 != NULL) {
-        s32 temp_v0 = *var_v1;
-        if (temp_v0 != 0) {
-            operator delete[]((void *) temp_v0);
-            var_v1 = this->unk38;
-        }
-        s32 temp_v0_2 = var_v1[1];
-        if (temp_v0_2 != 0) {
-            operator delete[]((void *) temp_v0_2);
-        }
-        operator delete((void *) this->unk38);
+    if (unk38 != NULL) {
+        delete[] unk38->buf0;
+        delete[] unk38->buf4;
+        delete unk38;
     }
 }
 #endif

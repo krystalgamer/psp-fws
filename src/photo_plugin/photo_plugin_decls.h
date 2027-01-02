@@ -267,10 +267,15 @@ public:
     virtual ~Class_0002F050();
 };
 
+/* two buffers allocated with new[] (real name unknown) */
+struct PhTwoBufs {
+    char *buf0;
+    char *buf4;
+};
 class Class_0002F000 : public Class_0002F050 {
 public:
     u8 pad04[0x34];
-    s32 *unk38;
+    PhTwoBufs *unk38;
     virtual ~Class_0002F000();
 };
 #endif
