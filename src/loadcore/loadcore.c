@@ -2304,7 +2304,7 @@ static inline void freeProtectBlocks(SceLoadCoreBootInfo100 *bootInfo) {
     SceLoadCoreAllocBlock *e;
 
     for (i = 0; i < bootInfo->numProtects; i++) {
-        e = &((SceLoadCoreAllocBlock *)bootInfo->protects)[i];
+        e = &bootInfo->protects[i];
         if ((e->flags & 0xFFFF) == 0x200) {
             if ((e->flags & 0x10000) != 0) {
                 sceKernelFreePartitionMemory(e->memId);
@@ -2393,14 +2393,14 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
     }
 
     if (lcBootInfo->numProtects != 0) {
-        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreProtectInfo100);
-        SceLoadCoreProtectInfo100 *prots;
+        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreAllocBlock);
+        SceLoadCoreAllocBlock *prots;
         SceUID memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
         if (memId < 0) {
             Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
             loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x63B : 0x5FB);
         }
-        prots = (SceLoadCoreProtectInfo100 *)sceKernelGetBlockHeadAddr(memId);
+        prots = (SceLoadCoreAllocBlock *)sceKernelGetBlockHeadAddr(memId);
         copyWords((u32 *)lcBootInfo->protects, (u32 *)prots, sz / 4);
         lcBootInfo->protects = prots;
     }
@@ -3408,12 +3408,12 @@ s32 func_00002528(SceModule *mod, SceResidentLibraryEntryTable *ent) {
 #endif
 
 #if FW_VERSION < 150
-void func_00001ED4(void *arg) {
+void func_00001ED4(SceLoadCoreBootInfo100 *bootInfo) {
     u32 i;
     SceLoadCoreAllocBlock *e;
 
-    for (i = 0; i < *(u32 *)((u8 *)arg + 0x1C); i++) {
-        e = &(*(SceLoadCoreAllocBlock **)((u8 *)arg + 0x20))[i];
+    for (i = 0; i < bootInfo->numProtects; i++) {
+        e = &bootInfo->protects[i];
         if ((e->flags & 0xFFFF) == 0x200) {
             if ((e->flags & 0x10000) != 0) {
                 sceKernelFreePartitionMemory(e->memId);
@@ -3565,14 +3565,14 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
     }
 
     if (lcBootInfo->numProtects != 0) {
-        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreProtectInfo100);
-        SceLoadCoreProtectInfo100 *prots;
+        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreAllocBlock);
+        SceLoadCoreAllocBlock *prots;
         memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
         if (memId < 0) {
             Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
             lcAssert2284(D_00006604, "SysBoot", FW_VERSION == 103 ? 0x59F : 0x59A);
         }
-        prots = (SceLoadCoreProtectInfo100 *)sceKernelGetBlockHeadAddr(memId);
+        prots = (SceLoadCoreAllocBlock *)sceKernelGetBlockHeadAddr(memId);
         func_00000A7C((u32 *)lcBootInfo->protects, (u32 *)prots, sz >> 2);
         lcBootInfo->protects = prots;
     }

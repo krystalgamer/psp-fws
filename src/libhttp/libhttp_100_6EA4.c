@@ -914,8 +914,7 @@ void func_00008EBC(const u8 *digest, char *out) {
     out[32] = '\0';
 }
 
-void func_000050F4(void *arg0) {
-    _SceHttpReqHeaderList *list = arg0;
+void func_000050F4(_SceHttpReqHeaderList *list) {
     _SceHttpReqHeaderList *next;
 
     while (list != NULL) {
@@ -944,7 +943,7 @@ int func_00008FB4(void **list, unsigned char *host) {
     }
     *list = NULL;
     while (cur != NULL) {
-        SceSize hostLen = func_0000BE38((const char *)host);
+        SceSize hostLen = func_0000BE38(host);
         SceSize domLen = func_0000BE38(cur->domain);
         if (hostLen >= domLen) {
             if (func_0000BC98(cur->domain, (const char *)(host + (hostLen - domLen))) == 0) {
@@ -976,7 +975,7 @@ int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceS
     int ret;
 
     if (path != NULL)
-        path_len = func_0000BE38((const char *)path);
+        path_len = func_0000BE38(path);
     if (buf != NULL) {
         write_out = 1;
         total = 1;
@@ -2056,51 +2055,45 @@ int sceHttpsEnd(void) {
     return ret;
 }
 
-s32 sceHttpsEnableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsEnableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 1;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000DC20.server_verify = 1;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 1;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000DC20.check_name = 1;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000DC20.check_not_after = 1;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000DC20.check_not_before = 1;
     }
     return 0;
 }
 
-s32 sceHttpsDisableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsDisableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 0;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000DC20.server_verify = 0;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 0;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000DC20.check_name = 0;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000DC20.check_not_after = 0;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000DC20.check_not_before = 0;
     }
     return 0;
@@ -2109,63 +2102,63 @@ s32 sceHttpsDisableOption(s32 arg0) {
 int func_0000B2D4(SceHttpConn *con, int sock_id) {
     void *bio;
 
-    if (*(void **)((u8 *)con + 0x40) != NULL) {
-        if (SSL_reuse(*(void **)((u8 *)con + 0x40)) == 1)
+    if (con->ssl != NULL) {
+        if (SSL_reuse(con->ssl) == 1)
             return 0;
-        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
-        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
-        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
-        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
-        SSL_free((s32)*(void **)((u8 *)con + 0x40));
-        *(void **)((u8 *)con + 0x40) = NULL;
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
+        con->ssl = NULL;
     }
-    if (*(void **)((u8 *)con + 0x44) == NULL) {
-        *(void **)((u8 *)con + 0x44) = SSL_CTX_new(SSLv3_client_method());
-        if (*(void **)((u8 *)con + 0x44) == NULL)
+    if (con->ssl_ctx == NULL) {
+        con->ssl_ctx = SSL_CTX_new(SSLv3_client_method());
+        if (con->ssl_ctx == NULL)
             goto err;
-        SSL_CTX_ctrl(*(void **)((u8 *)con + 0x44), 0x20, 0x2000FFFF, NULL);
-        SSL_CTX_set_verify(*(void **)((u8 *)con + 0x44), 5, NULL);
-        SSL_CTX_set_app_verify_cb(*(void **)((u8 *)con + 0x44), func_0000A094, con);
-        SSL_CTX_set_client_cert_cb(*(void **)((u8 *)con + 0x44), func_0000A67C);
-        sceSsl_lib_D5ABC603(*(void **)((u8 *)con + 0x44), 1);
+        SSL_CTX_ctrl(con->ssl_ctx, 0x20, 0x2000FFFF, NULL);
+        SSL_CTX_set_verify(con->ssl_ctx, 5, NULL);
+        SSL_CTX_set_app_verify_cb(con->ssl_ctx, func_0000A094, con);
+        SSL_CTX_set_client_cert_cb(con->ssl_ctx, func_0000A67C);
+        sceSsl_lib_D5ABC603(con->ssl_ctx, 1);
     }
-    *(void **)((u8 *)con + 0x40) = SSL_new(*(void **)((u8 *)con + 0x44));
-    if (*(void **)((u8 *)con + 0x40) == NULL)
+    con->ssl = SSL_new(con->ssl_ctx);
+    if (con->ssl == NULL)
         goto err;
     bio = BIO_new_socket(sock_id, 0);
     if (bio == NULL)
         goto err;
-    SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), (M2C_UNK)bio, (M2C_UNK)bio);
-    SSL_set_connect_state(*(void **)((u8 *)con + 0x40));
+    SSL_set_bio(con->ssl, bio, bio);
+    SSL_set_connect_state(con->ssl);
     return 0;
 err:
-    if (*(void **)((u8 *)con + 0x40) != NULL) {
-        SSL_shutdown((s32)*(void **)((u8 *)con + 0x40));
-        SSL_clear((s32)*(void **)((u8 *)con + 0x40));
-        SSL_set_session((s32)*(void **)((u8 *)con + 0x40), 0);
-        SSL_set_bio((s32)*(void **)((u8 *)con + 0x40), 0, 0);
-        SSL_free((s32)*(void **)((u8 *)con + 0x40));
-        *(void **)((u8 *)con + 0x40) = NULL;
+    if (con->ssl != NULL) {
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
+        con->ssl = NULL;
     }
-    if (*(void **)((u8 *)con + 0x44) != NULL) {
-        SSL_CTX_free((s32)*(void **)((u8 *)con + 0x44));
-        *(void **)((u8 *)con + 0x44) = NULL;
+    if (con->ssl_ctx != NULL) {
+        SSL_CTX_free(con->ssl_ctx);
+        con->ssl_ctx = NULL;
     }
     return 0x80431075;
 }
 
-s32 func_0000B484(u8 *con, s32 arg1, s32 arg2) {
+s32 func_0000B484(SceHttpConn *con, void *buf, s32 len) {
     s32 ret;
     s32 err;
 
-    if (arg2 == 0) {
-        ret = SSL_reuse(*(void **)(con + 0x40));
+    if (len == 0) {
+        ret = SSL_reuse(con->ssl);
         if (ret == 1)
             return 0;
         return 0x80431075;
     }
-    ret = SSL_read(*(void **)(con + 0x40), (void *)arg1, arg2);
-    err = SSL_get_error(*(void **)(con + 0x40), ret);
+    ret = SSL_read(con->ssl, buf, len);
+    err = SSL_get_error(con->ssl, ret);
     switch (err) {
     case 1:
     case 2:
@@ -2173,7 +2166,7 @@ s32 func_0000B484(u8 *con, s32 arg1, s32 arg2) {
         break;
     case 5:
     case 6:
-        *(s32 *)(con + 0x148) = 1;
+        con->recv_buf.exhaust = 1;
         break;
     default:
         break;
@@ -2181,34 +2174,28 @@ s32 func_0000B484(u8 *con, s32 arg1, s32 arg2) {
     return ret;
 }
 
-void func_000097A4(SceHttpConnObj *obj) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-
-    temp_v1 = obj->ssl;
-    if (temp_v1 != 0) {
-        SSL_shutdown(temp_v1);
-        SSL_clear(obj->ssl);
-        SSL_set_session(obj->ssl, 0);
-        SSL_set_bio(obj->ssl, 0, 0);
-        SSL_free(obj->ssl);
-        obj->ssl = 0;
+void func_000097A4(SceHttpConn *con) {
+    if (con->ssl != NULL) {
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
+        con->ssl = NULL;
     }
-    temp_v1_2 = obj->bio;
-    if (temp_v1_2 != 0) {
-        SSL_CTX_free(temp_v1_2);
-        obj->bio = 0;
+    if (con->ssl_ctx != NULL) {
+        SSL_CTX_free(con->ssl_ctx);
+        con->ssl_ctx = NULL;
     }
 }
 
-s32 func_0000B598(SceHttpConnObj *arg0) {
-    s32 var_v0;
+s32 func_0000B598(SceHttpConn *con, const void *buf, s32 len) {
+    s32 ret = SSL_write(con->ssl, buf, len);
 
-    var_v0 = SSL_write(arg0->ssl);
-    if (var_v0 < 0) {
-        var_v0 = 0x80431075;
+    if (ret < 0) {
+        ret = 0x80431075;
     }
-    return var_v0;
+    return ret;
 }
 
 /* decodes the base64 body between the "-----" lines of a PEM text; without `out` only the needed size is returned */

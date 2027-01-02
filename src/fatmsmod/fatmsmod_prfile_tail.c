@@ -982,20 +982,19 @@ s32 func_00010A64(PfDirCursor *cur) {
                                 if (!(c & 0x40)) {
                                     skip = c & ~0x40;
                                     skip++;
-                                    if ((u32)skip < numEnt) {
-                                        ent += skip;
-                                        c = ent->name[0];
-                                        count += skip;
-                                        j += skip;
-                                        idx += skip;
-                                        D_00027DD8->unk104 += skip;
-                                    } else {
+                                    if ((u32)skip >= numEnt) {
                                         skip = -1;
                                         j = numEnt;
                                         count += numEnt;
                                         idx += numEnt;
                                         break;
                                     }
+                                    ent += skip;
+                                    c = ent->name[0];
+                                    count += skip;
+                                    j += skip;
+                                    idx += skip;
+                                    D_00027DD8->unk104 += skip;
                                 } else {
                                     skip = 0;
                                 }
@@ -1092,12 +1091,6 @@ s32 func_00010A64(PfDirCursor *cur) {
                 secIdx = 0;
                 if (wrapped == 1) {
                     wrapped = 4;
-                    /* Redundant: secIdx is 0 here. The compiler drops this test only after register allocation, and the registers
-                       after it show that a test of a stack variable without visible effect stood here (1.00 to 1.50). Which
-                       variable it tested is inferred. */
-                    if (secIdx >= numSectors) {
-                        secIdx = 0;
-                    }
                 } else if (wrapped == 4) {
                     return -1;
                 }
