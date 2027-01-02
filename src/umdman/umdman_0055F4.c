@@ -484,13 +484,13 @@ s32 sceUmdManSPKSetupCmd(s32 cmd, s32 a1, void *param) {
         ret = func_00009138(a1, param);
         break;
     case 9:
-        if (&D_00012D00 == NULL) {
+        if (D_00012D00 == NULL) {
             return (s32)0xC021A006;
         }
         if (&D_0001AD8C == NULL) {
             return (s32)0x80211020;
         }
-        ret = func_000092A4(&D_00012D00, &D_0001AD8C, param);
+        ret = func_000092A4(D_00012D00, &D_0001AD8C, param);
         if (ret != 0) {
             return ret;
         }
@@ -648,15 +648,15 @@ s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out
     out->p4 = (u8 *)v;
     num = hdr->numKeys;
     out->p0 = (u8 *)dev;
-    ret = func_00009370(out->p4, num, (u8 *)ret, n / 6 - 1, out);
+    ret = func_00009370((SceUmdDiscKeyTbl *)out->p4, num, (SceUmdDevKeyIds *)ret, n / 6 - 1, out);
     if (ret != 0)
         return ret;
     return 0;
 }
 
-s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
-    SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
-    s64 *devIds = (s64 *)(devBuf + 8);
+s32 func_00009370(SceUmdDiscKeyTbl *disc, u32 numDisc, SceUmdDevKeyIds *dev, u32 numDev, SceUmdKeyPair *out) {
+    SceUmdDiscKeyEnt *discEnt = disc->ent;
+    s64 *devIds = dev->ids;
     u8 *devKeys = (u8 *)(devIds + numDev);
     u32 i, j;
 
@@ -901,7 +901,7 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
     u8 sense[0x20];
     s32 alarm;
     s32 ret;
-    void *buf = &D_00012D00;
+    void *buf = D_00012D00;
 
     if (drive == NULL || buf == NULL) {
         return 0x80010016;
@@ -946,7 +946,7 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
     u8 sense[0x20];
     s32 alarm;
     s32 ret;
-    void *buf = &D_00012D00;
+    void *buf = D_00012D00;
 
     if (drive == NULL || buf == NULL) {
         return 0x80010016;
@@ -1482,11 +1482,11 @@ s32 func_000076B4(void) {
     return 0;
 }
 
-s32 *sceUmdManSPKGetMKI(void) {
-    return &D_00012D00;
+SceUmdKeyRecHdr *sceUmdManSPKGetMKI(void) {
+    return D_00012D00;
 }
 
-M2C_UNK *func_000079B8(void) {
+SceUmdDevKeyTbl *func_000079B8(void) {
     return &D_0001AD8C;
 }
 
@@ -1740,9 +1740,9 @@ s32 func_00007DC0(void) {
 #if FW_VERSION < 150
 s32 func_00007E38(s32 a, s32 b)
 {
-    s32 *p = &D_00012D00;
-    s32 n = p[3];
-    s32 r = func_00008374(&p[6], n, a, b);
+    SceUmdKeyRecHdr *mki = D_00012D00;
+    s32 n = mki[1].numKeys;
+    s32 r = func_00008374((SceUmdDiscKeyTbl *)&mki[2], n, a, b);
     if (r != 1)
         r = 0;
     return r;
@@ -2145,12 +2145,12 @@ s32 func_0000834C(void) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
+s32 func_00008374(SceUmdDiscKeyTbl *tbl, s32 n, s32 a, s32 b) {
     u32 i;
-    UmdLbaRange *e = (UmdLbaRange *)((u8 *)p + 0x10);
+    SceUmdDiscKeyEnt *ent = tbl->ent;
 
     for (i = 0; i < n; i++) {
-        if (func_000084A0(e[i].key, a, b) == 1) {
+        if (func_000084A0(ent[i].idWords, a, b) == 1) {
             return 1;
         }
     }

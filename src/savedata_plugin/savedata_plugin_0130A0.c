@@ -146,7 +146,6 @@ void func_00013360(SuOptionMenu *arg0) {
 #endif
 
 Class_00022B58::~Class_00022B58() {
-    func_00013604((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -187,7 +186,7 @@ void func_00011110(Class_00022B58 *arg0) {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_00013680((SuArrM *)(temp_s1));
+    temp_s1->Clear();
 }
 
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
@@ -207,17 +206,16 @@ s32 func_0001348C(void) {
     return 0;
 }
 
-void func_000134AC(struct Unk_func_000134AC_0 *arg0) {
-    struct Unk_func_000134AC_temp_s1 *temp_s1;
+void func_000134AC(Class_00022B58 *arg0) {
+    VStrArray *pages = &arg0->unk20;
 
-    temp_s1 = (Unk_func_000134AC_temp_s1*) ((u8 *)arg0 + 0x20);
-    if (temp_s1->unk4 == 0) {
+    if (pages->count == 0) {
         arg0->unk1C = 0;
     } else {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_00013680((SuArrM *)(temp_s1));
+    pages->Clear();
 }
 
 void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2) {
@@ -1648,15 +1646,15 @@ void func_00018D20(SuStateObj *arg0) {
 void func_00016D30(Class_00022B58 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_00013680((SuArrM *)(&arg0->unk20));
+    arg0->unk20.Clear();
 }
 #endif
 
 #if FW_VERSION >= 282
-void func_00018D40(struct Unk_func_00018D40_0 *arg0) {
+void func_00018D40(Class_00022B58 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_00013680((SuArrM *)((u8 *)arg0 + 0x20));
+    arg0->unk20.Clear();
 }
 #endif
 
@@ -1734,7 +1732,6 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000190E0);
 
 Class_00022B58_2::~Class_00022B58_2() {
-    func_00013604((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019268);

@@ -518,7 +518,7 @@ s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret) {
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
 #if FW_VERSION >= 150
-    s32 top = *(s32 *)((u8 *)o->unk20 + 4);
+    s32 top = ((SuListPage *)o->unk20)->unk04;
     if (top > 0) {
         ((paf::PhXmList *)o->unk38)->Redraw(top);
     }
@@ -661,7 +661,7 @@ s32 func_00002910(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
 #if FW_VERSION >= 150
-    s32 top = *(s32 *)((u8 *)o->unk20 + 4);
+    s32 top = ((SuListPage *)o->unk20)->unk04;
     if (top > 0) {
         ((paf::PhXmList *)o->unk38)->Redraw(top);
     }
@@ -773,7 +773,7 @@ s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = Job_Start(0, (s32 *) func_00002C84, o, -1, -1, (s32 *) func_00002CD0);
     func_000126C0(w, job);
-    func_00012714((struct SdMgr12714 *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
+    func_00012714((struct SuJobMgr *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
     return 0;
 }
 #endif
@@ -801,10 +801,10 @@ extern "C" void func_00002D00(s32 result, SuPageCtx *o, s32 job, s32 code) {
     }
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
     if (o->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+        func_00012714(o->jobMgr, (void *) job, 3);
         return;
     }
-    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    func_00012714(o->jobMgr, (void *) job, 3);
     if (result != 0) {
         return;
     }
@@ -925,7 +925,7 @@ extern "C" void func_0000311C(s32 result, SuPageCtx *o, s32 job, s32 code) {
 #if FW_VERSION >= 103
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
 #endif
-    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    func_00012714(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) {
         return;
     }
@@ -957,7 +957,7 @@ extern "C" void func_0000311C(s32 result, SuPageCtx *o, s32 job, s32 code) {
         return;
     }
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
-    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    func_00012714(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) {
         return;
     }
@@ -1019,7 +1019,7 @@ struct Su2CD0 {
 void func_00002CD0(s32 arg0, Su2CD0 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_00012714((struct SdMgr12714 *)j, (void *) arg2, 3);
+    func_00012714((struct SuJobMgr *)j, (void *) arg2, 3);
     if (o->unk51 != 0) {
         return;
     }

@@ -370,7 +370,7 @@ extern "C" void func_0000E9D0(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
     if (ctx == 0) {
         return;
     }
-    SuStateObj *jobMgr = (SuStateObj *) ctx->jobMgr;
+    SuJobMgr *jobMgr = ctx->jobMgr;
     if (func_0000BC04(jobMgr) != 0) {
         return;
     }
@@ -1101,7 +1101,7 @@ extern "C" void func_0000F588(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
     if (e == 0) return;
     Data_E364 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000BC04((SuStateObj *)(ctx->f18)) != 0) goto stop;
+    if (func_0000BC04((SuJobMgr *)(ctx->f18)) != 0) goto stop;
     if (ctx->b51 != 0) goto stop;
     {
         s32 cur = ctx->f20->f50->f10;
@@ -1205,7 +1205,7 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
     if (e == 0) return;
     Data_E364 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000BC04((SuStateObj *)(ctx->f18)) != 0) goto kill;
+    if (func_0000BC04((SuJobMgr *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
         s32 cur = ctx->f20->f50->f10;
@@ -1605,19 +1605,18 @@ extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-M2C_UNK func_00011190(SuArrS *arg0) {
-    if (arg0->data != 0) {
-        for (s32 i = arg0->count - 1; i >= 0; i--) {
-            arg0->data[i].str.~Str_00011150();
+Arr_00011180::~Arr_00011180() {
+    if (data != 0) {
+        for (s32 i = count - 1; i >= 0; i--) {
+            data[i].str.~Str_00011150();
         }
         {
-            SuStrEntry *old = arg0->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
     }
 }
 
-// symbol: func_000111F8
 void Arr_00011180::Clear() {
     void *p = data;
     if (p != 0) {

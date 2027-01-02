@@ -13,7 +13,7 @@ union M133U { M133N *p; unsigned char b[4]; };
 void SuJobCtx::ClearItems(s32 arg1) {
     M133It t[3];
     M133N *n;
-    M133N *end = (M133N *) unk0C;
+    M133N *end = (M133N *) list.head;
     t[0].p = end->next;
     t[1].p = end;
     if (t[0].p != end) {
@@ -21,7 +21,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
             void **it = ((M133U *)&t[0])->p->item;
             if (it != 0) {
                 ((void (*)(void **))(*(void ***)it)[1])(it);
-                end = (M133N *) unk0C;
+                end = (M133N *) list.head;
             }
             t[2].p = t[0].p;
             n = t[0].p->next;
@@ -34,7 +34,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
         unk40 = 0;
     }
     unk44 = 0;
-    func_00010C38((s32) &unk0C);
+    func_00010C38((s32) &list);
     unk3C = arg1;
     unk4C = 0;
 }
@@ -324,7 +324,7 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *)(a3->unk38->jobMgr)) != 0) {
+    if (func_0000BC04(a3->unk38->jobMgr) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -350,7 +350,7 @@ extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj1
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+    if (func_0000BC04(o->unk38->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }
@@ -384,7 +384,7 @@ extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj1
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+    if (func_0000BC04(o->unk38->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }

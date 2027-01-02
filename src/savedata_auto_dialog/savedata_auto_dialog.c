@@ -539,19 +539,19 @@ s32 func_00001AF8(s32);
 s32 func_00001DE4(s32, s32);
 }
 
-void func_00000474(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
-    s32 *out = &obj->unk1C;
+void func_00000474(s32 arg0, SdSaveParam *param, s32 arg2, s32 err) {
+    s32 *out = &param->result;
     if (D_00010839 != 0) {
-        obj->unk1C = 2;
-        out = (s32 *) ((u8 *) obj + 0x5CC);
+        param->result = 2;
+        out = &param->unk5CC;
         if (func_000024E8() == 0) {
-            obj->unk1C = 2;
+            param->result = 2;
             D_00020A00 = 0;
             return;
         }
     }
     if (err < 0) {
-        *out = func_00001DE4(func_00001AF8(err), obj->unk30);
+        *out = func_00001DE4(func_00001AF8(err), param->mode);
     } else {
         *out = 0;
     }
@@ -1713,17 +1713,17 @@ extern "C" s32 func_000155C4(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00000AF4(void *ctx) {
+s32 func_00000AF4(SdSaveParam *param) {
     struct SdaMsFree {
         s32 clusters;
         s32 csize;
         u32 kb;
         char str[8];
     };
-    if (ctx == 0) {
+    if (param == 0) {
         return 0x8010300A;
     }
-    SdaMsFree *p = *(SdaMsFree **) ((u8 *) ctx + 0x5D0);
+    SdaMsFree *p = (SdaMsFree *) param->msFree;
     if (unlikely(p != 0)) {
         s32 clusters = func_00000AD8();
         s32 csize = D_00010840;
@@ -3423,8 +3423,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001AC00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000DE84(s32, void **, s32, u8 *);
-
 struct ViewHost2A98 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();

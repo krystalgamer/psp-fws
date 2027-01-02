@@ -27,7 +27,6 @@ _ZTVN3paf7PhEventE = 0x0001FE10;
 /* libgcc 64-bit signed division (savedata_auto_dialog_divdi3.c) under its libcall name */
 __divdi3 = func_0001E5DC;
 _ZN3paf12SurfaceRCPtrI11Rc_0000E65CEC1EPS1_ = func_0000E3E0;
-func_0000A6C0_alloc = func_0000A6C0;
 sd_0784 = func_00000784;
 sd_0a2c = func_00000A2C;
 _ZN5VList5ClearEv = func_0000FFEC;
@@ -36,7 +35,6 @@ _ZN14Class_0001FDF85ClearEv = func_00009220;
 func_0000EE7C = _ZN16Class_000200B8_211LoadTextureEv;
 _ZN14Class_000200104InitEv = func_0000E7A4;
 _ZN14Class_000201387ReleaseEv = func_00011710;
-func_0000E2CC = _ZN12Arr_0000E2545ClearEv;
 func_00011308 = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_000111CC;
 
@@ -70,7 +68,7 @@ func_00009E24 = _ZN12SuEntryTable13ReadEntryNameEiP4VStr;
 func_00009668 = _ZN12SuEntryTable15LoadSingleEntryEiii;
 func_0000F6C0 = _ZN8SuJobCtx10ClearItemsEi;
 func_00003D08 = _ZN14Class_0001F98810vfunc_lastEv;
-_ZN10SdListB0845eraseE10SdIterB084 = func_0000B740;
+_ZN9SuJobList5eraseE9SuJobIter = func_0000B740;
 _ZN5VList5eraseENS_8iteratorE = func_00010048;
 func_00005B90 = _ZN5VList6spliceENS_8iteratorERS_S0_S0_i;
 _ZN7Obj82F815UpdateSelectionEv = _ZN9SuPageCtx15UpdateSelectionEv;

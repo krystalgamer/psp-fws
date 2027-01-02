@@ -196,7 +196,7 @@ extern "C" void func_000022D0(SuPageCtx *arg0, u32 err) {
     if (func_00001870(D_00020A20) != 2 || func_00001870(D_00020A20) != 3) {
         D_00020A20->host->GetView28()->PlaySound("snd_cancel");
     }
-    func_0000B1A4((SuJobCtx *) arg0->jobMgr, (void (*)(void *, void *)) func_00002234, arg0, 0);
+    func_0000B1A4(arg0->jobMgr, (void (*)(void *, void *)) func_00002234, arg0, 0);
 }
 #endif
 

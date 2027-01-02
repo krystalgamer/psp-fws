@@ -29,7 +29,6 @@ struct Sd39A8;
 struct SdDSF_18498;
 struct Sd_13C30;
 struct SuA720;
-struct SuAB4C;
 struct SuSfoWrap;
 struct Vec12Ptr;
 struct Vec20Full;
@@ -219,40 +218,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
-   back() keeps the `count - 1` index unfolded */
-struct Elem12 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-struct Vec12 {
-    Elem12 *data;
-    s32 count;
-    s32 capacity;
-    Elem12 &operator[](s32 i) { return data[i]; }
-    Elem12 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-struct Vec20 {
-    Elem20 *data;
-    s32 count;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
 extern "C++" {
 namespace vsh {
     int Infobar_Close(bool);
@@ -388,14 +353,6 @@ public:
     virtual ~Class_0001FD00();
     virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
     s32 Release();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000202C8_2 is data (vptr = label - 8 + 8) */
-class Class_000202C8_2 {
-public:
-    virtual ~Class_000202C8_2();
 };
 #endif
 
@@ -1136,7 +1093,8 @@ typedef struct SuUtilFlags {
     void **unk04;
     s8 unk08;
     s8 unk09;
-    u8 pad0A[6];
+    u8 pad0A[2];
+    s32 unk0C;
     s8 unk10;
     u8 pad11[0xB];
     s8 unk1C;
@@ -1295,11 +1253,6 @@ struct SuArrM {
 
 #ifdef __cplusplus
 /* a 12-byte callback record {fn, a, b} (pointer fields: their stores do not alias the int count) */
-struct SuCb12 {
-    void (*fn)(void *, void *);
-    void *a;
-    void *b;
-};
 #endif
 
 /* the common dialog parameter block (only the fields used here) */
@@ -1436,6 +1389,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_00015310(const VAlloc &a = VAlloc());
+    ~Arr_00015310();
     void Clear();
 };
 #endif
@@ -1625,7 +1579,8 @@ struct Unk_func_00002D04_0 {
     s32 unk4;
     s8 unk8;
     s8 unk9;
-    u8 padA[0x12];
+    u8 padA[2];
+    s32 unkC[4];
     s8 unk1C;
 };
 
@@ -1634,7 +1589,8 @@ struct Unk_func_00002D50_0 {
     s32 unk4;
     s8 unk8;
     s8 unk9;
-    u8 padA[0x12];
+    u8 padA[2];
+    s32 unkC[4];
     s8 unk1C;
 };
 
@@ -1939,7 +1895,8 @@ struct Unk_func_00015F1C_0 {
 struct Unk_func_00016678_0 {
     u8 pad0[0x8];
     s32 unk8;
-    u8 padC[0xC];
+    SuPageList list;
+    u8 pad14[4];
     s32 unk18;
     s32 unk1C;
 };
@@ -2057,6 +2014,8 @@ public:
     s32 capacity;
     bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
+    ~VStrArray();
+    void Clear();
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
     void PushBack(const VStr &s);
@@ -2070,6 +2029,22 @@ public:
     Class_000202C8();
     Class_000202C8(s32 n);
     virtual ~Class_000202C8();
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    paf::PhScene *unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000202C8_2 is data (vptr = label - 8 + 8) */
+class Class_000202C8_2 {
+public:
+    virtual ~Class_000202C8_2();
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
@@ -3160,11 +3135,11 @@ void func_00009C84(M2C_UNK **arg0);
 void func_00009C94(M2C_UNK **arg0);
 void func_00009EFC(SuStateObj *arg0, s32 arg1);
 void func_00009F14(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
-void func_00009FF4(SuJobCtx *arg0, paf::PhWidget *arg1);
+void func_00009FF4(SuResultMgr *mgr, paf::PhWidget *w);
 void func_0000A108(s32 arg0);
 s32 func_0000A114(void);
-void func_0000A190(SuJobCtx *arg0, s32 arg1, s32 arg2);
-void func_0000A1BC(SuStateObj *arg0, s32 arg1);
+void func_0000A190(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000A1BC(SuResultMgr *mgr, s32 result);
 void func_0000A230(SuStateObj *arg0);
 void func_0000A25C(paf::PhHandler *arg0);
 s32 func_0000A260(SuUtil1C_271 *arg0);
@@ -3173,7 +3148,7 @@ void func_0000A2E0(SuVec *arg0);
 s32 func_0000A378(SuWidget *arg0, u32 arg1);
 void func_0000A428(SuStateObj *arg0);
 void func_0000A46C(SuVec *arr, const s32 *v);
-void func_0000A8E8(SuJobCtx *arg0);
+void func_0000A8E8(SuJobEntry *entry);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);
@@ -3184,16 +3159,16 @@ s32 func_0000A940(s32, s32, s32);
 #endif
 void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
-void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
-s32 func_0000ABD8(SuStateObj *arg0);
+void func_0000AB4C(s32 a, SuJobMgr *p, s32 b, s32 flag);
+s32 func_0000ABD8(SuJobMgr *mgr);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-s32 func_0000A9AC(struct SdMgr12714 *mgr, s32 job);
+s32 func_0000A9AC(struct SuJobMgr *mgr, s32 job);
 #elif FW_VERSION >= 201
 s32 func_0000A9AC(void);
 #endif
 void InputDevice_PspPad_Lock(void);
-void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000ADC4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
+void func_0000AC34(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg);
+void func_0000ADC4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b);
 void func_0000AED4(struct Unk_func_0000AED4_0 *arg0, s32 arg1);
 s32 func_0000AEF0(s32, s32);
 void func_0000AF30(M2C_UNK **arg0, s32 arg1, s32 arg2);
@@ -3249,9 +3224,9 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 void func_0000BDD0(void);
 #endif
 #if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
-void func_0000BE0C(SuJobCtx *m, s32 result, void *cb);
+void func_0000BE0C(SuResultMgr *mgr, s32 result, s32 cb);
 #else
-void func_0000BE0C(s32, s32, s32);
+void func_0000BE0C(SuResultMgr *mgr, s32 result, s32 cb);
 #endif
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
@@ -3388,9 +3363,7 @@ void func_00010000(void);
 void func_0001001C(void);
 void func_00010038(SuOptionMenu *arg0, paf::View * view, const char * page, const char * name);
 u8 func_00010070(SuOptionMenu *arg0);
-s32 func_00010078(SuArrM *arg0);
 s32 func_00010090(s32);
-s32 func_000100F4(SuArrM *arg0);
 s32 func_0001017C(SuStateObj *arg0);
 s32 func_00010184(SuStateObj *arg0);
 s32 func_0001018C(SuStateObj *arg0);
@@ -3446,7 +3419,7 @@ void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 void func_00011D68(M2C_UNK **arg0);
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_00011EB8(s32 arg0, u32 arg1);
-void func_00011EDC(s32 arg0, SuJobCtx *arg1);
+void func_00011EDC(s32 a, SuPageCtx *ctx);
 s32 func_00011F2C(SfFile *f, const char *key, void **val, s32 *len);
 void func_00011F5C(struct Unk_func_00011F5C_0 *arg0);
 M2C_UNK func_00011FAC(void *);
@@ -3466,7 +3439,7 @@ s32 func_0001233C(void);
 void func_00012344(s32 arg0, s32 arg1);
 s32 func_00012368(const char *name, s32 chunk);
 void func_00012434(SuStateObj *arg0, s32 arg1, s32 arg2);
-void func_0001244C(void *o, s32 x);
+void func_0001244C(SuJobMgr *mgr, s32 x);
 void func_0001249C(s32 arg0);
 s32 func_000124D0(SuUtilFlags *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3476,9 +3449,9 @@ s32 func_000124E0(s32, s32);
 #endif
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1);
 s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
-void func_000126C0(void *arg0, s32 arg1);
-struct SdMgr12714;
-void func_00012714(struct SdMgr12714 *mgr, void *job, s32 state);
+void func_000126C0(SuJobMgr *mgr, s32 job);
+struct SuJobMgr;
+void func_00012714(struct SuJobMgr *mgr, void *job, s32 state);
 s32 func_000127D8(SuRdr *arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
@@ -3604,9 +3577,7 @@ s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001486C(const char *s, char *out, s32 size);
 s32 func_0001492C(void *arg0);
-M2C_UNK func_00015320(Arr_00015310 *arg0);
 void func_00015374(s32 arg0, s8 arg1);
-M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
 void func_00015404(Arr_00015310 *a, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);

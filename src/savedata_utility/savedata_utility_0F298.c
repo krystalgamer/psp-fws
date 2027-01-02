@@ -12,7 +12,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk38 = arg1;
     arg0->unk3C = arg2;
     arg0->unk08 = 0;
-    func_00017068((VList *)((u8 *)arg0 + 0xC));
+    func_00017068((VList *)&arg0->list);
     arg0->unk54 = -1;
     arg0->unk44 = 0;
     arg0->unk4C = 0;
@@ -26,7 +26,7 @@ union M133U { M133N *p; unsigned char b[4]; };
 void SuJobCtx::ClearItems(s32 arg1) {
     M133It t[3];
     M133N *n;
-    M133N *end = (M133N *) unk0C;
+    M133N *end = (M133N *) list.head;
     t[0].p = end->next;
     t[1].p = end;
     if (t[0].p != end) {
@@ -34,7 +34,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
             void **it = ((M133U *)&t[0])->p->item;
             if (it != 0) {
                 ((void (*)(void **))(*(void ***)it)[1])(it);
-                end = (M133N *) unk0C;
+                end = (M133N *) list.head;
             }
             t[2].p = t[0].p;
             n = t[0].p->next;
@@ -47,7 +47,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
         unk40 = 0;
     }
     unk44 = 0;
-    func_00017068((VList *) &unk0C);
+    func_00017068((VList *) &list);
     unk3C = arg1;
     unk4C = 0;
 }

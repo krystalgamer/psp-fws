@@ -207,7 +207,7 @@ void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 *obj) {
     void *jobMgr = obj->unk18;
     s32 job = Job_Start(0, (M2C_UNK *) func_000030FC, obj, -1, -1, (M2C_UNK *) func_00003498);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 2);
+    func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 2);
     root->KillTimerCB(0x1F4);
 }
 #endif
@@ -304,7 +304,7 @@ extern "C" void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 
     s32 job = Job_Start(0, (M2C_UNK *) func_000032F0, obj, -1, -1, (M2C_UNK *) func_0000368C);
 #endif
     func_000126C0((void *) item, job);
-    func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 2);
+    func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 2);
     root->KillTimerCB(0x1F4);
 }
 #endif
@@ -435,10 +435,10 @@ extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     }
     ((SuPageCtx *) obj)->unk150_64 = err;
     if (obj->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 3);
+        func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 3);
         return;
     }
-    func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 3);
+    func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 3);
     if (a0 != 0) return;
     s32 mode = func_000008C0(obj);
     if (mode == 6 || mode == 7) {
@@ -471,11 +471,11 @@ extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
                     func_00014E34(obj, it->unk1C, it->idx10);
                     func_0000CC04(root, (SuCC04Obj *) obj);
                 }
-                func_0000BE0C((SuJobCtx *) obj->unk14, err, (void *) func_00003E04);
+                func_0000BE0C(obj->unk14, err, (s32) func_00003E04);
             } else {
-                SuJobCtx *m = (SuJobCtx *) obj->unk14;
+                SuResultMgr *m = obj->unk14;
                 obj->state58 = 7;
-                func_0000BE0C(m, err, (void *) func_00001D20);
+                func_0000BE0C(m, err, (s32) func_00001D20);
             }
             break;
         }
@@ -484,9 +484,9 @@ extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         case 4:
         case 5:
         default: {
-            SuJobCtx *m = (SuJobCtx *) obj->unk14;
+            SuResultMgr *m = obj->unk14;
             obj->state58 = 7;
-            func_0000BE0C(m, err, (void *) func_00001D20);
+            func_0000BE0C(m, err, (s32) func_00001D20);
             break;
         }
         }
@@ -683,7 +683,7 @@ extern "C" void func_00003950(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     func_0000E8C0((SuStateObj *) obj->unk2C, 0);
 #endif
     func_0000C824((SuStateObj *) obj->unk2C);
-    func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 3);
+    func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
     if (res < 0) {
@@ -893,7 +893,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
     if (root == 0) return;
 
-    func_00012714((struct SdMgr12714 *)obj->unk18, (void *) job, 3);
+    func_00012714((struct SuJobMgr *)obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
 

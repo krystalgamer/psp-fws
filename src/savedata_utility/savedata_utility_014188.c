@@ -1376,7 +1376,7 @@ void func_00015A90(s32 *o, s32 arg1) {
     o[6] = (s32) *(void **) (o[1] + 0x50);
 #endif
     o[7] = 0;
-    func_000100F4((SuArrM *)((s32) (o + 8)));
+    ((VStrArray *)(o + 8))->Clear();
 }
 
 void func_00015B24(SuStateObj *arg0) {
@@ -1392,7 +1392,7 @@ void func_00015B24(SuStateObj *arg0) {
 void func_00015B44(Class_000202C8 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_000100F4((SuArrM *)((s32) (&arg0->unk20)));
+    arg0->unk20.Clear();
 }
 
 s32 func_00015B7C(s32 arg0, s32 arg1) {

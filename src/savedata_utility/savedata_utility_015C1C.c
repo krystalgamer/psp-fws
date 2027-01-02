@@ -201,7 +201,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     w = owner->jobMgr;
     jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, this, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0(w, jobId);
-    func_00012714((struct SdMgr12714 *)owner->jobMgr, (void *) jobId, 2);
+    func_00012714(owner->jobMgr, (void *) jobId, 2);
     return 1;
 }
 #else
@@ -284,7 +284,7 @@ extern "C" void func_0000ECD0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_00012714((struct SdMgr12714 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_00012714(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -315,7 +315,7 @@ extern "C" void func_0000ECD0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     if (loader == 0) return;
-    func_00012714((struct SdMgr12714 *)loader->owner->jobMgr, (void *) a2, 3);
+    func_00012714(loader->owner->jobMgr, (void *) a2, 3);
     if (loader->owner->unk51 != 0) {
         loader->nextIndex = -1;
         goto bad;
@@ -370,7 +370,7 @@ s32 func_0000EDB8(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000EBF4, o, -1, -1, (M2C_UNK *) func_0000ECD0);
     func_000126C0((void *) r, o->jobId);
-    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, (void *) o->jobId, 3);
+    func_00012714(o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 
@@ -444,7 +444,7 @@ void func_0000F298(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     ((SuUtil38_M32 *)arg0)->unk38 = arg1;
     ((SuUtil38_M32 *)arg0)->unk3C = arg2;
     arg0->unk08 = 0;
-    func_00017068((VList *)((u8 *)arg0 + 0xC));
+    func_00017068((VList *)&arg0->list);
 }
 #endif
 
@@ -453,7 +453,7 @@ void func_00016678(struct Unk_func_00016678_0 *arg0, s32 arg1, s32 arg2) {
     arg0->unk18 = arg1;
     arg0->unk1C = arg2;
     arg0->unk8 = 0;
-    func_00017068((VList *)((u8 *)arg0 + 0xC));
+    func_00017068((VList *)&arg0->list);
 }
 #endif
 

@@ -1419,7 +1419,7 @@ void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
     arg0->unk09 = arg2;
     arg0->vptr = &D_00027188;
     arg0->unk08 = 0;
-    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    sce_paf_private_memset((s32) &arg0->unk0C, 0, 0x10);
     arg0->unk1C = 0;
 }
 
@@ -1428,7 +1428,7 @@ void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2) {
     arg0->unk09 = arg2;
     arg0->vptr = &D_00027188;
     arg0->unk08 = 0;
-    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    sce_paf_private_memset((s32) &arg0->unk0C, 0, 0x10);
     arg0->unk1C = 0;
 }
 
@@ -2360,7 +2360,7 @@ void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2) {
     arg0->unk9 = arg2;
     arg0->unk0 = &D_00024BB0;
     arg0->unk8 = 0;
-    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    sce_paf_private_memset((s32) arg0->unkC, 0, sizeof(arg0->unkC));
     arg0->unk1C = 0;
 }
 
@@ -2369,7 +2369,7 @@ void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2) {
     arg0->unk9 = arg2;
     arg0->unk0 = &D_00024BB0;
     arg0->unk8 = 0;
-    sce_paf_private_memset((s32) ((u8 *)arg0 + 0xC), 0, 0x10);
+    sce_paf_private_memset((s32) arg0->unkC, 0, sizeof(arg0->unkC));
     arg0->unk1C = 0;
 }
 

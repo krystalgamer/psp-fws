@@ -261,7 +261,7 @@ s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
         paf::View *view = o->GetView24();
         SdSaveEntry *item = (SdSaveEntry *)obj2->item;
         s32 kind = item->state;
-        void *p = obj2;
+        SdPreviewLoader *p = obj2;
         if (kind == 2) {
             func_0000D674(view, w, obj2->curIndex);
         } else {
@@ -271,12 +271,12 @@ s32 SuPageCtx::QueuePreview(SdPreviewLoader *obj2) {
                 func_0000D88C(view, w, obj2->curIndex);
             } else {
                 if (kind == 3) {
-                    void *r = this->pageMgr->unk58;
+                    SdPreviewLoader *r = (SdPreviewLoader *) this->pageMgr->unk58;
                     if (r != 0) {
                         p = r;
                     }
                 }
-                func_0000DAA4(view, w, obj2->curIndex, (u8 *) p + 0x24);
+                func_0000DAA4(view, w, obj2->curIndex, &p->unk24);
             }
         }
         ret = 1;
@@ -441,7 +441,7 @@ extern "C" s32 func_00004C88(paf::PhWidget *w, SuPageCtx *o) {
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
     SuWidget *c;
-    if (o->unk51 != 0 || func_0000ABD8((SuStateObj *)(o->jobMgr)) != 0) {
+    if (o->unk51 != 0 || func_0000ABD8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
@@ -963,7 +963,7 @@ extern "C" s32 func_00004528(paf::PhWidget *w, SuPageCtx *o) {
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
     SuWidget *c;
-    if (o->unk51 != 0 || func_0000ABD8((SuStateObj *)(o->jobMgr)) != 0) {
+    if (o->unk51 != 0 || func_0000ABD8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

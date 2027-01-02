@@ -902,7 +902,7 @@ s32 func_000009C8(s32 a, s32 b, s32 c) {
     s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     void *jobMgr = D_00022EE0->jobMgr;
     page->unk04 = focus;
-    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+    func_0000BDF0((SuJobMgr *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #endif
 
@@ -916,7 +916,7 @@ const char s_snd_cancel[] = "snd_cancel";
 extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     if ((ev->flags >> 8) & 0x80) return;
     if (D_00022EE0->unk102_60 != 0) return;
-    if (func_0000BC04((SuStateObj *) D_00022EE0->jobMgr) != 0) return;
+    if (func_0000BC04(D_00022EE0->jobMgr) != 0) return;
     D_00022EE0->unk102_60 = 1;
     func_000068E0((paf::PhHandler *) a);
     D_00022EE0->host->GetView28()->PlaySound(s_snd_cancel);
@@ -927,7 +927,7 @@ extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     void *jobMgr = D_00022EE0->jobMgr;
     page->unk04 = focus;
-    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+    func_0000BDF0((SuJobMgr *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #endif
 
@@ -951,7 +951,7 @@ extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     void *jobMgr = D_00022EE0->jobMgr;
     page->unk04 = focus;
-    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+    func_0000BDF0((SuJobMgr *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #endif
 
@@ -971,7 +971,7 @@ s32 func_000009C8(s32 a, s32 b, s32 c) {
     s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     void *jobMgr = D_00022EE0->jobMgr;
     page->unk04 = focus;
-    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+    func_0000BDF0((SuJobMgr *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #endif
 
@@ -1112,7 +1112,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
             job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
             func_0000E500(jm, job);
         }
-        func_0000E554((struct SdMgrE554 *)obj->jobMgr, (void *) job, 2);
+        func_0000E554(obj->jobMgr, (void *) job, 2);
         break;
     }
     }
@@ -1191,7 +1191,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
         void *jm = obj->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
         func_0000E500(jm, job);
-        func_0000E554((struct SdMgrE554 *)obj->jobMgr, (void *) job, 2);
+        func_0000E554(obj->jobMgr, (void *) job, 2);
         break;
     }
 #if FW_VERSION >= 103
@@ -1474,7 +1474,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
 #if FW_VERSION < 201
 /* the job manager keeps a state per job (2: running, 3: finished) */
 static inline void SetJobState(void *jobMgr, s32 job, s32 state) {
-    func_0000E554((struct SdMgrE554 *) jobMgr, (void *) job, state);
+    func_0000E554((struct SuJobMgr *) jobMgr, (void *) job, state);
 }
 #endif
 
@@ -1809,7 +1809,7 @@ extern "C" const char D_00021A1C[];
 
 extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     vsh::BusyIcon_Dec();
-    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
+    func_0000E554(ctx->jobMgr, (void *) job, 3);
     if (ctx->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) return;

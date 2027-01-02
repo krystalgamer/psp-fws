@@ -22,7 +22,7 @@ void func_00016D5C(paf::PhWidget *w, paf::PhTimer *, s32, Class_00024FA8 *o) {
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8((SuStateObj *) o->owner->jobMgr) != 0) {
+    if (func_0000ABD8(o->owner->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }
