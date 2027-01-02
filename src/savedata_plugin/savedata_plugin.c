@@ -531,12 +531,10 @@ s32 Sd064C::Method_64C() {
 
 #if FW_VERSION == 100
 s32 func_00000764(SpPageFlags *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk20;
+    s32 obj20 = arg0->unk20;
     arg0->unk51 = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj20 != 0) {
+        func_00005E68((SuJobCtx *)obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -548,14 +546,12 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020768);
 
 #if FW_VERSION == 103
 s32 func_00000764(SpPageFlags *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk20;
+    s32 obj20 = arg0->unk20;
     arg0->unk51 = 0;
     arg0->unk53 = 0;
     arg0->unk60 = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj20 != 0) {
+        func_00005E68((SuJobCtx *)obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -563,13 +559,11 @@ s32 func_00000764(SpPageFlags *arg0) {
 
 #if FW_VERSION == 102
 s32 func_00000764(SpPageFlags *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk20;
+    s32 obj20 = arg0->unk20;
     arg0->unk51 = 0;
     arg0->unk53 = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj20 != 0) {
+        func_00005E68((SuJobCtx *)obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -647,14 +641,14 @@ s32 Sd064C::Method_64C() {
 }
 
 s32 func_00000778(SpPageFlags *arg0) {
-    s32 temp_v0;
+    s32 obj20;
 
     func_00012C88(arg0, 0);
-    temp_v0 = arg0->unk20;
+    obj20 = arg0->unk20;
     arg0->unk53 = 0;
     arg0->unk60 = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj20 != 0) {
+        func_00005E68((SuJobCtx *)obj20, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -666,14 +660,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000660);
 
 #if FW_VERSION == 271
 s32 func_00000778(SpPageFlags *arg0) {
-    s32 temp_v0;
+    s32 obj10;
 
     func_00012C88(arg0, 0);
-    temp_v0 = arg0->unk10;
+    obj10 = arg0->unk10;
     arg0->unk4E = 0;
     arg0->unk60 = 0;
-    if (temp_v0 != 0) {
-        func_00006D54(temp_v0, 0);
+    if (obj10 != 0) {
+        func_00006D54(obj10, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -681,14 +675,14 @@ s32 func_00000778(SpPageFlags *arg0) {
 
 #if FW_VERSION == 260
 s32 func_00000778(SpPageFlags *arg0) {
-    s32 temp_v0;
+    s32 obj14;
 
     func_00012C88(arg0, 0);
-    temp_v0 = arg0->unk14;
+    obj14 = arg0->unk14;
     arg0->unk4E = 0;
     arg0->unk5C = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj14 != 0) {
+        func_00005E68((SuJobCtx *)obj14, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -696,14 +690,14 @@ s32 func_00000778(SpPageFlags *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_00000778(SpPageFlags *arg0) {
-    s32 temp_v0;
+    s32 obj14;
 
     func_00012C88(arg0, 0);
-    temp_v0 = arg0->unk14;
+    obj14 = arg0->unk14;
     arg0->unk4F = 0;
     arg0->unk5C = 0;
-    if (temp_v0 != 0) {
-        func_00005E68((SuJobCtx *)temp_v0, 0);
+    if (obj14 != 0) {
+        func_00005E68((SuJobCtx *)obj14, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -726,14 +720,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00021950D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000758);
 
 s32 func_000008C8(struct Unk_func_000008C8_0 *arg0) {
-    s32 temp_v0;
+    s32 obj10;
 
     func_00013C90(arg0, 0);
-    temp_v0 = arg0->unk10;
+    obj10 = arg0->unk10;
     arg0->unk4E = 0;
     arg0->unk60 = 0;
-    if (temp_v0 != 0) {
-        func_00006DCC(temp_v0, 0);
+    if (obj10 != 0) {
+        func_00006DCC(obj10, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -863,15 +857,15 @@ s32 func_00000A58(struct Unk_func_00000A58_0 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000A60);
 #else
 void func_00000A60(s32 arg0) {
-    s32 temp_s0;
-    void **temp_a0;
+    s32 obj24;
+    void **host;
 
     func_00009EC0((s32)D_00022EE0->table);
     func_0000D9C8((SuStateObj *)(D_00022EE0->unk14), (paf::PhWidget *) arg0, (s32) &func_00001F34, (s32) D_00022EE0);
     func_000139B8((SuStateObj *)(D_00022EE0), arg0, D_00022EE0);
-    temp_s0 = (s32)D_00022EE0->unk24;
-    temp_a0 = (void **)D_00022EE0->host;
-    func_00009A10(temp_s0, arg0, ((s32 (*)(void **))((SuVt *)(*temp_a0))->fn30)(temp_a0));
+    obj24 = (s32)D_00022EE0->unk24;
+    host = (void **)D_00022EE0->host;
+    func_00009A10(obj24, arg0, ((s32 (*)(void **))((SuVt *)(*host))->fn30)(host));
 }
 #endif
 
@@ -1616,19 +1610,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001340);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00001340(SuPageCtx *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = -1;
+    s32 ret = -1;
     if (arg0 != NULL) {
-        var_v1 = 0x8010300B;
+        ret = 0x8010300B;
         if (((SpPage5C_271 *)arg0)->unk5C == 0) {
-            var_v1 = -1;
+            ret = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000B5E4(((s32 (*)(void *))arg0->vptr->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
+                ret = func_0000B5E4(((s32 (*)(void *))arg0->vptr->fn10)(arg0), 0, 0x800, (s32) &func_000010A0, arg1);
             }
         }
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -1877,19 +1869,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000011D4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001288);
 
 s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = -1;
+    s32 ret = -1;
     if (arg0 != NULL) {
-        var_v1 = 0x8010300B;
+        ret = 0x8010300B;
         if (arg0->unk60 == 0) {
-            var_v1 = -1;
+            ret = -1;
             if (Job_isCanceled(arg1) == 0) {
-                var_v1 = func_0000D3D4(arg0->unk0->unk10(arg0), 0, 0x800, (s32) &func_000011A8, arg1);
+                ret = func_0000D3D4(arg0->unk0->unk10(arg0), 0, 0x800, (s32) &func_000011A8, arg1);
             }
         }
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -2120,18 +2110,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E90);
 
 #if FW_VERSION == 100
 void func_00001E90(s32 arg0, SuStateObj *arg1) {
-    SuPageCtx *temp_s0;
-    void *temp_a0;
+    SuPageCtx *ctx;
+    void *pageMgr;
 
     if (arg1->unk0C != -1) {
-        temp_s0 = D_00022EE0;
-        if (sce_paf_private_strcmp(func_0001351C(temp_s0->host), (const char *) &D_0002197C) == 0) {
-            if (temp_s0->table->ready == 1) {
-                func_000040D0(temp_s0->pageMgr->unk58);
-                func_0000FD8C(temp_s0->unk2C, arg0, arg1->unk0C);
-                temp_a0 = temp_s0->pageMgr;
-                ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(temp_a0))->vptr))->fn0C)(temp_a0, arg0);
-                func_00005FCC((s32) temp_s0->pageMgr, arg0);
+        ctx = D_00022EE0;
+        if (sce_paf_private_strcmp(func_0001351C(ctx->host), (const char *) &D_0002197C) == 0) {
+            if (ctx->table->ready == 1) {
+                func_000040D0(ctx->pageMgr->unk58);
+                func_0000FD8C(ctx->unk2C, arg0, arg1->unk0C);
+                pageMgr = ctx->pageMgr;
+                ((M2C_UNK (*)(void *, s32))((SuVt *)(((SuPageCtx *)(pageMgr))->vptr))->fn0C)(pageMgr, arg0);
+                func_00005FCC((s32) ctx->pageMgr, arg0);
             }
         }
     }
@@ -2258,9 +2248,7 @@ Str_000020C4::~Str_000020C4() {
 }
 
 VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
@@ -2499,10 +2487,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000396C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A08);
 
 void func_00003AA0(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = ((SuOptionMenu *)D_00022EE0->unk58)->unk30;
-    switch (temp_v1) {                              /* irregular */
+    s32 obj30 = ((SuOptionMenu *)D_00022EE0->unk58)->unk30;
+    switch (obj30) {                              /* irregular */
     case 1:
         func_00009528(arg0, arg1, (s32) D_00022EE0);
         break;
@@ -2569,10 +2555,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003A80);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 void func_00002F7C(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
-    switch (temp_v1) {                              /* irregular */
+    s32 obj30 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
+    switch (obj30) {                              /* irregular */
     case 1:
         func_00009528(arg0, arg1, (s32) D_00022EE0);
         break;
@@ -2587,10 +2571,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00003AC8);
 
 #if FW_VERSION >= 282
 void func_00003B18(s32 arg0, s32 arg1) {
-    s32 temp_v1;
-
-    temp_v1 = ((SuOptionMenu *)D_00022EE0->unk58)->unk30;
-    switch (temp_v1) {                              /* irregular */
+    s32 obj30 = ((SuOptionMenu *)D_00022EE0->unk58)->unk30;
+    switch (obj30) {                              /* irregular */
     case 1:
         func_00009D4C(arg0, arg1, (s32) D_00022EE0);
         break;
@@ -2673,11 +2655,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000040D0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00003234(SuInfoPanel *panel, s32 arg1) {
-    s32 temp_s1;
-
-    temp_s1 = ((s32) operator new((unsigned int) (0x50)));
-    vsh_DE027583(temp_s1, arg1, 0, 0, ((s32) ((paf::PhWidget *) (arg1))->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
-    panel->gui = (void *) temp_s1;
+    s32 obj = ((s32) operator new((unsigned int) (0x50)));
+    vsh_DE027583(obj, arg1, 0, 0, ((s32) ((paf::PhWidget *) (arg1))->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
+    panel->gui = (void *) obj;
 }
 #endif
 
@@ -2708,11 +2688,9 @@ void func_00004598(SuStateObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION >= 282
 void func_000041D4(struct Unk_func_000041D4_0 * arg0, paf::PhWidget *arg1) {
-    s32 temp_s1;
-
-    temp_s1 = ((s32) operator new((unsigned int) (0x50)));
-    vsh_DE027583(temp_s1, arg1, 0, 0, ((s32) arg1->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
-    arg0->unk1C = temp_s1;
+    s32 obj = ((s32) operator new((unsigned int) (0x50)));
+    vsh_DE027583(obj, arg1, 0, 0, ((s32) arg1->paf::PhWidget::FindChild((char const*) ("savedata_list"), 0)));
+    arg0->unk1C = obj;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021D50);
@@ -3030,17 +3008,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D0Ev);
 
 void func_00006CD8(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 obj;
+    s32 obj2;
 
     func_000102C4((SuJobCtx *) arg0, arg1, arg2);
-    temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
-    func_00003D14(temp_v0, arg1);
-    arg0->unk24 = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000F44C(temp_v0_2, arg1);
-        arg0->unk20 = temp_v0_2;
+    obj = ((s32) operator new((unsigned int) (0x3C)));
+    func_00003D14(obj, arg1);
+    arg0->unk24 = obj;
+    if (obj != 0) {
+        obj2 = ((s32) operator new((unsigned int) (0x20)));
+        func_0000F44C(obj2, arg1);
+        arg0->unk20 = obj2;
     }
 }
 
@@ -3206,17 +3184,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00020CB8D0Ev);
 
 void func_00006D50(struct Unk_func_00006D50_0 *arg0, M2C_UNK arg1) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 obj;
+    s32 obj2;
 
     func_000126B0();
-    temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
-    func_00003D14(temp_v0, arg1);
-    arg0->unk24 = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000F44C(temp_v0_2, arg1);
-        arg0->unk20 = temp_v0_2;
+    obj = ((s32) operator new((unsigned int) (0x3C)));
+    func_00003D14(obj, arg1);
+    arg0->unk24 = obj;
+    if (obj != 0) {
+        obj2 = ((s32) operator new((unsigned int) (0x20)));
+        func_0000F44C(obj2, arg1);
+        arg0->unk20 = obj2;
     }
 }
 
@@ -3265,16 +3243,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E48);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000057D4);
 
 void func_00005AA8(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
+    s32 last;
+    s32 count = arg0->unk08;
+    last = arg0->unk04 - 1;
+    arg0->unk04 = last;
+    if (last >= (count - 0x14)) {
 
     } else {
-        func_00005AEC((struct M67A *) arg0, temp_v1 - 0xA);
+        func_00005AEC((struct M67A *) arg0, count - 0xA);
     }
 }
 
@@ -3289,17 +3265,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005CEC);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00005D68);
 
 void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 obj;
+    s32 obj2;
 
     func_000102C4((SuJobCtx *) arg0, arg1, arg2);
-    temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
-    func_00003D14(temp_v0, arg1);
-    arg0->unk44 = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000F44C(temp_v0_2, arg1);
-        arg0->unk40 = temp_v0_2;
+    obj = ((s32) operator new((unsigned int) (0x3C)));
+    func_00003D14(obj, arg1);
+    arg0->unk44 = obj;
+    if (obj != 0) {
+        obj2 = ((s32) operator new((unsigned int) (0x20)));
+        func_0000F44C(obj2, arg1);
+        arg0->unk40 = obj2;
     }
 }
 
@@ -3403,13 +3379,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00007114);
 
 #if FW_VERSION >= 350
 void func_00007114(SuPageCtx *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = ((M2C_UNK) ((paf::View *) (((SuStateObj *)arg0->jobMgr)->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022088)));
-    if (temp_v0 == 0) {
-
-    } else {
-        func_0000703C((s32) arg0, temp_v0);
+    s32 page = ((M2C_UNK) ((paf::View *) (((SuStateObj *)arg0->jobMgr)->unk04))->paf::View::PageRoot((char const*) ((char*) &D_00022088)));
+    if (page != 0) {
+        func_0000703C((s32) arg0, page);
     }
 }
 #endif
@@ -3816,12 +3788,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000099B0);
 
 #if FW_VERSION >= 350
 void func_000099B0(SuPageCtx *arg0) {
-    s32 temp_v0;
+    s32 page;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), page = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (page == 0))) {
 
     } else {
-        func_00008DC4(temp_v0, (s32) arg0);
+        func_00008DC4(page, (s32) arg0);
     }
 }
 #endif
@@ -3832,12 +3804,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009A08);
 
 #if FW_VERSION >= 350
 void func_00009A08(SuPageCtx *arg0) {
-    s32 temp_v0;
+    s32 page;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), page = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (page == 0))) {
 
     } else {
-        func_00008E98(temp_v0, (s32) arg0);
+        func_00008E98(page, (s32) arg0);
     }
 }
 #endif
@@ -3848,12 +3820,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009A60);
 
 #if FW_VERSION >= 350
 void func_00009A60(SuPageCtx *arg0) {
-    s32 temp_v0;
+    s32 page;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), page = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (page == 0))) {
 
     } else {
-        func_00008DC4(temp_v0, (s32) arg0);
+        func_00008DC4(page, (s32) arg0);
     }
 }
 #endif
@@ -3864,12 +3836,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009AB8);
 
 #if FW_VERSION >= 350
 void func_00009AB8(SuPageCtx *arg0) {
-    s32 temp_v0;
+    s32 page;
 
-    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), temp_v0 = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (temp_v0 == 0))) {
+    if ((arg0 == NULL) || (func_00010260((s32)arg0->host), page = ((M2C_UNK) arg0->unk04->PageRoot((char const*) ((char*) &D_00022378))), (page == 0))) {
 
     } else {
-        func_00008E98(temp_v0, (s32) arg0);
+        func_00008E98(page, (s32) arg0);
     }
 }
 #endif
@@ -4077,27 +4049,23 @@ s32 func_0000AC3C(struct Unk_func_0000AC3C_0 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AC68);
 
 s32 func_0000ACE0(struct Unk_func_0000ACE0_0 *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = arg0->unkA3C;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000B34C(temp_v0), 0);
+    s32 bufA3C;
+    s32 ret = 0x80103002;
+    bufA3C = arg0->unkA3C;
+    if (bufA3C != 0) {
+        ret = __builtin_allegrex_min(func_0000B34C(bufA3C), 0);
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = arg0->unkA3C;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000B75C(temp_v0, arg1), 0);
+    s32 bufA3C;
+    s32 ret = 0x80103002;
+    bufA3C = arg0->unkA3C;
+    if (bufA3C != 0) {
+        ret = __builtin_allegrex_min(func_0000B75C(bufA3C, arg1), 0);
     }
-    return var_v1;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AD60);
@@ -4111,15 +4079,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AE1C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AEB4);
 
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = arg0->unkA3C;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000C3A8(temp_v0), 0);
+    s32 bufA3C;
+    s32 ret = 0x80103002;
+    bufA3C = arg0->unkA3C;
+    if (bufA3C != 0) {
+        ret = __builtin_allegrex_min(func_0000C3A8(bufA3C), 0);
     }
-    return var_v1;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000AF40);
@@ -4145,27 +4111,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00009680);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_00009680(SdSaveParam *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = ((SpSaveA40 *)arg0)->unkA40;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000BB94(temp_v0), 0);
+    s32 bufA40;
+    s32 ret = 0x80103002;
+    bufA40 = ((SpSaveA40 *)arg0)->unkA40;
+    if (bufA40 != 0) {
+        ret = __builtin_allegrex_min(func_0000BB94(bufA40), 0);
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0000B58C(SpSaveA40 *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = arg0->unkA40;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000BF70(temp_v0, arg1), 0);
+    s32 bufA40;
+    s32 ret = 0x80103002;
+    bufA40 = arg0->unkA40;
+    if (bufA40 != 0) {
+        ret = __builtin_allegrex_min(func_0000BF70(bufA40, arg1), 0);
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -4251,14 +4213,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000CA98);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000CC10);
 
 s32 func_0000CD88(struct Unk_func_0000CD88_0 *arg0, u32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
+    s32 valueC;
+    s32 ret;
 
-    temp_v1 = arg0->unkC;
-    var_a2 = 0;
-    if ((temp_v1 != 0) && ((u32) arg0->unk4 >= arg1)) {
-        var_a2 = temp_v1 + (arg1 * 0x68);
+    valueC = arg0->unkC;
+    ret = 0;
+    if ((valueC != 0) && ((u32) arg0->unk4 >= arg1)) {
+        ret = valueC + (arg1 * 0x68);
     }
-    return var_a2;
+    return ret;
 }
 #endif

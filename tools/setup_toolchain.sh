@@ -93,6 +93,18 @@ for v in 1.8.3 1.8.4; do
         chmod +x "$T/bin/$c-$v"
     done
 done
+# psp-gcc 1.5.1 without integer conditional moves (C only): psp-compiler-ground cdb8847c9's gcc1.5.1_src,
+# the state before ca2113f4f turned movz/movn on for -mext.  For 1.50 objects that have -mext's ext/ins but
+# branches where the normal 1.5.1 emits movz/movn; a unit selects it with /* compiler[150]: 1.5.1-nocmov */
+NCM=$(realpath -m "$T/cg-nocmov")
+if [ ! -x "$PCG/tmp/toolchains/bin/cc1-1.5.1-nocmov" ]; then
+    rm -rf "$NCM" && mkdir -p "$NCM"
+    git -C "$PCG" archive cdb8847c9e890dc4736972ace5cf47df52cd15fd gcc1.5.1_src | tar x -C "$NCM"
+    "$PCG/tools/build_gcc.sh" 1.5.1-nocmov "$NCM/gcc1.5.1_src" >/dev/null
+    rm -rf "$NCM" "$PCG/tmp/gccbuild/1.5.1-nocmov"
+fi
+printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/cc1-1.5.1-nocmov" -mno-ulsw "$@"\n' "$PCG" > "$T/bin/cc1-1.5.1-nocmov"
+chmod +x "$T/bin/cc1-1.5.1-nocmov"
 printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/cc1-1.9.2" "$@"\n' "$PCG" > "$T/bin/cc1-1.9.2"
 printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/cc1plus-1.9.2" "$@"\n' "$PCG" > "$T/bin/cc1plus-1.9.2"
 chmod +x "$T/bin/cc1-1.9.2" "$T/bin/cc1plus-1.9.2"

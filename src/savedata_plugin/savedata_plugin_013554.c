@@ -741,9 +741,7 @@ s32 func_00013E50(SuRdr *p) {
 }
 
 s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
-    s32 var_v0;
-
-    var_v0 = 0x80084002;
+    s32 ret = 0x80084002;
     if (arg0 != NULL) {
         if (arg2 != NULL) {
             *arg2 = arg0->unk138;
@@ -751,9 +749,9 @@ s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
         if (arg1 != NULL) {
             *arg1 = arg0->unk134;
         }
-        var_v0 = 0;
+        ret = 0;
     }
-    return var_v0;
+    return ret;
 }
 
 s32 func_00013EBC(SuRdr *o, char *buf, s32 size) {
@@ -826,9 +824,7 @@ s32 func_00014040(SuRdr *p, const char *dir) {
     SceIoDirent de;
     s32 fd;
     s32 r;
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
@@ -888,14 +884,14 @@ extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 
 extern "C" s32 func_00015460(const char *a, const char *b) {
     char path[0x100];
-    u8 st[0x60];
+    SceIoStat st;
 
     if (unlikely(a == 0 || b == 0)) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
-    *(s32 *) st = 0x1FF;
-    sceIoChstat(path, st, 1);
+    st.st_mode = 0x1FF;
+    sceIoChstat(path, &st, 1);
     return sceIoRemove(path);
 }
 #endif
@@ -905,14 +901,14 @@ extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 
 extern "C" s32 func_00014D5C_v103(const char *a, const char *b) {
     char path[0x100];
-    u8 st[0x60];
+    SceIoStat st;
 
     if (unlikely(a == 0 || b == 0)) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
-    *(s32 *) st = 0x1FF;
-    sceIoChstat(path, st, 1);
+    st.st_mode = 0x1FF;
+    sceIoChstat(path, &st, 1);
     return sceIoRemove(path);
 }
 #endif
@@ -1348,13 +1344,13 @@ extern "C" s32 func_000154C8(const char *name) {
 
 #if FW_VERSION < 201
 s32 func_0001466C(void) {
-    s32 temp_v0;
+    s32 ret;
     s32 var_v1;
 
-    temp_v0 = sceIoOpen(&D_00022908, 3, 0);
+    ret = sceIoOpen(&D_00022908, 3, 0);
     var_v1 = 0;
-    if (temp_v0 >= 0) {
-        sceIoClose(temp_v0);
+    if (ret >= 0) {
+        sceIoClose(ret);
         var_v1 = 1;
     }
     return var_v1;
@@ -1376,9 +1372,7 @@ s32 func_00015574(void) {
 
 s32 func_000155F4(void) {
     s32 out;
-    s32 ret;
-
-    ret = sceIoDevctl((const char *) &D_00022908, 0x2125802, 0, 0, &out, 4);
+    s32 ret = sceIoDevctl((const char *) &D_00022908, 0x2125802, 0, 0, &out, 4);
     if (ret != 0) {
         return ret;
     }
@@ -1585,7 +1579,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022908);
 s32 func_00014900(u8 *out, s32 max, s32 skip) {
     SceIoDirent de;
     char path[0x10];
-    u8 st[0x60];
+    SceIoStat st;
     s32 fd;
     s32 r;
     s32 n;
@@ -1620,10 +1614,10 @@ s32 func_00014900(u8 *out, s32 max, s32 skip) {
         }
         sce_paf_private_memcpy(p, de.d_name, 0x20);
         sce_paf_private_sprintf(path, "%s/%s/%s", D_000228C8, de.d_name, D_00022914);
-        if (sceIoGetstat(path, st) != 0) {
+        if (sceIoGetstat(path, &st) != 0) {
             sce_paf_private_memset(p + 0x20, 0, 0x10);
         } else {
-            sce_paf_private_memcpy(p + 0x20, st + 0x30, 0x10);
+            sce_paf_private_memcpy(p + 0x20, &st.st_mtime, 0x10);
         }
         n++;
         count++;

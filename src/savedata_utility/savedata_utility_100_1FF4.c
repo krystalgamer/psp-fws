@@ -177,14 +177,14 @@ s32 func_000021DC(SuPageCtx *arg0)
 #if FW_VERSION < 250
 {
     s32 temp_a1;
-    s32 var_v0;
+    s32 ret;
     s32 var_v1;
 
     func_0000F38C(arg0->pageMgr, 1);
     temp_a1 = (s32) arg0->unk54;
-    var_v0 = func_00009288((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((var_v0 < 0) || (var_v0 = func_0000C0F8((struct SuC0F8Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (var_v0 < 0))) {
-        var_v1 = var_v0;
+    ret = func_00009288((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
+    if ((ret < 0) || (ret = func_0000C0F8((struct SuC0F8Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (ret < 0))) {
+        var_v1 = ret;
     }
     return var_v1;
 }
@@ -779,13 +779,11 @@ extern const float D_0001F4AC = 200.0f;
 
 #if FW_VERSION < 250
 s32 func_00002C84(SuPageCtx *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 0;
+    s32 ret = 0;
     if (Job_isCanceled(arg1) == 0) {
-        var_v1 = arg0->table->Load(0, 0x800);
+        ret = arg0->table->Load(0, 0x800);
     }
-    return var_v1;
+    return ret;
 }
 #endif
 

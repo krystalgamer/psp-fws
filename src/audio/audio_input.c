@@ -708,14 +708,14 @@ loop:
 #endif
 
 #if FW_VERSION < 201
-s32 audioInputDmaCb(s32 arg0, s32 arg1) {
+s32 audioInputDmaCb(AudioDmaOp *op, s32 arg1) {
     s32 shift;
 
     if (arg1 != 0) {
         dmaUpdate(2);
         return -1;
     }
-    shift = (*(u32 *)(arg0 + 40) + 0x80000000 - (u32)&g_audio.dmaLink[9] < 32) ? 8 : 0;
+    shift = (op->lli + 0x80000000 - (u32)&g_audio.dmaLink[9] < 32) ? 8 : 0;
     *(s32 *)__builtin_allegrex_ins(0xA0000000, (u32)((u32 *)&g_audio.dmaLink[8].next + shift), 0, 29) = 0;
     sceKernelSetEventFlag(g_audio.evFlagId[2], 1);
     return 0;

@@ -9,9 +9,7 @@
 INCLUDE_ASM("nonmatchings/savedata_utility_0068E4", _ZN5VWStr6AssignEPKt);
 #else
 VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }

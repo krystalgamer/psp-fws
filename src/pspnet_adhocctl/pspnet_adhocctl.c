@@ -1114,7 +1114,7 @@ int func_00000FC0(struct adhocctl_ctx *p)
     if (ret < 0) {
         goto fail;
     }
-    ret = find_scan_entry_fc0(p, (const u8 *)p + 0x6CC);
+    ret = find_scan_entry_fc0(p, p->join_info.bssid.data);
     if (ret < 0) {
         goto fail;
     }
@@ -1123,7 +1123,7 @@ int func_00000FC0(struct adhocctl_ctx *p)
     if (ret < 0) {
         goto fail;
     }
-    if (sys_ch != 0 && sys_ch != *(int *)((u8 *)p + 0x6C0)) {
+    if (sys_ch != 0 && sys_ch != p->join_info.channel) {
         ret = 0x80410B11;
         goto fail;
     }
@@ -2844,7 +2844,7 @@ void func_00001558(struct adhocctl_ctx *p);
 int func_00000B74(struct adhocctl_ctx *p);
 int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req);
 int func_00003304(struct adhocctl_ctx *p, struct gm_request *req);
-void func_000047F4(struct adhocctl_ctx *p, u8 *info);
+void func_000047F4(struct adhocctl_ctx *p, struct gm_request *info);
 int func_00000EF4(struct adhocctl_ctx *p);
 int func_000011F8(struct adhocctl_ctx *p);
 int func_00003978(struct adhocctl_ctx *p);
@@ -2865,7 +2865,7 @@ int func_000026FC(SceSize args, void *argp)
             if (p->state == 1) {
                 func_00001558(p);
             } else if (p->state == 3) {
-                func_000047F4(p, (u8 *)req);
+                func_000047F4(p, req);
             }
             break;
         }
@@ -2880,7 +2880,7 @@ int func_000026FC(SceSize args, void *argp)
             } else if (p->state == 3) {
                 ret = func_00002984((s32)p);
                 if (ret < 0) {
-                    func_000047F4(p, (u8 *)req);
+                    func_000047F4(p, req);
                     goto notify_err;
                 }
             }
@@ -2924,7 +2924,7 @@ int func_000026FC(SceSize args, void *argp)
         }
         if (bits & 0x40) {
             sceKernelClearEventFlag(p->evf, ~0x40);
-            func_000047F4(p, (u8 *)req);
+            func_000047F4(p, req);
             notify_v150(2, 0);
         }
         if (bits & 0x80) {
@@ -4370,7 +4370,7 @@ void func_00004730(struct adhocctl_ctx *p, struct gm_request *req)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000047F4(struct adhocctl_ctx *p, u8 *info)
+void func_000047F4(struct adhocctl_ctx *p, struct gm_request *info)
 {
 	int unk;
 
@@ -4381,7 +4381,7 @@ void func_000047F4(struct adhocctl_ctx *p, u8 *info)
 	sceNetConfigSetIfEventFlag(D_00006284, 0, 0);
 	unk = 0;
 	sceNetConfig80211LeaveRequest(D_00006284, &unk);
-	if (*(u32 *)(info + 0xB8) & 2) {
+	if (info->flags & 2) {
 		sceWlanDrv_lib_5BAA1FE5(0);
 		if (D_000063D4 >= 0)
 			func_000042E4(D_000063D4);

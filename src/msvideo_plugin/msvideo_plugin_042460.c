@@ -532,25 +532,13 @@ extern "C" s32 func_000350F8(struct Obj350F8 *obj, u32 tag, u32 idx) {
     }
     return 0x5001;
 }
-#endif
 
-#if FW_VERSION < 152
 s32 func_00035204(MsvAtom21C *arg0, s32 *arg1) {
     if (arg0 == NULL) return 0x2002;
     *arg1 = arg0->unk284;
     return arg0->unk284 != 0 ? 0 : 0x2002;
 }
-#endif
 
-#if FW_VERSION == 152
-s32 func_00038674(MsvAtom21C *arg0, s32 *arg1) {
-    if (arg0 == NULL) return 0x2002;
-    *arg1 = arg0->unk284;
-    return arg0->unk284 != 0 ? 0 : 0x2002;
-}
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_0003522C(u32 *a0, s32 a1, s32 *a2) {
     if (a0 == 0 || a0[0] == 0) return 4;
     u32 n = a0[3];
@@ -1183,9 +1171,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00043D74);
 #if FW_VERSION < 201
 extern "C" s32 func_000440BC(u32 *, u32 *, u32, u32);
 extern "C" s32 func_000440F8(u32 *, u32 *, u32, u32);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00043E10(s32 hi, s32 lo, s32 div_, u32 *qHi, u32 *qLo, u32 *rem) {
     u32 div = (u32)div_;
     u32 divBit = 0;

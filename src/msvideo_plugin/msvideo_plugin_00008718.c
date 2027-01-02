@@ -868,8 +868,9 @@ void func_0000CF30(void *, paf::PhEvent *);
 void func_0000C844(void *, paf::PhEvent *);
 #endif
 }
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void SelfAD88::Method_AD88() {
     this->tex[0] = this->view->GetTexture("tex_unknown");
     this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
@@ -907,7 +908,9 @@ void SelfAD88::Method_AD88() {
     }
     Method_A8AC();
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 void SelfAD88::Method_AD88() {
     this->tex[0] = this->view->GetTexture("tex_unknown");
     this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
@@ -951,10 +954,7 @@ void SelfAD88::Method_AD88() {
     this->f59 = 0;
     this->f34 = 0;
 }
-#endif
-#endif
 
-#if FW_VERSION == 103
 void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
@@ -993,7 +993,7 @@ struct List1D9C0 {
     u8 pad4[0x1C];
 };
 extern "C" s32 D_0004D450;
-extern "C" s32 D_0004D454;
+extern "C" s32 D_0004C544;
 
 /* starts over with an empty title list */
 void SelfAD88::Method_A8AC() {
@@ -1001,7 +1001,7 @@ void SelfAD88::Method_A8AC() {
         delete (List1D9C0 *) f24;
         f24 = 0;
     }
-    func_00015A80();
+    func_0001390C();
     List1D9C0 *list = new List1D9C0((s32) view);
     f1A8 = -1;
     f24 = (s32) list;
@@ -1011,7 +1011,7 @@ void SelfAD88::Method_A8AC() {
     f5B = 0;
     f59 = 0;
     f1B2 = false;
-    D_0004D454 = 0;
+    D_0004C544 = 0;
     D_0004D450 = 0;
 }
 
@@ -1103,7 +1103,7 @@ extern "C" void func_0000ACDC(Unk_D_000663E8 *, u8);
 extern "C" void func_0000D658(Unk_D_000663E8 *);
 extern "C" s32 func_0000CB8C(void *arg0);
 extern "C" void func_0000CBB0(s32 cancelled);
-struct Page0AB30 : public PageItemEFE4 {
+struct MsvTitlePage : public PageItemEFE4 {
     s32 unk20;
     VideoStateObj *titles;
     u8 pad28[0x33];
@@ -1115,7 +1115,7 @@ struct Page0AB30 : public PageItemEFE4 {
     bool IsOpen() const { return unk10; }
 };
 /* opens the title list; reads the titles in the background the first time */
-extern "C" void func_0000AB30(Page0AB30 *o) {
+extern "C" void func_00009C08(MsvTitlePage *o) {
     o->f5B = false;
     if (o->IsOpen()) {
         if (!o->stale) {
@@ -1125,7 +1125,7 @@ extern "C" void func_0000AB30(Page0AB30 *o) {
     } else {
         o->Show();
     }
-    D_0004D454 = 0;
+    D_0004C544 = 0;
     if (o->titles != 0) {
         func_00018A14(o->titles, (s32) o);
         o->Hide();
@@ -1147,7 +1147,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062330);
 
 #if FW_VERSION == 103
 extern "C" void func_0000BD10(struct ObjBD10 *, f32);
-struct Page0A7E0 : public PageItemEFE4 {
+struct MsvTitlePage : public PageItemEFE4 {
     s32 unk20;
     s32 f24;
     paf::PhXmList *list28;
@@ -1160,7 +1160,7 @@ struct Page0A7E0 : public PageItemEFE4 {
     u8 f1AD;
     bool IsOpen() const { return unk10; }
 };
-extern "C" void func_0000A7E0(Page0A7E0 *o) {
+extern "C" void func_00009C08(MsvTitlePage *o) {
     if (!o->IsOpen()) {
         o->Show();
         if (o->f24 != 0) {
@@ -1458,9 +1458,7 @@ extern "C" void func_0000BFB4(void *arg0, Ev0BFB4 *ev) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
@@ -1470,101 +1468,31 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0004A474);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0004A474);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00046D64);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00046D64);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
 #endif
 
 #if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00046D64);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
+
 struct Ev_C06C {
     s32 w0, w4;
     u32 w8;
@@ -1608,7 +1536,7 @@ extern char D_00062494[];
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0000CE04(void *);
+extern "C" void func_0000D658(void *);
 extern "C" void func_0000C9F8(void *, void (*)(void), s32);
 extern "C" void func_0000AF60(void);
 #endif
@@ -1632,7 +1560,7 @@ extern "C" void func_0000C14C(void *arg0, s32 arg1, s32 *arg2) {
 #if FW_VERSION == 100
     func_00002188(((MsvFlag34 *)arg0)->unk34 ? 3 : 2);
 #elif FW_VERSION == 103
-    func_0000CE04(arg0);
+    func_0000D658(arg0);
     func_0000C9F8(arg0, func_0000AF60, 0);
 #else
     func_0000D658(arg0);
@@ -1873,7 +1801,7 @@ extern "C" void func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" VStr6080 func_00019250(void *, s32);
-extern "C" s32 D_0004D454;
+extern "C" s32 D_0004C544;
 extern "C" char D_0004A474[];
 extern "C" s32 func_000091A0(void);
 extern "C" bool func_00018EF0(void *, s32, void *);
@@ -1915,7 +1843,7 @@ extern "C" void func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3
                                 sce_paf_private_strcpy(job->path, path.s.buf);
                             }
                             job->id = Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
-                            D_0004D454++;
+                            D_0004C544++;
                         }
                         ListA2E4 *l = (ListA2E4 *) obj->f24;
                         const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
@@ -2059,7 +1987,6 @@ extern "C" void func_0000B5E8(void) {
     }
 }
 
-extern "C" void func_000151CC(void);
 
 extern "C" void func_0000B634(s32 arg0) {
     D_000663E8->unk1A8 = 2;
@@ -2068,7 +1995,7 @@ extern "C" void func_0000B634(s32 arg0) {
             ((Class_00061910_2 *)D_000663E8->unk20)->Cleanup(1);
         }
     }
-    func_000151CC();
+    func_0001390C();
     func_00001980(0);
 }
 #endif
@@ -2106,7 +2033,7 @@ void func_0000BBA0(void) {
             func_00002DE0(temp_v0);
         }
     }
-    func_00015A80();
+    func_0001390C();
     func_00001980(0);
 }
 #endif
@@ -2120,7 +2047,7 @@ void func_0000D130(void *, void (*)(void), s32);
 void func_0000D658(Unk_D_000663E8 *);
 #else
 void func_0000C9F8(void *, void (*)(void), s32);
-void func_0000CE04(void *);
+void func_0000D658(void *);
 #endif
 void func_0000BD88(s32);
 void func_0000E98C(void);
@@ -2138,7 +2065,7 @@ extern "C" s32 func_0000C9E8(Unk_D_000663E8 *o, s32 mode) {
         return 0;
     }
     if (func_0000D0D0() == 0) {
-        func_00015A80();
+        func_0001390C();
         func_0000E98C();
         func_00002188(2);
         return 0;
@@ -2169,11 +2096,7 @@ extern "C" s32 func_0000C9E8(Unk_D_000663E8 *o, s32 mode) {
         }
     }
     if (start) {
-#if FW_VERSION >= 150
         func_0000D658(o);
-#else
-        func_0000CE04(o);
-#endif
         paf::View *view = paf::View::Find(D_00062484);
         if (view != 0) {
             view->StopSoundAll();
@@ -2191,9 +2114,7 @@ extern "C" s32 func_0000C9E8(Unk_D_000663E8 *o, s32 mode) {
     }
     return start;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0000BDC0(Unk_D_000663E8 *, s32);
 
 extern "C" void func_0000BD88(s32 arg0) {
@@ -2209,7 +2130,7 @@ VStr6080 func_0001E474(void *, s32);
 s32 func_00002B08(void *, char *, s32);
 s32 func_00005730(s32, s32);
 bool func_00018EF0(void *, s32, void *);
-void func_0000D28C(void *, paf::PhEvent *, s32, s32);
+void func_0000CB00(void *, paf::PhEvent *, s32, s32);
 }
 void func_0000D69C(struct Unk_D_000663E8 *);
 /* ends the wait before a title is played: starts the title that was selected */
@@ -2238,7 +2159,7 @@ extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
         o->flag34 = 0;
     }
     if (o->unk14 != 0) {
-        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000C, 20.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D28C, (void *) mode);
+        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000C, 20.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CB00, (void *) mode);
     }
 }
 #endif
@@ -2322,9 +2243,7 @@ extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
         ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000C, 20.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D28C, (void *) mode);
     }
 }
-#endif
 
-#if FW_VERSION == 150
 extern "C" void func_0000C10C(void *arg0, void (*cb)(void));
 
 void ObjAC7C::CloseDialogs(s32 arg1) {
@@ -2342,29 +2261,7 @@ void ObjAC7C::CloseDialogs(s32 arg1) {
         func_00003EFC(this->m20);
     }
 }
-#endif
 
-#if FW_VERSION == 152
-extern "C" void func_0000C10C(void *arg0, void (*cb)(void));
-
-void ObjAC7C::CloseDialogs(s32 arg1) {
-    if (this->m50 != 0) {
-        this->m50->Close();
-    }
-    if (this->m54 != 0) {
-        this->m54->Close();
-    }
-    this->m59 = 0;
-    this->m34 = 0;
-    func_00001AD0(0, 1);
-    if (this->m20 != 0) {
-        func_0000A9AC((struct Unk_D_000663E8 *)this, (s32)func_0000C10C, arg1);
-        func_00003EFC(this->m20);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C10C(void *arg0, void (*cb)(void)) {
     if (D_000663E8 != 0 && D_000663E8->unk20 != 0) {
         func_0000A9AC(D_000663E8, 0, 0);
@@ -2385,7 +2282,7 @@ void func_00002188(s32);
 void func_0000E98C(void);
 }
 /* leaves the player page: back to the list (or, with `flag`, only for the moment) */
-extern "C" void func_0000C180(Unk_D_000663E8 *o, u8 flag) {
+extern "C" void func_0000AE30(Unk_D_000663E8 *o, u8 flag) {
     if (o->sub50 != 0) {
         if (flag) {
             func_0000A9AC(o, (s32) func_0000BB58, 0);
@@ -2416,7 +2313,7 @@ extern "C" void func_0000C180(Unk_D_000663E8 *o, u8 flag) {
     paf::Framework::Instance()->f8C = o->m5A;
     if (o->m5B) {
         o->flag34 = flag;
-        func_00015A80();
+        func_0001390C();
         func_0000E98C();
         func_00002188(2);
     } else if (flag || o->unk1A8 == 1) {
@@ -2428,50 +2325,12 @@ extern "C" void func_0000C180(Unk_D_000663E8 *o, u8 flag) {
         func_0000BB50((ObjBB50 *) o, 0);
     }
 }
-#endif
 
-#if FW_VERSION == 150
 extern "C" s32 func_000092BC(void);
 
 extern "C" void func_0001B058(s32, s32);
 
-extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
-    s32 ret = 0;
-    if (o->list28 != 0) {
-        s32 idx = ((paf::PhXmList *)o->list28)->GetFocus();
-        if (idx >= 0) {
-            if (o->unk30 >= 0) {
-                if (idx == o->unk30) {
-                    ((paf::PhXmList *)o->list28)->AnimIconStop(idx);
-                    ret = 1;
-                    o->unk30 = -1;
-                } else if (idx < o->unk30) {
-                    ((paf::PhXmList *)o->list28)->AnimIconStop(o->unk30);
-                    o->unk30--;
-                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 0.5f);
-                }
-            }
-            ((paf::PhXmList *)o->list28)->DeleteItem_timer(idx);
-            if (o->unk24 != 0) {
-                func_0001B058(o->unk24, idx);
-            }
-            func_000092BC();
-            if (o->m58 == 0) {
-                ((paf::PhXmList *)o->list28)->Redraw(idx);
-                ((paf::PhXmList *)o->list28)->FocusIn(0.0f);
-            }
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_000092BC(void);
-
-extern "C" void func_0001B058(s32, s32);
-
-extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
+extern "C" s32 func_0000BE98(Unk_D_000663E8 *o) {
     s32 ret = 0;
     if (o->list28 != 0) {
         s32 idx = ((paf::PhXmList *)o->list28)->GetFocus();
@@ -2544,7 +2403,6 @@ struct StrC9E8 {
     Str_000069E4 s;
     s32 cap;
 };
-
 #endif
 
 #if FW_VERSION == 100
@@ -2691,7 +2549,7 @@ void func_00002188(s32);
 void func_0000E98C(void);
 }
 /* leaves the player page: back to the list (or, with `flag`, only for the moment) */
-extern "C" void func_0000BB4C(Unk_D_000663E8 *o, u8 flag) {
+extern "C" void func_0000AE30(Unk_D_000663E8 *o, u8 flag) {
     if (o->sub50 != 0) {
         if (flag) {
             func_0000A670((DispOwnerfunc_0000A670 *) o, (s32) func_0000B5E8);
@@ -2937,14 +2795,16 @@ extern "C" void func_0000B178(ObjB178 *a) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000D0D0(void);
 
 extern "C" void func_0000E98C(void);
+#endif
 
+#if FW_VERSION == 103
 extern "C" void func_0000B178(ObjB178 *a) {
     if (func_0000D0D0() == 0) {
-        func_00015A80();
+        func_0001390C();
         func_0000E98C();
         func_00002188(2);
         a->b5B = true;
@@ -2967,21 +2827,9 @@ extern "C" void func_0000B178(ObjB178 *a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0000D0D0(void);
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0000E98C(void);
-#endif
-
-#if FW_VERSION == 152
-extern "C" void func_0000E98C(void);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000B178(ObjB178 *a) {
     if (func_0000D0D0() == 0) {
-        func_00015A80();
+        func_0001390C();
         func_0000E98C();
         func_00002188(2);
         a->b5B = true;
@@ -3292,43 +3140,11 @@ extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 D_0004D454;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 D_0004C544;
 
 extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
-    D_0004D454--;
-    if (a0 == 0 && arg1 != 0) {
-        Unk_D_000663E8 *g = D_000663E8;
-        if (g != 0 && arg1->job != 0) {
-            paf::PhWidget *w = (paf::PhWidget *) g->list28;
-            if (w != 0) {
-                s32 idx = arg1->idx;
-                if (a3 == 0 && arg1->img18 != 0) {
-                    paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
-                    w->SetTexture(tex, idx << 16);
-                } else {
-                    w->SetTexture(D_000663E8->tex194, idx << 16);
-                }
-                w->SetStyle((idx << 16) | 7, 0x19, 3);
-                w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
-                w->SetStyle((idx << 16) | 0xE, 0x19, 3);
-                w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
-            }
-            arg1->job = 0;
-        }
-    }
-    if (arg1 != 0 && arg1->img18 != 0) {
-        delete arg1->img18;
-        arg1->img18 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 D_0004D454;
-
-extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
-    D_0004D454--;
+    D_0004C544--;
     if (a0 == 0 && arg1 != 0) {
         Unk_D_000663E8 *g = D_000663E8;
         if (g != 0 && arg1->job != 0) {
@@ -3439,7 +3255,7 @@ extern "C" void func_0000CFD4(void) {
 }
 
 extern "C" void func_0000BBA0(void);
-extern "C" void func_0000C180(Unk_D_000663E8 *, u8);
+extern "C" void func_0000AE30(Unk_D_000663E8 *, u8);
 
 extern "C" void func_0000D008(Unk_D_000663E8 *o) {
     if (o->unk10 == 0) {
@@ -3452,14 +3268,14 @@ extern "C" void func_0000D008(Unk_D_000663E8 *o) {
     }
     if (!o->m59) {
         if (o->unk1B9 != 0) {
-            func_0000C180(o, 0);
+            func_0000AE30(o, 0);
             o->unk1B9 = 0;
             return;
         }
         if (o->unk20 != 0) {
             func_00002DE0((C2D *)o->unk20);
         }
-        func_00015A80();
+        func_0001390C();
         func_0000E98C();
         func_00002188(2);
     }
@@ -3504,10 +3320,10 @@ extern "C" void func_0000D130(void *arg0, void (*cb)(void), s32 arg) {
     }
 }
 
-extern "C" s32 D_0004D454;
+extern "C" s32 D_0004C544;
 
 extern "C" void func_0000D1E4(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
-    if (ev->unk1C == 2 && D_0004D454 <= 0 && D_000663E8 != 0 && D_000663E8->unk1B2 == 0) {
+    if (ev->unk1C == 2 && D_0004C544 <= 0 && D_000663E8 != 0 && D_000663E8->unk1B2 == 0) {
         if (D_000663E8->unk14 != 0) {
             ((paf::PhHandler *)D_000663E8->unk14)->KillTimerCB(0x300000D);
         }
@@ -3568,7 +3384,7 @@ extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
         case 1:
         default:
             if (o->flag34) {
-                func_0000399C((MsvPlayerCtrl *) o->unk20);
+                func_000038B0((MsvPlayerCtrl *) o->unk20);
             } else {
                 func_00002D1C((struct Player02D1C *) o->unk20);
                 if (cmd == 1) {
@@ -3579,7 +3395,7 @@ extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
             }
             break;
         case 3:
-            func_0000399C((MsvPlayerCtrl *) o->unk20);
+            func_000038B0((MsvPlayerCtrl *) o->unk20);
             break;
         case 2:
             func_00003E9C((VideoStateObj *) o->unk20);
@@ -3623,7 +3439,6 @@ void func_0000D69C(struct Unk_D_000663E8 *arg0) {
         arg0->locked1B0 = 0U;
     }
 }
-
 #endif
 
 #if FW_VERSION < 201
@@ -3656,24 +3471,24 @@ extern "C" void func_0000B950(struct Unk_D_000663E8 *arg0, s32 x) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0000CFD4(void);
+extern "C" void func_0000C8A0(void);
 
 extern "C" void func_0000C844(void *, paf::PhEvent *ev) {
     if (D_000663E8 != 0) {
         if ((ev->type & 0xFFFF) == 0x401 && ev->unkC == 0) {
             D_000663E8->m5B = true;
-            func_0000C9F8(D_000663E8, func_0000CFD4, 0);
+            func_0000C9F8(D_000663E8, func_0000C8A0, 0);
         }
     }
 }
 
-extern "C" void func_0000CFD4(void) {
+extern "C" void func_0000C8A0(void) {
     if (D_000663E8 != 0) {
         func_0000D008(D_000663E8);
     }
 }
 
-extern "C" void func_0000C8D4(Unk_D_000663E8 *o) {
+extern "C" void func_0000D008(Unk_D_000663E8 *o) {
     s32 state = -1;
     if (o->unk10 == 0) return;
     if (o->unk20 != 0) {
@@ -3690,7 +3505,7 @@ extern "C" void func_0000C8D4(Unk_D_000663E8 *o) {
     if (o->unk20 != 0) {
         func_00002DE0((C2D *)o->unk20, 1);
     }
-    func_00015A80();
+    func_0001390C();
     func_0000E98C();
     func_00002188(2);
 }
@@ -3734,7 +3549,7 @@ extern "C" void func_0000CA78(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
     }
 }
 
-extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
+extern "C" void func_0000CB00(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
     if (ev->unk1C == 2 && D_000663E8 != 0) {
         func_0000D2D0(D_000663E8, arg3);
     }
@@ -3753,7 +3568,7 @@ void func_00002D1C(struct Player02D1C *o);
 void func_0000D69C(struct Unk_D_000663E8 *);
 struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
 }
-extern "C" void func_0000CB44(Unk_D_000663E8 *o, u32 cmd) {
+extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
     func_0000D69C(o);
     func_00001ED0(1);
     func_0000BC20(0.0f, (MsvPageCtl *) o);
@@ -3797,7 +3612,7 @@ extern "C" void func_0000CB44(Unk_D_000663E8 *o, u32 cmd) {
     }
 }
 
-extern "C" void func_0000CE04(void *arg0) {
+extern "C" void func_0000D658(void *arg0) {
     if (!((Unk_D_000663E8 *)arg0)->locked1B0) {
         InputDevice_PspPad_Lock();
         InputDevice_PspHprm_Lock();
@@ -3812,7 +3627,6 @@ void func_0000D69C(struct Unk_D_000663E8 *arg0) {
         arg0->locked1B0 = 0U;
     }
 }
-
 #endif
 
 #if FW_VERSION < 201

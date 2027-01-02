@@ -155,8 +155,8 @@ void func_0002BF9C(u8 *a0, s32);
 #endif
 
 #if FW_VERSION == 103
-struct Inner2189C {
-    ~Inner2189C() { func_00024F10((M2C_UNK **)this); }
+struct Inner2189C : public IndexBuf {
+    ~Inner2189C() { func_00024F10(this); }
 };
 
 struct Tail2189C {
@@ -167,7 +167,7 @@ struct Tail2189C {
 struct Elem2189C {
     u8 pad0[0x34];
     Inner2189C in;
-    u8 pad35[0x13];
+    u8 pad44[4];
     Tail2189C tail;
     u8 pad4C[0x10];
 };
@@ -303,7 +303,9 @@ struct Obj232B8 {
 struct Ent_264A4 {
     s32 w0, w4, type;
 };
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00043A60::~Class_00043A60() {
     s32 q = (s32) this;
     do {
@@ -312,8 +314,10 @@ Class_00043A60::~Class_00043A60() {
         q += 0xC4;
     } while (q < (s32) this + 0x188);
 }
+#endif
 
-void func_000279E4(s32 arg0) {
+#if FW_VERSION == 103
+void func_00028504(s32 arg0) {
     D_00045B94 = arg0;
 }
 
@@ -361,7 +365,7 @@ void Obj28D68::Method_28D68(u32 cmd, Node28D68 *item) {
     }
 }
 
-void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" void func_000286FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002722C(arg0, arg3);
 }
 
@@ -375,120 +379,6 @@ s32 Obj28D68::Flush() {
     pool.Clear();
     mtx.Unlock();
     return 0;
-}
-
-s32 func_000271E8(VideoWorkerCtrl *arg0) {
-    s32 temp_s1;
-
-    temp_s1 = (s32)((u8 *)arg0 + (0x44 + LAYOUT_103_P4));
-    func_0002C600((VideoStateObj *)(temp_s1));
-    arg0->unk4C = 0;
-    func_0002C61C((VideoStateObj *)(temp_s1));
-    return 0;
-}
-
-s32 VidQueOwner_14::Post_0002722C(s32 a1) {
-    CMsg msg;
-
-    msg.type = 4;
-    msg.arg0 = a1;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
-
-s32 VidQueOwner_14::Post_00027268(s32 a1) {
-    CMsg msg;
-
-    msg.type = 5;
-    msg.arg0 = a1;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
-
-s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
-    arg0->unk44 = arg1;
-    func_0002B9C0((s32) (((u8 *)arg0) + 0x3C), arg1 + 0x40, (s32) arg0);
-    return 0;
-}
-
-s32 Obj28D68::Method_2911C(Node28D68 *req) {
-    u8 *clut = 0;
-    Item272D0 *item;
-    Sub272D0 *sub = req->f0C;
-    u8 *p = sub->f10;
-
-    item = (Item272D0 *)pool.Alloc();
-
-    item->f00 = req->f00;
-    item->f04 = req->f04;
-    item->fBC = req->f08;
-
-    u8 b = p[0xD];
-    s32 mode = (b & 2) ? 2 : 1;
-    item->f08 = mode;
-    s32 hasClut = b & 1;
-    u32 hi = p[0xD] >> 4;
-    p += 0xE;
-    item->f70 = hi;
-    item->f18 = hi;
-
-    item->f0C = (p[0] << 8) + p[1];
-    item->f0E = (p[2] << 8) + p[3];
-    p += 4;
-
-    u8 *p2;
-    if (mode == 2) {
-        item->f64 = (p[0] << 8) + p[1];
-        item->f66 = (p[2] << 8) + p[3];
-        p += 4;
-        p2 = sub->f10 + ((p[0] << 8) + p[1]);
-        p += 2;
-    } else {
-        item->f64 = 0;
-        p += 2;
-        p2 = 0;
-        item->f66 = 0;
-    }
-
-    if (hasClut != 0) {
-        clut = p;
-        p += 0x40;
-    }
-
-    s32 ret = func_0002F3C8(p, item->f5C, 0x29220, &item->f10);
-    if (ret == 0 && item->f08 == 2) {
-        ret = func_0002F3C8(p2, item->fB4, 0x29220, &item->f68);
-    }
-
-    if (hasClut != 0) {
-        sceMpeg_988E9E12(0x10, clut, item->f1C);
-        if (item->f08 == 2) {
-            sce_paf_private_memcpy(item->f74, item->f1C, 0x40);
-        }
-    }
-
-    for (s32 i = 0; i < 16; i++) {}
-    if (ret == 0) {
-        func_0002BF9C((u8 *)&done, (s32)item);
-    } else {
-        pool.Remove(item);
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-Class_00043A60::~Class_00043A60() {
-    s32 q = (s32) this;
-    do {
-        sce_paf_private_free(*(s32 *) (q + (0xB4 + LAYOUT_103_P4 + LAYOUT_150_P8)));
-        sce_paf_private_free(*(s32 *) (q + (0x10C + LAYOUT_103_P4 + LAYOUT_150_P8)));
-        q += 0xC4;
-    } while (q < (s32) this + 0x188);
 }
 #endif
 
@@ -650,13 +540,17 @@ void Obj28D68::Method_28D68(u32 cmd, Node28D68 *item) {
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+#if FW_VERSION >= 150
+    func_0002722C((Worker29030 *) arg0, (Node29030 *) arg3);
+#else
     func_0002722C(arg0, arg3);
+#endif
 }
+
+s32 func_00027168(u8 *a) { u8 *p = a + (0x44 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); a[(0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 #endif
 
 #if FW_VERSION == 100
-s32 func_00027168(u8 *a) { u8 *p = a + (0x44 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); a[(0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
-
 // symbol: func_000271B0
 
 s32 VidQueOwner_14::Post_000271B0() {
@@ -669,7 +563,9 @@ s32 VidQueOwner_14::Post_000271B0() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_000271E8(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
@@ -679,9 +575,13 @@ s32 func_000271E8(VideoWorkerCtrl *arg0) {
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_0002722C
+#endif
 
+#if FW_VERSION < 150
 s32 VidQueOwner_14::Post_0002722C(s32 a1) {
     CMsg msg;
 
@@ -692,9 +592,13 @@ s32 VidQueOwner_14::Post_0002722C(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 // symbol: func_00027268
+#endif
 
+#if FW_VERSION < 150
 s32 VidQueOwner_14::Post_00027268(s32 a1) {
     CMsg msg;
 
@@ -705,15 +609,15 @@ s32 VidQueOwner_14::Post_00027268(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000272A4(VideoStateObj *arg0, s32 arg1) {
     arg0->unk40 = arg1;
     func_0002B9C0((s32) (((u8 *)arg0) + 0x38), arg1 + 0x40, (s32) arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 struct Pool272D0 {
     void **items;
     u32 f04;
@@ -771,9 +675,7 @@ s32 func_0002F3C8(void *, void *, u32, void *);
 void sceMpeg_988E9E12(s32, void *, void *);
 void func_0002BF9C(u8 *a0, s32);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Obj272D0::Method_272D0(Req272D0 *req) {
     u8 *clut = 0;
     Item272D0 *item;
@@ -844,8 +746,6 @@ s32 Obj272D0::Method_272D0(Req272D0 *req) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00027168(u8 *a) { u8 *p = a + (0x44 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); a[(0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
-
 struct Node28F50 { u8 pad0[0x14]; Node28F50 *next; };
 struct Sink28F50 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -904,7 +804,7 @@ struct Worker29030 {
     Node29030 **tail;
 };
 
-extern "C" s32 func_00029030(Worker29030 *w, Node29030 *node) {
+extern "C" s32 func_0002722C(Worker29030 *w, Node29030 *node) {
     w->mutex.Lock();
     *w->tail = node;
     w->tail = &node->next;
@@ -930,7 +830,9 @@ s32 VidQueOwner_14::Post_00028000(s32 a1) {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
     arg0->unk44 = arg1;
     func_0002B9C0((s32) (((u8 *)arg0) + 0x3C), arg1 + 0x40, (s32) arg0);
@@ -1001,9 +903,7 @@ s32 Obj28D68::Method_2911C(Node28D68 *req) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* lang: c++ */
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[150]: -O2 -ffunction-sections */

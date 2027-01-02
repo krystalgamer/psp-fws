@@ -223,6 +223,11 @@ def fix_ld_script(ld_path: Path, config_path: Path):
         m = re.search(r"/\* comdat-elsewhere: ([\w ]+) \*/", src.read_text()) if src.exists() else None
         if m:
             discard += "".join(f"        {obj}(.gnu.linkonce.?.{s});\n" for s in m[1].split())
+        # `/* drop-clones: SYMBOL... */` in a -ffunction-sections unit: these clones are not in the original (e.g. the D0 of
+        # a destructor that is only called directly, whose D1 is kept).
+        m = re.search(r"/\* drop-clones: ([\w ]+) \*/", src.read_text()) if src.exists() else None
+        if m:
+            discard += "".join(f"        {obj}(.text.{s} .gnu.linkonce.t.{s});\n" for s in m[1].split())
     if discard:
         text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n" + discard + "    }\n", 1)
     # a unit marked `/* vtables: last */` or `/* vtables[VERS]: last */`: its COMDAT vtables (.gnu.linkonce.r.*) follow its

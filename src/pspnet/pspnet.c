@@ -1256,15 +1256,15 @@ s32 netintr_thread(SceSize args, void *argp) {
             if (sceNetIfhandleGetAttachEther(&ifp, &sema) == 0) {
                 struct SceNetIfhandleEther *eth = (struct SceNetIfhandleEther *)ifp;
                 ifp->if_start = (void (*)())func_000075C0;
-                *(void **)((u8 *)ifp + 0xF4) = sceNetIfhandleIfUp;
-                *(void **)((u8 *)ifp + 0xF8) = sceNetIfhandleIfDown;
-                *(void **)((u8 *)ifp + 0xFC) = sceNetIfhandleIfIoctl;
+                ifp->if_sce_up = sceNetIfhandleIfUp;
+                ifp->if_sce_down = sceNetIfhandleIfDown;
+                ifp->if_sce_ioctl = sceNetIfhandleIfIoctl;
                 ifp->if_ioctl = (s32 (*)())func_000071FC;
                 ifp->if_flags = (s16)0x8822;
                 eth->unk110.tqh_first = NULL;
                 eth->unk110.tqh_last = &eth->unk110.tqh_first;
                 _sce_pspnet_if_attach(ifp);
-                ether_ifattach(ifp, (u8 *)ifp + 0xEC);
+                ether_ifattach(ifp, ifp->if_sce_enaddr);
                 bpfattach((struct bpf_if **)&ifp->if_bpf, ifp, 1, 14);
                 sceNetIfhandleSignalSema(sema, 1);
             }

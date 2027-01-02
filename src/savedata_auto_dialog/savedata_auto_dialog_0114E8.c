@@ -38,7 +38,7 @@ int func_0001151C(SuStateObj *obj) {
 void func_0001151C(SuStateObj *obj) {
     sce_paf_private_memset((M2C_UNK *) &D_00047D24, 0, 0x10);
     sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, obj, 0x10);
-    func_0000EBB4(obj->unk00, obj->unk08);
+    sysFileSetAllocator(obj->unk00, obj->unk08);
 }
 #endif
 
@@ -139,9 +139,7 @@ extern "C" s32 func_000119C8(const char *);
 
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_000026B0(void) {
-    s32 r;
-
-    r = func_00009330(D_0001020C);
+    s32 r = func_00009330(D_0001020C);
     if (r != 1) {
         if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
             r = sceIoMkdir(D_0001020C, 0x1FF);
@@ -329,46 +327,46 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         return 0;
     }
     func_0000AEF0((SuSfoData *)obj);
-    if (func_00019168(&sfo) < 0) {
+    if (sceSystemFileInitFormatW(&sfo) < 0) {
         goto fail;
     }
     p = data;
     for (i = 0; i < 3; i++) {
         s32 len = func_00009548((const char *)p, D_0002095C[i]);
-        if (func_0001C328(sfo, D_0002097C[i], p, D_0002099C[i], len, D_0002095C[i]) != 0) {
+        if (sceSystemFileAddIndexW(sfo, D_0002097C[i], p, D_0002099C[i], len, D_0002095C[i]) != 0) {
             goto fail;
         }
         p += D_0002095C[i];
     }
 #if FW_VERSION >= 150
     level = data[0x500];
-    if (func_0001C328(sfo, D_0002097C[i], &level, D_0002099C[i], sizeof(level), D_0002095C[i]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[i], &level, D_0002099C[i], sizeof(level), D_0002095C[i]) != 0) {
 #else
-    if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_0002099C[i], 1, D_0002095C[i]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[i], data + 0x500, D_0002099C[i], 1, D_0002095C[i]) != 0) {
 #endif
         goto fail;
     }
-    func_0001C328(sfo, D_0002097C[4], D_0002093C[0], D_0002099C[4], D_0002094C[0], D_0002095C[4]);
-    if (func_0001BC10(sfo, D_0002097C[4], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[4]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[4], D_0002093C[0], D_0002099C[4], D_0002094C[0], D_0002095C[4]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[4], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[4]);
     }
-    func_0001C328(sfo, D_0002097C[5], NULL, D_0002099C[5], D_0002094C[1], D_0002095C[5]);
-    if (func_0001BC10(sfo, D_0002097C[5], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[5]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[5], NULL, D_0002099C[5], D_0002094C[1], D_0002095C[5]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[5], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[5]);
     }
     sce_paf_private_sprintf(tmp, "%s", title_v);
     tlen = sce_paf_private_strlen((s32)tmp) + 1;
-    if (func_0001C328(sfo, D_0002097C[6], tmp, D_0002099C[6], tlen, D_0002095C[6]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[6], tmp, D_0002099C[6], tlen, D_0002095C[6]) != 0) {
         goto fail;
     }
-    if (func_0001C328(sfo, D_0002097C[7], NULL, D_0002099C[7], D_0002094C[3], D_0002095C[7]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[7], NULL, D_0002099C[7], D_0002094C[3], D_0002095C[7]) != 0) {
         goto fail;
     }
-    if (func_0001A81C(sfo, &sfoSize) != 0) {
+    if (sceSystemFileCalcSizeW(sfo, &sfoSize) != 0) {
         goto fail;
     }
     if (alloc == 0) {
-        func_00019028(sfo);
+        sceSystemFileFree(sfo);
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
@@ -378,17 +376,17 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->data, &obj->sfo);
+    sceSystemFileLoadAll(obj->data, &obj->sfo);
     sce_paf_private_sprintf(obj->dir, "%s", path_v);
     obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     func_00015280((SuStateObj *)(obj));
     return 0;
 }
@@ -413,42 +411,42 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         return 0;
     }
     func_0000AEF0((SuSfoData *)obj);
-    if (func_00019168(&sfo) < 0) {
+    if (sceSystemFileInitFormatW(&sfo) < 0) {
         goto fail;
     }
     p = data;
     for (i = 0; i < 3; i++) {
         s32 len = func_00009548((const char *)p, D_0002095C[i]);
-        if (func_0001C328(sfo, D_0002097C[i], p, D_00021808[i], len, D_0002095C[i]) != 0) {
+        if (sceSystemFileAddIndexW(sfo, D_0002097C[i], p, D_00021808[i], len, D_0002095C[i]) != 0) {
             goto fail;
         }
         p += D_0002095C[i];
     }
     level = data[0x500];
-    if (func_0001C328(sfo, D_0002097C[i], &level, D_00021808[i], sizeof(level), D_0002095C[i]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[i], &level, D_00021808[i], sizeof(level), D_0002095C[i]) != 0) {
         goto fail;
     }
-    func_0001C328(sfo, D_0002097C[4], D_000217A8[0], D_00021808[4], D_000217B8[0], D_0002095C[4]);
-    if (func_0001BC10(sfo, D_0002097C[4], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[4]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[4], D_000217A8[0], D_00021808[4], D_000217B8[0], D_0002095C[4]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[4], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[4]);
     }
-    func_0001C328(sfo, D_0002097C[5], NULL, D_00021808[5], D_000217B8[1], D_0002095C[5]);
-    if (func_0001BC10(sfo, D_0002097C[5], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[5]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[5], NULL, D_00021808[5], D_000217B8[1], D_0002095C[5]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[5], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[5]);
     }
     sce_paf_private_sprintf(tmp, "%s", title_v);
     tlen = sce_paf_private_strlen((s32)tmp) + 1;
-    if (func_0001C328(sfo, D_0002097C[6], tmp, D_00021808[6], tlen, D_0002095C[6]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[6], tmp, D_00021808[6], tlen, D_0002095C[6]) != 0) {
         goto fail;
     }
-    if (func_0001C328(sfo, D_0002097C[7], NULL, D_00021808[7], D_000217B8[3], D_0002095C[7]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[7], NULL, D_00021808[7], D_000217B8[3], D_0002095C[7]) != 0) {
         goto fail;
     }
-    if (func_0001A81C(sfo, &sfoSize) != 0) {
+    if (sceSystemFileCalcSizeW(sfo, &sfoSize) != 0) {
         goto fail;
     }
     if (alloc == 0) {
-        func_00019028(sfo);
+        sceSystemFileFree(sfo);
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
@@ -458,17 +456,17 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->data, &obj->sfo);
+    sceSystemFileLoadAll(obj->data, &obj->sfo);
     sce_paf_private_sprintf(obj->dir, "%s", path_v);
     obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     func_00015280((SuStateObj *)(obj));
     return 0;
 }
@@ -493,42 +491,42 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         return 0;
     }
     func_0000AEF0((SuSfoData *)obj);
-    if (func_00019168(&sfo) < 0) {
+    if (sceSystemFileInitFormatW(&sfo) < 0) {
         goto fail;
     }
     p = data;
     for (i = 0; i < 3; i++) {
         s32 len = func_00009548((const char *)p, D_0002095C[i]);
-        if (func_0001C328(sfo, D_0002097C[i], p, D_00021430[i], len, D_0002095C[i]) != 0) {
+        if (sceSystemFileAddIndexW(sfo, D_0002097C[i], p, D_00021430[i], len, D_0002095C[i]) != 0) {
             goto fail;
         }
         p += D_0002095C[i];
     }
     level = data[0x500];
-    if (func_0001C328(sfo, D_0002097C[i], &level, D_00021430[i], sizeof(level), D_0002095C[i]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[i], &level, D_00021430[i], sizeof(level), D_0002095C[i]) != 0) {
         goto fail;
     }
-    func_0001C328(sfo, D_0002097C[4], D_000213D0[0], D_00021430[4], D_000213E0[0], D_0002095C[4]);
-    if (func_0001BC10(sfo, D_0002097C[4], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[4]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[4], D_000213D0[0], D_00021430[4], D_000213E0[0], D_0002095C[4]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[4], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[4]);
     }
-    func_0001C328(sfo, D_0002097C[5], NULL, D_00021430[5], D_000213E0[1], D_0002095C[5]);
-    if (func_0001BC10(sfo, D_0002097C[5], &entry) == 0) {
-        func_0001B818(sfo, entry, D_0002095C[5]);
+    sceSystemFileAddIndexW(sfo, D_0002097C[5], NULL, D_00021430[5], D_000213E0[1], D_0002095C[5]);
+    if (sceSystemFileGetIndex(sfo, D_0002097C[5], &entry) == 0) {
+        sysFileSetValueSize(sfo, entry, D_0002095C[5]);
     }
     sce_paf_private_sprintf(tmp, "%s", title_v);
     tlen = sce_paf_private_strlen((s32)tmp) + 1;
-    if (func_0001C328(sfo, D_0002097C[6], tmp, D_00021430[6], tlen, D_0002095C[6]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[6], tmp, D_00021430[6], tlen, D_0002095C[6]) != 0) {
         goto fail;
     }
-    if (func_0001C328(sfo, D_0002097C[7], NULL, D_00021430[7], D_000213E0[3], D_0002095C[7]) != 0) {
+    if (sceSystemFileAddIndexW(sfo, D_0002097C[7], NULL, D_00021430[7], D_000213E0[3], D_0002095C[7]) != 0) {
         goto fail;
     }
-    if (func_0001A81C(sfo, &sfoSize) != 0) {
+    if (sceSystemFileCalcSizeW(sfo, &sfoSize) != 0) {
         goto fail;
     }
     if (alloc == 0) {
-        func_00019028(sfo);
+        sceSystemFileFree(sfo);
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
@@ -538,17 +536,17 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->data, &obj->sfo);
+    sceSystemFileLoadAll(obj->data, &obj->sfo);
     sce_paf_private_sprintf(obj->dir, "%s", path_v);
     obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
-    func_00019028(sfo);
+    sceSystemFileFree(sfo);
     func_00015280((SuStateObj *)(obj));
     return 0;
 }
@@ -556,48 +554,48 @@ fail:
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002D00(const char *name, void *out) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
     sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, name);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         return r;
     }
-    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    sce_paf_private_memcpy(out, &st.st_mtime, 0x10);
     return 0;
 }
 #endif
 
 #if FW_VERSION < 103
 s32 func_00011E08(const char *name, void *out) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
     sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, name, D_000202BC);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         return r;
     }
-    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    sce_paf_private_memcpy(out, &st.st_mtime, 0x10);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_00011E08(const char *name, void *out) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
     sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, name);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         return r;
     }
-    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    sce_paf_private_memcpy(out, &st.st_mtime, 0x10);
     return 0;
 }
 #endif
@@ -610,7 +608,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_000202C8);
 
 #if FW_VERSION < 201
 s32 func_0000869C(const char *pFilePath, s32 *size) {
-    u8 st[0x60];
+    SceIoStat st;
     s32 r;
 
     if (pFilePath == NULL) {
@@ -624,12 +622,12 @@ s32 func_0000869C(const char *pFilePath, s32 *size) {
         sce_paf_private___assert(D_0001027C, 0x306, "sceSdGetFileSize", "pFilePath != NULL");
 #endif
     }
-    r = sceIoGetstat(pFilePath, st);
+    r = sceIoGetstat(pFilePath, &st);
     if (r != 0) {
         *size = 0;
         return r;
     }
-    *size = *(s32 *) (st + 8);
+    *size = (s32) st.st_size;
     return 0;
 }
 #endif
@@ -648,7 +646,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADEC);
 
 #if FW_VERSION < 201
 s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size) {
-    u8 st[0x60];
+    SceIoStat st;
     char path[0x100];
     s32 r;
 
@@ -675,12 +673,12 @@ s32 func_00008724(const char *pDirName, const char *pFileName, s32 *size) {
 #endif
     }
     sce_paf_private_sprintf(path, D_000202C8, D_0001ADA0, pDirName, pFileName);
-    r = sceIoGetstat(path, st);
+    r = sceIoGetstat(path, &st);
     if (r != 0) {
         *size = 0;
         return r;
     }
-    *size = *(s32 *) (st + 8);
+    *size = (s32) st.st_size;
     return 0;
 }
 #endif
@@ -1021,7 +1019,7 @@ extern "C" s32 func_00008DEC(SuSfoData *pDSF, const char *pDirPath) {
         goto end;
     }
     pDSF->size = ret;
-    ret = func_00018578(pDSF->data, &pDSF->sfo);
+    ret = sceSystemFileLoadAll(pDSF->data, &pDSF->sfo);
     if (ret != 0) {
         if (ret == (s32) 0x80120004) ret = 0x8008300B; else ret = 0x80082002;
         sceIoClose(fd);
@@ -1053,7 +1051,7 @@ s32 func_00009020(s32 h, u8 *buf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
+extern "C" s32 sysFileSetValue(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
 extern "C" s32 func_00012928(SuSfoData *obj, const u8 *buf) {
     void *entry;
@@ -1061,19 +1059,19 @@ extern "C" s32 func_00012928(SuSfoData *obj, const u8 *buf) {
     const u8 *p = buf;
 
     for (i = 0; i < 3; i++) {
-        if (func_0001BC10(obj->sfo, D_0002097C[i], &entry) != 0) {
+        if (sceSystemFileGetIndex(obj->sfo, D_0002097C[i], &entry) != 0) {
             continue;
         }
         s32 n = func_00009548((const char *) p, D_0002095C[i]);
         if (n > 0 && n < D_0002095C[i]) {
-            if (func_00018B90(obj->sfo, (SfEntryRef *) entry, p, n) != 0) {
+            if (sysFileSetValue(obj->sfo, (SfEntryRef *) entry, p, n) != 0) {
                 continue;
             }
         }
         p += D_0002095C[i];
     }
     if (buf[0x500] < 12) {
-        func_00018B90(obj->sfo, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
+        sysFileSetValue(obj->sfo, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
     }
     return 0;
 }
@@ -1088,14 +1086,14 @@ extern "C" s32 func_00012A34(SuSfoData *obj, u32 idx, const void *val, s32 len) 
     if (unlikely(idx >= 4)) {
         return 0x8008400D;
     }
-    if (unlikely(func_0001BC10(obj->sfo, D_0002097C[idx], &entry) != 0)) {
+    if (unlikely(sceSystemFileGetIndex(obj->sfo, D_0002097C[idx], &entry) != 0)) {
         return 0x80083016;
     }
-    if (func_0001CEAC(obj->sfo, entry, &name, &cur, (u32 *) &max) != 0) {
+    if (sceSystemFileGetIndexInfo(obj->sfo, entry, &name, &cur, (u32 *) &max) != 0) {
         return 0x80083007;
     }
     if (likely(max >= len)) {
-        r = func_00018B90(obj->sfo, (SfEntryRef *) entry, val, len);
+        r = sysFileSetValue(obj->sfo, (SfEntryRef *) entry, val, len);
         r = r == 0;
         r = -r;
         r &= 0x7FF7CFEA;
@@ -1110,13 +1108,13 @@ extern "C" s32 func_00009278(SuSfoData *obj, const char *key, void **out, s32 *s
     u32 max;
     s32 r;
 
-    if (unlikely(func_0001BC10(obj->sfo, key, &entry) != 0)) {
+    if (unlikely(sceSystemFileGetIndex(obj->sfo, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (unlikely(func_0001BA68(obj->sfo, entry, out) != 0)) {
+    if (unlikely(sceSystemFileGetValuePtr(obj->sfo, entry, out) != 0)) {
         return 0x80083007;
     }
-    r = func_0001CEAC(obj->sfo, entry, &name, (u32 *) size, &max);
+    r = sceSystemFileGetIndexInfo(obj->sfo, entry, &name, (u32 *) size, &max);
     r = r == 0;
     r = -r;
     r &= 0x7FF7CFF9;
@@ -1129,13 +1127,13 @@ extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) 
     u32 max;
     s32 r;
 
-    if (unlikely(func_0001BC10(f, key, &entry) != 0)) {
+    if (unlikely(sceSystemFileGetIndex(f, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (unlikely(func_0001BA68(f, entry, out) != 0)) {
+    if (unlikely(sceSystemFileGetValuePtr(f, entry, out) != 0)) {
         return 0x80083007;
     }
-    r = func_0001CEAC(f, entry, &name, size, &max);
+    r = sceSystemFileGetIndexInfo(f, entry, &name, size, &max);
     r = r == 0;
     r = -r;
     r &= 0x7FF7CFF9;
@@ -1145,8 +1143,8 @@ extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) 
 
 #if FW_VERSION < 201
 extern s32 D_00020968;
-extern "C" s32 func_0001BC10(SfFile *f, const char *key, void **out);
-extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 size);
+extern "C" s32 sceSystemFileGetIndex(SfFile *f, const char *key, void **out);
+extern "C" s32 sysFileSetValue(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 #endif
 
 #if FW_VERSION == 100
@@ -1156,13 +1154,13 @@ s32 SuSfoData::ReadSfo(u8 * buf) {
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (func_0001BC10(this->sfo, D_0002097C[i], (void **) &ref) != 0) {
+        if (sceSystemFileGetIndex(this->sfo, D_0002097C[i], (void **) &ref) != 0) {
             continue;
         }
         {
             n = func_00009548((const char *) p, D_0002095C[i]);
             if (n > 0 && n < D_0002095C[i]) {
-                if (func_00018B90(this->sfo, ref, p, n) != 0) {
+                if (sysFileSetValue(this->sfo, ref, p, n) != 0) {
                     continue;
                 }
             }
@@ -1170,7 +1168,7 @@ s32 SuSfoData::ReadSfo(u8 * buf) {
         }
     }
     if (buf[0x500] < 12) {
-        func_00018B90(this->sfo, ref, buf + 0x500, D_00020968);
+        sysFileSetValue(this->sfo, ref, buf + 0x500, D_00020968);
     }
     return 0;
 }
@@ -1186,12 +1184,12 @@ s32 Obj12A34::Read(u32 idx, void *buf, s32 size) {
     s32 r;
     s32 key, a, b, len;
     if (unlikely(idx >= 4)) return 0x8008400D;
-    r = func_0001BC10(self->m08, D_0002097C[idx], (s32)&key);
+    r = sceSystemFileGetIndex(self->m08, D_0002097C[idx], (s32)&key);
     if (unlikely(r != 0)) return 0x80083016;
-    r = func_0001CEAC(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
+    r = sceSystemFileGetIndexInfo(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
     if (r != 0) return 0x80083007;
     if (likely(len < size)) return 0x8008400D;
-    r = func_00018B90(self->m08, key, (s32)buf, size);
+    r = sysFileSetValue(self->m08, key, (s32)buf, size);
     if (r != 0) return 0x80083016;
     return 0;
 }

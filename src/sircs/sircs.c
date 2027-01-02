@@ -12,7 +12,7 @@ INCLUDE_ASM("nonmatchings/sircs", func_00000000);
 #endif
 
 #if FW_VERSION < 201
-s32 sceSircsSend(u8 *data, s32 count) {
+s32 sceSircsSend(SceSircsData *data, s32 count) {
     u32 buf[44];
     u32 outBits;
     volatile u32 *hw;
@@ -36,7 +36,7 @@ s32 sceSircsSend(u8 *data, s32 count) {
     }
     D_00002148.unk18 = 1;
     sceKernelCpuResumeIntr(intr);
-    if (data[0] != 12 && data[0] != 15 && data[0] != 20) {
+    if (data->type != 12 && data->type != 15 && data->type != 20) {
         D_00002148.unk18 = 0;
         setK1(oldK1);
         return -1;
@@ -58,7 +58,7 @@ s32 sceSircsSend(u8 *data, s32 count) {
     sceKernelEnableIntr(0xE);
     for (; i < count; i++) {
         u32 t;
-        D_00002148.unk4 = data[0] * 2 + 2;
+        D_00002148.unk4 = data->type * 2 + 2;
         D_00002148.unkC = buf;
         D_00002148.unk8 = 0;
         sceKernelClearEventFlag(D_00002148.evf, -1);
@@ -177,11 +177,11 @@ s32 sceSircsEnd(void) {
 #endif
 
 #if FW_VERSION != 271
-s32 func_00000BA4(u8 *cmd, u32 *out) {
+s32 func_00000BA4(SceSircsData *cmd, u32 *out) {
     s32 t = 3000;
     s32 bit;
-    u8 lo = cmd[1];
-    u16 hi = *(u16 *)(cmd + 2);
+    u8 lo = cmd->cmd;
+    u16 hi = cmd->dev;
 
     *out++ = 0x10060;
     *out++ = 0x18;
@@ -196,7 +196,7 @@ s32 func_00000BA4(u8 *cmd, u32 *out) {
         *out++ = 0x18;
         t += 600;
     }
-    for (bit = 1; bit < (1 << (cmd[0] - 7)); bit <<= 1) {
+    for (bit = 1; bit < (1 << (cmd->type - 7)); bit <<= 1) {
         if (hi & bit) {
             t += 1200;
             *out++ = 0x10030;
@@ -344,11 +344,11 @@ s32 sceSircsEnd(void) {
 #endif
 
 #if FW_VERSION == 271
-s32 func_00000BA4(u8 *cmd, u32 *out) {
+s32 func_00000BA4(SceSircsData *cmd, u32 *out) {
     s32 t = 3000;
     s32 bit;
-    u8 lo = cmd[1];
-    u16 hi = *(u16 *)(cmd + 2);
+    u8 lo = cmd->cmd;
+    u16 hi = cmd->dev;
 
     *out++ = 0x10060;
     *out++ = 0x18;
@@ -363,7 +363,7 @@ s32 func_00000BA4(u8 *cmd, u32 *out) {
         *out++ = 0x18;
         t += 600;
     }
-    for (bit = 1; bit < (1 << (cmd[0] - 7)); bit <<= 1) {
+    for (bit = 1; bit < (1 << (cmd->type - 7)); bit <<= 1) {
         if (hi & bit) {
             t += 1200;
             *out++ = 0x10030;

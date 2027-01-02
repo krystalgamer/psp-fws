@@ -2,7 +2,6 @@
 /* cflags[100,103,150,152]: -O2 -fno-merge-constants */
 /* compiler[280-352]: 1.9.2 */
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -39,7 +38,9 @@ void func_00000024(void)
         __deregister_frame_info(D_0006126C);
     D_00065DC0 = 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000024);
 #endif
 
@@ -53,7 +54,9 @@ void func_000000AC(void)
             _Jv_RegisterClasses(D_00061268);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_000000AC);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", module_start);
@@ -70,7 +73,9 @@ s32 module_stop(void) {
     func_00044B78();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 s32 module_stop(void) {
     func_0005FF5C();
     return 0;
@@ -809,25 +814,7 @@ extern "C" void func_00000718() {
 
 extern "C" void func_0000D658(void *);
 extern "C" void func_00000718();
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_000007F0(void) {
-    s32 r = 0;
-    if (D_00065DE0 != 0) {
-        if (D_000496A4 != 0) {
-            func_0000D658(D_000496A4);
-        }
-        r = ((s32 (*)(s32, void (*)())) func_00003AA0)(D_00065DE0, func_00000718);
-        if (r == 0 && D_000496A4 != 0) {
-            func_0000D69C((Unk_D_000663E8 *)D_000496A4);
-        }
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 103
 extern "C" s32 func_000007F0(void) {
     s32 r = 0;
     if (D_00065DE0 != 0) {
@@ -1383,7 +1370,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00002348);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00002154);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000215C);
-#else
+#endif
+
+#if FW_VERSION < 300
 void func_0000106C(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
     if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00065DFC == 0)) {
 
@@ -1665,7 +1654,11 @@ void func_0000148C(void) {
     if (D_000496A4 == 0) {
 
     } else {
+#if FW_VERSION >= 103
+        func_00009C08((MsvTitlePage *) D_000496A4);
+#else
         func_00009C08(D_000496A4);
+#endif
     }
 }
 #endif
@@ -1752,9 +1745,7 @@ extern "C" void func_0000193C(void) {
 }
 
 extern "C" void func_0000D658(void *);
-#endif
 
-#if FW_VERSION == 103
 extern "C" void func_00001980(bool mode) {
     if (mode && D_00065DE0 != 0) {
         if (D_000496A4 != 0) {
@@ -1767,27 +1758,8 @@ extern "C" void func_00001980(bool mode) {
         func_000014C0(mode);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00001980(bool mode) {
-    if (mode && D_00065DE0 != 0) {
-        if (D_000496A4 != 0) {
-            func_0000D658(D_000496A4);
-        }
-        if (((s32 (*)(s32, void (*)())) func_00003AA0)(D_00065DE0, func_0000193C) == 0 && D_000496A4 != 0) {
-            func_0000D69C((Unk_D_000663E8 *)D_000496A4);
-        }
-    } else {
-        func_000014C0(mode);
-    }
-}
 
 extern MsvPageCtl *D_0004CE68;
-#endif
-
-#if FW_VERSION == 103
-extern MsvPageCtl *D_0004BFE8;
 #endif
 
 #if FW_VERSION < 201
@@ -1795,7 +1767,7 @@ extern "C" void func_00001A2C(s32 a0) {
 #if FW_VERSION >= 150
     MsvPageCtl *o = D_0004CE68;
 #elif FW_VERSION >= 103
-    MsvPageCtl *o = D_0004BFE8;
+    MsvPageCtl *o = D_0004CE68;
 #else
     MsvPageCtl *o = D_00065DE4;
 #endif

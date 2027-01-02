@@ -29,6 +29,12 @@ typedef struct Interrupt {
 } Interrupt;
 
 /* interrupt manager state, memset by module_bootstart: 0x107C bytes (1.00-2.71), 0x1088 (2.82+); same layout up to 0x107C in every version */
+/* the block that COP0 control register 14 points at (only this field is used here) */
+typedef struct SceThreadK0 {
+    u8 unk0[0x74];
+    s32 userIntrStack; /* 0x74 */
+} SceThreadK0;
+
 typedef struct InterruptInfo {
     u64 levelMasks[12] __attribute__((packed)); /* 0x000: intrs enabled at each level (4 used by SetIntrLevel); accessed by words, high word stored first */
     Interrupt *intrPtrs[67];    /* 0x060 */

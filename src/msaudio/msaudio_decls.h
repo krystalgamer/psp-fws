@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "mg_page.h"
 
 typedef struct MsaudioCtx {
     u8 pad0[0x2D];

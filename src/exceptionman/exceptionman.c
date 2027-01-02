@@ -130,7 +130,7 @@ s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
     }
     cb = &ExcepManCB;
     func->next = cb->defaultHdlr;
-    cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
+    cb->defaultHdlr = func + 1;
     EXC_REBUILD();
     func_00000AAC(intr);
     return 0;
@@ -383,7 +383,7 @@ s32 sceKernelRegisterDefaultExceptionHandler(SceExceptionHandler *func) {
     }
     cb = &ExcepManCB;
     func->next = cb->defaultHdlr;
-    cb->defaultHdlr = (SceExceptionHandler *)((u8 *)func + 8);
+    cb->defaultHdlr = func + 1;
     func_00000470();
     func_00000AAC(intr);
     return 0;

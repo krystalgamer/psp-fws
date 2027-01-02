@@ -1365,7 +1365,7 @@ s32 func_00001FC4(void) {
             goto done;
         }
         {
-            u32 total = *(u16 *)(buf + 2);
+            u32 total = ((UsbbdConfig *)buf)->wTotalLength;
             if (total < wLength) {
                 wLength = total;
             }
@@ -1481,7 +1481,7 @@ s32 func_00001FC4(void) {
             goto done;
         }
         {
-            u32 total = *(u16 *)(buf + 2);
+            u32 total = ((UsbbdConfig *)buf)->wTotalLength;
             if (total < wLength) {
                 wLength = total;
             }

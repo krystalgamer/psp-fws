@@ -1515,8 +1515,8 @@ IsoDirectory *sceIsofsLookupFile(char *path, void *buf, s32 numSectors, s32 *out
             p = (u8 *)buf + off;
             recLen = p[0];
         }
-        if (memcmp(p + 0x21, &skip[0], 1) != 0 && memcmp(p + 0x21, &skip[1], 1) != 0) {
-            if (strcmp(filename, (const char *)(p + 0x21)) == 0) {
+        if (memcmp(((IsoDirectory *)p)->name, &skip[0], 1) != 0 && memcmp(((IsoDirectory *)p)->name, &skip[1], 1) != 0) {
+            if (strcmp(filename, ((IsoDirectory *)p)->name) == 0) {
                 *outRet = 0;
                 return (IsoDirectory *)p;
             }

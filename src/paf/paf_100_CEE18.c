@@ -339,7 +339,7 @@ int paf::PhSText::SetColumnOffset(float off) {
     /* typed fields change the code (one lhu for both flags, other scheduling): offsets as in the asm */
     if (*(float *) ((u8 *) this + 0x148 + PAF_P4_150) != off) {
         *(float *) ((u8 *) this + 0x148 + PAF_P4_150) = off;
-        func_000CDBF8((PhText100_CDBF8 *)this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
+        func_000CDBF8(this, (*((u8 *) this + 0x7C) != 0 || *((u8 *) this + 0x7D) != 0) ? 1 : 2);
     }
 }
 

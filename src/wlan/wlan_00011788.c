@@ -53,7 +53,7 @@ s32 func_000118BC(SceWlanMac *mac, s32 idx, void *dst, u32 len, u32 *out) {
     if (out != NULL && out[0] >= 8)
         out[1] = e->flags;
     e->flags &= ~1;
-    memcpy(dst, e->info + 0x10, len);
+    memcpy(dst, e->info->elements, len);
     sceKernelSignalSema(s->sema3C, 1);
     return 0;
 }

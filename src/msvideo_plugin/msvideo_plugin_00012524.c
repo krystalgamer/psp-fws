@@ -7,7 +7,6 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -37,33 +36,7 @@ s32 func_0001254C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-/* shuttle: whether `dir` has been held long enough to count as another step */
-extern "C" s32 func_0001452C(Obj134E8 *o, s32 dir) {
-    u32 limit = 22;
-
-    if (o->mode == 3 && dir == 3) {
-        limit = 3;
-    } else if (o->mode == -3 && dir == -3) {
-        limit = 3;
-    } else if (o->mode == -3) {
-        limit = 25;
-    }
-    if (o->bA28 == 1) {
-        if ((u32) o->wA2C < limit) {
-            return 0;
-        }
-        o->bA28 = 1;
-        o->wA2C = 0;
-        return 1;
-    }
-    o->bA28 = 1;
-    o->wA2C = 0;
-    return 1;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* shuttle: whether `dir` has been held long enough to count as another step */
 extern "C" s32 func_0001452C(Obj134E8 *o, s32 dir) {
     u32 limit = 22;
@@ -104,13 +77,9 @@ s32 func_00016D1C(s32 a0, void *a1, u32 a2) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void *sce_paf_private_memcpy(void *, const void *, u32);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00016D60(s32 a0, void *a1, s32 *a2) {
     if (a2 != 0 && a1 != 0) {
 #if FW_VERSION >= 103
