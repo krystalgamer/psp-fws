@@ -6583,12 +6583,12 @@ static inline SceModule *findModuleByName(const char *name) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION == 152
 static inline void renameModuleBlock(SceModule *mod) {
     if (mod->moduleBlockId > 0)
         sceKernelRenameUID(mod->moduleBlockId, mod->modName);
 }
 
+#if FW_VERSION == 152
 s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     SceModuleInfo *modInfo;
     SceModule *dup;
@@ -6612,6 +6612,59 @@ s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     mod->attribute = execInfo->modInfoAttribute | (modInfo->modAttribute & ~0x1E00);
     if (!(mod->attribute & 0x1000))
         mod->status |= 0x100;
+    mod->version[0] = modInfo->modVersion[0];
+    mod->version[1] = modInfo->modVersion[1];
+    strncpy(mod->modName, modInfo->modName, 27);
+    mod->terminal = '\0';
+    mod->entryAddr = execInfo->entryAddr;
+    mod->textAddr = execInfo->topAddr;
+    mod->entTop = modInfo->entTop;
+    mod->textSize = execInfo->textSize;
+    mod->dataSize = execInfo->dataSize;
+    mod->bssSize = execInfo->bssSize;
+    mod->stubTop = modInfo->stubTop;
+    mod->gpValue = (u32)modInfo->gpValue;
+    mod->entSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    mod->stubSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+    mod->nSegments = execInfo->numSegments;
+    for (i = 0; i < 4; i++) {
+        mod->segmentAddr[i] = execInfo->segmentAddr[i];
+        mod->segmentSize[i] = execInfo->segmentSize[i];
+    }
+    renameModuleBlock(mod);
+    return 0;
+}
+#elif FW_VERSION < 201
+static inline s32 isKernelModuleInfo(SceModuleInfo *modInfo) {
+    if (modInfo == NULL)
+        return 0;
+    return modInfo->modAttribute & 0x1000;
+}
+
+s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    SceModule *dup;
+    s32 i;
+    if (mod == NULL) {
+        Kprintf("module.c:%s:invalid arg: 0x%p\n", "sceKernelAssignModule", mod);
+        return 0x80020001;
+    }
+    mod->next = NULL;
+    modInfo = execInfo->moduleInfo;
+    dup = findModuleByName(modInfo->modName);
+    if (dup == NULL) {
+        mod->status = 0;
+    } else {
+        Kprintf("module.c:%s:Duplicated module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+        if (dup->attribute & 2) {
+            Kprintf("module.c:%s:Cann't load module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+            return 0x80020139;
+        }
+        mod->status = 0;
+    }
+    if (!isKernelModuleInfo(modInfo))
+        mod->status |= 0x100;
+    mod->attribute = modInfo->modAttribute | execInfo->modInfoAttribute;
     mod->version[0] = modInfo->modVersion[0];
     mod->version[1] = modInfo->modVersion[1];
     strncpy(mod->modName, modInfo->modName, 27);
