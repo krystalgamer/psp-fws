@@ -1082,7 +1082,7 @@ INCLUDE_ASM("nonmatchings/umdman_spk", func_000067F8);
 
 #if FW_VERSION == 150
 s32 func_00006A84(void) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1094,11 +1094,11 @@ s32 func_00006A84(void) {
     ret = func_00005CE4(3);
     if (ret != 0)
         return ret;
-    return func_00005EAC(3, reply, 0);
+    return func_00005EAC(3, &reply, 0);
 }
 #else
 s32 func_00006A84(void) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1110,14 +1110,14 @@ s32 func_00006A84(void) {
     ret = func_00005CE4(3);
     if (ret != 0)
         return ret;
-    return func_00005EAC(3, reply, 0);
+    return func_00005EAC(3, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 150
 s32 func_00006B08(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1134,12 +1134,12 @@ s32 func_00006B08(void) {
     ret = func_00005CE4(4);
     if (ret != 0)
         return ret;
-    return func_00005EAC(4, reply, 0);
+    return func_00005EAC(4, &reply, 0);
 }
 #else
 s32 func_00006B08(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1156,14 +1156,14 @@ s32 func_00006B08(void) {
     ret = func_00005CE4(4);
     if (ret != 0)
         return ret;
-    return func_00005EAC(4, reply, 0);
+    return func_00005EAC(4, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 150
 s32 func_00006BB8(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1180,18 +1180,39 @@ s32 func_00006BB8(void) {
     ret = func_00005CE4(5);
     if (ret != 0)
         return ret;
-    return func_00005EAC(5, reply, 0);
+    return func_00005EAC(5, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman_spk", func_00006BB8);
+s32 func_00006BB8(void) {
+    u8 buf[0x20];
+    u32 reply;
+    s32 ret;
+
+    sceSysregAtaBusClockEnable();
+    sceUmdManGetUmdDrive(0);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return UMD_ERR_INTR;
+    func_0000763C(0xF0003);
+    ret = func_00008410(5, buf);
+    if (ret != 0)
+        return ret;
+    ret = func_0000625C(5, 0x10, buf);
+    if (ret != 0)
+        return ret;
+    sceKernelDcacheInvalidateRange(&D_0000EC30, 0x10);
+    ret = func_00005CE4(5);
+    if (ret != 0)
+        return ret;
+    return func_00005EAC(5, &reply, 0);
+}
 #endif
 
 #if FW_VERSION == 151
 s32 func_00006BB8(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1208,7 +1229,7 @@ s32 func_00006BB8(void) {
     ret = func_00005CE4(5);
     if (ret != 0)
         return ret;
-    return func_00005EAC(5, reply, 0);
+    return func_00005EAC(5, &reply, 0);
 }
 #endif
 
@@ -1265,7 +1286,7 @@ s32 func_00006C68(SceUmdDrive *drive, s32 a1, s32 size, s32 a3, s32 a4, s32 a5) 
 #if FW_VERSION == 150
 s32 func_00006E30(void) {
     u8 buf[0x30];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1278,7 +1299,7 @@ s32 func_00006E30(void) {
     ret = func_00005CE4(9);
     if (ret != 0)
         return ret;
-    return func_00005EAC(9, reply, 0);
+    return func_00005EAC(9, &reply, 0);
 }
 #endif
 
@@ -1337,7 +1358,7 @@ s32 func_00006F84(SceUmdDrive *drive, s32 a1, s32 size, s32 a3, s32 a4, s32 a5) 
 #if FW_VERSION >= 151
 s32 func_00006E30(void) {
     u8 buf[0x30];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1350,19 +1371,19 @@ s32 func_00006E30(void) {
     ret = func_00005CE4(9);
     if (ret != 0)
         return ret;
-    return func_00005EAC(9, reply, 0);
+    return func_00005EAC(9, &reply, 0);
 }
 #endif
 
 s32 func_00006CE0(void) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     func_0000763C(0xF0003);
     ret = func_00005CE4(0xB);
     if (ret != 0)
         return ret;
-    return func_00005EAC(0xB, reply, 0);
+    return func_00005EAC(0xB, &reply, 0);
 }
 
 M2C_UNK *func_00006D6C(void) {
@@ -2336,7 +2357,7 @@ timed_out:
 #endif
 
 s32 func_000081EC(void *buf) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     if (buf == NULL)
@@ -2348,7 +2369,7 @@ s32 func_000081EC(void *buf) {
     ret = func_00005CE4(1);
     if (ret != 0)
         return ret;
-    return func_00005EAC(1, reply, 0);
+    return func_00005EAC(1, &reply, 0);
 }
 
 s32 func_000080B8(s32 arg0) {

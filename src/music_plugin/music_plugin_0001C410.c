@@ -120,7 +120,7 @@ s32 func_0001C638(MusicPlayerObj *arg0) {
 }
 
 void func_0001C66C(MusicPlayerObj *arg0) {
-    func_0001C7C4((struct Obj_1C7C4 *)arg0, func_0001C7B4(arg0));
+    func_0001C7C4(arg0, func_0001C7B4(arg0));
     func_0001EE3C();
 }
 #endif

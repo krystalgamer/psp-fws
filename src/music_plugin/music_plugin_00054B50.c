@@ -422,86 +422,47 @@ s32 func_0005782C(void) {
 #endif
 
 #if FW_VERSION < 201
-void func_00054B6C(s32 *arg0) {
-    func_00057D04(arg0);
-    arg0[0] = (s32) &D_00060EF0;
-    arg0[1] = (s32) &D_00060EF0 + 0x34;
-    arg0[2] = (s32) &D_00060EF0 + 0x4C;
-    arg0[0x11] = 0;
-    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
+Class_00060EF0::Class_00060EF0() {
+    codec = 0;
+    usesEdram = false;
 }
 
-void func_00054BB4(s32 *arg0) {
-    func_00057D04(arg0);
-    arg0[0] = (s32) &D_00060EF0;
-    arg0[1] = (s32) &D_00060EF0 + 0x34;
-    arg0[2] = (s32) &D_00060EF0 + 0x4C;
-    arg0[0x11] = 0;
-    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
-}
-
-extern "C" void func_00057D84(char *);
-extern "C" char D_00060EF0[];
-extern "C" void func_00054BFC(char *arg0);
-
-void func_00054BFC(char *arg0) {
-    func_00057D84(arg0);
-    *(char **)arg0 = D_00060EF0;
-    *(char **)(arg0 + 4) = D_00060EF0 + 0x34;
-    *(char **)(arg0 + 8) = D_00060EF0 + 0x4C;
-    *(s8 *)(arg0 + 0x4132) = 0;
-    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
-}
-
-extern "C" void func_00054C50(char *arg0);
-
-void func_00054C50(char *arg0) {
-    func_00057D84(arg0);
-    *(char **)arg0 = D_00060EF0;
-    *(char **)(arg0 + 4) = D_00060EF0 + 0x34;
-    *(char **)(arg0 + 8) = D_00060EF0 + 0x4C;
-    *(s8 *)(arg0 + 0x4132) = 0;
-    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+Class_00060EF0::Class_00060EF0(s32 priority) : Class_00061198(priority) {
+    usesEdram = false;
+    codec = (AudiocodecCtx *) (((s32) codecMem + 63) & ~63);
 }
 
 Class_00060EF0::~Class_00060EF0() {
-    if (unk44 != 0) {
-        unk44 = 0;
+    if (codec != 0) {
+        codec = 0;
     }
 }
 
-void func_00054D84(void) {
-
+void Class_00060EF0::SetChannelInfo(const u8 *src, s32 mode) {
 }
 
-extern "C" s32 sceAudiocodecCheckNeedMem(u32 *, s32);
-extern "C" s32 sceAudiocodecGetEDRAM(u32 *, s32);
-extern "C" s32 sceAudiocodecInit(u32 *, s32);
+extern "C" {
+s32 sceAudiocodecCheckNeedMem(AudiocodecCtx *, s32);
+s32 sceAudiocodecGetEDRAM(AudiocodecCtx *, s32);
+s32 sceAudiocodecInit(AudiocodecCtx *, s32);
+}
 
-struct Obj_54D8C {
-    u8 pad0[0x44];
-    u32 *buf;
-    u8 pad1[0x4132 - 0x48];
-    u8 used_edram;
-    s32 Method_54D8C();
-};
-
-s32 Obj_54D8C::Method_54D8C() {
+s32 Class_00060EF0::InitCodec() {
     s32 r;
-    if (this->buf == 0) return 4;
-    r = sceAudiocodecCheckNeedMem(this->buf, 0x1002);
+    if (codec == 0) return 4;
+    r = sceAudiocodecCheckNeedMem(codec, 0x1002);
     if (r < 0) return 0x61;
-    if (this->buf[4] >= 0x4040) return 4;
-    r = sceAudiocodecGetEDRAM(this->buf, 0x1002);
+    if (codec->neededMem >= 0x4040) return 4;
+    r = sceAudiocodecGetEDRAM(codec, 0x1002);
     if (r == 0) {
-        this->used_edram = 1;
+        usesEdram = true;
     } else if (r == (s32)0x807F0003) {
-        this->used_edram = 0;
-        this->buf[3] = ((u32)this + 0x132) & ~0x3F;
+        usesEdram = false;
+        codec->edram = (u32) edramMem & ~0x3F;
     } else {
         return -1;
     }
-    r = sceAudiocodecInit(this->buf, 0x1002);
+    r = sceAudiocodecInit(codec, 0x1002);
     if (r < 0) return -1;
     return 0;
 }

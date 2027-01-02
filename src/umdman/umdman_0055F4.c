@@ -720,7 +720,7 @@ s32 func_00009370(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPai
 
 #if FW_VERSION == 103
 s32 sceUmdManSPKStartStep1(void) {
-    u8 reply[0x10];
+    u32 reply;
     SceUmdDrive *drive;
     s32 ret;
 
@@ -735,7 +735,7 @@ s32 sceUmdManSPKStartStep1(void) {
         sceKernelSignalSema(drive->semaId, 1);
         return ret;
     }
-    ret = sceUmdManSPKEndCmd(3, reply, 0);
+    ret = sceUmdManSPKEndCmd(3, &reply, 0);
     sceKernelSignalSema(drive->semaId, 1);
     return ret;
 }
@@ -744,7 +744,7 @@ s32 sceUmdManSPKStartStep1(void) {
 #if FW_VERSION == 100
 s32 sceUmdManSPKStartStep2(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -759,14 +759,14 @@ s32 sceUmdManSPKStartStep2(void) {
     ret = sceUmdManSPKStartCmd(4);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(4, reply, 0);
+    return sceUmdManSPKEndCmd(4, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 103
 s32 sceUmdManSPKStartStep2(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     SceUmdDrive *drive;
     s32 ret;
 
@@ -791,7 +791,7 @@ s32 sceUmdManSPKStartStep2(void) {
         sceKernelSignalSema(drive->semaId, 1);
         return ret;
     }
-    ret = sceUmdManSPKEndCmd(4, reply, 0);
+    ret = sceUmdManSPKEndCmd(4, &reply, 0);
     sceKernelSignalSema(drive->semaId, 1);
     return ret;
 }
@@ -800,7 +800,7 @@ s32 sceUmdManSPKStartStep2(void) {
 #if FW_VERSION == 102
 s32 sceUmdManSPKStartStep2(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -814,14 +814,14 @@ s32 sceUmdManSPKStartStep2(void) {
     ret = sceUmdManSPKStartCmd(4);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(4, reply, 0);
+    return sceUmdManSPKEndCmd(4, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 100
 s32 sceUmdManSPKStartStep3(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -836,14 +836,14 @@ s32 sceUmdManSPKStartStep3(void) {
     ret = sceUmdManSPKStartCmd(5);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(5, reply, 0);
+    return sceUmdManSPKEndCmd(5, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 103
 s32 sceUmdManSPKStartStep3(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     SceUmdDrive *drive;
     s32 ret;
 
@@ -868,7 +868,7 @@ s32 sceUmdManSPKStartStep3(void) {
         sceKernelSignalSema(drive->semaId, 1);
         return ret;
     }
-    ret = sceUmdManSPKEndCmd(5, reply, 0);
+    ret = sceUmdManSPKEndCmd(5, &reply, 0);
     sceKernelSignalSema(drive->semaId, 1);
     return ret;
 }
@@ -877,7 +877,7 @@ s32 sceUmdManSPKStartStep3(void) {
 #if FW_VERSION == 102
 s32 sceUmdManSPKStartStep3(void) {
     u8 buf[0x20];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -891,7 +891,7 @@ s32 sceUmdManSPKStartStep3(void) {
     ret = sceUmdManSPKStartCmd(5);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(5, reply, 0);
+    return sceUmdManSPKEndCmd(5, &reply, 0);
 }
 #endif
 
@@ -1008,7 +1008,7 @@ s32 sceUmdManSPKStartStep4(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4, s
 #if FW_VERSION < 103
 s32 sceUmdManSPKStartStep5(void) {
     u8 buf[0x30];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1019,14 +1019,14 @@ s32 sceUmdManSPKStartStep5(void) {
     ret = sceUmdManSPKStartCmd(9);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(9, reply, 0);
+    return sceUmdManSPKEndCmd(9, &reply, 0);
 }
 #endif
 
 #if FW_VERSION == 103
 s32 sceUmdManSPKStartStep5(void) {
     u8 buf[0x30];
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceSysregAtaBusClockEnable();
@@ -1039,20 +1039,20 @@ s32 sceUmdManSPKStartStep5(void) {
     ret = sceUmdManSPKStartCmd(9);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(9, reply, 0);
+    return sceUmdManSPKEndCmd(9, &reply, 0);
 }
 #endif
 
 #if FW_VERSION < 150
 s32 func_00006CE0(void) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     sceUmdManSPKEnableIntr(0xF0003);
     ret = sceUmdManSPKStartCmd(0xB);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(0xB, reply, 0);
+    return sceUmdManSPKEndCmd(0xB, &reply, 0);
 }
 
 M2C_UNK *func_00006D6C(void) {
@@ -2030,7 +2030,7 @@ timed_out:
 
 #if FW_VERSION < 150
 s32 func_000081EC(void *buf) {
-    u8 reply[0x10];
+    u32 reply;
     s32 ret;
 
     if (buf == NULL)
@@ -2042,7 +2042,7 @@ s32 func_000081EC(void *buf) {
     ret = sceUmdManSPKStartCmd(1);
     if (ret != 0)
         return ret;
-    return sceUmdManSPKEndCmd(1, reply, 0);
+    return sceUmdManSPKEndCmd(1, &reply, 0);
 }
 
 s32 func_0000A918(s32 arg0) {

@@ -99,6 +99,10 @@ typedef struct MusicTagHdr30 {
     s32 unk34;
 } MusicTagHdr30;
 
+#if defined(__cplusplus) && FW_VERSION < 201
+class MusicPlayer;
+typedef MusicPlayer MusicPlayerObj;
+#else
 typedef struct MusicPlayerObj {
     void *vt;
     s32 unk04;
@@ -118,6 +122,7 @@ typedef struct MusicPlayerObj {
     s32 unk418;
     s32 unk41C;
 } MusicPlayerObj;
+#endif
 
 typedef struct MusicThreadCtrl {
     void *vt;
@@ -209,7 +214,6 @@ struct Item15C1C;
 struct Item3DBC0;
 struct List1744C;
 struct Node35;
-struct Obj1D94C;
 struct Obj3DBC0;
 struct Obj40878;
 struct Obj40C64;
@@ -218,7 +222,6 @@ struct Obj49B30;
 struct Obj4DAB0;
 struct Obj5757C;
 struct Obj_171A8;
-struct Obj_1C7C4;
 struct Obj_40B88;
 struct Obj_4DD94;
 struct RbNode_18AD4;
@@ -446,6 +449,42 @@ class Class_0005D078 {
 public:
     virtual ~Class_0005D078();
 };
+#if FW_VERSION < 201
+struct MusicDatabase;
+#if FW_VERSION < 150
+/* base class inferred: the constructor stores the database before the vtable pointer */
+struct MusicDatabaseUser {
+    MusicDbRef database;
+    MusicDatabaseUser(MusicDbRef db) : database(db) {}
+};
+#endif
+/* the track player (name inferred) */
+class MusicPlayer
+#if FW_VERSION < 150
+    : public MusicDatabaseUser
+#endif
+{
+public:
+    MusicPlayer(MusicDatabase *db);
+    virtual ~MusicPlayer();
+#if FW_VERSION >= 150
+    MusicDbRef database;        /* 0x04 */
+#endif
+    s32 unk08;                  /* the current group */
+    s32 unk0C;
+    u32 unk10;
+    u8 unk14;                   /* a track is open (inferred) */
+#if FW_VERSION < 150
+#if FW_VERSION == 103
+    char path[0x104];           /* 0x15: of the track that plays */
+#else
+    char path[0x401];
+#endif
+    s32 unk418;                 /* 0x418 (1.00), 0x11C (1.03) */
+    s32 unk41C;
+#endif
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1599,6 +1638,42 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* a buffer passed to and returned by a decoder */
+struct AudioBuf {
+    u8 *data;
+    s32 f04;
+    s32 size;
+    float f0C;
+    float f10;
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+    u8 f20;
+    u16 f22;
+    u16 f24;
+};
+/* sceAudiocodec context (names as in pspsdk's pspaudiocodec) */
+struct AudiocodecCtx {
+    s32 unk00[2];
+    s32 err;                /* 0x08 */
+    u32 edram;              /* 0x0C */
+    u32 neededMem;          /* 0x10 */
+    s32 inited;             /* 0x14 */
+    u8 *inBuf;              /* 0x18 */
+    s32 unk1C;
+    u8 *outBuf;             /* 0x20 */
+    s32 outSize;            /* 0x24 */
+    union {                 /* 0x28: by codec */
+        s32 inSize;         /* MP3 */
+        struct {
+            u8 channelInfo[4];  /* name inferred */
+            u8 unk2C[4];
+            s32 unk30;
+            s32 unk34;
+            s32 unk38;
+        } at3p;
+    };
+};
 /* vtable _ZTV14Class_00060B50 is data (vptr = label - 8 + 8) */
 class Class_00060B50 : public Class_00060D70, public Class_00060D58, public Class_00060B08 {
 public:
@@ -1614,9 +1689,10 @@ public:
     virtual void b10();
     virtual void b14();
     virtual void b18();
-    virtual void b1C();
-    virtual void b20();
-    virtual void b24();
+    /* overridden by each decoder (names inferred) */
+    virtual s32 InitCodec() = 0;                                /* +0x1C */
+    virtual s32 ReleaseCodec() = 0;                             /* +0x20 */
+    virtual s32 Decode(AudioBuf *inBuf, AudioBuf *outBuf) = 0;  /* +0x24 */
 };
 #endif
 
@@ -2092,44 +2168,84 @@ public:
 /* vtable _ZTV14Class_00061198 is data (vptr = label - 8 + 8) */
 class Class_00061198 : public Class_00060B50 {
 public:
+#if FW_VERSION <= 152
+    Class_00061198();
+    Class_00061198(s32 priority);
+#endif
     virtual ~Class_00061198();
-    virtual void e28();
+    virtual void SetChannelInfo(const u8 *src, s32 mode) = 0;   /* +0x28 (name inferred) */
 };
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060EF0 is data (vptr = label - 8 + 8) */
+/* the MP3 decoder */
 class Class_00060EF0 : public Class_00061198 {
 public:
+#if FW_VERSION <= 152
+    Class_00060EF0();
+    Class_00060EF0(s32 priority);
+#endif
     virtual ~Class_00060EF0();
+    virtual s32 InitCodec();
+    virtual s32 ReleaseCodec();
+    virtual s32 Decode(AudioBuf *inBuf, AudioBuf *outBuf);
+    virtual void SetChannelInfo(const u8 *src, s32 mode);
 #if FW_VERSION > 152
     u8 padC[0x38];
 #endif
-    s32 unk44;
+    AudiocodecCtx *codec;       /* 0x44: points into codecMem, 64-byte aligned */
+    u8 codecMem[0xEA];          /* 0x48 */
+    u8 edramMem[0x4000];        /* 0x132: used when there is no free EDRAM */
+    bool usesEdram;             /* 0x4132 */
 };
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060FB8 is data (vptr = label - 8 + 8) */
+/* the ATRAC3plus decoder */
 class Class_00060FB8 : public Class_00061198 {
 public:
+#if FW_VERSION <= 152
+    Class_00060FB8();
+    Class_00060FB8(s32 priority);
+#endif
     virtual ~Class_00060FB8();
+    virtual s32 InitCodec();
+    virtual s32 ReleaseCodec();
+    virtual s32 Decode(AudioBuf *inBuf, AudioBuf *outBuf);
+    virtual void SetChannelInfo(const u8 *src, s32 mode);
 #if FW_VERSION > 152
     u8 padC[0x38];
 #endif
-    s32 unk44;
+    AudiocodecCtx *codec;       /* 0x44: points into codecMem, 64-byte aligned */
+    u8 codecMem[0xEA];          /* 0x48 */
+    u8 edramMem[0x8000];        /* 0x132: used when there is no free EDRAM */
+    bool usesEdram;             /* 0x8132 */
 };
 #endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00061028 is data (vptr = label - 8 + 8) */
+/* the ATRAC3 decoder */
 class Class_00061028 : public Class_00061198 {
 public:
+#if FW_VERSION <= 152
+    Class_00061028();
+    Class_00061028(s32 priority);
+#endif
     virtual ~Class_00061028();
+    virtual s32 InitCodec();
+    virtual s32 ReleaseCodec();
+    virtual s32 Decode(AudioBuf *inBuf, AudioBuf *outBuf);
+    virtual void SetChannelInfo(const u8 *src, s32 mode);
 #if FW_VERSION > 152
     u8 padC[0x38];
 #endif
-    s32 unk44;
+    AudiocodecCtx *codec;       /* 0x44: points into codecMem, 64-byte aligned */
+    u8 codecMem[0xEA];          /* 0x48 */
+    u8 edramMem[0x4000];        /* 0x132: used when there is no free EDRAM */
+    bool usesEdram;             /* 0x4132 */
 };
 #endif
 
@@ -5972,13 +6088,13 @@ s32 func_00015B1C(void);
 s32 func_00015B4C(void);
 s32 func_00015C0C(void);
 s32 func_00015C3C(s32 arg0);
-s32 func_00016418(s32, struct Node35 *x);
+s32 func_00016418(MusicDbRef, struct Node35 *x);
 struct Node34;
-s32 func_000164F0(s32, struct Node34 *);
-s32 func_00016728(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000164F0(MusicDbRef, struct Node34 *);
+s32 func_00016728(MusicDbRef arg0, s32 arg1, s32 arg2);
 s32 func_00016774(MusicDbRef arg0, s32 arg1, M2C_UNK arg2);
-s32 func_000167C0(s32 arg0, s32 arg1, M2C_UNK arg2);
-s32 func_0001680C(s32 arg0, s32 arg1, s32 arg2);
+s32 func_000167C0(MusicDbRef arg0, s32 arg1, M2C_UNK arg2);
+s32 func_0001680C(MusicDbRef arg0, s32 arg1, s32 arg2);
 s32 func_00016850(MusicDbRef arg0, s32 arg1, M2C_UNK arg2);
 s32 func_0001689C(MusicDbRef arg0, s32 arg1);
 struct Self168F8;
@@ -6007,11 +6123,11 @@ s32 func_00016E18(s32, s32, s32);
 s32 func_00017BA8(MusicDbRef arg0, s32 arg1);
 s32 func_00017BC4(MusicDbRef, s32, s32);
 s32 func_00017C30(MusicDbRef, s32, s32);
-void func_00017CF0(s32 arg0, s32 arg1);
-void func_00017D0C(s32 arg0, s32 arg1);
+void func_00017CF0(MusicDbRef arg0, s32 arg1);
+void func_00017D0C(MusicDbRef arg0, s32 arg1);
 void func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);
-void func_00017D88(s32 arg0, s32 arg1);
-void func_00017DA4(s32 arg0, s32 arg1);
+void func_00017D88(MusicDbRef arg0, s32 arg1);
+void func_00017DA4(MusicDbRef arg0, s32 arg1);
 void func_00017DC0(MusicDbRef arg0, s32 arg1);
 void func_00017DDC(MusicDbRef arg0, s32 arg1);
 s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32);
@@ -6127,10 +6243,14 @@ s32 func_0001BAB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0001BC1C(s32 **arg0);
 void func_0001BC54(s32 **arg0);
 void func_0001BC8C(s32 **arg0);
-void func_0001BCCC(s32 arg0);
+void func_0001BCCC(MusicPlayerObj *player);
 s32 func_0001BCE8(void);
+#if FW_VERSION < 201
+s32 func_0001C370(MusicPlayerObj *player);
+#else
 struct Obj1C1A0;
 s32 func_0001C370(struct Obj1C1A0 *obj);
+#endif
 s32 func_0001C410(MusicPlayerObj *arg0);
 s32 func_0001C44C(MusicPlayerObj *arg0);
 s32 func_0001C480(MusicPlayerObj *arg0);
@@ -6144,7 +6264,7 @@ s32 func_0001C604(MusicPlayerObj *arg0);
 s32 func_0001C638(MusicPlayerObj *arg0);
 void func_0001C66C(MusicPlayerObj *arg0);
 s32 func_0001C7B4(MusicPlayerObj *arg0);
-s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32);
+s32 func_0001C7C4(MusicPlayerObj *obj, s32);
 s32 func_0001C8A8(MusicPlayerObj *arg0);
 s32 func_0001C918(MusicPlayerObj *obj, s32 arg1);
 s32 func_0001C970(MusicPlayerObj *arg0);
@@ -6156,9 +6276,9 @@ s32 func_0001C9C0(s32 arg0, s32 arg1);
 void func_0001C9D0(void);
 s32 func_0001CBC0(MusicVer201 *arg0);
 s32 func_0001CCDC(MusicVer201 *arg0);
-void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2);
+void func_0001D038(MusicPlayerObj *arg0, s32 arg1, s32 arg2);
 s32 func_0001D114(s32, s32);
-s32 func_0001D1B0(MusicMainObj *s32);
+s32 func_0001D1B0(MusicPlayerObj *player);
 s32 func_0001D230(MusicPlayerObj *player, s32 index);
 #if FW_VERSION == 103
 void func_0001D3A8(s32 **arg0);
@@ -7248,7 +7368,7 @@ long sce_paf_private_strtol(const char *s, char **end, int base);
 extern "C" s32 func_00003000(void);
 extern "C" void func_0000B608(void);
 extern "C" void func_00004200(s32 arg0, s32 arg1);
-extern "C" s32 func_0001D94C(struct Obj1D94C *arg0);
+extern "C" s32 func_0001D94C(MusicPlayerObj *arg0);
 extern u8 D_00061E31;
 struct V16_15C1C { s32 a, b, c, d; };
 V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item, s32, void *, s32);
@@ -7278,10 +7398,6 @@ s32 func_0002DB38(s32 *arg0, const char *arg1);
 void func_0002DB84(s32 *arg0, s32 *arg1);
 void func_0002DBA0(s32 *arg0, s32 *arg1);
 extern char D_00060EF0[];
-void func_00054B6C(s32 *arg0);
-void func_00054BB4(s32 *arg0);
-void func_00055424(s32 *arg0);
-void func_0005546C(s32 *arg0);
 u8 func_0004B9DC(MusicFlags *arg0);
 s32 func_0004BA80(MusicFlags *arg0);
 s32 func_0004BAA4(void *arg0);
@@ -7514,7 +7630,6 @@ s32 func_00055700(void);
 void func_000557FC(MusicPlayCtx *arg0);
 s32 func_000559A8(s32);
 s32 func_000559EC(s32);
-s32 func_00055B1C(void);
 void func_00055C84(s32 arg0);
 void func_00055CA0(s32 arg0);
 void func_00055CBC(s32 arg0);
@@ -7602,8 +7717,6 @@ void func_00057BA8(void *arg0, s32 arg1);
 void func_00057BBC(s32 **arg0);
 void func_00057BCC(s32 **arg0);
 void func_00057BDC(s32 **arg0);
-void func_00057D04(s32 *arg0);
-void func_00057D44(s32 *arg0);
 s32 func_00057E3C(s32);
 s32 func_00057E74(s32);
 void func_00057EBC(s32 arg0);
