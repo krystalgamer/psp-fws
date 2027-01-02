@@ -2,6 +2,13 @@
 #ifndef WLAN_BUS_H
 #define WLAN_BUS_H
 
+static inline u32 readBusStatus(SceWlanBus *bus) {
+    s32 intr = sceKernelCpuSuspendIntr();
+    u32 val = *bus->statusReg;
+    sceKernelCpuResumeIntrWithSync(intr);
+    return val;
+}
+
 static inline void waitBusReady(SceWlanBus *bus, u32 timeout) {
     u32 bits;
     s32 intr;
@@ -18,21 +25,16 @@ static inline void waitBusReady(SceWlanBus *bus, u32 timeout) {
 
 static inline s32 waitBusDone(SceWlanBus *bus, u32 timeout) {
     u32 bits;
-    s32 intr;
     u32 st;
     s32 ret;
 
-    intr = sceKernelCpuSuspendIntr();
-    st = *bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
+    st = readBusStatus(bus);
     if ((st & 0x1000) == 0) {
         ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
         sceKernelClearEventFlag(bus->evf, ~2);
         if (ret == (s32)0x800201A8)
             return -1;
-        intr = sceKernelCpuSuspendIntr();
-        st = *bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
+        st = readBusStatus(bus);
     }
     if (st & 0x200)
         return -2;
@@ -70,13 +72,6 @@ static inline void writeBusCmd(SceWlanBus *bus, u32 cmd) {
 static inline u32 readBusCtrl(SceWlanBus *bus) {
     s32 intr = sceKernelCpuSuspendIntr();
     u32 val = *bus->reg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    return val;
-}
-
-static inline u32 readBusStatus(SceWlanBus *bus) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    u32 val = *bus->statusReg;
     sceKernelCpuResumeIntrWithSync(intr);
     return val;
 }

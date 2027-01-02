@@ -1345,11 +1345,7 @@ INCLUDE_RODATA("nonmatchings/wlan", D_00018CC8);
 INCLUDE_ASM("nonmatchings/wlan", func_0000131C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan", func_00001118);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #if FW_VERSION == 103
 s32 func_000035B8(SceWlanSoftc *sc);
 #endif
@@ -1423,6 +1419,298 @@ static __inline__ void wlanLedStart(SceWlanMac *mac, u32 *pattern) {
     sceLedSetMode(1, 2, pattern);
 }
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00002C50(SceSize args, void *argp);
+
+/* runs the chip initialisation in a thread of its own; negative: failed */
+static inline s32 wlanChipInit(SceWlanSoftc *sc) {
+    s32 ret;
+    SceUID thread;
+
+    thread = sceKernelCreateThread("SceWlanChipInit", func_00002C50, 0x78, 0x800, 0x200001, NULL);
+    sc->thread264 = thread;
+    ret = sceKernelStartThread(thread, 4, &sc);
+    if (ret != 0)
+        return -1;
+    ret = sceKernelWaitThreadEnd(thread, NULL);
+    if (ret == 0x800201AC)
+        func_0000A98C(sc->mac, 0x80000002, NULL);
+    sceKernelDeleteThread(thread);
+    sc->thread264 = 0;
+    return ret;
+}
+
+/* the driver thread: handles the messages of the interface, the power callbacks and the interrupt handler */
+s32 func_00001118(SceSize args, void *argp) {
+    SceWlanSoftc *sc = *(SceWlanSoftc **)argp;
+    SceWlanMac *mac = sc->mac;
+    s32 kick = 0;
+    SceWlanMsg *msg;
+
+    func_00001B5C(sceSysconGetWlanSwitch() != 0, sc);
+    sc->running = 1;
+    while (sc->running) {
+        SceWlanMsg *rcv;
+
+        sceKernelReceiveMbx(sc->mbx, &rcv, NULL);
+        msg = rcv;
+        /* suspended or about to be */
+        if ((sc->flags & 0x1000) || (sc->flags & 0x2000)) {
+            switch (msg->cmd) {
+            case 0x80000001:
+            case 0x80000002:
+            case 0x80000005:
+            case 0x80000006:
+            case 0x80000007:
+            case 0x80000008:
+            case 0x80000009:
+            case 0x8000000C:
+            case 0x8000000D:
+            case 0xC0000000:
+                break;
+            case 0x8000000A:
+                sceNetSendIfEvent(&sc->ifh, 1, 0x80410D16);
+                break;
+            case 0x8000000B:
+                sceNetSendIfEvent(&sc->ifh, 2, 0x80410D16);
+                break;
+            case 0x8000000E:
+                func_000030AC(sc, msg->arg);
+                sc->flags |= 0x1000;
+                sc->flags &= ~0x2000;
+                break;
+            case 0x8000000F:
+                func_000033A0(sc, msg->arg);
+                sc->flags &= ~0x1000;
+                break;
+            case 0:
+            default:
+                sceNetSendIfEvent(&sc->ifh, 4, 0x80410D16);
+                break;
+            }
+            if (msg->state & 2) {
+                wlanMsgClear(msg);
+            }
+        } else {
+            /* the cases are in the order of the original source (seen in its register numbering) */
+            switch (msg->cmd) {
+            case 0x80000001:
+                if (!(sc->flags & 0x800) && sc->unk004 != 1) {
+                    s16 rx[2];
+                    s32 len;
+
+                    sceLedSetMode(1, 2, s_ledActive);
+                    len = mac->rxRecv != NULL ? wlanReceive(sc, mac, rx) : 0;
+                    if (len != 0) {
+                        u8 *p = (u8 *)sc->unk2B8;
+                        u8 *q = p + 0x18;
+
+                        len -= 0x18;
+                        memmove(q, p + 0x10, 0xC);
+                        func_00002F60(&sc->ifh, q, len, rx[0], rx[1]);
+                    }
+                }
+                if (!(sc->flags & 0x800) && mac->gameStop != NULL)
+                    mac->gameStop(mac, 1);
+                break;
+            case 0x80000002:
+                if (sc->flags & 0x800) {
+                    sceLedSetMode(1, 2, s_ledGame);
+                    break;
+                }
+                if ((sc->flags & 0x40) && (sc->unk004 == 1 || mac->unk168 == 1)) {
+                    sc->flags &= ~0x100;
+                    func_00002DC4(sc);
+                    break;
+                }
+                sceLedSetMode(1, 2, s_ledActive);
+                while (1) {
+                    SceWlanQEnt *e;
+
+                    if (mac->unk168 == 1)
+                        break;
+                    e = func_000066A4(&sc->q2A8);
+
+                    if (e == NULL)
+                        break;
+                    if (mac->txSend != NULL && mac->txSend(mac, e->buf, e->unkC) < 0) {
+                        func_00006640(&sc->q2A8, e);
+                        break;
+                    }
+                    sceKernelWaitSema(sc->poolSema, 1, NULL);
+                    e->inUse = 0;
+                    sc->poolNext = e;
+                    sceKernelSignalSema(sc->poolSema, 1);
+                }
+                sc->flags &= ~0x100;
+                kick = 1;
+                break;
+            case 0x80000006:
+            case 0x80000007: {
+                s32 intr = sceKernelCpuSuspendIntr();
+                s32 cmd;
+
+                cmd = msg->cmd;
+                msg->state &= ~1;
+                sceKernelCpuResumeIntr(intr);
+                if (cmd == 0x80000006) {
+                    if (sc->flags & 0x80) {
+                        scePowerWlanDeactivate();
+                        sc->flags &= ~0x80;
+                    }
+                    if (wlanChipInit(sc) < 0)
+                        break;
+                    func_00009678(sc->mac, 0);
+                    sceLedSetMode(1, 0, 0);
+                    sc->flags |= 0x200;
+                } else {
+                    if (sc->flags & 0x80) {
+                        scePowerWlanDeactivate();
+                        sc->flags &= ~0x80;
+                    }
+                    sc->flags &= ~0x200;
+                    sceLedSetMode(1, 0, 0);
+                    func_00006D74(mac);
+                    func_00000330(sc);
+                }
+                break;
+            }
+            case 0x8000000A:
+                if (sc->flags & 0x200) {
+                    SceWlanMac *m = sc->mac;
+
+                    if (!(sc->flags & 0x80)) {
+                        scePowerWlanActivate();
+                        sc->flags |= 0x80;
+                        func_0000970C(m, 1);
+                        sceLedSetMode(1, 2, s_ledActive);
+                    }
+                    sc->flags &= ~0x100;
+                    if (m->gameStop != NULL)
+                        m->gameStop(m, 1);
+                    sc->unk004 = 2;
+                    m->unk168 = 0;
+                    sceNetSendIfEvent(&sc->ifh, 1, 0);
+                } else {
+                    sceNetSendIfEvent(&sc->ifh, 1, 0x80410D0C);
+                }
+                break;
+            case 0x8000000B:
+                if ((sc->flags & 0x200) && (sc->flags & 0x80)) {
+                    SceWlanMac *m = sc->mac;
+
+                    scePowerWlanDeactivate();
+                    sc->flags &= ~0x80;
+                    func_00009678(m, 1);
+                }
+                sceLedSetMode(1, 0, 0);
+                sceNetSendIfEvent(&sc->ifh, 2, 0);
+                break;
+            case 0x80000005:
+                if (sc->flags & 0x200) {
+                    sc->flags &= ~0x200;
+                    sceLedSetMode(1, 0, 0);
+                    func_00006D74(mac);
+                    if ((sc->flags & 1) || (sc->flags & 8)) {
+                        func_00002818(sc);
+                        memset(&sc->bss, 0, sizeof(sc->bss));
+                        sc->flags &= ~1;
+                        sc->flags &= ~8;
+                        sc->unk254 = 0;
+                        sc->unk256 = 0;
+                    }
+                    if (sc->flags & 0x800) {
+                        SceWlanMac *m = sc->mac;
+                        s32 i;
+
+                        for (i = 0; i < m->nAddrs; i++)
+                            wlanFreeEnt(sc, (u8 *)m->bss[i]);
+                        func_000067B8(sc, m->bss);
+                        sc->flags &= ~0x800;
+                    }
+                }
+                if (sc->flags & 0x80) {
+                    scePowerWlanDeactivate();
+                    sc->flags &= ~0x80;
+                }
+                sc->running = 0;
+                break;
+            case 0x80000008:
+                if (sc->flags & 0x800)
+                    break;
+                if (sc->flags & 0x40) {
+                    wlanPowerMode(sc, 3);
+                    sc->unk004 = 1;
+                }
+                break;
+            case 0x80000009:
+                if (sc->flags & 0x800)
+                    break;
+                if (sc->flags & 0x40) {
+                    sc->unk004 = 2;
+                    if (func_000066FC((s32 *)&sc->q2A8) != 0) {
+                        SceWlanMsg *m = func_0000840C(sc, sizeof(SceWlanMsg));
+
+                        __builtin_memset(m, 0, sizeof(*m));
+                        m->cmd = 0x80000002;
+                        sceKernelSendMbx(sc->mbx, m);
+                    }
+                }
+                break;
+            case 0xC0000000:
+                if (sc->switchState != 0)
+                    func_0000ABA0(mac);
+                break;
+            case 0x8000000C: {
+                u8 rate[0x10];
+
+                rate[1] = mac->unk150;
+                func_0000A98C(sc->mac, 0x105, rate);
+                break;
+            }
+            case 0x8000000D:
+                wlanMsgClear(msg);
+                kick = 1;
+                break;
+            case 2:
+                sceLedSetMode(1, 2, s_ledActive);
+                /* fallthrough */
+            default: {
+                s32 led;
+
+                if (mac->status & 1) {
+                    led = 0;
+                    if (!(sc->flags & 0x80)) {
+                        func_0000970C(mac, 1);
+                        led = 1;
+                    }
+                    func_000037CC(sc, msg->cmd, (SceWlanCmdReq *) msg->data);
+                    if (led) {
+                        func_00009678(mac, 1);
+                        sceLedSetMode(1, 0, 0);
+                    }
+                } else {
+                    sceNetSendIfEvent(&sc->ifh, 4, 0x80410D0C);
+                }
+                break;
+            }
+            }
+        }
+        if (!(msg->state & 2))
+            func_000067B8(sc, msg);
+        if (kick) {
+            func_00002DC4(sc);
+            kick = 0;
+        }
+    }
+    sceKernelExitDeleteThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 /* the driver thread: handles the messages of the interface, the power callbacks and the interrupt handler */
 s32 func_00001118(SceSize args, void *argp) {
     SceWlanSoftc *sc = *(SceWlanSoftc **)argp;
