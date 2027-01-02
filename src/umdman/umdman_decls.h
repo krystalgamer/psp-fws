@@ -476,7 +476,7 @@ s32 func_00001968(void);
 void func_000019DC(s32 arg0);
 s32 func_00001A44(void);
 s32 func_00001B54(void);
-void func_00001B6C(s32 arg0);
+void func_00001B6C(s32 error);
 void func_00001BD8(s32 arg0);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00001BE4(void);
@@ -657,7 +657,7 @@ M2C_UNK *func_00006D6C(void);
 void func_00007148(s32 arg0);
 s32 func_00007184(void);
 s32 func_000072E0(void);
-void func_00007328(s32 arg0);
+void func_00007328(s32 flags);
 s32 func_000073D4(s32 unused, s32 *arg);
 s32 func_00007480(void);
 s32 func_00007660(void);
@@ -678,7 +678,7 @@ s32 func_00007B48(void);
 s32 func_00007B94(void);
 void func_00007BC8(u32 *src, u32 size);
 s32 func_00007BC8_v152(void);
-void func_00007BD4(s32 arg0);
+void func_00007BD4(s32 size);
 s32 func_00007BE8(void);
 void func_00007C08(s32 arg0, s32 arg1);
 M2C_UNK *func_00007C24(void);
@@ -696,7 +696,7 @@ void func_00007CD0(void);
 #endif
 s32 func_00007E38(s32 a, s32 b);
 s32 func_00007F24(u32 *stat, u32 *out);
-s32 func_000080B8(s32 arg0);
+s32 func_000080B8(s32 ptr);
 s32 func_000081EC(void *buf);
 s32 func_00008274(s32 arg0);
 s32 func_00008284(); /* 1.00: (s32, s32 *) callback */
@@ -764,11 +764,11 @@ s32 func_0000A024();
 #endif
 s32 func_0000A084(void);
 s32 func_0000A0B4(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
-s32 func_0000A190(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0000A190(s32 intrNo, s32 arg, s32 arg2);
 #if FW_VERSION == 201
 s32 func_0000A28C(void);
 #endif
-void func_0000A2B8(s32 arg0, s32 arg1);
+void func_0000A2B8(s32 stat, s32 out);
 s32 func_0000A2EC(void);
 s32 func_0000A30C(void);
 void func_0000A33C(void);
@@ -797,7 +797,7 @@ s32 func_0000A838(void);
 s32 func_0000A890(void);
 s32 func_0000A8D8(void);
 s32 func_0000A8DC(void);
-s32 func_0000A918(s32 arg0);
+s32 func_0000A918(s32 ok);
 s32 func_0000A920(void);
 s32 func_0000A924(void);
 s32 func_0000A92C(s32 arg0, s32 arg1, s32 arg2);
@@ -808,11 +808,11 @@ s32 func_0000AB38(void);
 s32 func_0000AC10(void);
 #endif
 void func_0000AC20(s32 arg0);
-s32 func_0000AD24(s32 arg0, s32 *arg1, s32 arg2);
+s32 func_0000AD24(s32 intrNo, s32 *arg, s32 arg2);
 void func_0000AD5C(u32 flag);
 void func_0000AD78(void);
 s32 func_0000ADBC(void);
-s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2);
+s32 func_0000ADF0(s32 intr, s32 *arg, s32 arg2);
 void func_0000AEA4(s32 arg0);
 void func_0000AF0C(u32 arg0);
 s32 func_0000AF24(SceUmdDrive *drive, u8 *param);
@@ -882,11 +882,11 @@ s32 func_0000C004(void);
 void func_0000C010(s32 arg0);
 s32 func_0000C01C(void);
 void func_0000C06C(s32 arg0);
-void func_0000C118(s32 arg0);
-s32 func_0000C174(u32 arg0);
+void func_0000C118(s32 alarm);
+s32 func_0000C174(u32 usec);
 s32 func_0000C1B8(void);
 void func_0000C270(void);
-void func_0000C2A8(s32 arg0);
+void func_0000C2A8(s32 bits);
 void func_0000C2BC(s32 arg0);
 s32 func_0000C2C8(void);
 void func_0000C31C(void);
@@ -896,7 +896,7 @@ void func_0000C390(void);
 #if FW_VERSION == 150 || FW_VERSION == 151
 void func_0000C3DC(void);
 #endif
-s32 func_0000C424(s32, s32 *, s32);
+s32 func_0000C424(s32 intr, s32 *arg, s32 arg2);
 s32 func_0000C478(void);
 #if FW_VERSION == 152
 void func_0000CA2C(void);
@@ -1050,7 +1050,7 @@ s32 sceUmdManAbort(void);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000001C8(void);
 #endif
-s32 sceUmdManCancelAlarm(s32 arg0);
+s32 sceUmdManCancelAlarm(s32 alarm);
 s32 sceUmdManDVDDriveStart(void);
 void sceUmdManDeleteStateManThread(void);
 s32 sceUmdManDriveStop(void);
@@ -1110,14 +1110,14 @@ s32 sceUmdManSPKStartStep3(void);
 s32 sceUmdManSPKStartStep5(void);
 s32 sceUmdManSPKStopCmd(void);
 s32 sceUmdManSetAlarm(u32 usec);
-void sceUmdManSetCommandTimer(s32 arg0);
+void sceUmdManSetCommandTimer(s32 count);
 void sceUmdManSetPowerOnOffStat(s32 arg0);
 void sceUmdManSignalSema(void);
 void sceUmdManSoftReset(void);
 void sceUmdManStartCommandTimer(void);
 void sceUmdManStopCommandTimer(void);
 s32 sceUmdManSyncState(void);
-s32 sceUmdManTaskIsInQueue(s32 arg0);
+s32 sceUmdManTaskIsInQueue(s32 mask);
 s32 sceUmdManTerm(void);
 s32 sceUmdManUMDDrivePostStart(void);
 s32 sceUmdManUMDDrivePreStart(void);
@@ -1132,7 +1132,7 @@ void sceUmdManWaitSema(void);
 s32 sceUmdMan_driver_0BDD5754(void);
 s32 sceUmdMan_driver_1CB85F05(void);
 void sceUmdMan_driver_1DA9276A(void);
-void sceUmdMan_driver_43255AD6(s32 arg0);
+void sceUmdMan_driver_43255AD6(s32 error);
 void sceUmdMan_driver_528503B3(void);
 void sceUmdMan_driver_5FB669CE(s32 arg0);
 s32 sceUmdMan_driver_65D0DEC6(void);
@@ -1349,7 +1349,7 @@ s32 sceUmdManMediaPresent(s32 unused);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000B39C(s32 arg0);
+s32 func_0000B39C(s32 state);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

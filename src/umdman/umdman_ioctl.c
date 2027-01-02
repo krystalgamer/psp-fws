@@ -582,18 +582,18 @@ s32 func_0000D2D0(void) {
     return D_00019B64;
 }
 
-void func_0000D2DC(s32 arg0) {
-    D_00019B64 = arg0;
+void func_0000D2DC(s32 value) {
+    D_00019B64 = value;
 }
 
 s32 func_0000D2E8(void) {
-    s32 temp_s1;
-    u32 temp_s0;
+    s32 intr;
+    u32 port;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s1);
-    return (temp_s0 >> 0x1A) & 1;
+    intr = sceKernelCpuSuspendIntr();
+    port = sceGpioPortRead();
+    sceKernelCpuResumeIntr(intr);
+    return (port >> 0x1A) & 1;
 }
 
 #if FW_VERSION < 201
