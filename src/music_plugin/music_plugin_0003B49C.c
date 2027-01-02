@@ -1285,6 +1285,23 @@ void *Obj3D2C8::Method_3D094(s32 mode) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 sce_paf_private_tolower(s32);
+struct PathList4034C {
+#if FW_VERSION < 150
+    u8 pad0[0x8C];
+#else
+    u8 pad0[0x90];
+#endif
+    s32 rootLen;
+};
+static inline s32 ComparePath4034C(const char *s1, const char *s2) {
+    s32 cmp = sce_paf_private_strcasecmp((s32) s1, (s32) s2);
+    if (cmp != 0) {
+        return cmp;
+    }
+    return sce_paf_private_strcmp((s32) s1, (s32) s2);
+}
+
 struct Track40320 {
     u8 pad0[0x10];
     const char *longPath;
@@ -1457,18 +1474,6 @@ extern "C" s32 func_000402D0(MusicFileObj *arg0) {
     return r;
 }
 
-extern "C" s32 sce_paf_private_tolower(s32);
-struct PathList4034C {
-    u8 pad0[0x90];
-    s32 rootLen;
-};
-static inline s32 ComparePath4034C(const char *s1, const char *s2) {
-    s32 cmp = sce_paf_private_strcasecmp((s32) s1, (s32) s2);
-    if (cmp != 0) {
-        return cmp;
-    }
-    return sce_paf_private_strcmp((s32) s1, (s32) s2);
-}
 /* compares two paths without the root both start with */
 extern "C" s32 func_0004034C(PathList4034C *list, const char *a, const char *b) {
     if (a == 0 || b == 0) {
@@ -1951,7 +1956,27 @@ extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000407A0);
+/* compares two paths without the root both start with */
+extern "C" s32 func_000407A0(PathList4034C *list, const char *a, const char *b) {
+    if (a == 0 || b == 0) {
+        return 0;
+    }
+    const char *s1 = a + list->rootLen;
+    if (*s1 == '/') {
+        s1++;
+    }
+    const char *s2 = b + list->rootLen;
+    if (*s2 == '/') {
+        s2++;
+    }
+    s32 cmp = sce_paf_private_tolower(*s1) - sce_paf_private_tolower(*s2);
+    if (cmp == 0) {
+        if (*s1 != 0 && *s2 != 0) {
+            cmp = ComparePath4034C(s1, s2);
+        }
+    }
+    return cmp;
+}
 
 Class_0005F6E8_2::Class_0005F6E8_2() {
     this->unk80 = 0;
@@ -2406,7 +2431,27 @@ extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F680);
+/* compares two paths without the root both start with */
+extern "C" s32 func_0003F680(PathList4034C *list, const char *a, const char *b) {
+    if (a == 0 || b == 0) {
+        return 0;
+    }
+    const char *s1 = a + list->rootLen;
+    if (*s1 == '/') {
+        s1++;
+    }
+    const char *s2 = b + list->rootLen;
+    if (*s2 == '/') {
+        s2++;
+    }
+    s32 cmp = sce_paf_private_tolower(*s1) - sce_paf_private_tolower(*s2);
+    if (cmp == 0) {
+        if (*s1 != 0 && *s2 != 0) {
+            cmp = ComparePath4034C(s1, s2);
+        }
+    }
+    return cmp;
+}
 
 extern "C" {
     void func_00033734(void *, void *, const void *, const void *);

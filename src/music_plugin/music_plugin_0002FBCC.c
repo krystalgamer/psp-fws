@@ -2461,10 +2461,14 @@ s32 Self35CC8::SortPlaylists() {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sce_paf_private_tolower(s32);
 struct PathList35AE0 {
+#if FW_VERSION < 150
+    u8 pad0[0x88];
+#else
     u8 pad0[0x8C];
+#endif
     s32 rootLen;
 };
 static inline s32 ComparePath35AE0(const char *s1, const char *s2) {
@@ -2475,7 +2479,13 @@ static inline s32 ComparePath35AE0(const char *s1, const char *s2) {
     return sce_paf_private_strcmp((s32) s1, (s32) s2);
 }
 /* compares two paths without the root both start with */
+#if FW_VERSION == 103
+extern "C" s32 func_00034E5C(PathList35AE0 *list, const char *a, const char *b) {
+#elif FW_VERSION == 150
+extern "C" s32 func_00035E60(PathList35AE0 *list, const char *a, const char *b) {
+#else
 extern "C" s32 func_00035AE0(PathList35AE0 *list, const char *a, const char *b) {
+#endif
     if (a == 0 || b == 0) {
         return 0;
     }
@@ -2495,14 +2505,6 @@ extern "C" s32 func_00035AE0(PathList35AE0 *list, const char *a, const char *b) 
     }
     return cmp;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00035E60);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00034E5C);
 #endif
 
 #if FW_VERSION < 201
