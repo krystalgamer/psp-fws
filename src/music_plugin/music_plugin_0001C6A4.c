@@ -15,11 +15,11 @@ extern "C" void func_0001CD80(s32, s32 *);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001C6A4(MusicMainObj *arg0) {
+extern "C" s32 func_0001C6A4(MusicPlayerObj *arg0) {
     void *sp;
     s32 temp_s0;
 
-    sp = (void *)func_0001C370((struct Obj1C1A0 *)arg0);
+    sp = (void *)func_0001C370(arg0);
     func_0001CCB0(arg0, (s32 *)&sp);
     if (sp == 0) {
         sp = (void *)arg0->unk08;
@@ -31,11 +31,11 @@ extern "C" s32 func_0001C6A4(MusicMainObj *arg0) {
     return temp_s0;
 }
 
-extern "C" s32 func_0001C72C(MusicMainObj *arg0) {
+extern "C" s32 func_0001C72C(MusicPlayerObj *arg0) {
     void *sp;
     s32 temp_s0;
 
-    sp = (void *)func_0001C370((struct Obj1C1A0 *)arg0);
+    sp = (void *)func_0001C370(arg0);
     func_0001CD80(arg0, (s32 *)&sp);
     if (sp == 0) {
         sp = (void *)arg0->unk08;
@@ -72,19 +72,14 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001C6A4", D_0005CFA0);
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
 
-struct Obj_1C7C4 {
-    u32 pad[4];
-    u32 flags;
-    u8 f14;
-};
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
+extern "C" s32 func_0001C7C4(MusicPlayerObj *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
-    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
-    obj->flags = mode | (obj->flags & 8);
-    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
+    func_0001C8B8(obj, (mode >> 1) & 1);
+    obj->unk10 = mode | (obj->unk10 & 8);
+    s32 x = func_0001C370(obj);
     s32 y = func_0001CBE0(obj, x);
     s32 v = 1;
     switch (mode) {
@@ -102,7 +97,7 @@ extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
             v = 4;
             break;
     }
-    if (obj->f14) {
+    if (obj->unk14) {
         if (y >= 0) {
             func_0001F0E8(y);
         }

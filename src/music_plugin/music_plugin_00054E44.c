@@ -4,7 +4,7 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-extern "C" s32 sceAudiocodecReleaseEDRAM(void *);
+extern "C" s32 sceAudiocodecReleaseEDRAM(AudiocodecCtx *);
 #endif
 
 #if FW_VERSION == 152
@@ -32,9 +32,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00063BF8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00054E44(u8 *arg0) {
-    if (arg0[0x4132] != 0) {
-        if (sceAudiocodecReleaseEDRAM(*(void **)(arg0 + 0x44)) < 0) return -1;
+s32 Class_00060EF0::ReleaseCodec() {
+    if (usesEdram) {
+        if (sceAudiocodecReleaseEDRAM(codec) < 0) return -1;
     }
     return 0;
 }
@@ -45,41 +45,20 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 sceAudiocodecDecode(void *buf, s32 codec);
+extern "C" s32 sceAudiocodecDecode(AudiocodecCtx *, s32);
 
-/* sceAudiocodec context: codec[6] = src, codec[8] = dst, codec[9] = decoded size, codec[10] = src size */
-struct AudioBuf_54E84 {
-    s32 data;
-    s32 f04;
-    s32 size;
-    float f0C;
-    float f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-    u8 f20;
-    u16 f22;
-    u16 f24;
-};
-
-struct Decoder_54E84 {
-    u8 pad[0x44];
-    u32 codec; /* 64-byte aligned sceAudiocodec context */
-    s32 Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf);
-};
-
-s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
+s32 Class_00060EF0::Decode(AudioBuf *inBuf, AudioBuf *outBuf) {
     u16 n;
-    u32 *ctx;
+    AudiocodecCtx *ctx;
 
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    ((u32 *) this->codec)[10] = inBuf->size;
-    ctx = (u32 *) this->codec;
-    ctx[6] = inBuf->data;
-    ctx[8] = outBuf->data;
+    codec->inSize = inBuf->size;
+    ctx = codec;
+    ctx->inBuf = inBuf->data;
+    ctx->outBuf = outBuf->data;
     if (sceAudiocodecDecode(ctx, 0x1002) < 0) {
-        if (((u32 *) this->codec)[2] != -8) {
+        if (codec->err != -8) {
             outBuf->f10 = inBuf->f10;
             outBuf->f14 = inBuf->f14;
             outBuf->f1C = 3;
@@ -96,7 +75,7 @@ s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
         } else {
             outBuf->size = 0;
         }
-        sce_paf_private_memset((void *) outBuf->data, 0, outBuf->size);
+        sce_paf_private_memset(outBuf->data, 0, outBuf->size);
         outBuf->f0C = inBuf->f0C;
         outBuf->f10 = inBuf->f10;
         outBuf->f14 = inBuf->f14;
@@ -108,7 +87,7 @@ s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
         return 0;
     }
     if (inBuf->f20 == 0) {
-        outBuf->size = ((u32 *) this->codec)[9];
+        outBuf->size = codec->outSize;
     } else {
         outBuf->size = 0;
     }
@@ -124,7 +103,7 @@ s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
         if (inBuf->f22 != 0) {
             n = inBuf->f22 * 4;
             if (outBuf->size < n) return 0x51;
-            sce_paf_private_memmove((void *) outBuf->data, (void *) (outBuf->data + n), outBuf->size - n);
+            sce_paf_private_memmove(outBuf->data, outBuf->data + n, outBuf->size - n);
             outBuf->size -= n;
         }
         if (inBuf->f24 != 0) {

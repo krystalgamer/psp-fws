@@ -141,7 +141,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001BC8C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_0001BCCC(s32 arg0) {
+void func_0001BCCC(MusicPlayerObj *player) {
     func_0001E6FC();
 }
 
@@ -303,7 +303,7 @@ s32 func_0001C638(MusicPlayerObj *arg0) {
 }
 
 void func_0001C66C(MusicPlayerObj *arg0) {
-    func_0001C7C4((struct Obj_1C7C4 *)arg0, func_0001C7B4(arg0));
+    func_0001C7C4(arg0, func_0001C7B4(arg0));
     func_0001EE3C();
 }
 

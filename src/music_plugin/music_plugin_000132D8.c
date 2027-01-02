@@ -650,7 +650,7 @@ extern "C" s32 func_000140C0(u32 arg0) {
 }
 
 extern "C" s32 func_000140FC(s32 arg0, s32 arg1) {
-    s32 t = func_0001C370((struct Obj1C1A0 *)D_00061FB8);
+    s32 t = func_0001C370(D_00061FB8);
     if (__builtin_expect(t != 0, 1)) {
         if (arg0 == func_00016774(D_00061FB4, t, arg1)) {
             return 1;
@@ -660,7 +660,7 @@ extern "C" s32 func_000140FC(s32 arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0001415C(s32 arg0) {
-    s32 t = func_0001C370((struct Obj1C1A0 *)D_00061FB8);
+    s32 t = func_0001C370(D_00061FB8);
     while (t != 0) {
         if (arg0 == t) {
             return 1;

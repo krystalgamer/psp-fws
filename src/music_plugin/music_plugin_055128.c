@@ -233,100 +233,53 @@ extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-void func_00055424(s32 *arg0) {
-    func_00057D04(arg0);
-    arg0[0] = (s32) &D_00061028;
-    arg0[1] = (s32) &D_00061028 + 0x34;
-    arg0[2] = (s32) &D_00061028 + 0x4C;
-    arg0[0x11] = 0;
-    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
+Class_00061028::Class_00061028() {
+    codec = 0;
+    usesEdram = false;
 }
 
-void func_0005546C(s32 *arg0) {
-    func_00057D04(arg0);
-    arg0[0] = (s32) &D_00061028;
-    arg0[1] = (s32) &D_00061028 + 0x34;
-    arg0[2] = (s32) &D_00061028 + 0x4C;
-    arg0[0x11] = 0;
-    *(u8 *) ((u8 *) arg0 + 0x4132) = 0;
-}
-
-extern "C" void func_00057D84(char *);
-extern "C" void func_000554B4(char *arg0);
-
-void func_000554B4(char *arg0) {
-    func_00057D84(arg0);
-    *(char **)arg0 = (char *)&D_00061028;
-    *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
-    *(char **)(arg0 + 8) = (char *)&D_00061028 + 0x4C;
-    *(s8 *)(arg0 + 0x4132) = 0;
-    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
-}
-
-extern "C" void func_00055508(char *arg0);
-
-void func_00055508(char *arg0) {
-    func_00057D84(arg0);
-    *(char **)arg0 = (char *)&D_00061028;
-    *(char **)(arg0 + 4) = (char *)&D_00061028 + 0x34;
-    *(char **)(arg0 + 8) = (char *)&D_00061028 + 0x4C;
-    *(s8 *)(arg0 + 0x4132) = 0;
-    *(s32 *)(arg0 + 0x44) = ((s32)arg0 + 0x87) & -0x40;
+Class_00061028::Class_00061028(s32 priority) : Class_00061198(priority) {
+    usesEdram = false;
+    codec = (AudiocodecCtx *) (((s32) codecMem + 63) & ~63);
 }
 
 Class_00061028::~Class_00061028() {
-    if (unk44 != 0) {
-        unk44 = 0;
+    if (codec != 0) {
+        codec = 0;
     }
 }
-
-struct Cb5563C {
-    u8 pad0[0xC];
-    u32 fC;
-    u32 f10;
-    s32 f14;
-};
-
-struct Self5563C {
-    u8 pad0[0x44];
-    Cb5563C *cb44;
-    u8 pad48[0xEA];
-    u8 buf[0x4000];
-    u8 f4132;
-    s32 Method_5563C();
-    s32 ReleaseCodec();
-};
 
 extern "C" {
-s32 sceAudiocodecCheckNeedMem(void *, s32);
-s32 sceAudiocodecGetEDRAM(void *, s32);
-s32 sceAudiocodecInit(void *, s32);
-s32 sceAudiocodecReleaseEDRAM(void *);
+s32 sceAudiocodecCheckNeedMem(AudiocodecCtx *, s32);
+s32 sceAudiocodecGetEDRAM(AudiocodecCtx *, s32);
+s32 sceAudiocodecInit(AudiocodecCtx *, s32);
+s32 sceAudiocodecReleaseEDRAM(AudiocodecCtx *);
+s32 sceAudiocodecDecode(AudiocodecCtx *, s32);
 }
 
-s32 Self5563C::Method_5563C() {
-    Cb5563C *cb = this->cb44;
-    if (cb == 0) {
+s32 Class_00061028::InitCodec() {
+    AudiocodecCtx *ctx = codec;
+    if (ctx == 0) {
         return 4;
     }
-    cb->f14 = 1;
-    if (sceAudiocodecCheckNeedMem(cb, 0x1001) < 0) {
+    ctx->inited = 1;
+    if (sceAudiocodecCheckNeedMem(ctx, 0x1001) < 0) {
         return 0x61;
     }
-    if (this->cb44->f10 >= 0x4040) {
+    if (codec->neededMem >= 0x4040) {
         return 4;
     }
-    s32 err = sceAudiocodecGetEDRAM(this->cb44, 0x1001);
+    s32 err = sceAudiocodecGetEDRAM(codec, 0x1001);
     if (__builtin_expect(err != 0, 0)) {
         if (err != (s32) 0x807F0003) {
             return -1;
         }
-        this->f4132 = 0;
-        this->cb44->fC = ((u32) this->buf) & ~0x3F;
+        usesEdram = false;
+        codec->edram = (u32) edramMem & ~0x3F;
     } else {
-        this->f4132 = 1;
+        usesEdram = true;
     }
-    if (sceAudiocodecInit(this->cb44, 0x1001) < 0) {
+    if (sceAudiocodecInit(codec, 0x1001) < 0) {
         return -1;
     }
     return 0;
@@ -334,9 +287,9 @@ s32 Self5563C::Method_5563C() {
 #endif
 
 #if FW_VERSION == 103
-s32 Self5563C::ReleaseCodec() {
-    if (this->f4132 != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
+s32 Class_00061028::ReleaseCodec() {
+    if (usesEdram) {
+        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
             return -1;
         }
     }
@@ -345,37 +298,18 @@ s32 Self5563C::ReleaseCodec() {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00055700(void) {
+s32 Class_00061028::ReleaseCodec() {
     return 0;
 }
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 sceAudiocodecDecode(void *buf, s32 codec);
-
-struct AudioBuf_55708 {
-    s32 data;
-    s32 f04;
-    s32 f08;
-    float f0C;
-    float f10;
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-};
-
-struct Decoder_55708 {
-    u8 pad[0x44];
-    s32 *codecBuf;
-    s32 Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf);
-    s32 Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf);
-};
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Self5563C::ReleaseCodec() {
-    if (this->f4132 != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
+s32 Class_00061028::ReleaseCodec() {
+    if (usesEdram) {
+        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
             return -1;
         }
     }
@@ -384,13 +318,13 @@ s32 Self5563C::ReleaseCodec() {
 #endif
 
 #if FW_VERSION < 201
-s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+s32 Class_00061028::Decode(AudioBuf *inBuf, AudioBuf *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    this->codecBuf[6] = inBuf->data;
-    this->codecBuf[8] = outBuf->data;
-    if (sceAudiocodecDecode(this->codecBuf, 0x1001) < 0) {
-        outBuf->f08 = 0;
+    codec->inBuf = inBuf->data;
+    codec->outBuf = outBuf->data;
+    if (sceAudiocodecDecode(codec, 0x1001) < 0) {
+        outBuf->size = 0;
         outBuf->f0C = inBuf->f0C;
         outBuf->f10 = inBuf->f10;
         outBuf->f14 = inBuf->f14;
@@ -398,7 +332,7 @@ s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
         outBuf->f18 = 0xFF;
         return 0x61;
     }
-    outBuf->f08 = this->codecBuf[9];
+    outBuf->size = codec->outSize;
     outBuf->f0C = inBuf->f0C;
     outBuf->f10 = inBuf->f10;
     outBuf->f14 = inBuf->f14;
@@ -407,105 +341,48 @@ s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     return 0;
 }
 
-void func_000557FC(MusicPlayCtx *arg0) {
-    arg0->sub->unk28 = 4;
+void Class_00061028::SetChannelInfo(const u8 *src, s32 mode) {
+    codec->inSize = 4;
 }
 
-extern "C" char D_00060FB8[];
-extern "C" void func_0005580C(char *arg0);
-
-void func_0005580C(char *arg0) {
-    func_00057D04((s32 *)arg0);
-    *(char **)arg0 = D_00060FB8;
-    *(char **)(arg0 + 4) = D_00060FB8 + 0x34;
-    *(char **)(arg0 + 8) = D_00060FB8 + 0x4C;
-    *(s32 *)(arg0 + 0x44) = 0;
-    *(s8 *)(arg0 + 0x8132) = 0;
+Class_00060FB8::Class_00060FB8() {
+    codec = 0;
+    usesEdram = false;
 }
 
-extern "C" void func_0005585C(char *arg0);
-
-void func_0005585C(char *arg0) {
-    func_00057D04((s32 *)arg0);
-    *(char **)arg0 = D_00060FB8;
-    *(char **)(arg0 + 4) = D_00060FB8 + 0x34;
-    *(char **)(arg0 + 8) = D_00060FB8 + 0x4C;
-    *(s32 *)(arg0 + 0x44) = 0;
-    *(s8 *)(arg0 + 0x8132) = 0;
-}
-
-struct Obj558AC {
-    void *vt0;
-    void *vt4;
-    void *vt8;
-    u8 padC[0x38];
-    void *unk44;
-    u8 pad48[0x80EA];
-    u8 unk8132;
-};
-
-extern "C" void func_000558AC(Obj558AC *a0) {
-    func_00057D84((char *)a0);
-    a0->vt0 = &D_00060FB8[0];
-    a0->vt4 = &D_00060FB8[0x34];
-    a0->vt8 = &D_00060FB8[0x4C];
-    a0->unk8132 = 0;
-    a0->unk44 = (void *)(((u32)a0 + 0x87) & -0x40);
-}
-
-extern "C" void func_00055908(Obj558AC *a0) {
-    func_00057D84((char *)a0);
-    a0->vt0 = &D_00060FB8[0];
-    a0->vt4 = &D_00060FB8[0x34];
-    a0->vt8 = &D_00060FB8[0x4C];
-    a0->unk8132 = 0;
-    a0->unk44 = (void *)(((u32)a0 + 0x87) & -0x40);
+Class_00060FB8::Class_00060FB8(s32 priority) : Class_00061198(priority) {
+    usesEdram = false;
+    codec = (AudiocodecCtx *) (((s32) codecMem + 63) & ~63);
 }
 
 Class_00060FB8::~Class_00060FB8() {
-    if (unk44 != 0) {
-        unk44 = 0;
+    if (codec != 0) {
+        codec = 0;
     }
 }
 
-extern "C" {
-    s32 sceAudiocodecCheckNeedMem(void *, s32);
-    s32 sceAudiocodecGetEDRAM(void *, s32);
-    s32 sceAudiocodecInit(void *, s32);
-}
-
-struct Mu55A44 {
-    u8 pad0[0x44];
-    u32 *codec;
-    u8 pad48[0xEA];
-    u8 buf[0x8000];
-    u8 has_edram;
-    s32 Method_55A44();
-    s32 ReleaseCodec();
-};
-
-s32 Mu55A44::Method_55A44() {
-    u32 *codec = this->codec;
-    if (codec == 0) {
+s32 Class_00060FB8::InitCodec() {
+    AudiocodecCtx *ctx = codec;
+    if (ctx == 0) {
         return 4;
     }
-    codec[5] = 1;
-    if (sceAudiocodecCheckNeedMem(codec, 0x1000) < 0) {
+    ctx->inited = 1;
+    if (sceAudiocodecCheckNeedMem(ctx, 0x1000) < 0) {
         return 0x61;
     }
-    if (this->codec[4] > 0x803F) {
+    if (codec->neededMem > 0x803F) {
         return 4;
     }
-    s32 r = sceAudiocodecGetEDRAM(this->codec, MU_CODEC_TYPE);
+    s32 r = sceAudiocodecGetEDRAM(codec, MU_CODEC_TYPE);
     if (__builtin_expect(r == 0, 1)) {
-        this->has_edram = 1;
+        usesEdram = true;
     } else if (r == (s32) 0x807F0003) {
-        this->has_edram = 0;
-        this->codec[3] = ((u32) this->buf) & ~0x3F;
+        usesEdram = false;
+        codec->edram = (u32) edramMem & ~0x3F;
     } else {
         return -1;
     }
-    if (sceAudiocodecInit(this->codec, 0x1000) < 0) {
+    if (sceAudiocodecInit(codec, 0x1000) < 0) {
         return -1;
     }
     return 0;
@@ -513,9 +390,9 @@ s32 Mu55A44::Method_55A44() {
 #endif
 
 #if FW_VERSION == 103
-s32 Mu55A44::ReleaseCodec() {
-    if (this->has_edram != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
+s32 Class_00060FB8::ReleaseCodec() {
+    if (usesEdram) {
+        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
             return -1;
         }
     }
@@ -524,15 +401,15 @@ s32 Mu55A44::ReleaseCodec() {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00055B1C(void) {
+s32 Class_00060FB8::ReleaseCodec() {
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Mu55A44::ReleaseCodec() {
-    if (this->has_edram != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
+s32 Class_00060FB8::ReleaseCodec() {
+    if (usesEdram) {
+        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
             return -1;
         }
     }
@@ -541,13 +418,13 @@ s32 Mu55A44::ReleaseCodec() {
 #endif
 
 #if FW_VERSION < 201
-s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
+s32 Class_00060FB8::Decode(AudioBuf *inBuf, AudioBuf *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
     if (inBuf->data == 0 || outBuf->data == 0) return 0xF1;
-    this->codecBuf[6] = inBuf->data;
-    this->codecBuf[8] = outBuf->data;
-    if (sceAudiocodecDecode(this->codecBuf, 0x1000) < 0) {
-        outBuf->f08 = 0;
+    codec->inBuf = inBuf->data;
+    codec->outBuf = outBuf->data;
+    if (sceAudiocodecDecode(codec, 0x1000) < 0) {
+        outBuf->size = 0;
         outBuf->f0C = inBuf->f0C;
         outBuf->f10 = inBuf->f10;
         outBuf->f14 = inBuf->f14;
@@ -555,7 +432,7 @@ s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
         outBuf->f18 = 0xFF;
         return 0x61;
     }
-    outBuf->f08 = this->codecBuf[9];
+    outBuf->size = codec->outSize;
     outBuf->f0C = inBuf->f0C;
     outBuf->f10 = inBuf->f10;
     outBuf->f14 = inBuf->f14;

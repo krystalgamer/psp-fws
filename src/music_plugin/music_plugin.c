@@ -663,7 +663,7 @@ extern "C" void func_00000180(paf::View *view) {
     s32 lang = paf::Framework::Instance()->unk90 == 0 ? 0x90 : 3;
     D_00061E10 = (s32) new Class_0005CE98();
     D_00061E34 = (s32) new MusicDatabase(lang, 0x80, 0x80, 0x64);
-    D_00061E1C = (MusicPlayerObj *) new MusicPlayer((MusicDatabase *) D_00061E34);
+    D_00061E1C = new MusicPlayer((MusicDatabase *) D_00061E34);
     func_0001C990((s32) D_00061E1C, (s32) func_00011558);
     func_0001C9A0((s32) D_00061E1C, (s32) func_00011A74);
     func_0001C9B0((s32) D_00061E1C, (s32) func_00011CF4);
@@ -672,7 +672,7 @@ extern "C" void func_00000180(paf::View *view) {
     MusicPlayMode mode;
     sceVshCommonUtil_741C9BE1(8, &mode, 8);
     func_0001C918(D_00061E1C, mode.shuffle ^ 1);
-    func_0001C7C4((struct Obj_1C7C4 *) D_00061E1C, mode.repeat);
+    func_0001C7C4(D_00061E1C, mode.repeat);
     func_00013A34(D_00061E10, D_00061E34, (s32) D_00061E1C);
     D_00061E4C[0] = D_00061DFC->GetTexture("music_tex_0");
     D_00061E4C[1] = D_00061DFC->GetTexture("music_tex_1");
@@ -815,7 +815,7 @@ extern "C" void func_00000180(paf::View *view) {
 #endif
     D_00061E10 = (s32) new Class_0005CE98();
     D_00061E34 = (s32) new MusicDatabase(lang, MUSIC_DB_LIMITS);
-    D_00061E1C = (MusicPlayerObj *) new MusicPlayer((MusicDatabase *) D_00061E34);
+    D_00061E1C = new MusicPlayer((MusicDatabase *) D_00061E34);
     func_0001C990((s32) D_00061E1C, (s32) func_00011558);
     func_0001C9A0((s32) D_00061E1C, (s32) func_00011A74);
     func_0001C9B0((s32) D_00061E1C, (s32) func_00011CF4);
@@ -824,7 +824,7 @@ extern "C" void func_00000180(paf::View *view) {
     MusicPlayMode mode;
     sceVshCommonUtil_741C9BE1(8, &mode, 8);
     func_0001C918(D_00061E1C, mode.shuffle ^ 1);
-    func_0001C7C4((struct Obj_1C7C4 *) D_00061E1C, mode.repeat);
+    func_0001C7C4(D_00061E1C, mode.repeat);
     func_00013A34(D_00061E10, D_00061E34, (s32) D_00061E1C);
     D_00061E4C[0] = D_00061DFC->GetTexture("music_tex_0");
     D_00061E4C[1] = D_00061DFC->GetTexture("music_tex_1");
