@@ -50,7 +50,7 @@ typedef struct OskInputBox {
         s32 unk14;
         u16 unk14_u16;
     };
-    u8 pad18[0x1C];
+    u8 unk18[0x1C];
     s32 unk34;
 #if FW_VERSION >= 102
     u8 pad38[0x3E4];
@@ -556,6 +556,8 @@ struct Unk_func_0000C828_0 {
 struct Unk_func_0000D2AC_0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x10];
+    u8 unk18[0x1C];
 };
 
 struct Unk_func_0000D814_0 {
