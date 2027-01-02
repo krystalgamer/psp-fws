@@ -53,7 +53,9 @@ void func_00000024(void)
         __deregister_frame_info(D_0001AB10);
     D_0001C1E0 = 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000024);
 #endif
 
@@ -67,7 +69,9 @@ void func_000000AC(void)
             _Jv_RegisterClasses(D_0001AB0C);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000000AC);
 #endif
 
@@ -236,11 +240,7 @@ extern "C" s32 func_0000015C(SdSaveParam *p) {
         return e;
     }
     vsh::RebootLock rebootLock;
-#if FW_VERSION >= 103
-    vsh::PowerLock powerLock(0);
-#else
     vsh::PowerLock powerLock;
-#endif
     e = func_000141C8();
     if (e == 1) {
         return 0x80101008;
@@ -300,11 +300,7 @@ extern "C" s32 func_0000015C(SdSaveParam *p) {
         return e;
     }
     vsh::RebootLock rebootLock;
-#if FW_VERSION >= 103
     vsh::PowerLock powerLock(0);
-#else
-    vsh::PowerLock powerLock;
-#endif
     e = func_000141C8();
     if (e == 1) {
         return 0x80101008;
@@ -448,16 +444,6 @@ static inline s32 IsMsInserted(const char *dev) {
     }
     return out == 1;
 }
-
-
-
-
-
-
-
-
-
-
 
 /* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
 s32 func_000001B0(SdSaveParam *p) {
@@ -633,15 +619,9 @@ void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00002458(s32 err);
-#endif
-
-#if FW_VERSION == 102
-extern "C" s32 func_00002458(s32 err);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00002458(s32 err);
+
 extern "C" void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
     if (D_000214A9 != 0) {
         obj->unk1C = 2;
@@ -786,11 +766,7 @@ void func_0000037C(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_0001156C(u8 count, u16 size);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_0001156C(u8 count, u16 size);
 #endif
 
@@ -827,8 +803,6 @@ extern "C" void func_0000037C(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0001156C(u8 count, u16 size);
-
 void func_0000037C(paf::View *view) {
     D_000209FC = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
@@ -1031,21 +1005,11 @@ void func_000008FC(void) {
     }
     D_0001084C = (val != 0);
 }
+
+extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
-
-
-
-
-
-
-
-
-
-
-
 /* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010864);
@@ -1065,18 +1029,6 @@ s32 func_00000954(void) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
-
-
-
-
-
-
-
-
-
-
-
 /* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010844);
@@ -2166,10 +2118,6 @@ extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
 extern "C" s32 func_00014DF4(const char *from, const char *to);
 extern "C" s32 func_00014A7C(const char *dir, const char *name);
 
-
-
-
-
 /* save PARAM: needs *outNeeded more clusters (0x80101002), else writes to a temporary directory and renames it */
 extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
     char tmpDir[0x20];
@@ -2985,9 +2933,7 @@ extern "C" s32 func_00001F34(s32 err) {
         case (s32)0x8008400B:
             return 0x80102005;
         case (s32)0x8000021C:
-#if FW_VERSION >= 150
         case (s32)0x8001001C:
-#endif
             return 0x80101002;
         case (s32)0x80020321:
         case (s32)0x80020328:
@@ -3005,23 +2951,19 @@ extern "C" s32 func_00001F34(s32 err) {
         case (s32)0x80082002:
         case (s32)0x8008200B:
         case (s32)0x80082101:
-#if FW_VERSION >= 150
         case (s32)0x80010005:
         case (s32)0x8001000D:
         case (s32)0x8008200D:
         case (s32)0x8008200E:
-#endif
             return 0x80102000;
         case (s32)0x80083001:
         case (s32)0x80083002:
         case (s32)0x80083003:
         case (s32)0x80083004:
         case (s32)0x8008300B:
-#if FW_VERSION >= 150
         case (s32)0x80083006:
         case (s32)0x80083007:
         case (s32)0x80083009:
-#endif
             return 0x80102006;
         case (s32)0x80083014:
         case (s32)0x80083015:
@@ -3055,10 +2997,8 @@ extern "C" s32 func_00002140(u32 err, s32 mode) {
             case 0x80101005: ret = 0x80110384; break;
             case 0x80101008:
             case 0x80101009: ret = 0x80110385; break;
-#if FW_VERSION >= 150
             case 0x80102000:
             case 0x80102003: ret = 0x80110385; break;
-#endif
             case 0x80103008: ret = 0x80110388; break;
             case 0x80101081:
             case 0x80101083:
@@ -3072,9 +3012,7 @@ extern "C" s32 func_00002140(u32 err, s32 mode) {
             case 0x80101001: ret = 0x80110301; break;
             case 0x80101003: ret = 0x80110302; break;
             case 0x80082101: ret = 0x80110305; break;
-#if FW_VERSION >= 150
             case 0x80102000: ret = 0x80110305; break;
-#endif
             case 0x80102006: ret = 0x80110306; break;
             case 0x80102005:
             case 0x80102101: ret = 0x80110307; break;
@@ -3087,21 +3025,16 @@ extern "C" s32 func_00002140(u32 err, s32 mode) {
             case 0x80101001: ret = 0x80110341; break;
             case 0x80101003: ret = 0x80110342; break;
             case 0x80082101: ret = 0x80110345; break;
-#if FW_VERSION >= 150
             case 0x80102000: ret = 0x80110345; break;
-#endif
             case 0x80101008:
             case 0x80101009: ret = 0x80110345; break;
             case 0x80102005:
             case 0x80102101: ret = 0x80110347; break;
             case 0x80103008: ret = 0x80110348; break;
             case 0x80103009: ret = 1; break;
-#if FW_VERSION >= 150
             case 0x80102006:
-#endif
             default: return 0x8011034B;
         }
-#if FW_VERSION >= 150
     } else if (mode == 8) {
         switch (err) {
             case 0x80101001: ret = 0x801103C1; break;
@@ -3118,7 +3051,6 @@ extern "C" s32 func_00002140(u32 err, s32 mode) {
             case 0x80102006:
             default: return 0x801103CB;
         }
-#endif
     }
     return ret;
 }
@@ -3404,18 +3336,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001AC00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
-
-
-
 struct SdList2A98 : public paf::PhXmList {
     inline s32 GetFocus() const {
         return itemCount != 0 ? curIndex : -1;
     }
 };
-
-
-
 
 extern "C" {
 extern const char D_0001F71C[];
@@ -3500,7 +3425,6 @@ struct Obj3390 {
     u8 b51;
 };
 
-
 extern "C" void func_00003390(paf::PhWidget *, struct Obj3390 *);
 
 extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
@@ -3508,10 +3432,6 @@ extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
 struct WStr3DE0 {
     Str_00003AAC s;
 };
-
-
-
-
 
 namespace paf {
 WStr3DE0 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);

@@ -601,11 +601,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-#if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
-#else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
-#endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -634,11 +630,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-#if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
-#else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
-#endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -1084,9 +1076,7 @@ Arr_0000E254::~Arr_0000E254() {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void Arr_0000E254::Clear() {
     void *p = data;
     if (p != 0) {
@@ -1941,21 +1931,6 @@ s32 func_0000FBC8(SuListPage *page, s32 idx)
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000F600(SuStateObj *o);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* drop the idx-th page of the list once it is idle */
 s32 func_0000FBC8(SuListPage *page, s32 idx) {
     VList *l = &PageList(page);
@@ -2250,12 +2225,9 @@ void func_000100EC(SuOptionMenu *arg0) {
 #if FW_VERSION == 100
 Class_000200D0::Class_000200D0(s32 n) : Class_000201C8(n), unk30(-1), unk34(0) {
 }
-
-Class_000201C8::~Class_000201C8() {
-}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION < 150
 Class_000201C8::~Class_000201C8() {
 }
 #endif

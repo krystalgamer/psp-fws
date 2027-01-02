@@ -62,25 +62,14 @@ kill:
 }
 #endif
 
-#if FW_VERSION == 103
-struct Su75A0Item {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual s32 vC();
-};
-#endif
-
-#if FW_VERSION == 102
-struct Su75A0Item {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual s32 vC();
-};
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+struct Su75A0Item {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+
 extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
     if (arg == NULL) {
         w->KillTimerCB(0x70);
@@ -658,7 +647,6 @@ extern "C" bool func_000064F0(Class_0001F9F8 *o) {
     }
     return func_00010D5C((Class_00020098Ex *) o) != 0;
 }
-
 
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {

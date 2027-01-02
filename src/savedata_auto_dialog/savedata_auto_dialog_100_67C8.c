@@ -16,7 +16,6 @@ extern "C" s32 func_0000927C(s32);
 #if FW_VERSION < 201
 extern "C" void func_00005F78(void);
 extern "C" void func_000060A0(s32 err, SuPageCtx *o, s32 job, s32 res);
-
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -143,12 +142,6 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
 
 struct Sd6A1C { u8 pad0[0x1C]; SuHost *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
 
-
-
-
-
-
-
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -239,19 +232,13 @@ s32 SuPageCtx::UpdateList()
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FBD0);
-#endif
 
-#if FW_VERSION == 100
 extern "C" u16 D_0001FBD0[];
 extern const float D_0001FC18;
 extern const float D_0001FC1C;
+#endif
 
-
-
-
-
-
-
+#if FW_VERSION == 100
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -285,15 +272,6 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" u16 D_0001FBD0[];
-extern const float D_0001FC18;
-extern const float D_0001FC1C;
-
-
-
-
-
-
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 extern "C" s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -649,15 +627,10 @@ s32 func_00007458(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION == 102
 extern "C" void func_00007E30(s32 result, SuPageCtx *o, s32 job, s32 code) {
-#if FW_VERSION == 102
     vsh::BusyIcon_Dec();
-#endif
     if (o == 0) {
         return;
     }
-#if FW_VERSION >= 103
-    func_0000E8C0((SuStateObj *) o->unk2C, 0);
-#endif
     func_0000B084(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) {
         return;
@@ -682,7 +655,6 @@ has_root:
     func_000059E4(o->pageMgr);
     o->unk58 = 4;
 }
-
 #endif
 
 #if FW_VERSION == 103

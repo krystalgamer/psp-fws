@@ -170,21 +170,11 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FD84);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FD88);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDA4);
-#endif
 
-#if FW_VERSION == 102
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o);
 extern "C" s32 D_000213CC;
 extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
-#endif
 
-#if FW_VERSION == 103
-extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o);
-extern "C" s32 D_000213CC;
-extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00008E2C(SuPageCtx *arg0, s32 mode) {
     if (arg0 == 0) {
         return;
@@ -204,23 +194,12 @@ extern "C" void func_00008E2C(SuPageCtx *arg0, s32 mode) {
         page->SetInterval(0x1F8, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00008F30, arg0);
     }
 }
-#endif
 
-#if FW_VERSION == 102
 extern "C" s32 D_000213CC;
 extern "C" void func_000085C4(void *);
 extern "C" void func_00004D94(s32);
 extern "C" void func_00004DD8(s32);
-#endif
 
-#if FW_VERSION == 103
-extern "C" s32 D_000213CC;
-extern "C" void func_000085C4(void *);
-extern "C" void func_00004D94(s32);
-extern "C" void func_00004DD8(s32);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
@@ -1503,11 +1482,7 @@ s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14])
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
 #endif
 
@@ -1543,9 +1518,6 @@ extern "C" s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*na
         obj->entries = 0;
         return -0x64;
     }
-#if FW_VERSION >= 150
-    obj->missing = 0;
-#endif
     for (i = 0; i < count; i++) {
         char full[0x20];
         r = func_000147F4((s32)dir, (s32)names[i], (s32)full, 0x20);
@@ -1556,20 +1528,13 @@ extern "C" s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*na
         s32 j;
         for (j = 0; j < nDir; j++) {
             if (dirBuf[j].name[0] == full[0]) {
-#if FW_VERSION >= 150
-                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)dirBuf[j].name)) == 0) {
-#else
                 if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)full)) == 0) {
-#endif
                     break;
                 }
             }
         }
         if (j == nDir) {
             obj->used[i] = false;
-#if FW_VERSION >= 150
-            obj->missing++;    /* names without a directory */
-#endif
             sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
             obj->entries[i].origName = names[i];
             sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
@@ -1809,9 +1774,7 @@ VStr &VStr::operator=(const VStr &o) {
 
 Class_0001FE18::~Class_0001FE18() {
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
     unk38 = arg1;
     unk34 = arg2;
@@ -1827,9 +1790,7 @@ Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
 Class_0001FE30::~Class_0001FE30() {
     timers.Clear();
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000A2DC(SuDialogTimer *t, paf::PhWidget *w) {
     t->cbArg = 0;
     t->timerId = 0;
@@ -1958,9 +1919,7 @@ void func_0000A5F0(s32 a, SuPageCtx *ctx) {
     e->result = 0;
     ctx->unk14->unk21 = 0;
 }
-#endif
 
-#if FW_VERSION < 150
 Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -2033,9 +1992,7 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
     }
     obj->count = obj->count + 1;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000A8C8(SuDialogTimerVec *obj, s32 n) {
     if (obj->data == NULL) {
         obj->data = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));

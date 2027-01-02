@@ -123,24 +123,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001F9E0);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001F9F8);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FA18);
-#endif
 
-#if FW_VERSION == 100
-void func_00005EB4(void) {
-    SuStateObj *app;
-    app = (SuStateObj *)(D_00020A20);
-    func_0000C524(app->unk30, 0, (s32) "page_listdata");
-    func_0000C524(app->unk30, 2, (s32) "savedata_title_text");
-    func_0000C524(app->unk30, 3, (s32) "detail_text");
-    func_0000C524(app->unk30, 4, (s32) "detail_sub_text");
-    func_0000C524(app->unk30, 5, (s32) "mini_title_name");
-    func_0000C524(app->unk30, 6, (s32) "mini_size");
-    func_0000C524(app->unk30, 7, (s32) "mini_makedate");
-    func_0000623C((void *) app, func_00001870((void *) app));
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00005EB4(void) {
     SuStateObj *app;
     app = (SuStateObj *)(D_00020A20);
@@ -373,7 +356,6 @@ extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
     }
     sceVshCommonGui_D4353F96(v->GetTexture("tex_infobar_icon"), sp.s.buf, D_0001FAB4);
 }
-
 #endif
 
 #if FW_VERSION < 201
@@ -395,7 +377,6 @@ extern "C" void func_00006360(paf::PhWidget *w) {
     paf::PhXmList *z = o->list;
     z->ShowFade(200.0f, 1, 0);
 }
-
 #endif
 
 #if FW_VERSION < 201
@@ -469,9 +450,6 @@ extern "C" void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 /* an item of the page's menu was chosen */
 extern "C" void func_00007064(SuWidget *w, SuEventArg *ev) {
     SuPageCtx *g = D_00020A20;
