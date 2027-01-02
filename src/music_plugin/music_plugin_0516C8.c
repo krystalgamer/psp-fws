@@ -26,7 +26,7 @@ extern char D_00060CB8[];
 
 #if FW_VERSION < 201
 Class_00060CE8_2::Class_00060CE8_2()
-    : f04(0), f08(0), f14(-1), f18(-1), f1C(0), f20(0), f24(0), f28(-1), unk2C(D_00060CB8) {
+    : f04(0), f08(0), f14(-1), f18(-1), reader(0), decoder(0), f24(0), f28(-1), unk2C(D_00060CB8) {
 }
 #endif
 
@@ -43,8 +43,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060CB8);
 #endif
 
 #if FW_VERSION < 201
-Class_00060CE8_2::Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
-    : f04(arg1), f08(arg2), f14(-1), f18(-1), f1C(arg3), f20(arg4), f24(0), f28(-1), unk2C(D_00060CB8) {
+Class_00060CE8_2::Class_00060CE8_2(s32 arg1, s32 arg2, Class_00060D70 *reader, Class_00060D58 *decoder)
+    : f04(arg1), f08(arg2), f14(-1), f18(-1), reader(reader), decoder(decoder), f24(0), f28(-1), unk2C(D_00060CB8) {
     f0C = new u8[(arg1 + 0x40) * arg2];
     f10 = new RingEntry51918[arg2];
     if (f0C == NULL || f10 == NULL) {

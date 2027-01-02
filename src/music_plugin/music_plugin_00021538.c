@@ -5,13 +5,9 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-struct Info23A2C;
 
-#if FW_VERSION < 201
 extern "C" const double D_0005D278;
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021538(s32 *out, s32 ms) {
     s32 ret;
     if (ms == 0) {
@@ -32,9 +28,7 @@ extern "C" s32 func_00021538(s32 *out, s32 ms) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D278);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D27C);
-#endif
 
-#if FW_VERSION < 201
 struct Pkt215D0 {
     u8 pad0[0x24];
     s32 f0, f1, f2, f3, f4, f5, f6, f7;
@@ -47,9 +41,7 @@ s32 func_0002A5E4(void *, s32, const void *, s32);
 s32 func_00024D58(const void *, s32, const char *, const char *);
 s32 func_000266EC(s32, s32, s32, s32, void *);
 }
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_000215D0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
     s32 ret = func_000219FC();
     if (ret == 0) {
@@ -72,13 +64,9 @@ extern "C" s32 func_000215D0(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000268E4(s32 a, s32 b, s32 c, s32 d);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021720(void) {
     s32 r = func_000219FC();
     if (r == 0) {
@@ -90,9 +78,7 @@ extern "C" s32 func_00021720(void) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D294);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D2A8);
-#endif
 
-#if FW_VERSION < 201
 struct Msg21760 {
     char pad[0x24];
     s32 a;
@@ -100,9 +86,7 @@ struct Msg21760 {
 };
 extern char D_0005D294[];
 extern s32 D_000617D0;
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021760(s32 arg0, s32 arg1) {
     Msg21760 *m;
     s32 r = func_000219FC();
@@ -116,15 +100,9 @@ extern "C" s32 func_00021760(s32 arg0, s32 arg1) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00021760);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000297C0(s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" void func_00021820(s32 arg0) {
     if (func_000219FC() == 0) {
         func_000297C0(arg0);
@@ -154,13 +132,9 @@ extern "C" s32 func_000218CC(void) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002444C(s32, s32, s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021928(s32 a, s32 b, s32 c) {
     if (a != 0 && b != 0) {
         if (c == 0) {
@@ -197,10 +171,16 @@ void func_000219E0(s32 arg0) {
     func_000266D0();
 }
 
+#if FW_VERSION < 152
 s32 func_000219FC(void) {
     s32 t = ((func_00021A28() ^ 0x961E) != 0);
     return -t & 0x961D;
 }
+#else
+s32 func_000219FC(void) {
+    return ((func_00021A28() ^ 0x961E) == 0) ? 0 : 0x961D;
+}
+#endif
 
 s32 func_00021A28(void) {
     MusicThreadStatus st[3];
@@ -216,13 +196,9 @@ s32 func_00021A64(void) {
     func_00021B00();
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00026E68(void);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021A8C(void) {
     s32 r;
     func_00026E68();
@@ -233,24 +209,27 @@ extern "C" s32 func_00021A8C(void) {
     return r;
 }
 
+#if FW_VERSION < 152
 s32 func_00021AD0(void) {
     s32 t;
     func_000223DC();
     t = (func_00021BC8() != 0);
     return -t & 0x8300;
 }
+#else
+s32 func_00021AD0(void) {
+    func_000223DC();
+    return (func_00021BC8() == 0) ? 0 : 0x8300;
+}
 #endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern char D_0005D2E4[];
 extern char D_0005D2FC[];
 s32 func_00024D58(const void *, s32, const char *, const char *);
 s32 func_00021D3C(void);
 }
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021B00(void) {
     if (func_00021D3C() != 0) {
         func_00024D58(D_0005D2E4, 0x7F, "ba_table_disable", D_0005D2FC);
@@ -261,16 +240,12 @@ extern "C" s32 func_00021B00(void) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D2E4);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D2FC);
-#endif
 
-#if FW_VERSION < 201
 extern "C" char D_0005D2E4[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 extern "C" s32 func_000268E4(s32, s32, s32, s32);
 extern "C" s32 func_00022480(void);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021B50(void) {
     MusicThreadStatus st[4];
     if (func_00020300(st, D_000617D0) == 0) {
@@ -281,18 +256,14 @@ extern "C" s32 func_00021B50(void) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern s32 D_0006182C;
 extern s32 D_00061830;
 extern const char D_0005D33C[];
 extern M2C_UNK D_0005D354;
 extern "C" void func_00022280(void);
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021BC8(void) {
     s32 ptr;
     s8 i = 0;
@@ -341,14 +312,10 @@ extern "C" s32 func_00021D3C(void) {
     func_0002088C(D_0006182C);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00021F3C(u8, u8 *);
 extern "C" s32 func_00021E7C(u8, u8);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021E34(s32 arg0) {
     u8 sp;
     u8 c = arg0;
@@ -358,15 +325,11 @@ extern "C" s32 func_00021E34(s32 arg0) {
     }
     return 2;
 }
-#endif
 
-#if FW_VERSION < 201
 extern s32 D_00061830;
 extern "C" void func_00022188(u8, u8, u8);
 extern u8 D_000620D0[][2];
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00021E7C(u8 arg0, u8 arg1) {
     u8 *q;
     func_000208E8(D_00061830, -1);
@@ -412,23 +375,15 @@ extern "C" s32 func_00021F3C(u8 arg0, u8 *arg1) {
     func_0002088C(D_00061830);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern u8 D_000620D0[][2];
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022028(u8 arg0) {
     return (D_000620D0[arg0][0] == 0xFF) << 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern u8 D_000620D0[][2];
-#endif
 
-#if FW_VERSION < 152
 s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
@@ -436,13 +391,9 @@ s32 func_00022050(u8 arg0) {
 extern "C" MusicPair_000620A8 func_0002206C(u8 arg0) {
     return D_000620A8[arg0];
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00022280(void);
-#endif
 
-#if FW_VERSION < 152
 extern "C" void func_00022094(void) {
     s32 i;
     func_00022280();
@@ -454,15 +405,11 @@ extern "C" void func_00022094(void) {
         func_00021E7C(0, i);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00026B20(s32, s32 *, s32 *);
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 extern const char D_0005D33C[];
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_000220F8(s32 arg0) {
     static const char fn[] = "ms_au_wait_buffer";
     s32 x;
@@ -476,23 +423,7 @@ extern "C" s32 func_000220F8(s32 arg0) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
-#define MU_EVT_F0 D_000617F0
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 D_00064518;
-#define MU_EVT_F0 D_00064518
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 D_000661F8;
-#define MU_EVT_F0 D_000661F8
-#endif
-
-#if FW_VERSION < 152
 extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
     u32 mask = 0;
     if (a0 == 0) {
@@ -508,27 +439,23 @@ extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
         }
     }
     if (a2 == 2 || a2 == 3) {
-        if (func_00020528(MU_EVT_F0, ~mask) != 0) {
+        if (func_00020528(D_000617F0, ~mask) != 0) {
             func_00024D58(D_0005D33C, 0x1AA, "agf_buf_evt_chg", "A_BUF06");
         }
     } else {
-        if (func_000204EC(MU_EVT_F0, mask) != 0) {
+        if (func_000204EC(D_000617F0, mask) != 0) {
             func_00024D58(D_0005D33C, 0x1BA, "agf_buf_evt_chg", "A_BUF07");
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern s32 D_000617F0;
 s32 func_00020528(s32, s32);
 }
-#endif
 
-#if FW_VERSION < 152
 extern "C" void func_00022280(void) {
-    if (func_00020528(MU_EVT_F0, -0x1F01) != 0) {
+    if (func_00020528(D_000617F0, -0x1F01) != 0) {
         func_00024D58(D_0005D33C, 0x1CD, "agf_buf_evt_allclear", "A_BUF08");
     }
 }
@@ -545,52 +472,44 @@ s32 func_000222F8(void) {
     D_000620D4.active = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 D_000617EC;
 extern "C" {
 extern char D_0005D3F0[];
 extern char D_0005D408[];
 s32 func_00024D58(const void *, s32, const char *, const char *);
 }
-#endif
-
-#if FW_VERSION == 100
-#define MU_EVT_EC D_000617EC
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 D_00064514;
-#define MU_EVT_EC D_00064514
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 D_000661F4;
-#define MU_EVT_EC D_000661F4
-#endif
 
 #if FW_VERSION < 152
 extern "C" s32 func_00022308(s32 arg0) {
     s32 b = (arg0 != 0) << 4;
-    if (func_000204EC(MU_EVT_EC, b + 0x10) != 0) {
+    if (func_000204EC(D_000617EC, b + 0x10) != 0) {
         func_00024D58(D_0005D3F0, 0x83, "ms_au_cr_dec_exe_cb", D_0005D408);
     }
     return 0;
 }
+#else
+extern "C" s32 func_00022308(s32 arg0) {
+    s32 bits = 0x10;
+    if (arg0 != 0) {
+        bits = 0x20;
+    }
+    if (func_000204EC(D_000617EC, bits) != 0) {
+        func_00024D58(D_0005D3F0, 0x83, "ms_au_cr_dec_exe_cb", D_0005D408);
+    }
+    return 0;
+}
+#endif
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D3F0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D408);
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern char D_0005D3F0[];
 extern s32 D_000617EC;
 s32 func_00024D58(const void *, s32, const char *, const char *);
 }
-#endif
 
 #if FW_VERSION < 152
 extern "C" s32 func_00022368(void) {
@@ -602,15 +521,20 @@ extern "C" s32 func_00022368(void) {
     if (info & 0x10) r = 0;
     return r;
 }
+#else
+extern "C" s32 func_00022368(void) {
+    s32 info;
+    if (func_00020564(&info, D_000617EC, 0x30, 0x11, -1) != 0) {
+        func_00024D58(D_0005D3F0, 0xA5, "ms_au_cr_dec_exe_cb_wait", "A_CB10");
+    }
+    return (info & 0x10) ? 0 : 0x9609;
+}
 #endif
 
-#if FW_VERSION < 201
 extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_00061814, D_00061818, D_0006181C, D_00061820;
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_000223DC(void) {
-    FileSlot22598 *slots = (FileSlot22598 *) &D_000620E0;
+    MsFileSlot *slots = D_000620E0;
 
     for (s32 i = 0; i < 9; i++) {
         slots[i].path[0] = 0;
@@ -629,28 +553,24 @@ extern "C" s32 func_000223DC(void) {
     slots[8].sema = D_00061820;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022480(void) {
     u8 i;
     for (i = 0; i < 9; i++) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + i * 0x138);
+        MsFileSlot *e = &D_000620E0[i];
         func_000208E8(e->sema, -1);
-        if (e->page != 0) {
-            if (func_0002A6A8((void *)((s32)e->page), (M2C_UNK *)D_0005D458, 0x86) != 0) {
+        if (e->buf != 0) {
+            if (func_0002A6A8(e->buf, (M2C_UNK *)D_0005D458, 0x86) != 0) {
                 func_00024D58(D_0005D458, 0x88, "ms_au_file_all_clear", "A_FILE01");
             }
         }
-        if (e->pad0[0x100] != 0) func_00023BFC(e->fd);
-        e->pad0[0] = 0;
-        e->pad0[0x100] = 0;
-        e->page = 0;
+        if (e->refcnt != 0) func_00023BFC(e->fd);
+        e->path[0] = 0;
+        e->refcnt = 0;
+        e->buf = 0;
         e->fd = 0;
         func_0002088C(e->sema);
     }
@@ -658,9 +578,7 @@ extern "C" s32 func_00022480(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D458);
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
     extern const char D_0005D458[];
     extern const char D_0005D470[];
@@ -682,18 +600,16 @@ extern "C" {
     extern const char D_0005D564[];
     s32 func_00023778(const char *, s8 *);
     s32 func_00023804(s8 *);
-    s32 func_00023A2C(s32 *, struct Info23A2C *, const char *, s32);
+    s32 func_00023A2C(s32 *, MsFileInfo *, const char *, s32);
     s32 func_00023B40(s32 *, s32, const char *);
-    s32 func_00023D18(s32, s32 *, s32 *);
+    s32 func_00023D18(s32, MsIoRequest *, s32 *);
     s32 func_0002A5E4(void *, s32, const void *, s32);
     s32 sce_paf_private_printf(const char *, ...);
-    s32 func_000236D4(u8 *);
+    s32 func_000236D4(MsHeadPage *);
     s32 func_00024D58(const void *, s32, const char *, const char *);
     s32 func_000248FC(s32);
 }
-#endif
 
-#if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D470);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D480);
@@ -733,37 +649,37 @@ extern "C" s32 func_00022598(const char *path, s32 out_buf_) {
     s8 idx;
     void *buf;
     s32 dummy;
-    FileSlot22598 *slot = 0;
+    MsFileSlot *slot = 0;
     s32 err = func_00023778(path, &idx);
     if (err == 0) {
-        slot = &((FileSlot22598 *) &D_000620E0)[idx];
+        slot = &D_000620E0[idx];
         func_000208E8(slot->sema, -1);
         slot->refcnt++;
         func_0002088C(slot->sema);
     } else {
         err = func_00023804(&idx);
         if (err == 0) {
-            slot = &((FileSlot22598 *) &D_000620E0)[idx];
+            slot = &D_000620E0[idx];
             sce_paf_private_strncpy(slot->path, path, 0x100);
             slot->path[0xFF] = 0;
             func_000208E8(slot->sema, -1);
-            err = func_00023A2C(&slot->fd, (Info23A2C *) &slot->unk110, path, 4);
+            err = func_00023A2C(&slot->fd, &slot->info, path, 4);
             if (err == 0) {
                 if (func_0002A5E4(&buf, 0x4000, D_0005D458, 0xC9) != 0) {
                     func_00024D58(D_0005D458, 0xCA, D_0005D470, D_0005D4D0);
                 }
-                slot->unk128 = 0;
-                slot->unk124 = buf;
+                slot->req.pos = 0;
+                slot->req.buf = (u8 *) buf;
                 if (((s32 (*)(void *, s32)) func_0002A5DC)(buf, 0x4000) != 0) {
                     sce_paf_private_printf(D_0005D480, D_0005D458, 0xD2);
                 }
-                err = func_00023D18(slot->fd, (s32 *) &slot->unk120, &dummy);
-                if (((s32 (*)(void *, s32)) func_0002A5DC)(slot->unk124, 0x4000) != 0) {
+                err = func_00023D18(slot->fd, &slot->req, &dummy);
+                if (((s32 (*)(void *, s32)) func_0002A5DC)(slot->req.buf, 0x4000) != 0) {
                     sce_paf_private_printf(D_0005D480, D_0005D458, 0xD4);
                 }
                 if (err == 0) {
                     slot->refcnt = 1;
-                    slot->buf = buf;
+                    slot->buf = (u8 *) buf;
                 } else {
                     sce_paf_private_printf(D_0005D4A0, err);
                     if (func_0002A6A8((void *)((s32) buf), (M2C_UNK *) D_0005D458, 0xDE) != 0) {
@@ -784,7 +700,7 @@ extern "C" s32 func_00022598(const char *path, s32 out_buf_) {
         } else {
             sce_paf_private_printf(D_0005D4F0);
             for (s32 i = 0; i < 9; i++) {
-                sce_paf_private_printf(D_0005D504, ((FileSlot22598 *) &D_000620E0)[i].path);
+                sce_paf_private_printf(D_0005D504, D_000620E0[i].path);
             }
         }
     }
@@ -800,10 +716,10 @@ extern "C" s32 func_00022898(const char *path, void **out_buf) {
     s8 idx;
     void *buf;
     s32 err = 0x9271;
-    FileSlot22598 *slot = 0;
+    MsFileSlot *slot = 0;
     if (func_00023778(path, &idx) != 0) {
         if (func_00023804(&idx) == 0) {
-            slot = &((FileSlot22598 *) &D_000620E0)[idx];
+            slot = &D_000620E0[idx];
             sce_paf_private_strncpy(slot->path, path, 0x100);
             slot->path[0xFF] = 0;
             if (func_000208E8(slot->sema, -1) != 0) {
@@ -814,13 +730,13 @@ extern "C" s32 func_00022898(const char *path, void **out_buf) {
                 if (func_0002A5E4(&buf, 0x4000, D_0005D458, 0x13A) != 0) {
                     func_00024D58(D_0005D458, 0x13B, D_0005D50C, D_0005D52C);
                 }
-                func_000236D4(buf);
+                func_000236D4((MsHeadPage *) buf);
                 sce_paf_private_strncpy(slot->path, path, 0x100);
                 slot->refcnt = 1;
                 slot->path[0xFF] = 0;
-                slot->size64 = 0x4000;
-                slot->buf = buf;
-                slot->unk110 = 0;
+                slot->info.size = 0x4000;
+                slot->buf = (u8 *) buf;
+                slot->info.attr = 0;
             } else {
                 slot->path[0] = 0;
             }
@@ -843,43 +759,39 @@ extern "C" s32 func_00022A64(const char *path) {
     s8 idx;
     s32 err = func_00023778(path, &idx);
     if (err == 0) {
-        FileSlot22598 *slot = &((FileSlot22598 *) &D_000620E0)[idx];
+        MsFileSlot *slot = &D_000620E0[idx];
         if (func_000208E8(slot->sema, -1) != 0) {
             func_00024D58(D_0005D458, 0x182, D_0005D544, D_0005D558);
         }
-        err = ((s32 (*)(s32, s32)) func_00023C28)(slot->fd, (s32) slot->size64);
+        err = ((s32 (*)(s32, s32)) func_00023C28)(slot->fd, (s32) slot->info.size);
         if (func_0002088C(slot->sema) != 0) {
             func_00024D58(D_0005D458, 0x189, D_0005D544, D_0005D564);
         }
     }
     return func_000248FC(err);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
 extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022B40(const char *arg0) {
     static const char fn[] = "ms_au_file_close";
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        MsFileSlot *e = &D_000620E0[idx];
         if (func_000208E8(e->sema, -1) != 0) {
             func_00024D58(D_0005D458, 0x1B3, fn, "A_FILE14");
         }
-        if (--e->pad0[0x100] == 0) {
-            if (func_0002A6A8((void *)((s32)e->page), (M2C_UNK *)D_0005D458, 0x1BC) != 0) {
+        if (--e->refcnt == 0) {
+            if (func_0002A6A8(e->buf, (M2C_UNK *)D_0005D458, 0x1BC) != 0) {
                 func_00024D58(D_0005D458, 0x1BD, fn, "A_FILE15");
             }
             func_00023BFC(e->fd);
-            e->pad0[0] = 0;
-            e->page = 0;
+            e->path[0] = 0;
+            e->buf = 0;
             e->fd = 0;
         }
         if (func_0002088C(e->sema) != 0) {
@@ -888,35 +800,31 @@ extern "C" s32 func_00022B40(const char *arg0) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
 extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022C84(s32 arg0) {
     static const char fn[] = "ms_au_file_del_close";
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        MsFileSlot *e = &D_000620E0[idx];
         if (func_000208E8(e->sema, -1) != 0) {
             func_00024D58(D_0005D458, 0x1FB, fn, "A_FILE17");
         }
-        if (--e->pad0[0x100] == 0) {
-            if (func_0002A6A8((void *)((s32)e->page), (M2C_UNK *)D_0005D458, 0x204) != 0) {
+        if (--e->refcnt == 0) {
+            if (func_0002A6A8(e->buf, (M2C_UNK *)D_0005D458, 0x204) != 0) {
                 func_00024D58(D_0005D458, 0x205, fn, "A_FILE18");
             }
             r = ((s32 (*)(s32))func_00023BFC)(e->fd);
             if (r == 0) {
                 r = ((s32 (*)(s32))func_00023F80)(arg0);
             }
-            e->pad0[0] = 0;
-            e->page = 0;
+            e->path[0] = 0;
+            e->buf = 0;
             e->fd = 0;
         } else {
             func_00024D58(D_0005D458, 0x214, fn, "A_FILE20");
@@ -927,27 +835,23 @@ extern "C" s32 func_00022C84(s32 arg0) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
-extern "C" s32 func_00023DE4(s32, void *);
-#endif
+extern "C" s32 func_00023DE4(s32, MsIoRequest *);
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022DF8(s32 arg0, u8 arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
-        if ((e->flags & 0x81) == 0) {
+        MsFileSlot *e = &D_000620E0[idx];
+        if ((e->info.attr & 0x81) == 0) {
             func_000208E8(e->sema, -1);
-            e->c1 = -1;
-            e->size = 0;
-            e->c0 = arg1;
-            e->buf = (s32)e->page;
-            r = func_00023DE4(e->fd, &e->c0);
+            e->req.c1 = -1;
+            e->req.pos = 0;
+            e->req.c0 = arg1;
+            e->req.buf = (u8 *) e->buf;
+            r = func_00023DE4(e->fd, &e->req);
             func_0002088C(e->sema);
         } else {
             r = 0x9616;
@@ -955,46 +859,37 @@ extern "C" s32 func_00022DF8(s32 arg0, u8 arg1) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022EC0(s32 arg0, s32 *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        s32 *p = (s32 *) ((char *) &D_000620E0 + idx * 0x138);
-        *arg1 = p[65];
+        *arg1 = (s32) D_000620E0[idx].buf;
     } else {
         *arg1 = 0;
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
-extern "C" s32 func_00023DE4(s32, void *);
-#endif
+extern "C" s32 func_00023DE4(s32, MsIoRequest *);
 
-#if FW_VERSION < 152
 extern "C" s32 func_00022F24(s32 arg0, u32 arg1, s32 arg2, u8 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
-        if ((e->flags & 0x81) == 0) {
+        MsFileSlot *e = &D_000620E0[idx];
+        if ((e->info.attr & 0x81) == 0) {
             func_000208E8(e->sema, -1);
-            e->c1 = -1;
-            e->size = arg1;
-            e->c0 = -1;
-            e->buf = arg2;
-            r = func_00023DE4(e->fd, &e->c0);
+            e->req.c1 = -1;
+            e->req.pos = arg1;
+            e->req.c0 = -1;
+            e->req.buf = (u8 *) arg2;
+            r = func_00023DE4(e->fd, &e->req);
             if (r == 0 && arg3 == 2)
-                e->pos += 0x4000;
+                e->info.size += 0x4000;
             func_0002088C(e->sema);
         } else {
             r = 0x9616;
@@ -1002,25 +897,21 @@ extern "C" s32 func_00022F24(s32 arg0, u32 arg1, s32 arg2, u8 arg3) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
-extern "C" s32 func_00023ED0(s32, void *, s32);
-#endif
+extern "C" s32 func_00023ED0(s32, MsIoRequest *, s32);
 
-#if FW_VERSION < 152
 extern "C" s32 func_00023030(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
-        if ((e->flags & 0x81) == 0) {
+        MsFileSlot *e = &D_000620E0[idx];
+        if ((e->info.attr & 0x81) == 0) {
             func_000208E8(e->sema, -1);
-            e->c1 = -1;
-            e->c0 = -1;
-            e->buf = arg2;
-            e->size = arg1;
-            r = func_00023ED0(e->fd, &e->c0, arg3);
+            e->req.c1 = -1;
+            e->req.c0 = -1;
+            e->req.buf = (u8 *) arg2;
+            e->req.pos = arg1;
+            r = func_00023ED0(e->fd, &e->req, arg3);
             func_0002088C(e->sema);
         } else {
             r = 0x9616;
@@ -1028,85 +919,73 @@ extern "C" s32 func_00023030(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
-extern "C" s32 func_00023D18(s32, s32 *, s32 *);
-#endif
+extern "C" s32 func_00023D18(s32, MsIoRequest *, s32 *);
 
-#if FW_VERSION < 152
 extern "C" s32 func_0002310C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        MsFileSlot *e = &D_000620E0[idx];
         func_000208E8(e->sema, -1);
-        e->buf = arg2;
-        e->size = arg1;
-        r = func_00023D18(e->fd, (s32 *) &e->c0, (s32 *)arg3);
+        e->req.buf = (u8 *) arg2;
+        e->req.pos = arg1;
+        r = func_00023D18(e->fd, &e->req, (s32 *)arg3);
         func_0002088C(e->sema);
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
-extern "C" s32 func_00023E58(s32, void *, s32);
-#endif
+extern "C" s32 func_00023E58(s32, MsIoRequest *, s32);
 
-#if FW_VERSION < 152
 extern "C" s32 func_000231CC(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        FileEnt22F24 *e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        MsFileSlot *e = &D_000620E0[idx];
         func_000208E8(e->sema, -1);
-        e->buf = arg2;
-        e->size = arg1;
-        r = func_00023E58(e->fd, &e->c0, arg3);
+        e->req.buf = (u8 *) arg2;
+        e->req.pos = arg1;
+        r = func_00023E58(e->fd, &e->req, arg3);
         func_000208E8(e->sema, -1);
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023804(s8 *);
 extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
-extern "C" s32 func_00023A2C(s32 *, struct Info23A2C *, const char *, s32);
+extern "C" s32 func_00023A2C(s32 *, MsFileInfo *, const char *, s32);
 extern const char D_0005D494[];
 extern const char D_0005D4B8[];
 extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00023290(char *arg0, char *arg1) {
     static const char fn[] = "ms_au_file_read_head_page";
     s8 idx;
-    FileEnt22F24 *e;
+    MsFileSlot *e;
     s32 r = func_00023778((s32)arg0, &idx);
     if (r == 0) {
-        e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        e = &D_000620E0[idx];
         func_000208E8(e->sema, -1);
-        sce_paf_private_memmove(arg1, e->page, 0x400);
+        sce_paf_private_memmove(arg1, e->buf, 0x400);
         func_0002088C(e->sema);
     } else {
         r = func_00023804(&idx);
         if (r == 0) {
-            e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+            e = &D_000620E0[idx];
             func_000208E8(e->sema, -1);
-            r = func_00023A2C(&e->fd, (Info23A2C *) &e->flags, arg0, 4);
+            r = func_00023A2C(&e->fd, &e->info, arg0, 4);
             if (r == 0) {
                 sce_paf_private_strncpy((s32)e, (s32)arg0, 0x100);
-                e->pad0[0xFF] = 0;
-                e->size = 0;
-                e->buf = (s32)arg1;
-                func_00023E58(e->fd, &e->c0, 0x400);
+                e->path[0xFF] = 0;
+                e->req.pos = 0;
+                e->req.buf = (u8 *) arg1;
+                func_00023E58(e->fd, &e->req, 0x400);
                 if (((s32 (*)(s32))func_00023BFC)(e->fd) != 0) {
                     func_00024D58(D_0005D458, 0x3AD, fn, D_0005D4B8);
                 }
-                e->pad0[0] = 0;
+                e->path[0] = 0;
             }
             if (func_0002088C(e->sema) != 0) {
                 func_00024D58(D_0005D458, 0x3B5, fn, D_0005D494);
@@ -1115,127 +994,94 @@ extern "C" s32 func_00023290(char *arg0, char *arg1) {
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
 
 extern "C" s32 func_000248FC(s32);
-#endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_00023430(s32 arg0, s32 *arg1) {
+extern "C" s32 func_00023430(s32 arg0, MsFileInfo *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        s32 *p = (s32 *) ((char *) &D_000620E0 + idx * 0x138);
-        arg1[0] = p[68];
-        arg1[1] = p[69];
-        arg1[2] = p[70];
-        arg1[3] = p[71];
+        MsFileSlot *slot = &D_000620E0[idx];
+        *arg1 = slot->info;
     }
     return func_000248FC(r);
 }
 
-extern "C" s32 func_000234A4(s32 arg0, s32 *arg1) {
+extern "C" s32 func_000234A4(s32 arg0, MsIoRequest *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        s32 *p = (s32 *) ((char *) &D_000620E0 + idx * 0x138);
-        arg1[0] = p[72];
-        arg1[1] = p[73];
-        arg1[2] = p[74];
-        arg1[3] = p[75];
+        MsFileSlot *slot = &D_000620E0[idx];
+        *arg1 = slot->req;
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION == 100
 /* fills the header page of an open file slot: big-endian total, page count, id */
-#endif
-
-#if FW_VERSION < 152
 extern "C" s32 func_00023518(s32 arg0, u32 arg1, s32 arg2) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     u8 cnt = arg2 - 1;
 
     if (r == 0) {
-        FileSlot22598 *slot = &((FileSlot22598 *) &D_000620E0)[idx];
-        u16 n = slot->size64 / 16384 - 1;
+        MsFileSlot *slot = &D_000620E0[idx];
+        u16 n = slot->info.size / 16384 - 1;
 
         func_000208E8(slot->sema, -1);
-        u8 *buf = slot->buf;
-        *(u32 *)(buf + 0x18) = ((arg1 >> 24) & 0xFF) | ((arg1 >> 8) & 0xFF00) | ((arg1 & 0xFF00) << 8) | (arg1 << 24);
-        *(u16 *)(buf + 0x370) = ((n & 0xFF) << 8) | (n >> 8);
-        buf[0x372] = 0;
-        buf[0x373] = cnt;
+        MsHeadPage *page = (MsHeadPage *) slot->buf;
+        page->totalTime = ((arg1 >> 24) & 0xFF) | ((arg1 >> 8) & 0xFF00) | ((arg1 & 0xFF00) << 8) | (arg1 << 24);
+        page->tracks[0].lastPage = ((n & 0xFF) << 8) | (n >> 8);
+        page->tracks[0].unk2 = 0;
+        page->tracks[0].unk3 = cnt;
         func_0002088C(slot->sema);
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000248FC(s32);
-extern "C" s32 func_00024044(s32 *, s32);
-extern char D_000621F0[];
-#endif
+extern "C" s32 func_00024044(MsFileInfo *, s32);
 
-#if FW_VERSION < 152
-extern "C" s32 func_0002363C(s32 arg0, s32 *arg1) {
+extern "C" s32 func_0002363C(s32 arg0, MsFileInfo *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
     if (r == 0) {
-        s32 *p = (s32 *)(D_000621F0 + idx * 0x138);
-        arg1[0] = p[0];
-        arg1[1] = p[1];
-        arg1[2] = p[2];
-        arg1[3] = p[3];
+        *arg1 = D_000620E0[idx].info;
     } else {
         r = func_00024044(arg1, arg0);
     }
     return func_000248FC(r);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000248FC(s32);
-#endif
 
-#if FW_VERSION < 152
-s32 func_000236D4(u8 *arg0) {
-    sce_paf_private_memset(arg0, 0, 0x4000);
-    sce_paf_private_memset(arg0, 0, 0x320);
-    sce_paf_private_memset(arg0 + 0x3A0, 0, 0x3C60);
-    sce_paf_private_memmove(arg0, "HD-0", 4);
-    sce_paf_private_memmove(arg0 + 0x3FF0, "HD-0", 4);
-    *(u16 *)(arg0 + 6) = 0x23;
-    *(u16 *)(arg0 + 0x3FF6) = 0x23;
-    *(s32 *)(arg0 + 0xC) = 0;
-    *(s32 *)(arg0 + 0x3FFC) = 0;
-    arg0[0x20] = 0;
-    arg0[0x120] = 0;
-    *(u16 *)(arg0 + 0x16) = 0x100;
+extern "C" s32 func_000236D4(MsHeadPage *page) {
+    sce_paf_private_memset(page, 0, 0x4000);
+    sce_paf_private_memset(page, 0, 0x320);
+    sce_paf_private_memset(page->unk3A0, 0, 0x3C60);
+    sce_paf_private_memmove(page, "HD-0", 4);
+    sce_paf_private_memmove(page->tailMagic, "HD-0", 4);
+    page->unk6 = 0x23;
+    page->tailUnk6 = 0x23;
+    page->unkC = 0;
+    page->tailUnkC = 0;
+    page->title[0] = 0;
+    page->artist[0] = 0;
+    page->trackCount = 0x100;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000249E4(void *, s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00023778(const char *arg0, s8 *arg1) {
     s32 r = 0x9278;
     s32 i = 0;
-    char *p = (char *)&D_000620E0;
+    MsFileSlot *p = D_000620E0;
     do {
-        char *cur = p;
-        p += 0x138;
-        if (func_000249E4(cur, arg0) == 0) {
+        MsFileSlot *cur = p++;
+        if (func_000249E4(cur->path, arg0) == 0) {
             *arg1 = i;
             r = 0;
         }
@@ -1247,13 +1093,13 @@ extern "C" s32 func_00023778(const char *arg0, s8 *arg1) {
 extern "C" s32 func_00023804(s8 *arg0) {
     s32 r = 0x9272;
     s8 i = 0;
-    s8 *p = (s8 *)&D_000620E0;
+    MsFileSlot *p = D_000620E0;
     do {
-        if (*p == 0) {
+        if (p->path[0] == 0) {
             *arg0 = i;
             r = 0;
         }
-        p += 312;
+        p++;
         i++;
     } while (i < 9 && r != 0);
     return r;
@@ -1303,9 +1149,6 @@ s32 func_00023A1C(s32 arg0) {
 s32 func_00023A24(s32 arg0) {
     return arg0 & 0xFF;
 }
-#endif
-
-#if FW_VERSION < 152
 
 extern "C" s32 func_00023A24(s32);
 extern "C" s32 func_0002476C(void);
@@ -1315,12 +1158,7 @@ struct Stat23A2C {
     s64 size;
     u8 rest[0x50];
 };
-struct Info23A2C {
-    u8 unk0;
-    u8 pad[7];
-    s64 unk8;
-};
-extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, const char *arg2, s32 mode) {
+extern "C" s32 func_00023A2C(s32 *arg0, MsFileInfo *arg1, const char *arg2, s32 mode) {
     s8 arg3 = mode;
     Stat23A2C st;
     s32 r;
@@ -1328,10 +1166,10 @@ extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, const char *arg2, s32 m
     *arg0 = 0;
     r = sceIoGetstat(arg2, &st);
     if (r == 0) {
-        arg1->unk0 = func_00023A24(st.attr);
-        arg1->unk8 = st.size;
+        arg1->attr = func_00023A24(st.attr);
+        arg1->size = st.size;
         if (func_0002476C() == 1)
-            arg1->unk0 |= -0x80;
+            arg1->attr |= -0x80;
         flags = 0;
         switch (arg3) {
         case 2:
@@ -1339,7 +1177,7 @@ extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, const char *arg2, s32 m
             break;
         case 1:
             flags = 3;
-            if (arg1->unk0 & 0x81)
+            if (arg1->attr & 0x81)
                 flags = 1;
             break;
         case 4:
@@ -1357,9 +1195,6 @@ extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, const char *arg2, s32 m
     }
     return func_00023870(r);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
 
 extern "C" s32 func_0002476C(void);
 
@@ -1394,39 +1229,38 @@ s32 func_00023C28(s32 arg0) {
     return 0;
 }
 
-extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
-    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
+extern "C" s32 func_00023C30(s32 fd, MsIoRequest *req) {
+    s64 l = sceIoLseek(fd, req->pos << 9, 0);
     s32 r = (s32)l;
     if (l >= 0) {
-        r = __builtin_allegrex_min(sceIoRead(arg0, (void *)arg1[1], 0x200), 0);
+        r = __builtin_allegrex_min(sceIoRead(fd, req->buf, 0x200), 0);
     }
     return func_00023870(r);
 }
 
 extern "C" s32 sceIoWrite(s32, const void *, s32);
 
-extern "C" s32 func_00023CA4(s32 arg0, s32 *arg1) {
-    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
+extern "C" s32 func_00023CA4(s32 fd, MsIoRequest *req) {
+    s64 l = sceIoLseek(fd, req->pos << 9, 0);
     s32 r = (s32)l;
     if (l >= 0) {
-        r = __builtin_allegrex_min(sceIoWrite(arg0, (void *)arg1[1], 0x200), 0);
+        r = __builtin_allegrex_min(sceIoWrite(fd, req->buf, 0x200), 0);
     }
     return func_00023870(r);
 }
 
-extern "C" s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
+extern "C" s32 func_00023D18(s32 fd, MsIoRequest *req, s32 *arg2) {
     s32 r;
     s64 l;
-    if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {
-        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", arg1, arg1[1], arg0, arg2);
+    if (req == 0 || req->buf == 0 || fd < 0 || arg2 == 0) {
+        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", req, req->buf, fd, arg2);
     }
-    l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
+    l = sceIoLseek(fd, req->pos << 14, 0);
     r = (s32)l;
     if (l >= 0) {
-        s32 t = sceIoRead(arg0, (void *)arg1[1], 0x4000);
+        s32 t = sceIoRead(fd, req->buf, 0x4000);
         *arg2 = t;
         r = __builtin_allegrex_min(t, 0);
     }
     return func_00023870(r);
 }
-#endif
