@@ -1588,12 +1588,12 @@ s32 func_000177D0(SysconfPageMgr *mgr)
 #if FW_VERSION < 201
 const char *func_0000E898(SysconfPageMgr *mgr, s32 idx)
 {
-    s32 *page = (s32 *) mgr->GetUnk1C();
+    paf::PhWidget *page = (paf::PhWidget *) mgr->GetUnk1C();
     s32 res = mgr->GetUnk18();
     s32 node;
     s32 n;
 
-    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    PAF_Resource_GetPageNodeByID(res, page->pageId, &node);
     for (n = 0; n < idx + 1; n++) {
         PAF_Resource_DOMGetNodeNext(node, &node);
     }
@@ -1602,13 +1602,13 @@ const char *func_0000E898(SysconfPageMgr *mgr, s32 idx)
 
 const char *func_0000E938(SysconfPageMgr *mgr, s32 idx)
 {
-    s32 *page = (s32 *) mgr->GetUnk1C();
+    paf::PhWidget *page = (paf::PhWidget *) mgr->GetUnk1C();
     s32 res = mgr->GetUnk18();
     s32 node;
     s32 child;
     s32 n;
 
-    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    PAF_Resource_GetPageNodeByID(res, page->pageId, &node);
     for (n = 0; n < idx + 1; n++) {
         PAF_Resource_DOMGetNodeNext(node, &node);
     }
@@ -1618,14 +1618,14 @@ const char *func_0000E938(SysconfPageMgr *mgr, s32 idx)
 
 const char *func_0000E9EC(SysconfPageMgr *mgr, s32 idx)
 {
-    s32 *page = (s32 *) mgr->GetUnk1C();
+    paf::PhWidget *page = (paf::PhWidget *) mgr->GetUnk1C();
     s32 res = mgr->GetUnk18();
     s32 node;
     s32 child;
     s32 grandchild;
     s32 n;
 
-    PAF_Resource_GetPageNodeByID(res, page[1], &node);
+    PAF_Resource_GetPageNodeByID(res, page->pageId, &node);
     for (n = 0; n < idx + 1; n++) {
         PAF_Resource_DOMGetNodeNext(node, &node);
     }
