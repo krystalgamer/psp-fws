@@ -1452,6 +1452,10 @@ class Class_00060B30 {
 public:
     Class_00060B30();
     virtual ~Class_00060B30();
+#if FW_VERSION <= 152
+    virtual void SetListener(class Class_00060EB8 *pipeline); /* names inferred */
+    virtual s32 Start();
+#endif
 };
 #endif
 
@@ -1516,6 +1520,10 @@ class Class_00060D20 {
 public:
     Class_00060D20();
     virtual ~Class_00060D20();
+#if FW_VERSION <= 152
+    virtual void SetListener(class Class_00060EB8 *pipeline); /* names inferred */
+    virtual s32 Start();
+#endif
 };
 #endif
 
@@ -1535,6 +1543,8 @@ struct RingEntry4E7BC {
     s32 f24;
 };
 
+class Class_00061220;
+class Class_00060D70;
 class Class_000609C0_2 : public Class_00060B30, public Class_00060D20 {
 public:
     s32 f08;
@@ -1553,13 +1563,13 @@ public:
     u8 f88[0x1200];
     RingEntry4E7BC f1288;
     Class_000609C0_2();
-    Class_000609C0_2(s32 a1, s32 a2, s32 a3, s32 a4);
+    Class_000609C0_2(s32 size, s32 count, Class_00060D70 *source, s32 a4);
     virtual ~Class_000609C0_2();
-    virtual void v0();
-    virtual void v1();
+    virtual void SetListener(class Class_00060EB8 *pipeline);
+    virtual s32 Start();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual void v4(Class_00061220 *pipeline);
     virtual void v5();
     virtual void v6();
     virtual void v7();
@@ -1598,13 +1608,13 @@ public:
     u8 f90[0x1200];
     RingEntry4E7BC f1290;
     Class_000609C0_3();
-    Class_000609C0_3(s32 a1, s32 a2, s32 a3, s32 a4);
+    Class_000609C0_3(s32 size, s32 count, Class_00060D70 *source, s32 a4);
     virtual ~Class_000609C0_3();
-    virtual void v0();
-    virtual void v1();
+    virtual void SetListener(class Class_00060EB8 *pipeline);
+    virtual s32 Start();
     virtual void v2();
     virtual void v3();
-    virtual void v4();
+    virtual void v4(Class_00061220 *pipeline);
     virtual void v5();
     virtual void v6();
     virtual void v7();
@@ -1658,13 +1668,13 @@ public:
     RingEntry51918 *f10;
     volatile s32 f14;
     volatile s32 f18;
-    s32 f1C;
-    s32 f20;
+    Class_00060D70 *reader;
+    class Class_00060D58 *decoder;
     s32 f24;
     s32 f28;
     Class_0005E098 unk2C;
     Class_00060CE8_2();
-    Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+    Class_00060CE8_2(s32 size, s32 count, Class_00060D70 *reader, class Class_00060D58 *decoder);
 #endif
     virtual ~Class_00060CE8_2();
 };
@@ -1731,8 +1741,8 @@ struct AudiocodecCtx {
 class Class_00060B50 : public Class_00060D70, public Class_00060D58, public Class_00060B08 {
 public:
 #if FW_VERSION <= 152
-    s32 unk3C;
-    s32 unk40;
+    Class_00060D20 *input;  /* names inferred */
+    Class_00060D20 *output;
     Class_00060B50();
     Class_00060B50(s32 arg1);
 #endif
@@ -1754,7 +1764,7 @@ public:
 class Class_00060BC0 : public Class_00060D70, public Class_00060B08 {
 public:
 #if FW_VERSION <= 152
-    s32 unk38;
+    Class_00060D20 *output; /* name inferred */
     Class_00060BC0();
     Class_00060BC0(s32 arg1);
 #endif
@@ -1878,6 +1888,9 @@ public:
 #endif
     Class_00060D70 *unk68;
     Class_00060D70 *unk6C;
+#if FW_VERSION <= 152
+    s32 unk70;
+#endif
 };
 #endif
 
@@ -2334,14 +2347,13 @@ struct MuSub52408 {
     MuSub52408(s32 buf, s32 n) { func_00052408((MusicMainObj *) data, buf, n); }
     ~MuSub52408() { func_00052428((s32) data); }
 };
-struct VObj52868;
 class Class_00060EB8 : public Class_00061208, public Class_00061220 {
 public:
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    VObj52868 *unk14;
-    s32 unk18;
+    Class_00060D70 *reader;
+    Class_00060CE8_2 *ring;     /* 0 if the reader decodes as well */
+    Class_00060D70 *decoder;
+    MuAudioOut *audio;
+    MuAudioOut *unk18;
     s32 unk1C;
     s32 unk20;
     s32 unk24;
@@ -2366,7 +2378,7 @@ public:
     u8 pad151[3];
     s32 unk154;
     Class_00060EB8();
-    Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5);
+    Class_00060EB8(s32 prio, Class_00060D70 *reader, Class_00060CE8_2 *ring, Class_00060D70 *decoder, MuAudioOut *audio);
     virtual ~Class_00060EB8();
     virtual void v08();
     virtual void v0C();
@@ -2374,6 +2386,7 @@ public:
 #else
 class Class_00060EB8 : public Class_00061208 {
 public:
+    Class_00060CE8_2 *unk4;
     virtual ~Class_00060EB8();
 };
 #endif
@@ -7550,8 +7563,8 @@ void func_0004FF20(s32 **arg0);
 void func_0004FFF8(void *);
 s32 func_0005011C(s32);
 s32 func_00050170(s32);
-void func_000501CC(MusicMainObj *arg0, s32 arg1);
-void func_000501D4(MusicMainObj *arg0, s32 arg1);
+void func_000501CC(Class_00060B50 *decoder, Class_00060D20 *input);
+void func_000501D4(Class_00060B50 *decoder, Class_00060D20 *output);
 s32 func_000501DC(s32 arg0);
 s32 func_0005022C(s32 arg0);
 s32 func_0005027C(s32 arg0);
@@ -7567,7 +7580,7 @@ void func_000506D0(s32 arg0);
 void func_000506EC(s32 arg0);
 s32 func_0005087C(s32);
 s32 func_000508C0(s32);
-void func_0005090C(MusicMainObj *arg0, s32 arg1);
+void func_0005090C(Class_00060BC0 *reader, Class_00060D20 *output);
 s32 func_00050914(s32 arg0);
 s32 func_00050964(s32 arg0);
 s32 func_000509B4(struct Self509B4 *obj);
@@ -7616,10 +7629,11 @@ void func_00052428(s32 arg0);
 s32 func_00052D08(s32);
 s32 func_00052DF8(s32);
 void func_00052EF0(MusicMainObj *arg0, s32 arg1);
-MusicPluginVt **func_00052F7C(MusicMainObj *arg0);
-MusicPluginVt **func_00052F84(MusicMainObj *arg0);
-MusicPluginVt **func_00052F8C(MusicMainObj *arg0);
-MusicPluginVt **func_00052F94(MusicMainObj *arg0);
+Class_00060D70 *func_00052F7C(Class_00060EB8 *pipeline);
+Class_00060D70 *func_00052F84(Class_00060EB8 *pipeline);
+MuAudioOut *func_00052F8C(Class_00060EB8 *pipeline);
+Class_00060CE8_2 *func_00052F94(Class_00060EB8 *pipeline);
+s32 func_00052EF8(Class_00060EB8 *pipeline);
 s32 func_00052F9C(void);
 s32 func_00052FA4(void);
 s32 func_00052FAC(s32 arg0, s32 *arg1);

@@ -41,8 +41,8 @@ Class_000609C0_3::Class_000609C0_3()
     : f08(0), f0C(0), f10(0), f20(-1), f24(-1), f28(0), f2C(0), f30(0), f34(0), f38(0), f3C(-1),
       unk40(D_00060990), unk48() {}
 
-Class_000609C0_3::Class_000609C0_3(s32 a1, s32 a2, s32 a3, s32 a4)
-    : f08(0), f0C(a1), f10(a2), f20(-1), f24(-1), f28(0), f2C(0), f30(a3), f34(a4), f38(0), f3C(-1),
+Class_000609C0_3::Class_000609C0_3(s32 a1, s32 a2, Class_00060D70 *source, s32 a4)
+    : f08(0), f0C(a1), f10(a2), f20(-1), f24(-1), f28(0), f2C(0), f30((s32) source), f34(a4), f38(0), f3C(-1),
       unk40(D_00060990), unk48() {
     s32 stride = a1 + 0x40;
     f14 = new u8[stride * a2];
@@ -103,8 +103,8 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0004E784", D_00060968);
 INCLUDE_RODATA("nonmatchings/music_plugin_0004E784", D_00060990);
 #endif
 
-Class_000609C0_2::Class_000609C0_2(s32 a1, s32 a2, s32 a3, s32 a4)
-    : f08(0), f0C(a1), f10(a2), f1C(-1), f20(-1), f24(a3), f28(a4), f2C(0), f30(-1),
+Class_000609C0_2::Class_000609C0_2(s32 a1, s32 a2, Class_00060D70 *source, s32 a4)
+    : f08(0), f0C(a1), f10(a2), f1C(-1), f20(-1), f24((s32) source), f28(a4), f2C(0), f30(-1),
       unk34(D_00060990), unk40() {
     s32 stride = a1 + 0x40;
     f14 = new u8[stride * a2];

@@ -648,7 +648,7 @@ void func_000426D8(s32 arg0, s32 arg1, s32 arg2) {
 extern Class_0005FA90 *D_000630F8;
 extern "C" s32 func_00043138(s32 *, s32);
 extern "C" s32 func_00042204(MusicWorkerLoop *);
-extern "C" s32 func_00043470(void *, MusicPluginVt **);
+extern "C" s32 func_00043470(void *, Class_00060EB8 *);
 #endif
 
 #if FW_VERSION < 201
@@ -669,7 +669,7 @@ extern "C" s32 func_00042758(s32 a0, s32 a1) {
         return 0x9624;
     }
     if (func_00042204((MusicWorkerLoop *) D_000630F8) == 0) {
-        func_00043470(obj, (MusicPluginVt **) D_000630D0);
+        func_00043470(obj, (Class_00060EB8 *) D_000630D0);
         if (D_000630F8 != 0) {
             delete D_000630F8;
         }
@@ -723,7 +723,7 @@ extern "C" s32 func_00042858(void) {
     if (ret != 0) {
         return ret;
     }
-    if (func_00043470(obj, (MusicPluginVt **)D_000630D0) != 0) {
+    if (func_00043470(obj, (Class_00060EB8 *) D_000630D0) != 0) {
         return 0x8300;
     }
     if (D_000630F8 != 0) {
@@ -769,7 +769,7 @@ extern "C" s32 func_00042858(void) {
             return 0x8300;
     }
     func_0002DC98(&D_000630E4);
-    if (func_00043470(obj, (MusicPluginVt **)D_000630D0) != 0) {
+    if (func_00043470(obj, (Class_00060EB8 *) D_000630D0) != 0) {
         return 0x8300;
     }
     if (D_000630F8 != 0) {
@@ -1118,140 +1118,79 @@ M2C_UNK *func_0004312C(void) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00052EF8(void *);
 
-struct BaseA43138 {
-    virtual ~BaseA43138();
-};
-
-struct BaseI43138 {
-    virtual ~BaseI43138();
-    virtual void v8(void *);
-    virtual s32 vC();
-};
-
-struct Base4_43138 {
-    virtual ~Base4_43138();
-};
-
-struct ObjA43138 : public BaseA43138, public BaseI43138 {
-    u8 pad8[0x5C];
-    ObjA43138(s32);
-};
-
-struct ObjB43138 : public BaseA43138, public Base4_43138, public BaseI43138 {
-    u8 padC[0x4128];
-    ObjB43138(s32);
-};
-
-struct ObjC43138 : public BaseI43138 {
-    u8 pad4[0x30];
-    ObjC43138(s32, s32, ObjA43138 *, Base4_43138 *);
-};
-
-struct ObjD43138 : public BaseI43138, public Base4_43138 {
-#if FW_VERSION < 150
-    u8 pad8[0x12A8];
-#else
-    u8 pad8[0x12B0];
-#endif
-    ObjD43138(s32, s32, ObjB43138 *, s32);
-};
-
-struct ObjE43138 : public BaseA43138 {
-    u8 pad4[0x154];
-    ObjE43138(s32, ObjA43138 *, ObjC43138 *, ObjB43138 *, ObjD43138 *);
-};
 #endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
     /* the first argument is the thread priority */
 #if FW_VERSION == 100
-    ObjA43138 *a = new ObjA43138(0x1E);
-    ObjB43138 *b = new ObjB43138(0x28);
+    Class_0005FB00 *reader = new Class_0005FB00(0x1E);
+    Class_00060EF0 *decoder = new Class_00060EF0(0x28);
 #else
-    ObjA43138 *a = new ObjA43138(0x19);
-    ObjB43138 *b = new ObjB43138(0x14);
+    Class_0005FB00 *reader = new Class_0005FB00(0x19);
+    Class_00060EF0 *decoder = new Class_00060EF0(0x14);
 #endif
-    ObjC43138 *c = new ObjC43138(0x5A1, 6, a, b);
+    Class_00060CE8_2 *ring = new Class_00060CE8_2(0x5A1, 6, reader, decoder);
 #if FW_VERSION == 100
-    ObjD43138 *d = new ObjD43138(0x1200, 6, b, arg1);
+    MuAudioOut *audio = new MuAudioOut(0x1200, 6, decoder, arg1);
 #else
-    ObjD43138 *d = new ObjD43138(0x1200, 0x10, b, arg1);
+    MuAudioOut *audio = new MuAudioOut(0x1200, 0x10, decoder, arg1);
 #endif
 
-    if (a != NULL) {
-        func_0005090C((MusicMainObj *) a, (s32)c);
+    if (reader != NULL) {
+        func_0005090C(reader, ring);
     }
-    if (b != NULL) {
-        func_000501CC((MusicMainObj *) b, (s32)c);
-        func_000501D4((MusicMainObj *) b, (s32)(Base4_43138 *)d);
+    if (decoder != NULL) {
+        func_000501CC(decoder, ring);
+        func_000501D4(decoder, audio);
     }
 
 #if FW_VERSION == 100
-    ObjE43138 *e = new ObjE43138(0x14, a, c, b, d);
+    Class_00060EB8 *pipeline = new Class_00060EB8(0x14, reader, ring, decoder, audio);
 #else
-    ObjE43138 *e = new ObjE43138(0x1E, a, c, b, d);
+    Class_00060EB8 *pipeline = new Class_00060EB8(0x1E, reader, ring, decoder, audio);
 #endif
 
-    if (e == NULL || a == NULL || b == NULL || d == NULL || c == NULL) {
-        delete e;
-        delete a;
-        delete b;
-        delete d;
-        delete e;
+    if (pipeline == NULL || reader == NULL || decoder == NULL || audio == NULL || ring == NULL) {
+        delete pipeline;
+        delete reader;
+        delete decoder;
+        delete audio;
+        delete pipeline;
         return 0;
     }
 
-    if (!func_00052EF8(e)) {
+    if (!func_00052EF8(pipeline)) {
         goto err;
     }
-    if (a->vC() && b->vC() && d->vC() && c->vC()) {
-        a->v8(e);
-        b->v8(e);
-        d->v8(e);
-        return (s32)e;
+    if (reader->Start() && decoder->Start() && audio->Start() && ring->Start()) {
+        reader->SetListener(pipeline);
+        decoder->SetListener(pipeline);
+        audio->SetListener(pipeline);
+        return (s32)pipeline;
     }
 
 err:
-    delete e;
-    delete a;
-    delete b;
-    delete d;
-    delete c;
+    delete pipeline;
+    delete reader;
+    delete decoder;
+    delete audio;
+    delete ring;
     return 0;
 }
 
-extern "C" s32 func_00043470(void *arg0, MusicPluginVt **arg1) {
-    s32 var_v0;
-    MusicPluginVt **temp_v0;
-    MusicPluginVt **temp_v0_2;
-    MusicPluginVt **temp_v0_3;
-    MusicPluginVt **temp_v0_4;
-
-    var_v0 = 0xF1;
-    if (arg1 != NULL) {
-        temp_v0 = func_00052F7C((MusicMainObj *) arg1);
-        if (temp_v0 != NULL) {
-            ((M2C_UNK (*)(MusicPluginVt **))(*temp_v0)->fn04)(temp_v0);
-        }
-        temp_v0_2 = func_00052F84((MusicMainObj *) arg1);
-        if (temp_v0_2 != NULL) {
-            ((M2C_UNK (*)(MusicPluginVt **))(*temp_v0_2)->fn04)(temp_v0_2);
-        }
-        temp_v0_3 = func_00052F8C((MusicMainObj *) arg1);
-        if (temp_v0_3 != NULL) {
-            ((M2C_UNK (*)(MusicPluginVt **))(*temp_v0_3)->fn04)(temp_v0_3);
-        }
-        temp_v0_4 = func_00052F94((MusicMainObj *) arg1);
-        if (temp_v0_4 != NULL) {
-            ((M2C_UNK (*)(MusicPluginVt **))(*temp_v0_4)->fn04)(temp_v0_4);
-        }
-        ((M2C_UNK (*)(MusicPluginVt **))(*arg1)->fn04)(arg1);
-        var_v0 = 0;
+extern "C" s32 func_00043470(void *arg0, Class_00060EB8 *pipeline) {
+    s32 ret = 0xF1;
+    if (pipeline != NULL) {
+        delete func_00052F7C(pipeline);
+        delete func_00052F84(pipeline);
+        delete func_00052F8C(pipeline);
+        delete func_00052F94(pipeline);
+        delete pipeline;
+        ret = 0;
     }
-    return var_v0;
+    return ret;
 }
 
 extern "C" s32 func_0004352C(s32 arg0, s32 arg1) {

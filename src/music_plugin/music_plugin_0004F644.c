@@ -224,8 +224,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000575F8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00057880);
 
-void func_000501CC(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk3C = arg1;
+void func_000501CC(Class_00060B50 *arg0, Class_00060D20 *arg1) {
+    ((MusicMainObj *) arg0)->unk3C = (s32) arg1;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000501D4);
@@ -1773,8 +1773,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000705D8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00070670);
 
-MusicPluginVt **func_00052F94(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk04;
+Class_00060CE8_2 *func_00052F94(Class_00060EB8 *pipeline) {
+    return pipeline->unk4;
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000706AC);

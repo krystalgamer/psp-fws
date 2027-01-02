@@ -19,11 +19,11 @@ void func_000506EC(s32 arg0) {
 
 #if FW_VERSION < 201
 Class_00060BC0::Class_00060BC0(s32 arg1) : Class_00060B08(arg1) {
-    this->unk38 = 0;
+    this->output = 0;
 }
 
 Class_00060BC0::Class_00060BC0() {
-    this->unk38 = 0;
+    this->output = 0;
 }
 
 Class_00060BC0::~Class_00060BC0() {
@@ -31,8 +31,8 @@ Class_00060BC0::~Class_00060BC0() {
 #endif
 
 #if FW_VERSION < 201
-void func_0005090C(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk38 = arg1;
+void func_0005090C(Class_00060BC0 *reader, Class_00060D20 *output) {
+    reader->output = output;
 }
 
 s32 func_00050914(s32 arg0) {

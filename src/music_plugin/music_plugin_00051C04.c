@@ -380,7 +380,7 @@ extern char D_00060DF8[];
 extern char D_00060E20[];
 
 Class_00060EB8::Class_00060EB8()
-    : unk8(0), unkC(0), unk10(0), unk14(0), unk18(0), unk1C(0), unk20(1),
+    : reader(0), ring(0), decoder(0), audio(0), unk18(0), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),
       unk38(0), unk3C(0x10000),
       str40(&PRX_ZERO), str40_len(0), str5C(&PRX_ZERO), str5C_len(0), unk68(0),
@@ -394,18 +394,8 @@ extern char D_00060E48[];
 extern u16 D_00061CBE, D_00061CC4, D_00061CC8, D_00061CCA, D_00061CCC, D_00061CD0;
 extern "C" void func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
 
-struct VObj52868 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6(Class_00061220 *);
-};
-
-Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
-    : unk8(a2), unkC(a3), unk10(a4), unk14(a5), unk18((s32) a5), unk1C(0), unk20(1),
+Class_00060EB8::Class_00060EB8(s32 prio, Class_00060D70 *reader, Class_00060CE8_2 *ring, Class_00060D70 *decoder, MuAudioOut *audio)
+    : reader(reader), ring(ring), decoder(decoder), audio(audio), unk18(audio), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),
       unk38(0), unk3C(0x10000),
       str40(&PRX_ZERO), str40_len(0), str5C(&PRX_ZERO), str5C_len(0), unk68(0),
@@ -413,10 +403,10 @@ Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
       evf140(D_00060DF8), sema148(D_00060E20),
       unk150(0), unk154(-1) {
     s32 unused[2];
-    if (this->unk14 != 0) {
-        this->unk14->v6(this);
+    if (this->audio != 0) {
+        this->audio->v4(this);
     }
-    if (this->unk10 == 0) {
+    if (this->decoder == 0) {
         D_00061CC8 &= ~D_00061CBE;
         D_00061CCA &= ~D_00061CC4;
         D_00061CCC &= ~D_00061CD0;

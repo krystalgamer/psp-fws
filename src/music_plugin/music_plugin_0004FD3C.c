@@ -95,13 +95,13 @@ Class_00060B30::~Class_00060B30() {
 
 #if FW_VERSION < 201
 Class_00060B50::Class_00060B50() {
-    this->unk3C = 0;
-    this->unk40 = 0;
+    this->input = 0;
+    this->output = 0;
 }
 
 Class_00060B50::Class_00060B50(s32 arg1) : Class_00060B08(arg1) {
-    this->unk3C = 0;
-    this->unk40 = 0;
+    this->input = 0;
+    this->output = 0;
 }
 
 Class_00060B50::~Class_00060B50() {
@@ -109,12 +109,12 @@ Class_00060B50::~Class_00060B50() {
 #endif
 
 #if FW_VERSION < 201
-void func_000501CC(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk3C = arg1;
+void func_000501CC(Class_00060B50 *decoder, Class_00060D20 *input) {
+    decoder->input = input;
 }
 
-void func_000501D4(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk40 = arg1;
+void func_000501D4(Class_00060B50 *decoder, Class_00060D20 *output) {
+    decoder->output = output;
 }
 
 s32 func_000501DC(s32 arg0) {
