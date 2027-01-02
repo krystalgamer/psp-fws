@@ -6,9 +6,86 @@
 #include "common.h"
 #include "audio_decls.h"
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/audio_input", func_000020A4);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* stops the input DMA; the name and the split are inferred (the code is inlined twice) */
+static inline void audioInputStop(void) {
+    g_audio.flags &= ~4;
+    HW(0xBE000004) = (s8)g_audio.flags;
+    pspSync();
+    while ((HW(0xBE00000C) & 4) != 0)
+        ;
+    sceKernelDmaOpQuit(g_audio.dmaPtr[2]);
+    HW(0xBE000008) = (s8)g_audio.flags;
+}
 
+/* copies each finished half of the input DMA buffer to the user's buffer and queues the half again */
+s32 audioInputThread(SceSize args, void *argp) {
+    while (sceKernelWaitEventFlag(g_audio.evFlagId[2], 1, 0x21, NULL, NULL) >= 0) {
+        u32 *dma = (u32 *)g_audio.dmaPtr[2];
+        u32 idx = (dma[9] < ((u32)&g_audio.buf512[0x100] - 0x80000000)) ? 1 : 0;
+        u16 *src = (u16 *)__builtin_allegrex_ins(0xA0000000, (u32)(g_audio.buf512 + idx * 0x100), 0, 29);
+        u32 step = g_audio.inputHwFreq;
+        u16 *dst = (u16 *)g_audio.inputBuf;
+        u32 i;
+        s32 intr;
+
+        if (g_audio.inputCurSampleCnt != 0) {
+            if (dst != NULL) {
+#if FW_VERSION < 150
+                for (i = 1; i < 0x80; i += step) {
+                    *dst++ = src[i];
+                }
+#else
+                /* averages the samples of one channel */
+                s16 *in = (s16 *)src + 1;
+                s32 j;
+                s32 sum;
+
+                for (i = 0x80 / (s32)step; i != 0; i--) {
+                    sum = 0;
+                    for (j = (s32)step / 2; j != 0; j--) {
+                        sum += *in;
+                        in += 2;
+                    }
+                    *dst++ = sum / ((s32)step / 2);
+                }
+#endif
+            }
+            g_audio.inputBuf = dst;
+            g_audio.inputCurSampleCnt -= 0x80 / step;
+            if (g_audio.inputCurSampleCnt == 0) {
+                sceKernelSetEventFlag(g_audio.evFlagId[2], 2);
+                g_audio.inputBuf = NULL;
+            }
+        }
+        if (g_audio.inputIsWaiting != 0) {
+            u32 *p0 = (u32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[9 + idx * 2].next, 0, 29);
+            u32 *p1 = (u32 *)__builtin_allegrex_ins(0xA0000000, (u32)&g_audio.dmaLink[8 + idx * 2].next, 0, 29);
+            u32 v = __builtin_allegrex_ext((u32)&g_audio.dmaLink[9 + idx * 2], 0, 29);
+            *p0 = 0;
+            *p1 = v;
+            /* i is reused for the result: the registers show that it is kept in
+               a variable that is also used in another block (which one is inferred) */
+            i = sceKernelDmaOpConcatenate(dma, (void *)__builtin_allegrex_ext((u32)&g_audio.dmaLink[8 + idx * 2], 0, 29));
+            if ((s32)i < 0) {
+                intr = sceKernelCpuSuspendIntr();
+                audioInputStop();
+                audioInputSetup();
+                sceKernelCpuResumeIntr(intr);
+            }
+        } else {
+            intr = sceKernelCpuSuspendIntr();
+            audioInputStop();
+            sceKernelCpuResumeIntr(intr);
+            sceCodecInputDisable();
+        }
+    }
+    sceKernelExitThread(0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000022E8(s32 samples, s32 freq, void *buf) {
     s32 ret;
 
@@ -107,7 +184,7 @@ s32 audioInputThread(SceSize args, void *argp) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/audio_input", audioInputThread);
 #endif
 
@@ -345,7 +422,7 @@ s32 func_00002548(void) {
     return ret;
 }
 
-s32 func_000025C8(void) {
+s32 audioInputSetup(void) {
     s32 ret;
     s32 i;
     u32 *p;
@@ -417,7 +494,7 @@ s32 func_00002704(s32 sampleCount, s32 freq, void *buf) {
         sceKernelCpuResumeIntr(oldIntr);
         sceCodecInputEnable(g_audio.unkInput0, g_audio.inputGain, g_audio.unkInput2);
         oldIntr = sceKernelCpuSuspendIntr();
-        ret = func_000025C8();
+        ret = audioInputSetup();
     }
     sceKernelCpuResumeIntr(oldIntr);
     setK1(oldK1);

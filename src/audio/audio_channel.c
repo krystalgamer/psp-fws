@@ -663,7 +663,6 @@ s32 audioIntrHandler(void);
 extern const char *D_00003220[];
 #define EVFLAG_NAMES D_00003220
 #elif FW_VERSION >= 102
-extern s32 func_000020A4(SceSize args, void *argp);
 extern const char *D_00002FA0[];
 #define EVFLAG_NAMES D_00002FA0
 #else
@@ -722,11 +721,7 @@ s32 sceAudioInit(void) {
     if (sceKernelStartThread(thid, 0, NULL) != 0) {
         return 1;
     }
-#if FW_VERSION == 100 || FW_VERSION >= 150
     thid = sceKernelCreateThread("SceAudioInput", audioInputThread, 6, 0x400, 0, NULL);
-#else
-    thid = sceKernelCreateThread("SceAudioInput", func_000020A4, 6, 0x400, 0, NULL);
-#endif
     if (thid < 0) {
         return 1;
     }
