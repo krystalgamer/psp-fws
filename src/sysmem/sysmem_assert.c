@@ -6,14 +6,6 @@
 #include "sysmem_decls.h"
 #include "sysmem_link.h"
 
-#define va_arg(v, l) __builtin_va_arg(v, l)
-#define isdigit(c) ((u8)((c) - '0') < 10)
-#define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
-#define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
-
-#undef va_arg
-#undef isdigit
-
 void sceKernelRegisterAssertHandler(s32 arg0) {
     g_assertHandler = (SceKernelAssertHandler)arg0;
 }

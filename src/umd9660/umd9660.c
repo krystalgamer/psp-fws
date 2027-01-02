@@ -1334,7 +1334,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 /* sceUmdExecRead10Cmd parameter */
 typedef struct {
     u64 lbn;
@@ -1402,9 +1402,7 @@ s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mo
             func_00003D78(drive, &req);
             continue;
         }
-        if (ret == (s32)0x80211017 || ret == (s32)0x8001006E)
-            continue;
-        if (ret == (s32)0xC021A004)
+        if (ret == (s32)0x80211017 || ret == (s32)0x8001006E || ret == (s32)0xC021A004)
             continue;
         if (ret == (s32)0x80010001)
             break;
@@ -1466,7 +1464,7 @@ s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mo
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00002C08);
 #endif
 

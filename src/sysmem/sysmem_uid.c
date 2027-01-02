@@ -168,7 +168,47 @@ s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_uid", sceKernelCreateUID);
+/* body of func_0000710C, also inlined into sceKernelCreateUID */
+static inline s32 createUidSub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
+    linkAddTail(&type->link, &uid->link);
+    uid->name = name;
+    uid->uid = (((u32)(uid) << 5) | ((g_uidTypeList.count & 0x3F) << 1) | 1);
+    uid->attr = attr;
+    g_uidTypeList.count++;
+    uid->childSize = type->childSize;
+    uid->meta = type;
+    uid->size = type->size;
+    sceKernelCallUIDObjFunction(uid, 0xD310D2D9);
+    return 0;
+}
+
+s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, void **outUid) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid;
+    char *nameBuf;
+    s32 ret;
+
+    if (type == NULL || name == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    *outUid = NULL;
+    uid = AllocSceUIDobjectCB(type->childSize * 4);
+    if (uid == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    nameBuf = AllocSceUIDnamestr(name, D_0000EABC);
+    if (nameBuf == NULL) {
+        FreeSceUIDobjectCB(uid);
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    *outUid = uid;
+    ret = createUidSub(type, uid, nameBuf, attr);
+    resumeIntr(oldIntr);
+    return ret;
+}
 
 SceUID sceKernelSearchUIDbyName(const char *name, SceUID typeId) {
     SceSysmemUidCB *uid;
@@ -374,16 +414,7 @@ s32 sceKernelGetUIDtype(SceUID id) {
 }
 
 s32 func_0000710C(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *name, s32 attr) {
-    linkAddTail(&type->link, &uid->link);
-    uid->name = name;
-    uid->uid = (((u32)(uid) << 5) | ((g_uidTypeList.count & 0x3F) << 1) | 1);
-    uid->attr = attr;
-    g_uidTypeList.count++;
-    uid->childSize = type->childSize;
-    uid->meta = type;
-    uid->size = type->size;
-    sceKernelCallUIDObjFunction(uid, 0xD310D2D9);
-    return 0;
+    return createUidSub(type, uid, name, attr);
 }
 
 s32 sceKernelDeleteUID(SceUID id) {

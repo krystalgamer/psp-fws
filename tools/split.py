@@ -215,10 +215,16 @@ def fix_ld_script(ld_path: Path, config_path: Path):
             sibs = [n[:i] + d + n[i + 2:] for d in ("D2", "D1")]
             if not any(s in names for s in sibs):
                 drop.update(sibs)
-    if drop:
-        text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n"
-                            + "".join(f"        *(.text.{d});\n        *(.gnu.linkonce.t.{d});\n" for d in sorted(drop))
-                            + "    }\n", 1)
+    discard = "".join(f"        *(.text.{d});\n        *(.gnu.linkonce.t.{d});\n" for d in sorted(drop))
+    # a unit marked `/* comdat-elsewhere: SYMBOL... */`: its copies of these inline functions and vtables are discarded,
+    # as the original's linker did with every copy but the first one (which here is still asm or data of another unit).
+    for obj in dict.fromkeys(re.findall(r"^\s*(\S+\.c\.o)\(", text, re.M)):
+        src = Path(re.sub(r"^tmp/build/[^/]+/", "", obj)).with_suffix("")
+        m = re.search(r"/\* comdat-elsewhere: ([\w ]+) \*/", src.read_text()) if src.exists() else None
+        if m:
+            discard += "".join(f"        {obj}(.gnu.linkonce.?.{s});\n" for s in m[1].split())
+    if discard:
+        text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n" + discard + "    }\n", 1)
     # a unit marked `/* vtables: last */` or `/* vtables[VERS]: last */`: its COMDAT vtables (.gnu.linkonce.r.*) follow its
     # constant pools, as in the object (.rodata, .rodata.cst4/.cst8, .gnu.linkonce.r.*). The space in "(.rodata )" keeps the
     # next substitution off the line.

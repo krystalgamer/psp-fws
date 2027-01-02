@@ -3,6 +3,9 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -frename-registers -gstabs */
+/* 1.50, 1.52: -g, like the debug flag of 1.00-1.03: the slot of the jal after the status reads in sceAtaSelectDevice is empty,
+   which needs the label of a debug block there; no function that matched without -g changes */
+/* cflags[150,152]: -O2 -g -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "ata_decls.h"
@@ -659,6 +662,37 @@ s32 sceAtaSelectDevice(s8 dev) {
         (void)*(volatile u8 *)0xBD70000E;
         sceAtaWaitBusBusy2();
         ret = 0;
+    }
+    return ret;
+}
+#elif FW_VERSION < 201
+/* alternate status read: the wait after a device change */
+static inline void ataReadStatus(void) {
+    volatile u32 status;
+
+    status = *(volatile u8 *)0xBD70000E;
+    status = *(volatile u8 *)0xBD70000E;
+    status = *(volatile u8 *)0xBD70000E;
+}
+
+s32 sceAtaSelectDevice(s8 dev) {
+    s8 reg;
+    s8 mask; /* inferred: with a constant the compiler drops the `and` (the bit is already clear) */
+    s32 ret;
+
+    ret = sceAtaWaitBusBusy1();
+    if (ret != 0) {
+        ret = 0;
+    }
+    reg = *(volatile u8 *)0xBD700006 >> 4;
+    mask = ~0x10;
+    if ((reg & 1) != dev) {
+        reg &= mask;
+        reg |= dev << 4;
+        *(volatile u8 *)0xBD700006 = reg;
+        ataReadStatus();
+        sceAtaWaitBusBusy2();
+        return 0;
     }
     return ret;
 }
@@ -1464,7 +1498,74 @@ void sceAtaSetDriveStat(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ata", func_00000FF0);
+static inline s32 isNormalDriveStat(u32 id) {
+    SceAtaDrive *drive = sceAtaGetAtaDrive(id);
+    u32 stat = 0x80211009;
+
+    if (drive != NULL) {
+        stat = drive->driveStat;
+    }
+    if (stat == 0x80211009) {
+        return 0x80211009;
+    }
+    if (stat & 0x10) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 callAtaCb(void) {
+    SceAtaCallBack *cb = &D_000046A8;
+    s32 r;
+    u32 gp;
+
+    if (D_000046A8.func != NULL) {
+        gp = pspSetGp(cb->gp);
+        r = D_000046A8.func();
+        pspSetGp(gp);
+        if (r != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static inline s32 isDriveReady(u32 id) {
+    SceAtaDrive *drive = sceAtaGetAtaDrive(id);
+    u32 st; /* pointer held in int: reproduces the original source */
+
+    if (drive == NULL) {
+        return 0;
+    }
+    st = (u32)drive->unk20;
+    if (st != 0 && ((SceAtaCmdState *)st)->driveStat == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_00000FF0(s32 id) {
+    if (sceAtaIsUmdDrive() != 0) {
+        if (isNormalDriveStat(id) == 0) {
+            if (D_00004324 & 2) {
+                if (D_00004328 & 0xD) {
+                    return 0x80210003;
+                }
+                if (callAtaCb() == 0) {
+                    return 0x80210003;
+                }
+            }
+            if (isDriveReady(id) == 0) {
+                return 0x80211009;
+            }
+        } else {
+            if (D_00004328 & 0xF) {
+                return 0x80211020;
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
