@@ -53,8 +53,8 @@ s32 func_0000AE60(SceWlanMac *mac, s32 ms) {
     return ((st & 0x100) == 0) ? 0 : -1;
 }
 
-void func_00008854(s32 arg0, s32 arg1) {
-    func_00009500(arg0 + 0xC, arg1);
+void func_00008854(SceWlanMac *mac, s32 ms) {
+    func_00009500(&mac->bus, ms);
 }
 
 s32 func_00008870(SceWlanMac *mac, s32 ms) {

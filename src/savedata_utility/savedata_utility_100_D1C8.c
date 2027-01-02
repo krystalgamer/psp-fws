@@ -90,19 +90,19 @@ Class_00024FE8::~Class_00024FE8() {
 extern "C" s32 func_00008B30(SdPreviewLoader *o) {
     SuPageCtx *owner = o->owner;
     if (owner == 0) {
-        func_0000B978((SuStateObj *) o, 0x10);
+        func_0000B978(o, 0x10);
         return -1;
     }
-    func_0000B978((SuStateObj *) o, 4);
+    func_0000B978(o, 4);
     SuDialogFlag *ms = o->owner->unk24;
     s32 r = func_000116A8(owner->unk54, ms->unk18 * ms->unk0C, 1);
     if (r < 0) {
         o->unk18 = 0;
-        func_0000B978((SuStateObj *) o, 0x10);
+        func_0000B978(o, 0x10);
         return r;
     }
     o->unk18 = r;
-    func_0000B978((SuStateObj *) o, 8);
+    func_0000B978(o, 8);
     return 0;
 }
 
@@ -793,10 +793,10 @@ s32 Su86FC::Run() {
     Su86FC *self = this;
     Su86FCSub *sub = self->unk4;
     if (sub == NULL) {
-        func_0000B978((SuStateObj *)(self), 0x10);
+        func_0000B978((SuJobSlot *) (self), 0x10);
         return -1;
     }
-    func_0000B978((SuStateObj *)(self), 4);
+    func_0000B978((SuJobSlot *) (self), 4);
     Su86FCInfo *info = sub->unk24;
     s32 err;
     if (info->unk29 != 0) {
@@ -822,11 +822,11 @@ s32 Su86FC::Run() {
         err = func_000116A8((SdSaveParam *) p54, i2->unk18 * i2->unkC, 1);
         if (err < 0) {
             self->unk18 = 0;
-            func_0000B978((SuStateObj *)(self), 0x10);
+            func_0000B978((SuJobSlot *) (self), 0x10);
             return err;
         }
         self->unk18 = err;
-        func_0000B978((SuStateObj *)(self), 8);
+        func_0000B978((SuJobSlot *) (self), 8);
         return 0;
     }
 fail_calc:
@@ -835,7 +835,7 @@ fail_calc:
         u32 a = (func_0001233C() + blk - 1) / blk;
         u32 b = (sub->unk54->unk7C + blk - 1) / blk;
         self->unk18 = (a + b) * blk;
-        func_0000B978((SuStateObj *)(self), 0x10);
+        func_0000B978((SuJobSlot *) (self), 0x10);
         return err;
     }
 }
@@ -845,19 +845,19 @@ fail_calc:
 extern "C" s32 func_00009324(SdPreviewLoader *o) {
     SuPageCtx *owner = o->owner;
     if (owner == 0) {
-        func_0000B978((SuStateObj *) o, 0x10);
+        func_0000B978(o, 0x10);
         return -1;
     }
-    func_0000B978((SuStateObj *) o, 4);
+    func_0000B978(o, 4);
     SuDialogFlag *ms = o->owner->unk24;
     s32 r = func_000116A8(owner->unk54, ms->unk18 * ms->unk0C, 1);
     if (r < 0) {
         o->unk18 = 0;
-        func_0000B978((SuStateObj *) o, 0x10);
+        func_0000B978(o, 0x10);
         return r;
     }
     o->unk18 = r;
-    func_0000B978((SuStateObj *) o, 8);
+    func_0000B978(o, 8);
     return 0;
 }
 #endif

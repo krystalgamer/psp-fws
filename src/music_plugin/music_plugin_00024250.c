@@ -11,50 +11,32 @@
 extern "C" s32 sce_paf_private_printf(const char *, ...);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
-    s32 r;
-    s64 l;
-    if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {
-        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", arg1, arg1[1], arg0, arg2);
-    }
-    l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
-    r = (s32)l;
-    if (l >= 0) {
-        s32 t = sceIoRead(arg0, (void *)arg1[1], 0x4000);
-        *arg2 = t;
-        r = __builtin_allegrex_min(t, 0);
-    }
-    return func_00023870(r);
-}
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 sceIoWrite(s32, const void *, s32);
 
-extern "C" s32 func_00023DE4(s32 arg0, s32 *arg1) {
-    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
+extern "C" s32 func_00023DE4(s32 fd, MsIoRequest *req) {
+    s64 l = sceIoLseek(fd, req->pos << 14, 0);
     s32 r = (s32)l;
     if (l >= 0) {
-        r = __builtin_allegrex_min(sceIoWrite(arg0, (void *)arg1[1], 0x4000), 0);
+        r = __builtin_allegrex_min(sceIoWrite(fd, req->buf, 0x4000), 0);
     }
     return func_00023870(r);
 }
 
-extern "C" s32 func_00023E58(s32 arg0, s32 *arg1, s32 arg2) {
-    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2], 0);
+extern "C" s32 func_00023E58(s32 fd, MsIoRequest *req, s32 arg2) {
+    s64 l = sceIoLseek(fd, req->pos, 0);
     s32 r = (s32)l;
     if (l >= 0) {
-        r = __builtin_allegrex_min(sceIoRead(arg0, (void *)arg1[1], arg2), 0);
+        r = __builtin_allegrex_min(sceIoRead(fd, req->buf, arg2), 0);
     }
     return func_00023870(r);
 }
 
-extern "C" s32 func_00023ED0(s32 arg0, s32 *arg1, s32 arg2) {
-    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2], 0);
+extern "C" s32 func_00023ED0(s32 fd, MsIoRequest *req, s32 arg2) {
+    s64 l = sceIoLseek(fd, req->pos, 0);
     s32 r = (s32)l;
     if (l >= 0) {
-        r = __builtin_allegrex_min(sceIoWrite(arg0, (void *)arg1[1], arg2), 0);
+        r = __builtin_allegrex_min(sceIoWrite(fd, req->buf, arg2), 0);
     }
     return func_00023870(r);
 }
@@ -86,9 +68,8 @@ extern "C" s32 func_00023FC8(const char *arg0, u8 arg1) {
 }
 
 extern "C" s32 func_0002476C(void);
-struct StatOut24044 { u8 attr; u8 pad[7]; s64 size; };
 
-extern "C" s32 func_00024044(StatOut24044 *out, const char *path) {
+extern "C" s32 func_00024044(MsFileInfo *out, const char *path) {
     SceIoStat st;
     s32 r = sceIoGetstat(path, &st);
     if (__builtin_expect(r == 0, 0)) {
@@ -223,23 +204,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002439C);
 #endif
 
 #if FW_VERSION < 201
-struct IoReq2444C {
-    s32 f00;
-    u8 *buf;
-    s64 pos;
-};
 extern "C" {
 s32 func_0002A5E4(u8 **, s32, const char *, s32);
-s32 func_00023A2C(s32 *, u8 *, const char *, s32);
-extern "C" s32 func_00023D18(s32, s32 *, s32 *);
+s32 func_00023A2C(s32 *, MsFileInfo *, const char *, s32);
+extern "C" s32 func_00023D18(s32, MsIoRequest *, s32 *);
 s32 func_00024D50(s32);
 s32 func_000248FC(s32);
 }
 
 extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
     u8 hdr[0x10];
-    IoReq2444C req;
-    u8 info[0x10];
+    MsIoRequest req;
+    MsFileInfo info;
     u8 *buf;
     s32 handle;
     s32 readSize;
@@ -250,11 +226,11 @@ extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
     if (ret != 0) {
         return ret;
     }
-    s32 r = func_00023A2C(&handle, info, path, 4);
+    s32 r = func_00023A2C(&handle, &info, path, 4);
     if (r == 0) {
         req.buf = buf;
         req.pos = 0;
-        r = func_00023D18(handle, (s32 *)&req, &readSize);
+        r = func_00023D18(handle, &req, &readSize);
         if (r == 0) {
             if (readSize < 0x4000) {
                 ret = 0x9651;

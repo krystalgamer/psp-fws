@@ -62,9 +62,9 @@ SfFile *func_00016678(s32 a, s32 size) {
             f->flags |= 2;
         } else {
             g = f;
-            f->table = (SfTable *)((u32) f + 0x20);
+            f->table = &f->ownTable;
             g->count = size;
-            g->entries = (SfEntry *)((u32) f + 0x3C);
+            g->entries = (SfEntry *)(f + 1);
             f->index = (u32)g->entries + entSize;
             for (i = 0; i < (u32) size; i++) {
                 ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
@@ -348,7 +348,7 @@ s32 func_00018578(void *buf, SfFile **out) {
     if (f->table->dataTable < f->table->keyTable) {
         goto fail;
     }
-    idxStart = (u32) buf + 0x14;
+    idxStart = (u32)((SfTable *)buf + 1);
     idxSize = f->table->count << 4;
     keyTable = idxSize;
     keyTable += idxStart;

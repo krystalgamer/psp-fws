@@ -64,7 +64,7 @@ s32 func_00016734(Class_00025348 *o, s32 pos, s32 b, s32 c)
         return 0;
     }
     p->Reset();
-    func_00013458((SuStateObj *)(p), pos, 1);
+    func_00013458((SuJobSlot *) (p), pos, 1);
     func_0000EB30((SuStateObj *)(p), b);
     s32 idx = -1;
     if (o->owner->list->itemCount != 0) {
@@ -127,7 +127,7 @@ s32 Obj_16830::Seek(s32 pos) {
         list_splice1_16830(&self->list, self->list.begin(), self->list, list_dec_16830(it));
         it = self->list.begin();
     }
-    func_00013458((SuStateObj *)(*it), pos, 1);
+    func_00013458((SuJobSlot *) (*it), pos, 1);
     self->f08 = pos;
     return 1;
 }
@@ -135,7 +135,7 @@ s32 Obj_16830::Seek(s32 pos) {
 void func_0000F5E0(Class_00025348 *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        func_0000BA5C((SuStateObj *)(*it));
+        func_0000BA5C((SuJobSlot *) (*it));
     }
 }
 #endif
@@ -170,8 +170,8 @@ s32 func_00016A78(SuListPage *page, s32 idx) {
     }
     VList::iterator it = PageList(page).begin();
     for (; it != PageList(page).end(); it++) {
-        SuStateObj *item = (SuStateObj *) *it;
-        if (item->unk10 == idx) {
+        SuJobSlot *item = (SuJobSlot *) *it;
+        if (item->curIndex == idx) {
             if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
@@ -180,8 +180,8 @@ s32 func_00016A78(SuListPage *page, s32 idx) {
         }
     }
     for (it = PageList(page).begin(); it != PageList(page).end(); it++) {
-        SuStateObj *item = (SuStateObj *) *it;
-        ret = item->unk10;
+        SuJobSlot *item = (SuJobSlot *) *it;
+        ret = item->curIndex;
         if (ret > idx) {
             func_00013458(item, ret - 1, 0);
         }

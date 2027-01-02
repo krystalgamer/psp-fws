@@ -113,7 +113,7 @@ extern "C" s32 func_0004EE64(MusicMainObj *arg0) {
         return -1;
     }
 ok:
-    D_00067664 = (s32) arg0;
+    D_00067CE4 = (s32) arg0;
     return 0;
 }
 
@@ -127,7 +127,7 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
             return -1;
         }
     }
-    D_00067664 = 0;
+    D_00067CE4 = 0;
     return 0;
 }
 #endif

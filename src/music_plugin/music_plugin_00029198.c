@@ -1726,7 +1726,7 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00028D78(void *a0, s32 a1, s32 a2, u32 a3, u32 a4, void *a5, void *a6, void *a7) {
+extern "C" s32 func_000278A4(void *a0, s32 a1, s32 a2, u32 a3, u32 a4, void *a5, void *a6, void *a7) {
     s32 ret = 0x9619;
     if (a0 != 0) {
         if (a3 >= 1 && a3 <= 10) {
@@ -6390,10 +6390,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035C14);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035C84);
 
-u8 func_00035CCC(s32 *arg0, s32 arg1) {
+u8 func_00035CCC(Class_0005E718 *file, s32 off) {
     u8 r = 0;
-    if (arg1 >= 0 && arg0[5] >= arg1 + 1) {
-        r = ((u8 *) arg0[3])[arg1];
+    if (off >= 0 && file->unk14 >= off + 1) {
+        r = file->unkC[off];
     }
     return r;
 }

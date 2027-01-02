@@ -153,18 +153,18 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     }
     it = obj->list.end();
     it.node = it.node->prev;
-    func_0000BD60((SuStateObj *)(it.node->value), (s32)arg1, 1);
+    func_0000BD60((SuJobSlot *) (it.node->value), (s32)arg1, 1);
     func_0000E7E0((SdSaveEntry *)it.node->value->unk1C);
     void *p1c = it.node->value->unk1C;
     const char *s = (const char *)func_00009C9C((SuEntryTable *)arg2, (s32)arg1);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
-    func_0000BD58((SuStateObj *)(it.node->value), 4);
+    func_0000BD58((SuJobSlot *) (it.node->value), 4);
     s32 r = ((Sd4EB0Vtable *)it.node->value->unk1C)->vC();
     if (r < 0) {
-        func_0000BD58((SuStateObj *)(it.node->value), 0x10);
+        func_0000BD58((SuJobSlot *) (it.node->value), 0x10);
     } else {
         func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)it.node->value);
-        func_0000BD58((SuStateObj *)(it.node->value), 8);
+        func_0000BD58((SuJobSlot *) (it.node->value), 8);
     }
     Class_000200B8_2 *item = it.node->value;
     SdPreviewLoader *w50 = obj->unk50;
@@ -216,7 +216,7 @@ s32 func_00005148(SuListPage *o, u8 flag) {
     if (obj == 0) {
         return 0;
     }
-    func_0000BD58((SuStateObj *)(obj), 2);
+    func_0000BD58(obj, 2);
     job = flag ? Job_Start(0, (void (*)()) func_000052F4, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0) : Job_Start(0, (void (*)()) func_00005208, (s32) o, -1, -1, (s32 (*)(s32)) func_000055E0);
     func_0000AFC4(o->ctx->jobMgr, job);
     obj->jobId = job;
@@ -243,13 +243,13 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     }
     void *u = r->entry;
     func_00007824((SuStateObj *)(u), 3);
-    func_0000BD58((SuStateObj *)(r), 4);
+    func_0000BD58(r, 4);
     SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
-    func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
-    func_0000BD58((SuStateObj *)(r), 8);
+    func_00000974((SdSaveEntry *) u, (SdSfoParam *) q->unk54->title);
+    func_0000BD58(r, 8);
     func_00008ADC((struct Sd8ADC *)a0->unk50, (s32)q->unk54);
     return 0;
 }
@@ -271,16 +271,16 @@ extern "C" s32 func_00005208(SuListPage *a0) {
         return -1;
     }
     func_00007824((SuStateObj *)(u), 3);
-    func_0000BD58((SuStateObj *)(r), 4);
+    func_0000BD58(r, 4);
     SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
-    func_00000974(u, (SuSfoData *) q->unk54->title);
-    func_0000BD58((SuStateObj *)(r), 8);
-    func_0000BD60((SuStateObj *) a0->unk6C, idx, 1);
+    func_00000974(u, (SdSfoParam *) q->unk54->title);
+    func_0000BD58(r, 8);
+    func_0000BD60((SuJobSlot *) a0->unk6C, idx, 1);
     func_00008ADC((s32)a0->unk6C, (s32)q->unk54);
-    func_0000BD58((SuStateObj *)a0->unk6C, 8);
+    func_0000BD58((SuJobSlot *) a0->unk6C, 8);
     return 0;
 }
 #endif
@@ -327,16 +327,16 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     if (Job_isCanceled(arg1) != 0) {
         return 0;
     }
-    func_0000BD58((SuStateObj *)(item), 4);
+    func_0000BD58((SuJobSlot *) (item), 4);
     s32 r = ((Sd52F4Vtable *)item->unk1C)->vC();
     if (r < 0) {
-        func_0000BD58((SuStateObj *)(item), 0x10);
+        func_0000BD58((SuJobSlot *) (item), 0x10);
     } else {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
         func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)item);
-        func_0000BD58((SuStateObj *)(item), 8);
+        func_0000BD58((SuJobSlot *) (item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
@@ -369,24 +369,24 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     if (Job_isCanceled(arg1) != 0) {
         return 0;
     }
-    func_0000BD58((SuStateObj *)(item), 4);
+    func_0000BD58((SuJobSlot *) (item), 4);
     s32 r = ((Sd52F4Vtable *)item->unk1C)->vC();
     if (r < 0) {
-        func_0000BD58((SuStateObj *)(item), 0x10);
+        func_0000BD58((SuJobSlot *) (item), 0x10);
     } else {
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
         func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)item);
-        func_0000BD58((SuStateObj *)(item), 8);
+        func_0000BD58((SuJobSlot *) (item), 8);
         if (Job_isCanceled(arg1) != 0) {
             return 0;
         }
     }
     s32 id = item->unk10;
-    func_0000BD60((SuStateObj *)obj->unk50, id, 1);
+    func_0000BD60(obj->unk50, id, 1);
     obj->unk50->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)item->unk1C)->name, id);
-    func_0000BD58((SuStateObj *)obj->unk50, 8);
+    func_0000BD58(obj->unk50, 8);
     return r;
 }
 #endif
@@ -473,9 +473,9 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
         return;
     }
     if (flag == 0) {
-        func_0000BD58((SuStateObj *)(obj), 8);
+        func_0000BD58((SuJobSlot *) (obj), 8);
     } else {
-        func_0000BD58((SuStateObj *)(obj), 0x10);
+        func_0000BD58((SuJobSlot *) (obj), 0x10);
     }
     func_00002888((SuPageCtx *)self->ctx, (SdPreviewLoader *) obj);
 }
@@ -487,7 +487,7 @@ s32 SuListPage::InitNewEntry() {
     }
     q = this->ctx;
     {
-        void *u = (void *)this->unk58->unk1C;
+        void *u = (void *)this->unk58->gui;
         SdAuto501C_6 *info = (SdAuto501C_6 *)q->unk54->newData;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk58, 4);
@@ -503,7 +503,7 @@ s32 SuListPage::InitNewEntry() {
         func_0000BD58(this->unk58, 8);
     }
     {
-        void *u = (void *)this->unk5C->unk1C;
+        void *u = (void *)this->unk5C->gui;
         SdAuto501C_6 *info = (SdAuto501C_6 *) &q->unk54->icon0;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk5C, 4);
@@ -514,7 +514,7 @@ s32 SuListPage::InitNewEntry() {
 #else
         func_00008ADC((struct Sd8ADC *)this->unk50, d);
 #endif
-        func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
+        func_00000974((SdSaveEntry *) u, (SdSfoParam *) q->unk54->title);
         func_0000BD58(this->unk5C, 8);
     }
     return 1;
@@ -542,7 +542,7 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
         if (p == 0) {
             return 0;
         }
-        func_0000BD60((SuStateObj *)(p), pos, 1);
+        func_0000BD60((SuJobSlot *) (p), pos, 1);
         func_0000EF10((SuStateObj *)(p), (s32) a);
         s32 idx = -1;
         if (o->owner->list->itemCount != 0) {
@@ -661,7 +661,7 @@ extern "C" bool func_000064F0(Class_0001F9F8 *o) {
         page->KillTimerCB(0xCC);
         page->KillTimerCB(0x6E);
     }
-    if (func_0000BDF0((SuStateObj *) o->unk50) == 0 && ((SuStateObj *) o->unk50)->unk08 != 1) {
+    if (func_0000BDF0(o->unk50) == 0 && ((SuStateObj *) o->unk50)->unk08 != 1) {
         return false;
     }
     return func_00010D5C((Class_00020098Ex *) o) != 0;

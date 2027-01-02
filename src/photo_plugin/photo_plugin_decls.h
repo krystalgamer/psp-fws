@@ -5304,8 +5304,6 @@ void func_00016880(void);
 void func_00016C00(void);
 void func_00016C50(void);
 void func_00016CD8(void);
-void func_00016DA4(void);
-void func_00016DAC(void);
 s32 func_00016E94(void);
 M2C_UNK func_00016ECC(...);
 void func_00016FF0(s32 arg0);

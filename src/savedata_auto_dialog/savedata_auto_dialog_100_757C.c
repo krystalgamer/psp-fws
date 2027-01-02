@@ -58,12 +58,12 @@ void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
         w->KillTimerCB(0x1F4);
         return;
     }
-    SuStateObj *item = (SuStateObj *) func_0000FCE4(obj->pageMgr);
+    SuListItem *item = (SuListItem *) func_0000FCE4(obj->pageMgr);
     if (item == NULL) {
         w->KillTimerCB(0x1F4);
         return;
     }
-    SuStateObj *icon = (SuStateObj *) obj->pageMgr->unk50;
+    SdPreviewLoader *icon = obj->pageMgr->unk50;
     if (icon == NULL) {
         w->KillTimerCB(0x1F4);
         return;
@@ -71,14 +71,14 @@ void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     if (!func_0000BDF0(item)) {
         return;
     }
-    s32 idx = item->unk10;
+    s32 idx = item->curIndex;
     if (idx != obj->list->GetFocus()) {
         return;
     }
     if (!func_0000BDF0(icon)) {
         return;
     }
-    idx = icon->unk10;
+    idx = icon->curIndex;
     if (idx != obj->list->GetFocus()) {
         return;
     }
@@ -163,7 +163,7 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
         case 4: {
             ret = sd_0784(ctx, o->unk54);
             if (ret == 0) {
-                const char *name = func_0000974C(o->table, item->id);
+                const char *name = func_0000974C(o->table, item->curIndex);
                 sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
             }
             return ret;
@@ -192,7 +192,7 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
             }
             if (sret > 0) {
                 if (func_00001870(o) == 5) {
-                    const char *name = func_0000974C(o->table, item->id);
+                    const char *name = func_0000974C(o->table, item->curIndex);
                     sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
                 }
                 SuListItem *cur = (SuListItem *) func_0000FCE4(o->pageMgr);
@@ -204,9 +204,9 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
                     return -1;
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
-                func_00009338(o->table, item->id);
+                func_00009338(o->table, item->curIndex);
                 func_00005438(o, item);
-                w50->CalcDirSize((s32) o, (s32) cur->entry->name, cur->id);
+                w50->CalcDirSize((s32) o, (s32) cur->entry->name, cur->curIndex);
             }
             return sret;
         }
@@ -244,16 +244,16 @@ extern "C" void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         w->KillTimerCB(0x1F4);
         return;
     }
-    SuStateObj *item = (SuStateObj *) func_0000FCE4((Class_0001F9F8 *) obj->pageMgr);
+    SuListItem *item = (SuListItem *) func_0000FCE4((Class_0001F9F8 *) obj->pageMgr);
     if (item == NULL) {
         w->KillTimerCB(0x1F4);
         return;
     }
-    SuStateObj *icon;
-    if (((SdSaveParam *) item->unk1C)->unk10 == 3 && func_00001870(obj) == 3) {
-        icon = (SuStateObj *) obj->pageMgr->unk6C;
+    SdPreviewLoader *icon;
+    if (((SdSaveParam *) item->entry)->unk10 == 3 && func_00001870(obj) == 3) {
+        icon = obj->pageMgr->unk6C;
     } else {
-        icon = (SuStateObj *) obj->pageMgr->unk50;
+        icon = obj->pageMgr->unk50;
     }
     if (icon == NULL) {
         w->KillTimerCB(0x1F4);
@@ -262,13 +262,13 @@ extern "C" void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
     if (!func_0000BDF0(item)) {
         return;
     }
-    if (!IsFocused(obj, item->unk10)) {
+    if (!IsFocused(obj, item->curIndex)) {
         return;
     }
     if (!func_0000BDF0(icon)) {
         return;
     }
-    if (!IsFocused(obj, icon->unk10)) {
+    if (!IsFocused(obj, icon->curIndex)) {
         return;
     }
     if (obj->unk58 < 3) {
@@ -309,7 +309,8 @@ extern "C" void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
 #else
     func_0000EDAC((SuStateObj *) obj->unk2C, 1);
 #endif
-    item = (SuStateObj *) obj->jobMgr;
+    /* `item` is reused for the job manager (inferred from the register use) */
+    item = (SuListItem *) obj->jobMgr;
     s32 job = Job_Start(0, (void (*)()) func_00008290, (s32) obj, -1, -1, (s32 (*)(s32)) func_00008664);
     func_0000AFC4((void *) item, job);
     func_0000B084((struct SuJobMgr *) obj->jobMgr, (void *) job, 2);
@@ -357,7 +358,7 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
         case 4: {
             ret = func_00000908((SuStateObj *) ctx, o->unk54);
             if (ret == 0) {
-                const char *name = func_0000974C(o->table, item->id);
+                const char *name = func_0000974C(o->table, item->curIndex);
                 sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
             }
             return ret;
@@ -392,7 +393,7 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
             }
             if (sret > 0) {
                 if (func_00001870(o) == 5) {
-                    const char *name = func_0000974C(o->table, item->id);
+                    const char *name = func_0000974C(o->table, item->curIndex);
                     sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
                 }
                 SuListItem *cur = (SuListItem *) func_0000FCE4((Class_0001F9F8 *) o->pageMgr);
@@ -405,12 +406,12 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
 #if FW_VERSION >= 103
-                func_00009338(o->table, item->id);
+                func_00009338(o->table, item->curIndex);
 #else
                 func_0000F314((SdSaveEntry *) ctx);
 #endif
                 func_00005438(o, item);
-                w50->CalcDirSize((s32) o, cur->entry->name, cur->id);
+                w50->CalcDirSize((s32) o, cur->entry->name, cur->curIndex);
             }
             return sret;
         }
@@ -487,9 +488,9 @@ extern "C" void func_00007C6C(s32 a0, SuPageCtx *obj, s32 job, s32 res) {
                     paf::PhText *t = (paf::PhText *) obj->list;
                     {
                         WStr7C6C empty(0);
-                        t->vfuncB0(&empty, (it->id << 16) | 5);
+                        t->vfuncB0(&empty, (it->curIndex << 16) | 5);
                     }
-                    func_0000E0B4(obj, it->entry, it->id);
+                    func_0000E0B4(obj, it->entry, it->curIndex);
                     func_0000CFE4(root, obj);
                 }
             }
@@ -591,9 +592,9 @@ extern "C" void func_00008664(s32 a0, SuPageCtx *obj, s32 job, s32 res) {
                     paf::PhText *t = (paf::PhText *) obj->list;
                     {
                         WStr7C6C empty(0);
-                        t->vfuncB0(&empty, (it->id << 16) | 5);
+                        t->vfuncB0(&empty, (it->curIndex << 16) | 5);
                     }
-                    func_0000E0B4(obj, it->entry, it->id);
+                    func_0000E0B4(obj, it->entry, it->curIndex);
                     func_0000CFE4(root, obj);
                 }
                 void *o14 = obj->unk14;

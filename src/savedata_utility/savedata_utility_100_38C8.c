@@ -216,7 +216,7 @@ extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (item == 0) {
         return;
     }
-    if (func_0000BA10((SuStateObj *) item) == 0) {
+    if (func_0000BA10(item) == 0) {
         if (D_000224E4 >= 0) {
             D_000224E4--;
             return;
@@ -351,7 +351,7 @@ extern "C" void func_0000421C(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (item == 0) {
         return;
     }
-    if (func_0000BA10((SuStateObj *) item) == 0) {
+    if (func_0000BA10(item) == 0) {
         if (D_000224E4 >= 0) {
             D_000224E4--;
             return;

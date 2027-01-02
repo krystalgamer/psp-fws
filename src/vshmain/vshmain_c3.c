@@ -155,15 +155,13 @@ void func_00010D9C(s32 *arg0, s32 arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
-    void **temp_s0;
-    VshListNode *temp_v1;
+    VshListNode *node = (VshListNode *)(*arg2);
+    void **prev = node->prev;
 
-    temp_v1 = (VshListNode *)(*arg2);
-    temp_s0 = temp_v1->prev;
-    *temp_s0 = temp_v1->next;
-    ((VshListNode *)temp_v1->next)->prev = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
+    *prev = node->next;
+    ((VshListNode *)node->next)->prev = prev;
+    sce_paf_private_free2(node);
+    *arg0 = prev;
     ((VshList *)arg1)->count -= 1;
     return arg0;
 }
@@ -307,15 +305,13 @@ VListIter VList::Insert(VListIter pos, VmBarItem *const &value) {
 }
 
 void ***func_0000F22C(void ***arg0, void *arg1, void **arg2) {
-    void **temp_s0;
-    VshListNode *temp_v1;
+    VshListNode *node = (VshListNode *)(*arg2);
+    void **prev = node->prev;
 
-    temp_v1 = (VshListNode *)(*arg2);
-    temp_s0 = temp_v1->prev;
-    *temp_s0 = temp_v1->next;
-    ((VshListNode *)temp_v1->next)->prev = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
+    *prev = node->next;
+    ((VshListNode *)node->next)->prev = prev;
+    sce_paf_private_free2(node);
+    *arg0 = prev;
     ((VshList *)arg1)->count -= 1;
     return arg0;
 }
@@ -371,22 +367,18 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00013BE8(void **arg0) {
-    VshMainObj *temp_a0;
-
-    temp_a0 = (VshMainObj *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
+    VshMainObj *obj = (VshMainObj *)(*arg0);
+    if (obj != NULL) {
+        obj->unk04 = (s32) (obj->unk04 + 1);
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00011194(void **arg0) {
-    VshMainObj *temp_a0;
-
-    temp_a0 = (VshMainObj *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->unk04 = (s32) (temp_a0->unk04 + 1);
+    VshMainObj *obj = (VshMainObj *)(*arg0);
+    if (obj != NULL) {
+        obj->unk04 = (s32) (obj->unk04 + 1);
     }
 }
 #endif
@@ -421,54 +413,38 @@ template <> void paf::SurfaceRCPtr<Rc_0000F510>::AddRef() {
 }
 
 void func_0001D9DC(VshMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
+    s32 mem = arg0->unk08;
     arg0->unk00 = (s32)&D_0002ABE0;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(arg0->unk0C, 0, temp_v1);
+    if (mem != 0) {
+        Heap_Free(arg0->unk0C, 0, mem);
     }
     arg0->unk00 = (s32)&D_0002ABF0;
 }
 
 void func_0000F588(VshMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
+    s32 mem = arg0->unk08;
     arg0->unk00 = (s32)&D_0002ABE0;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(arg0->unk0C, 0, temp_v1);
+    if (mem != 0) {
+        Heap_Free(arg0->unk0C, 0, mem);
     }
     arg0->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
 
 void func_0000F5E8(VshMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
+    s32 mem = arg0->unk08;
     arg0->unk00 = (s32)&D_0002ABD0;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(arg0->unk0C, 0, temp_v1);
+    if (mem != 0) {
+        Heap_Free(arg0->unk0C, 0, mem);
     }
     arg0->unk00 = (s32)&D_0002ABF0;
 }
 
 void func_0000F640(VshMainObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
+    s32 mem = arg0->unk08;
     arg0->unk00 = (s32)&D_0002ABD0;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(arg0->unk0C, 0, temp_v1);
+    if (mem != 0) {
+        Heap_Free(arg0->unk0C, 0, mem);
     }
     arg0->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));

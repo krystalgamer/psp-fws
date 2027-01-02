@@ -58,8 +58,8 @@ s32 func_0000BBC8(void) {
 }
 #endif
 
-void func_0000BCE8(s32 arg0) {
-    D_00019B40 = arg0;
+void func_0000BCE8(s32 value) {
+    D_00019B40 = value;
 }
 
 s32 func_0000BCF4(void) {

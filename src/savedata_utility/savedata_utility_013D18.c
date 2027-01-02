@@ -376,9 +376,9 @@ extern "C" void func_0000E898(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         idx = obj->list->curIndex;
     }
     void *r = func_00016C7C(l, idx);
-    if (r != 0 && func_0000BA10((SuStateObj *) r) != 0) {
+    if (r != 0 && func_0000BA10((SuJobSlot *) r) != 0) {
         SdPreviewLoader *p = obj->pageMgr->unk50;
-        if (func_0000BA10((SuStateObj *) p) != 0) {
+        if (func_0000BA10(p) != 0) {
             s32 cur = ((SuStateObj *) p)->unk10;
             s32 focus = -1;
             if (obj->list->itemCount != 0) {
@@ -626,8 +626,8 @@ void func_0000CB70(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj)
         idx = obj->list->curIndex;
     }
     r = func_00016C7C(l, idx);
-    if (r != 0 && func_0000BA10((SuStateObj *)(r)) != 0
-        && func_0000BA10((SuStateObj *)(obj->pageMgr->unk50)) != 0) {
+    if (r != 0 && func_0000BA10((SuJobSlot *) (r)) != 0
+        && func_0000BA10(obj->pageMgr->unk50) != 0) {
         func_0000CC04(w, obj);
         w->KillTimerCB(0xCA);
     }
@@ -689,7 +689,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
         WStrCC04 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -718,7 +718,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
         WStrCC04 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -778,7 +778,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
@@ -811,7 +811,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_00014428(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001FA84, -1), &dateStr.s);
@@ -964,8 +964,8 @@ extern "C" void func_0000F090(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *
         s32 cur = ctx->pageMgr->unk50->curIndex;
         if (cur != ctx->list->GetFocus()) goto stop;
     }
-    if (func_0000BA10((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
-    if (func_0000BA10((SuStateObj *)(e)) == 0) return;
+    if (func_0000BA10(ctx->pageMgr->unk50) == 0) return;
+    if (func_0000BA10(e) == 0) return;
     if (d->state != 1) goto stop;
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto stop;
     if (w != 0) {
@@ -997,7 +997,7 @@ extern "C" void func_0000F1C0(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D48C str(D_0002091C);
-    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->table, e->curIndex);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
         func_00014428(info, lbl, (VWStr *)&str);
@@ -1007,7 +1007,7 @@ extern "C" void func_0000F1C0(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FAA4 + WStr_D48C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FA84);
@@ -1054,8 +1054,8 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
         s32 cur = ctx->pageMgr->unk50->curIndex;
         if (cur != ctx->list->GetFocus()) goto kill;
     }
-    if (func_0000BA10((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
-    if (func_0000BA10((SuStateObj *)(e)) == 0) return;
+    if (func_0000BA10(ctx->pageMgr->unk50) == 0) return;
+    if (func_0000BA10(e) == 0) return;
     if (d->state != 1) goto kill;
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto kill;
     {
@@ -1093,7 +1093,7 @@ extern "C" void func_0000DF40(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FAA4 + WStr_D48C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 #endif
 
@@ -1107,7 +1107,7 @@ extern "C" void func_0000D48C(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D48C str;
-    s32 info = func_00008F18(ctx->table, e->id);
+    s32 info = func_00008F18(ctx->table, e->curIndex);
     s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
     func_00014428((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
@@ -1115,7 +1115,7 @@ extern "C" void func_0000D48C(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FAA4 + WStr_D48C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
@@ -1303,7 +1303,7 @@ extern "C" void func_0000DF40(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D48C str(D_0002091C);
-    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->table, e->curIndex);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
         func_00014428(info, lbl, (VWStr *)&str);
@@ -1313,7 +1313,7 @@ extern "C" void func_0000DF40(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FAA4 + WStr_D48C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 extern "C" void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
@@ -1547,11 +1547,7 @@ Class_000252B8::~Class_000252B8() {
 
 void func_000157FC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
-#if FW_VERSION == 102
-    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
-#else
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-#endif
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_00015834((SdSaveEntry *) arg0);
 }
 
@@ -1568,7 +1564,7 @@ void func_00015834(SdSaveEntry *arg0)
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
 #if FW_VERSION == 102
-    sce_paf_private_memset(((u8 *) arg0) + 0x14, 0, 0x10);
+    sce_paf_private_memset(arg0->date14, 0, 0x10);
 #endif
 }
 
