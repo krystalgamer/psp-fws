@@ -4,65 +4,15 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceHttpHdrNode {
-    s32 unk0;
-    s32 unk4;
-    void *next;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-} SceHttpHdrNode;
-
-typedef struct SceHttpParent {
-    u8 pad0[0x24];
-    s32 count;
-} SceHttpParent;
-
-typedef struct SceHttpConnObj {
-    s32 unk0;
-    s32 state;
-    u8 pad8[0x1C];
-    void *data;
-    SceHttpParent *parent;
-    s32 sockOrFlag;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-    s32 unk3C;
-    s32 ssl;
-    s32 bio;
-    s32 ssl_v2;
-    s32 bio_v2;
-    u8 pad50[0x14];
-    s32 unk64;
-} SceHttpConnObj;
-
-typedef struct SceHttpReqSub {
-    u8 pad0[0x34];
-    u8 *unk34;
-} SceHttpReqSub;
-
-typedef struct SceHttpReqObj {
-    u8 pad0[0x3C];
-    u32 unk3C;
-    u8 pad40[0x38];
-    u8 *unk78;
-    u8 pad7C[8];
-    u8 *unk84;
-    u8 pad88[0x54];
-    s32 unkDC;
-    u8 padE0[0xA8];
-    SceHttpReqSub *sub;
-    SceHttpReqSub *sub2;
-} SceHttpReqObj;
-
-typedef struct SceHttpGlobal {
-    s32 inited;
-    s32 unk4;
-    u32 maxMem;
-    u32 curMem;
-    struct SceHttpCacheEntry *head;
-} SceHttpGlobal;
+/* sceHttpsEnableOption / sceHttpsDisableOption flags (names inferred from the verify fields they set) */
+enum {
+    SCE_HTTPS_FLAG_SERVER_VERIFY = 0x01,
+    SCE_HTTPS_FLAG_CLIENT_VERIFY = 0x02,
+    SCE_HTTPS_FLAG_CN_CHECK = 0x04,
+    SCE_HTTPS_FLAG_NOT_AFTER_CHECK = 0x08,
+    SCE_HTTPS_FLAG_NOT_BEFORE_CHECK = 0x10,
+    SCE_HTTPS_FLAG_KNOWN_CA_CHECK = 0x20 /* 1.50+ */
+};
 
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 struct SceNetInetFdSet;
@@ -710,6 +660,14 @@ typedef struct {
     struct SceHttpCacheEntry *cache_list; /* 0x18 */
     struct SceHttpMd5Entry *md5_table[16]; /* 0x1C, bucket = digest[0] >> 4 */
 } SceHttpGlobals;
+/* 1.50+: the cache part of SceHttpGlobals is a global of its own */
+typedef struct {
+    s32 cache_inited;
+    s32 unk04;
+    u32 cache_size;
+    s32 cache_used;
+    struct SceHttpCacheEntry *cache_list;
+} SceHttpCacheState;
 
 /* cookie jar (0xE0A0 in 1.00): one entry per domain, each with its list of cookies */
 typedef struct SceHttpCookieEntry {
@@ -855,7 +813,7 @@ extern s32 D_0000F1FC;
 extern SceHttpReq D_0000F200;
 extern SceHttpConn D_0000F3A8;
 extern SceHttpTmpl D_0000F50C;
-extern s32 D_0000F590;
+extern volatile SceHttpCacheState D_0000F590;
 extern s32 D_0001A194;
 extern s32 D_0001A198;
 extern void **D_0001A19C;
@@ -947,13 +905,13 @@ int func_0000BED4(const char *a, const char *b, int len);
 #if FW_VERSION >= 151
 int func_0000D1A8(const char *s1, const char *s2, int n);
 #endif
-M2C_UNK SSL_CTX_free(s32);
-M2C_UNK SSL_clear(s32);
-M2C_UNK SSL_free(s32);
-M2C_UNK SSL_set_bio(s32, M2C_UNK, M2C_UNK);
-M2C_UNK SSL_set_session(s32, M2C_UNK);
-M2C_UNK SSL_shutdown(s32);
-s32 SSL_write(s32);
+void SSL_CTX_free(void *ctx);
+int SSL_clear(void *ssl);
+void SSL_free(void *ssl);
+void SSL_set_bio(void *ssl, void *rbio, void *wbio);
+int SSL_set_session(void *ssl, void *session);
+int SSL_shutdown(void *ssl);
+int SSL_write(void *ssl, const void *buf, int len);
 int SchemeToProtocol(const unsigned char *scheme);
 SceUInt64 _HttpAtoi64(const char *str);
 void _HttpI64toa(char *str, const SceUInt64 val);
@@ -985,7 +943,7 @@ s32 func_00006F94(SceHttpReq *req);
 void func_00003C04(SceHttpMd5Entry *entry);
 s32 func_00003C90(SceHttpMd5Entry *entry);
 void func_00003CEC(SceHttpMd5Entry *entry);
-void func_00003D08(SceHttpConnObj *arg0);
+void func_00003D08(SceHttpMd5Entry *entry);
 void func_00003D28(const char *key, SceHttpMd5Entry **out);
 void func_00003E34(const char *key, SceHttpMd5Entry **out);
 void func_00003EEC(SceHttpMd5Entry *entry);
@@ -994,8 +952,8 @@ void func_000042D4(void);
 s32 func_000043A0(SceHttpReq *req);
 int func_00004A6C(SceHttpReq *request);
 s32 func_00005004(SceHttpConn *con, void *buf, s32 len);
-s32 func_000050DC(SceHttpConn *con);
-void func_000050F4(void *arg0);
+s32 func_000050DC(SceHttpConn *con, const void *buf, s32 len);
+void func_000050F4(_SceHttpReqHeaderList *list);
 s32 func_00005748(s32);
 s32 func_00005778(SceHttpReq *req);
 void func_00005798(SceHttpTmpl *tmpl);
@@ -1008,7 +966,7 @@ int func_0000D3BC(char **out, int protocol, const char *hostname, u16 port);
 #endif
 int func_00003908(void *ctx, void **certs, int count, SceHttpConn *con, int *err);
 s32 func_0000584C(SceHttpReq *req);
-s32 func_00005CAC(SceHttpReqObj *obj);
+s32 func_00005CAC(SceHttpReq *req);
 void func_00005CD0(void *arg0, void *arg1);
 void func_00005D20(SceHttpReq *req);
 u32 func_00005DE0(u32 size);
@@ -1038,14 +996,14 @@ SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize 
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
 int func_0000BF6C(const char *s1, const char *s2, int n);
 void func_00007C58(void);
-void func_00008360(SceHttpConnObj *arg0);
+void func_00008360(SceHttpMd5Entry *entry);
 s32 func_00008510(void);
-s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
+s32 func_00008AB8(SceHttpConn *con, void *buf, u32 len, s32 flags);
 void func_00008CB0(int val, char *out);
 int func_00008D10(u8 *data, u32 size, char *out);
 int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write);
 void func_00008EBC(const u8 *digest, char *out);
-s32 func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
+s32 func_00008F68(SceHttpConn *con, const void *buf, u32 len, s32 flags);
 int func_00008FB4(void **list, unsigned char *host);
 struct SceHttpCookieEntry;
 #if FW_VERSION != 103
@@ -1056,9 +1014,9 @@ int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceS
 #endif
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
-s32 func_00009300(s32);
+int func_00009300(int request_id);
 int func_00009638(int target_id, SceHttpReq **dst);
-void func_000097A4(SceHttpConnObj *con);
+void func_000097A4(SceHttpConn *con);
 void func_000098F0(void);
 int func_0000992C(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
 void func_00009A38(void);
@@ -1074,7 +1032,7 @@ void func_00009E68(SceHttpCookieDomain *g);
 s32 func_0000A02C(s32);
 void func_0000A08C(s32 arg0);
 s32 func_0000A0C0();
-s32 func_0000A370(s32);
+int func_0000A370(int connection_id);
 s32 func_0000A4B4(s32);
 int func_0000A584(int target_id, SceHttpConn **dst);
 void func_0000A73C(void);
@@ -1088,31 +1046,27 @@ s32 func_0000A774(s32, s32, s32);
 #if FW_VERSION == 150
 int func_0000A774(const unsigned char *user_agent, int http_ver, int netcnf);
 #endif
-s32 func_0000A9B0(s32);
+int func_0000A9B0(int tmpl_id);
 M2C_UNK func_0000AA9C(s32);
-void func_0000AAAC(SceHttpConnObj *arg0);
+void func_0000AAAC(SceHttpTmpl *tmpl);
 int func_0000AB3C(int target_id, SceHttpTmpl **dst);
 s32 func_0000AE54(s32);
 void func_0000AF34(void);
 s32 func_0000B2C0(s32);
 int func_0000B2D4(SceHttpConn *con, int sock_id);
-#if FW_VERSION == 100
-s32 func_0000B484(u8 *, s32, s32);
-#else
 s32 func_0000B484(SceHttpConn *con, void *buf, s32 len);
-#endif
-void func_0000B560(SceHttpConnObj *arg0, SceHttpConnObj *arg1);
-s32 func_0000B598(SceHttpConnObj *arg0);
+void func_0000B560(SceHttpConn *con, SceHttpReq *req);
+s32 func_0000B598(SceHttpConn *con, const void *buf, s32 len);
 void func_0000B5DC(char **pStr, const SceUInt64 val);
 s32 func_0000BA58(void);
 s32 func_0000BA64(void);
 s32 func_0000BA74(void);
-void func_0000BA84(s32 arg0);
+void func_0000BA84(s32 size);
 int func_0000BAA8(int c);
 int func_0000BAD4(int c);
-void func_0000BAF8(SceHttpConnObj *arg0);
+void func_0000BAF8(SceHttpMd5Entry *entry);
 int func_0000BB00(int c);
-s32 *func_0000BB14(void);
+u8 *func_0000BB14(void);
 int func_0000BB58(const void *s1, const void *s2, int n);
 void *func_0000BB98(void *dst, const void *src, u32 n);
 void *func_0000BBCC(void *s, int c, u32 n);
@@ -1173,13 +1127,13 @@ s32 module_start(void);
 s32 module_stop(void);
 int sceHttpAddExtraHeader(int id, const SceUChar8 *name, const SceUChar8 *value, int mode);
 int sceHttpCreateConnection(int template_id, const unsigned char *server_name, unsigned char *scheme, unsigned short port, int keepalive);
-s32 sceHttpCreateConnectionWithURL(s32 arg0, void *arg1, s32 arg2);
+int sceHttpCreateConnectionWithURL(int template_id, const unsigned char *url, int keepalive);
 int sceHttpCreateRequest(int connection_id, int method, const unsigned char *path, SceULong64 content_length);
 int sceHttpCreateRequestWithURL(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int sceHttpCreateTemplate(const unsigned char *user_agent, int http_ver, int netcnf);
 int sceHttpDeleteConnection(int connection_id);
 int sceHttpDeleteHeader(int id, const SceUChar8 *name);
-s32 sceHttpDeleteRequest(s32 arg0);
+int sceHttpDeleteRequest(int request_id);
 int sceHttpDeleteTemplate(int tmpl_id);
 int sceHttpDisableAuth(int id);
 int sceHttpDisableCache(int id);

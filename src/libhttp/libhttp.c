@@ -10,18 +10,6 @@
 #include "common.h"
 #include "libhttp_decls.h"
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-/* 1.50: the cache part of SceHttpGlobals lives at 0xF590, the md5 table at 0xF1BC */
-typedef struct {
-    s32 cache_inited;
-    s32 unk0C;
-    u32 cache_size;
-    s32 cache_used;
-    struct SceHttpCacheEntry *cache_list;
-} SceHttpCacheState;
-#define HTTP_G_CACHE (*(SceHttpCacheState *)&D_0000F590)
-#endif
-
 #if FW_VERSION >= 350
 INCLUDE_RODATA("nonmatchings/libhttp", D_00017A10);
 
@@ -614,8 +602,8 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateTemplate);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-int sceHttpCreateTemplate(const unsigned char *arg0, int arg1, int arg2) {
-    return func_0000A774((s32) arg0, arg1, arg2);
+int sceHttpCreateTemplate(const unsigned char *user_agent, int http_ver, int netcnf) {
+    return func_0000A774(user_agent, http_ver, netcnf);
 }
 #endif
 
@@ -624,8 +612,8 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteTemplate);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpDeleteTemplate(s32 arg0) {
-    return func_0000A9B0(arg0);
+int sceHttpDeleteTemplate(int tmpl_id) {
+    return func_0000A9B0(tmpl_id);
 }
 
 int sceHttpCreateConnection(int template_id, const unsigned char *server_name, unsigned char *scheme, unsigned short port, int keepalive) {
@@ -670,8 +658,8 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpCreateConnectionWithURL);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpCreateConnectionWithURL(s32 arg0, void *arg1, s32 arg2) {
-    return CreateConnectionWithUrl(arg0, (s32) arg1, arg2, 0, 0);
+int sceHttpCreateConnectionWithURL(int template_id, const unsigned char *url, int keepalive) {
+    return CreateConnectionWithUrl(template_id, url, keepalive, 0, NULL);
 }
 #endif
 
@@ -680,8 +668,8 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpDeleteConnection);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpDeleteConnection(s32 arg0) {
-    return func_0000A370(arg0);
+int sceHttpDeleteConnection(int connection_id) {
+    return func_0000A370(connection_id);
 }
 #endif
 
@@ -710,8 +698,8 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpCloneTemplate);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpDeleteRequest(s32 arg0) {
-    return func_00009300(arg0);
+int sceHttpDeleteRequest(int request_id) {
+    return func_00009300(request_id);
 }
 #endif
 
@@ -2325,8 +2313,7 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpAddCookie);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000050F4(void *arg0) {
-    _SceHttpReqHeaderList *list = arg0;
+void func_000050F4(_SceHttpReqHeaderList *list) {
     _SceHttpReqHeaderList *next;
 
     while (list != NULL) {
@@ -2347,31 +2334,22 @@ void func_000050F4(void *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-void func_000050F4(void *arg0) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-    void *temp_a0;
-    void *temp_s0;
-    SceHttpHdrNode *var_s1;
-    var_s1 = (SceHttpHdrNode *)(arg0);
-    if (arg0 != NULL) {
-        do {
-            temp_v1 = var_s1->unk0;
-            if (temp_v1 != 0) {
-                _sceHttpFreeInternal(temp_v1);
-                var_s1->unk0 = 0;
-            }
-            temp_v1_2 = var_s1->unk4;
-            if (temp_v1_2 != 0) {
-                _sceHttpFreeInternal(temp_v1_2);
-                var_s1->unk4 = 0;
-            }
-            temp_s0 = var_s1->next;
-            var_s1->next = NULL;
-            temp_a0 = var_s1;
-            var_s1 = (SceHttpHdrNode *)(temp_s0);
-            _sceHttpFreeInternal((s32) temp_a0);
-        } while (temp_s0 != NULL);
+void func_000050F4(_SceHttpReqHeaderList *list) {
+    _SceHttpReqHeaderList *next;
+
+    while (list != NULL) {
+        if (list->field_name != NULL) {
+            _sceHttpFreeInternal(list->field_name);
+            list->field_name = NULL;
+        }
+        if (list->field_value != NULL) {
+            _sceHttpFreeInternal(list->field_value);
+            list->field_value = NULL;
+        }
+        next = list->next;
+        list->next = NULL;
+        _sceHttpFreeInternal(list);
+        list = next;
     }
 }
 #endif
@@ -2563,7 +2541,7 @@ int func_00008FB4(void **list, unsigned char *host) {
     }
     *list = NULL;
     while (cur != NULL) {
-        SceSize hostLen = func_0000BE38((const char *)host);
+        SceSize hostLen = func_0000BE38(host);
         SceSize domLen = func_0000BE38(cur->domain);
         if (hostLen >= domLen) {
             if (func_0000BC98(cur->domain, (const char *)(host + (hostLen - domLen))) == 0) {
@@ -2677,7 +2655,7 @@ int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceS
     int ret;
 
     if (path != NULL)
-        path_len = func_0000BE38((const char *)path);
+        path_len = func_0000BE38(path);
     if (buf != NULL) {
         write_out = 1;
         total = 1;
@@ -2750,7 +2728,7 @@ int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceS
     int ret;
 
     if (path != NULL)
-        path_len = func_0000BE38((const char *)path);
+        path_len = func_0000BE38(path);
     if (buf != NULL) {
         write_out = 1;
         total = 1;
@@ -4419,29 +4397,26 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpsEnableOption);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpsEnableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsEnableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000F0F0.client_verify = 1;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000F0F0.server_verify = 1;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000F0F0.client_verify = 1;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000F0F0.check_name = 1;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000F0F0.check_not_after = 1;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000F0F0.check_not_before = 1;
     }
-    if (arg0 & 0x20) {
+    if (flags & SCE_HTTPS_FLAG_KNOWN_CA_CHECK) {
         D_0000F0F0.check_root = 1;
     }
     return 0;
@@ -4449,51 +4424,45 @@ s32 sceHttpsEnableOption(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceHttpsEnableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsEnableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 1;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000DC20.server_verify = 1;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 1;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000DC20.check_name = 1;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000DC20.check_not_after = 1;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000DC20.check_not_before = 1;
     }
     return 0;
 }
 
-s32 sceHttpsDisableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsDisableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 0;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000DC20.server_verify = 0;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000DC20.client_verify = 0;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000DC20.check_name = 0;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000DC20.check_not_after = 0;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000DC20.check_not_before = 0;
     }
     return 0;
@@ -4501,29 +4470,26 @@ s32 sceHttpsDisableOption(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpsDisableOption(s32 arg0) {
-    s32 temp_a1;
-
-    temp_a1 = arg0 & 2;
-    if (temp_a1 != 0) {
+s32 sceHttpsDisableOption(s32 flags) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000F0F0.client_verify = 0;
     }
-    if (arg0 & 1) {
+    if (flags & SCE_HTTPS_FLAG_SERVER_VERIFY) {
         D_0000F0F0.server_verify = 0;
     }
-    if (temp_a1 != 0) {
+    if (flags & SCE_HTTPS_FLAG_CLIENT_VERIFY) {
         D_0000F0F0.client_verify = 0;
     }
-    if (arg0 & 4) {
+    if (flags & SCE_HTTPS_FLAG_CN_CHECK) {
         D_0000F0F0.check_name = 0;
     }
-    if (arg0 & 8) {
+    if (flags & SCE_HTTPS_FLAG_NOT_AFTER_CHECK) {
         D_0000F0F0.check_not_after = 0;
     }
-    if (arg0 & 0x10) {
+    if (flags & SCE_HTTPS_FLAG_NOT_BEFORE_CHECK) {
         D_0000F0F0.check_not_before = 0;
     }
-    if (arg0 & 0x20) {
+    if (flags & SCE_HTTPS_FLAG_KNOWN_CA_CHECK) {
         D_0000F0F0.check_root = 0;
     }
     return 0;
@@ -4554,11 +4520,11 @@ int func_0000B944(SceHttpReq *req, int sock_id) {
         ret = SSL_reuse(con->ssl);
         if (ret == 1)
             return 0;
-        SSL_shutdown((s32)con->ssl);
-        SSL_clear((s32)con->ssl);
-        SSL_set_session((s32)con->ssl, 0);
-        SSL_set_bio((s32)con->ssl, 0, 0);
-        SSL_free((s32)con->ssl);
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
         con->ssl = NULL;
     }
     if (con->ssl_ctx == NULL) {
@@ -4632,22 +4598,22 @@ int func_0000B944(SceHttpReq *req, int sock_id) {
         ret = 0x80431075;
         goto err;
     }
-    SSL_set_bio((s32)con->ssl, (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_bio(con->ssl, bio, bio);
     SSL_set_connect_state(con->ssl);
     if (uri != NULL)
         _sceHttpFreeInternal(uri);
     return 0;
 err:
     if (con->ssl != NULL) {
-        SSL_shutdown((s32)con->ssl);
-        SSL_clear((s32)con->ssl);
-        SSL_set_session((s32)con->ssl, 0);
-        SSL_set_bio((s32)con->ssl, 0, 0);
-        SSL_free((s32)con->ssl);
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
         con->ssl = NULL;
     }
     if (con->ssl_ctx != NULL) {
-        SSL_CTX_free((s32)con->ssl_ctx);
+        SSL_CTX_free(con->ssl_ctx);
         con->ssl_ctx = NULL;
     }
     if (uri != NULL)
@@ -4696,11 +4662,11 @@ int func_00004C44(SceHttpReq *req, int sock_id) {
         ret = SSL_reuse(con->ssl);
         if (ret == 1)
             return 0;
-        SSL_shutdown((s32)con->ssl);
-        SSL_clear((s32)con->ssl);
-        SSL_set_session((s32)con->ssl, 0);
-        SSL_set_bio((s32)con->ssl, 0, 0);
-        SSL_free((s32)con->ssl);
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
         con->ssl = NULL;
     }
     if (con->ssl_ctx == NULL) {
@@ -4777,22 +4743,22 @@ int func_00004C44(SceHttpReq *req, int sock_id) {
             con->ssl_error = 0x80435022;
         goto err;
     }
-    SSL_set_bio((s32)con->ssl, (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_bio(con->ssl, bio, bio);
     SSL_set_connect_state(con->ssl);
     if (uri != NULL)
         _sceHttpFreeInternal(uri);
     return 0;
 err:
     if (con->ssl != NULL) {
-        SSL_shutdown((s32)con->ssl);
-        SSL_clear((s32)con->ssl);
-        SSL_set_session((s32)con->ssl, 0);
-        SSL_set_bio((s32)con->ssl, 0, 0);
-        SSL_free((s32)con->ssl);
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
         con->ssl = NULL;
     }
     if (con->ssl_ctx != NULL) {
-        SSL_CTX_free((s32)con->ssl_ctx);
+        SSL_CTX_free(con->ssl_ctx);
         con->ssl_ctx = NULL;
     }
     if (uri != NULL)
@@ -4843,8 +4809,8 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00005004);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000050DC(SceHttpConn *con) {
-    s32 ret = SSL_write((s32)con->ssl);
+s32 func_000050DC(SceHttpConn *con, const void *buf, s32 len) {
+    s32 ret = SSL_write(con->ssl, buf, len);
     switch (SSL_get_error(con->ssl, ret)) {
     case 1:
         if (con->ssl_error == 0) {
@@ -4917,45 +4883,35 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000097A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000097A4(SceHttpConnObj *obj) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-
-    temp_v1 = obj->ssl_v2;
-    if (temp_v1 != 0) {
-        SSL_shutdown(temp_v1);
-        SSL_clear(obj->ssl_v2);
-        SSL_set_session(obj->ssl_v2, 0);
-        SSL_set_bio(obj->ssl_v2, 0, 0);
-        SSL_free(obj->ssl_v2);
-        obj->ssl_v2 = 0;
+void func_000097A4(SceHttpConn *con) {
+    if (con->ssl != NULL) {
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
+        con->ssl = NULL;
     }
-    temp_v1_2 = obj->bio_v2;
-    if (temp_v1_2 != 0) {
-        SSL_CTX_free(temp_v1_2);
-        obj->bio_v2 = 0;
+    if (con->ssl_ctx != NULL) {
+        SSL_CTX_free(con->ssl_ctx);
+        con->ssl_ctx = NULL;
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_000097A4(SceHttpConnObj *obj) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-
-    temp_v1 = obj->ssl;
-    if (temp_v1 != 0) {
-        SSL_shutdown(temp_v1);
-        SSL_clear(obj->ssl);
-        SSL_set_session(obj->ssl, 0);
-        SSL_set_bio(obj->ssl, 0, 0);
-        SSL_free(obj->ssl);
-        obj->ssl = 0;
+void func_000097A4(SceHttpConn *con) {
+    if (con->ssl != NULL) {
+        SSL_shutdown(con->ssl);
+        SSL_clear(con->ssl);
+        SSL_set_session(con->ssl, NULL);
+        SSL_set_bio(con->ssl, NULL, NULL);
+        SSL_free(con->ssl);
+        con->ssl = NULL;
     }
-    temp_v1_2 = obj->bio;
-    if (temp_v1_2 != 0) {
-        SSL_CTX_free(temp_v1_2);
-        obj->bio = 0;
+    if (con->ssl_ctx != NULL) {
+        SSL_CTX_free(con->ssl_ctx);
+        con->ssl_ctx = NULL;
     }
 }
 #endif
@@ -5006,14 +4962,13 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009AC0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000B598(SceHttpConnObj *arg0) {
-    s32 var_v0;
+s32 func_0000B598(SceHttpConn *con, const void *buf, s32 len) {
+    s32 ret = SSL_write(con->ssl, buf, len);
 
-    var_v0 = SSL_write(arg0->ssl);
-    if (var_v0 < 0) {
-        var_v0 = 0x80431075;
+    if (ret < 0) {
+        ret = 0x80431075;
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -5250,30 +5205,22 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000AE54);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00005778(SceHttpReq *req) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 var_s0;
+    s32 ret;
 
-    temp_v0 = func_000057F8(req);
-    var_s0 = temp_v0;
-    if (temp_v0 >= 0) {
-        temp_v0_2 = func_00005CAC(req);
-        var_s0 = temp_v0_2;
-        if (temp_v0_2 >= 0) {
-            temp_v0_3 = func_00005EF4(req);
-            var_s0 = temp_v0_3;
-            if (temp_v0_3 >= 0) {
-                temp_v0_4 = func_0000584C(req);
-                var_s0 = temp_v0_4;
-                if (temp_v0_4 >= 0) {
-                    func_00005D20((SceHttpReq *)req);
+    ret = func_000057F8(req);
+    if (ret >= 0) {
+        ret = func_00005CAC(req);
+        if (ret >= 0) {
+            ret = func_00005EF4(req);
+            if (ret >= 0) {
+                ret = func_0000584C(req);
+                if (ret >= 0) {
+                    func_00005D20(req);
                 }
             }
         }
     }
-    return var_s0;
+    return ret;
 }
 
 int func_000057F8(SceHttpReq *req) {
@@ -5575,26 +5522,24 @@ end:
 }
 #endif
 
-s32 func_00005CAC(SceHttpReqObj *obj) {
+s32 func_00005CAC(SceHttpReq *req) {
     s32 ret;
 
-    if (obj->unkDC != 0) {
+    if (req->tmpl.cookie != 0) {
 #if FW_VERSION == 152
-        SceHttpReqSub *sub;
-        if (obj->sub2 != NULL) {
-            sub = obj->sub2;
+        SceHttpConn *con;
+        if (req->redirect_con != NULL) {
+            con = req->redirect_con;
         } else {
-            sub = obj->sub;
+            con = req->connection;
         }
-        ret = func_000092D4(obj->unk84, obj->unk3C,
-                            sub->unk34, obj->unk78);
+        ret = func_000092D4(req->res_header_buf, req->res_header_size, con->hostname, req->path);
 #else
-        ret = func_000092D4(obj->unk84, obj->unk3C,
-                            obj->sub->unk34, obj->unk78);
+        ret = func_000092D4(req->res_header_buf, req->res_header_size, req->connection->hostname, req->path);
 #endif
         if (ret == 0x80431022)
             func_00009A38();
-        func_0000BF98((SceHttpReq *)obj);
+        func_0000BF98(req);
     }
     return 0;
 }
@@ -7213,11 +7158,11 @@ int sceHttpSetProxy(int id, int activate_flag, int mode, const unsigned char *ne
             ret = 0x804311FE;
             goto end;
         }
-        if ((SceSize)(func_0000BE38((const char *)new_proxy_host) + 1) > 0x80) {
+        if ((SceSize)(func_0000BE38(new_proxy_host) + 1) > 0x80) {
             ret = 0x80431104;
             goto end;
         }
-        copy = _sceHttpMallocInternal(func_0000BE38((const char *)new_proxy_host) + 1);
+        copy = _sceHttpMallocInternal(func_0000BE38(new_proxy_host) + 1);
         if (copy == NULL) {
             ret = 0x80431022;
             goto end;
@@ -7438,23 +7383,23 @@ void func_00007C58(void) {
     }
 }
 
-void func_00007D38(SceHttpConnObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+void func_00007D38(SceHttpMd5Entry *entry) {
+    s32 intr;
+    s32 locked;
 
-    var_s1 = 0;
-    if (arg0 != NULL) {
-        temp_a0 = sceKernelSuspendDispatchThread();
-        if ((arg0->state == 0) && (arg0->sockOrFlag != 1)) {
-            arg0->sockOrFlag = 1;
-            var_s1 = 1;
+    locked = 0;
+    if (entry != NULL) {
+        intr = sceKernelSuspendDispatchThread();
+        if ((entry->unk04 == 0) && (entry->status != 1)) {
+            entry->status = 1;
+            locked = 1;
         }
-        func_0000CD64(temp_a0);
-        if (var_s1 == 1) {
-            _sceHttpFreeInternal(arg0->data);
-            arg0->data = NULL;
-            if (arg0->sockOrFlag == var_s1) {
-                arg0->sockOrFlag = 0;
+        func_0000CD64(intr);
+        if (locked == 1) {
+            _sceHttpFreeInternal(entry->value);
+            entry->value = NULL;
+            if (entry->status == locked) {
+                entry->status = 0;
             }
         }
     }
@@ -7630,19 +7575,19 @@ cleanup:
         _sceHttpFreeInternal(url);
 }
 
-s32 func_00008304(SceHttpConnObj *arg0) {
-    s32 temp_a0;
-    s32 var_s1;
+s32 func_00008304(SceHttpMd5Entry *entry) {
+    s32 intr;
+    s32 ret;
 
-    var_s1 = 0;
-    temp_a0 = sceKernelSuspendDispatchThread();
-    if (arg0->sockOrFlag == 1) {
-        var_s1 = -1;
+    ret = 0;
+    intr = sceKernelSuspendDispatchThread();
+    if (entry->status == 1) {
+        ret = -1;
     } else {
-        arg0->state = (s32) (arg0->state + 1);
+        entry->unk04++;
     }
-    func_0000CD64(temp_a0);
-    return var_s1;
+    func_0000CD64(intr);
+    return ret;
 }
 #endif
 
@@ -7659,9 +7604,9 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000E2DC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00008360(SceHttpConnObj *arg0) {
-    if (arg0 != NULL) {
-        arg0->state = (s32) (arg0->state - 1);
+void func_00008360(SceHttpMd5Entry *entry) {
+    if (entry != NULL) {
+        entry->unk04--;
     }
 }
 
@@ -7695,17 +7640,20 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpInit);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceHttpInit(u32 arg0) {
-    s32 var_v0;
-    s32 var_v1;
+s32 sceHttpInit(u32 pool_size) {
+    s32 ret = 0x80431020;
 
-    var_v1 = 0x80431020;
-    if ((D_0000F1FC != 1) && (func_0000AF34(), func_0000A73C(), func_000098F0(), var_v1 = func_0000649C((s32) arg0), var_v0 = 0, (var_v1 >= 0))) {
-        D_0000F1FC = 1;
-    } else {
-        var_v0 = var_v1;
+    if (D_0000F1FC != 1) {
+        func_0000AF34();
+        func_0000A73C();
+        func_000098F0();
+        ret = func_0000649C(pool_size);
+        if (ret >= 0) {
+            D_0000F1FC = 1;
+            return 0;
+        }
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -7715,17 +7663,17 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpEnd);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceHttpEnd(void) {
-    s32 var_a0;
+    s32 ret;
 
-    var_a0 = 0x80431001;
+    ret = 0x80431001;
     if (D_0000F1FC == 1) {
         func_00009A38();
         func_00007C58();
         func_00006558();
         D_0000F1FC = 0;
-        var_a0 = 0;
+        ret = 0;
     }
-    return var_a0;
+    return ret;
 }
 #endif
 
@@ -8101,13 +8049,13 @@ s32 func_000130E4(void) {
 INCLUDE_ASM("nonmatchings/libhttp", func_000130F0);
 
 s32 func_0000BA58(void) {
-    return D_0000F590;
+    return D_0000F590.cache_inited;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_0000BA64(void) {
-    return M2C_VFIELD(&D_0000F590, s32, 8);
+    return D_0000F590.cache_size;
 }
 #endif
 
