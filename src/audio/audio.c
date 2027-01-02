@@ -75,7 +75,7 @@ g_audio.flags &= ~(1 << arg); HW(0xBE000004) = (s8)g_audio.flags;
 INCLUDE_ASM("nonmatchings/audio", dmaUpdate);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #define PHYS_ADDR(p) __builtin_allegrex_ext((u32)(p), 0, 29)
 #define KUNCACHED_ADDR(p) __builtin_allegrex_ins(0xA0000000, (u32)(p), 0, 29)
 #define CLIP16(x) __builtin_allegrex_max(__builtin_allegrex_min(x, 0x7FFF), -0x8000)
@@ -91,8 +91,16 @@ s32 audioMixerThread(SceSize args, void *argp) {
     SceAudioChannel *chanEnd;
     u32 limit;
     s32 ret;
+#if FW_VERSION >= 150
+    volatile u32 *dma;
+    s32 min = -0x8000;
+    s32 max = 0x7FFF;
+#endif
 
     memset(mixBuf, 0, sizeof(mixBuf));
+#if FW_VERSION >= 150
+    dma = g_audio.dmaPtr[0];
+#endif
     physAudio = (SceAudio *)PHYS_ADDR(&g_audio);
     uncachedAudio = (SceAudio *)KUNCACHED_ADDR(&g_audio);
     audio = &g_audio;
@@ -134,7 +142,9 @@ s32 audioMixerThread(SceSize args, void *argp) {
         } while (i < 0);
 
         if (mix != NULL) {
-            u32 *dma = audio->dmaPtr[0];
+#if FW_VERSION < 150
+            volatile u32 *dma = audio->dmaPtr[0];
+#endif
             s32 shift = audio->volumeOffset;
             u32 half = dma[8] < limit;
             u32 *out = (u32 *)&uncachedAudio->buf0[half * 256];
@@ -147,19 +157,29 @@ s32 audioMixerThread(SceSize args, void *argp) {
                 l >>= shift;
                 r >>= shift;
                 mix[128] = 0;
+#if FW_VERSION < 150
                 mix += 2;
                 mix[127] = 0;
                 l = CLIP16(l);
                 l = __builtin_allegrex_ins(l, CLIP16(r), 16, 16);
+#else
+                mix[129] = 0;
+                mix += 2;
+                l = __builtin_allegrex_max(__builtin_allegrex_min(l, max), min);
+                l = __builtin_allegrex_ins(l, __builtin_allegrex_max(__builtin_allegrex_min(r, max), min), 16, 16);
+#endif
                 out++;
                 out[-1] = l;
             } while (mix != mixBuf);
             uncachedAudio->dmaLink[half * 2 + 1].next = 0;
-            ret = sceKernelDmaOpConcatenate(dma, &physAudio->dmaLink[half * 2]);
-            if (ret < 0) {
-                ret = sceKernelCpuSuspendIntr();
+            /* shift is reused for the result: at 1.50 the registers show that
+               both values are kept in one variable */
+            shift = sceKernelDmaOpConcatenate((void *)dma, &physAudio->dmaLink[half * 2]);
+            if (shift < 0) {
+                s32 intr = sceKernelCpuSuspendIntr();
+
                 updateAudioBuf(0);
-                sceKernelCpuResumeIntr(ret);
+                sceKernelCpuResumeIntr(intr);
             }
             sceKernelSetEventFlag(audio->evFlagId[0], bits);
         } else {

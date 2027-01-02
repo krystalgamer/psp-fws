@@ -22,7 +22,145 @@ static inline s32 checkAccessBits(s32 access, u32 readBit, u32 writeBit, volatil
     return 0;
 }
 
+#if FW_VERSION >= 151
+s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access) {
+    u32 phys = __builtin_allegrex_ext(addr, 0, 29);
+    u32 memSize = 0;
+
+    if (addr == 0) {
+        return -1;
+    }
+    if ((mode & 3) == 0) {
+        return -3;
+    }
+    size--;
+    {
+        u32 cfg = *(volatile u32 *)0xBC100040 & 3;
+        if (cfg == 0) {
+            memSize = 0x1000000;
+        } else if (cfg == 1) {
+            memSize = 0x2000000;
+        } else if (cfg == 2) {
+            memSize = 0x4000000;
+        } else if (cfg == 3) {
+            memSize = 0x8000000;
+        }
+    }
+
+    if (mode == 2) {
+        SceSysmemMemoryPartition *p3;
+        SceSysmemMemoryPartition *p4;
+        SceSysmemMemoryPartition *p5;
+        u32 userStart;
+        u32 userSize;
+        u32 cpuId;
+        u32 userAddr = addr & 0xBFFFFFFF;
+
+        if ((s32)userAddr < 0) {
+            return -2;
+        }
+        p3 = MpidToCB(3);
+        p4 = MpidToCB(4);
+        p5 = MpidToCB(5);
+        userStart = p5->addr;
+        userSize = memSize - p3->size - p4->size;
+        if ((userAddr >= userStart && userAddr < userStart + userSize) ||
+            (userAddr + size >= userStart && userAddr + size < userStart + userSize)) {
+            if (userAddr >= userStart && userAddr < userStart + userSize &&
+                userAddr + size >= userStart && userAddr + size < userStart + userSize) {
+                return 0;
+            }
+            return -2;
+        }
+        if (phys - 0x08000000 <= 0x3FFFFF || (phys + size) - 0x08000000 <= 0x3FFFFF) {
+            return -2;
+        }
+        __asm__ __volatile__("mfc0 %0, $22" : "=r"(cpuId));
+        if (cpuId == 0) {
+            if (phys - 0x10000 < 0x4000 || (phys + size) - 0x10000 < 0x4000) {
+                return 0;
+            }
+            if (phys - 0x04000000 <= 0x7FFFFF || (phys + size) - 0x04000000 <= 0x7FFFFF) {
+                return 0;
+            }
+        } else {
+            if (phys - 0x10000 <= 0x7FFF || (phys + size) - 0x10000 <= 0x7FFF ||
+                phys - 0x04000000 <= 0x7FFF || (phys + size) - 0x04000000 <= 0x7FFF) {
+                return -2;
+            }
+        }
+        if (phys - 0x10000000 < 0x3FFFFFF || (phys + size) - 0x10000000 < 0x3FFFFFF) {
+            if (phys - 0x10000000 < 0x3FFFFFF && (phys + size) - 0x10000000 < 0x3FFFFFF) {
+                return checkAccessBits(access, 0x100, 0x200, (volatile u32 *)0xBC000040);
+            }
+            return -2;
+        }
+        if (phys - 0x1C000000 > 0x3FFFFFF || (phys + size) - 0x1C000000 > 0x3FFFFFF) {
+            return -1;
+        }
+        if (phys - 0x1FC00000 < 0xFFFFF || (phys + size) - 0x1FC00000 < 0xFFFFF) {
+            if (phys - 0x1FC00000 < 0xFFFFF && (phys + size) - 0x1FC00000 < 0xFFFFF) {
+                return checkAccessBits(access, 1, 2, (volatile u32 *)0xBC000040);
+            }
+            return -2;
+        }
+        if (phys - 0x1FE00000 < 0xFFFFF || (phys + size) - 0x1FE00000 < 0xFFFFF) {
+            if (phys - 0x1FE00000 < 0xFFFFF && (phys + size) - 0x1FE00000 < 0xFFFFF) {
+                return checkAccessBits(access, 0x10, 0x20, (volatile u32 *)0xBC000040);
+            }
+            return -2;
+        }
+        if (phys - 0x1FF00000 < 0xFFFFF || (phys + size) - 0x1FF00000 < 0xFFFFF) {
+            if (phys - 0x1FF00000 < 0xFFFFF && (phys + size) - 0x1FF00000 < 0xFFFFF) {
+                return checkAccessBits(access, 0x40, 0x80, (volatile u32 *)0xBC000040);
+            }
+            return -2;
+        }
+        if ((phys - 0x1C000000 < 0x1FFFFFF || (phys + size) - 0x1C000000 < 0x1FFFFFF) ||
+            (phys - 0x1E000000 < 0xFFFFFF || (phys + size) - 0x1E000000 < 0xFFFFFF)) {
+            if ((phys - 0x1C000000 < 0x1FFFFFF && (phys + size) - 0x1C000000 < 0x1FFFFFF) ||
+                (phys - 0x1E000000 < 0xFFFFFF && (phys + size) - 0x1E000000 < 0xFFFFFF)) {
+                return func_000092F0(phys, size, access);
+            }
+            return -2;
+        }
+        return -2;
+    }
+    if ((phys & 0x10000000) == 0) {
+        u32 memAddr = g_MemInfo_memAddr.memAddr & 0x1FFFFFFF;
+        if ((phys - 0x10000 < 0x4000 && (phys + size) - 0x10000 < 0x4000) ||
+            (phys - 0x04000000 <= 0x7FFFFF && (phys + size) - 0x04000000 <= 0x7FFFFF) ||
+            (phys >= memAddr && phys < memAddr + memSize &&
+             (phys + size) >= memAddr && (phys + size) < memAddr + memSize)) {
+            return 0;
+        }
+    }
+    if (phys - 0x10000000 <= 0x3FFFFFF || (phys + size) - 0x10000000 <= 0x3FFFFFF) {
+        if ((*(volatile u32 *)0xBC100040 & 0xC) == 4) {
+            if (phys - 0x10000000 <= 0xFFFFFF && (phys + size) - 0x10000000 <= 0xFFFFFF) {
+                return 0;
+            }
+        }
+        if ((*(volatile u32 *)0xBC100040 & 0xC) == 8) {
+            if (phys - 0x10000000 <= 0x1FFFFFF && (phys + size) - 0x10000000 <= 0x1FFFFFF) {
+                return 0;
+            }
+        }
+        if ((*(volatile u32 *)0xBC100040 & 0xC) == 0xC) {
+            if (phys - 0x10000000 <= 0x3FFFFFF && (phys + size) - 0x10000000 <= 0x3FFFFFF) {
+                return 0;
+            }
+        }
+        return -1;
+    }
+    if (phys - 0x1C000000 <= 0x3FFFFFF || (phys + size) - 0x1C000000 <= 0x3FFFFFF) {
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_assert", sceKernelSysmemIsValidAccess);
+#endif
 
 s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
     return sceKernelSysmemIsValidAccess(arg0, arg1, 2, arg2) == 0;

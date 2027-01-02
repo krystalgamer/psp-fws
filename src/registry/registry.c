@@ -3809,7 +3809,75 @@ INCLUDE_ASM("nonmatchings/registry", func_00003340);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00002F10);
+#undef likely
+#undef unlikely
+#define likely(x) __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
+extern u8 D_0000737C[20] __attribute__((aligned(4)));
+extern u8 D_00007390[4] __attribute__((aligned(4)));
+extern u8 D_00007394[4] __attribute__((aligned(4)));
+
+s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat)
+{
+    SceRegOpenCat *oc = NULL;
+    SceRegCatData *d;
+    s32 ret;
+
+    if (cat->opened != NULL)
+        goto ok;
+    if (cat->unkC == 0) {
+        ret = 0x8008271A;
+        goto fail;
+    }
+    if (created != 0) {
+        ret = func_00003070(cat->unkC, &oc);
+        if (ret != 0)
+            goto fail;
+    } else {
+        ret = func_000031D4(cat, h->dregFd, &oc);
+        if (ret != 0)
+            goto fail;
+    }
+    d = oc->buf;
+    memset(D_0000737C, 0, 20);
+    memset(D_00007394, 0, 4);
+    memcpy(D_00007390, d->unkE, 4);
+    d->unkE[0] = 0;
+    d->unkE[1] = 0;
+    d->unkE[2] = 0;
+    d->unkE[3] = 0;
+    ret = sceKernelUtilsSha1Digest(d, cat->unkC << 9, D_0000737C);
+    if (ret < 0)
+        goto fail;
+    D_00007394[0] = D_0000737C[0] ^ D_0000737C[1] ^ D_0000737C[2] ^ D_0000737C[3] ^ D_0000737C[4];
+    D_00007394[1] = D_0000737C[5] ^ D_0000737C[6] ^ D_0000737C[7] ^ D_0000737C[8] ^ D_0000737C[9];
+    D_00007394[2] = D_0000737C[10] ^ D_0000737C[11] ^ D_0000737C[12] ^ D_0000737C[13] ^ D_0000737C[14];
+    D_00007394[3] = D_0000737C[15] ^ D_0000737C[16] ^ D_0000737C[17] ^ D_0000737C[18] ^ D_0000737C[19];
+    if (created == 0) {
+        ret = memcmp(D_00007390, D_00007394, 4);
+        if (ret != 0) {
+            ret = 0x8008273A;
+            goto fail;
+        }
+    }
+    d->unkE[0] = D_00007390[0];
+    d->unkE[1] = D_00007390[1];
+    d->unkE[2] = D_00007390[2];
+    d->unkE[3] = D_00007390[3];
+    cat->opened = oc;
+ok:
+    regCatAddRef(cat);
+    return 0;
+
+fail:
+    if (oc != NULL) {
+        if (oc->buf != NULL)
+            regFree(oc->buf);
+        regFree(oc);
+    }
+    cat->opened = NULL;
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -5711,7 +5779,7 @@ s32 func_00004778(SceRegIndexEntry *cat, const char *name) {
     ret = 0x8008271D;
     if (k == NULL)
         goto end;
-    ret = func_00005284(d, k);
+    ret = func_00005340(d, k);
     if (ret != 0)
         goto end;
     cat->numKeys = d->numKeys;
@@ -6203,7 +6271,7 @@ void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
 INCLUDE_ASM("nonmatchings/registry", func_000059A0);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00005284);
 #endif
 
@@ -6218,7 +6286,7 @@ typedef struct __attribute__((packed)) {
 } SceRegCatHdr16;
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 #if FW_VERSION < 150
 #define CAT_BUF_SIZE(d) 0x800
 #else
@@ -6255,42 +6323,41 @@ s32 func_00005340(SceRegCatData *d, SceRegKeyEntry *skip) {
     src = (SceRegKeyEntry *)((u8 *)d + 0x20);
     dst = (SceRegKeyEntry *)((u8 *)tmp + 0x20);
     for (i = 0; i < (u16)d->numKeys; i++, src++) {
-        if (src == skip) {
-            continue;
-        }
-        *dst = *src;
-        switch (src->type) {
-        case 2:
-            func_00005F74(dst, &dst->value, src->name, &src->value, 4);
-        case 1:
-            tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
-            tmp->unk6--;
-            tmp->numEntries++;
-            break;
-        case 3:
-        case 4:
-        {
-            u8 *oldBuf = (u8 *)d + ((src->value >> 24) * 32);
-            u32 len = (src->value & 0xFF0000) >> 11;
-            s32 pos;
-            s32 blocks;
-            void *newBuf;
+        if (src != skip) {
+            *dst = *src;
+            switch (src->type) {
+            case 2:
+                func_00005F74(dst, &dst->value, src->name, &src->value, 4);
+            case 1:
+                tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
+                tmp->unk6--;
+                tmp->numEntries++;
+                break;
+            case 3:
+            case 4:
+            {
+                u8 *oldBuf = (u8 *)d + ((src->value >> 24) * 32);
+                u32 len = (src->value & 0xFF0000) >> 11;
+                s32 pos;
+                s32 blocks;
+                void *newBuf;
 
-            newBuf = func_000059A0(tmp, len, &pos, &blocks);
-            if (newBuf == NULL) {
-                ret = 0x80082721;
-                goto end;
+                newBuf = func_000059A0(tmp, len, &pos, &blocks);
+                if (newBuf == NULL) {
+                    ret = 0x80082721;
+                    goto end;
+                }
+                dst->value = ((s8)pos << 24) | ((s32)((src->value & 0xFF0000) << 8) >> 8) | (src->value & 0xFFFF);
+                func_00005F74(dst, newBuf, src->name, oldBuf, len);
+                tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
+                tmp->unk6 -= (u16)blocks + 1;
+                tmp->numEntries++;
+                break;
             }
-            dst->value = ((s8)pos << 24) | ((s32)((src->value & 0xFF0000) << 8) >> 8) | (src->value & 0xFFFF);
-            func_00005F74(dst, newBuf, src->name, oldBuf, len);
-            tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
-            tmp->unk6 -= (u16)blocks + 1;
-            tmp->numEntries++;
-            break;
+            }
+            dst++;
+            tmp->numKeys++;
         }
-        }
-        dst++;
-        tmp->numKeys++;
     }
     memcpy(d, tmp, d->numBlocks << 9);
     ret = 0;

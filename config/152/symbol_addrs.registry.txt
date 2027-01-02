@@ -19,6 +19,7 @@ sceRegGetKeyValueByName = 0x00004474; // type:func
 sceRegRemoveKey = 0x000046AC; // type:func
 sceRegGetKeysNum = 0x00004834; // type:func
 sceRegGetKeys = 0x0000494C; // type:func
+func_00005340 = 0x00005284; // type:func
 sceIoClose = 0x00006248; // type:func
 sceIoOpen = 0x00006250; // type:func
 sceIoRead = 0x00006258; // type:func

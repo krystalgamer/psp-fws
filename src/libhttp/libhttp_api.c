@@ -6248,7 +6248,9 @@ err:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000A64C(SceHttpConn *con);
+
 int func_000086B4(SceHttpReq *req, void *buf, SceSize len, int flags) {
     SceSize total = 0;
     int ret = 0;
@@ -6349,10 +6351,6 @@ out:
     return ret;
 }
 
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/libhttp_api", func_000086B4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
