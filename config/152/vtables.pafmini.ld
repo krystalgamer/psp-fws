@@ -622,6 +622,7 @@ func_00072BDC = _ZN9Obj_72AC411SetStyleIntEii;
 func_00072D18 = _ZN12Appear_72D186MethodEif;
 func_00073AA8 = _ZN12Appear_73AA84DrawEv;
 func_00085AD4 = _ZN12Appear_85AD412SetPartStyleEiiRK4vec4;
+func_000860B4 = _ZN9Obj_860B45QueryEiP9Out_860B4RK4vec4;
 func_00088178 = _ZN12Appear_881786MethodEi;
 func_00088218 = _ZN12Appear_882186MethodEv;
 func_000777B8 = _ZN9Obj_777B86SetTexEPPvi;
