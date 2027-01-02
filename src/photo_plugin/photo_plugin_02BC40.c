@@ -2127,7 +2127,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC4);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC8);
 
-/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
 #endif
 
 #if FW_VERSION == 100
@@ -3668,14 +3667,8 @@ VStrN func_0001C328(PhNamed *o) {
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
 
-s32 func_0001C3E0(PhotoVt **arg0) {
-    void *sp0;
-    s32 temp_s0;
-
-    ((M2C_UNK (*)(void *, PhotoVt **))(*arg0)->fn08)(&sp0, arg0);
-    temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
-    ((Str_0000389C *) (&sp0))->~Str_0000389C();
-    return temp_s0;
+paf::Image *Class_00024EC8::OpenImage(s32 w, s32 h) {
+    return paf::Image::Open(GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
 }
 #endif
 

@@ -1,8 +1,18 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* linkonce: after photo_plugin_0217D0 */
+/* comdat-elsewhere: _ZTV14Class_00024EC8 _ZN14Class_00024EC8D2Ev _ZN14Class_00024EC8D1Ev _ZN14Class_00024EC8D0Ev _ZTV14Class_00025040 _ZTV14Class_00025068 _ZTV14Class_00025020 _ZN14Class_00025020D1Ev _ZN14Class_00025020D0Ev */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define PAF_NO_PRAGMA_INTERFACE
 #include "common.h"
 #include "photo_plugin_decls.h"
+#include "photo_plugin_dcf.h"
+
+#if FW_VERSION < 150
+/* the base dtor is out of line in another TU and inline here */
+inline Class_00024EC8::~Class_00024EC8() {
+}
+#endif
 
 #if FW_VERSION < 201
 void func_0001F834(PArr_00018B30 *d, const PArr_00018B30 *o) {
@@ -566,4 +576,375 @@ PhDcfDir::PhDcfDir(Str_0000389C p) : PhDirBase(p) {
     sceIoDclose(dfd);
 done:;
 }
+#endif
+
+#if FW_VERSION < 201
+PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
+    VAlloc a;
+    u32 i;
+
+    func_00021854(ret, &a);
+    for (i = 0; i < src->arr.Size(); i++) {
+        s32 v = ((Arr_0000970C &) src->arr).Word(i);
+
+        func_000218D8(ret, &v);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
+    }
+}
+
+Class_000250E8::Class_000250E8(s32 x) : Class_000250D0(Str_0000389C(D_000250A8)), child(0) {
+    unk10 = x;
+    unk28 = 1;
+}
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A8);
+
+Class_000250E8::~Class_000250E8() {
+    u32 i;
+
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete (Class_00025100 *) this->items.At(i);
+    }
+}
+
+struct PhImgItem150 {
+    u8 pad0[0xC];
+    PhNamedEntry *entry;
+    PhNamed **objs;
+    u32 nobjs;
+};
+struct Entry2149C {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
+
+extern "C" Str_0000389C func_0002149C(PhImgItem150 *it) {
+    if (it->entry != 0 && ((Entry2149C *) it->entry)->unk8 == 0) {
+        return it->entry->GetName();
+    }
+    if (it->nobjs != 0) {
+        return it->objs[0]->GetName();
+    }
+    return Str_0000389C("NO IMAGE");
+}
+
+Class_000250D0::Class_000250D0(Str_0000389C n) {
+    SetName(n.c_str());
+}
+#endif
+
+#if FW_VERSION < 150
+#endif
+
+#if FW_VERSION == 103
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
+    }
+}
+#endif
+
+#if FW_VERSION < 150
+Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(Str_0000389C(D_000250A8)), child(0) {
+    unk10 = x;
+#if FW_VERSION >= 103
+    unk28 = 1;
+#endif
+}
+#endif
+
+#if FW_VERSION == 100
+Class_000250E8::~Class_000250E8() {
+    u32 i;
+
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete (Class_00025100 *) this->items.At(i);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A8);
+#endif
+
+#if FW_VERSION == 100
+// symbol: func_0001FA64_v100
+
+// symbol: func_0001FA64_v100
+#endif
+
+#if FW_VERSION == 103
+Class_000250E8::~Class_000250E8() {
+    u32 i;
+
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete (Class_00025100 *) this->items.At(i);
+    }
+}
+#endif
+
+#if FW_VERSION < 150
+Str_0000389C func_0001FA64_v100(PhImgItem *it) {
+    if (it->entry != 0 && it->entry->unk20 == 0) {
+        return it->entry->GetName();
+    }
+    if (it->nobjs != 0) {
+        return it->objs[0]->GetName();
+    }
+    return Str_0000389C("NO IMAGE");
+}
+
+Class_000250D0::~Class_000250D0() {
+    delete this->map0;
+    if (this->map1 != NULL) {
+        delete this->map1;
+        this->map1 = NULL;
+    }
+    if (this->map2 != NULL) {
+        delete this->map2;
+        this->map2 = NULL;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_000250D0::~Class_000250D0() {
+    if (name != 0) {
+        delete[] name;
+    }
+}
+
+void Class_000250D0::SetName(const char *s) {
+    if (s != 0) {
+        name = new char[sce_paf_private_strlen((s32) s) + 1];
+        if (name != 0) {
+            sce_paf_private_strcpy(name, s);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 150
+void Class_000250D0::LoadExif() {
+    Class_000250D0 *self = this;
+    void *fp = sce_paf_private_fopen(self->GetName().buf, "rb");
+    if (fp != NULL) {
+        u8 hdr[2];
+        sce_paf_private_fread(hdr, 2, 1, fp);
+        if (((hdr[0] << 8) | hdr[1]) != 0xFFD8) goto close_fp;
+        {
+            u8 seg[2];
+            for (;;) {
+                sce_paf_private_fread(seg, 2, 1, fp);
+                u32 marker = (seg[0] << 8) | seg[1];
+                sce_paf_private_fread(seg, 2, 1, fp);
+                u32 len = ((seg[0] << 8) | seg[1]) - 2;
+                if (marker == 0xFFE1) {
+                    s32 pos = sce_paf_private_ftell(fp);
+                    u8 *buf = new u8[len];
+                    sce_paf_private_fread(buf, len, 1, fp);
+                    self->unk10 = pos + 6;
+                    len = buf[6];
+                    len <<= 8;
+                    len |= buf[7];
+                    u8 big = (len == 0x4D4D);
+                    func_00020738(buf + 8, 2, big);
+                    u32 ifd0 = func_00020738(buf + 10, 4, big);
+                    PhOwnedMap *m0 = new PhOwnedMap();
+                    self->map0 = m0;
+                    u32 ifd1 = func_0001FFE4(m0, ifd0, buf + 6, big);
+                    PhMapVal *exif = PhMapGetI(self->map0, 0x8769);
+                    if (exif != NULL) {
+                        u32 exifOff = func_0002CAA8((struct Unk_func_0002CAA8_0 *) exif);
+                        PhOwnedMap *m2 = new PhOwnedMap();
+                        self->map2 = m2;
+                        func_0001FFE4(m2, exifOff, buf + 6, big);
+                    }
+                    if (ifd1 != 0) {
+                        PhOwnedMap *m1 = new PhOwnedMap();
+                        self->map1 = m1;
+                        func_0001FFE4(m1, ifd1, buf + 6, big);
+                    }
+                    delete[] buf;
+                    break;
+                }
+                sce_paf_private_fseek(fp, len, 1);
+                if (marker == 0xFFDA) break;
+            }
+        }
+    close_fp:
+        sce_paf_private_fclose(fp);
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+// symbol: func_0001FFE4
+#endif
+
+#if FW_VERSION < 150
+u32 func_0001FFE4(PhOwnedMap *m, u32 off, const u8 *base, u8 big) {
+    const u8 *p = base + off;
+    s32 n = func_00020738(p, 2, big);
+    s32 i;
+
+    p += 2;
+    for (i = 0; i < n; i++) {
+        u32 tag = func_00020738(p, 2, big);
+        p += 2;
+        s32 type = func_00020738(p, 2, big);
+        p += 2;
+        s32 count = func_00020738(p, 4, big);
+        p += 4;
+        PhMapVal *v = new PhMapVal(type, count, p, base, big);
+        func_000177B4(m, tag) = v;
+        p += 4;
+    }
+    return func_00020738(p, 2, big);
+}
+#endif
+
+#if FW_VERSION < 201
+static inline PhPair2010C MakePair2010C(u32 a, u32 b) {
+    return PhPair2010C(a, b);
+}
+#endif
+
+#if FW_VERSION < 150
+PhPair2010C Class_000250D0::GetPair() {
+    Class_000250D0 *self = this;
+    PhOwnedMap *m1 = self->map1;
+    if (m1 == NULL) {
+        self->LoadExif();
+        m1 = self->map1;
+    }
+    if (__builtin_expect(self->map2 != NULL, 1)) {
+        PhMapVal *mn = PhMapGetI(self->map2, 0x927C);
+        if (mn != NULL) {
+            const char *s = (const char *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) mn);
+            if (sce_paf_private_strcmp((const char *) s, "SONY DSC ") == 0) {
+                PhOwnedMap *m = new PhOwnedMap();
+                s += 0xC;
+                func_0001FFE4(m, 0, (const u8 *) s, 0);
+                s8 flag = 0;
+                PhMapVal *v = PhMapGetI(m, 0x1000);
+                if (v != NULL) {
+                    flag = *(const s8 *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) v);
+                }
+                if (__builtin_expect(m != NULL, 0)) {
+                    delete m;
+                }
+                if (flag == 1) {
+                    return MakePair2010C(0, 0);
+                }
+            }
+        }
+    }
+    if (m1 != NULL) {
+        PhMapVal *vOff = PhMapGetI(m1, 0x201);
+        PhMapVal *vSize = PhMapGetI(m1, 0x202);
+        if (vOff != NULL && vSize != NULL) {
+            u32 off = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vOff);
+            u32 size = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vSize);
+            return PhPair2010C(self->unk10 + off, size);
+        }
+    }
+    return MakePair2010C(0, 0);
+}
+
+static inline paf::Image *OpenImage20378(const char *path, u32 off, u32 size) {
+    return paf::Image::Open(path, NULL, (paf::ImageFormat) 0, off, size);
+}
+
+paf::Image *Class_000250D0::OpenImage(s32 w, s32 h) {
+    Class_000250D0 *self = this;
+    if (w <= 160 && h <= 120) {
+        PhOwnedMap *m2 = self->map2;
+        PhOwnedMap *m1 = self->map1;
+        if (m2 == NULL && m1 == NULL) {
+            self->LoadExif();
+            m2 = self->map2;
+            m1 = self->map1;
+        }
+        u32 imgW = 0, imgH = 0;
+        if (m2 != NULL) {
+            PhMapVal *vw = PhMapGetI(m2, 0xA002);
+            PhMapVal *vh = PhMapGetI(m2, 0xA003);
+            if (vw != NULL && vh != NULL) {
+                imgW = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vw);
+                imgH = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vh);
+            }
+        }
+        if (imgW == 0 && imgH == 0) {
+            paf::Image *img = paf::Image::Open(self->GetName().buf, NULL, (paf::ImageFormat) 0, 0, 0);
+            paf::ImageExtent ext = img->GetOriginalExtent();
+            imgW = ext.w;
+            imgH = ext.h;
+            delete img;
+        }
+        if (imgW > 160 || imgH > 120) {
+            if (m1 != NULL) {
+                PhMapVal *vOff = PhMapGetI(m1, 0x201);
+                PhMapVal *vSize = PhMapGetI(m1, 0x202);
+                if (vOff != NULL && vSize != NULL) {
+                    u32 off = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vOff);
+                    u32 size = func_0002CAA8((struct Unk_func_0002CAA8_0 *) vSize);
+                    u32 base = self->unk10;
+                    return OpenImage20378(self->GetName().buf, base + off, size);
+                }
+            }
+        }
+    }
+    return Class_00024EC8::OpenImage(w, h);
+}
+
+/* the D2/D1 pair */
+PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
+
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_0002CD94(this);
+}
+
+u32 func_00020738(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
+#endif
+
+#if FW_VERSION < 201
+/* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
+   _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */
+Str_0000389C D_00025728("/");
+Str_0000389C D_00024904("DCIM");
 #endif
