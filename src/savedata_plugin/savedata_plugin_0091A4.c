@@ -19,67 +19,33 @@ s32 func_00009FAC(SuStateObj *);
 void func_00006048(SuListPage *);
 }
 
-struct Sd91A4Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-    inline void ClosePage(paf::View *v, const char *a, const char *b) {
-        func_00011224((SuOptionMenu *)(this), (s32)v, (s32)a, (s32)b);
-    }
-};
-
-struct Sd91A4Sub58 {
-    u8 pad0[0x1C];
-    void *f1C;
-};
-
-struct Sd91A4Sub20 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v10(void *);
-    u8 pad4[0x50];
-    s32 f54;
-    Sd91A4Sub58 *f58;
-};
-
-struct Sd91A4 {
-    u8 pad0[0x1C];
-    Sd91A4Host *f1C;
-    Sd91A4Sub20 *f20;
-    u8 pad24[4];
-    void *f28;
-    void *f2C;
-    u8 pad30[8];
-    paf::PhXmList *f38;
-};
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
+extern "C" void func_000091A4(s32, SuPageCtx *o) {
     if (o == 0) return;
-    paf::PhXmList *l = o->f38;
+    paf::PhXmList *l = o->list;
     l->DeleteItem(l->itemCount != 0 ? l->curIndex : -1, 0.0f);
-    o->f38->ShowItems(200.0f, 0.0f);
-    func_00010260(o->f2C);
+    o->list->ShowItems(200.0f, 0.0f);
+    func_00010260(o->unk2C);
     func_00010104(2, false);
-    o->f1C->v1C();
-    Sd91A4Host *h = o->f1C;
-    h->ClosePage(h->GetView(), (const char *)&D_000223B4, (const char *)&D_000223C8);
-    void *ci = o->f20->f58->f1C;
+    o->host->vslot1C();
+    SuHost *h = o->host;
+    func_00011224((SuOptionMenu *) h, (s32) h->GetView24(), (s32) &D_000223B4, (s32) &D_000223C8);
+    void *ci = o->pageMgr->unk58->unk1C;
     if (ci == 0) goto L_no_ci;
     sceVshCommonGui_01B60A5C(ci, 200.0f, 0.0f);
-    sceVshCommonGui_4016357A((vsh::ContentInfo *)o->f20->f58->f1C, 0.0f, 0.0f);
+    sceVshCommonGui_4016357A((vsh::ContentInfo *)o->pageMgr->unk58->unk1C, 0.0f, 0.0f);
 L_no_ci:
-    if (func_00009FAC((SuStateObj *)(o->f28)) == 0) goto L_done;
-    l = o->f38;
+    if (func_00009FAC((SuStateObj *)(o->table)) == 0) goto L_done;
+    l = o->list;
     l->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     {
-        paf::PhWidget *root = o->f1C->GetView()->PageRoot((const char *)&D_000223C8);
+        paf::PhWidget *root = o->host->GetView24()->PageRoot((const char *)&D_000223C8);
         if (root != 0) {
-            o->f20->f54 = -1;
-            o->f20->v10(root);
-            func_00006048((SuListPage *)o->f20);
+            o->pageMgr->unk54 = -1;
+            o->pageMgr->v10(root);
+            func_00006048((SuListPage *)o->pageMgr);
         }
     }
 L_done:

@@ -2135,12 +2135,6 @@ struct Su75A0Item {
     virtual void v8();
     virtual s32 vC();
 };
-struct Su75A0Obj {
-    u8 pad0[0xC];
-    VList list;
-    u8 pad14[0x24];
-    void *unk38;
-};
 #endif
 
 #if FW_VERSION == 100

@@ -201,7 +201,7 @@ void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 *obj) {
     if (root == NULL) {
         return;
     }
-    func_0000C784((SuUtilDlg103 *) obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
+    func_0000C784(obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
     void *jobMgr = obj->unk18;
@@ -291,7 +291,7 @@ extern "C" void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 
     if (root == NULL) {
         return;
     }
-    func_0000C784((SuUtilDlg103 *) obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
+    func_0000C784(obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
 #if FW_VERSION == 102
     vsh::BusyIcon_Inc();
 #else
@@ -428,7 +428,7 @@ extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     func_0000233C(0);
     if (obj == 0) return;
     ((Class_00025288 *) obj->unk2C)->SetBusy(false);
-    func_0000C824((SuStateObj *) obj->unk2C);
+    func_0000C824(obj->unk2C);
     s32 err = 0;
     if (res < 0) {
         err = func_00009918(res);
@@ -532,7 +532,7 @@ extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     paf::PhWidget *w = root->unk1D0;
     s32 d2c = obj->unk2C;
     obj->state58 = 6;
-    func_0000C784((SuUtilDlg103 *) d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 5, 0, (s32) obj);
+    func_0000C784(d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 5, 0, (s32) obj);
 }
 #endif
 
@@ -682,7 +682,7 @@ extern "C" void func_00003950(s32 a0, Obj3498 *obj, s32 job, s32 res) {
 #if FW_VERSION >= 103
     func_0000E8C0((SuStateObj *) obj->unk2C, 0);
 #endif
-    func_0000C824((SuStateObj *) obj->unk2C);
+    func_0000C824(obj->unk2C);
     func_00012714((struct SuJobMgr *) obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
@@ -773,7 +773,7 @@ extern "C" void func_00003950(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     paf::PhWidget *w = root->unk1D0;
     s32 d2c = obj->unk2C;
     obj->state58 = 6;
-    func_0000C784((SuUtilDlg103 *) d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 5, 0, (s32) obj);
+    func_0000C784(d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 5, 0, (s32) obj);
 }
 #endif
 
@@ -888,7 +888,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
 
     InputDevice_PspPad_Unlock();
     vsh::BusyIcon_Dec();
-    func_0000C824((SuStateObj *)((s32) obj->unk2C));
+    func_0000C824(obj->unk2C);
 
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
     if (root == 0) return;
@@ -977,7 +977,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
         paf::PhWidget *w = root->unk1D0;
         s32 d2c = obj->unk2C;
         obj->state58 = 6;
-        func_0000C784((SuUtilDlg103 *)d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 2, 0, (s32) obj);
+        func_0000C784(d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 2, 0, (s32) obj);
     }
 }
 #endif

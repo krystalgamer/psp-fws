@@ -471,6 +471,9 @@ class View;
 class PhWidget;
 class PhXmList;
 }
+namespace vsh {
+class MessageDialog;
+}
 
 class SuHost {
 public:
@@ -485,7 +488,7 @@ public:
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
     virtual paf::View *GetView28(); /* +0x28 */
-    virtual void vslot2C();         /* +0x2C */
+    virtual paf::View *GetModuleView(); /* +0x2C (name inferred) */
     virtual void vslot30();         /* +0x30 */
     virtual void vslot34();         /* +0x34 */
     virtual void vslot38();         /* +0x38 */
@@ -664,14 +667,17 @@ struct SuListPage {
 
 /* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
 struct SuAskDialog {
-    u8 pad0[0x10];
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk103_10;
+    void *vptr;
+    struct SuPageCtx *owner;
+#if FW_VERSION >= 103
+    s32 unk103_08;
+#endif
+    s32 kind;                   /* the button set (name inferred) */
+    vsh::MessageDialog *dialog;
+#if FW_VERSION >= 150
     s32 unk150_14;              /* the button that closed it */
     void (*unk150_18)(s32 answer, struct SuPageCtx *ctx);
     bool unk150_1C;             /* only while a memory stick is inserted */
-#elif FW_VERSION >= 103
-    s32 unk103_10;
 #endif
     bool unk10;
 };
@@ -731,6 +737,7 @@ struct SuPageCtx {
     s32 HandleJob(s32 job);
     s32 HandleJob7CB4(s32 job);
     s32 HandleJob6CD4(s32 job);
+    s32 HandleJob6B8C(s32 job);
 #if FW_VERSION >= 102
     s32 DispatchMode(s32 job);
 #else
@@ -739,6 +746,7 @@ struct SuPageCtx {
     s32 DispatchAction(s32 a, s32 b);
     void FormatError(void *view, u32 err, VWStr *out);
     void ShowList(u32 mode);
+    void ShowError(s32 err);
 };
 
 struct SuPageOwner {

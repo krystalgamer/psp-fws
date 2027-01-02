@@ -164,9 +164,6 @@ void func_0000B7A8(SuCbVec *v) {
 }
 #endif
 
-#if FW_VERSION < 201
-#endif
-
 #if FW_VERSION < 150
 void func_0000B7EC(SuJobList *l, const SuJobEntry *e) {
     SuJobNode *n = SuJobList::createNode(*e);
@@ -244,9 +241,6 @@ void func_0000BA24(SuJobList *dst, const SuJobList *src) {
     cur->next = dst->head;
     dst->head->prev = cur;
 }
-#endif
-
-#if FW_VERSION < 201
 #endif
 
 #if FW_VERSION < 150

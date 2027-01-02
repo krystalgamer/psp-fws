@@ -268,7 +268,7 @@ extern "C" void func_00002554(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
         list->vfuncB0(&sp, (item << 16) | 0xC8);
     }
     if (item != 0) return;
-    Class_000227B8Ex *tbl = (Class_000227B8Ex *) D_00022EE0->pageMgr;
+    SuListPage *tbl = D_00022EE0->pageMgr;
     SuListItem *e = func_00012CB4(tbl, D_00022EE0->list->GetFocus());
     SdSaveParam *sub = (SdSaveParam *) e->entry;
     if (sub == 0) return;

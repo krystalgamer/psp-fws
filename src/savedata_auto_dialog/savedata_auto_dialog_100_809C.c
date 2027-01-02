@@ -18,7 +18,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((SuStateObj *)(arg1->unk2C));
+    func_0000CC40(arg1->unk2C);
         page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
@@ -58,7 +58,7 @@ extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((SuStateObj *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
         page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
@@ -89,19 +89,14 @@ extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION < 201
-struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; Class_0001F790 *unk2C; u8 pad30[8]; paf::PhXmList *unk38;
-#if FW_VERSION >= 102
-    s32 unk102_3C;
-#endif
-    u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;
 #endif
 
 #if FW_VERSION == 100
-void func_0000817C(struct Sd817C *o) {
-    func_0000CC40((SuStateObj *)(o->unk2C));
-    if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
+void func_0000817C(SuPageCtx *o) {
+    func_0000CC40(o->unk2C);
+    if (func_000092F0((SuStateObj *)(o->table)) == 0) {
         func_0000CAE4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -110,13 +105,13 @@ void func_0000817C(struct Sd817C *o) {
     }
     float f = D_0001FD54;
     float g = D_0001FD58;
-    o->unk38->ShowFade(f, 1, 0);
-    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
-    o->unk38->FocusIn(0.0f);
-    o->unk38->SetFocus((paf::PhEvent *) 0, false);
-    o->unk38->BlinkStart(0.0f);
-    SuListPage *w5 = o->unk20;
-    o->unk2C->enabled = 1;
+    o->list->ShowFade(f, 1, 0);
+    o->list->SetOtherItemAlpha(g, f, 0.0f);
+    o->list->FocusIn(0.0f);
+    o->list->SetFocus((paf::PhEvent *) 0, false);
+    o->list->BlinkStart(0.0f);
+    SuListPage *w5 = o->pageMgr;
+    ((Class_0001F790 *) o->unk2C)->enabled = 1;
     w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
@@ -124,13 +119,13 @@ void func_0000817C(struct Sd817C *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_0000817C(struct Sd817C *o) {
+extern "C" void func_0000817C(SuPageCtx *o) {
     func_00002AD0(0);
     if (o == 0) {
         return;
     }
-    func_0000CC40((SuStateObj *) o->unk2C);
-    if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
+    func_0000CC40(o->unk2C);
+    if (func_000092F0((SuStateObj *)(o->table)) == 0) {
         func_0000CAE4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -139,24 +134,24 @@ extern "C" void func_0000817C(struct Sd817C *o) {
     }
     float f = 200.0f;
     float g = 1.0f;
-    o->unk38->ShowFade(f, 1, 0);
-    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
-    o->unk38->FocusIn(0.0f);
-    o->unk38->SetFocus((paf::PhEvent *) 0, false);
-    o->unk38->BlinkStart(0.0f);
-    SuListPage *w5 = (SuListPage *)o->unk20;
-    o->unk2C->enabled = 1;
+    o->list->ShowFade(f, 1, 0);
+    o->list->SetOtherItemAlpha(g, f, 0.0f);
+    o->list->FocusIn(0.0f);
+    o->list->SetFocus((paf::PhEvent *) 0, false);
+    o->list->BlinkStart(0.0f);
+    SuListPage *w5 = o->pageMgr;
+    ((Class_0001F790 *) o->unk2C)->enabled = 1;
     w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
-    ((SuPageCtx *)o)->unk102_60 = 0;
+    o->unk102_60 = 0;
 }
 
 extern "C" void func_00008D84(SuPageCtx *arg0) {
     if (arg0 == 0) {
         return;
     }
-    func_0000CC40((SuStateObj *) arg0->unk2C);
+    func_0000CC40(arg0->unk2C);
     func_0000CAE4(3, 1);
     paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
@@ -271,7 +266,7 @@ void func_00008274(SuPageCtx *arg0) {
     SuHost *temp_a0;
 
     if (arg0 != NULL) {
-        func_0000CC40((SuStateObj *)(arg0->unk2C));
+        func_0000CC40(arg0->unk2C);
         func_0000CAE4(3, 1);
         temp_a0 = arg0->host;
         temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
@@ -356,18 +351,6 @@ void Obj82F8::Method_82F8(s32 mode) {
 #if FW_VERSION < 201
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001FD6C;
-struct ViewHost {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
 #endif
 
 #if FW_VERSION == 100
@@ -395,7 +378,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
+            func_0000CB64(arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
         }
         return;
     }
@@ -432,7 +415,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
+            func_0000CB64(arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
         }
         return;
     }
@@ -515,7 +498,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD4);
 void func_000086F8(s32 a0, SuPageCtx *arg1) {
     s32 x = (s32)arg1->unk2C;
 
-    func_0000CC40((SuStateObj *)((void *) x));
+    func_0000CC40((SuAskDialog *) x);
     if (a0 != 0) {
         SuHost *o = arg1->host;
         s32 page = (s32) o->GetView24()->PageRoot(D_0001FD5C);
@@ -540,7 +523,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((void *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (a0 == 0) {
         func_00002AD0(1);
         func_0000757C((s32) arg1);
@@ -569,7 +552,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((void *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (a0 == 0) {
         func_00002AD0(1);
         func_0000757C((s32) arg1);
@@ -592,7 +575,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
 extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o) {
     func_0000D534(a, o, 0);
     func_00002AD0(0);
-    func_0000817C((struct Sd817C *) o);
+    func_0000817C((SuPageCtx *) o);
 }
 #endif
 
@@ -642,12 +625,6 @@ extern "C" s32 func_000087CC(SuPageCtx *arg0) {
 extern const u16 D_0001FD84[];
 extern M2C_UNK D_0001FD88;
 extern M2C_UNK D_0001FDA4;
-struct Sd8814 {
-    u8 pad0[0x18];
-    void *unk18;
-    u8 pad1C[0x35];
-    u8 unk51;
-};
 #endif
 
 #if FW_VERSION == 100
@@ -685,7 +662,7 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 cleanup:
     return;
 show_dlg:
-    func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #endif
@@ -722,14 +699,14 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (root == NULL) {
         return;
     }
-    func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 5, def, (s32)arg1);
+    func_0000CB64(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 5, def, (s32)arg1);
 }
 #endif
 
 #if FW_VERSION == 100
 void func_0000898C(s32 arg0, SuPageCtx *arg1) {
     func_0000CAE4(3, 0);
-    func_0000CC40((SuStateObj *)(arg1->unk2C));
+    func_0000CC40(arg1->unk2C);
     if (arg0 == 0) {
         func_0000757C((s32) arg1);
     } else {
@@ -741,7 +718,7 @@ void func_0000898C(s32 arg0, SuPageCtx *arg1) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000898C(s32 arg0, SuPageCtx *arg1) {
     func_0000CAE4(3, 0);
-    func_0000CC40((SuStateObj *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (arg0 != 0) {
         goto canceled;
     }
@@ -1026,14 +1003,6 @@ extern "C" bool func_00009C2C(void) {
 #endif
 
 #if FW_VERSION < 201
-struct Evt_8FC8 {
-    u32 f0;
-    u16 f4;
-    u16 f6;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
 struct Sub_8FC8 {
     u8 pad0[0x14];
     void *f14;
@@ -1998,7 +1967,7 @@ extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *
         mgr->GetText(id, e.result, &str);
         mgr->GetButtons(e.result, &val);
         func_0000CAE4(2, 1);
-        func_0000CB64((SuStateObj *)ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
+        func_0000CB64(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
 
@@ -2110,9 +2079,6 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
     }
     obj->count = obj->count + 1;
 }
-#endif
-
-#if FW_VERSION < 201
 #endif
 
 #if FW_VERSION < 150

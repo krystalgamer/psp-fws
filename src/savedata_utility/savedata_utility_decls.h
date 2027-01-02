@@ -25,7 +25,6 @@ struct Obj13F4C;
 struct SaveDirEntry;
 struct Sd2248;
 struct Sd2738;
-struct Sd39A8;
 struct SdDSF_18498;
 struct Sd_13C30;
 struct SuA720;
@@ -1074,12 +1073,6 @@ typedef struct SuUtil38_M32 {
     s32 unk3C;
     struct SuStateObj *unk40;
 } SuUtil38_M32;
-
-typedef struct SuUtilDlg103 {
-    u8 pad0[8 + LAYOUT_103_P4];
-    s32 unk08;
-    s32 unk0C;
-} SuUtilDlg103;
 
 typedef struct SuUtilEntry150 {
     u8 pad0[0xC + LAYOUT_150_P4];
@@ -2896,7 +2889,7 @@ void func_00003724(SuPageCtx *arg0);
 void func_000038C8(s32 a0, SuPageCtx *arg1);
 void func_000038E8(M2C_UNK **arg0, s32 arg1);
 void func_0000391C(M2C_UNK **arg0, s32 arg1);
-void func_000039A8(struct Sd39A8 *o);
+void func_000039A8(SuPageCtx *o);
 void func_00003AA0(SuPageCtx *arg0);
 void func_00003B24(void *g, u32 a);
 #if FW_VERSION < 201
@@ -3267,9 +3260,9 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
 s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size);
 #endif
 void func_0000E8C0(SuStateObj *o, s32 a);
-void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void func_0000C824(SuStateObj *arg0);
-void func_0000C860(void *arg0);
+void func_0000C784(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_0000C824(SuAskDialog *dlg);
+void func_0000C860(SuAskDialog *dlg);
 s32 func_0000CD18(s32, s32);
 void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0);
 s32 func_0000CF6C(s32);
@@ -3297,7 +3290,7 @@ void func_0000E000(s32 *arg0, s32 arg1);
 s32 func_0000E0F8(SuUtilFlags *arg0);
 s32 func_0000E334(SdSaveParam *arg0);
 s32 func_0000E380(s32, s32, s32);
-void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_0000E42C(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000E454(SdSaveParam *arg0);
 s32 func_0000E490(SdSaveEntry *o);
 void func_0000E520(SdSaveEntry *arg0);

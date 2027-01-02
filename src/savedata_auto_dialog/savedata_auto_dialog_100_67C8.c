@@ -178,9 +178,9 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     sp.s.len = 0;
     sp.s.Assign(msg);
 #if FW_VERSION >= 102
-    func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 5, 0, (s32) o);
+    func_0000CB64(o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 5, 0, (s32) o);
 #else
-    func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
+    func_0000CB64(o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_00006BB8, 2, 0, (s32) o);
 #endif
     func_0000CAE4(3, 1);
     return 0;
@@ -191,7 +191,7 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
 void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
     if (arg1 != NULL) {
         func_0000CAE4(3, 0);
-        func_0000CC40((SuStateObj *)(arg1->unk2C));
+        func_0000CC40(arg1->unk2C);
         if (arg0 == 0) {
             func_0000757C((s32) arg1);
         } else {
@@ -206,7 +206,7 @@ extern "C" void func_00006BB8(s32 arg0, SuPageCtx *arg1) {
     if (arg1 != NULL) {
         func_00002AD0(1);
         func_0000CAE4(3, 0);
-        func_0000CC40((SuStateObj *) arg1->unk2C);
+        func_0000CC40(arg1->unk2C);
         if (arg0 == 0) {
             func_0000757C((s32) arg1);
         } else {
@@ -281,7 +281,7 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
-        func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
+        func_0000CB64(o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
     }
     return 0;
 }
@@ -325,7 +325,7 @@ extern "C" s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
-        func_0000CB64((SuStateObj *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 5, isNew, (s32) o);
+        func_0000CB64(o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 5, isNew, (s32) o);
     }
     return 0;
 }
@@ -734,13 +734,6 @@ struct Sd74A4Host {
     virtual void v1C();
     virtual void v20();
     virtual paf::View *GetView();
-};
-struct Sd74A4W20 {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10(void *);
 };
 struct Sd74A4 {
     u8 pad0[0x18];

@@ -258,9 +258,9 @@ s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     sp.s.len = 0;
     sp.s.Assign(msg);
 #if FW_VERSION >= 102
-    func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 5, 0, (s32) o);
+    func_0000C784(o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 5, 0, (s32) o);
 #else
-    func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
+    func_0000C784(o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000023E4, 2, 0, (s32) o);
 #endif
     func_000142C4(3, 1);
     return 0;
@@ -366,9 +366,9 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
     if (page != 0) {
         func_000142C4(3, 1);
 #if FW_VERSION >= 102
-        func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 5, isNew, (s32) o);
+        func_0000C784(o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 5, isNew, (s32) o);
 #else
-        func_0000C784((SuUtilDlg103 *)o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
+        func_0000C784(o->unk2C, page->unk1D0, (s32) &sp, 0, (s32) func_000041B8, 2, 0, (s32) o);
 #endif
     }
     return 0;

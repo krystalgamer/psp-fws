@@ -181,65 +181,48 @@ struct Sd1F34Page {
     s32 f0;
     const char *name;
 };
-struct Sd1F34Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
-    virtual Sd1F34Page *GetCurPage();
-};
-struct Sd1F34Sub20 {
-    s32 f0;
-    s32 f4;
-};
-struct Sd1F34 {
-    u8 pad0[0x1C];
-    Sd1F34Host *f1C;
-    Sd1F34Sub20 *f20;
-};
-
 extern "C" {
 s32 sce_paf_private_strncmp(const char *, const char *, s32);
 s32 func_00003C08(void *, u32);
 void func_00002EB0(void *, u32);
 }
 
-extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
+extern "C" void func_00001F34(SuPageCtx *obj, u32 *errp) {
     if (obj == 0) return;
-    Sd1F34Page *page = obj->f1C->GetCurPage();
+    Sd1F34Page *page = (Sd1F34Page *) obj->host->vslot3C();
     if (page == 0) return;
     const char *name = page->name;
     if (name == 0) return;
     u32 err = *errp;
     if (err == 0x80101003) {
-        obj->f20->f4 = -1;
+        obj->pageMgr->unk04 = -1;
     }
 #if FW_VERSION >= 103
     if (sce_paf_private_strncmp(name, s_page_listdata, 0xE) == 0) {
 #else
     if (sce_paf_private_strncmp(name, "page_listdata", 0xE) == 0) {
 #endif
-        if (func_0001125C((SuOptionMenu *)(obj->f1C)) == 0) {
+        if (func_0001125C((SuOptionMenu *)(obj->host)) == 0) {
             goto L_0b18;
         }
-        func_0000283C((SuPageCtx *)obj, err);
+        func_0000283C(obj, err);
     L_0b18:
-        func_00000B18((SuPageCtx *)obj, (s32)err);
+        func_00000B18(obj, (s32)err);
 #if FW_VERSION >= 103
     } else if (sce_paf_private_strncmp(name, s_page_context_menu, 0x12) == 0) {
 #else
     } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
 #endif
-        func_0000283C((SuPageCtx *)obj, err);
-        func_00000B18((SuPageCtx *)obj, (s32)err);
+        func_0000283C(obj, err);
+        func_00000B18(obj, (s32)err);
 #if FW_VERSION >= 103
     } else if (sce_paf_private_strncmp(name, s_page_operate, 0xD) == 0) {
 #else
     } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
 #endif
         if (func_00003C08(obj, err) != 0) {
-            func_0000283C((SuPageCtx *)obj, err);
-            func_00000B18((SuPageCtx *)obj, (s32)err);
+            func_0000283C(obj, err);
+            func_00000B18(obj, (s32)err);
         }
 #if FW_VERSION >= 103
     } else if (sce_paf_private_strncmp(name, s_page_info, 0xA) == 0) {
@@ -247,8 +230,8 @@ extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
     } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
 #endif
         func_00002EB0(obj, err);
-        func_0000283C((SuPageCtx *)obj, err);
-        func_00000B18((SuPageCtx *)obj, (s32)err);
+        func_0000283C(obj, err);
+        func_00000B18(obj, (s32)err);
     }
 }
 #endif

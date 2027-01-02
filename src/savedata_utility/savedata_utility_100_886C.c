@@ -190,14 +190,6 @@ s32 func_00008B84(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION < 250
-struct Evt_8BE8 {
-    u32 f0;
-    u16 f4;
-    u16 f6;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
 struct Sub_8BE8 {
     u8 pad0[0x14];
     void *f14;

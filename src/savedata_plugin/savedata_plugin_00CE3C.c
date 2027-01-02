@@ -628,14 +628,6 @@ extern "C" bool func_0000A3C4(void) {
 #endif
 
 #if FW_VERSION < 201
-struct Evt_9C84 {
-    u32 f0;
-    u16 f4;
-    u16 f6;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
 struct Sub_9C84 {
     u8 pad0[0x14];
     void *f14;
@@ -2233,7 +2225,7 @@ void func_0000DB00(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
 #if FW_VERSION < 150
         func_0000D7B0((s32)ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
 #else
-        func_0000E840((SuStateObj *)ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
+        func_0000E840(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
 #endif
     }
 }
@@ -3417,17 +3409,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010104);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000D850((s32)obj);
-    obj->unk0C = arg3;
-    obj->unk10 = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000E840(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000D850(dlg);
+    dlg->kind = arg3;
+    dlg->dialog = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-void func_0000D850(SpDlg103 *arg0) {
-    vsh::MessageDialog *dialog = arg0->unk0C;
+void func_0000D850(SuAskDialog *dlg) {
+    vsh::MessageDialog *dialog = dlg->dialog;
     if (unlikely(dialog != NULL)) {
         dialog->HideDelete();
-        arg0->unk0C = NULL;
+        dlg->dialog = NULL;
     }
 }
 #endif
@@ -3451,8 +3443,8 @@ void func_00010224(struct Unk_func_00010184_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 201
-void func_00010260(void *arg0) {
-    ((SpDlg103 *)arg0)->unk0C = 0;
+void func_00010260(SuAskDialog *dlg) {
+    dlg->dialog = NULL;
 }
 #endif
 
@@ -3463,10 +3455,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010B84);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
-void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SpPageFlags *)arg0)->unk1C = 1;
-    func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+void func_0000E924(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    dlg->unk150_18 = (void (*)(s32, SuPageCtx *)) arg4;
+    dlg->unk150_1C = true;
+    func_0000E840(dlg, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif
 

@@ -199,7 +199,7 @@ void func_00011CB0(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
         mgr->GetText(id, e.result, &str);
         mgr->GetButtons(e.result, &val);
         func_000142C4(2, 1);
-        func_0000C784((SuUtilDlg103 *)ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
+        func_0000C784(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
     }
 }
 #else
@@ -645,9 +645,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012AC8);
 
 #if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C6A0);
-#endif
-
-#if FW_VERSION < 250
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1303,24 +1300,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000142C4);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824((SuStateObj *)obj);
-    obj->unk08 = arg3;
-    obj->unk0C = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824(dlg);
+    dlg->kind = arg3;
+    dlg->dialog = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
 
-void func_0000C860(void *arg0) {
-    ((SuUtilDlg103 *)arg0)->unk0C = 0;
+void func_0000C860(SuAskDialog *dlg) {
+    dlg->dialog = NULL;
 }
 #endif
 
 #if FW_VERSION == 250
-void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SuUtilFlags *)arg0)->unk1C = 1;
-    func_0000C784((SuUtilDlg103 *) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
+void func_0000E42C(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    dlg->unk150_18 = (void (*)(s32, SuPageCtx *)) arg4;
+    dlg->unk150_1C = true;
+    func_0000C784(dlg, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);

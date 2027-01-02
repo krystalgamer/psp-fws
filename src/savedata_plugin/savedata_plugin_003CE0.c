@@ -129,11 +129,6 @@ Class_00021E38::~Class_00021E38() {
 #endif
 
 #if FW_VERSION < 201
-struct SdHost3F78 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
 struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
 #endif
@@ -259,18 +254,18 @@ extern "C" s32 func_00003F78(SuPageCtx *ctx, SdItem3F78 *item) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o);
+extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o);
 
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj) {
     void *p;
-    Class_000227B8Ex *l;
+    SuListPage *l;
     s32 idx;
     if (obj == 0) return;
     if (obj->unk51 != 0) {
         w->KillTimerCB(0xD3);
         return;
     }
-    l = (Class_000227B8Ex *) obj->pageMgr;
+    l = obj->pageMgr;
     idx = -1;
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
@@ -282,7 +277,7 @@ extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCt
     }
     if (func_0000CA3C((SuStateObj *)(p)) != 0) {
         w->KillTimerCB(0xD3);
-        func_00004158(w, (Obj4158 *)obj);
+        func_00004158(w, obj);
     }
 }
 #endif
@@ -323,13 +318,6 @@ struct VWStr4158 {
     operator const VWStr &() const { return s; }
 };
 
-struct Host4158 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
-
 struct XmListVt4158 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -347,137 +335,85 @@ struct XmListVt4158 {
     virtual s32 SetTextV(const VWStr &, s32);
 };
 
-struct Sub58_4158 {
-    u8 pad0[0x10];
-    s32 idx10;
-    u8 pad14[8];
-    void *gui1C;
-    SurfRC4158 surf20;
-};
 
-struct Sub20_4158 {
-    u8 pad0[0x58];
-    Sub58_4158 *f58;
-};
-
-struct Sub2C_4158 {
-    u32 f00;
-    struct {
-        u8 pad0[0x30];
-        s32 id30;
-    } *f04;
-};
-
-struct Info4158 {
-    u8 pad0[0x14];
-#if FW_VERSION == 102
-    u8 date14[0x10];            /* the directory's modification date */
-#endif
-    u16 str14[0x80];
-    s32 len114;
-    u16 str118[0x400];
-    s32 len918;
-    u16 str91C[0x80];
-    s32 lenA1C;
-};
-
-struct Item4158 {
-    u8 pad0[0x10];
-    s32 idx10;
-    u8 pad14[8];
-    Info4158 *f1C;
-};
-
-struct Obj4158 {
-    u8 pad0[0x1C];
-    Host4158 *host1C;
-    Sub20_4158 *f20;
-    u8 pad24[8];
-    Sub2C_4158 *f2C;
-    s32 id30;
-    u8 pad34[4];
-    paf::PhXmList *list38;
-    u8 pad3C[0x15];
-    u8 f51;
-};
 
 extern char D_00020A40[];
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o) {
     const float time = 200.0f;
     if (o == 0) {
         return 0;
     }
-    if (o->f51 != 0) {
+    if (o->unk51 != 0) {
         return 0;
     }
-    Sub58_4158 *s58 = o->f20->f58;
-    Sub2C_4158 *s2C = o->f2C;
+    SuStateObj *s58 = o->pageMgr->unk58;
+    SuAskDialog *s2C = o->unk2C;
     if (s58 == 0) {
         return 0;
     }
     if (func_0000CA3C((SuStateObj *)(s58)) == 0) {
         return 0;
     }
-    Class_000227B8Ex *tbl = (Class_000227B8Ex *)o->f20;
-    Item4158 *item = (Item4158 *)func_00012CB4(tbl, o->list38->GetFocus());
+    SuListPage *tbl = o->pageMgr;
+    SuListItem *item = (SuListItem *)func_00012CB4(tbl, o->list->GetFocus());
     if (item == 0) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Sub58_4158 *p58 = o->f20->f58;
+    SuStateObj *p58 = o->pageMgr->unk58;
     if (p58 == 0) {
         return 0;
     }
-    s32 f58_idx = p58->idx10;
-    if (f58_idx != o->list38->GetFocus()) {
-        s32 d1 = o->f20->f58->idx10;
-        s32 d2 = o->list38->GetFocus();
+    s32 f58_idx = p58->unk10;
+    if (f58_idx != o->list->GetFocus()) {
+        s32 d1 = o->pageMgr->unk58->unk10;
+        s32 d2 = o->list->GetFocus();
         sce_paf_private_printf("different focus item = %d, %d\n", d1, d2);
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Info4158 *info = item->f1C;
+    SdSaveEntry *info = item->entry;
     if (info == 0) {
         return 0;
     }
-    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
-        if (likely(o->f20->f58 != 0)) {
-            func_000040D0((SuStateObj *)o->f20->f58);
+    if (func_00010C74(o, info, item->id) != 0 || func_0000EDCC(o, info, item->id) != 0) {
+        if (likely(o->pageMgr->unk58 != 0)) {
+            func_000040D0((SuStateObj *)o->pageMgr->unk58);
         }
-        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
-        XmListVt4158 *lw = (XmListVt4158 *)o->list38;
-        lw->SetTexV(SurfRC4158(0), (item->idx10 << 16) | 0xA);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
+        XmListVt4158 *lw = (XmListVt4158 *)o->list;
+        lw->SetTexV(SurfRC4158(0), (item->id << 16) | 0xA);
         return 1;
     }
     {
-        void *gui = o->f20->f58->gui1C;
-        SurfRC4158 tmp(s58->surf20);
+        void *gui = o->pageMgr->unk58->unk1C;
+        SurfRC4158 tmp(*(SurfRC4158 *) &((Class_00021DA8 *) s58)->tex);
         sceVshCommonGui_566AA22F((s32)gui, (paf::SurfaceRCPtr<paf::Surface> *)&tmp, 0);
     }
-    XmListVt4158 *tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(s2C->f04->id30, 2), 0);
-    if (info->lenA1C > 0) {
-        tw->SetTextV(VWStr4158(info->str91C), 0);
+    XmListVt4158 *tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(s2C->owner->keyTable, 2), 0);
+    if (info->subTitleLen > 0) {
+        tw->SetTextV(VWStr4158(info->subTitle), 0);
     }
-    tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(o->id30, 3), 0);
-    if (tw != 0 && info->len918 > 0) {
-        tw->SetTextV(VWStr4158(info->str118), 0);
+    tw = (XmListVt4158 *)w->FindChild((const char *)func_0000FB1C(o->keyTable, 3), 0);
+    if (tw != 0 && info->detailLen > 0) {
+        tw->SetTextV(VWStr4158(info->detail), 0);
     }
     {
         SurfRC4158 tex;
-        new (&tex) paf::SurfaceRCPtr<paf::Surface>(o->host1C->GetView()->GetTexture(D_00020A40));
+        new (&tex) paf::SurfaceRCPtr<paf::Surface>(o->host->GetView24()->GetTexture(D_00020A40));
         if (tex.ok()) {
-            ((XmListVt4158 *)o->list38)->SetTexV(tex, (item->idx10 << 16) | 0xA);
+            ((XmListVt4158 *)o->list)->SetTexV(tex, (item->id << 16) | 0xA);
         }
     }
-    if (info->len114 > 0) {
-        XmListVt4158 *lw = (XmListVt4158 *)o->list38;
-        lw->SetTextV(VWStr4158(info->str14), (item->idx10 << 16) | 4);
+    if (info->titleLen > 0) {
+        XmListVt4158 *lw = (XmListVt4158 *)o->list;
+        lw->SetTextV(VWStr4158(info->title), (item->id << 16) | 4);
     }
-    s32 idx58 = s58->idx10;
-    if (idx58 == o->list38->GetFocus()) {
+    s32 idx58 = s58->unk10;
+    if (idx58 == o->list->GetFocus()) {
         w->SetInterval(0xC8, 16.0f, func_0000459C, o);
         return 1;
     }
@@ -490,95 +426,95 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" const char D_00022004[]; /* "tex_line_s" */
 /* put the picture and the texts of the entry under the focus on the page */
-extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o) {
     if (o == 0) {
         return 0;
     }
-    if (o->f51 != 0) {
+    if (o->unk51 != 0) {
         return 0;
     }
-    Sub58_4158 *panel = o->f20->f58;
-    Sub2C_4158 *s2C = o->f2C;
+    SuStateObj *panel = o->pageMgr->unk58;
+    SuAskDialog *s2C = o->unk2C;
     if (panel == 0) {
         return 0;
     }
     if (func_0000CA3C((SuStateObj *) panel) == 0) {
         return 0;
     }
-    Class_000227B8Ex *tbl = (Class_000227B8Ex *) o->f20;
-    Item4158 *item = (Item4158 *) func_00012CB4(tbl, o->list38->GetFocus());
+    SuListPage *tbl = o->pageMgr;
+    SuListItem *item = (SuListItem *) func_00012CB4(tbl, o->list->GetFocus());
     if (item == 0) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Sub58_4158 *p58 = o->f20->f58;
+    SuStateObj *p58 = o->pageMgr->unk58;
     if (p58 == 0) {
         return 0;
     }
-    s32 shown = p58->idx10;
-    if (shown != o->list38->GetFocus()) {
+    s32 shown = p58->unk10;
+    if (shown != o->list->GetFocus()) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    if (func_0000CA3C((SuStateObj *) o->f20->f58) == 0) {
+    if (func_0000CA3C((SuStateObj *) o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Info4158 *info = item->f1C;
+    SdSaveEntry *info = item->entry;
     if (info == 0) {
         return 0;
     }
-    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
-        if (likely(o->f20->f58 != 0)) {
-            func_000040D0((SuStateObj *) o->f20->f58);
+    if (func_00010C74(o, info, item->id) != 0 || func_0000EDCC(o, info, item->id) != 0) {
+        if (likely(o->pageMgr->unk58 != 0)) {
+            func_000040D0((SuStateObj *) o->pageMgr->unk58);
         }
         {
-            paf::PhXmList *list = o->list38;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xA);
+            paf::PhXmList *list = o->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
         {
-            paf::PhXmList *list = o->list38;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xB);
+            paf::PhXmList *list = o->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB);
         }
-        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host1C), D_00020A4C, 0xE) != 0) {
+        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host), D_00020A4C, 0xE) != 0) {
             return 1;
         }
         float time = 200.0f;
-        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
         return 1;
     }
     {
-        void *gui = o->f20->f58->gui1C;
-        paf::SurfaceRCPtr<paf::Surface> tmp(*(paf::SurfaceRCPtr<paf::Surface> *) &panel->surf20);
+        void *gui = o->pageMgr->unk58->unk1C;
+        paf::SurfaceRCPtr<paf::Surface> tmp(((Class_00021DA8 *) panel)->tex);
         sceVshCommonGui_566AA22F((s32) gui, &tmp, 0);
     }
-    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->f04->id30, 2), 0);
-    if (info->lenA1C > 0) {
-        VWStr4158 s(info->str91C);
+    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->owner->keyTable, 2), 0);
+    if (info->subTitleLen > 0) {
+        VWStr4158 s(info->subTitle);
         text->vfuncB0(&s, 0);
     }
-    text = w->FindChild((const char *) func_0000FB1C(o->id30, 3), 0);
-    if (text != 0 && info->len918 > 0) {
-        VWStr4158 s(info->str118);
+    text = w->FindChild((const char *) func_0000FB1C(o->keyTable, 3), 0);
+    if (text != 0 && info->detailLen > 0) {
+        VWStr4158 s(info->detail);
         text->vfuncB0(&s, 0);
     }
     {
-        paf::PhXmList *list = o->list38;
-        paf::View *v = o->host1C->GetView();
-        list->SetTexture(v->GetTexture(D_00020A40), (item->idx10 << 16) | 0xA);
+        paf::PhXmList *list = o->list;
+        paf::View *v = o->host->GetView24();
+        list->SetTexture(v->GetTexture(D_00020A40), (item->id << 16) | 0xA);
     }
     {
-        paf::PhXmList *list = o->list38;
-        paf::View *v = o->host1C->GetView();
-        list->SetTexture(v->GetTexture(D_00022004), (item->idx10 << 16) | 0xB);
+        paf::PhXmList *list = o->list;
+        paf::View *v = o->host->GetView24();
+        list->SetTexture(v->GetTexture(D_00022004), (item->id << 16) | 0xB);
     }
-    if (info->len114 > 0) {
-        paf::PhXmList *list = o->list38;
-        VWStr4158 s(info->str14);
-        list->vfuncB0(&s, (item->idx10 << 16) | 4);
+    if (info->titleLen > 0) {
+        paf::PhXmList *list = o->list;
+        VWStr4158 s(info->title);
+        list->vfuncB0(&s, (item->id << 16) | 4);
     }
-    s32 idx = panel->idx10;
-    if (idx == o->list38->GetFocus()) {
+    s32 idx = panel->unk10;
+    if (idx == o->list->GetFocus()) {
 #if FW_VERSION == 103
         w->SetInterval(0xC8, 16.0f, func_0000459C, o);
 #else
@@ -591,87 +527,87 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
 #else
 static inline bool rc_ok_4158(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o) {
     if (o == 0) {
         return 0;
     }
-    if (o->f51 != 0) {
+    if (o->unk51 != 0) {
         return 0;
     }
-    Sub58_4158 *panel = o->f20->f58;
-    Sub2C_4158 *s2C = o->f2C;
+    SuStateObj *panel = o->pageMgr->unk58;
+    SuAskDialog *s2C = o->unk2C;
     if (panel == 0) {
         return 0;
     }
     if (func_0000CA3C((SuStateObj *) panel) == 0) {
         return 0;
     }
-    Class_000227B8Ex *tbl = (Class_000227B8Ex *) o->f20;
-    Item4158 *item = (Item4158 *) func_00012CB4(tbl, o->list38->GetFocus());
+    SuListPage *tbl = o->pageMgr;
+    SuListItem *item = (SuListItem *) func_00012CB4(tbl, o->list->GetFocus());
     if (item == 0) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Sub58_4158 *p58 = o->f20->f58;
+    SuStateObj *p58 = o->pageMgr->unk58;
     if (p58 == 0) {
         return 0;
     }
-    s32 shown = p58->idx10;
-    if (shown != o->list38->GetFocus()) {
+    s32 shown = p58->unk10;
+    if (shown != o->list->GetFocus()) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    if (func_0000CA3C((SuStateObj *) o->f20->f58) == 0) {
+    if (func_0000CA3C((SuStateObj *) o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xC8);
         return 0;
     }
-    Info4158 *info = item->f1C;
+    SdSaveEntry *info = item->entry;
     if (info == 0) {
         return 0;
     }
-    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
-        if (likely(o->f20->f58 != 0)) {
-            func_000040D0((SuStateObj *) o->f20->f58);
+    if (func_00010C74(o, info, item->id) != 0 || func_0000EDCC(o, info, item->id) != 0) {
+        if (likely(o->pageMgr->unk58 != 0)) {
+            func_000040D0((SuStateObj *) o->pageMgr->unk58);
         }
         {
-            paf::PhXmList *list = o->list38;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xA);
+            paf::PhXmList *list = o->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
-        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host1C), D_00020A4C, 0xE) != 0) {
+        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host), D_00020A4C, 0xE) != 0) {
             return 1;
         }
         float time = 200.0f;
-        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
         return 1;
     }
     {
-        void *gui = o->f20->f58->gui1C;
-        paf::SurfaceRCPtr<paf::Surface> tmp(*(paf::SurfaceRCPtr<paf::Surface> *) &panel->surf20);
+        void *gui = o->pageMgr->unk58->unk1C;
+        paf::SurfaceRCPtr<paf::Surface> tmp(((Class_00021DA8 *) panel)->tex);
         sceVshCommonGui_566AA22F((s32) gui, &tmp, 0);
     }
-    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->f04->id30, 2), 0);
-    if (info->lenA1C > 0) {
-        VWStr4158 s(info->str91C);
+    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->owner->keyTable, 2), 0);
+    if (info->subTitleLen > 0) {
+        VWStr4158 s(info->subTitle);
         text->vfuncB0(&s, 0);
     }
-    text = w->FindChild((const char *) func_0000FB1C(o->id30, 3), 0);
-    if (text != 0 && info->len918 > 0) {
-        VWStr4158 s(info->str118);
+    text = w->FindChild((const char *) func_0000FB1C(o->keyTable, 3), 0);
+    if (text != 0 && info->detailLen > 0) {
+        VWStr4158 s(info->detail);
         text->vfuncB0(&s, 0);
     }
     {
-        paf::SurfaceRCPtr<paf::Surface> tex = o->host1C->GetView()->GetTexture(D_00020A40);
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView24()->GetTexture(D_00020A40);
         if (rc_ok_4158(tex)) {
-            o->list38->SetTexture(tex, (item->idx10 << 16) | 0xA);
+            o->list->SetTexture(tex, (item->id << 16) | 0xA);
         }
     }
-    if (info->len114 > 0) {
-        paf::PhXmList *list = o->list38;
-        VWStr4158 s(info->str14);
-        list->vfuncB0(&s, (item->idx10 << 16) | 4);
+    if (info->titleLen > 0) {
+        paf::PhXmList *list = o->list;
+        VWStr4158 s(info->title);
+        list->vfuncB0(&s, (item->id << 16) | 4);
     }
-    s32 idx = panel->idx10;
-    if (idx == o->list38->GetFocus()) {
+    s32 idx = panel->unk10;
+    if (idx == o->list->GetFocus()) {
 #if FW_VERSION == 103
         w->SetInterval(0xC8, 16.0f, func_0000459C, o);
 #else
@@ -686,7 +622,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
 
 #if FW_VERSION < 201
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
+extern "C" void func_00004670(paf::PhWidget *w, SuPageCtx *o, s32 x);
 
 extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj) {
     paf::PhWidget *c;
@@ -713,7 +649,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCt
         w->KillTimerCB(0xC8);
         return;
     }
-    func_00004670(w, (Obj4670 *)obj, 0);
+    func_00004670(w, obj, 0);
     w->KillTimerCB(0xC8);
 }
 #endif
@@ -746,46 +682,6 @@ extern "C" void sceVshCommonGui_9C50A821(void *, float, float);
 extern "C" void sceVshCommonGui_4016357A(void *, float, float);
 extern "C" void sceVshCommonGui_1BCCB74A(void *, float, float);
 
-struct Host4670 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
-struct Elem1C_4670 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[0xA30 - 0x14];
-#if FW_VERSION == 102
-    u8 pad102[0x10];            /* the directory's modification date */
-#endif
-    u8 bA30;
-};
-struct Elem4670 {
-    u8 pad0[0x1C];
-    Elem1C_4670 *p1C;
-};
-struct Sub58_4670 {
-    u8 pad0[8];
-    s32 f08;
-    u8 padC[4];
-    s32 f10;
-    u8 pad14[8];
-    void *p1C;
-};
-struct Sub20_4670 {
-    u8 pad0[0x58];
-    Sub58_4670 *p58;
-};
-struct Obj4670 {
-    u8 pad0[0x1C];
-    Host4670 *host;
-    Sub20_4670 *p20;
-    u8 pad24[0x14];
-    paf::PhXmList *xl;
-    u8 pad3C[0x14];
-    u8 b50;
-};
 /* inline (inferred): the list is read before the temporary is constructed */
 static inline void SetListIcon(paf::PhXmList *list, const paf::SurfaceRCPtr<paf::Surface> &tex) {
     list->SetTexture(tex, 10);
@@ -793,34 +689,34 @@ static inline void SetListIcon(paf::PhXmList *list, const paf::SurfaceRCPtr<paf:
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+extern "C" void func_00004670(paf::PhWidget *w, SuPageCtx *o, s32 mode) {
     const float time = 200.0f;
     if (o == NULL) {
         return;
     }
-    Class_000227B8Ex *p20 = (Class_000227B8Ex *) o->p20;
-    Elem4670 *e = (Elem4670 *) func_00012CB4(p20, o->xl->GetFocus());
+    SuListPage *p20 = o->pageMgr;
+    SuListItem *e = (SuListItem *) func_00012CB4(p20, o->list->GetFocus());
     if (e != NULL) {
-        Sub58_4670 *p58 = o->p20->p58;
+        SuStateObj *p58 = o->pageMgr->unk58;
         if (p58 == NULL) {
             return;
         }
-        paf::PhXmList *xl = o->xl;
-        s32 f10 = p58->f10;
+        paf::PhXmList *xl = o->list;
+        s32 f10 = p58->unk10;
         if (f10 != xl->GetFocus()) {
-            if (o->p20->p58->f08 != 8) {
+            if (o->pageMgr->unk58->unk08 != 8) {
                 if (mode == 0) {
                     return;
                 }
             }
         }
-        Elem1C_4670 *p1c = e->p1C;
+        SdSaveEntry *p1c = e->entry;
         if (p1c != NULL) {
-            if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
+            if (p1c->state != 1 || (o->unk50 != 0 && p1c->unkA30 != 0 && o->unk50 < p1c->unkA30)) {
                 if (mode == 0) {
                     xl->SetLabelAlpha(1.0f, time, 0.0f);
-                    SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
-                    void *c = o->p20->p58->p1C;
+                    SetListIcon(o->list, paf::SurfaceRCPtr<paf::Surface>(NULL));
+                    void *c = o->pageMgr->unk58->unk1C;
                     if (c != NULL) {
                         sceVshCommonGui_4016357A(c, time, 0.0f);
                     }
@@ -829,7 +725,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
             }
         }
     }
-    void *c = o->p20->p58->p1C;
+    void *c = o->pageMgr->unk58->unk1C;
     if (c != NULL) {
         if (mode == 0) {
             sceVshCommonGui_1BCCB74A(c, time, 0.0f);
@@ -840,16 +736,16 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         }
     }
     if (mode == 0) {
-        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
-        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView24()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
-            SetListIcon(o->xl, tex);
+            SetListIcon(o->list, tex);
         }
         return;
     } else {
-        func_000049E4(w, (Ctx49E4 *)o, 0);
-        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
-        SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
+        func_000049E4(w, o, 0);
+        o->list->SetLabelAlpha(0.0f, time, 0.0f);
+        SetListIcon(o->list, paf::SurfaceRCPtr<paf::Surface>(NULL));
     }
 }
 #endif
@@ -858,52 +754,52 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" const char D_00022004[]; /* "tex_line_s" */
 /* fade the panel and the line under the focused row in (0), out (1) or away (2) */
-extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+extern "C" void func_00004670(paf::PhWidget *w, SuPageCtx *o, s32 mode) {
     const float time = 200.0f;
     if (o == NULL) {
         return;
     }
-    s32 idx = o->xl->GetFocus();
-    Elem4670 *e = (Elem4670 *) func_00012CB4((Class_000227B8Ex *) o->p20, idx);
+    s32 idx = o->list->GetFocus();
+    SuListItem *e = (SuListItem *) func_00012CB4(o->pageMgr, idx);
     if (e == NULL) {
         return;
     }
-    Sub58_4670 *panel = o->p20->p58;
+    SuStateObj *panel = o->pageMgr->unk58;
     if (panel == NULL) {
         return;
     }
-    paf::PhXmList *xl = o->xl;
-    s32 shown = panel->f10;
+    paf::PhXmList *xl = o->list;
+    s32 shown = panel->unk10;
     if (shown != xl->GetFocus()) {
-        if (o->p20->p58->f08 != 8) {
+        if (o->pageMgr->unk58->unk08 != 8) {
             if (mode == 0) {
                 return;
             }
         }
     }
-    Elem1C_4670 *entry = e->p1C;
+    SdSaveEntry *entry = e->entry;
     if (entry == NULL) {
         return;
     }
-    if (entry->f10 != 1 || (o->b50 != 0 && entry->bA30 != 0 && o->b50 < entry->bA30)) {
+    if (entry->state != 1 || (o->unk50 != 0 && entry->unkA30 != 0 && o->unk50 < entry->unkA30)) {
         if (mode == 0) {
             xl->SetLabelAlpha(1.0f, time, 0.0f);
             {
-                paf::PhXmList *list = o->xl;
+                paf::PhXmList *list = o->list;
                 list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xA);
             }
             {
-                paf::PhXmList *list = o->xl;
+                paf::PhXmList *list = o->list;
                 list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xB);
             }
-            void *gui = o->p20->p58->p1C;
+            void *gui = o->pageMgr->unk58->unk1C;
             if (gui != NULL) {
                 sceVshCommonGui_4016357A(gui, time, 0.0f);
             }
             return;
         }
     }
-    void *gui = o->p20->p58->p1C;
+    void *gui = o->pageMgr->unk58->unk1C;
     if (gui != NULL) {
         if (mode == 0) {
             sceVshCommonGui_1BCCB74A(gui, time, 0.0f);
@@ -914,64 +810,64 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         }
     }
     if (mode == 0) {
-        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
         {
-            paf::PhXmList *list = o->xl;
-            paf::View *v = o->host->GetView();
+            paf::PhXmList *list = o->list;
+            paf::View *v = o->host->GetView24();
             list->SetTexture(v->GetTexture(D_00020A40), (idx << 16) | 0xA);
         }
         {
-            paf::PhXmList *list = o->xl;
-            paf::View *v = o->host->GetView();
+            paf::PhXmList *list = o->list;
+            paf::View *v = o->host->GetView24();
             list->SetTexture(v->GetTexture(D_00022004), (idx << 16) | 0xB);
         }
     } else {
-        func_000049E4(w, (Ctx49E4 *) o, 0);
-        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
+        func_000049E4(w, o, 0);
+        o->list->SetLabelAlpha(0.0f, time, 0.0f);
         {
-            paf::PhXmList *list = o->xl;
+            paf::PhXmList *list = o->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xA);
         }
         {
-            paf::PhXmList *list = o->xl;
+            paf::PhXmList *list = o->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xB);
         }
     }
 }
 #else
-extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+extern "C" void func_00004670(paf::PhWidget *w, SuPageCtx *o, s32 mode) {
     const float time = 200.0f;
     if (o == NULL) {
         return;
     }
-    Class_000227B8Ex *p20 = (Class_000227B8Ex *) o->p20;
-    Elem4670 *e = (Elem4670 *) func_00012CB4(p20, o->xl->GetFocus());
+    SuListPage *p20 = o->pageMgr;
+    SuListItem *e = (SuListItem *) func_00012CB4(p20, o->list->GetFocus());
     if (e == NULL) {
         return;
     }
-    Sub58_4670 *p58 = o->p20->p58;
+    SuStateObj *p58 = o->pageMgr->unk58;
     if (p58 == NULL) {
         return;
     }
-    paf::PhXmList *xl = o->xl;
-    s32 f10 = p58->f10;
+    paf::PhXmList *xl = o->list;
+    s32 f10 = p58->unk10;
     if (f10 != xl->GetFocus()) {
-        if (o->p20->p58->f08 != 8) {
+        if (o->pageMgr->unk58->unk08 != 8) {
             if (mode == 0) {
                 return;
             }
         }
     }
-    Elem1C_4670 *p1c = e->p1C;
+    SdSaveEntry *p1c = e->entry;
     if (p1c == NULL) {
         return;
     }
     {
-        if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
+        if (p1c->state != 1 || (o->unk50 != 0 && p1c->unkA30 != 0 && o->unk50 < p1c->unkA30)) {
             if (mode == 0) {
                 xl->SetLabelAlpha(1.0f, time, 0.0f);
-                SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
-                void *c = o->p20->p58->p1C;
+                SetListIcon(o->list, paf::SurfaceRCPtr<paf::Surface>(NULL));
+                void *c = o->pageMgr->unk58->unk1C;
                 if (c != NULL) {
                     sceVshCommonGui_4016357A(c, time, 0.0f);
                 }
@@ -979,7 +875,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
             }
         }
     }
-    void *c = o->p20->p58->p1C;
+    void *c = o->pageMgr->unk58->unk1C;
     if (c != NULL) {
         if (mode == 0) {
             sceVshCommonGui_1BCCB74A(c, time, 0.0f);
@@ -990,16 +886,16 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         }
     }
     if (mode == 0) {
-        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
-        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView24()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
-            SetListIcon(o->xl, tex);
+            SetListIcon(o->list, tex);
         }
         return;
     } else {
-        func_000049E4(w, (Ctx49E4 *)o, 0);
-        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
-        SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
+        func_000049E4(w, o, 0);
+        o->list->SetLabelAlpha(0.0f, time, 0.0f);
+        SetListIcon(o->list, paf::SurfaceRCPtr<paf::Surface>(NULL));
     }
 }
 #endif
@@ -1023,7 +919,7 @@ void func_00004980(SuPageCtx *arg0) {
     s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
 
     if (page != 0) {
-        func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
+        func_000049E4((paf::PhWidget *) page, (SuPageCtx *)arg0, 1);
     }
 }
 
@@ -1048,27 +944,12 @@ struct Ctx49E4_1C {
 #endif
     s32 state28;
 };
-struct Ctx49E4_58 {
-    u8 pad0[0x1C];
-    Ctx49E4_1C *p1C;
-};
-struct Ctx49E4_20 {
-    u8 pad0[0x58];
-    Ctx49E4_58 *p58;
-};
-struct Ctx49E4 {
-    u8 pad0[0x20];
-    Ctx49E4_20 *p20;
-    u8 pad24[0xC];
-    SuKeyTable *id30;
-};
-
-void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
+void func_000049E4(paf::PhWidget *page, SuPageCtx *ctx, s32 show_) {
     u8 show = (u8) show_;
     if (ctx == NULL) {
         return;
     }
-    Ctx49E4_1C *p1c = ctx->p20->p58->p1C;
+    Ctx49E4_1C *p1c = ctx->pageMgr->unk58->unk1C;
     if (p1c == NULL) {
         return;
     }
@@ -1087,12 +968,12 @@ void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
     }
     float delay = (show != 0) ? 300.0f : 0.0f;
 
-    paf::PhWidget *w = (paf::PhWidget *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 2), 0);
+    paf::PhWidget *w = (paf::PhWidget *) page->FindChild((const char *) func_0000FB1C(ctx->keyTable, 2), 0);
     if (w != NULL) {
         w->SetAnim(0x1000003, 200.0f, delay, 0, color);
     }
 
-    const char *name3 = (const char *) func_0000FB1C(ctx->id30, 3);
+    const char *name3 = (const char *) func_0000FB1C(ctx->keyTable, 3);
     if (name3 != NULL) {
         w = (paf::PhWidget *) page->FindChild(name3, 0);
         if (w != NULL) {
@@ -1100,13 +981,13 @@ void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
                 float vis = ((paf::PhText *) w)->GetVisibleLines();
                 float cnt = (float) (u32) ((paf::PhText *) w)->GetLineCount();
                 if (vis < cnt) {
-                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->keyTable, 4), 0);
                     if (w4 != NULL) {
                         VWStr49E4 s(D_00020A5C);
                         w4->vfuncB0(&s, 0);
                     }
                 } else {
-                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->keyTable, 4), 0);
                     if (w4 != NULL) {
                         VWStr49E4 s((const u16 *) 0);
                         w4->vfuncB0(&s, 0);
@@ -1117,7 +998,7 @@ void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
         }
     }
 
-    const char *name4 = (const char *) func_0000FB1C(ctx->id30, 4);
+    const char *name4 = (const char *) func_0000FB1C(ctx->keyTable, 4);
     if (name4 != NULL) {
         w = (paf::PhWidget *) page->FindChild(name4, 0);
         if (w != NULL) {
@@ -1223,17 +1104,17 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_00004E58(paf::PhWidget *w, struct Obj4E58 *o);
+extern "C" void func_00004E58(paf::PhWidget *w, SuPageCtx *o);
 
 extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPageCtx *o) {
     void *p;
-    Class_000227B8Ex *l;
+    SuListPage *l;
     s32 idx;
     if (o == 0) {
         w->KillTimerCB(0xD2);
         return;
     }
-    l = (Class_000227B8Ex *) o->pageMgr;
+    l = o->pageMgr;
     idx = -1;
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
@@ -1245,7 +1126,7 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
     }
     if (func_0000CA3C((SuStateObj *)(p)) == 0) return;
     w->KillTimerCB(0xD2);
-    func_00004E58(w, (Obj4E58 *)o);
+    func_00004E58(w, o);
 }
 #endif
 
@@ -1287,13 +1168,6 @@ struct VWStr4E58 {
     operator const VWStr &() const { return s; }
 };
 
-struct Host4E58 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual s32 GetResource();
-};
-
 struct List4E58 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -1309,73 +1183,37 @@ struct List4E58 {
     virtual s32 SetTextV(const VWStr &, s32);
 };
 
-struct Info4E58 {
-    u8 pad0[0x10];
-    s32 type10;
-#if FW_VERSION == 102
-    u8 date14[0x10];            /* the directory's modification date */
-#endif
-    u16 str14[0x80];
-    s32 len114;
-    u16 str118[0x400];
-    s32 len918;
-    u16 str91C[0x80];
-    s32 lenA1C;
-    u8 padA20[0x10];
-    u8 fA30;
-};
-
-struct Item4E58 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[8];
-    Info4E58 *f1C;
-};
-
-struct Obj4E58 {
-    u8 pad0[0x1C];
-    Host4E58 *host1C;
-    Class_000227B8Ex *f20;
-    u8 pad24[4];
-    void *f28;
-    u8 pad2C[0xC];
-    paf::PhXmList *list38;
-    u8 pad3C[0x14];
-    u8 f50;
-    u8 f51;
-};
-
 extern char D_00020A64[];
 extern char D_00020A70[];
 extern char D_00020A84[];
 extern char D_00020A98[];
-extern "C" Item4E58 *func_00012D18(void *);
+extern "C" SuListItem *func_00012D18(void *);
 extern "C" void func_00006080(const u16 *fmt, VWStr *out, s32 n);
 extern "C" void func_000052DC(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *obj);
 extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *o);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
-    if (o == 0 || o->f51 != 0) {
+extern "C" void func_00004E58(paf::PhWidget *w, SuPageCtx *o) {
+    if (o == 0 || o->unk51 != 0) {
         return;
     }
-    Info4E58 *info = func_00012D18(o->f20)->f1C;
-    s32 res = o->host1C->GetResource();
+    SdSaveEntry *info = func_00012D18(o->pageMgr)->entry;
+    s32 res = o->host->GetView24();
     VWStr4E58_Big str;
     List4E58 *list = (List4E58 *)w->FindChild(D_00020A64, 0);
     if (list == 0) {
         w->KillTimerCB(0xD2);
         return;
     }
-    if (info->type10 == 2) {
+    if (info->state == 2) {
         list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0xC9);
     } else {
-        u8 lvl = info->fA30;
-        if (o->f50 != 0 && o->f50 < lvl) {
-            if (info->fA30 != 0) {
+        u8 lvl = info->unkA30;
+        if (o->unk50 != 0 && o->unk50 < lvl) {
+            if (info->unkA30 != 0) {
                 list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0xC9);
-                func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->fA30);
+                func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->unkA30);
                 if (str.s.len != 0) {
                     list->SetTextV(str, 0x100C9);
                 }
@@ -1383,30 +1221,30 @@ extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
             }
             list->SetTextV(VWStr4E58((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A70, -1)), 0x100C9);
         }
-        if (info->len114 > 0) {
-            list->SetTextV(VWStr4E58(info->str14), 0xC9);
+        if (info->titleLen > 0) {
+            list->SetTextV(VWStr4E58(info->title), 0xC9);
         }
-        func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->fA30);
+        func_00006080((const u16 *)scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A84, -1), &str.s, info->unkA30);
         if (str.s.len != 0) {
             list->SetTextV(str, 0x100C9);
         }
-        if (info->lenA1C > 0) {
-            list->SetTextV(VWStr4E58(info->str91C), 0x200C9);
+        if (info->subTitleLen > 0) {
+            list->SetTextV(VWStr4E58(info->subTitle), 0x200C9);
         }
-        if (info->len918 > 0) {
-            list->SetTextV(VWStr4E58(info->str118), 0x300C9);
+        if (info->detailLen > 0) {
+            list->SetTextV(VWStr4E58(info->detail), 0x300C9);
         }
     }
 after_text:
-    if (info->type10 != 2) {
-        Class_000227B8Ex *tbl = o->f20;
-        Item4E58 *e = (Item4E58 *)func_00012CB4(tbl, o->list38->GetFocus());
+    if (info->state != 2) {
+        SuListPage *tbl = o->pageMgr;
+        SuListItem *e = (SuListItem *)func_00012CB4(tbl, o->list->GetFocus());
         const paf::DateTime *entry = 0;
         if (e != 0) {
 #if FW_VERSION == 102
             entry = (const paf::DateTime *)info->date14;
 #else
-            entry = (const paf::DateTime *)func_00009FB4(o->f28, e->f10);
+            entry = (const paf::DateTime *)func_00009FB4((SuEntryTable *)o->table, e->id);
 #endif
         }
         if (entry != 0) {
@@ -1636,10 +1474,10 @@ extern "C" void func_00006080(const u16 *fmt, VWStr *out, s32 n) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SpPageFlags *)arg0)->unk1C = 0;
-    func_0000E840((SuStateObj *)arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+void func_0000D7B0(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    dlg->unk150_18 = (void (*)(s32, SuPageCtx *)) arg4;
+    dlg->unk150_1C = false;
+    func_0000E840(dlg, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
 }
 #endif
 

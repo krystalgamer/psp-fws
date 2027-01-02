@@ -142,7 +142,7 @@ void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, Obj7C6C *obj) {
     if (root == NULL) {
         return;
     }
-    func_0000CB64((SuStateObj *) obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
+    func_0000CB64(obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
     InputDevice_PspPad_Lock();
     vsh::BusyIcon_Inc();
     void *jobMgr = obj->unk18;
@@ -376,7 +376,7 @@ extern "C" void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, Obj7C6C 
     if (root == NULL) {
         return;
     }
-    func_0000CB64((SuStateObj *) obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
+    func_0000CB64(obj->unk2C, (s32) root->unk1D0, (s32) &msg, 3, 0, 2, 0, (s32) obj);
 #if FW_VERSION == 102
     vsh::BusyIcon_Inc();
 #else
@@ -542,7 +542,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
 
     InputDevice_PspPad_Unlock();
     vsh::BusyIcon_Dec();
-    func_0000CC04((SuStateObj *)((s32) obj->unk2C));
+    func_0000CC04(obj->unk2C);
 
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (root == 0) return;
@@ -631,7 +631,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
         paf::PhWidget *w = root->unk1D0;
         s32 d2c = obj->unk2C;
         obj->state58 = 6;
-        func_0000CB64((SuStateObj *)d2c, (s32) w, (s32) &msg, 2, (s32) func_0000809C, 2, 0, (s32) obj);
+        func_0000CB64(d2c, (s32) w, (s32) &msg, 2, (s32) func_0000809C, 2, 0, (s32) obj);
     }
 }
 #endif
@@ -650,7 +650,7 @@ extern "C" void func_00008664(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
 #if FW_VERSION >= 103
     func_0000EDAC((SuStateObj *) obj->unk2C, 0);
 #endif
-    func_0000CC04((SuStateObj *) obj->unk2C);
+    func_0000CC04(obj->unk2C);
     func_0000B084((struct SuJobMgr *) obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
@@ -741,6 +741,6 @@ extern "C" void func_00008664(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
     paf::PhWidget *w = root->unk1D0;
     s32 d2c = obj->unk2C;
     obj->state58 = 6;
-    func_0000CB64((SuStateObj *) d2c, (s32) w, (s32) &msg, 2, (s32) func_0000809C, 5, 0, (s32) obj);
+    func_0000CB64(d2c, (s32) w, (s32) &msg, 2, (s32) func_0000809C, 5, 0, (s32) obj);
 }
 #endif

@@ -21,12 +21,6 @@ struct Sd4D74Item {
     virtual void v8();
     virtual s32 vC();
 };
-struct Sd4D74Obj {
-    u8 pad0[0x0C];
-    VList list;
-    u8 pad14[0x24];
-    void *unk38;
-};
 #endif
 
 #if FW_VERSION == 100
@@ -132,12 +126,6 @@ struct Sd4EB0Vtable {
     virtual void v4();
     virtual void v8();
     virtual s32 vC();
-};
-struct Sd4EB0Item {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[8];
-    void *unk1C;
 };
 struct Sd4EB0Obj {
     virtual void v0();

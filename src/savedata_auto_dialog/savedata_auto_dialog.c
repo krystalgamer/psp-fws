@@ -2919,7 +2919,7 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
                 case 4:
                 case 5: {
                     func_0000CAE4(3, false);
-                    func_0000CC04((SuStateObj *)(obj->m2C));
+                    func_0000CC04(obj->m2C);
                     paf::PhXmList *list = obj->list38;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
@@ -2951,7 +2951,7 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
                             obj->m54->err1C = err;
                             ((void (*)(void *, s32))func_00001EA4)(obj, 0);
                         } else if (m < 8) {
-                            func_0000CC04((SuStateObj *)(obj->m2C));
+                            func_0000CC04(obj->m2C);
                             func_0000A570(obj->m14, 0x80101003, (s32)func_00001EC8);
                             obj->state58 = 1;
                         }
@@ -2959,7 +2959,7 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
                     break;
                 }
                 case 7: {
-                    func_0000CC04((SuStateObj *)(obj->m2C));
+                    func_0000CC04(obj->m2C);
                     obj->list38->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot("page_listdata");
                     if (root != 0) {
@@ -2975,12 +2975,12 @@ extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
             break;
         case (s32)0x80101004:
             if (obj->state58 == 0) {
-                func_0000CC04((SuStateObj *)(obj->m2C));
+                func_0000CC04(obj->m2C);
                 obj->state58 = 0;
                 obj->v0C();
                 func_00005F78();
             } else if (obj->state58 == 1) {
-                func_0000CC04((SuStateObj *)(obj->m2C));
+                func_0000CC04(obj->m2C);
                 obj->state58 = 0;
                 obj->v0C();
                 func_00005F78();
@@ -3423,35 +3423,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001AC00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct ViewHost2A98 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
 
-struct SdItem2A98 {
-    u8 pad0[0x10];
-    s32 id;
-    s32 unk14;
-    u8 pad18[4];
-    void *info;
-};
 
-struct SdInfo2A98 {
-    u8 pad0[0x10];
-    s32 type;
-    u16 title[0x80];
-    s32 titleLen;
-    u16 detail[0x400];
-    s32 detailLen;
-    u16 subTitle[0x80];
-    s32 subTitleLen;
-};
 
-struct SdMgr2A98 {
-    u8 pad0[0x58];
-    SdItem2A98 *defItem;
-};
 
 struct SdList2A98 : public paf::PhXmList {
     inline s32 GetFocus() const {
@@ -3459,31 +3433,8 @@ struct SdList2A98 : public paf::PhXmList {
     }
 };
 
-struct SdCtx2A98 {
-    u8 pad0[0x1C];
-    ViewHost2A98 *host;
-    SdMgr2A98 *mgr;
-    u8 pad24[0x0C];
-    SuKeyTable *keys;
-    u8 pad34[4];
-    SdList2A98 *list;
-    u8 pad3C[0x15];
-    u8 unk51;
-};
 
-struct VAlloc2A98 {
-    inline ~VAlloc2A98() {}
-};
 
-struct WStr2A98 {
-    Str_00003AAC s;
-    s32 unk8;
-    inline WStr2A98(const u16 *src, const VAlloc2A98 &a = VAlloc2A98()) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        s.Assign(src);
-    }
-};
 
 extern "C" {
 extern const char D_0001F71C[];
@@ -3493,11 +3444,6 @@ s32 func_0000E180(void *, void *, s32);
 }
 
 /* the page's view owner (o->0x1C): slot 0x24 returns its paf::View */
-struct ViewHost2EE4 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
 extern const char D_0001F71C[];
 extern const u16 D_0001F73C[];
 /* the page's item list (o->0x38) */
@@ -3573,16 +3519,6 @@ struct Obj3390 {
     u8 b51;
 };
 
-struct WStr3390 {
-    Str_00003AAC s;
-    s32 pad[4];
-    WStr3390() { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
-    WStr3390(const u16 *src) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        s.Assign(src);
-    }
-};
 
 extern "C" void func_00003390(paf::PhWidget *, struct Obj3390 *);
 
@@ -3592,31 +3528,9 @@ struct WStr3DE0 {
     Str_00003AAC s;
 };
 
-struct Sub24_3DE0 {
-    u8 pad0[0xC];
-    u32 secSizeC;
-    u8 pad10[8];
-    u32 secPerClust18;
-};
 
-struct Sub20_3DE0 {
-    u8 pad0[0x68];
-    u32 needClust68;
-};
 
-struct Obj3DE0 {
-    u8 pad0[0x1C];
-    Sub1C_1B9C *m1C;
-    Sub20_3DE0 *m20;
-    Sub24_3DE0 *m24;
-    u8 pad28[0x30];
-    s32 state58;
-};
 
-struct Wrap3DE0 {
-    u8 pad0[0x38];
-    Obj3DE0 *o38;
-};
 
 namespace paf {
 WStr3DE0 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);

@@ -300,32 +300,22 @@ void func_000142C4(u8 mask, bool on) {
     }
 }
 
-void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824((SuStateObj *)obj);
-    obj->unk08 = arg3;
-    obj->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824(dlg);
+    dlg->kind = arg3;
+    dlg->dialog = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-void func_0000C824(SuStateObj *arg0) {
-    s32 var_v0;
-
-#if FW_VERSION >= 103
-    var_v0 = ((SuUtilDlg103 *)arg0)->unk0C;
-    if (var_v0 != 0) {
-        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
-        ((SuUtilDlg103 *)arg0)->unk0C = 0;
+void func_0000C824(SuAskDialog *dlg) {
+    vsh::MessageDialog *dialog = dlg->dialog;
+    if (unlikely(dialog != NULL)) {
+        dialog->HideDelete();
+        dlg->dialog = NULL;
     }
-#else
-    var_v0 = arg0->unk0C;
-    if (var_v0 != 0) {
-        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
-        arg0->unk0C = 0;
-    }
-#endif
 }
 
-void func_0000C860(void *arg0) {
-    ((SuUtilDlg103 *)arg0)->unk0C = 0;
+void func_0000C860(SuAskDialog *dlg) {
+    dlg->dialog = NULL;
 }
 #endif
 
@@ -348,10 +338,10 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BA8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SuUtilFlags *)arg0)->unk1C = 1;
-    func_0000C784((SuUtilDlg103 *) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
+void func_0000E42C(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    dlg->unk150_18 = (void (*)(s32, SuPageCtx *)) arg4;
+    dlg->unk150_1C = true;
+    func_0000C784(dlg, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);

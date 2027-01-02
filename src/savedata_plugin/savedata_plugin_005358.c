@@ -376,9 +376,9 @@ extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
         new (o) Class_00022488();
         if (o != 0) {
 #if FW_VERSION == 103
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00004140);
 #else
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00003F78);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00003F78);
 #endif
         }
         return 0;
@@ -504,7 +504,7 @@ extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
         void *o = operator new(0xA54);
         new (o) Class_00022488();
         if (o != 0) {
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00004140);
         }
         return 0;
     }

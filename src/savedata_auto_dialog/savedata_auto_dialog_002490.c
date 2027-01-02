@@ -109,11 +109,6 @@ struct WStr3390 {
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
-struct ViewHost2A98 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
 
 struct SdItem2A98 {
     u8 pad0[0x10];
@@ -148,17 +143,6 @@ struct SdList2A98 : public paf::PhXmList {
     }
 };
 
-struct SdCtx2A98 {
-    u8 pad0[0x1C];
-    ViewHost2A98 *host;
-    SdMgr2A98 *mgr;
-    u8 pad24[0x0C];
-    SuKeyTable *keys;
-    u8 pad34[4];
-    SdList2A98 *list;
-    u8 pad3C[0x15];
-    u8 unk51;
-};
 
 struct VAlloc2A98 {
     inline ~VAlloc2A98() {}

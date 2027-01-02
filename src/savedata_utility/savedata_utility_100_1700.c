@@ -79,7 +79,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                 case 4:
                 case 5: {
                     func_000142C4(3, false);
-                    func_0000C824((SuStateObj *) obj->unk2C);
+                    func_0000C824(obj->unk2C);
                     paf::PhXmList *list = obj->list;
                     list->unk1FE = 0;
                     list->unk1FF = 0;
@@ -110,7 +110,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                             func_000009A8(obj, func_00009C04(0, func_000008C0(obj)));
                             func_00001BD8(obj, 0);
                         } else if (m < 8) {
-                            func_0000C824((SuStateObj *) obj->unk2C);
+                            func_0000C824(obj->unk2C);
                             func_0000BE0C(obj->unk14, 0x80101003, (s32) func_00001D20);
                             obj->unk58 = 1;
                         }
@@ -118,7 +118,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                     break;
                 }
                 case 7: {
-                    func_0000C824((SuStateObj *) obj->unk2C);
+                    func_0000C824(obj->unk2C);
                     obj->list->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
                     if (root != 0) {
@@ -142,7 +142,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                         func_00005F30(root, obj, 1);
                     }
                 }
-                func_0000C824((SuStateObj *) obj->unk2C);
+                func_0000C824(obj->unk2C);
                 ((Obj1700 *) obj)->v0C();
                 func_00000D40();
             } else if (obj->unk58 == 1) {
@@ -153,7 +153,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                         func_00005F30(root, obj, 1);
                     }
                 }
-                func_0000C824((SuStateObj *) obj->unk2C);
+                func_0000C824(obj->unk2C);
                 ((Obj1700 *) obj)->v0C();
                 func_00000D40();
             }
@@ -293,7 +293,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                 case 4:
                 case 5: {
                     func_000142C4(3, false);
-                    func_0000C824((SuStateObj *)(obj->m2C));
+                    func_0000C824(obj->m2C);
                     paf::PhXmList *list = obj->list38;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
@@ -325,7 +325,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                             obj->m54->err1C = err;
                             ((void (*)(void *, s32))func_000015C0)(obj, 0);
                         } else if (m < 8) {
-                            func_0000C824((SuStateObj *)(obj->m2C));
+                            func_0000C824(obj->m2C);
                             func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
                             obj->state58 = 1;
                         }
@@ -333,7 +333,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                     break;
                 }
                 case 7: {
-                    func_0000C824((SuStateObj *)(obj->m2C));
+                    func_0000C824(obj->m2C);
                     obj->list38->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
                     if (root != 0) {
@@ -349,12 +349,12 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
             break;
         case (s32)0x80101004:
             if (obj->state58 == 0) {
-                func_0000C824((SuStateObj *)(obj->m2C));
+                func_0000C824(obj->m2C);
                 obj->state58 = 0;
                 obj->v0C();
                 func_00000D7C();
             } else if (obj->state58 == 1) {
-                func_0000C824((SuStateObj *)(obj->m2C));
+                func_0000C824(obj->m2C);
                 obj->state58 = 0;
                 obj->v0C();
                 func_00000D7C();
@@ -400,7 +400,7 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
                 case 4:
                 case 5: {
                     func_000142C4(3, false);
-                    func_0000C824((SuStateObj *) obj->unk2C);
+                    func_0000C824(obj->unk2C);
                     paf::PhXmList *list = obj->list;
                     list->unk1FE = 0;
                     list->unk1FF = 0;
@@ -432,7 +432,7 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
                             obj->unk54->result = err;
                             func_00001AA0(obj, 0);
                         } else if (m < 8) {
-                            func_0000C824((SuStateObj *) obj->unk2C);
+                            func_0000C824(obj->unk2C);
                             func_0000A190(obj->unk14, 0x80101003, (s32) func_00001438);
                             obj->unk58 = 1;
                         }
@@ -440,7 +440,7 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
                     break;
                 }
                 case 7: {
-                    func_0000C824((SuStateObj *) obj->unk2C);
+                    func_0000C824(obj->unk2C);
                     obj->list->HideItems(0.0f, 0.0f);
                     paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
                     if (root != 0) {
@@ -457,12 +457,12 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
         case (s32) 0x80101004:
             /* identical arms, as in 1.00 */
             if (obj->unk58 == 0) {
-                func_0000C824((SuStateObj *) obj->unk2C);
+                func_0000C824(obj->unk2C);
                 obj->unk58 = 0;
                 ((Obj1700 *) obj)->v0C();
                 func_00000DC4();
             } else if (obj->unk58 == 1) {
-                func_0000C824((SuStateObj *) obj->unk2C);
+                func_0000C824(obj->unk2C);
                 obj->unk58 = 0;
                 ((Obj1700 *) obj)->v0C();
                 func_00000DC4();
