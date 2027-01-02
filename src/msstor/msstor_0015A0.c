@@ -1109,7 +1109,7 @@ s32 func_000032A4(SceMSstorDev *dev) {
     seg = 0;
     while (seg < nSegs) {
         u16 *freeBlk = dev->freeBlk[seg];
-        u16 *freePtr = (u16 *)(*(u8 **)((u8 *)dev + 0x4E78) + (seg << 10));
+        u16 *freePtr = (u16 *)((u8 *)dev->workArea + (seg << 10));
         s32 freeCnt = dev->freeCount[seg];
 
         while (logBlk < segEnd) {
@@ -1661,7 +1661,7 @@ s32 func_00003EC8(SceMSstorDev *dev, u16 logBlock, s32 startPage, s32 endPage, u
             }
         }
         if (buf == NULL) {
-            writeBuf = *(u8 **)((u8 *)dev + 0x4E78);
+            writeBuf = dev->workArea;
             func_00004300(writeBuf, 0xFF, ((endPage - startPage) << 9) + 0x200);
         } else {
             writeBuf = buf;
@@ -3204,8 +3204,8 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
         if (ret == 0) {
             sceLedSetMode(0, 2, &D_00008954);
-            *(u32 *)((u8 *)dev + 0x4E74) = 1;
-            *(u32 *)((u8 *)dev + 0x4E70) = 0;
+            dev->unk4E74 = 1;
+            dev->unk4E70 = 0;
             if (*(s32 *)in != 0) {
                 ret = func_00000000(1);
             } else {
@@ -3218,7 +3218,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     case 0x0212D819:
         ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
         if (ret == 0) {
-            *(unsigned long *)out = *(unsigned long *)((u8 *)dev + 0x4E64);
+            *(unsigned long *)out = dev->unk4E64;
             sceKernelSignalSema(ctx->sema, 1);
         }
         break;
@@ -3226,8 +3226,8 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         if (outlen != 8 || out == NULL) {
             ret = 0x80220183;
         }
-        ((u32 *)out)[0] = *(u32 *)((u8 *)dev + 0x4E74);
-        ((u32 *)out)[1] = *(u32 *)((u8 *)dev + 0x4E70);
+        ((u32 *)out)[0] = dev->unk4E74;
+        ((u32 *)out)[1] = dev->unk4E70;
         break;
     case 0x0210D816:
         ret = func_0000009C();
@@ -3290,8 +3290,8 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
         if (ret == 0) {
             sceLedSetMode(0, 2, &D_00008954);
-            *(u32 *)((u8 *)dev + 0x4E74) = 1;
-            *(u32 *)((u8 *)dev + 0x4E70) = 0;
+            dev->unk4E74 = 1;
+            dev->unk4E70 = 0;
             if (*(s32 *)in != 0) {
                 ret = func_00000000(1);
             } else {
@@ -3312,8 +3312,8 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         if (outlen != 8 || out == NULL) {
             ret = 0x80220183;
         }
-        ((u32 *)out)[0] = *(u32 *)((u8 *)dev + 0x4E74);
-        ((u32 *)out)[1] = *(u32 *)((u8 *)dev + 0x4E70);
+        ((u32 *)out)[0] = dev->unk4E74;
+        ((u32 *)out)[1] = dev->unk4E70;
         break;
     case 0x0210D816:
         ret = sceKernelWaitSema(ctx->sema, 1, timeoutPtr);
