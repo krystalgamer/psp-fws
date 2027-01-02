@@ -40,7 +40,7 @@ void SuJobCtx::Reset(s32 arg1, s32 arg2) {
     unk38 = arg1;
     unk3C = arg2;
     unk08 = 0;
-    ((VList *) ((u8 *) this + 0xC))->Clear();
+    ((VList *) &list)->Clear();
     unk54 = -1;
     unk44 = 0;
     unk4C = 0;

@@ -148,7 +148,8 @@ typedef struct SuStateObj {
 } SuStateObj;
 
 typedef struct SuListItem {
-    u8 pad0[0x10];
+    u8 pad0[0xC];
+    s32 jobId;
     s32 id;
     s32 unk14;
     s32 unk18;
@@ -257,6 +258,32 @@ typedef struct SuIconSlot {
     u8 pad7;
 } SuIconSlot;
 
+#ifdef __cplusplus
+struct SuPageListNode {
+    struct SuPageListNode *prev;
+    struct SuPageListNode *next;
+    void *value;
+};
+
+struct SuPageList {
+    struct SuPageListNode *head;
+    s32 count;
+    struct iterator {
+        struct SuPageListNode *node;
+        iterator(struct SuPageListNode *n) : node(n) {}
+        iterator(const iterator &o) : node(o.node) {}
+        bool operator!=(const iterator &o) const { return node != o.node; }
+        iterator operator++(int) {
+            iterator t = *this;
+            node = node->next;
+            return t;
+        }
+    };
+    iterator begin() { return iterator(head->next); }
+    iterator end() { return iterator(head); }
+};
+
+#endif
 typedef struct SuJobCtx {
     void *vptr;
 #ifdef __cplusplus
@@ -265,8 +292,12 @@ typedef struct SuJobCtx {
     void *unk04;
 #endif
     s32 unk08;
+#ifdef __cplusplus
+    SuPageList list;
+#else
     s32 unk0C;
     s32 unk10;
+#endif
     struct SuResultMgr *unk14;
     s32 unk18;
     s32 unk1C;
@@ -468,12 +499,6 @@ public:
     s32 mode30;
 };
 
-struct SuPageListNode {
-    struct SuPageListNode *prev;
-    struct SuPageListNode *next;
-    void *value;
-};
-
 /* a growing array of 12-byte records read through inline accessors (real name unknown);
    back() keeps the `count - 1` index unfolded */
 struct Elem12 {
@@ -587,24 +612,6 @@ struct SuResultMgr {
     s32 unk30;
     s32 unk34;
     struct SuPageCtx *unk38;
-};
-
-struct SuPageList {
-    struct SuPageListNode *head;
-    s32 count;
-    struct iterator {
-        struct SuPageListNode *node;
-        iterator(struct SuPageListNode *n) : node(n) {}
-        iterator(const iterator &o) : node(o.node) {}
-        bool operator!=(const iterator &o) const { return node != o.node; }
-        iterator operator++(int) {
-            iterator t = *this;
-            node = node->next;
-            return t;
-        }
-    };
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
 };
 
 /* the page with the save list and its two icon loaders (real class name unknown) */

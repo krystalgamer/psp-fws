@@ -1739,11 +1739,8 @@ Class_000200B8::~Class_000200B8() {
 
 #if FW_VERSION < 150
 void Class_000200B8_2::LoadTexture() {
-    paf::SurfaceRCPtr<paf::Surface> *d = (paf::SurfaceRCPtr<paf::Surface> *) &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
-    d->operator=(*(paf::Surface **)&t);
+    unk18 = 0;
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
 
 void func_0000EF10(SuStateObj *arg0, s32 arg1) {
@@ -1951,7 +1948,7 @@ void func_0000F678(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     arg0->unk38 = arg1;
     arg0->unk3C = arg2;
     arg0->unk08 = 0;
-    func_0000FFEC((VList *)((u8 *)arg0 + 0xC));
+    func_0000FFEC((VList *)&arg0->list);
     arg0->unk54 = -1;
     arg0->unk44 = 0;
     arg0->unk4C = 0;
@@ -1969,7 +1966,7 @@ union M133U { M133N *p; unsigned char b[4]; };
 void SuJobCtx::ClearItems(s32 arg1) {
     M133It t[3];
     M133N *n;
-    M133N *end = (M133N *) unk0C;
+    M133N *end = (M133N *) list.head;
     t[0].p = end->next;
     t[1].p = end;
     if (t[0].p != end) {
@@ -1977,7 +1974,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
             void **it = ((M133U *)&t[0])->p->item;
             if (it != 0) {
                 ((void (*)(void **))(*(void ***)it)[1])(it);
-                end = (M133N *) unk0C;
+                end = (M133N *) list.head;
             }
             t[2].p = t[0].p;
             n = t[0].p->next;
@@ -1990,7 +1987,7 @@ void SuJobCtx::ClearItems(s32 arg1) {
         unk40 = 0;
     }
     unk44 = 0;
-    func_0000FFEC((VList *)((void *) &unk0C));
+    func_0000FFEC((VList *)&list);
     unk3C = arg1;
     unk4C = 0;
 }
@@ -2489,12 +2486,10 @@ Class_000200D0::Class_000200D0(s32 n) : Class_000201C8(n), unk30(-1), unk34(0) {
 }
 
 Class_000201C8::~Class_000201C8() {
-    func_00010458((SuArrM *)((s32) ((u8 *) (u8 *) this + 0x20)));
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 Class_000201C8::~Class_000201C8() {
-    func_00010458((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif

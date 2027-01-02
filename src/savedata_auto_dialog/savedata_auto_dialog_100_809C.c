@@ -1888,17 +1888,8 @@ Class_0001FE18::~Class_0001FE18() {
 }
 #endif
 
-#if FW_VERSION < 201
-struct VAlloc_0000A6C0 {
-    ~VAlloc_0000A6C0() {}
-};
-extern "C" void func_0000A6C0_alloc(void *self, const VAlloc_0000A6C0 &a);
-#endif
-
 #if FW_VERSION < 150
 Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
-    new ((char *) this + 4) Arr_0000A670(VAlloc_0000A670());
-    func_0000A6C0_alloc((char *) this + 0x24, VAlloc_0000A6C0());
     unk38 = arg1;
     unk34 = arg2;
     unk18 = 0;
@@ -1907,27 +1898,11 @@ Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
     unk14 = 0;
     unk20 = 0;
     unk21 = 0;
-    ((Arr_0000A670 *) ((char *) this + 0x24))->Clear();
+    timers.Clear();
 }
-#endif
 
-#if FW_VERSION == 100
 Class_0001FE30::~Class_0001FE30() {
-    void *temp_s1;
-
-    temp_s1 = ((char *)this + 0x24);
-    ((Arr_0000A670 *) temp_s1)->Clear();
-    func_0000A6D0((SuStateObj *)((s32) temp_s1));
-    ((Arr_0000A670 *) ((char *) this + 4))->~Arr_0000A670();
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-Class_0001FE30::~Class_0001FE30() {
-    u8 *temp_s1 = (u8 *) this + 0x24;
-    func_0000A710((s32) temp_s1);
-    func_0000A6D0((SuStateObj *)(temp_s1));
-    func_0000A680((s32) ((u8 *) this + 4));
+    timers.Clear();
 }
 #endif
 
@@ -2096,20 +2071,10 @@ void func_0000A5F0(s32 a, SuPageCtx *ctx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000A670(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Arr_0000A670::Arr_0000A670(const VAlloc_0000A670 &) : data(NULL), count(0), capacity(0) {
 }
-#endif
 
-#if FW_VERSION < 150
 Arr_0000A670::~Arr_0000A670() {
     VArrElem *d = data;
 
@@ -2122,30 +2087,27 @@ Arr_0000A670::~Arr_0000A670() {
     }
 }
 
-void func_0000A6C0(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
+Arr_0000A6C0::Arr_0000A6C0(const VAlloc_0000A6C0 &) : data(NULL), count(0), capacity(0) {
 }
 
-void func_0000A6D0(SuStateObj *arg0) {
-    void *data = ((SuPageCtx *)(arg0))->vptr;
+Arr_0000A6C0::~Arr_0000A6C0() {
+    Elem20 *d = data;
 
-    if (data != NULL) {
+    if (d != NULL) {
         s32 i;
 
-        for (i = arg0->unk04 - 1; i >= 0; i--) {
+        for (i = count - 1; i >= 0; i--) {
         }
-        sce_paf_private_free2(data);
+        sce_paf_private_free2(d);
     }
 }
 
-void Arr_0000A670::Clear() {
-    VArrElem *p = this->data;
+void Arr_0000A6C0::Clear() {
+    Elem20 *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~VArrElem();
+            p[i].~Elem20();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -2280,12 +2242,12 @@ Class_0001FE50::~Class_0001FE50() {
     unk8.Clear();
 }
 
-void func_0000ACC8(SuJobCtx *arg0) {
-    arg0->vptr = 0;
-    arg0->unk04 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk10 = 0;
+void func_0000ACC8(SuJobEntry *entry) {
+    entry->job = NULL;
+    entry->state = 0;
+    entry->cb = NULL;
+    entry->cbArg0 = 0;
+    entry->cbArg1 = 0;
 }
 
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {

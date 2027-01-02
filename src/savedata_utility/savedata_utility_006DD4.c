@@ -2373,17 +2373,17 @@ s32 func_0000C370(SuListPage *o, u8 flag) {
     paf::PhXmList *p = q->list;
     Class_00025348 *c = ((Class_00025348 *)q->pageMgr);
     s32 idx;
-    SuJobCtx *obj;
+    SuListItem *obj;
     s32 job;
     idx = p->itemCount != 0 ? p->curIndex : -1;
-    obj = (SuJobCtx *)func_00016C7C(c, idx);
+    obj = func_00016C7C(c, idx);
     if (obj == 0) {
         return 0;
     }
     func_0000B978((SuStateObj *)(obj), 2);
     job = flag ? Job_Start(0, (M2C_UNK *) func_00007B20, o, -1, -1, (M2C_UNK *) func_00007E0C) : Job_Start(0, (M2C_UNK *) func_00007A34, o, -1, -1, (M2C_UNK *) func_00007E0C);
     func_000126C0(o->ctx->jobMgr, job);
-    obj->unk0C = job;
+    obj->jobId = job;
     return 1;
 }
 #else

@@ -357,14 +357,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_000202C8_2 is data (vptr = label - 8 + 8) */
-class Class_000202C8_2 {
-public:
-    virtual ~Class_000202C8_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
@@ -2017,6 +2009,8 @@ public:
     s32 capacity;
     bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
+    ~VStrArray();
+    void Clear();
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
     void PushBack(const VStr &s);
@@ -2030,6 +2024,22 @@ public:
     Class_000202C8();
     Class_000202C8(s32 n);
     virtual ~Class_000202C8();
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    paf::PhScene *unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000202C8_2 is data (vptr = label - 8 + 8) */
+class Class_000202C8_2 {
+public:
+    virtual ~Class_000202C8_2();
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
@@ -3133,7 +3143,7 @@ void func_0000A2E0(SuVec *arg0);
 s32 func_0000A378(SuWidget *arg0, u32 arg1);
 void func_0000A428(SuStateObj *arg0);
 void func_0000A46C(SuVec *arr, const s32 *v);
-void func_0000A8E8(SuJobCtx *arg0);
+void func_0000A8E8(SuJobEntry *entry);
 void func_0000A918(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000A930(void);
 void func_0000A938(void);
@@ -3348,9 +3358,7 @@ void func_00010000(void);
 void func_0001001C(void);
 void func_00010038(SuOptionMenu *arg0, paf::View * view, const char * page, const char * name);
 u8 func_00010070(SuOptionMenu *arg0);
-s32 func_00010078(SuArrM *arg0);
 s32 func_00010090(s32);
-s32 func_000100F4(SuArrM *arg0);
 s32 func_0001017C(SuStateObj *arg0);
 s32 func_00010184(SuStateObj *arg0);
 s32 func_0001018C(SuStateObj *arg0);

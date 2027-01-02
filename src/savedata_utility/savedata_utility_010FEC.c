@@ -573,12 +573,12 @@ Class_00025138::~Class_00025138() {
 }
 
 #if FW_VERSION < 250
-void func_0000A8E8(SuJobCtx *arg0) {
-    arg0->vptr = 0;
-    arg0->unk04 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk10 = 0;
+void func_0000A8E8(SuJobEntry *entry) {
+    entry->job = NULL;
+    entry->state = 0;
+    entry->cb = NULL;
+    entry->cbArg0 = 0;
+    entry->cbArg1 = 0;
 }
 #endif
 

@@ -374,7 +374,7 @@ extern "C" void func_00003DE0(struct Wrap3DE0 *wrap, void *view, u32 err, VWStr 
 #endif
 
 #if FW_VERSION < 150
-void Arr_00004210::Clear() {
+void Arr_0000A670::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {

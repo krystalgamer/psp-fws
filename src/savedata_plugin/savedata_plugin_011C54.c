@@ -239,11 +239,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226D0);
 
 #if FW_VERSION < 201
 void Class_000212C0::LoadTexture() {
-    paf::SurfaceRCPtr<paf::Surface> *d = &tex;
-    *(s32 *)((char *)this + 0x18) = 0;
-    paf::View *v = ((paf::View *(**)(void *))(**(void ***)(*(char **)((char *)this + 4) + 0x1C)))[9](*(void **)(*(char **)((char *)this + 4) + 0x1C));
-    paf::SurfaceRCPtr<paf::Surface> t = v->GetTexture("icon_loading");
-    func_00005A64(d, *(void **)&t);
+    unk18 = 0;
+    tex = owner->host->GetView24()->GetTexture("icon_loading");
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00011ED4);

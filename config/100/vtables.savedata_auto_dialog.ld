@@ -27,7 +27,6 @@ _ZTVN3paf7PhEventE = 0x0001FE10;
 /* libgcc 64-bit signed division (savedata_auto_dialog_divdi3.c) under its libcall name */
 __divdi3 = func_0001E5DC;
 _ZN3paf12SurfaceRCPtrI11Rc_0000E65CEC1EPS1_ = func_0000E3E0;
-func_0000A6C0_alloc = func_0000A6C0;
 sd_0784 = func_00000784;
 sd_0a2c = func_00000A2C;
 _ZN5VList5ClearEv = func_0000FFEC;

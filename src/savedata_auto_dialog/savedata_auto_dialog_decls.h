@@ -273,15 +273,67 @@ struct VArrElem {
 #endif
 
 #ifdef __cplusplus
-/* an array of VArrElem (template instance; real class unknown) */
-class Arr_00004210 {
+struct Str_0000053C;
+/* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
+   allocator type: their default-argument temporaries get separate stack slots */
+class VAlloc_0000B39C {
 public:
-    VArrElem *data;
+    ~VAlloc_0000B39C() {}
+};
+class VAlloc_0000A6C0 {
+public:
+    ~VAlloc_0000A6C0() {}
+};
+class VAlloc_0000A670 {
+public:
+    ~VAlloc_0000A670() {}
+};
+class VAlloc_0000B438 {
+public:
+    ~VAlloc_0000B438() {}
+};
+class Arr_0000B39C {
+public:
+    Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
+    ~Arr_0000B39C();
+    void Clear();
+    Str_0000053C *data;
     s32 count;
     s32 capacity;
+    VAlloc_0000B39C alloc;
+};
+/* the timers of Class_0001FE30: 20-byte elements */
+class Arr_0000A6C0 {
+public:
+    Arr_0000A6C0(const VAlloc_0000A6C0 &a = VAlloc_0000A6C0());
+    ~Arr_0000A6C0();
+    void Clear();
+    Elem20 *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000A6C0 alloc;
+};
+class Arr_0000A670 {
+public:
+    Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
+    ~Arr_0000A670();
     void Clear();
     s32 size() const { return count; }
     VArrElem &operator[](s32 i) { return data[i]; }
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000A670 alloc;
+};
+class Arr_0000B438 {
+public:
+    Arr_0000B438(const VAlloc_0000B438 &a = VAlloc_0000B438());
+    ~Arr_0000B438();
+    void Clear();
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    VAlloc_0000B438 alloc;
 };
 #endif
 
@@ -291,16 +343,14 @@ class Class_0001FE30 {
 public:
     Class_0001FE30(s32 arg1, s32 arg2);
     virtual ~Class_0001FE30();
-    Arr_00004210 unk4;
-    u8 pad10[4];
+    Arr_0000A670 unk4;          /* the results */
     s32 unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;
     u8 unk21;
     u8 pad22[2];
-    u8 unk24[0xC];
-    s32 unk30;
+    Arr_0000A6C0 timers;        /* 0x24 */
     s32 unk34;
     s32 unk38;
 };
@@ -510,14 +560,6 @@ class Class_0001FA18 : public Class_000200B8_2 {
 public:
     Class_0001FA18(s32 arg1, s32 arg2);
     virtual ~Class_0001FA18();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */
-class Class_000201C8_2 {
-public:
-    virtual ~Class_000201C8_2();
 };
 #endif
 
@@ -846,53 +888,6 @@ struct Unk_func_00018204_0 {
 };
 
 #ifdef __cplusplus
-/* the three array members of Class_0001FE50 (template instances; real classes unknown). Each has its own
-   allocator type: their default-argument temporaries get separate stack slots */
-class VAlloc_0000B39C {
-public:
-    ~VAlloc_0000B39C() {}
-};
-class VAlloc_0000A670 {
-public:
-    ~VAlloc_0000A670() {}
-};
-class VAlloc_0000B438 {
-public:
-    ~VAlloc_0000B438() {}
-};
-class Arr_0000B39C {
-public:
-    Arr_0000B39C(const VAlloc_0000B39C &a = VAlloc_0000B39C());
-    ~Arr_0000B39C();
-    void Clear();
-    Str_0000053C *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000B39C alloc;
-};
-class Arr_0000A670 {
-public:
-    Arr_0000A670(const VAlloc_0000A670 &a = VAlloc_0000A670());
-    ~Arr_0000A670();
-    void Clear();
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000A670 alloc;
-};
-class Arr_0000B438 {
-public:
-    Arr_0000B438(const VAlloc_0000B438 &a = VAlloc_0000B438());
-    ~Arr_0000B438();
-    void Clear();
-    VArrElem *data;
-    s32 count;
-    s32 capacity;
-    VAlloc_0000B438 alloc;
-};
-#endif
-
-#ifdef __cplusplus
 /* a {data, count, capacity} array of VArrElem (vector-like), real name unknown */
 class Arr_0000E254 {
 public:
@@ -946,6 +941,8 @@ public:
     s32 capacity;
     bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
+    ~VStrArray();
+    void Clear();
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
     void PushBack(const VStr &s);
@@ -958,6 +955,22 @@ class Class_000201C8 {
 public:
     Class_000201C8(s32 n);
     virtual ~Class_000201C8();
+    paf::View *unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    paf::PhScene *unk1C;
+    VStrArray unk20;
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_000201C8_2 is data (vptr = label - 8 + 8) */
+class Class_000201C8_2 {
+public:
+    virtual ~Class_000201C8_2();
     paf::View *unk4;
     s32 unk8;
     s32 unkC;
@@ -1122,7 +1135,6 @@ struct Unk_func_00012C0C_0 {
 };
 
 #ifndef __cplusplus
-typedef struct Arr_00004210 Arr_00004210;
 typedef struct Arr_0000A670 Arr_0000A670;
 typedef struct Arr_0000B39C Arr_0000B39C;
 typedef struct Arr_0000B438 Arr_0000B438;
@@ -1172,9 +1184,6 @@ typedef struct VList VList;
 typedef struct VStr VStr;
 typedef struct VStrArray VStrArray;
 typedef struct VWStr VWStr;
-struct Arr_00004210 {
-    void *vptr;
-};
 struct Arr_0000A670 {
     void *vptr;
 };
@@ -2131,11 +2140,6 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A570(SuResultMgr *mgr, s32 result, s32 cb);
 void func_0000A59C(SuResultMgr *mgr, s32 result);
 void func_0000A5F0(s32 a, SuPageCtx *ctx);
-void func_0000A670(SuVec *arg0);
-s32 func_0000A680(s32);
-void func_0000A6C0(SuVec *arg0);
-void func_0000A6D0(SuStateObj *arg0);
-M2C_UNK func_0000A710(s32);
 s32 func_0000A734(SuBufHdr *arg0);
 void func_0000A764(SuVec *arr, const void *e);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
@@ -2157,7 +2161,7 @@ void func_0000AC34(s32 *arg0, s32 arg1);
 void func_0000AC50(u8 *flags, u8 bits);
 s32 func_0000AC60(s8 *flags, u8 bits);
 void func_0000AC74(u8 *flags, u8 bits);
-void func_0000ACC8(SuJobCtx *arg0);
+void func_0000ACC8(SuJobEntry *entry);
 void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
@@ -2336,8 +2340,6 @@ void func_000103E0(void);
 void func_000103FC(void);
 void func_00010418(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_00010450(SuOptionMenu *arg0);
-s32 func_00010458(SuArrM *arg0);
-s32 func_000104D4(SuArrM *arg0);
 s32 func_0001055C(SuStateObj *arg0);
 s32 func_00010564(SuStateObj *arg0);
 s32 func_0001056C(SuStateObj *arg0);

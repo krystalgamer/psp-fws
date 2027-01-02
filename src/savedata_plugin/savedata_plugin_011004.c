@@ -65,7 +65,7 @@ void func_00011110(Class_00022B58 *arg0) {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_00013680((SuArrM *)(temp_s1));
+    temp_s1->Clear();
 }
 
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {

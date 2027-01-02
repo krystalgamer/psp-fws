@@ -20,3 +20,5 @@ _ZTV14Class_00022B58 = 0x00022C80;
 _ZN9VStrArray7ReserveEi = func_000190E0;
 _ZN14Class_000224885CloseEv = func_0000ABCC;
 _ZN14Class_000226A05ResetEv = func_0000FBF8;
+_ZN9VStrArrayD1Ev = func_00013604;
+_ZN9VStrArray5ClearEv = func_00013680;

@@ -2072,22 +2072,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D7F4);
 #endif
 
 #if FW_VERSION < 201
-struct VAlloc_0000B37C {
-    ~VAlloc_0000B37C() {}
-};
-
 Class_00021038::Class_00021038(s32 arg1, s32 arg2) {
-    new ((char *) this + 4) Arr_0000E83C(VAlloc_0000E83C());
-    ((void (*)(void *, const VAlloc_0000B37C &))func_0000B37C)((char *) this + 0x24, VAlloc_0000B37C());
     unk38 = arg1;
     unk34 = arg2;
     unk18 = 0;
     unk1C = 0;
-    ((Arr_0000DDFC *) ((char *) this + 4))->Clear();
+    results.Clear();
     unk14 = 0;
     unk20 = 0;
     unk21 = 0;
-    ((Arr_0000E83C *) ((char *) this + 0x24))->Clear();
+    timers.Clear();
 }
 #endif
 
@@ -2110,20 +2104,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0C1Ev);
 
 #if FW_VERSION < 271
 Class_00021038::~Class_00021038() {
-    void *temp_s1;
-
-    temp_s1 = ((char *)this + 0x24);
-#if FW_VERSION == 100
-    ((Arr_0000E83C *) temp_s1)->Clear();
-#else
-    func_0000B420((s32) temp_s1);
-#endif
-    func_0000DDBC((SuStateObj *)((s32) temp_s1));
-#if FW_VERSION == 100
-    ((Arr_0000E83C *) ((char *) this + 4))->~Arr_0000E83C();
-#else
-    func_0000E84C((s32) (((char *)this + 4)));
-#endif
+    timers.Clear();
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D2Ev);
@@ -2388,12 +2369,12 @@ void func_0000DD2C(s32 a, SuPageCtx *ctx) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Arr_0000E83C::Arr_0000E83C(const VAlloc_0000E83C &) : data(NULL), count(0), capacity(0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0000E83C(SuVec *obj) {
     obj->data = 0;
     obj->count = 0;
@@ -2419,7 +2400,10 @@ Arr_0000E83C::~Arr_0000E83C() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #endif
 
-#if FW_VERSION < 282
+#if FW_VERSION < 201
+Arr_0000B37C::Arr_0000B37C(const VAlloc_0000B37C &) : data(NULL), count(0), capacity(0) {
+}
+#elif FW_VERSION < 282
 void func_0000B37C(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -2434,22 +2418,22 @@ void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-void func_0000DDBC(SuStateObj *arg0) {
-    void *data = ((SuPageCtx *)(arg0))->vptr;
+Arr_0000B37C::~Arr_0000B37C() {
+    Elem20 *d = data;
 
-    if (data != NULL) {
+    if (d != NULL) {
         s32 i;
 
-        for (i = arg0->unk04 - 1; i >= 0; i--) {
+        for (i = count - 1; i >= 0; i--) {
         }
-        sce_paf_private_free2(data);
+        sce_paf_private_free2(d);
     }
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DDBC);
 #endif
 
-void Arr_0000DDFC::Clear() {
+void Arr_0000E83C::Clear() {
     VArrElem *p = this->data;
 
     if (p != NULL) {
@@ -2464,12 +2448,12 @@ void Arr_0000DDFC::Clear() {
 }
 
 #if FW_VERSION < 201
-void Arr_0000E83C::Clear() {
-    VArrElem *p = this->data;
+void Arr_0000B37C::Clear() {
+    Elem20 *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~VArrElem();
+            p[i].~Elem20();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -2611,12 +2595,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D0Ev);
 #endif
 
 #if FW_VERSION < 250
-void func_0000B914(SuJobCtx *arg0) {
-    arg0->vptr = 0;
-    arg0->unk04 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk10 = 0;
+void func_0000B914(SuJobEntry *entry) {
+    entry->job = NULL;
+    entry->state = 0;
+    entry->cb = NULL;
+    entry->cbArg0 = 0;
+    entry->cbArg1 = 0;
 }
 #endif
 

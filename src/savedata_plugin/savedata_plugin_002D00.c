@@ -174,19 +174,19 @@ void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
 extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32);
 extern "C" void func_000036F8(s32, struct Obj36F8 *arg1, s32, s32);
 
-extern "C" void func_000032B0(SuJobCtx *obj, SuPageCtx *x, void * y, s32 z) {
+extern "C" void func_000032B0(Class_00022560 *obj, SuPageCtx *x, void * y, s32 z) {
     void *p;
-    func_0000F298((Class_00022578 *) obj, z, 1);
+    func_0000F298(obj, z, 1);
     if (x != 0) {
         if (y != 0) {
             if (func_0000CA78((SuStateObj *)(obj)) == 0) {
                 obj->unk18 = (s32) y;
-                obj->unk04 = x;
+                obj->owner = x;
                 func_0000C9A4((SuStateObj *)(obj), 2);
                 p = x->jobMgr;
-                obj->unk0C = Job_Start(0, (M2C_UNK *) func_00004DE4, obj, -1, -1, (M2C_UNK *) func_000036F8);
-                func_0000E500(p, obj->unk0C);
-                func_0000E554(x->jobMgr, (void *) obj->unk0C, 2);
+                obj->unkC = Job_Start(0, (M2C_UNK *) func_00004DE4, obj, -1, -1, (M2C_UNK *) func_000036F8);
+                func_0000E500(p, obj->unkC);
+                func_0000E554(x->jobMgr, (void *) obj->unkC, 2);
             }
         }
     }

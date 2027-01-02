@@ -54,7 +54,6 @@ Class_0001FC98::Class_0001FC98() : unk30(-1), unk34(0) {
 
 #if FW_VERSION < 271
 Class_000202C8::~Class_000202C8() {
-    func_00010078((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif
 
@@ -180,7 +179,7 @@ void func_0000FF24(Class_000202C8 *arg0) {
         arg0->unk4->PageCloseAll();
         arg0->unk1C = 0;
     }
-    func_000100F4((SuArrM *)((s32) temp_s1));
+    temp_s1->Clear();
 }
 
 void func_0000FF74(SuStateObj *arg0, s32 arg1, s32 arg2) {
@@ -1637,7 +1636,7 @@ void func_00015B24(SuStateObj *arg0) {
 void func_00015B44(Class_000202C8 *arg0) {
     arg0->unk4->PageCloseAll();
     arg0->unk1C = 0;
-    func_000100F4((SuArrM *)((s32) (&arg0->unk20)));
+    arg0->unk20.Clear();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00015B7C);
@@ -1693,7 +1692,6 @@ void func_00016058(SuStateObj *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000160CC);
 
 Class_000202C8_2::~Class_000202C8_2() {
-    func_00010078((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 #endif
 
