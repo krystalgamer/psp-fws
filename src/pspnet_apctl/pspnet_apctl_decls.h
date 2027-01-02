@@ -4,72 +4,123 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceNetApctlEapolTimers {
-    s32 timer0;          /* 0x00 (0x24A0) */
-    s32 timer1;          /* 0x04 (0x24A4) */
-    s32 timer2;          /* 0x08 (0x24A8) */
-    s32 timer3;          /* 0x0C (0x24AC) */
-    s32 flag24B0;        /* 0x10 (0x24B0) */
-    s32 unk24B4;         /* 0x14 (0x24B4) */
-    s32 flag24B8;        /* 0x18 (0x24B8) */
-    u8 pad24BC[0x18];
-    s32 unk24D4;         /* 0x34 (0x24D4) */
-    s32 unk24D8;         /* 0x38 (0x24D8) */
-    s32 unk24DC;         /* 0x3C (0x24DC) */
-    s32 unk24E0;         /* 0x40 (0x24E0) */
-    s32 unk24E4;         /* 0x44 (0x24E4) */
-    s32 unk24E8;         /* 0x48 (0x24E8) */
-    u8 pad24EC[8];
-} SceNetApctlEapolTimers;
+/* net/bpf.h */
+struct bpf_hdr {
+    struct { u32 tv_sec; u32 tv_usec; } bh_tstamp; /* 0x00 */
+    u32 bh_caplen;              /* 0x08 */
+    u32 bh_datalen;             /* 0x0C */
+    u16 bh_hdrlen;              /* 0x10 */
+};
+#define BPF_WORDALIGN(x) (((x) + 3) & ~3)
 
-typedef struct SceNetApctlEapolState {
-    s32 unk24F4;         /* 0x00 (0x24F4) */
-    s32 unk24F8;         /* 0x04 (0x24F8) */
-    s32 unk24FC;         /* 0x08 (0x24FC) */
-    s32 unk2500;         /* 0x0C (0x2500) */
-    s32 unk2504;         /* 0x10 (0x2504) */
-    s32 unk2508;         /* 0x14 (0x2508) */
-    s32 unk250C;         /* 0x18 (0x250C) */
-    s32 unk2510;         /* 0x1C (0x2510) */
-    s32 unk2514;         /* 0x20 (0x2514) */
-    s32 unk2518;         /* 0x24 (0x2518) */
-    s32 unk251C;         /* 0x28 (0x251C) */
-} SceNetApctlEapolState;
+/* 802.1X / EAP-MD5 supplicant (2.01+); field names from the PSVita ePSP 6.61 reimplementation, reworked */
+typedef struct SceNetApctlEapolPkt {
+    struct SceNetApctlEapolPkt *next;
+    s32 inUse;
+    s32 len;
+    u8 data[1500];
+} SceNetApctlEapolPkt;
 
-typedef struct SceNetApctlEapolResp {
-    s32 unk2520;         /* 0x00 (0x2520) */
-    s32 unk2524;         /* 0x04 (0x2524) */
-    s32 unk2528;         /* 0x08 (0x2528) */
-    u8 pad252C[0xBC8 - 0xC];
-    s32 respLen;         /* 0xBC8 (0x30E8) */
-    s32 unk30EC;         /* 0xBCC (0x30EC) */
-    s32 unk30F0;         /* 0xBD0 (0x30F0) */
-    s32 unk30F4;         /* 0xBD4 (0x30F4) */
-    s32 timer4;          /* 0xBD8 (0x30F8) */
-    u8 pad30FC[0xC];
-    s32 unk3108;         /* 0xBE8 (0x3108) */
-} SceNetApctlEapolResp;
+/* variables shared by the state machines */
+typedef struct SceNetApctlEapolCommon {
+    s32 authWhile;              /* 0x00 (0x24A0) */
+    s32 heldWhile;              /* 0x04 */
+    s32 quietWhile;             /* 0x08 */
+    s32 startWhen;              /* 0x0C */
+    s32 eapFail;                /* 0x10 */
+    s32 eapolEap;               /* 0x14 */
+    s32 eapSuccess;             /* 0x18 */
+    s32 portValid;              /* 0x1C */
+    s32 initialize;             /* 0x20 */
+    s32 portControl;            /* 0x24 */
+    s32 portEnabled;            /* 0x28 */
+    s32 unk2C;
+    s32 eapFlag;                /* 0x30 */
+    s32 suppAbort;              /* 0x34 */
+    s32 suppFail;               /* 0x38 */
+    s32 suppPortStatus;         /* 0x3C */
+    s32 suppStart;              /* 0x40 */
+    s32 suppSuccess;            /* 0x44 */
+    s32 suppTimeout;            /* 0x48 */
+    s32 keyDone;                /* 0x4C */
+    s32 keyRun;                 /* 0x50 */
+} SceNetApctlEapolCommon;
+
+/* supplicant PAE machine */
+typedef struct SceNetApctlEapolPae {
+    s32 eapRestart;             /* 0x00 (0x24F4) */
+    s32 logoffSent;             /* 0x04 */
+    s32 sPortMode;              /* 0x08 */
+    s32 startCount;             /* 0x0C */
+    s32 userLogoff;             /* 0x10 */
+    s32 heldPeriod;             /* 0x14 */
+    s32 startPeriod;            /* 0x18 */
+    s32 maxStart;               /* 0x1C */
+    s32 state;                  /* 0x20 */
+    s32 initDone;               /* 0x24 */
+    s32 reauthInProgress;       /* 0x28 */
+} SceNetApctlEapolPae;
+
+/* supplicant backend machine */
+typedef struct SceNetApctlEapolBackend {
+    s32 eapNoResp;              /* 0x000 (0x2520) */
+    s32 eapReq;                 /* 0x004 */
+    s32 eapResp;                /* 0x008 */
+    u8 reqData[1500];           /* 0x00C */
+    u32 reqLen;                 /* 0x5E8 */
+    u8 respData[1500];          /* 0x5EC */
+    s32 respLen;                /* 0xBC8 */
+    s32 authPeriod;             /* 0xBCC */
+    s32 state;                  /* 0xBD0 */
+    s32 initDone;               /* 0xBD4 */
+} SceNetApctlEapolBackend;
+
+/* EAP peer machine */
+typedef struct SceNetApctlEapolPeer {
+    s32 idleWhile;              /* 0x000 (0x30F8) */
+    s32 altAccept;              /* 0x004 */
+    s32 altReject;              /* 0x008 */
+    s32 allowNotifications;     /* 0x00C */
+    s32 clientTimeout;          /* 0x010 */
+    u8 unk14[0x638];
+} SceNetApctlEapolPeer;
 
 typedef struct SceNetApctlEapolCtx {
-    s32 unk0;            /* 0x00 */
-    u8 pad4[0xC];
-    u32 evFlagId;        /* 0x10 */
-    s32 unk14;           /* 0x14 */
-    s32 sockId;          /* 0x18 */
-    u8 pad1C[0x28];
-    s32 unk44;           /* 0x44 */
-    u8 pad48[0x680];
-    s32 unk6C8;          /* 0x6C8 */
-    u8 pad6CC[0x1CA8];
-    void *queueHead;     /* 0x2374 */
-    void *queueTail;     /* 0x2378 */
-    u8 pad237C[0x14];
-    s32 unk2390;         /* 0x2390 */
-    u8 pad2394[0x10C];
-    SceNetApctlEapolTimers timers; /* 0x24A0 */
-    SceNetApctlEapolState state;   /* 0x24F4 */
-    SceNetApctlEapolResp resp;     /* 0x2520 */
+    char ifname[16];            /* 0x0000 */
+    u8 mac[6];                  /* 0x0010 own address */
+    s32 bpf;                    /* 0x0018 */
+    u8 txFrame[1500];           /* 0x001C */
+    u8 rxBuf[1500];             /* 0x05F8 */
+    SceNetApctlEapolPkt pktPool[4]; /* 0x0BD4 */
+    SceNetApctlEapolPkt *pktHead;   /* 0x2374 */
+    SceNetApctlEapolPkt *pktTail;   /* 0x2378 */
+    s32 stop;                   /* 0x237C */
+    SceUID thid;                /* 0x2380 */
+    SceUID alarm;               /* 0x2384 */
+    s32 stateChanged;           /* 0x2388 */
+    void (*callback)(s32 event, s32 error); /* 0x238C */
+    s32 idleLoops;              /* 0x2390 */
+    s32 methodType;             /* 0x2394 */
+    u8 dstMac[6];               /* 0x2398 */
+    char identity[0x80];        /* 0x239E */
+    char password[0x80];        /* 0x241E */
+    SceNetApctlEapolCommon common;   /* 0x24A0 */
+    SceNetApctlEapolPae pae;         /* 0x24F4 */
+    SceNetApctlEapolBackend backend; /* 0x2520 */
+    SceNetApctlEapolPeer peer;       /* 0x30F8 */
 } SceNetApctlEapolCtx;
+typedef char chk_SceNetApctlEapolCtx[(sizeof(SceNetApctlEapolCtx) == 0x3744) ? 1 : -1];
+
+/* WPA supplicant (2.01+, partial) */
+typedef struct SceNetApctlWpaCtx {
+    s32 state;                  /* 0x00 */
+    s32 initialized;            /* 0x04 */
+    s32 flags;                  /* 0x08 */
+    SceUID thid;                /* 0x0C */
+    SceUID evf;                 /* 0x10 */
+    u8 unk14[0x30];
+    s32 authMode;               /* 0x44 0: PSK, 1: 802.1X */
+} SceNetApctlWpaCtx;
 
 
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
@@ -512,8 +563,8 @@ typedef struct {
     s32 arpBpf;                 /* 0x014 */
     u8 rxBuf[0x5DC];            /* 0x018 BPF read buffer */
     s32 rxLen;                  /* 0x5F4 */
-    u8 unk5F8[0x5DC];           /* 0x5F8 ARP BPF read buffer */
-    s32 unkBD4;                 /* 0xBD4 */
+    u8 arpBuf[0x5DC];           /* 0x5F8 ARP BPF read buffer */
+    s32 arpBufLen;              /* 0xBD4 */
     u8 unkBD8[2];
     u8 pkt[0x24E];              /* 0xBDA outgoing frame */
     s32 pktLen;                 /* 0xE28 */
@@ -589,157 +640,6 @@ struct Unk_D_00013F20 {
     SceUID thid;                /* 0x8 */
     void (*cb)(s32 event, s32 error); /* 0xC */
     SceNetApctlIpParam param;   /* 0x10 */
-};
-
-struct Unk_func_000016E0_0 {
-    u8 pad0[0x7DC];
-    s32 unk7DC;
-};
-
-struct Unk_func_00009850_0 {
-    u8 pad0[0x2374];
-    M2C_UNK * unk2374;
-    s32 unk2378;
-    u8 pad237C[0x14];
-    s32 unk2390;
-};
-
-struct Unk_func_00009BEC_0 {
-    u8 pad0[0x2508];
-    s32 unk2508;
-    s32 unk250C;
-    s32 unk2510;
-};
-
-struct Unk_func_00009C34_0 {
-    u8 pad0[0x2518];
-    s32 unk2518;
-};
-
-struct Unk_func_00009C40_0 {
-    u8 pad0[0x2518];
-    s32 unk2518;
-};
-
-struct Unk_func_00009CE0_0 {
-    u8 pad0[0x18];
-    s32 unk18;
-};
-
-struct Unk_func_00009CE0_temp_a4 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x8];
-    s32 unk18;
-};
-
-struct Unk_func_00009CE0_temp_a6 {
-    u8 pad0[0xC];
-    s32 unkC;
-    u8 pad10[0x4];
-    s32 unk14;
-};
-
-struct Unk_func_00009D80_0 {
-    u8 pad0[0x24DC];
-    s32 unk24DC;
-};
-
-struct Unk_func_00009D90_0 {
-    u8 pad0[0x24F4];
-    s32 unk24F4;
-};
-
-struct Unk_func_00009DA0_0 {
-    u8 pad0[0x24DC];
-    s32 unk24DC;
-    u8 pad24E0[0x1C];
-    s32 unk24FC;
-};
-
-struct Unk_func_00009DB4_0 {
-    u8 pad0[0x18];
-    s32 unk18;
-    u8 pad1C[0x24C0];
-    s32 unk24DC;
-    u8 pad24E0[0x1C];
-    s32 unk24FC;
-};
-
-struct Unk_func_0000A200_0 {
-    u8 pad0[0x30EC];
-    s32 unk30EC;
-};
-
-struct Unk_func_0000A23C_0 {
-    u8 pad0[0x30F4];
-    s32 unk30F4;
-};
-
-struct Unk_func_0000A248_0 {
-    u8 pad0[0x30F4];
-    s32 unk30F4;
-};
-
-struct Unk_func_0000A354_0 {
-    u8 pad0[0x18];
-    s32 unk18;
-};
-
-struct Unk_func_0000A354_temp_s1 {
-    u8 pad0[0x8];
-    s32 unk8;
-    u8 padC[0xBBC];
-    s32 unkBC8;
-};
-
-struct Unk_func_0000A448_0 {
-    u8 pad0[0x24E8];
-    s32 unk24E8;
-};
-
-struct Unk_func_0000A458_temp_v1 {
-    u8 pad0[0x14];
-    s32 unk14;
-    u8 pad18[0x28];
-    s32 unk40;
-};
-
-struct Unk_func_0000A46C_0 {
-    u8 pad0[0x24D4];
-    s32 unk24D4;
-};
-
-struct Unk_func_0000A808_0 {
-    u8 pad0[0x3108];
-    s32 unk3108;
-};
-
-struct Unk_func_0000AB74_0 {
-    u8 pad0[0x2520];
-    s32 unk2520;
-    s32 unk2524;
-};
-
-struct Unk_func_0000ACBC_0 {
-    u8 pad0[0x24B8];
-    s32 unk24B8;
-};
-
-struct Unk_func_0000ACCC_0 {
-    u8 pad0[0x24B0];
-    s32 unk24B0;
-};
-
-struct Unk_func_0000E4E0_0 {
-    s32 unk0;
-    u8 pad4[0x40];
-    s32 unk44;
-};
-
-struct Unk_func_0000E8E8_0 {
-    u8 pad0[0x10];
-    u32 unk10;
 };
 
 extern s32 (*D_00010A70[])(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
@@ -1003,87 +903,87 @@ char *func_000077F8(char *arg0, const char *arg1);
 u32 func_00007830(const char *s);
 s32 func_000078F8(SceNetDhcpCtx *dc, s32 arg);
 void func_00008300(SceNetDhcpCtx *dc, SceNetDhcpFrame *f, u32 src, u32 dst);
-s32 func_00008BB0(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_00008BB0(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 writeHdr, s32 version, s32 type, s32 len);
 s32 func_00008E00(void);
 s32 func_00008E34(void);
 s32 func_00008E44(void);
 s32 func_00008E64(void);
 s32 func_0000901C(void);
-s32 func_00009098(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_00009098(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 writeHdr, s32 version, s32 type, s32 len);
 s32 func_000090A4(s32 arg0);
 s32 func_00009328(void);
 s32 func_00009348(void);
-s32 *func_0000936C(SceNetApctlEapolCtx *arg0);
-s32 func_0000939C(s32 arg0);
-s32 func_000093C0(SceNetApctlEapolCtx *arg0);
+SceNetApctlEapolPkt *func_0000936C(SceNetApctlEapolCtx *ctx);
+s32 func_0000939C(SceNetApctlEapolCtx *ctx);
+s32 func_000093C0(SceNetApctlEapolCtx *ctx);
 s32 func_00009500(void);
 s32 func_00009588(s32 arg0);
-s32 func_00009708(SceNetApctlEapolCtx *arg0);
-s32 func_00009750(SceNetApctlEapolCtx *arg0);
-s32 func_0000975C(SceNetApctlEapolCtx *arg0);
-s32 func_000097FC(SceNetApctlEapolCtx *arg0);
-M2C_UNK *func_00009850(struct Unk_func_00009850_0 *arg0);
-s32 func_00009880(s32 arg0);
-s32 func_0000989C(SceNetApctlEapolCtx *arg0);
-s32 func_000098A4(SceNetApctlEapolCtx *arg0);
-s32 func_000098AC(SceNetApctlEapolCtx *arg0);
-s32 func_000098BC(SceNetApctlEapolCtx *arg0);
-s32 func_000098D0(SceNetApctlEapolCtx *arg0);
-s32 func_00009BEC(struct Unk_func_00009BEC_0 *arg0);
-s32 func_00009C34(struct Unk_func_00009C34_0 *arg0);
-s32 func_00009C40(struct Unk_func_00009C40_0 *arg0);
-s32 func_00009CE0(struct Unk_func_00009CE0_0 *arg0);
+s32 func_00009708(SceNetApctlEapolCtx *ctx);
+s32 func_00009750(SceNetApctlEapolCtx *ctx);
+s32 func_0000975C(SceNetApctlEapolCtx *ctx);
+s32 func_000097FC(SceNetApctlEapolCtx *ctx);
+SceNetApctlEapolPkt *func_00009850(SceNetApctlEapolCtx *ctx);
+s32 func_00009880(SceNetApctlEapolCtx *ctx);
+s32 func_0000989C(SceNetApctlEapolCtx *ctx);
+s32 func_000098A4(SceNetApctlEapolCtx *ctx);
+s32 func_000098AC(SceNetApctlEapolCtx *ctx);
+s32 func_000098BC(SceNetApctlEapolCtx *ctx);
+s32 func_000098D0(SceNetApctlEapolCtx *ctx);
+s32 func_00009BEC(SceNetApctlEapolCtx *ctx);
+s32 func_00009C34(SceNetApctlEapolCtx *ctx);
+s32 func_00009C40(SceNetApctlEapolCtx *ctx);
+s32 func_00009CE0(SceNetApctlEapolCtx *ctx);
 s32 func_00009D0C(void);
 s32 func_00009D14(void);
-s32 func_00009D1C(SceNetApctlEapolCtx *arg0);
-s32 func_00009D58(SceNetApctlEapolCtx *arg0);
-s32 func_00009D64(SceNetApctlEapolCtx *arg0);
-s32 func_00009D80(struct Unk_func_00009D80_0 *arg0);
-s32 func_00009D90(struct Unk_func_00009D90_0 *arg0);
-s32 func_00009DA0(struct Unk_func_00009DA0_0 *arg0);
-s32 func_00009DB4(struct Unk_func_00009DB4_0 *arg0);
-s32 func_00009E70(SceNetApctlEapolCtx *arg0);
-s32 func_00009F64(SceNetApctlEapolCtx *arg0);
-s32 func_00009F74(s32 arg0);
-s32 func_00009F88(SceNetApctlEapolCtx *arg0);
+s32 func_00009D1C(SceNetApctlEapolCtx *ctx);
+s32 func_00009D58(SceNetApctlEapolCtx *ctx);
+s32 func_00009D64(SceNetApctlEapolCtx *ctx);
+s32 func_00009D80(SceNetApctlEapolCtx *ctx);
+s32 func_00009D90(SceNetApctlEapolCtx *ctx);
+s32 func_00009DA0(SceNetApctlEapolCtx *ctx);
+s32 func_00009DB4(SceNetApctlEapolCtx *ctx);
+s32 func_00009E70(SceNetApctlEapolCtx *ctx);
+s32 func_00009F64(SceNetApctlEapolCtx *ctx);
+s32 func_00009F74(SceNetApctlEapolCtx *ctx);
+s32 func_00009F88(SceNetApctlEapolCtx *ctx);
 s32 func_0000A1F0(void);
 s32 func_0000A1F8(void);
-s32 func_0000A200(struct Unk_func_0000A200_0 *arg0);
-s32 func_0000A23C(struct Unk_func_0000A23C_0 *arg0);
-s32 func_0000A248(struct Unk_func_0000A248_0 *arg0);
-s32 func_0000A324(SceNetApctlEapolCtx *arg0);
-s32 func_0000A354(struct Unk_func_0000A354_0 *arg0);
+s32 func_0000A200(SceNetApctlEapolCtx *ctx);
+s32 func_0000A23C(SceNetApctlEapolCtx *ctx);
+s32 func_0000A248(SceNetApctlEapolCtx *ctx);
+s32 func_0000A324(SceNetApctlEapolCtx *ctx);
+s32 func_0000A354(SceNetApctlEapolCtx *ctx);
 s32 func_0000A368(void);
 s32 func_0000A370(void);
 void func_0000A418(const void *src, void *dst, s32 n);
-s32 func_0000A448(struct Unk_func_0000A448_0 *arg0);
-s32 func_0000A458(s32 arg0);
-s32 func_0000A46C(struct Unk_func_0000A46C_0 *arg0);
+s32 func_0000A448(SceNetApctlEapolCtx *ctx);
+s32 func_0000A458(SceNetApctlEapolCtx *ctx);
+s32 func_0000A46C(SceNetApctlEapolCtx *ctx);
 s32 func_0000A478(void);
 s32 func_0000A4C0(void);
 s32 func_0000A4C8(s32 arg0);
-s32 func_0000A690(SceNetApctlEapolCtx *arg0);
-s32 func_0000A7D8(SceNetApctlEapolCtx *arg0);
-s32 func_0000A7E8(SceNetApctlEapolCtx *arg0);
-s32 func_0000A808(struct Unk_func_0000A808_0 *arg0);
+s32 func_0000A690(SceNetApctlEapolCtx *ctx);
+s32 func_0000A7D8(SceNetApctlEapolCtx *ctx);
+s32 func_0000A7E8(SceNetApctlEapolCtx *ctx);
+s32 func_0000A808(SceNetApctlEapolCtx *ctx);
 s32 func_0000A84C(void);
 s32 func_0000A854(void);
 s32 func_0000A95C(void);
 s32 func_0000A9A4(void);
 s32 func_0000A9AC(s32 arg0);
-s32 func_0000AB74(struct Unk_func_0000AB74_0 *arg0);
-s32 func_0000ACBC(struct Unk_func_0000ACBC_0 *arg0);
-s32 func_0000ACCC(struct Unk_func_0000ACCC_0 *arg0);
+s32 func_0000AB74(SceNetApctlEapolCtx *ctx);
+s32 func_0000ACBC(SceNetApctlEapolCtx *ctx);
+s32 func_0000ACCC(SceNetApctlEapolCtx *ctx);
 s32 func_0000AE34(void);
 s32 func_0000AE3C(void);
 s32 func_0000AE44(s32);
-s32 func_0000B1C0(s32);
+s32 func_0000B1C0(SceNetApctlEapolCtx *ctx);
 void func_0000B23C(void);
 s32 func_0000B318(void);
 s32 func_0000B320(void);
 s32 func_0000B328(s32);
 s32 func_0000B490(s32, s32, s32, s32, s32);
-s32 func_0000B6A4(s32);
+s32 func_0000B6A4(SceNetApctlEapolCtx *ctx);
 void func_0000B708(s32 arg0);
 void func_0000B720(void);
 void func_0000B724(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -1092,7 +992,7 @@ s32 func_0000B760(void);
 s32 func_0000B79C(void);
 s32 func_0000B7D8(s32, s32);
 s32 func_0000B7FC(s32, s32, s32, s32, s32);
-void func_0000B894(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_0000B894(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 type, s32 len);
 s32 func_0000B8C4(s32);
 s32 func_0000B974(s32, s32, s32, s32, s32);
 s32 func_0000B9F8(s32, s32, s32, s32, s32);
@@ -1105,7 +1005,7 @@ s32 func_0000BCD8(void);
 s32 func_0000BCF8(void);
 s32 func_0000BD34(void);
 s32 func_0000BD70(s32, s32);
-void func_0000BE2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_0000BE2C(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 type, s32 len);
 s32 func_0000BE5C(s32);
 void func_0000BF6C(void);
 s32 func_0000BF90(s32, s32, s32, s32);
@@ -1113,26 +1013,26 @@ s32 func_0000C174(void);
 void func_0000C20C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0000C738(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_0000C768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_0000CC58(s32);
-s32 func_0000D184(s32);
+s32 func_0000CC58(SceNetApctlWpaCtx *ctx);
+s32 func_0000D184(SceNetApctlWpaCtx *ctx);
 void func_0000DDDC(void);
 void func_0000DDFC(void);
 s32 func_0000DF78(s32 a0, void **out);
 s32 func_0000DF8C(void);
 s32 func_0000DF94(void);
-s32 func_0000DF9C(SceNetApctlEapolCtx *arg0);
+s32 func_0000DF9C(SceNetApctlWpaCtx *ctx);
 s32 func_0000DFE0(s32 *arg0);
 s32 func_0000E018(s32 *arg0);
 void func_0000E320(void);
 void func_0000E340(void);
-s32 func_0000E3A4(SceNetApctlEapolCtx *arg0);
+s32 func_0000E3A4(SceNetApctlWpaCtx *ctx);
 s32 func_0000E4BC(s32 a0, void **out);
 s32 func_0000E4D0(void);
 s32 func_0000E4D8(void);
-s32 func_0000E4E0(struct Unk_func_0000E4E0_0 *arg0);
+s32 func_0000E4E0(SceNetApctlWpaCtx *ctx);
 s32 func_0000E524(s32 *arg0);
 s32 func_0000E55C(s32 *arg0);
-s32 func_0000E8E8(struct Unk_func_0000E8E8_0 *arg0);
+s32 func_0000E8E8(SceNetApctlWpaCtx *ctx);
 s32 *func_0000ECFC(void);
 s32 module_start(void);
 s32 module_stop(void);
@@ -1168,8 +1068,8 @@ s32 sceNetConfigFlushRoute();
 s32 sceNetConfigSetDNS(SceNetInAddrPacked *, SceNetInAddrPacked *);
 M2C_UNK sceNetConfigSetDefaultRoute(SceNetInAddrPacked *);
 s32 sceNetConfigSetIfaddr();
-M2C_UNK sceNetMemcpy(s32, s32, s32);
-M2C_UNK sceNetMemset(M2C_UNK *, M2C_UNK, M2C_UNK);
+void *sceNetMemcpy(void *dst, const void *src, s32 n);
+void *sceNetMemset(void *s, s32 c, s32 n);
 M2C_UNK sceWlanDevDetach();
 
 #endif

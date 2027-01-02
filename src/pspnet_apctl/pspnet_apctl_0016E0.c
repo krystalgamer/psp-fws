@@ -1570,7 +1570,7 @@ s32 func_000021B8(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 1, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -1595,7 +1595,7 @@ s32 func_000021B8(SceNetDhcpCtx *dc, s32 prev) {
                     func_00005290(l);
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -1648,7 +1648,7 @@ s32 func_000024D4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 3, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -1694,7 +1694,7 @@ s32 func_000024D4(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -1757,7 +1757,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 1, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -1782,7 +1782,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
                     func_00005290(l);
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -1843,7 +1843,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 1, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -1866,7 +1866,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
                     func_00005290(l);
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -1922,7 +1922,7 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 3, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -1976,7 +1976,7 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2040,7 +2040,7 @@ s32 func_000020D4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 1, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2065,7 +2065,7 @@ s32 func_000020D4(SceNetDhcpCtx *dc, s32 prev) {
                     func_00005290(l);
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2124,7 +2124,7 @@ s32 func_00002408(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 3, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2173,7 +2173,7 @@ s32 func_00002408(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2338,7 +2338,7 @@ s32 func_00002BA4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 5, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2378,7 +2378,7 @@ s32 func_00002BA4(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2445,7 +2445,7 @@ s32 func_00002FC0(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 6, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2478,7 +2478,7 @@ s32 func_00002FC0(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2529,7 +2529,7 @@ s32 func_00002B90(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 5, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2569,7 +2569,7 @@ s32 func_00002B90(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2646,7 +2646,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 6, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2679,7 +2679,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2732,7 +2732,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 6, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2765,7 +2765,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2817,7 +2817,7 @@ s32 func_00002B04(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 5, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2860,7 +2860,7 @@ s32 func_00002B04(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -2931,7 +2931,7 @@ s32 func_00002F50(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 6, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -2967,7 +2967,7 @@ s32 func_00002F50(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -3028,7 +3028,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 1, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -3051,7 +3051,7 @@ s32 func_000021A4(SceNetDhcpCtx *dc, s32 prev) {
                     func_000070C0(l);
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -3105,7 +3105,7 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 3, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -3159,7 +3159,7 @@ s32 func_000024C0(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -3217,7 +3217,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
             func_00005D14(dc, 6, 0);
         }
         for (p = dc->rxBuf; n > 0; n -= p - q) {
-            u32 hl = *(u16 *)(p + 0x10);
+            u32 hl = ((struct bpf_hdr *)p)->bh_hdrlen;
 
             q = p;
             dc->rx.ether = p + hl;
@@ -3250,7 +3250,7 @@ s32 func_00002FAC(SceNetDhcpCtx *dc, s32 prev) {
                     }
                 }
             }
-            p += (*(u16 *)(p + 0x10) + *(u32 *)(p + 8) + 3) & ~3;
+            p += BPF_WORDALIGN(((struct bpf_hdr *)p)->bh_hdrlen + ((struct bpf_hdr *)p)->bh_caplen);
         }
     }
     now = sceNetGetSystemClockSec();
@@ -3337,12 +3337,12 @@ s32 func_000051A0(const char *ifname, void *func, s32 stackSize, s32 prio, s32 t
     dc->opt.paramReq[5] = 15;
     dc->callback = func;
     if (param != NULL) {
-        if (strlen((char *)param + 4) >= 0x100 || strlen((char *)param + 0x14) >= 0x100) {
+        if (strlen(param->primaryDns) >= 0x100 || strlen(param->secondaryDns) >= 0x100) {
         err_param:
             ret = 0x80410584;
             goto fail;
         }
-        if (strlen((char *)param + 0x24) >= 0x100) {
+        if (strlen(param->user) >= 0x100) {
             goto err_param;
         }
     }
@@ -3353,12 +3353,12 @@ s32 func_000051A0(const char *ifname, void *func, s32 stackSize, s32 prio, s32 t
         goto fail;
     }
     memset(dc->rxBuf, 0, dc->rxLen);
-    dc->unkBD4 = 0x5DC;
-    if (sceNetBpfIoctl(dc->arpBpf, 0xC0044266, &dc->unkBD4) < 0) {
+    dc->arpBufLen = 0x5DC;
+    if (sceNetBpfIoctl(dc->arpBpf, 0xC0044266, &dc->arpBufLen) < 0) {
         ret = 0x80410582;
         goto fail;
     }
-    memset(dc->unk5F8, 0, dc->unkBD4);
+    memset(dc->arpBuf, 0, dc->arpBufLen);
     memset(&ifr, 0, sizeof(ifr));
     strncpy(ifr.ifr_name, dc->ifname, sizeof(ifr.ifr_name));
     if (sceNetBpfIoctl(dc->bpf, 0x8020426C, &ifr) < 0) {
@@ -4302,14 +4302,14 @@ s32 func_00004314(SceNetDhcpCtx *dc, void *addr) {
     spa = dc->lease->yiaddr.s_addr;
     if (func_0000487C(dc, &spa, addr) < 0)
         return -1;
-    for (tries = 4, buf = dc->unk5F8; tries > 0; tries--) {
-        n = sceNetBpfRead(dc->arpBpf, buf, dc->unkBD4);
+    for (tries = 4, buf = dc->arpBuf; tries > 0; tries--) {
+        n = sceNetBpfRead(dc->arpBpf, buf, dc->arpBufLen);
         if (n < 0)
             return -1;
         if (sceKernelPollSema(dc->sema, 1) == 0)
             return 0;
         if (n > 0) {
-            __builtin_memcpy(dc->arpAddr, (u8 *)dc + *(u16 *)(buf + 0x10) + 0x60E, 6);
+            __builtin_memcpy(dc->arpAddr, ((SceNetArpHdr *)(dc->arpBuf + ((struct bpf_hdr *)buf)->bh_hdrlen + sizeof(SceNetEtherHdr)))->sha, 6);
             break;
         }
     }
