@@ -451,3 +451,4 @@ D_00019100 = 0x00016CA8; // size:0x58
 D_0001927C = 0x00016E24; // size:0x68
 D_0001712C = 0x00014CDC;
 g_bootFlags = 0x00014CD8;
+g_useNewLoader = 0x00014A24;

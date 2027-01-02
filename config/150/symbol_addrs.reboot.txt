@@ -457,3 +457,4 @@ sceKernelMemset = 0x00001E20; // type:func
 sceKernelMemset32 = 0x00002050; // type:func
 sceKernelMemmove = 0x00002294; // type:func
 sceKernelFillBlock64 = 0x00002B44; // type:func
+g_useNewLoader = 0x00016DB4;
