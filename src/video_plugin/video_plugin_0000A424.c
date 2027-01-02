@@ -686,35 +686,6 @@ extern "C" const char D_0004180C[];
 extern "C" const char *D_000417BC[14];
 
 struct NamesB26C { const char *n[14]; };
-
-void ObjB26C::Method_B26C(WidA934 *parent) {
-    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
-    if (w == 0) return;
-    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
-                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
-                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
-    this->m74 = btn;
-    if (__builtin_expect(btn != 0, 0)) {
-        btn->flags &= 0xFFFF000F;
-        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    }
-    func_0000B744((s32)this);
-    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
-    NamesB26C names = *(const NamesB26C *)D_000417BC;
-    if (this->view == 0) return;
-    for (int i = 0; i < 14; i++) {
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
-            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
-        }
-        char buf[32];
-        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
-        {
-            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
-            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
-        }
-    }
-}
 #endif
 
 #if FW_VERSION < 201
@@ -748,7 +719,9 @@ extern "C" const char D_0004180C[];
 extern "C" const char *D_000417BC[14];
 
 struct NamesB26C { const char *n[14]; };
+#endif
 
+#if FW_VERSION < 201
 void ObjB26C::Method_B26C(WidA934 *parent) {
     WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
     if (w == 0) return;
@@ -777,9 +750,7 @@ void ObjB26C::Method_B26C(WidA934 *parent) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000B514(VideoStateObj *obj, s32 arg1) {
     if (func_0000B58C(obj, arg1) != 0) {
         obj->unkFC = arg1;

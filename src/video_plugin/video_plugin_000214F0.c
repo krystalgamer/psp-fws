@@ -5431,7 +5431,7 @@ void **func_00025EAC(void *arg0, s32 arg1) {
     void ***temp_v0;
     void **var_v0;
 
-    temp_v0 = (void ***) func_00025F44((s32) arg0, arg1);
+    temp_v0 = (void ***) func_00025F44((PsLL *) arg0, arg1);
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
@@ -5449,14 +5449,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025EAC);
 #if FW_VERSION < 271
 extern "C" void **func_00025EFC(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
 
-s32 func_00025F44(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_00025F44(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
@@ -6947,14 +6947,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002AF60);
 
 extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
 
-s32 func_0002B02C(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002B02C(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
@@ -7449,14 +7449,14 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_000442AC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002D374);
 
-s32 func_0002D444(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002D444(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
@@ -7500,17 +7500,17 @@ s32 func_0002DAF4(s32 arg0) {
     return 0;
 }
 
-s32 *func_0002DB20(s32 arg0) {
-    void *sp0;
-    s32 *var_s0;
-    s32 temp_v0;
+s32 *func_0002DB20(s32 task) {
+    s32 index;
+    s32 *name;
+    taskManagementItem *item;
 
-    var_s0 = &D_0004A708;
-    temp_v0 = func_0002D4DC(arg0, &sp0);
-    if (temp_v0 != 0) {
-        var_s0 = temp_v0 + 4;
+    name = &D_0004A708;
+    item = func_0002D4DC(task, &index);
+    if (item != 0) {
+        name = (s32 *) item->name;
     }
-    return var_s0;
+    return name;
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DB58);
@@ -7557,14 +7557,14 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000214F0", D_0004453C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002DDEC);
 
-s32 func_0002DEBC(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002DEBC(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }

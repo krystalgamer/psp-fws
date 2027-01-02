@@ -21,5 +21,4 @@ extern "C" void func_0005D5C4(O5D5C4 *o) {
     }
 }
 
-extern "C" void func_00043680(s32 a0);
 #endif

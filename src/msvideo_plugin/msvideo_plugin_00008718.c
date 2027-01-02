@@ -1987,7 +1987,6 @@ extern "C" void func_0000B5E8(void) {
     }
 }
 
-
 extern "C" void func_0000B634(s32 arg0) {
     D_000663E8->unk1A8 = 2;
     if (D_000663E8 != NULL) {
@@ -3431,14 +3430,6 @@ extern "C" void func_0000D658(Unk_D_000663E8 *o) {
         o->locked1B0 = 1;
     }
 }
-
-void func_0000D69C(struct Unk_D_000663E8 *arg0) {
-    if (arg0->locked1B0 != 0) {
-        InputDevice_PspPad_Unlock();
-        InputDevice_PspHprm_Unlock();
-        arg0->locked1B0 = 0U;
-    }
-}
 #endif
 
 #if FW_VERSION < 201
@@ -3619,7 +3610,9 @@ extern "C" void func_0000D658(void *arg0) {
         ((Unk_D_000663E8 *)arg0)->locked1B0 = 1;
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0000D69C(struct Unk_D_000663E8 *arg0) {
     if (arg0->locked1B0 != 0) {
         InputDevice_PspPad_Unlock();

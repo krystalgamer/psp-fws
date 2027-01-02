@@ -3083,9 +3083,7 @@ extern "C" s32 func_0000EE38(Obj0E84C *obj, s32 code) {
         return (s32) D_00041ACC;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct ObjF07C : Obj0E84C {
     s32 mC, m10;
     s32 m14;
@@ -3812,26 +3810,6 @@ struct S0FACC {
     void *f14;
     void Method_FACC();
 };
-
-void S0FACC::Method_FACC() {
-    S0FACC *self = this;
-    s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
-    if (mode >= 3) mode = 0;
-    ((VideoStateObj *)self)->SetVolumeLevel(mode);
-    u16 buf[16];
-    if (mode == 0) {
-        sce_paf_private_swprintf(buf, 16, D_00041C58, scePaf_BB3CBD19(self->f4, D_00041DB8, -1));
-    } else {
-        sce_paf_private_swprintf(buf, 16, D_00041DD8, mode);
-    }
-    if (self->f14 != 0) {
-        ((void (*)(void *, s32, u16 *))func_0000AC14)(self->f14, 7, buf);
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" void *func_0000FB7C(void) { return D_00041DE0; }
 #endif
 
 #if FW_VERSION < 201
@@ -3855,7 +3833,9 @@ struct S0FACC {
     void *f14;
     void Method_FACC();
 };
+#endif
 
+#if FW_VERSION < 201
 void S0FACC::Method_FACC() {
     S0FACC *self = this;
     s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
@@ -3871,13 +3851,9 @@ void S0FACC::Method_FACC() {
         ((void (*)(void *, s32, u16 *))func_0000AC14)(self->f14, 7, buf);
     }
 }
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 extern "C" void *func_0000FB7C(void) { return D_00041DE0; }
-#endif
 
-#if FW_VERSION < 201
 typedef s32 (*VF118_FB88)(void *, s32, s32 *);
 
 extern "C" s32 func_0000FB88(s32 a0, s32 a1) {

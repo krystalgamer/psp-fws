@@ -639,13 +639,6 @@ extern "C" s32 func_00039F2C(Class_00043250_Sub *o, s32 a1, s32 a2) {
     }
     return r;
 }
-
-extern "C" s32 func_000378A0(s32 arg0) {
-    s32 p = arg0 + (0x58 + LAYOUT_103_P4);
-    func_0002C600((VideoStateObj *)(p));
-    func_0002C61C((VideoStateObj *)(p));
-    return 0;
-}
 #endif
 
 #if FW_VERSION < 201
@@ -752,16 +745,16 @@ extern "C" s32 func_000377DC(Class_00043250_Sub *o, u8 flag) {
     o->mtx58.Unlock();
     return r;
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_000378A0(s32 arg0) {
     s32 p = arg0 + (0x58 + LAYOUT_103_P4);
     func_0002C600((VideoStateObj *)(p));
     func_0002C61C((VideoStateObj *)(p));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_000378D4(Class_00043250_Sub *arg0) {
     AvPicNode *temp_v0;
 

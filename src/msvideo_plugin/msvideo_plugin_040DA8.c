@@ -64,7 +64,6 @@ struct DirEntry40F20 {
     u32 unk1C;
 };
 
-
 struct DirCtx40F20 {
     u32 unk0;
     const char *base_path;
@@ -182,8 +181,6 @@ s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
     }
     return count;
 }
-
-
 #endif
 
 #if FW_VERSION == 103
@@ -201,11 +198,9 @@ extern "C" s32 sceIoGetstat(const char *, void *);
 
 extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
 
-
 struct VAlloc4105C {
     ~VAlloc4105C() {}
 };
-
 
 struct Str4105C {
     Str_000069E4 s;
@@ -236,7 +231,6 @@ struct Entry4105C {
     u8 pad8[0x18];
 };
 
-
 struct Obj4105C {
     u32 pad0;
     Str4105C baseStr4;
@@ -247,51 +241,6 @@ struct Obj4105C {
     u32 wAC0;
     u32 countAC4;
 };
-
-
-struct IoStat4105C {
-    u32 mode;
-    u32 attr;
-    s32 size_lo;
-    s32 size_hi;
-    u8 pad10[0x20];
-    u16 m_year;
-    u16 m_month;
-    u16 m_day;
-    u16 m_hour;
-    u16 m_min;
-    u16 m_sec;
-    u8 pad3C[0x24];
-};
-
-extern "C" void func_0004105C(struct Obj4105C *obj) {
-    func_00040C6C(obj);
-    obj->wAC0 = 0;
-    obj->countAC4 = 0;
-    for (u32 d = 100; d < 1000; d++) {
-        u32 bit = d - 100;
-        u32 mask = 1u << (bit & 31);
-        if ((obj->bitmap10[bit >> 5] & mask) != 0) {
-            obj->countAC4 += ((DirCtx40F20 *)obj)->Method_40F20(d, 0);
-        }
-    }
-    Str4105C path;
-    u32 i = 0;
-    s32 fileSize = 0;
-    if (obj->countAC4 > 0) {
-        do {
-            sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", obj->entriesAB8[i].dir2, obj->entriesAB8[i].ch1, obj->entriesAB8[i].file6);
-            path = (Str4105C(obj->baseStr4) + "/") + D_0005315C;
-            IoStat4105C st;
-            if (sceIoGetstat(path.s.buf, &st) == 0) {
-                fileSize = st.size_lo;
-                func_000415B4((u8 *)obj, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
-            }
-            func_000416AC((MsvChapterList *)(obj), i, fileSize);
-        } while (++i < obj->countAC4);
-    }
-    sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
-}
 #endif
 
 #if FW_VERSION == 150
@@ -302,7 +251,6 @@ extern char D_0005315C[];
 struct VAlloc4105C {
     ~VAlloc4105C() {}
 };
-
 
 struct Str4105C {
     Str_000069E4 s;
@@ -345,7 +293,9 @@ struct Obj4105C {
     u32 countAC4;
     s32 wAC8;
 };
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct IoStat4105C {
     u32 mode;
     u32 attr;
@@ -360,13 +310,13 @@ struct IoStat4105C {
     u16 m_sec;
     u8 pad3C[0x24];
 };
-
-extern "C" void func_00040C6C(void *);
-extern "C" s32 sceIoGetstat(const char *, void *);
-extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
 #endif
 
 #if FW_VERSION == 150
+extern "C" void func_00040C6C(void *);
+extern "C" s32 sceIoGetstat(const char *, void *);
+extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
+
 extern "C" s32 Job_isCanceled(void *);
 extern "C" s32 func_00044A74(Ent44FDC *a, Ent44FDC *b);
 
@@ -408,22 +358,6 @@ extern "C" s32 func_0004105C(Obj4105C *obj, void *job) {
 
 #if FW_VERSION == 103
 struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
-
-extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
-    if (a && b) {
-        if (a->major < b->major) return 1;
-        if (b->major < a->major) return -1;
-        if (a->b16 < b->b16) return 1;
-        if (b->b16 < a->b16) return -1;
-        if (a->b17 < b->b17) return 1;
-        if (b->b17 < a->b17) return -1;
-        if (a->b18 < b->b18) return 1;
-        if (b->b18 < a->b18) return -1;
-        if (a->b19 < b->b19) return 1;
-        if (b->b19 < a->b19) return -1;
-    }
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 150
@@ -470,39 +404,15 @@ extern "C" {
     s32 sceIoDclose(s32);
     s32 func_00040D6C(void *, const char *);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" {
     extern char D_0005315C[];
     s32 sce_paf_private_sprintf(char *, const char *, ...);
-}
-
-char *DirCtx40F20::FormatPath(u32 idx, char *out, u32 out_len) {
-    if (out != 0 && idx < count) {
-        u8 *e = (u8 *) ((idx << 5) + (u32) (u8 *) entries);
-        sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d", *(u16 *) (e + 2), *(u8 *) (e + 1), *(u16 *) (e + 6));
-        if ((u32) sce_paf_private_strlen((s32) D_0005315C) < out_len) {
-            sce_paf_private_strcpy(out, D_0005315C);
-            goto done;
-        }
-    }
-    out = 0;
-done:
-    return out;
 }
 #endif
 
 #if FW_VERSION < 201
 extern "C" s32 sce_paf_private_look_ctype_table(s32);
-
-
-
-
-
-
-
-
 
 /* match a name against a pattern ('?' = letter or digit, 'n' = digit) and return the number formed by the 'n' digits, 0 if it differs */
 #endif
@@ -665,9 +575,7 @@ struct Str4105C {
         return Str4105C(*this).Append(src);
     }
 };
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
 struct Entry4105C {
     u8 b0;
     u8 ch1;
@@ -704,7 +612,7 @@ struct IoStat4105C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0004105C(struct Obj4105C *obj) {
     func_00040C6C(obj);
     obj->wAC0 = 0;
@@ -733,9 +641,13 @@ extern "C" void func_0004105C(struct Obj4105C *obj) {
     }
     sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
 }
+#endif
 
+#if FW_VERSION == 100
 struct Ver412E8 { u8 p[0x14]; u16 major; u8 b16, b17, b18, b19; };
+#endif
 
+#if FW_VERSION < 150
 extern "C" s32 func_000412E8(Ver412E8 *a, Ver412E8 *b) {
     if (a && b) {
         if (a->major < b->major) return 1;
@@ -760,7 +672,7 @@ extern "C" {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 char *DirCtx40F20::FormatPath(u32 idx, char *out, u32 out_len) {
     if (out != 0 && idx < count) {
         u8 *e = (u8 *) ((idx << 5) + (u32) (u8 *) entries);

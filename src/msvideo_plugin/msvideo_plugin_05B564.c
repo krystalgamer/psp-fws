@@ -7299,9 +7299,9 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
     s32 temp_v0;
 
     arg0_->size = 8;
-    if (arg0_->minfSize != 0) {
-        func_0005E5BC((Mp4MinfBox *)((u8 *)arg0_ + 0x94));
-        arg0_->size = (s32) (arg0_->size + arg0_->minfSize);
+    if (arg0_->minf.size != 0) {
+        func_0005E5BC(&arg0_->minf);
+        arg0_->size = (s32) (arg0_->size + arg0_->minf.size);
     }
     if (arg0_->mdhdSize != 0) {
         arg0_->mdhdSize = 0x20;
@@ -7324,13 +7324,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005E854);
 
 void func_0005E964(Mp4UdtaBox *arg0_) {
     arg0_->size = 0x18;
-    if (arg0_->sub18Size != 0) {
-        func_0005E9DC((u8 *)arg0_ + 0x18);
-        arg0_->size = (s32) (arg0_->size + arg0_->sub18Size);
+    if (arg0_->titles.size != 0) {
+        func_0005E9DC(&arg0_->titles);
+        arg0_->size = (s32) (arg0_->size + arg0_->titles.size);
     }
-    if (arg0_->sub2CSize != 0) {
-        func_0005EA1C((u8 *)arg0_ + 0x2C);
-        arg0_->size = (s32) (arg0_->size + arg0_->sub2CSize);
+    if (arg0_->meta.size != 0) {
+        func_0005EA1C(&arg0_->meta);
+        arg0_->size = (s32) (arg0_->size + arg0_->meta.size);
     }
 }
 
@@ -7340,9 +7340,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005EA1C);
 
 void func_0005EA5C(Mp4DinfBox *arg0_) {
     arg0_->size = 8;
-    if (arg0_->drefSize != 0) {
-        func_0005EAAC((struct O5EAAC *)((u8 *)arg0_ + 8));
-        arg0_->size = (s32) (arg0_->size + arg0_->drefSize);
+    if (arg0_->dref.size != 0) {
+        func_0005EAAC(&arg0_->dref);
+        arg0_->size = (s32) (arg0_->size + arg0_->dref.size);
     }
 }
 
