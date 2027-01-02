@@ -27,9 +27,7 @@ int func_00002744(AtracInfo *info)
         return 0x80630008;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 int func_000027F8(AtracInfo *info, unsigned int a, unsigned int b)
 {
 	if (b >= info->unk30) {
@@ -66,7 +64,9 @@ u32 func_000028B4(s32 arg0, u32 arg1, u32 arg2) {
     }
     return var_v0;
 }
+#endif
 
+#if FW_VERSION < 201
 int func_000028CC(AtracInfo *info)
 {
 	func_00002918(info);
@@ -74,7 +74,9 @@ int func_000028CC(AtracInfo *info)
 		func_000029CC(info);
 	return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 void func_00002918(AtracInfo *info)
 {
     int n = func_00002218(info);
@@ -114,9 +116,7 @@ INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_00003810);
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038A4);
 
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038B4);
-#endif
 
-#if FW_VERSION < 150
 int func_00002A78(AtracInfo *info) {
     u32 end, a;
 
@@ -169,9 +169,7 @@ c4:
     return 0;
 #endif
 }
-#endif
 
-#if FW_VERSION < 150
 unsigned int func_00002B44(AtracInfo *info)
 {
 	unsigned int base = info->unk40;
@@ -509,9 +507,7 @@ int func_000033A0(AtracInfo *info, unsigned int pos, unsigned int x, unsigned in
 	func_000035A4(info, pos, x, y);
 	return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out)
 {
 	unsigned int a = func_00002044(info, pos);
@@ -539,9 +535,7 @@ void func_00003478(AtracInfo *info, unsigned int pos, AtracBufInfo *out)
 		out->unk18 = (func_000020FC(info, pos) + 1) * info->sampleSize;
 	}
 }
-#endif
 
-#if FW_VERSION < 150
 void func_000035A4(AtracInfo *info, unsigned int pos, unsigned int len1, unsigned int len2)
 {
 	unsigned int start = func_00002044((s32)info, pos);
@@ -578,21 +572,6 @@ void func_000035A4(AtracInfo *info, unsigned int pos, unsigned int len1, unsigne
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION <= 152
-#if FW_VERSION >= 150 && FW_VERSION < 201
-int func_000028CC(AtracInfo *info)
-{
-	func_00002918(info);
-	if ((unsigned int)(info->state - 1) >= 2)
-		func_000029CC(info);
-	return 0;
-}
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000028CC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION <= 152
 void func_00002918(AtracInfo *info)
 {
 	int n = func_00002218(info);
@@ -611,11 +590,7 @@ void func_00002918(AtracInfo *info)
 			info->loopNum--;
 	}
 }
-#endif
 
-
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
 void func_000029CC(SceAtracCtx *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -647,75 +622,17 @@ void func_000029CC(SceAtracCtx *arg0) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000150C);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000153C);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000015E4);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00001648);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000016D4);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00001708);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000019F8);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00001B38);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002050);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002088);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000020E4);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002114);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000214C);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000219C);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002348);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000023C0);
-#endif
-
-#if FW_VERSION >= 350
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000036C0);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000036C4);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000036D8);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000036E8);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_00003718);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_00003728);
-
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_00003850);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000037F8);
-#endif
-
-#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_00003810);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038A4);
 
 INCLUDE_RODATA("nonmatchings/libatrac3plus_100_2744", D_000038B4);
+
+int func_00002DD0(AtracInfo *info);
 #endif
 
 #if FW_VERSION == 150
-int func_00002DD0(AtracInfo *info);
-
 int func_00002A78(AtracInfo *info) {
     u32 end, a;
 
@@ -750,9 +667,9 @@ c4:
     }
     return 0;
 }
-#elif FW_VERSION == 152
-int func_00002DD0(AtracInfo *info);
+#endif
 
+#if FW_VERSION == 152
 int func_00002A78(AtracInfo *info) {
     int ret;
     u32 end, a;
@@ -793,16 +710,6 @@ c4:
     }
     return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002A78);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002660);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002734);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002814);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION <= 152
@@ -853,13 +760,7 @@ unsigned int func_00002C24(AtracInfo *info)
 	}
 	return 0;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002B44);
 
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002C24);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
 unsigned int func_00002CE0(AtracInfo *info) {
     s32 temp_a2;
     s32 temp_s0;
@@ -881,17 +782,7 @@ unsigned int func_00002CE0(AtracInfo *info) {
         return temp_v0;
     return temp_s0;
 }
-#endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002CE0);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002964);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION <= 152
 int func_00002DD0(AtracInfo *info)
 {
 	int ret = -2;
@@ -905,11 +796,7 @@ int func_00002DD0(AtracInfo *info)
 	}
 	return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002DD0);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_00002D84(SceAtracCtx *obj) {
     s32 temp_v0;
     s32 var_s2;
@@ -925,17 +812,7 @@ s32 func_00002D84(SceAtracCtx *obj) {
     }
     return var_s2;
 }
-#endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002D84);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002A60);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002B8C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_00002E3C(AtracInfo *info)
 {
 	unsigned int ret = 0;
@@ -971,11 +848,7 @@ s32 func_00002E3C(AtracInfo *info)
 	}
 	return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E3C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
 u32 func_00003018(u32 a, u32 b, u32 c, u32 d) {
     u32 x = a + c;
     if (a < b) {
@@ -989,21 +862,15 @@ u32 func_00003018(u32 a, u32 b, u32 c, u32 d) {
     }
     return 0;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003018);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
 u32 func_00002FBC(u32 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 temp_v0;
 
     temp_v0 = arg1 + arg2;
     return !((temp_v0 < arg0) & (arg2 < arg3)) ? 0U : temp_v0;
 }
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002FBC);
 #endif
 
 #if FW_VERSION == 150
@@ -1020,17 +887,7 @@ u32 func_00002FBC(u32 arg0, s32 arg1, u32 arg2, u32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002BF0);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002C3C);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002CB4);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002CD4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, unsigned int end, unsigned int lim)
 {
 	unsigned int x;
@@ -1042,13 +899,7 @@ unsigned int func_00002FE0(unsigned int a, unsigned int b, unsigned int start, u
 		return x;
 	return start + (x - end - 1) % (end - start + 1);
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002FE0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_0000302C(AtracInfo *info)
 {
 	s32 ret = 0;
@@ -1068,11 +919,9 @@ s32 func_0000302C(AtracInfo *info)
 	}
 	return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000302C);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
 s32 func_000030A8(SceAtracCtx *arg0) {
     u32 temp_a2;
     u32 temp_a3;
@@ -1099,7 +948,7 @@ s32 func_000030A8(SceAtracCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 unsigned int func_000030D0(AtracInfo *info)
 {
 	unsigned int end = func_000020B4(info, info->unk1C);
@@ -1116,11 +965,7 @@ unsigned int func_000030D0(AtracInfo *info)
 }
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000030D0);
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
 s32 func_00003150(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     s32 var_v1;
     u32 temp_v1;
@@ -1137,46 +982,6 @@ s32 func_00003150(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     }
     return var_v1;
 }
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003150);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002DB8);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E3C);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E68);
-#endif
-
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002E70);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00002ED0);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003054);
-#endif
-
-#if FW_VERSION == 271
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000031C8);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003400);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000034F8);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003580);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000035F4);
-
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003634);
-#endif
-
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003124);
 #endif
 
 #if FW_VERSION == 150
@@ -1218,11 +1023,7 @@ u32 func_0000326C(AtracInfo *info) {
     }
     return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_0000326C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
 u32 func_000032F0(u32 arg0, u32 arg1, u32 arg2) {
     u32 var_a2;
 
@@ -1254,14 +1055,4 @@ void func_00003320(SceAtracCtx *arg0, u32 arg1) {
         }
     }
 }
-#endif
-
-#if FW_VERSION > 152 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_000032D4);
-#endif
-
-#if FW_VERSION > 152 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/libatrac3plus_100_2744", func_00003780);
-#endif
-
 #endif
