@@ -1110,6 +1110,73 @@ char *pseudo_fcvt(char *buf, s32 len, float val) {
     }
     return buf;
 }
+#elif FW_VERSION < 201
+/* The double member is never used here; it is inferred from the code, which
+   keeps the bits of the value in a pseudo of their own (a 64-bit union). */
+char *pseudo_fcvt(char *buf, s32 len, float val) {
+    u8 digits[128];
+    u8 expbuf[128];
+    char *p = buf;
+    u8 *q;
+    s32 exp = 0;
+    u32 mant;
+    union {
+        float f;
+        double d;
+        u32 u;
+    } u;
+
+    if (len == 0)
+        return p;
+    if (val == val) {
+        if (val < 0.0f) {
+            *p++ = '-';
+            len--;
+            if (len == 0)
+                return p;
+            val = -val;
+        }
+        u.f = val;
+        if (__builtin_allegrex_ext(u.u, 0, 31) != 0x7F800000) {
+            if (val < 10000000.0f) {
+                while (val < 10000000.0f) {
+                    val *= 10.0f;
+                    exp--;
+                }
+            } else if (val > 100000000.0f) {
+                while (val > 100000000.0f) {
+                    val *= 0.1f;
+                    exp++;
+                }
+            }
+            u.f = val;
+            mant = __builtin_allegrex_ext(u.u, 0, 23) | 0x800000;
+            sprintf((char *)digits, "%d", mant << (__builtin_allegrex_ext(u.u, 23, 8) - 150));
+            sprintf((char *)expbuf, "e%d", exp + 8);
+            q = digits;
+            *p++ = *q++;
+            len--;
+            if (len == 0)
+                return buf;
+            *p++ = '.';
+            do {
+                if (--len == 0)
+                    break;
+            } while ((*p++ = *q++) != 0);
+            if (--len == 0)
+                return buf;
+            p--;
+            q = expbuf;
+            do {
+                if (--len == 0)
+                    break;
+            } while ((*p++ = *q++) != 0);
+            return buf;
+        }
+        return strncpy(p, "INF", len);
+    }
+    return strncpy(buf, "NaN", len);
+}
 #else
 INCLUDE_ASM("nonmatchings/sysclib", pseudo_fcvt);
 #endif
