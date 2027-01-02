@@ -1796,41 +1796,15 @@ s32 func_00001758(s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001980(void) {
     return D_00002E20;
 }
 
-#endif
-
-#if FW_VERSION == 103
-s32 func_00001980(void) {
-    return D_00002E20;
-}
-#endif
-
-#if FW_VERSION == 102
 void func_0000198C(s32 arg0) {
     D_00002E20 = arg0;
 }
 
-#endif
-
-#if FW_VERSION == 103
-void func_0000198C(s32 arg0) {
-    D_00002E20 = arg0;
-}
-
-void func_00001998(void) {
-    sceKernelDeleteSema(D_00002B80);
-    sceKernelDeleteThread(D_00002B70);
-    sceKernelDeleteEventFlag(D_00002B50);
-    sceKernelDeleteEventFlag(D_00002B90);
-    sceKernelDeleteEventFlag(D_00002B60);
-}
-#endif
-
-#if FW_VERSION == 102
 void func_00001998(void) {
     sceKernelDeleteSema(D_00002B80);
     sceKernelDeleteThread(D_00002B70);
@@ -2188,9 +2162,7 @@ INCLUDE_RODATA("nonmatchings/mediaman", D_00000F5C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/mediaman", D_00000F7C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 module_start(void) {
     s32 intr;
     SceUID ef;
@@ -2212,9 +2184,7 @@ s32 module_start(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", module_start);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterReplaceCallBack);
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterReplaceCallBack);
@@ -2463,15 +2433,11 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdGetDriveStatus);
 s32 sceUmdGetAssignedFlag(void) {
     return D_000012F8;
 }
-#endif
 
-#if FW_VERSION >= 282
 void sceUmdSetAssignedFlag(s32 arg0) {
     D_000012F8 = arg0;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdClearDriveStatus);
 
 void sceUmdSetDriveStatus(u32 arg0) {
@@ -2602,9 +2568,7 @@ INCLUDE_ASM("nonmatchings/mediaman", sceUmdUnRegisterUMDCallBack);
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdActivate);
 
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdDeactivate);
-#endif
 
-#if FW_VERSION >= 282
 s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
@@ -2626,9 +2590,7 @@ s32 sceUmdWaitDriveStatWithTimer(s32 stat, u32 timeout) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 282
 s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
@@ -2650,13 +2612,9 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/mediaman", sceUmdRegisterUMDCallBack);
-#endif
 
-#if FW_VERSION >= 282
 void sceUmdSetDetectUMDCallBackId(s32 arg0) {
     s32 temp_a0;
 
@@ -2740,9 +2698,7 @@ s32 sceUmdWaitDriveStat(s32 stat) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 150
 s32 sceUmdCancelWaitDriveStat(void) {
     u32 oldK1;
     s32 evf;

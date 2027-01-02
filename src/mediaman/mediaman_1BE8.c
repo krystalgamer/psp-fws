@@ -209,32 +209,7 @@ s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
-    u32 oldK1;
-    s32 evf;
-    s32 ret;
-    u32 bits;
-    u32 t;
-
-    oldK1 = shiftK1Noreorder();
-    evf = sceUmdGetUserEventFlagId();
-    if ((stat & 0x3B) == 0) {
-        setK1(oldK1);
-        return 0x80010016;
-    }
-    t = timeout;
-    if (timeout == 0)
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, NULL);
-    else
-        ret = sceKernelWaitEventFlagCB(evf, stat, 1, &bits, &t);
-    sceKernelClearEventFlag(evf, ~stat);
-    setK1(oldK1);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdWaitDriveStatCB(s32 stat, u32 timeout) {
     u32 oldK1;
     s32 evf;
@@ -483,7 +458,7 @@ s32 func_0000235C(void) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000235C(void) {
     s32 ret;
     s32 id;
@@ -511,33 +486,3 @@ fail:
     return id;
 }
 #endif
-
-#if FW_VERSION == 102
-s32 func_0000235C(void) {
-    s32 ret;
-    s32 id;
-    s32 intr;
-    s32 intr2;
-
-    intr = sceKernelCpuSuspendIntr();
-    ret = sceGpioSetPortMode(0x1A, 1);
-    if (ret < 0)
-        goto fail;
-    ret = sceGpioSetIntrMode(0x1A, 4);
-    if (ret < 0)
-        goto fail;
-    sceKernelCpuResumeIntr(intr);
-fail:
-    id = ret;
-    if (ret != 0)
-        return id;
-    id = sceKernelRegisterSubIntrHandler(4, 0x1A, func_00000A00, 0);
-    if (id < 0)
-        return id;
-    intr2 = sceKernelCpuSuspendIntr();
-    sceKernelDisableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(intr2);
-    return id;
-}
-#endif
-
