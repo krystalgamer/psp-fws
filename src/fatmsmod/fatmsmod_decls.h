@@ -135,6 +135,13 @@ typedef struct {
     PfDirInfo info; /* 0x568 */
 } FatmsDirPrivate;
 
+/* argument of ioctl 0x02425051 (read a directory entry with its long name); names inferred */
+typedef struct {
+    struct SceIoDirent *dirent;   /* 0x000 */
+    u16 longNameW[0x100];   /* 0x004 */
+    s32 shortAsLong;        /* 0x204, 1 = give the short name when there is no long one */
+} FatmsDreadArg;
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -696,7 +703,7 @@ extern u32 D_00027DC4[1];
 extern s32 D_00027DCC; /* short-name tail position */
 extern s8 D_00027DD0[1]; /* per drive: 1 = flush after each operation */
 extern s8 D_00027DD1;
-extern s32 D_00027DD4;
+extern u8 *D_00027DD4;
 extern u32 D_00027E44[1];
 extern s32 (*D_000295B0)(s32, s32, s32);
 extern s32 (*D_00029730)(s32, s32, s32);

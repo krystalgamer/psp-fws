@@ -1216,7 +1216,7 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
                             }
                             if (nFree == count) {
                                 found = 2;
-                                slot = (((s32)de - D_00027DD4) % D_0002790C.bytesPerSector) / 32;
+                                slot = (((u8 *)de - D_00027DD4) % D_0002790C.bytesPerSector) / 32;
                                 lastSector = sector + i / (D_0002790C.bytesPerSector >> 5);
                             }
                         }
@@ -1402,7 +1402,7 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
         } else {
             cur->unk2C = cur->de.clusterLo;
         }
-        sector = (u32)de - D_00027DD4;
+        sector = (u8 *)de - D_00027DD4;
         cur->unk38 = D_00027934.sector + sector / D_0002790C.bytesPerSector;
         sector %= D_0002790C.bytesPerSector;
         cur->index = sector >> 5;
@@ -2322,7 +2322,7 @@ s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done
                     cnt = D_0001BCC4.rootSectors;
                 }
             }
-            p = (u8 *)D_00027DD4 + rem + (sec - D_00027800->sector) * bps;
+            p = D_00027DD4 + rem + (sec - D_00027800->sector) * bps;
             left = size - pos;
             s = (cnt - (sec - D_00027800->sector)) * bps - rem;
             if (left <= s) {
@@ -2338,7 +2338,7 @@ s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done
 
                 func_00007718(p, data, n);
                 D_00027800->unk4C |= 0x12;
-                at = p - (u8 *)D_00027DD4;
+                at = p - D_00027DD4;
                 i = sec - D_00027800->sector;
                 for (;; i++) {
                     D_00027800->dirtyMask |= 1 << i;
@@ -2461,7 +2461,7 @@ s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done
                     cnt = D_0001BCC4.rootSectors;
                 }
             }
-            p = (u8 *)D_00027DD4 + rem + (sec - D_00027800->sector) * bps;
+            p = D_00027DD4 + rem + (sec - D_00027800->sector) * bps;
             left = size - pos;
             s = (cnt - (sec - D_00027800->sector)) * bps - rem;
             if (left <= s) {
@@ -2477,7 +2477,7 @@ s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done
 
                 func_00007718(p, data, n);
                 D_00027800->unk4C |= 0x12;
-                at = p - (u8 *)D_00027DD4;
+                at = p - D_00027DD4;
                 i = sec - D_00027800->sector;
                 for (;; i++) {
                     D_00027800->dirtyMask |= 1 << i;
@@ -4239,7 +4239,7 @@ s32 func_0000A3AC(PfDirCursor *cur) {
     func_000072F0(cur);
     index = cur->index;
     unk38 = cur->unk38;
-    unk34 = *(u32 *)((u8 *)cur + 0x34);
+    unk34 = cur->unk34;
     while (func_00006414(cur, D_00027B98, 1, 0) != -1) {
         if (func_0000A99C(cur) == -1)
             return -1;
@@ -4248,7 +4248,7 @@ s32 func_0000A3AC(PfDirCursor *cur) {
         return -1;
     cur->index = index;
     cur->unk38 = unk38;
-    *(u32 *)((u8 *)cur + 0x34) = unk34;
+    cur->unk34 = unk34;
     return 0;
 }
 #endif
@@ -4941,7 +4941,7 @@ s32 func_0000AFD0(u32 *outSec) {
     if (func_0000A698(D_00027DD4, 0, 1) == -1) {
         return -1;
     }
-    func_0000B418((u8 *)D_00027DD4 + 0x2C, clus);
+    func_0000B418(&D_00027DD4[0x2C], clus);
     for (i = 0; i < 2; i++) {
         if (func_0000A744(D_00027DD4, D_0002790C.unk1C * i, 1) == -1) {
             return -1;
@@ -4950,7 +4950,7 @@ s32 func_0000AFD0(u32 *outSec) {
     if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
         return -1;
     }
-    func_0000B418((u8 *)D_00027DD4 + 0x1EC, clus);
+    func_0000B418(&D_00027DD4[0x1EC], clus);
     for (i = 0; i < 2; i++) {
         if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == -1) {
             return -1;

@@ -1115,7 +1115,7 @@ s32 func_00010A64(PfDirCursor *cur) {
         }
     }
     func_00007718(cur, ent, 0x20);
-    sector = (u32)ent - D_00027DD4;
+    sector = (u8 *)ent - D_00027DD4;
     D_00027934.unk38 = D_00027934.sector + sector / D_0002790C.bytesPerSector;
     D_00027934.index = (sector % D_0002790C.bytesPerSector) >> 5;
     if (D_000276E4->flags & 0x1000) {

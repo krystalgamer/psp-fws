@@ -657,8 +657,8 @@ s32 func_0000CC94(s8 drive, s32 arg) {
         if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
             goto err;
         }
-        func_0000B418((u8 *)(D_00027DD4 + 0x1EC), 0);
-        func_0000B418((u8 *)(D_00027DD4 + 0x1E8), -1);
+        func_0000B418(&D_00027DD4[0x1EC], 0);
+        func_0000B418(&D_00027DD4[0x1E8], -1);
         for (i = 0, j = -1; i < 2; i++) { /* j holds the error value */
             if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == j) {
                 goto err;
@@ -862,8 +862,8 @@ s32 func_0000CC94(s8 drive, s32 arg) {
         if (func_0000A698(D_00027DD4, D_0002790C.unk1A, 1) == -1) {
             goto err;
         }
-        func_0000B418((u8 *)(D_00027DD4 + 0x1EC), 0);
-        func_0000B418((u8 *)(D_00027DD4 + 0x1E8), -1);
+        func_0000B418(&D_00027DD4[0x1EC], 0);
+        func_0000B418(&D_00027DD4[0x1E8], -1);
         for (i = 0, j = -1; i < 2; i++) { /* j holds the error value */
             if (func_0000A744(D_00027DD4, D_0002790C.unk1A + D_0002790C.unk1C * i, 1) == j) {
                 goto err;
@@ -4109,7 +4109,7 @@ s32 func_00010A64(PfDirCursor *cur) {
 #endif
     }
     func_00007718(cur, ent, 0x20);
-    sector = (u32)ent - D_00027DD4;
+    sector = (u8 *)ent - D_00027DD4;
     D_00027934.unk38 = D_00027934.sector + sector / D_0002790C.bytesPerSector;
     D_00027934.index = (sector % D_0002790C.bytesPerSector) >> 5;
     if (D_000276E4->flags & 0x1000) {
