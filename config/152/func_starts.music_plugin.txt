@@ -324,3 +324,5 @@ func_0003DD24 = 0x0003DD24; // type:func
 func_0004BCB8 = 0x0004BCB8; // type:func
 func_0005AA20 = 0x0005AA20; // type:func
 _Z13func_0003E844i = 0x00041FA0; // type:func
+func_00022898 = 0x00023D70; // type:func
+func_00022A64 = 0x00023F3C; // type:func

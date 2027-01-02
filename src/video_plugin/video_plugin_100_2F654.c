@@ -1,11 +1,13 @@
 /* cflags: -O2 -ffunction-sections */
 /* cst: unmerged */
 /* cst4: first */
+/* comdat-elsewhere: _ZTVN3paf7PhEventE _ZN3paf7PhEventD1Ev _ZN3paf7PhEventD0Ev */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #if FW_VERSION >= 103
 #define PAF_SPRIM_CLASS 1
+#define PAF_NO_PRAGMA_INTERFACE 1
 #endif
 #include "video_plugin_decls.h"
 
@@ -1400,6 +1402,7 @@ public:
     u32 n;                      /* 0xB4 */
     struct Vtx { f32 uv[2], normal[3], pos[3]; } vtx[24];
     VidQuadPrim(paf::PhSRender &render);
+    virtual ~VidQuadPrim() {}
     void SetQuads(u32 count);
     s32 Draw(const paf::PhWidget *w, s32 idx, const vec4 &inCol);
 };
@@ -1419,6 +1422,7 @@ public:
     vec4 uv0;
     vec4 uv1;
     VidStripPrim(paf::PhSRender &render);
+    virtual ~VidStripPrim() {}
     void SetPicture(const paf::SurfaceRCPtr<paf::Surface> &left, const paf::SurfaceRCPtr<paf::Surface> &right, u32 w, u32 h);
     virtual int Render(const paf::PhWidget *w, const vec4 &inCol);
 };
@@ -1825,7 +1829,7 @@ int VidScreen::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int idx) {
 }
 
 struct Frame_3057C;
-/* a subtitle picture with 16 colours, for a 704 x 480 screen */
+/* a subtitle picture with 16 colours, for a 704 x 480 screen; name inferred */
 struct Subpicture {
     s32 id[2];
     u8 pad8[4];
@@ -2744,9 +2748,7 @@ void Obj31094::Method_31094(s32 idx, bool odd) {
     u8 *buf2 = self->b410 ? buf : 0;
     s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
     if (r != 0) {
-        /* two or (1.03) three empty strings of removed messages follow */
-        static const char kEmFmt[PER_FW(8, 20, 16, 16)] = "em:%d\n";
-        sce_paf_private_printf(kEmFmt, r);
+        sce_paf_private_printf("em:%d\n", r);
     }
     self->surf94->Unlock();
 }
@@ -3024,212 +3026,4 @@ s32 func_00031E38(u8 a0) {
     if (i >= 2) i = 0;
     return sceMpegbase_AC9E717E(0x200, (s32)D_00045968 + i * 0x16);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-Class_00044830::~Class_00044830() {
-}
-
-Class_00044818::~Class_00044818() {
-}
-
-Class_00044780::~Class_00044780() {
-    this->vptr8 = &D_00044830;
-}
-
-void func_00031F3C(VideoStateObj *arg0, s32 arg1) {
-    arg0->unk04 = arg1;
-}
-
-void func_00031F44(PhSRenderWrap *arg0, s32 arg1, bool arg2) {
-    arg0->render.SetStyle((int) (arg1), arg2);
-}
-
-void func_00031F64(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.SetStyle((int) (arg1), (int) (arg2));
-}
-
-void func_00031F80(PhSRenderWrap *arg0, s32 arg1, float farg0) {
-    arg0->render.SetStyle((int) (arg1), (float) (farg0));
-}
-
-void func_00031F9C(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
-}
-
-extern "C" s32 func_00031FB8(void **a0, s32 a1, s32 a2, u8 a3) {
-    if (a1 == 0) {
-        return ((s32 (*)(void **, s32, u8))(*(void ***)a0)[3])(a0, a2, a3);
-    }
-    return -1;
-}
-
-s32 func_00031FFC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[4])(arg0, arg2, arg3);
-}
-
-s32 func_0003203C(s32 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32)) ((s32 *) *arg0)[5])(arg0, arg2);
-}
-
-s32 func_00032078(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[6])(arg0, arg2, arg3);
-}
-
-void func_000320B8(VideoPluginVt **arg0, s32 arg1, s32 arg2) {
-    ((s32 (*)(void *, s32, s32))(*arg0)->fn0C)(arg0, arg1, arg2 & 0xFF);
-}
-
-void func_000320DC(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn10)();
-}
-
-void func_00032100(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn14)();
-}
-
-void func_00032124(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn18)();
-}
-
-void func_00032148(VideoPluginVt **arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ((s32 (*)(void *, s32, s32, s32))(*arg0)->fn1C)(arg0, arg1, arg2, arg3 & 0xFF);
-}
-
-void func_0003216C(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn20)();
-}
-
-void func_00032190(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn24)();
-}
-
-void func_000321B4(VideoPluginVt **arg0) {
-    ((M2C_UNK (*)())(*arg0)->fn28)();
-}
-
-void func_000321D8(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.GetStyle((int) (arg1), *(bool *) (arg2));
-}
-
-void func_000321F4(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.GetStyle((int) (arg1), *(int *) (arg2));
-}
-
-void func_00032210(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.GetStyle((int) (arg1), *(float *) (arg2));
-}
-
-void func_0003222C(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
-    arg0->render.GetStyle((int) (arg1), *(vec4 *) (arg2));
-}
-
-s32 func_00032248(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[19])(arg0, arg2, arg3);
-}
-
-s32 func_00032288(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[20])(arg0, arg2, arg3);
-}
-
-s32 func_000322C8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[21])(arg0, arg2, arg3);
-}
-
-s32 func_00032308(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (arg1 != 0) {
-        return -1;
-    }
-    return ((s32 (*)(s32 *, s32, s32)) ((s32 *) *arg0)[22])(arg0, arg2, arg3);
-}
-
-void func_00032348(void) {
-
-}
-
-s32 func_00032350(void) {
-    return -1;
-}
-
-s32 func_00032358(void) {
-    return -1;
-}
-
-s32 func_00032360(void) {
-    return -1;
-}
-
-s32 func_00032368(void) {
-    return -1;
-}
-
-s32 func_00032370(void) {
-    return 0;
-}
-
-s32 func_00032378(void) {
-    return 0;
-}
-
-s32 func_00032380(void) {
-    return 1;
-}
-
-void func_00032388(void) {
-
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00035B6C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00035BD8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00035C4C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_000347C4);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_000446E8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_000495D8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00049618);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00047568);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00044780);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00044818);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00044830);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00044838);
 #endif

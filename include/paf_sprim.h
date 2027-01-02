@@ -63,47 +63,48 @@ public:
     virtual int Sprite(PhWidget const*, int, int, vec4 const&);
 };
 
-/* an appearance drawn with sprites; name inferred. The methods are inline in the original: the using module has copies of them */
+/* an appearance drawn with sprites; name inferred. Every unit that uses it gets its own copies of the inline functions */
 class PhSAppear {
 public:
     PhWidget *owner;            /* 0x04 */
     PhSRender render;           /* 0x08 */
     PhSAppear(PhWidget *w) : owner(w) {}
     virtual ~PhSAppear() {}
-    virtual void SetOwner(PhWidget *w);
-    virtual int SetRenderStyle(int id, bool v);
-    virtual int SetRenderStyle(int id, int v);
-    virtual int SetRenderStyle(int id, float v);
-    virtual int SetRenderStyle(int id, vec4 const &v);
-    virtual int SetRenderStyle(int idx, int id, bool v);
-    virtual int SetRenderStyle(int idx, int id, int v);
-    virtual int SetRenderStyle(int idx, int id, float v);
-    virtual int SetRenderStyle(int idx, int id, vec4 const &v);
-    virtual int SetStyle(int id, bool v);
-    virtual int SetStyle(int id, int v);
-    virtual int SetStyle(int id, float v);
-    virtual int SetStyle(int id, vec4 const &v);
-    virtual int SetStyle(int idx, int id, bool v);
-    virtual int SetStyle(int idx, int id, int v);
-    virtual int SetStyle(int idx, int id, float v);
-    virtual int SetStyle(int idx, int id, vec4 const &v);
-    virtual int GetStyle(int id, bool &v);
-    virtual int GetStyle(int id, int &v);
-    virtual int GetStyle(int id, float &v);
-    virtual int GetStyle(int id, vec4 &v);
-    virtual int GetStyle(int idx, int id, bool &v);
-    virtual int GetStyle(int idx, int id, int &v);
-    virtual int GetStyle(int idx, int id, float &v);
-    virtual int GetStyle(int idx, int id, vec4 &v);
-    virtual void SetSize(vec4 const &);
-    virtual int SetTexture(SurfaceRCPtr<Surface> const &, int);
-    virtual int GetTexture(SurfaceRCPtr<Surface> &, int);
-    virtual int vfunc78();
-    virtual int vfunc7C();
-    virtual int vfunc80();
-    virtual int vfunc84();
-    virtual int vfunc88();
-    virtual void Draw();
+    virtual void SetOwner(PhWidget *w) { owner = w; }
+    /* settings of the renderer; those with an index take only index 0 */
+    virtual int SetRenderStyle(int id, bool v) { return render.SetStyle(id, v); }
+    virtual int SetRenderStyle(int id, int v) { return render.SetStyle(id, v); }
+    virtual int SetRenderStyle(int id, float v) { return render.SetStyle(id, v); }
+    virtual int SetRenderStyle(int id, vec4 const &v) { return render.SetStyle(id, v); }
+    virtual int SetRenderStyle(int idx, int id, bool v) { return idx == 0 ? SetRenderStyle(id, v) : -1; }
+    virtual int SetRenderStyle(int idx, int id, int v) { return idx == 0 ? SetRenderStyle(id, v) : -1; }
+    virtual int SetRenderStyle(int idx, int id, float v) { return idx == 0 ? SetRenderStyle(id, v) : -1; }
+    virtual int SetRenderStyle(int idx, int id, vec4 const &v) { return idx == 0 ? SetRenderStyle(id, v) : -1; }
+    virtual int SetStyle(int id, bool v) { return SetRenderStyle(id, v); }
+    virtual int SetStyle(int id, int v) { return SetRenderStyle(id, v); }
+    virtual int SetStyle(int id, float v) { return SetRenderStyle(id, v); }
+    virtual int SetStyle(int id, vec4 const &v) { return SetRenderStyle(id, v); }
+    virtual int SetStyle(int idx, int id, bool v) { return SetRenderStyle(idx, id, v); }
+    virtual int SetStyle(int idx, int id, int v) { return SetRenderStyle(idx, id, v); }
+    virtual int SetStyle(int idx, int id, float v) { return SetRenderStyle(idx, id, v); }
+    virtual int SetStyle(int idx, int id, vec4 const &v) { return SetRenderStyle(idx, id, v); }
+    virtual int GetStyle(int id, bool &v) { return render.GetStyle(id, v); }
+    virtual int GetStyle(int id, int &v) { return render.GetStyle(id, v); }
+    virtual int GetStyle(int id, float &v) { return render.GetStyle(id, v); }
+    virtual int GetStyle(int id, vec4 &v) { return render.GetStyle(id, v); }
+    virtual int GetStyle(int idx, int id, bool &v) { return idx == 0 ? GetStyle(id, v) : -1; }
+    virtual int GetStyle(int idx, int id, int &v) { return idx == 0 ? GetStyle(id, v) : -1; }
+    virtual int GetStyle(int idx, int id, float &v) { return idx == 0 ? GetStyle(id, v) : -1; }
+    virtual int GetStyle(int idx, int id, vec4 &v) { return idx == 0 ? GetStyle(id, v) : -1; }
+    virtual void SetSize(vec4 const &) {}
+    virtual int SetTexture(SurfaceRCPtr<Surface> const &, int) { return -1; }
+    virtual int GetTexture(SurfaceRCPtr<Surface> &, int) { return -1; }
+    virtual int vfunc78() { return -1; }
+    virtual int vfunc7C() { return -1; }
+    virtual int vfunc80() { return 0; }
+    virtual int vfunc84() { return 0; }
+    virtual int vfunc88() { return 1; }
+    virtual void Draw() {}
 };
 
 #endif /* PAF_SPRIM_H */

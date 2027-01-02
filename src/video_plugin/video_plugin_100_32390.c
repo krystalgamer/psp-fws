@@ -108,7 +108,7 @@ extern "C" void func_00033558(struct Obj33558 *, s32, void *);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032390);
+INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044838);
 
 /* the rows of the control panel */
 extern "C" const PanelRow D_00044848[3] = { { 0, 7 }, { 8, 16 }, { 17, 18 } };

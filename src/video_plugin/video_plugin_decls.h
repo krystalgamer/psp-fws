@@ -411,7 +411,9 @@ struct VpObj10DC4 {
 };
 #endif
 #include "vsh.h"
+#ifndef PAF_NO_PRAGMA_INTERFACE     /* a unit that emits its own inline members and vtables defines this */
 #pragma interface
+#endif
 struct Args371C8;
 struct Blk34;
 struct CF;

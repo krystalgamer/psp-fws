@@ -394,18 +394,96 @@ struct Obj499F4 {
     s32 unk1C;
     s32 unk20;
     s32 unk24;
-    s32 unk28;
+    MusicIoBuf4000 *unk28;
 };
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* reads the ID3v2 tag header: at the start (flag), since 1.50 also at 0x80, or 10 bytes before the end (the footer) */
+extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
+    MusicIoBuf4000 *h = obj->unk28;
+    if (h == 0) {
+        *out = -1;
+        return 0;
+    }
+    void *p;
+    if (flag != 0) {
+        if (obj->unk20 != 0) {
+            if (obj->unk20 == 1) {
+                *out = 0x1000;
+                return 1;
+            }
+        } else {
+            *out = 0x1008;
+            return 0;
+        }
+        p = func_0004D020(h, 0, 10, 0, out);
+    } else {
+        if (obj->unk24 != 0) {
+            if (obj->unk24 == 1) {
+                *out = 0x1000;
+                return 1;
+            }
+        } else {
+            *out = 0x1008;
+            return 0;
+        }
+        p = func_0004D020(h, 10, 10, 1, out);
+    }
+    if (p == 0) {
+        if (*out != 0x1007) {
+            return 0;
+        }
+        if (flag != 0) {
+            obj->unk20 = 0;
+        } else {
+            obj->unk24 = 0;
+        }
+        *out = 0x1006;
+        return 0;
+    }
+    if (func_0004B930(obj->unk4, p) != 0) {
+        if (flag != 0) {
+            obj->unk20 = 1;
+            obj->unk10 = 1;
+            obj->unk1C = 0;
+        } else {
+            obj->unk24 = 1;
+            obj->unk10 = 2;
+            obj->unk1C = func_0004D008(obj->unk28) - func_0004B9F8(obj->unk4) - 0x14;
+        }
+        *out = 0x1000;
+        return 1;
+    }
+    if (flag != 0) {
+        p = func_0004D020(obj->unk28, 0x80, 10, 0, out);
+        if (p == 0) {
+            if (*out != 0x1007) {
+                return 0;
+            }
+        } else if (func_0004B930(obj->unk4, p) != 0) {
+            obj->unk1C = 0x80;
+            *out = 0x1000;
+            obj->unk20 = 1;
+            obj->unk10 = 1;
+            return 1;
+        }
+        obj->unk20 = 0;
+    } else {
+        obj->unk24 = 0;
+    }
+    *out = 0x1006;
+    return 0;
+}
+#endif
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000499F4);
 #endif
 #endif
 
 #if FW_VERSION < 150
 extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
-    s32 h = obj->unk28;
+    s32 h = (s32) obj->unk28; /* pointer held in int: reproduces the original source */
     if (h == 0) {
         *out = -1;
         return 0;
@@ -420,7 +498,7 @@ extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
             *out = 0x1000;
             return 1;
         }
-        p = func_0004D020(h, 0, 10, 0, out);
+        p = func_0004D020((void *) h, 0, 10, 0, out);
     } else {
         if (obj->unk24 == 0) {
             *out = 0x1008;
@@ -430,7 +508,7 @@ extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
             *out = 0x1000;
             return 1;
         }
-        p = func_0004D020(h, 10, 10, 1, out);
+        p = func_0004D020((void *) h, 10, 10, 1, out);
     }
     if (p == 0) {
         if (*out != 0x1007) {
@@ -460,7 +538,7 @@ extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
     } else {
         obj->unk24 = 1;
         obj->unk10 = 2;
-        obj->unk1C = func_0004D008((MusicIoBuf4000 *)obj->unk28) - 0x14;
+        obj->unk1C = func_0004D008(obj->unk28) - 0x14;
     }
     *out = 0x1000;
     return 1;

@@ -81,7 +81,7 @@ struct Node3B588 {
     char *pathPtr;
     char pathBuf[0x44];
 #if FW_VERSION >= 150 && FW_VERSION < 201
-    char *unk58_150;
+    const u16 *url58;
 #endif
     s32 flags;        /* +0x58 */
     u8 *title;        /* +0x5C */
@@ -221,15 +221,20 @@ static inline Node3B588 *getDev3B588(Node3B588 *self) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E1A8);
+#if FW_VERSION < 201
+/* how text without an encoding of its own is marked */
+#if FW_VERSION >= 150
+#define TEXT_ENC_PLAIN 0xF0
+
+/* a file's long name, as an URL */
+struct LongName3E580 : public UrlName3C3BC {
+    LongName3E580() { func_0003C3A4(this); }
+    ~LongName3E580() { func_0003C644((s32 **) this); }
+};
+#else
+#define TEXT_ENC_PLAIN 3
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E580);
-#endif
-
-#if FW_VERSION < 150
 s32 Node3B588::Method_3B588() {
     Node3B588 *dev = getDev3B588(this);
     if (dev == NULL) {
@@ -246,9 +251,6 @@ s32 Node3B588::Method_3B588() {
 
     Tag3B588 tag;
     u8 tagBuf[0x400];
-    IoStat3B588 st;
-    u16 ch;
-    s32 track, total, dur, bitrate, samplerate;
     s32 ret;
     s32 r;
 
@@ -265,13 +267,43 @@ s32 Node3B588::Method_3B588() {
         sce_paf_private_memcpy(p, tag.buf, tag.size);
         this->titleLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: this->titleEnc = 3; break;
+        case 0: this->titleEnc = TEXT_ENC_PLAIN; break;
         case 1: this->titleEnc = 0x2084; break;
         case 2: this->titleEnc = 0x84; break;
         case 3: this->titleEnc = 0x3084; break;
         default: this->titleEnc = 0; break;
         }
     } else {
+#if FW_VERSION >= 150
+        /* the name comes from the file's URL if it has one */
+        const u16 *longName = this->url58;
+        if (longName == NULL || *longName == 0) {
+            goto useName;
+        }
+        {
+            LongName3E580 url;
+            func_0004224C(&url, longName);
+            u16 *name = func_0004240C(&url);
+            if (name != NULL) {
+                s32 len = 0;
+                for (u16 *c = name; *c != 0; c++) {
+                    len += 2;
+                }
+                this->title = new u8[len + 2];
+                if (this->title == NULL) {
+                    func_0003F6D4(&reader);
+                    return 0x8007000E;
+                }
+                sce_paf_private_memset(this->title, 0, len + 2);
+                sce_paf_private_memcpy(this->title, name, len);
+                this->titleLen = len;
+                this->titleEnc = 0x1084;
+            }
+        }
+        goto named;
+    useName:
+        {
+#endif
         char *fname = getPath3B588(this);
         char *colon = sce_paf_private_strrchr(fname, ':');
         if (colon != NULL) {
@@ -299,8 +331,16 @@ s32 Node3B588::Method_3B588() {
         sce_paf_private_memcpy(p, fname, flen - 4);
         sce_paf_private_memset(this->title + flen - 4, 0, 2);
         this->titleLen = nlen;
-        this->titleEnc = 3;
+        this->titleEnc = TEXT_ENC_PLAIN;
+#if FW_VERSION >= 150
+        }
+    named:;
+#endif
     }
+
+    IoStat3B588 st;
+    u16 ch;
+    s32 track, total, dur, bitrate, samplerate;
 
     tag.size = 0x400;
     tag.buf = tagBuf;
@@ -315,7 +355,7 @@ s32 Node3B588::Method_3B588() {
         sce_paf_private_memcpy(p, tag.buf, tag.size);
         this->artistLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: this->artistEnc = 3; break;
+        case 0: this->artistEnc = TEXT_ENC_PLAIN; break;
         case 1: this->artistEnc = 0x2084; break;
         case 2: this->artistEnc = 0x84; break;
         case 3: this->artistEnc = 0x3084; break;
@@ -336,7 +376,7 @@ s32 Node3B588::Method_3B588() {
         sce_paf_private_memcpy(p, tag.buf, tag.size);
         this->albumLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: this->albumEnc = 3; break;
+        case 0: this->albumEnc = TEXT_ENC_PLAIN; break;
         case 1: this->albumEnc = 0x2084; break;
         case 2: this->albumEnc = 0x84; break;
         case 3: this->albumEnc = 0x3084; break;
@@ -357,7 +397,7 @@ s32 Node3B588::Method_3B588() {
         sce_paf_private_memcpy(p, tag.buf, tag.size);
         this->genreLen = tag.size;
         switch (tag.base.unk4) {
-        case 0: this->genreEnc = 3; break;
+        case 0: this->genreEnc = TEXT_ENC_PLAIN; break;
         case 1: this->genreEnc = 0x2084; break;
         case 2: this->genreEnc = 0x84; break;
         case 3: this->genreEnc = 0x3084; break;
@@ -374,16 +414,14 @@ s32 Node3B588::Method_3B588() {
     }
 
     {
-        char *codec;
-        codec = new char[4];
-        this->codec = codec;
-        if (__builtin_expect(codec == NULL, 1)) {
+        this->codec = new char[4];
+        if (this->codec == NULL) {
             func_0003F6D4(&reader);
             return 0x8007000E;
         }
-        sce_paf_private_strcpy(codec, "MP3");
+        sce_paf_private_strcpy(this->codec, "MP3");
         this->codecLen = sce_paf_private_strlen((s32)"MP3");
-        this->codecEnc = 3;
+        this->codecEnc = TEXT_ENC_PLAIN;
     }
 
     dur = 0;
