@@ -987,7 +987,7 @@ UsbbdDescRef *func_00000EE0(s32 speed, s32 *numStrings) {
 INCLUDE_ASM("nonmatchings/usb", func_00000EE0);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 /* Look for product id pid in the id storage list that starts at leaf 0x41 (header, count, then 0x44-byte entries of an id
    and its strings, which may cross a leaf border): 0 no list, 0x80 found (entry in strBuf), 0x40 not found. */
 
@@ -999,6 +999,7 @@ s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
     s32 i;
     u32 size;
     u8 *dst;
+    s32 ret;
 
     if (!sceIdStorageIsFormatted())
         return 0;
@@ -1013,7 +1014,8 @@ s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
         size = leafSize - offset;
         if (size > 0x44)
             size = 0x44;
-        if (sceIdStorageLookup(key, offset, strBuf, size) < 0)
+        ret = sceIdStorageLookup(key, offset, strBuf, size);
+        if (ret < 0)
             return 0x40;
         if (size < 0x44) {
             /* the entry goes on in the next leaf */
@@ -1023,7 +1025,8 @@ s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
             offset = 0;
             dst = (u8 *)strBuf + size;
             size = 0x44 - size;
-            if (sceIdStorageLookup(key, 0, dst, size) < 0)
+            ret = sceIdStorageLookup(key, 0, dst, size);
+            if (ret < 0)
                 return 0x40;
         } else {
             offset += size;
@@ -1037,7 +1040,7 @@ s32 func_000017B8(u32 pid, void *hdrBuf, void *strBuf) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/usb", func_000017B8);
 #endif
 
