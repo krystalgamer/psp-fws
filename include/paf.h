@@ -420,7 +420,7 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     void SetRot_ontimer(vec4 const&, paf::PhWidget*, int);
-#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
+#if FW_VERSION <= 152
     vec4 GetRot(paf::PhWidget*, vec4 const&, int);
 #endif
     int ReorderChildren(const PhWidget *child, const PhWidget *before, int a);
@@ -576,7 +576,7 @@ public:
     virtual int vfuncCC(int item);
     virtual void vfuncD0(s32, s32);
     void Redraw();
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhList(PhWidget *parent, PhAppear *appear);
 #endif
     int SetItemNum(int);
@@ -624,7 +624,7 @@ public:
 
 class PhMenuList : public PhList {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhMenuList(PhWidget *parent, PhAppear *appear);
 #endif
     virtual ~PhMenuList();
@@ -661,6 +661,10 @@ public:
     float unk6F4;
     u8 pad6F8[4];
     PhWidget *unk6FC;
+#else
+    s32 unk6D4;
+    float unk6D8[10];
+    PhWidget *unk700;
 #endif
 #else
     u8 unk350[0x6D0 - sizeof(PhList)];
@@ -747,6 +751,9 @@ public:
     PhNumSpin(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
+#if FW_VERSION >= 150
+    int SetVisibleDigit(int n);
+#endif
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
 #if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     bool ownDigitTexts;         /* 0x674: digitTexts were created here, not passed to Create() */
@@ -768,7 +775,7 @@ class PhSRender;
 
 class PhScroll : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhScroll(PhWidget *parent, PhAppear *appear);
 #endif
     static const char *WidgetType();
@@ -874,7 +881,7 @@ class PhSRender;
 
 class PhProgress : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhProgress(PhWidget *parent, PhAppear *appear);
     s32 unk330;
     float unk334;
@@ -892,7 +899,7 @@ public:
 
 class PhIPAddr : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhIPAddr(PhWidget *parent);
 #endif
     static const char *WidgetType();
@@ -932,7 +939,7 @@ public:
 
 class PhXmBar : public PhWidget {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhXmBar(PhWidget *parent, PhAppear *appear);
 #endif
     static const char *WidgetType();

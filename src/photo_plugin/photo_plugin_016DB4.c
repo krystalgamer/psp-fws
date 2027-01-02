@@ -323,9 +323,31 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC2EiPKhi);
+PhExif::PhExif(s32 pos, const u8 *data, s32 len) : big(1), tiffPos(pos + 6) {
+    const u8 *p = data + 6;
+    const u8 *base = p;
+    s32 val;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC1EiPKhi);
+    val = data[6];
+    val <<= 8;
+    val |= data[7];
+    big = val == 0x4D4D;
+    p += 2;
+    func_0002CB04(p, 2, big);
+    p += 2;
+    val = func_0002CB04(p, 4, big);
+    if (val < 8) {
+        return;
+    }
+    u32 ifd1 = ReadIfd(val, base, len, &map);
+    PhMapVal *sub = Find(0x8769);
+    if (sub != NULL) {
+        ReadIfd(func_0002CAA8((Unk_func_0002CAA8_0 *) sub), base, len, &map);
+    }
+    if (ifd1 != 0) {
+        ReadIfd(ifd1, base, len, &map2);
+    }
+}
 
 extern "C" void func_0002CB84(PhTagMap *m);
 

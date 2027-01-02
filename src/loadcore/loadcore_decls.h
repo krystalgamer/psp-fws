@@ -89,7 +89,7 @@ typedef struct {
     u32 maxAllocSize; /* 0x14 */
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
-    s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
+    enum { ELF_TYPE_INVALID = -1, ELF_TYPE_PRX = 1, ELF_TYPE_PRX2, ELF_TYPE_ELF } elfType; /* 0x20, 1 = PRX, 2 = ELF */
     u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
@@ -441,9 +441,12 @@ void func_00002F64(void);
 void func_00002F80(void *arg0, u32 arg1);
 s32 func_0000326C(void *arg0);
 s32 func_000039F4(s32 arg0);
-void func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
-void func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
-void func_00003F4C(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+#if FW_VERSION >= 150
+s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+#endif
+s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+s32 func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
+extern s32 g_useNewLoader; /* name inferred */
 s32 func_00004404(void);
 s32 func_000046C4(s32 arg0);
 void func_00004A00(u32 *src, u32 *dst, u32 size);
@@ -480,7 +483,7 @@ s32 func_000066E8(s32 arg0);
 void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size);
 SceModule *sceKernelAllocModule(SceLoadCoreExecFileInfo *execInfo);
 void sceKernelAssert(s32 ok, s32 unk);
-s32 sceKernelAssignModule(void *, void *);
+s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelCallUIDObjCommonFunction();
 void *sceKernelCreateAssignModule(void *arg0);
 SceUID sceKernelCreateHeap(SceUID partitionid, SceSize size, s32 unk, const char *name);
@@ -582,11 +585,20 @@ typedef struct {
 /* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
 typedef struct {
     u32 r_offset;
-    u8 r_type;
-    u8 r_ofsBase; /* segment that holds the relocated word */
-    u16 r_addrBase; /* segment whose address is added */
+    union {
+        struct {
+            u8 r_type;
+            u8 r_ofsBase; /* segment that holds the relocated word */
+            u16 r_addrBase; /* segment whose address is added */
+        };
+        u32 r_info; /* the three fields as one word (1.50 - 1.52) */
+    };
 } SceElf32PspRel;
+#if FW_VERSION < 152
 s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize);
+#else
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, u32 *segSize, s32 numSegs, SceElf32PspRel *rel, s32 count);
+#endif
 
 s32 sceKernelUnLinkLibraryEntries(u32 arg0, u32 arg1);
 

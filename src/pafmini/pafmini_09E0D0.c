@@ -1007,7 +1007,160 @@ extern "C" s32 func_00086008(XmItemPrims_86008 *arg0, s32 sel, s32 v, s32 w) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_09E0D0", func_000860B4);
+extern "C" s32 func_00049EAC(...);
+struct Surf_860B4 {
+    u8 p0[0x18];
+    s32 w;
+    s32 h;
+};
+
+/* reference to the icon image; the inline null test is needed for the original register choice */
+struct SurfRef_860B4 {
+    Surf_860B4 *p;
+    bool operator!() const { return p == 0; }
+    Surf_860B4 *operator->() const { return p; }
+};
+
+struct Text_860B4 {
+    u8 p0[0x10];
+    float f10;
+};
+
+struct Obj_860B4 {
+    u8 p0[0x30];
+    float f030;
+    u8 p34[0xC];
+    vec4 v040;
+    vec4 v050;
+    vec4 v060;
+    u8 p70[0x14];
+    SurfRef_860B4 p084;
+    u8 p88[0x58];
+    Text_860B4 *p0E0;
+    u8 pE4[0x1C];
+    float f100;
+    u8 p104[0xC];
+    vec4 v110;
+    u8 p120[0xC0];
+    float f1E0;
+    u8 p1E4[0xC];
+    vec4 v1F0;
+    vec4 v200;
+    vec4 v210;
+    u8 p220[0x80];
+    float f2A0;
+    u8 p2A4[0x1C];
+    vec4 v2C0;
+    vec4 v2D0;
+    u8 p2E0[0x880];
+    vec4 vB60;
+    vec4 vB70;
+    vec4 vB80;
+    u8 pB90[0x10];
+    vec4 vBA0;
+    s32 Query(s32 cmd, Out_860B4 *out, const vec4 &arg);
+};
+
+static inline void set4_860B4(vec4 &v, float a) {
+    v.x = a;
+    v.y = a;
+    v.z = a;
+    v.w = a;
+}
+
+s32 Obj_860B4::Query(s32 cmd, Out_860B4 *out, const vec4 &arg) {
+    switch (cmd) {
+    case 0x0100000A:
+        out->v[0x00] = this->v050;
+        if (!this->p084) {
+            out->v[0x01] = vec4(90.0f, 90.0f, 0.0f, 1.0f) * 1.0f;
+        } else {
+            out->v[0x01] = vec4((float)this->p084->w, (float)this->p084->h, 0.0f, 1.0f) * 1.0f;
+        }
+        out->v[0x02] = this->v040;
+        out->v[0x03] = vec4(0.0f, 66.0f, 1.0f, 1.0f);
+        out->v[0x04] = this->v060;
+        out->v[0x05] = vec4(1.0f, 1.0f, 1.0f, 1.0f);
+        out->v[0x08] = this->v200;
+        out->v[0x09] = vec4(82.0f, 82.0f, 0.0f, 1.0f) * 1.0f;
+        out->v[0x06] = this->v1F0;
+        out->v[0x07] = vec4(0.0f, 66.0f, 1.0f, 1.0f) + vec4(4.0f, -4.0f, 0.0f, 1.0f);
+        out->v[0x0C] = this->v2C0;
+        out->v[0x0D] = vec4(82.0f, 82.0f, 0.0f, 1.0f) * 1.0f;
+        out->v[0x0A] = this->v210;
+        out->v[0x0B] = vec4(1.0f, 1.0f, 1.0f, 1.0f) * vec4(0.9f, 0.9f, 0.9f, 1.0f);
+        out->v[0x0E] = this->v2D0;
+        out->v[0x0F] = vec4(1.0f, 1.0f, 1.0f, 0.0f) * vec4(0.7f, 0.7f, 0.7f, 1.0f);
+        if (this->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(this->p0E0, 0x25, &out->v[0x12]);
+            out->v[0x13] = this->vBA0;
+            out->v[0x13].w = 1.0f;
+        }
+        break;
+    case 0x0100000B:
+        out->v[0x14] = this->v050;
+        if (!this->p084) {
+            out->v[0x15] = vec4(70.2f, 70.2f, 0.0f, 1.0f) * 1.0f;
+        } else {
+            out->v[0x15] = vec4((float)this->p084->w * 0.78f, (float)this->p084->h * 0.78f, 0.0f, 1.0f) * 1.0f;
+        }
+        out->v[0x16] = this->v040;
+        out->v[0x17] = vec4(0.0f, 63.0f, 1.0f, 1.0f);
+        out->v[0x18] = this->v060;
+        out->v[0x19] = vec4(1.0f, 1.0f, 1.0f, 0.7f);
+        out->v[0x1C] = this->v200;
+        out->v[0x1D] = vec4(72.0f, 72.0f, 0.0f, 1.0f);
+        out->v[0x1A] = this->v1F0;
+        out->v[0x1B] = vec4(0.0f, 63.0f, 1.0f, 1.0f) + vec4(2.0f, -2.0f, 0.0f, 1.0f);
+        out->v[0x20] = this->v2C0;
+        out->v[0x21] = vec4(72.0f, 72.0f, 0.0f, 1.0f) * 0.78f;
+        out->v[0x1E] = this->v210;
+        out->v[0x1F] = vec4(1.0f, 1.0f, 1.0f, 0.0f) * vec4(0.9f, 0.9f, 0.9f, 1.0f);
+        out->v[0x22] = this->v2D0;
+        out->v[0x23] = vec4(1.0f, 1.0f, 1.0f, 1.0f) * vec4(0.7f, 0.7f, 0.7f, 1.0f);
+        if (this->p0E0) {
+            ((s32 (*)(void *, s32, void *))func_00049EAC)(this->p0E0, 0x25, &out->v[0x26]);
+            out->v[0x27] = this->vBA0;
+            out->v[0x27].w = 0.0f;
+        }
+        break;
+    case 0x0100000C:
+        set4_860B4(out->v[0x28], this->f100);
+        out->v[0x29] = arg;
+        break;
+    case 0x0100000D:
+        out->v[0x2A] = this->v110;
+        out->v[0x2B] = arg;
+        break;
+    case 0x0100000E:
+        out->v[0x34] = this->vB80;
+        out->v[0x35] = arg;
+        break;
+    case 0x0100000F:
+        set4_860B4(out->v[0x2C], this->f030);
+        out->v[0x2D] = arg;
+        if (this->p0E0) {
+            set4_860B4(out->v[0x32], this->p0E0->f10);
+            out->v[0x33] = arg;
+        }
+        set4_860B4(out->v[0x2E], this->f1E0);
+        out->v[0x2F] = arg;
+        set4_860B4(out->v[0x30], this->f2A0);
+        out->v[0x31] = arg;
+        break;
+    case 0x01000010:
+        out->v[0x36] = this->vB60;
+        out->v[0x37] = arg;
+        break;
+    case 0x01000011:
+        out->v[0x38] = this->vB70;
+        out->v[0x39] = arg;
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
 
 extern "C" void func_00086B18(Obj_82C18 *obj, Ev_82C18 *ev, s32 arg2, Data_86B18 *d) {
     float t = ev->f10;

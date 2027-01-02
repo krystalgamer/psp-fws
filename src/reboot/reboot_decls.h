@@ -9,9 +9,14 @@
 /* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
 typedef struct {
     u32 r_offset;
-    u8 r_type;
-    u8 r_ofsBase; /* segment that holds the relocated word */
-    u16 r_addrBase; /* segment whose address is added */
+    union {
+        struct {
+            u8 r_type;
+            u8 r_ofsBase; /* segment that holds the relocated word */
+            u16 r_addrBase; /* segment whose address is added */
+        };
+        u32 r_info; /* the three fields as one word (1.50, 1.51) */
+    };
 } SceElf32PspRel;
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 
@@ -287,7 +292,7 @@ typedef struct {
     u32 maxAllocSize; /* 0x14 */
     s32 decompressionMemId; /* 0x18 */
     void *fileBase; /* 0x1C */
-    s32 elfType; /* 0x20, 1 = PRX, 2 = ELF */
+    enum { ELF_TYPE_INVALID = -1, ELF_TYPE_PRX = 1, ELF_TYPE_PRX2, ELF_TYPE_ELF } elfType; /* 0x20, 1 = PRX, 2 = ELF */
     u32 topAddr; /* 0x24 */
     u32 entryAddr; /* 0x28 */
     u32 unk2C;
@@ -604,14 +609,16 @@ s32 df_remove(void *iob, char *name);
 s32 df_rename(void *iob, const char *oldname);
 s32 df_rmdir(void *iob, char *name);
 struct BootLoadFile;
-s32 func_00000000(struct BootLoadFile *);
+s32 sceKernelBootLoadFileFlash(struct BootLoadFile *);
+#if FW_VERSION == 100
 s32 func_00000554(char *dst, const char *src, s32 len);
+#endif
+#if FW_VERSION == 100
 s32 func_00000768(void *arg0);
+#endif
 void *func_000012BC(const void *s, s32 c, s32 n);
 s32 func_000012F4(const char *s);
 s32 func_00001AE0(void);
-s32 func_00001B94(u32 bit);
-s32 func_00001BCC(u32 bit);
 SceKernelPutchar func_00001C08(void);
 void func_00001C14(SceKernelPutchar arg0);
 s32 func_00001C64(s32 arg0);

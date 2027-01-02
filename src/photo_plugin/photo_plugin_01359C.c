@@ -6,9 +6,6 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 /* this unit sets paf::View::defaultSound */
 #define PAF_VIEW_DEFAULT_SOUND 1
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#define PAF_INTERNAL 1 /* for PhWidget::GetRot, which paf.h declares to the plugins at 1.00 only */
-#endif
 #include "common.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1692,7 +1689,93 @@ struct Self136B8 {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_0002291C);
+/* go to the next (dir 1) or previous (dir -1) entry of the slide show; at the end without repeat: back to the first
+   picture (`stop`) or a message */
+extern "C" bool func_0002291C(struct Self136B8 *obj, s32 dir, bool stop) {
+    if (dir != -1 && dir != 1) {
+        return false;
+    }
+
+    func_00024724(obj);
+    Item214B8 *cur = (Item214B8 *) D_00031B40->unk4;
+    if (cur == 0) {
+        return false;
+    }
+
+    s32 curIdx = func_00022F88((PhListModel *) obj, (s32) cur);
+    s32 nextIdx = curIdx + dir;
+    s32 lastIdx = obj->arr.Size() - 1;
+    Item214B8 *next = 0;
+
+    if (curIdx != -1 && nextIdx >= 0 && nextIdx <= lastIdx) {
+        next = obj->arr[nextIdx];
+    }
+    if (next == 0) {
+        if (obj->unk19 != 0) {
+            if (nextIdx < 0) {
+                nextIdx = lastIdx;
+                next = obj->arr[lastIdx];
+            } else if (nextIdx >= (s32) obj->arr.Size()) {
+                nextIdx = 0;
+                next = obj->arr.data[0];
+            }
+        }
+    }
+
+    if (next != 0) {
+        if ((dir == -1 && nextIdx == lastIdx) || (dir == 1 && nextIdx == 0)) {
+            if (obj->list20 != 0) {
+                for (u32 i = 0; i < obj->arr.Size(); i++) {
+                    View214B8 *v = obj->arr.At(i)->view14;
+                    if (v != 0) v->v4();
+                }
+                obj->list20->Redraw(nextIdx);
+            }
+        } else if (dir == -1) {
+            func_00021EC4((PhListOwner *) obj);
+        } else if (dir == 1) {
+            func_00021EFC((PhListOwner *) obj);
+        }
+
+        if (cur->v10() != 0 && next->v10() == 0) {
+            ((void (*)(void *)) func_00023F14)(obj);
+            func_00013D8C((Self13D8C *)obj, (Item13D8C *)obj->prev4, (Item13D8C *)next);
+        } else if (cur->v10() == 0 && next->v10() != 0) {
+            ((void (*)(void *)) func_00023E24)(obj);
+            func_00015E08((Self15E08 *)obj, (Item15E08 *)next);
+            obj->prev4 = cur;
+        } else if (cur->v10() == 0 && next->v10() == 0) {
+            func_00013D8C((Self13D8C *)obj, (Item13D8C *)cur, (Item13D8C *)next);
+        }
+
+        ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
+        D_00031B30->PlaySound(D_00030DF4);
+        if (dir == 1) {
+            func_0002468C(obj, (s32) next);
+        }
+        return true;
+    }
+
+    if (stop) {
+        Item214B8 *found;
+        u32 i = 0;
+        do {
+            found = obj->arr[i++];
+            if (found->v10() == 0) break;
+        } while (i < obj->arr.Size());
+        func_00020F80((s32) found, 0);
+    } else {
+        paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
+        if (sc != 0) {
+            if (D_00031DEC != 0) {
+                D_00031DEC->HideDelete();
+            }
+            WStr136B8 s((dir > 0) ? scePaf_BB3CBD19(D_00031B30, D_00030E04, -1) : scePaf_BB3CBD19(D_00031B30, D_00030E1C, -1));
+            D_00031DEC = (vsh::MessageDialog *) sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
+        }
+    }
+    return false;
+}
 
 extern "C" void func_00022D9C(struct Self136B8 *obj) {
     if (D_00031DF0 != 0) {
@@ -1711,7 +1794,93 @@ extern "C" void func_00022D9C(struct Self136B8 *obj) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_0002291C);
+/* go to the next (dir 1) or previous (dir -1) entry of the slide show; at the end without repeat: back to the first
+   picture (`stop`) or a message */
+extern "C" bool func_0002291C(struct Self136B8 *obj, s32 dir, bool stop) {
+    if (dir != -1 && dir != 1) {
+        return false;
+    }
+
+    func_00024724(obj);
+    Item214B8 *cur = (Item214B8 *) D_00031B40->unk4;
+    if (cur == 0) {
+        return false;
+    }
+
+    s32 curIdx = func_00022F88((PhListModel *) obj, (s32) cur);
+    s32 nextIdx = curIdx + dir;
+    s32 lastIdx = obj->arr.Size() - 1;
+    Item214B8 *next = 0;
+
+    if (curIdx != -1 && nextIdx >= 0 && nextIdx <= lastIdx) {
+        next = obj->arr[nextIdx];
+    }
+    if (next == 0) {
+        if (obj->unk19 != 0) {
+            if (nextIdx < 0) {
+                nextIdx = lastIdx;
+                next = obj->arr[lastIdx];
+            } else if (nextIdx >= (s32) obj->arr.Size()) {
+                nextIdx = 0;
+                next = obj->arr.data[0];
+            }
+        }
+    }
+
+    if (next != 0) {
+        if ((dir == -1 && nextIdx == lastIdx) || (dir == 1 && nextIdx == 0)) {
+            if (obj->list20 != 0) {
+                for (u32 i = 0; i < obj->arr.Size(); i++) {
+                    View214B8 *v = obj->arr.At(i)->view14;
+                    if (v != 0) v->v4();
+                }
+                obj->list20->Redraw(nextIdx);
+            }
+        } else if (dir == -1) {
+            func_00021EC4((PhListOwner *) obj);
+        } else if (dir == 1) {
+            func_00013FEC((PhListOwner *) obj);
+        }
+
+        if (cur->v10() != 0 && next->v10() == 0) {
+            ((void (*)(void *)) func_00023F14)(obj);
+            func_00013D8C((Self13D8C *)obj, (Item13D8C *)obj->prev4, (Item13D8C *)next);
+        } else if (cur->v10() == 0 && next->v10() != 0) {
+            ((void (*)(void *)) func_00023E24)(obj);
+            func_00015E08((Self15E08 *)obj, (Item15E08 *)next);
+            obj->prev4 = cur;
+        } else if (cur->v10() == 0 && next->v10() == 0) {
+            func_00013D8C((Self13D8C *)obj, (Item13D8C *)cur, (Item13D8C *)next);
+        }
+
+        ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
+        D_00031B30->PlaySound(D_00030DF4);
+        if (dir == 1) {
+            func_0002468C(obj, (s32) next);
+        }
+        return true;
+    }
+
+    if (stop) {
+        Item214B8 *found;
+        u32 i = 0;
+        do {
+            found = obj->arr[i++];
+            if (found->v10() == 0) break;
+        } while (i < obj->arr.Size());
+        func_00020F80((s32) found, 0);
+    } else {
+        paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
+        if (sc != 0) {
+            if (D_00031DEC != 0) {
+                D_00031DEC->HideDelete();
+            }
+            WStr136B8 s((dir > 0) ? scePaf_BB3CBD19(D_00031B30, D_00030E04, -1) : scePaf_BB3CBD19(D_00031B30, D_00030E1C, -1));
+            D_00031DEC = (vsh::MessageDialog *) sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
+        }
+    }
+    return false;
+}
 
 extern "C" void func_00014E94(struct Self136B8 *obj) {
     if (D_000268E0 != 0) {

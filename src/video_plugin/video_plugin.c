@@ -5628,7 +5628,48 @@ void func_00003FA4(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION == 103
+extern u8 D_00048887, D_00048888;
+void func_00003FA4(paf::View *view) {
+    D_00045A24 = -1;
+    D_0004887C = 0;
+    D_00048882 = 0;
+    D_00048883 = 0;
+    D_00048884 = 0;
+    D_00048888 = 0;
+    D_00048885 = 0;
+    D_00048887 = 0;
+    D_00048886 = 0;
+    D_000488AC = 0;
+    D_000488A8 = 0;
+    D_00045A30 = view;
+    D_00048880 = 0;
+    D_00048881 = 0;
+    D_00048890 = 0;
+    D_00045A3C = 0;
+    D_0004889D = 0;
+    D_00045A40 = 0;
+    D_0004889E = 0;
+    D_00048894 = 0;
+    D_0004889F = 0;
+    D_0004889C = 0;
+    D_000488A0 = 0;
+    D_000488A1 = 0;
+    vsh_78A67F41();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (sys != 0) {
+        ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(D_00045A30);
+            hooks->unk20(D_00045A30);
+        }
+    }
+    D_00045A30->SetEventHandler(D_00040E20);
+    D_00045A30->SetInterface(1, func_00000024);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
 #endif
 
@@ -5860,7 +5901,48 @@ void func_00004D78(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
+/* D_0004A9E7 and D_0004A9E8 are not volatile: the stores to the other flags are not scheduled around each other, these two are */
+extern volatile u8 D_0004A9E4, D_0004A9E6, D_0004A9E1;
+extern u8 D_0004A9E7, D_0004A9E8;
+extern s32 D_0004A9DC;
+void func_00003FA4(paf::View *view) {
+    D_0004A9EC = -1;
+    D_0004A9DC = 0;
+    D_0004A9E2 = 0;
+    D_0004A9E3 = 0;
+    D_0004A9E4 = 0;
+    D_0004A9E8 = 0;
+    D_0004A9E5 = 0;
+    D_0004A9E7 = 0;
+    D_0004A9E6 = 0;
+    D_0004AA08 = 0;
+    D_0004AA04 = 0;
+    D_00045A30 = view;
+    D_0004A9E0 = 0;
+    D_0004A9E1 = 0;
+    D_00045A3C = 0;
+    D_0004A9F0 = 0;
+    D_00045A40 = 0;
+    D_0004A9F9 = 0;
+    D_0004A9F4 = 0;
+    D_0004A9FA = 0;
+    D_0004AA14 = 0;
+    D_0004A9FB = 0;
+    D_0004A9F8 = 0;
+    D_0004A9FC = 0;
+    D_0004A9FD = 0;
+    vsh_78A67F41();
+    paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (sys != 0) {
+        ViViewHooks *hooks = (ViViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(D_00045A30);
+            hooks->unk20(D_00045A30);
+        }
+    }
+    D_00045A30->SetEventHandler(D_00040E20);
+    D_00045A30->SetInterface(1, func_00000024);
+}
 #endif
 
 #if FW_VERSION < 201
