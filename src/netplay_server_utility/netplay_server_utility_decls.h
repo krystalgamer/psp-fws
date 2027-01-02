@@ -67,10 +67,12 @@ typedef struct {
 } NsuInfo16;
 
 /* the 12-byte job args of func_00001D30 */
+typedef s32 (*NsuReadFunc)(void *arg, s32 size, s32 *out);
+
 typedef struct NsuSendJob {
     s32 size;
     void *arg;
-    s32 (*read)(void *arg, s32 size, s32 *out);
+    NsuReadFunc read;
 } NsuSendJob;
 
 typedef struct NsuSysIface {
@@ -188,8 +190,8 @@ struct Unk_D_00003D0C {
     s32 unk34;
     u8 unk38[8];
     s32 unk40;
-    s32 unk44;
-    s32 unk48;
+    void *unk44;
+    NsuReadFunc unk48;
     s32 unk4C;
     s32 unk50;
 };
@@ -651,7 +653,7 @@ void func_0000106C(void);
 void func_000014C4(s32 arg0);
 void func_000015BC(paf::PhWidget *w, NsuEvent *e);
 s32 func_00001F3C(s32 arg0);
-s32 func_00001FD8(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00001FD8(s32 size, void *arg, NsuReadFunc read);
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 g_nsu_mode;
@@ -690,7 +692,7 @@ s32 func_0000204C(void);
 void func_00002060(s32 event, s32 err);
 s32 func_000021D4(s32 arg0, s32 arg1);
 s32 func_000023BC(s32 arg0);
-s32 func_0000248C(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0000248C(s32 size, void *arg, NsuReadFunc read);
 s32 func_000028AC(s32 arg0, void **outBuf, s32 *outSize);
 s32 sceIoGetstat(const char *path, void *stat);
 s32 sceIoOpen(const char *path, s32 flags, s32 mode);
@@ -847,7 +849,7 @@ void func_00001AD0(NsuPageMgr *arg0, s32 arg1);
 s32 func_00001B50(void);
 s32 func_00001CC4(s32 arg0);
 #if FW_VERSION == 100
-s32 func_00001D30(s32, s32, s32);
+s32 func_00001D30(s32 size, void *arg, NsuReadFunc read);
 #endif
 s32 func_00001E08(NsuInfo16 *out);
 void func_00001E34(Class_00004490_2 *p, paf::View *view);
