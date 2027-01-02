@@ -165,8 +165,7 @@ s32 func_00007B28(u32 phys, u32 endOff, u32 access) {
 #endif
 
 #if FW_VERSION < 150
-s32 sceKernelSysmemIsValidAccess(s32 addr_s, s32 size, s32 mode, s32 access) {
-    u32 addr = (u32)addr_s;
+s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access) {
     u32 phys = addr & 0x1FFFFFFF;
     u32 endOff;
     u32 memSize;

@@ -878,43 +878,11 @@ s32 Obj39DD0::Method_39DD0() {
     }
     return ret;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003C528);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
-    switch (mode) {
-        case 1: return func_0003A9E8(a0, a1);
-        case 2: return func_0003AA4C(a0, a1);
-        case 3: return func_0003AAB0(a0, a1);
-        case 4: return func_0003AB14(a0, a1);
-        case 5: return func_0003AB78(a0, a1);
-        case 8: return func_0003ADC0((s32 *)a0, a1);
-        case 9: return func_0003AD54(a0, a1);
-        case 10: return func_0003ACE8(a0, a1);
-        case 12: return func_0003AE4C(a0, a1);
-        case 13: return func_0003ABD8(a0, a1);
-        case 14: return func_0003AEB0(a0, a1);
-        default: return 0;
-    }
-}
 #endif
 
 #if FW_VERSION < 201
 extern "C" void func_00031E7C(void *, s64);
 extern "C" void func_000322B4(void *, s32);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0003A9E8(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (*(s32 *)(arg0 + 0x60) == 0) return r;
-    if (arg1 != 2) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x60));
-    return r;
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1220,12 +1188,159 @@ s32 Obj39DD0::Method_39DD0() {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D594);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* cover picture of a track given by its path: the file named in the tags, or the picture stored in the track itself */
+extern "C" Class_0005E538_b2 *func_0003C528(Root39DD0 *dev, const char *file) {
+    if (dev == 0) {
+        return 0;
+    }
+    if (file == 0) {
+        return 0;
+    }
+    Class_0005F7C8 parser;
+    Class_0005E538_b2 *ret = 0;
+    if (parser.Open(file) >= 0) {
+        s32 r = parser.Load();
+        parser.Close();
+        if (r >= 0) {
+            u8 dirBuf[0x402];
+            sce_paf_private_memset(dirBuf, 0, 0x402);
+            {
+                Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
+                if (t4b != 0) {
+                    if (t4b->size >= 0x10) {
+                        char *str = (char *) &t4b->data[0xC];
+                        if (str != 0 && (str[0] != 0 || str[1] != 0)) {
+                            sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
+                            u8 *p = dirBuf;
+                            while (*p != 0) {
+                                u8 c = *p;
+                                if (c == '\\') {
+                                    if (p[1] == 0) {
+                                        *p = 0;
+                                        break;
+                                    }
+                                    *p = '/';
+                                    p++;
+#if FW_VERSION < 150
+                                } else if ((u8)(c + 0x7F) < 0x1F || (u8)(c + 0x20) < 0x10) {
+                                    p += 2;
+#endif
+                                } else {
+                                    p++;
+                                }
+                            }
+                        }
+                    }
+                    if (t4b != 0) t4b->Destroy();
+                }
+            }
+
+            u8 coverBuf[0x402];
+            sce_paf_private_memset(coverBuf, 0, 0x402);
+            {
+                Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
+                if (t41 != 0) {
+                    s32 enc = t41->enc >> 8;
+                    if (enc != 0 && t41->size >= 0x10) {
+                        char *str = (char *) &t41->data[0xC];
+                        if (str != 0) {
+                        u8 encoding = enc;
+                        if (str[0] != 0 || str[1] != 0) {
+                            sce_paf_private_strncpy((char *)coverBuf, str, 0x400);
+                            s32 hasSlash = 0;
+                            u8 *p = coverBuf;
+                            while (*p != 0) {
+                                u8 c = *p;
+                                if (c == '\\') {
+                                    hasSlash = 1;
+                                    *p = '/';
+                                    p++;
+                                } else {
+#if FW_VERSION < 150
+                                    if ((u8)(c + 0x7F) < 0x1F || (u8)(c + 0x20) < 0x10) {
+#else
+                                    if (encoding == 0x90 && ((u8)(c + 0x7F) < 0x1F || (u8)(c + 0x20) < 0x10)) {
+#endif
+                                        p += 2;
+                                    } else {
+                                        p++;
+                                    }
+                                }
+                            }
+                            if (dev != 0) {
+                                const char *bp = dev->getPath();
+                                Path39DD0 path(bp);
+                                if (hasSlash == 0) {
+                                    path.append((const char *)dirBuf);
+                                }
+                                const char *full = path.append((const char *)coverBuf);
+                                void *obj = operator new(0x24);
+                                s32 len = sce_paf_private_strlen(full);
+#if FW_VERSION < 150
+                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
+#else
+                                new (obj) Class_0005E538_b2((s32)full, len, encoding, 0, -1);
+#endif
+                                ret = (Class_0005E538_b2 *)obj;
+                            }
+                        }
+                        }
+                    }
+                    if (t41 != 0) t41->Destroy();
+                } else {
+                    s32 off = 0;
+                    Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
+                    if (t71 != 0) {
+                        s32 size = t71->size;
+                        if (size >= 0x10 && t71->data[9] == 0) {
+                            void *obj = operator new(0x24);
+                            s32 len = sce_paf_private_strlen(file);
+#if FW_VERSION < 150
+                            new (obj) Class_0005E538_b2((s32)file, len, 0x90, off + 0xC, size - 0xC);
+#else
+                            new (obj) Class_0005E538_b2((s32)file, len, 0xF0, off + 0xC, size - 0xC);
+#endif
+                            ret = (Class_0005E538_b2 *)obj;
+                        }
+                        if (t71 != 0) t71->Destroy();
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D1BC);
+#if FW_VERSION < 150
+extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
+    switch (mode) {
+        case 1: return func_0003A9E8(a0, a1);
+        case 2: return func_0003AA4C(a0, a1);
+        case 3: return func_0003AAB0(a0, a1);
+        case 4: return func_0003AB14(a0, a1);
+        case 5: return func_0003AB78(a0, a1);
+        case 8: return func_0003ADC0((s32 *)a0, a1);
+        case 9: return func_0003AD54(a0, a1);
+        case 10: return func_0003ACE8(a0, a1);
+        case 12: return func_0003AE4C(a0, a1);
+        case 13: return func_0003ABD8(a0, a1);
+        case 14: return func_0003AEB0(a0, a1);
+        default: return 0;
+    }
+}
+#endif
+
+#if FW_VERSION < 150
+extern "C" void *func_0003A9E8(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x60) == 0) return r;
+    if (arg1 != 2) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x60));
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150

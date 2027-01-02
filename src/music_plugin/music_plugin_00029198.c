@@ -509,8 +509,9 @@ struct IcvBuf25CC8 {
 };
 #endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_00025CC8(s32 arg0, u32 *arg1, s32 *outAuth) {
+#if FW_VERSION < 201
+/* authenticates the memory stick and checks its ICV: 1 failed, 2 ok, 3 bad ICV */
+extern "C" s32 func_00025CC8(s32 arg0, unsigned long *outId, s32 *outAuth) {
     IcvBuf25CC8 icv;
     u8 *buf;
     s32 size;
@@ -518,21 +519,15 @@ extern "C" s32 func_00025CC8(s32 arg0, u32 *arg1, s32 *outAuth) {
     s32 ret = 1;
     if (func_0002A5E4(&buf, 0x4000, D_0005D7E0, 0x36B) == 0) {
         sce_paf_private_memset(buf, 0, 0x4000);
-        s32 auth = vshMSAudioAuth(arg1);
+        s32 auth = vshMSAudioAuth(outId);
         if (auth >= 0) {
-            u32 id = *arg1;
+            u32 id = *outId;
             *outAuth = auth;
             ret = 2;
-            if (id != 0 && id != 0xFFFFFFFFU) {
-                size = 0x4000;
-                if (func_00025300((s32) id, (s32) buf, (s32) &size) == 0) {
-                    hasIcv = 1;
-                    icv.ptr = buf + 0x20;
-                    icv.len = size - 0x20;
-                } else {
-                    icv.ptr = 0;
-                    icv.len = 0;
-                }
+            if (id != 0 && id != 0xFFFFFFFFU && (size = 0x4000, func_00025300((s32) id, (s32) buf, (s32) &size) == 0)) {
+                hasIcv = 1;
+                icv.ptr = buf + 0x20;
+                icv.len = size - 0x20;
             } else {
                 icv.ptr = 0;
                 icv.len = 0;
@@ -550,17 +545,12 @@ extern "C" s32 func_00025CC8(s32 arg0, u32 *arg1, s32 *outAuth) {
 #endif
 
 #if FW_VERSION < 201
-extern s32 D_00062BEC;
+extern unsigned long D_00062BEC;
 extern s32 D_00062BF0;
 extern "C" s32 vshMSAudioInit(void);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025CC8);
-#endif
-
 #if FW_VERSION < 201
-extern "C" s32 func_00025CC8(s32, u32 *, s32 *);
 extern "C" s32 func_00025E0C(s32 arg0) {
     if (__builtin_expect(D_00062BE8 == 0, 0)) {
         if (vshMSAudioInit() != 0) {

@@ -773,7 +773,7 @@ u32 sceKernelSysMemMaxFreeMemSize(void);
 u32 sceKernelSysMemMemSize(void);
 s32 sceKernelSysMemRealMemorySize(void);
 u32 sceKernelSysMemTotalFreeMemSize(void);
-s32 sceKernelSysmemIsValidAccess(s32, s32, s32, s32);
+s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access);
 u32 sceKernelTotalFreeMemSize(void);
 SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type);
 SceSysmemUidCB *search_UidType_By_Name(const char *name);

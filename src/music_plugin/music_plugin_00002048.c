@@ -5125,7 +5125,63 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007408);
+#if FW_VERSION >= 150
+extern "C" void func_0001C4A8(MusicPlayerObj *);
+#endif
+// music_plugin_00002048.c:3371
+extern "C" void func_000099AC(void);
+extern bool D_00061E32;
+
+/* Inferred: both steps recur together in several functions of this file, and the
+   register order of func_00007408 needs two inlined calls that take an object. */
+static inline void StopTrack(MusicPlayerObj *player) {
+#if FW_VERSION >= 150
+    func_0001C4A8(player);
+#else
+    func_0000166C(player);
+#endif
+    ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+}
+
+static inline void StartLeaveTimer(paf::PhWidget *page, float delay) {
+    page->SetTimeout(4, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+}
+
+/* an item of the list was pressed: makes it the selected one, stopping the track of the old one */
+extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
+    if ((ev->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::PhMenuList *ml = (w != 0 && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : 0;
+    s32 idx = ev->unkC;
+    if (ml->GetShowState((idx << 16) | 0xC8) == 1) {
+        D_00061E00->PlaySound((const char *) &D_0005BF2C);
+        return;
+    }
+    D_00061E00->PlaySound(D_0005BD54);
+    s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    if (func_000179E4(D_00061E34, item) != idx) {
+        if (func_0001415C(item) != 0) {
+            StopTrack(D_00061E1C);
+            D_00061E48->KillTimerCB(0x3000000);
+            D_00061E48->KillTimerCB(1);
+            StartLeaveTimer(D_00061E48, 0.0f);
+            D_000613D8 = 5;
+            D_00061E0C = 0;
+            D_00061E20 = 0;
+            D_00061E24 = 0;
+            D_00061E28 = 0;
+            D_00061E31 = 0;
+        }
+        func_00017984(D_00061E34, item, idx);
+        paf::PhXmList *xl = (D_00061E44->GetChild(D_000613D0 + 1) != 0 && D_00061E44->GetChild(D_000613D0 + 1)->vIsInherit(paf::PhXmList::WidgetType()))
+            ? (paf::PhXmList *) D_00061E44->GetChild(D_000613D0 + 1)
+            : 0;
+        xl->UpdateItem(D_00061E18);
+    }
+    sceVshCommonGui_ADB52779(0);
+    w->unk1D0->FindChild((const char *) &D_0005BE58, 0)->SetFocus(0, false);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5924,15 +5980,10 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
     switch (arg0) {
     case 0: {
         if (D_00061E1C->unk14 != 0) {
-#if FW_VERSION >= 150
-            func_0001C4A8(D_00061E1C);
-#else
-            func_0000166C(D_00061E1C);
-#endif
-            ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+            StopTrack(D_00061E1C);
             D_00061E48->KillTimerCB(0x3000000);
             D_00061E48->KillTimerCB(1);
-            D_00061E48->SetTimeout(4, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+            StartLeaveTimer(D_00061E48, 0.0f);
             D_000613D8 = 5;
             D_00061E0C = 0;
             D_00061E20 = 0;
@@ -8567,11 +8618,10 @@ extern "C" void func_0000B608(void) {
 // music_plugin_00002048.c:6209
 extern bool D_00064B1D;
 extern "C" void func_0000B608(void) {
-    func_0000166C((MusicPlayerObj *) D_00061E1C);
-    ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+    StopTrack(D_00061E1C);
     D_00061E48->KillTimerCB(0x3000000);
     D_00061E48->KillTimerCB(1);
-    D_00061E48->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+    StartLeaveTimer(D_00061E48, 200.0f);
     func_000030DC((s32) &D_0005C15C);
     func_000030DC((s32) &D_0005C2C8);
     if (D_00064B1D) {
@@ -8596,11 +8646,10 @@ extern "C" void func_0000B608(void) {
 #else
 /* stops playing and shows the lists again */
 extern "C" void func_0000B608(void) {
-    func_0001C4A8((MusicPlayerObj *) D_00061E1C);
-    ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+    StopTrack(D_00061E1C);
     D_00061E48->KillTimerCB(0x3000000);
     D_00061E48->KillTimerCB(1);
-    D_00061E48->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+    StartLeaveTimer(D_00061E48, 200.0f);
     func_000030DC((const char *) &D_0005C15C, 0.0f);
     func_000030DC((const char *) &D_0005C2C8, 0.0f);
     if (D_00064B1C) {
@@ -8650,15 +8699,10 @@ extern "C" void func_0000B7E8(s32 kind) {
     }
     if (kind == func_00014020((void *) D_00061E20)) {
         func_0000A24C();
-#if FW_VERSION >= 150
-        func_0001C4A8((MusicPlayerObj *) D_00061E1C);
-#else
-        func_0000166C((MusicPlayerObj *) D_00061E1C);
-#endif
-        ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+        StopTrack(D_00061E1C);
         D_00061E48->KillTimerCB(0x3000000);
         D_00061E48->KillTimerCB(1);
-        D_00061E48->SetTimeout(4, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+        StartLeaveTimer(D_00061E48, 0.0f);
         D_000613D8 = 5;
         D_00061E0C = 0;
         D_00061E20 = 0;
