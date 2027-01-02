@@ -1169,7 +1169,9 @@ class Class_000608F0;
 struct MuSub4BF4C;
 /* state of a tag that is read on demand */
 enum MusicTagState { TAG_STATE_FOUND_1 = 1, TAG_STATE_FOUND_2 = 2, TAG_STATE_UNREAD = 0xFF };
-enum MusicVbrState { VBR_STATE_FOUND = 1, VBR_STATE_UNREAD = 0xFF };
+enum MusicId3v1State { ID3V1_STATE_FOUND = 1, ID3V1_STATE_UNREAD = 0xFF };
+enum MusicXingState { XING_STATE_FOUND = 1, XING_STATE_UNREAD = 0xFF };
+enum MusicVbriState { VBRI_STATE_FOUND = 1, VBRI_STATE_UNREAD = 0xFF };
 extern "C" {
 void func_0004B918(MusicFlags *arg0);
 void func_0004B928(s32 arg0);
@@ -1204,7 +1206,7 @@ struct MusicMpegHeader {
 class Class_0005FDF0 {
 public:
     Class_00060948 *unk4;
-    MusicTagState unk8;
+    MusicId3v1State unk8;
     Class_0005FDF0(Class_00060948 *arg1);
     Class_0005FDF0();
     virtual ~Class_0005FDF0();
@@ -1324,7 +1326,7 @@ public:
 /* vtable _ZTV14Class_00060928 is data (vptr = label - 8 + 8) */
 class Class_00060928 {
 public:
-    MusicVbrState unk4;
+    MusicVbriState unk4;
     MusicVbriHeader unk8;
     s32 unk24;
     MusicTagState unk28;
@@ -1341,7 +1343,7 @@ public:
 /* vtable _ZTV14Class_00060938 is data (vptr = label - 8 + 8) */
 class Class_00060938 {
 public:
-    MusicVbrState unk4;
+    MusicXingState unk4;
     MusicXingHeader unk8;
     s32 unk1C;
     MusicTagState unk20;
@@ -1916,7 +1918,7 @@ public:
     s32 m4180;
     Class_0005F880();
     Class_0005F880(const void *arg1);
-#if FW_VERSION >= 152
+#if FW_VERSION >= 201
     Class_0005F880(const Class_0005F880 &o);    /* func_0003FA6C */
 #endif
     virtual ~Class_0005F880();
