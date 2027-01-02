@@ -1480,12 +1480,77 @@ void func_0002F348(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003143C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030928);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" void sceKernelDcacheWritebackRange(const void *, u32);
+/* copies a 4bpp picture into a swizzled texture, with one more empty row; the part right of 352 pixels goes below the left part */
+extern "C" void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height) {
+    s32 rowBytes = (width * 4 + 7) >> 3;
+    s32 pitch = (rowBytes & 0xF) ? rowBytes / 16 * 16 + 16 : rowBytes;
+    for (s32 y = 0; y < height + 1; y++) {
+        u8 *d;
+        u8 *s = src;
+        if (width > 512) {
+            d = (u8 *) (((y & ~7) * 11 + (y & 7)) * 16 + (s32) dst);
+        } else {
+            d = (u8 *) ((y & 7) * 16 + (y & ~7) * pitch + (s32) dst);
+        }
+        if ((u32) src & 3) {
+            for (s32 x = 0; x < rowBytes; x += 16, d += 0x80, s += 16) {
+                if (width > 512 && x == 0xB0) {
+                    s32 rows = (height & 7) ? height / 8 * 8 + 8 : height;
+                    d = (u8 *) ((((y & ~7) + rows) * 11 + (y & 7)) * 16 + (s32) dst);
+                }
+                if (y == height) {
+                    ((u32 *) d)[0] = 0;
+                    ((u32 *) d)[1] = 0;
+                    ((u32 *) d)[2] = 0;
+                    ((u32 *) d)[3] = 0;
+                } else {
+                    d[0] = s[0];
+                    d[1] = s[1];
+                    d[2] = s[2];
+                    d[3] = s[3];
+                    d[4] = s[4];
+                    d[5] = s[5];
+                    d[6] = s[6];
+                    d[7] = s[7];
+                    d[8] = s[8];
+                    d[9] = s[9];
+                    d[10] = s[10];
+                    d[11] = s[11];
+                    d[12] = s[12];
+                    d[13] = s[13];
+                    d[14] = s[14];
+                    d[15] = s[15];
+                }
+            }
+        } else {
+            for (s32 x = 0; x < rowBytes; x += 16, d += 0x80, s += 16) {
+                if (width > 512 && x == 0xB0) {
+                    s32 rows = (height & 7) ? height / 8 * 8 + 8 : height;
+                    d = (u8 *) ((((y & ~7) + rows) * 11 + (y & 7)) * 16 + (s32) dst);
+                }
+                if (y == height) {
+                    ((u32 *) d)[0] = 0;
+                    ((u32 *) d)[1] = 0;
+                    ((u32 *) d)[2] = 0;
+                    ((u32 *) d)[3] = 0;
+                } else {
+                    ((u32 *) d)[0] = ((u32 *) s)[0];
+                    ((u32 *) d)[1] = ((u32 *) s)[1];
+                    ((u32 *) d)[2] = ((u32 *) s)[2];
+                    ((u32 *) d)[3] = ((u32 *) s)[3];
+                }
+            }
+        }
+        src += rowBytes;
+    }
+    sceKernelDcacheWritebackRange(dst, pitch * ((height + 7) / 8) * 8);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1769,7 +1834,7 @@ done:
 extern "C" {
 extern u8 *D_00048A30[];
 extern u8 D_000491B0[];
-void func_00030928(u8 *dst, u8 *src, s32 width, s32 height);
+void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height);
 }
 
 extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
@@ -1838,7 +1903,7 @@ extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *
 done:
     png_destroy_read_struct(&pngPtr, &infoPtr, 0);
     out->bufSize = (height * width) >> 1;
-    func_00030928(dst, D_000491B0, width, height);
+    func_0003143C(dst, D_000491B0, width, height);
     return ret;
 }
 #endif
