@@ -1977,7 +1977,7 @@ void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, 
             break;
         }
     } else if (cmd == 8) {
-        s32 *mki = sceUmdManSPKGetMKI();
+        s32 *mki = (s32 *)sceUmdManSPKGetMKI();
 
         sceKernelDcacheWritebackInvalidateRange(mki, size);
         spk->addr[0] = (u8 *)mki++;
