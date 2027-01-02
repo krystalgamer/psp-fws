@@ -281,7 +281,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t1->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t1->data + 0xC);
+                            char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -300,7 +300,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t3->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t3->data + 0xC);
+                            char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -319,7 +319,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t17->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t17->data + 0xC);
+                            char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -337,7 +337,7 @@ s32 Obj39DD0::Method_39DD0() {
                 Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
                 if (t4b != 0) {
                     if (t4b->size >= 0x10) {
-                        char *str = (char *)(t4b->data + 0xC);
+                        char *str = (char *) &t4b->data[0xC];
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                             sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
                             u8 *p = dirBuf;
@@ -377,7 +377,7 @@ s32 Obj39DD0::Method_39DD0() {
                 Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
                 if (t41 != 0) {
                     if ((t41->enc >> 8) != 0 && t41->size >= 0x10) {
-                        char *str = (char *)(t41->data + 0xC);
+                        char *str = (char *) &t41->data[0xC];
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                             sce_paf_private_strncpy((char *)coverBuf, str, 0x400);
                             s32 hasSlash = 0;
@@ -648,7 +648,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t1->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t1->data + 0xC);
+                            char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -667,7 +667,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t3->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t3->data + 0xC);
+                            char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -686,7 +686,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t17->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t17->data + 0xC);
+                            char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -704,7 +704,7 @@ s32 Obj39DD0::Method_39DD0() {
                 Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
                 if (t4b != 0) {
                     if (t4b->size >= 0x10) {
-                        char *str = (char *)(t4b->data + 0xC);
+                        char *str = (char *) &t4b->data[0xC];
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                             sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
                             u8 *p = dirBuf;
@@ -744,7 +744,7 @@ s32 Obj39DD0::Method_39DD0() {
                 Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
                 if (t41 != 0) {
                     if ((t41->enc >> 8) != 0 && t41->size >= 0x10) {
-                        char *str = (char *)(t41->data + 0xC);
+                        char *str = (char *) &t41->data[0xC];
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                             sce_paf_private_strncpy((char *)coverBuf, str, 0x400);
                             s32 hasSlash = 0;
@@ -990,7 +990,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t1->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t1->data + 0xC);
+                            char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -1009,7 +1009,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t3->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t3->data + 0xC);
+                            char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -1028,7 +1028,7 @@ s32 Obj39DD0::Method_39DD0() {
                     if (enc != 0) {
                         s32 size = t17->size;
                         if (size >= 0x10) {
-                            char *str = (char *)(t17->data + 0xC);
+                            char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                                 void *obj = operator new(0x1C);
                                 new (obj) Class_0005E548((s32)str, size - 0xC, enc);
@@ -1046,7 +1046,7 @@ s32 Obj39DD0::Method_39DD0() {
                 Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
                 if (t4b != 0) {
                     if (t4b->size >= 0x10) {
-                        char *str = (char *)(t4b->data + 0xC);
+                        char *str = (char *) &t4b->data[0xC];
                         if (str != 0 && (str[0] != 0 || str[1] != 0)) {
                             sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
                             u8 *p = dirBuf;
@@ -1083,7 +1083,7 @@ s32 Obj39DD0::Method_39DD0() {
                 if (t41 != 0) {
                     s32 enc = t41->enc >> 8;
                     if (enc != 0 && t41->size >= 0x10) {
-                        char *str = (char *)(t41->data + 0xC);
+                        char *str = (char *) &t41->data[0xC];
                         if (str != 0) {
                         u8 encoding = enc;
                         if (str[0] != 0 || str[1] != 0) {
