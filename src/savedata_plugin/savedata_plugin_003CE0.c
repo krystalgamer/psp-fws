@@ -1244,7 +1244,7 @@ after_text:
 #if FW_VERSION == 102
             entry = (const paf::DateTime *)info->date14;
 #else
-            entry = (const paf::DateTime *)func_00009FB4((SuEntryTable *)o->table, e->id);
+            entry = (const paf::DateTime *)func_00009FB4(o->table, e->id);
 #endif
         }
         if (entry != 0) {

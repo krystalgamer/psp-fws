@@ -1067,26 +1067,6 @@ typedef struct SfBlockHeader {
     u8 unk8[0x18];
 } SfBlockHeader;
 
-/* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
-typedef struct SuTable10 {
-    s32 unk0;
-    u8 loaded;
-    u8 ready;
-    u8 pad06[2];
-    s32 count;
-    SuEntry34 *buf;
-    SuEntry34 *items;
-#ifdef __cplusplus
-#if FW_VERSION == 100
-    s32 Load(s32 x, s32 n0);
-#else
-    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
-#endif
-    s32 Method_8FEC(s32 n);
-#endif
-} SuTable10;
-
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
 typedef struct SuListNode {
     struct SuListNode *next;
@@ -2045,8 +2025,8 @@ s32 func_0000927C(SuEntryTable *arg0, s32 (*isCanceled)(s32), s32 job);
 #elif FW_VERSION != 100
 s32 func_0000927C(s32);
 #endif
-s32 func_000092F0(SuStateObj *arg0);
-s32 func_000092F8(SuStateObj *arg0, s32 arg1);
+s32 func_000092F0(SuEntryTable *t);
+u8 *func_000092F8(SuEntryTable *t, s32 idx);
 s32 func_00009330(const char *path);
 void func_00009338(SuEntryTable *t, s32 idx);
 s32 func_0000935C(const char *a, const char *b, s32 len);
@@ -2054,7 +2034,7 @@ void func_000093C0(const char *dir, char *out);
 s32 func_000093CC(s32 a, s32 b);
 s32 func_00009448(const char *path);
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000094AC(SuTable10 *arg0, s32 idx, s32 n);
+s32 func_000094AC(SuEntryTable *arg0, s32 idx, s32 n);
 #else
 s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n);
 #endif
@@ -2067,15 +2047,14 @@ void func_00009584(s32 arg0, s32 arg1);
 s32 func_000095B4(const u16 *p, const u16 *q);
 s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
-s32 func_0000974C(SuStateObj *arg0, s32 arg1);
-struct Obj_9784;
+const char *func_0000974C(SuEntryTable *t, s32 idx);
 #if FW_VERSION == 102
-s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
 #else
 #if FW_VERSION == 103
-s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
 #else
-s32 func_00009784(struct Obj_9784 *obj, const char *dir, const char (*names)[0x14]);
+s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14]);
 #endif
 #endif
 s32 func_000097E8(s32, s32, s32);
@@ -2084,21 +2063,20 @@ s32 func_000098BC(...);
 s32 func_00009918(...);
 void func_0000996C(s32 arg0, s32 arg1);
 void func_00009988(s32 arg0, s32 arg1);
-s32 func_00009A4C(void *arg0, s32 arg1);
-struct Obj_9A68;
+s32 func_00009A4C(SuEntryTable *t, s32 idx);
 #if FW_VERSION >= 102
-s32 func_00009A68(struct Obj_9A68 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+s32 func_00009A68(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
 s32 func_000067C8(void *, s32 job);
 s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size, s32 unused);
 s32 func_0000EDAC(SuStateObj *o, s32 a);
 #else
-s32 func_00009A68(struct Obj_9A68 *obj, const char *dir, const char (*names)[0x14]);
+s32 func_00009A68(SuEntryTable *obj, const char *dir, const char (*names)[0x14]);
 s32 func_000067C8(void *);
 s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size);
 #endif
 s32 func_00009B78(void);
 s32 func_00009C88(s32);
-SuEntry34 *func_00009C9C(SuTable10 *t, s32 i);
+SuEntry34 *func_00009C9C(SuEntryTable *t, s32 i);
 s32 func_00009C9C_h(SuWidget *arg0, u32 arg1);
 s32 func_00009CCC(SuEntryTable *o, s32 i);
 void func_00009D4C(s32 arg0);

@@ -15,7 +15,6 @@ class ContentInfo;
 extern "C" {
 void sceVshCommonGui_01B60A5C(void *, float, float);
 void sceVshCommonGui_4016357A(vsh::ContentInfo *, float, float);
-s32 func_00009FAC(SuStateObj *);
 void func_00006048(SuListPage *);
 }
 
@@ -37,7 +36,7 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     sceVshCommonGui_01B60A5C(ci, 200.0f, 0.0f);
     sceVshCommonGui_4016357A((vsh::ContentInfo *)o->pageMgr->unk58->unk1C, 0.0f, 0.0f);
 L_no_ci:
-    if (func_00009FAC((SuStateObj *)(o->table)) == 0) goto L_done;
+    if (func_00009FAC(o->table) == 0) goto L_done;
     l = o->list;
     l->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     {

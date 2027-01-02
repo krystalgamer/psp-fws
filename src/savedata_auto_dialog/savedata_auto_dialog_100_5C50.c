@@ -409,7 +409,7 @@ extern "C" s32 func_0000F868(void *list, s32 id, void *tbl);
 extern "C" void func_0000642C(void *arg0, SdItem642C *item) {
     SuPageCtx *o = D_00020A20;
     if (func_00001870(o) == 2) return;
-    if (func_000092F0((SuStateObj *)(o->table)) > 0) {
+    if (func_000092F0(o->table) > 0) {
         o->list->SetStyle(item->id << 16, 0x19, 0);
         {
             paf::PhWidget *l = o->list;

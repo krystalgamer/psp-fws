@@ -186,8 +186,8 @@ typedef struct SdPreviewLoader {
     void Start(struct SuPageCtx *p, void *q, s32 idx);
     s32 CalcDirSize(s32 b, s32 x, s32 c);
     s32 ClearSlot(s32 unused);
-    s32 LoadEntries(struct SuTable10 *t);
-    s32 LoadEntries2(struct SuTable10 *t);
+    s32 LoadEntries(struct SuEntryTable *t);
+    s32 LoadEntries2(struct SuEntryTable *t);
 #endif
 } SdPreviewLoader;
 
@@ -195,22 +195,36 @@ typedef struct SdPreviewLoader {
 class VStr;
 class VWStr;
 #endif
+/* one save directory of the table */
+typedef struct SuEntry34 {
+    char name[0x20];
+    u8 mtime[0x10];             /* ScePspDateTime */
+    const char *origName;       /* the name the application asked for (inferred) */
+} SuEntry34;
+
+/* SuPageCtx.table: the save directories found on the memory stick (names inferred) */
 typedef struct SuEntryTable {
     void *vptr;
-    u8 loaded;
-    u8 ready;
+    bool loaded;
+    bool ready;
     u8 pad06[2];
     s32 count;
 #if FW_VERSION >= 150
-    s32 unk0C;
+    s32 missing;                /* names without a directory (inferred) */
 #endif
-    u8 *entries;
-    u8 *curEntry;
-    void *unk14;
+    SuEntry34 *entries;
+    SuEntry34 *items;           /* the entries after the first ones that do not count as saves */
+    bool *used;                 /* one "used" flag per entry */
 #ifdef __cplusplus
     s32 LoadEntry(s32 a, s32 b);
     s32 LoadSingleEntry(s32 a, s32 b, s32 c);
     s32 ReadEntryName(s32 x, VStr *out);
+#if FW_VERSION == 100
+    s32 Load(s32 x, s32 n0);
+#else
+    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
+#endif
+    s32 Method_8FEC(s32 n);
 #endif
 } SuEntryTable;
 
@@ -246,12 +260,6 @@ typedef struct SuStat {
     u8 pad0[8];
     s64 size;
 } SuStat;
-
-typedef struct SuEntry34 {
-    char name[0x20];
-    u8 mtime[0x10]; /* ScePspDateTime */
-    s32 unk30;
-} SuEntry34;
 
 typedef struct SuIconSlot {
     u8 pad0[6];
@@ -464,7 +472,6 @@ typedef struct SuVt {
 #ifdef __cplusplus
 extern "C++" {
 struct SuKeyTable;
-struct SuTable10;
 struct SuPageCtx;
 namespace paf {
 class View;
@@ -694,7 +701,7 @@ struct SuPageCtx {
     SuHost *host;
     SuListPage *pageMgr;
     SuDialogFlag *unk24;
-    SuTable10 *table;
+    SuEntryTable *table;
     SuAskDialog *unk2C;
     SuKeyTable *keyTable;
     void *unk34;

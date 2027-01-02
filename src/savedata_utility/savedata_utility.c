@@ -2098,7 +2098,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_0002456C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 extern "C" s32 func_000026C0(SuPageCtx *);
-extern "C" s32 func_00009010(SuTable10 *, s32, s32);
+extern "C" s32 func_00009010(SuEntryTable *, s32, s32);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

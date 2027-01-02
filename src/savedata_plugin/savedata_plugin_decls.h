@@ -1850,32 +1850,6 @@ extern "C" {
 
 typedef void (*func_ptr)(void);
 
-/* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
-typedef struct SuTable10 {
-    s32 unk0;
-    u8 loaded;
-    u8 ready;
-    u8 pad06[2];
-    s32 count;
-#if FW_VERSION >= 150
-    s32 unk150_0C;
-#endif
-    SuEntry34 *buf;
-    SuEntry34 *items;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    u8 *used;       /* 0x18: one "used" flag per entry */
-#endif
-#ifdef __cplusplus
-#if FW_VERSION == 100
-    s32 Load(s32 x, s32 n0);
-#else
-    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
-#endif
-    s32 Method_8FEC(s32 n);
-#endif
-} SuTable10;
-
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
 typedef struct SuListNode {
     struct SuListNode *next;
@@ -2526,14 +2500,6 @@ M2C_UNK Heap_Free(s32, M2C_UNK, s32);
 M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
-#if FW_VERSION < 201
-#endif
-#if FW_VERSION < 201
-#endif
-#if FW_VERSION < 201
-#endif
-#if FW_VERSION < 201
-#endif
 M2C_UNK func_00000000(...);
 void func_0000015C_v100(void);
 void func_0000015C_v150(void);
@@ -2837,19 +2803,19 @@ s32 func_00009F38(SuEntryTable *arg0);
 #else
 s32 func_00009F38(s32 a0, s32 arg1);
 #endif
-s32 func_00009FAC(SuStateObj *arg0);
-s32 func_00009FB4(SuEntryTable *arg0, s32 arg1);
+s32 func_00009FAC(SuEntryTable *t);
+u8 *func_00009FB4(SuEntryTable *t, s32 idx);
 void func_00009FF4(SuEntryTable *t, s32 idx);
 s32 func_0000A088(s32 a, s32 b);
 s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n);
 #if FW_VERSION < 201
-s32 func_0000A408(SuStateObj *arg0, s32 arg1);
+const char *func_0000A408(SuEntryTable *t, s32 idx);
 #endif
 s32 func_0000A5F0(SdSaveParam *arg0);
-s32 func_0000A708(SuEntryTable *arg0, s32 arg1);
+s32 func_0000A708(SuEntryTable *t, s32 idx);
 void func_0000A798(SuStateObj *arg0);
 s32 func_0000A7C8(SpPage1C_271 *arg0);
-SuEntry34 *func_0000A958(SuTable10 *t, s32 i);
+SuEntry34 *func_0000A958(SuEntryTable *t, s32 i);
 s32 func_0000A988(SuEntryTable *o, s32 i);
 s32 func_0000AA28(s32 arg0);
 void func_0000AA2C(M2C_UNK **arg0);
@@ -2877,7 +2843,7 @@ s32 func_0000B34C(s32);
 #if FW_VERSION >= 201
 void func_0000B37C(SuVec *arg0);
 #endif
-s32 func_0000B50C(void *arg0, s32 arg1);
+const char *func_0000B50C(SuEntryTable *t, s32 idx);
 void func_0000B518(SuDialogTimerVec *v);
 void func_0000B55C(SuVec *obj, const s32 *v);
 s32 func_0000B58C(SpSaveA40 *arg0, s32 arg1);

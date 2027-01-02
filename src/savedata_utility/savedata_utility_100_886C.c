@@ -511,23 +511,18 @@ void Class_000250E0::Init() {
     this->unk14 = 0;
 }
 
-void func_00008E40(SuEntryTable *arg0) {
-    u8 *temp_v0;
-    void *var_v0;
-
-    temp_v0 = arg0->entries;
-    if (unlikely(temp_v0 != NULL)) {
-        operator delete[]((void *) (temp_v0));
-        arg0->entries = NULL;
+void func_00008E40(SuEntryTable *t) {
+    if (t->entries != 0) {
+        delete[] t->entries;
+        t->entries = 0;
     }
-    var_v0 = arg0->unk14;
-    if (unlikely(var_v0 != NULL)) {
-        ::operator delete[](var_v0);
-        arg0->unk14 = NULL;
+    if (t->used != 0) {
+        delete[] t->used;
+        t->used = 0;
     }
-    arg0->loaded = 0;
+    t->loaded = false;
 #if FW_VERSION >= 102
-    arg0->ready = 0;
+    t->ready = false;
 #endif
 }
 #endif
@@ -587,47 +582,29 @@ s32 func_00008E9C(SuEntryTable *arg0, s32 (*isCanceled)(s32), s32 job) {
 #endif
 
 #if FW_VERSION < 250
-s32 func_00008F10(SuStateObj *arg0) {
-    return arg0->unk08;
+s32 func_00008F10(SuEntryTable *t) {
+    return t->count;
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_00008F18(SuEntryTable *arg0, s32 arg1) {
-    u8 *temp_a0;
-    s32 var_v1;
+#if FW_VERSION < 250
+u8 *func_00008F18(SuEntryTable *t, s32 idx) {
+    u8 *mtime = 0;
 
-    var_v1 = 0;
-    if ((arg1 >= 0) && (arg0->count >= arg1)) {
-        temp_a0 = arg0->entries;
-        if (temp_a0 != NULL) {
-            var_v1 = (s32)temp_a0 + (arg1 * 0x34) + 0x20;
+    if (idx >= 0 && t->count >= idx) {
+        SuEntry34 *entries = t->entries;
+        if (entries != 0) {
+            mtime = entries[idx].mtime;
         }
     }
-    return var_v1;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_00008F18(SuEntryTable *arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    if ((arg1 >= 0) && (arg0->count >= arg1)) {
-        temp_a0 = ((SuUtilEntry150 *)arg0)->unk0C;
-        if (temp_a0 != 0) {
-            var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
-        }
-    }
-    return var_v1;
+    return mtime;
 }
 #endif
 
 #if FW_VERSION < 250
 void func_00008F58(SuEntryTable *obj, s32 idx)
 {
-    u8 *e;
+    SuEntry34 *e;
 
     if (idx < 0) {
         goto clr;
@@ -638,30 +615,30 @@ void func_00008F58(SuEntryTable *obj, s32 idx)
     if (obj->entries == 0) {
         goto clr;
     }
-    e = obj->entries + idx * 0x34;
-    if (func_00017CCC((const char *) e, e + 0x20) >= 0) {
+    e = &obj->entries[idx];
+    if (func_00017CCC(e->name, e->mtime) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries[idx].mtime, 0, 0x10);
 }
 #endif
 
 #if FW_VERSION < 150
-s32 SuTable10::Method_8FEC(s32 arg1) {
+s32 SuEntryTable::Method_8FEC(s32 arg1) {
     func_000090CC(this, 0, -1);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
+s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
     SuEntry34 *buf;
-    if (this->buf != 0) {
-        delete[] this->buf;
-        this->buf = 0;
+    if (this->entries != 0) {
+        delete[] this->entries;
+        this->entries = 0;
     }
 #if FW_VERSION == 152
     n = this->count > max ? max : this->count;
@@ -669,13 +646,13 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     n = max > this->count ? this->count : max;
 #endif
     buf = new SuEntry34[n];
-    this->buf = buf;
+    this->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014124(buf, n, first, isCanceled, job);
         if (ret >= 0) {
             this->count = n;
-            this->items = this->buf;
+            this->items = this->entries;
 #if FW_VERSION >= 150
             func_000090CC(this, 0, -1);
 #else
@@ -690,23 +667,23 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
+s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
     SuEntry34 *buf;
-    if (this->buf != 0) {
-        delete[] this->buf;
-        this->buf = 0;
+    if (this->entries != 0) {
+        delete[] this->entries;
+        this->entries = 0;
     }
     n = max > this->count ? this->count : max;
     buf = new SuEntry34[n];
-    this->buf = buf;
+    this->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014124(buf, n, first, isCanceled, job);
         if (ret >= 0) {
             this->count = n;
-            this->items = this->buf;
+            this->items = this->entries;
             this->Method_8FEC(n);
             this->ready = 1;
             ret = this->count;
@@ -717,26 +694,26 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
 #endif
 
 #if FW_VERSION == 100
-s32 SuTable10::Load(s32 x, s32 n0)
+s32 SuEntryTable::Load(s32 x, s32 n0)
 {
-    SuTable10 *self = this;
+    SuEntryTable *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (self->buf != 0) {
-        delete[] self->buf;
-        self->buf = 0;
+    if (self->entries != 0) {
+        delete[] self->entries;
+        self->entries = 0;
     }
     n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
-    self->buf = buf;
+    self->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00013714((u8 *) buf, n, x);
         if (ret >= 0) {
             self->count = n;
-            self->items = self->buf;
+            self->items = self->entries;
             self->Method_8FEC(n);
             self->ready = 1;
             ret = self->count;
@@ -745,21 +722,21 @@ s32 SuTable10::Load(s32 x, s32 n0)
     return ret;
 }
 
-s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n) {
+s32 func_000090CC(SuEntryTable *arg0, s32 idx, s32 n) {
     if (n == -1) {
         n = arg0->count;
     }
-    func_0000B86C((u8 *)arg0->items + idx * 0x34, n, 0x34, func_0000912C);
+    func_0000B86C(&arg0->items[idx], n, 0x34, func_0000912C);
     return arg0->count;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-extern "C" s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n) {
+extern "C" s32 func_000090CC(SuEntryTable *arg0, s32 idx, s32 n) {
     if (n == -1) {
         n = arg0->count;
     }
-    func_0000B86C((u8 *)arg0->items + idx * 0x34, n, 0x34, func_0000912C);
+    func_0000B86C(&arg0->items[idx], n, 0x34, func_0000912C);
     return arg0->count;
 }
 #endif
@@ -829,7 +806,7 @@ s32 func_000091D4(const u16 *p, const u16 *q)
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 /* the entry of the list with the save name `name`, 0 if there is none */
-extern "C" s32 func_0000AB64(SuTable10 *t, const char *name, s32 size) {
+extern "C" s32 func_0000AB64(SuEntryTable *t, const char *name, s32 size) {
     s32 i;
     if (name == 0 || size == 0) {
         return 0x80103008;
@@ -844,7 +821,7 @@ extern "C" s32 func_0000AB64(SuTable10 *t, const char *name, s32 size) {
     }
     s32 len = i;
     for (i = 0; i < t->count; i++) {
-        if (t->buf[i].unk30 != 0 && sce_paf_private_strncmp((const char *) t->buf[i].unk30, name, len) == 0) {
+        if (t->entries[i].origName != 0 && sce_paf_private_strncmp(t->entries[i].origName, name, len) == 0) {
             return i;
         }
     }
@@ -852,11 +829,11 @@ extern "C" s32 func_0000AB64(SuTable10 *t, const char *name, s32 size) {
 }
 
 /* the newest (or oldest) entry of the list; `used`: for the oldest, only entries with the flag count */
-extern "C" s32 func_0000AC58(SuTable10 *t, bool newest, bool used) {
+extern "C" s32 func_0000AC58(SuEntryTable *t, bool newest, bool used) {
     s32 ret = 0;
     SuEntry34 *best;
     s32 i;
-    if (t->buf == 0) {
+    if (t->entries == 0) {
         return ret;
     }
     if (t->count == 0) {
@@ -864,7 +841,7 @@ extern "C" s32 func_0000AC58(SuTable10 *t, bool newest, bool used) {
     }
     s32 want = newest ? 1 : -1;
     if (used && !newest) {
-        if (t->count == t->unk150_0C) {
+        if (t->count == t->missing) {
             return ret;
         }
         for (i = 0; i < t->count; i++) {
@@ -872,41 +849,41 @@ extern "C" s32 func_0000AC58(SuTable10 *t, bool newest, bool used) {
                 break;
             }
         }
-        best = &t->buf[i];
+        best = &t->entries[i];
         for (; i < t->count; i++) {
             if (t->used[i] == 0) {
                 continue;
             }
-            SuEntry34 *e = &t->buf[i];
+            SuEntry34 *e = &t->entries[i];
             s32 r = func_000091D4((const u16 *) best->mtime, (const u16 *) e->mtime);
             if (r == want) {
                 best = e;
             } else if (r == 0 && func_00009188(best->name, e->name) == want) {
-                best = &t->buf[i];
+                best = &t->entries[i];
             }
         }
     } else {
-        if (used && t->count == t->unk150_0C) {
+        if (used && t->count == t->missing) {
             return ret;
         }
-        best = t->buf;
+        best = t->entries;
         for (i = 1; i < t->count; i++) {
-            SuEntry34 *e = &t->buf[i];
+            SuEntry34 *e = &t->entries[i];
             s32 r = func_000091D4((const u16 *) best->mtime, (const u16 *) e->mtime);
             if (r == want) {
                 best = e;
             } else if (r == 0 && func_00009188(best->name, e->name) == want) {
-                best = &t->buf[i];
+                best = &t->entries[i];
             }
         }
     }
-    ret = best - t->buf;
+    ret = best - t->entries;
     return ret;
 }
 
 /* the first (or last) entry of the list whose "used" flag is `value` */
-extern "C" s32 func_0000AE40(SuTable10 *t, bool forward, bool value) {
-    u8 *flags = t->used;
+extern "C" s32 func_0000AE40(SuEntryTable *t, bool forward, bool value) {
+    bool *flags = t->used;
     if (flags == 0) {
         return 0;
     }
@@ -939,80 +916,44 @@ s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     if (entries != 0) {
         delete[] entries;
     }
-    entries = new u8[0x34];
+    entries = new SuEntry34[1];
     if (entries == 0) {
         return -100;
     }
     sce_paf_private_memcpy(entries, buf, 0x20);
-    sce_paf_private_memset(entries + 0x20, 0, 0x10);
+    sce_paf_private_memset(entries->mtime, 0, 0x10);
     count = 1;
-    curEntry = entries;
+    items = entries;
     if (func_0000998C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00017CCC((const char *) buf, entries + 0x20);
+    func_00017CCC((const char *) buf, entries->mtime);
     ready = 1;
     return 0;
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_0000936C(SuEntryTable *arg0, s32 arg1) {
-    u8 *temp_v1;
-    s32 var_a2;
-
-    temp_v1 = arg0->entries;
-    var_a2 = 0;
-    if ((temp_v1 != NULL) && (arg0->count >= arg1)) {
-        var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
-    }
-    return var_a2;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_0000936C(SuEntryTable *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
-
-    temp_v1 = ((SuUtilEntry150 *)arg0)->unk0C;
-    var_a2 = 0;
-    if ((temp_v1 != 0) && (arg0->count >= arg1)) {
-        var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
-    }
-    return var_a2;
-}
-#endif
-
 #if FW_VERSION < 250
-struct DirEnt_93A4 {
-    char name[0x20];
-    u8 info[0x10];
-    const char *origName;
-};
-struct Obj_93A4 {
-    u8 pad0[5];
-    bool b5;
-    u8 pad6[2];
-    s32 f8;
-#if FW_VERSION >= 150
-    s32 unk150_0C;
-#endif
-    DirEnt_93A4 *fC;
-    DirEnt_93A4 *f10;
-    bool *f14;
-};
+const char *func_0000936C(SuEntryTable *t, s32 idx) {
+    SuEntry34 *entries = t->entries;
+    const char *name = 0;
+
+    if (entries != 0 && t->count >= idx) {
+        name = entries[idx].origName;
+    }
+    return name;
+}
 #endif
 
 #if FW_VERSION == 100
-s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
+s32 func_000093A4(SuEntryTable *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_93A4 *dirBuf = new DirEnt_93A4[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
     s32 r = func_00013714((u8 *)dirBuf, 0x800, 0);
     if (r < 0) {
@@ -1020,16 +961,16 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
         return -1;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_93A4[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
-    obj->f14 = new bool[count];
-    if (obj->f14 == 0) {
+    obj->used = new bool[count];
+    if (obj->used == 0) {
         delete[] dirBuf;
-        if (obj->fC != 0) delete[] obj->fC;
-        obj->fC = 0;
+        if (obj->entries != 0) delete[] obj->entries;
+        obj->entries = 0;
         return -0x64;
     }
     for (i = 0; i < count; i++) {
@@ -1048,35 +989,35 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
             }
         }
         if (j == nDir) {
-            obj->f14[i] = false;
-            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
-            obj->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+            obj->used[i] = false;
+            sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
+            obj->entries[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
         } else {
-            obj->f14[i] = true;
-            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_93A4));
-            obj->fC[i].origName = names[i];
+            obj->used[i] = true;
+            sce_paf_private_memcpy(&obj->entries[i], &dirBuf[j], sizeof(SuEntry34));
+            obj->entries[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->f8 = count;
-    obj->f10 = obj->fC;
-    obj->b5 = true;
+    obj->count = count;
+    obj->items = obj->entries;
+    obj->ready = true;
     return count;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+s32 func_000093A4(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_93A4 *dirBuf = new DirEnt_93A4[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
-    s32 r = func_00014124((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    s32 r = func_00014124(dirBuf, 0x800, 0, isCanceled, job);
     if (r < 0) {
         if (r == 0x80010002) {
             r = 0;
@@ -1086,20 +1027,20 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
         }
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_93A4[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         if (dirBuf != 0) delete[] dirBuf;
         return -0x64;
     }
-    obj->f14 = new bool[count];
-    if (obj->f14 == 0) {
+    obj->used = new bool[count];
+    if (obj->used == 0) {
         if (dirBuf != 0) delete[] dirBuf;
-        if (obj->fC != 0) delete[] obj->fC;
-        obj->fC = 0;
+        if (obj->entries != 0) delete[] obj->entries;
+        obj->entries = 0;
         return -0x64;
     }
 #if FW_VERSION >= 150
-    obj->unk150_0C = 0;
+    obj->missing = 0;
 #endif
     for (i = 0; i < count; i++) {
         char full[0x20];
@@ -1121,23 +1062,23 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
             }
         }
         if (j == nDir) {
-            obj->f14[i] = false;
+            obj->used[i] = false;
 #if FW_VERSION >= 150
-            obj->unk150_0C++;    /* names without a directory */
+            obj->missing++;    /* names without a directory */
 #endif
-            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
-            obj->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+            sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
+            obj->entries[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
         } else {
-            obj->f14[i] = true;
-            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_93A4));
-            obj->fC[i].origName = names[i];
+            obj->used[i] = true;
+            sce_paf_private_memcpy(&obj->entries[i], &dirBuf[j], sizeof(SuEntry34));
+            obj->entries[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->f8 = count;
-    obj->f10 = obj->fC;
-    obj->b5 = true;
+    obj->count = count;
+    obj->items = obj->entries;
+    obj->ready = true;
     return count;
 }
 #endif
@@ -1147,16 +1088,16 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+s32 func_000093A4(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_93A4 *dirBuf = new DirEnt_93A4[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
-    s32 r = func_00014124((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    s32 r = func_00014124(dirBuf, 0x800, 0, isCanceled, job);
     if (r < 0) {
         if (r == 0x80010002) {
             r = 0;
@@ -1166,20 +1107,20 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
         }
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_93A4[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         if (dirBuf != 0) delete[] dirBuf;
         return -0x64;
     }
-    obj->f14 = new bool[count];
-    if (obj->f14 == 0) {
+    obj->used = new bool[count];
+    if (obj->used == 0) {
         if (dirBuf != 0) delete[] dirBuf;
-        if (obj->fC != 0) delete[] obj->fC;
-        obj->fC = 0;
+        if (obj->entries != 0) delete[] obj->entries;
+        obj->entries = 0;
         return -0x64;
     }
 #if FW_VERSION >= 150
-    obj->unk150_0C = 0;
+    obj->missing = 0;
 #endif
     for (i = 0; i < count; i++) {
         char full[0x20];
@@ -1201,23 +1142,23 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
             }
         }
         if (j == nDir) {
-            obj->f14[i] = false;
+            obj->used[i] = false;
 #if FW_VERSION >= 150
-            obj->unk150_0C++;    /* names without a directory */
+            obj->missing++;    /* names without a directory */
 #endif
-            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
-            obj->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+            sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
+            obj->entries[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
         } else {
-            obj->f14[i] = true;
-            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_93A4));
-            obj->fC[i].origName = names[i];
+            obj->used[i] = true;
+            sce_paf_private_memcpy(&obj->entries[i], &dirBuf[j], sizeof(SuEntry34));
+            obj->entries[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->f8 = count;
-    obj->f10 = obj->fC;
-    obj->b5 = true;
+    obj->count = count;
+    obj->items = obj->entries;
+    obj->ready = true;
     return count;
 }
 #endif
@@ -1232,25 +1173,10 @@ u8 Class_000250E0::Get(s32 i) {
     return v;
 }
 
-struct DirEnt_9688 {
-    char name[0x30];
-    const char *origName;
-};
-struct Obj_9688 {
-    u8 pad0[5];
-    bool b5;
-    u8 pad6[2];
-    s32 f8;
-#if FW_VERSION >= 150
-    s32 unk150_0C;
-#endif
-    DirEnt_9688 *fC;
-    DirEnt_9688 *f10;
-};
 #endif
 
 #if FW_VERSION == 100
-s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
+s32 func_00009688(SuEntryTable *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -1258,7 +1184,7 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9688 *dirBuf = new DirEnt_9688[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
     s32 r = func_00013714((u8 *)dirBuf, 0x800, 0);
     if (r < 0) {
@@ -1266,8 +1192,8 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
         return r;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9688[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1284,23 +1210,23 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9688));
-                    obj->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->entries[matched], &dirBuf[j], sizeof(SuEntry34));
+                    obj->entries[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->b5 = true;
-    obj->f10 = obj->fC;
-    obj->f8 = matched;
+    obj->ready = true;
+    obj->items = obj->entries;
+    obj->count = matched;
     return matched;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+s32 func_00009688(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -1308,16 +1234,16 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9688 *dirBuf = new DirEnt_9688[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
-    s32 r = func_00014124((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    s32 r = func_00014124(dirBuf, 0x800, 0, isCanceled, job);
     if (r < 0) {
         delete[] dirBuf;
         return r;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9688[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1334,23 +1260,23 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9688));
-                    obj->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->entries[matched], &dirBuf[j], sizeof(SuEntry34));
+                    obj->entries[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->b5 = true;
-    obj->f10 = obj->fC;
-    obj->f8 = matched;
+    obj->ready = true;
+    obj->items = obj->entries;
+    obj->count = matched;
     return matched;
 }
 #endif
 
 #if FW_VERSION < 250
-SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
+SuEntry34 *func_000098BC(SuEntryTable *t, s32 i) {
     if (t->count < i) {
         return &D_00024FF8;
     }
@@ -1362,11 +1288,11 @@ s32 func_000098EC(SuEntryTable *obj, s32 i) {
     s32 x = obj->count;
     s32 n;
 
-    if (obj->curEntry == 0) {
+    if (obj->items == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen((const char *)(obj->curEntry + i * 0x34));
-    sce_paf_private_memcpy(buf, obj->curEntry + i * 0x34, n);
+    n = sce_paf_private_strlen((const char *)(obj->items[i].name));
+    sce_paf_private_memcpy(buf, obj->items[i].name, n);
     buf[n] = 0;
     func_00009B10((s32)obj->entries, x, buf);
     obj->count = obj->count - 1;

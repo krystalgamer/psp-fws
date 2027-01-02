@@ -407,7 +407,7 @@ extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root) {
     paf::PhWidget *list = ((SuWidget *) root)->unk1CC;
     if (page->unk58 != 0) {
         SuPageCtx *ctx = page->ctx;
-        SuTable10 *table = ctx->table;
+        SuEntryTable *table = ctx->table;
         func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(table, ListFocus(ctx->list)), ListFocus(page->ctx->list));
     }
     if ((u8) root->KillTimerCB(0x6E) == 0) {
@@ -424,7 +424,7 @@ extern "C" void func_00006A08(SuListPage *page) {
     }
     func_00004670(root, page->ctx, 1);
     if (page->unk58 != 0) {
-        SuTable10 *t = page->ctx->table; func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(t, ListFocus(page->ctx->list)), ListFocus(page->ctx->list));
+        SuEntryTable *t = page->ctx->table; func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(t, ListFocus(page->ctx->list)), ListFocus(page->ctx->list));
     }
     func_00006AD4(root, 0, 0, page);
 }

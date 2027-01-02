@@ -222,7 +222,7 @@ extern "C" s32 func_00008C80(SuPageCtx *ctx, s32 job) {
             if (func_00012AB0(ctx->pageMgr, idx) < 0) {
                 return 0x80102103;
             }
-            func_0000A988((SuEntryTable *) ctx->table, idx);
+            func_0000A988(ctx->table, idx);
             return 0;
         }
         paf::Sleep(500);

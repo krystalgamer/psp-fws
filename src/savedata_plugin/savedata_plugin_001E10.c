@@ -62,7 +62,7 @@ void func_00001ED0(SuPageCtx *ctx, s32 arg1) {
     ctx->unk53 = true;
     Class_00020CB8 *page = (Class_00020CB8 *) ctx->pageMgr;
     func_00005EF8(page);
-    func_0000D214((SuEntryTable *) ctx->table);
+    func_0000D214(ctx->table);
     ctx->host->vslot14(2);
     func_000007B4(ctx);
 }
@@ -71,7 +71,7 @@ void func_00001ED0(SuPageCtx *ctx, s32 arg1) {
 #if FW_VERSION == 100
 void func_00001ED0(SuPageCtx *ctx, s32 arg1) {
     func_00005EF8((Class_00020CB8 *) ctx->pageMgr);
-    func_0000D214((SuEntryTable *) ctx->table);
+    func_0000D214(ctx->table);
     ctx->host->vslot14(2);
     func_000007B4(ctx);
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
@@ -169,7 +169,7 @@ extern "C" void func_00002270(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageC
     }
 close:
     func_00005EF8((Class_00020CB8 *) ctx->pageMgr);
-    func_0000D214((SuEntryTable *) ctx->table);
+    func_0000D214(ctx->table);
     ctx->host->vslot14(2);
     func_000007B4(ctx);
     D_00023148 = 0;

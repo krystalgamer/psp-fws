@@ -156,7 +156,7 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     func_0000BD60((SuStateObj *)(it.node->value), (s32)arg1, 1);
     func_0000E7E0((SdSaveEntry *)it.node->value->unk1C);
     void *p1c = it.node->value->unk1C;
-    const char *s = (const char *)func_00009C9C((SuTable10 *)arg2, (s32)arg1);
+    const char *s = (const char *)func_00009C9C((SuEntryTable *)arg2, (s32)arg1);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     func_0000BD58((SuStateObj *)(it.node->value), 4);
     s32 r = ((Sd4EB0Vtable *)it.node->value->unk1C)->vC();
@@ -244,7 +244,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *u = r->entry;
     func_00007824((SuStateObj *)(u), 3);
     func_0000BD58((SuStateObj *)(r), 4);
-    SuTable10 *tb = q->table;
+    SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
@@ -272,7 +272,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     }
     func_00007824((SuStateObj *)(u), 3);
     func_0000BD58((SuStateObj *)(r), 4);
-    SuTable10 *tb = q->table;
+    SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
@@ -322,7 +322,7 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     }
     func_0000E7E0((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
+    const char *s = (const char *)func_00009C9C(o->table, item->unk10);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
@@ -364,7 +364,7 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     }
     func_0000E7E0((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
+    const char *s = (const char *)func_00009C9C(o->table, item->unk10);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;

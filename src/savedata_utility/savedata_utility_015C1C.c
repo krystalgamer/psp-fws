@@ -190,7 +190,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00015FD0);
 #endif
 
 #if FW_VERSION < 250
-s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuEntryTable * t) {
     VStr *name;
     void *w;
 

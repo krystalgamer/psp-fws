@@ -1256,32 +1256,6 @@ typedef struct SuDlgParam {
 
 #include "savedata_common.h"
 
-/* a 0x34-byte entry of the SuTable10 list (real type unknown) */
-/* a table with its entry count at 8 and entries at 0x10 (real type unknown) */
-typedef struct SuTable10 {
-    s32 unk0;
-    u8 loaded;
-    u8 ready;
-    u8 pad06[2];
-    s32 count;
-#if FW_VERSION >= 150
-    s32 unk150_0C;
-#endif
-    SuEntry34 *buf;
-    SuEntry34 *items;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    u8 *used;       /* 0x18: one "used" flag per entry */
-#endif
-#ifdef __cplusplus
-#if FW_VERSION == 100
-    s32 Load(s32 x, s32 n0);
-#else
-    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
-#endif
-    s32 Method_8FEC(s32 n);
-#endif
-} SuTable10;
-
 /* a callback event with flags at 8 (real type unknown) */
 typedef struct SuEvent8 {
     s32 unk0;
@@ -2731,8 +2705,6 @@ M2C_UNK Job_Cancel(M2C_UNK, s32);
 s32 Job_Start(M2C_UNK, M2C_UNK *, void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(s32);
 /* Class_000250E0::~Class_000250E0() declared in class */
-#if FW_VERSION < 201
-#endif
 M2C_UNK func_00000000(...);
 void func_0000015C(void);
 void func_00000190(void);
@@ -3071,34 +3043,32 @@ s32 func_00008E9C(SuEntryTable *a0, s32 arg1);
 #else
 s32 func_00008E9C(SuEntryTable *table, s32 (*isCanceled)(s32), s32 job);
 #endif
-s32 func_00008F10(SuStateObj *arg0);
-s32 func_00008F18(SuEntryTable *arg0, s32 arg1);
+s32 func_00008F10(SuEntryTable *t);
+u8 *func_00008F18(SuEntryTable *t, s32 idx);
 void func_00008F58(SuEntryTable *t, s32 idx);
-s32 func_000090CC(SuTable10 *arg0, s32 idx, s32 n);
+s32 func_000090CC(SuEntryTable *arg0, s32 idx, s32 n);
 s32 func_0000912C(const char *a, const char *b);
 s32 func_00009188(const char *a, const char *b);
 u32 func_00009198(s32 arg0, SuStateObj *arg1, u32 arg2);
 s32 func_000091D4(const u16 *p, const u16 *q);
 s32 func_00009288(s32 a, s32 b, s32 c, s32 d);
-s32 func_0000936C(SuEntryTable *arg0, s32 arg1);
-struct Obj_93A4;
+const char *func_0000936C(SuEntryTable *t, s32 idx);
 #if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_000093A4(struct Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+s32 func_000093A4(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
 #else
-s32 func_000093A4(struct Obj_93A4 *obj, const char *dir, const char (*names)[0x14]);
+s32 func_000093A4(SuEntryTable *obj, const char *dir, const char (*names)[0x14]);
 #endif
 void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1);
 void func_00009480(M2C_UNK **arg0);
 void func_000094A8(M2C_UNK **arg0);
 void func_000094D0(M2C_UNK **arg0);
-struct Obj_9688;
 #if FW_VERSION >= 102
-s32 func_00009688(struct Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+s32 func_00009688(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
 #else
-s32 func_00009688(struct Obj_9688 *obj, const char *dir, const char (*names)[0x14]);
+s32 func_00009688(SuEntryTable *obj, const char *dir, const char (*names)[0x14]);
 #endif
 s32 func_000097B0(SuWidget *arg0, u32 arg1);
-SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
+SuEntry34 *func_000098BC(SuEntryTable *t, s32 i);
 s32 func_000098EC(SuEntryTable *o, s32 i);
 s32 func_00009910(SdSaveParam *param);
 s32 func_0000998C(s32 arg0);

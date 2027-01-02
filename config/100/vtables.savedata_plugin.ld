@@ -43,7 +43,7 @@ func_00000890 = _ZN4VStr6AssignEPKci;
 func_000190E0 = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_0001717C;
 
-func_0000A0AC = _ZN9SuTable104LoadEii;
+func_0000A0AC = _ZN12SuEntryTable4LoadEii;
 func_00009838 = _ZN7Obj98383RunEv;
 func_00011044 = _ZN9Obj_110444FindERK10CStr_11044;
 func_00012868 = _ZN9Obj_128684SeekEi;
@@ -62,7 +62,7 @@ func_00006B8C = _ZN9SuPageCtx13HandleJob6B8CEi;
 func_00006CD4 = _ZN9SuPageCtx13HandleJob6CD4Ei;
 func_0000F7A0 = _ZN15SdPreviewLoader9ClearSlotEi;
 func_0000A324 = _ZN12SuEntryTable9LoadEntryEii;
-func_00012170 = _ZN15SdPreviewLoader12LoadEntries2EP9SuTable10;
+func_00012170 = _ZN15SdPreviewLoader12LoadEntries2EP12SuEntryTable;
 func_00012E90 = _ZN9SuSfoWrap7ReadSfoEPh;
 func_00016428 = _ZN11SfoCtx1537412Method_16428EPKc;
 func_000058E4 = _ZN9SuPageCtx11FormatErrorEPvjP5VWStr;

@@ -994,8 +994,8 @@ extern "C" void func_00000BE4(paf::PhWidget *w) {
     func_0000FA70((Sd_FA70 *)d->keyTable, 2, "savedata_title_text");
     func_0000FA70((Sd_FA70 *)d->keyTable, 3, "detail_text");
     func_0000FA70((Sd_FA70 *)d->keyTable, 4, "detail_sub_text");
-    if (((SuEntryTable *)d->table)->loaded != 0) {
-        if (func_00009FAC((SuStateObj *)(d->table)) == 0) {
+    if (d->table->loaded != 0) {
+        if (func_00009FAC(d->table) == 0) {
             func_00004670(w, d, 1);
             func_00001258((SuPageCtx *)d, 0x80102101);
         }
@@ -1270,7 +1270,7 @@ void func_00000F20(SuPageCtx *o) {
     func_0000FE74(o->unk2C, w);
 #endif
     func_00005E68((SuJobCtx *)o->pageMgr, 0);
-    func_0000D214((s32)o->table);
+    func_0000D214(o->table);
     func_00009EC0((s32)o->table);
     if (likely(o->pageMgr->unk58 != 0)) {
         func_000040D0(o->pageMgr->unk58);
@@ -1297,7 +1297,7 @@ void func_00000F20(SuPageCtx *o) {
     func_00004670(w, o, 1);
     func_0000FE74(o->unk2C, w);
     func_00005E68((SuJobCtx *)o->pageMgr, 0);
-    func_0000D214((s32)o->table);
+    func_0000D214(o->table);
     func_00009EC0((s32)o->table);
     if (likely(o->pageMgr->unk58 != 0)) func_000040D0(o->pageMgr->unk58);
     func_00003234(Panel(o), (s32) w);
@@ -1389,7 +1389,7 @@ extern "C" s32 func_00000ED0(SuPageCtx *a0, s32 a1) {
     if (Job_isCanceled(a1) != 0) {
         return -1;
     }
-    return func_00009F38((SuEntryTable *)a0->table);
+    return func_00009F38(a0->table);
 }
 #endif
 
@@ -1412,7 +1412,7 @@ extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
+    return func_00009F38(ctx->table, func_000010A0, job);
 }
 #endif
 
@@ -1433,7 +1433,7 @@ extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
+    return func_00009F38(ctx->table, func_000010A0, job);
 }
 #endif
 
@@ -1473,14 +1473,14 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
         func_00001258((SuPageCtx *) ctx, res);
         return;
     }
-    s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
+    s32 n = func_00009FAC(D_00022EE0->table);
     SuListPage *page = ctx->pageMgr;
     n = __builtin_allegrex_min(n, ctx->list->unk334);
     func_000103B8((SpJob3C_271 *) page, n);
     ctx->list->SetItemType(7, 0xFFFF);
     ctx->list->SetVisible(1, 0.0f);
     paf::PhXmList *list = ctx->list;
-    list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
+    list->SetItemNum(func_00009FAC(D_00022EE0->table));
     FadeInList(ctx->list, 200.0f);
     s32 row = ctx->pageMgr->unk04;
     if (row != -1) {
@@ -1519,14 +1519,14 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
         func_00001820(ctx, res);
         return;
     }
-    s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
+    s32 n = func_00009FAC(D_00022EE0->table);
     SuListPage *page = ctx->pageMgr;
     n = __builtin_allegrex_min(n, ctx->list->unk334);
     func_000103B8((SpJob3C_271 *) page, n);
     ctx->list->SetItemType(7, 0xFFFF);
     ctx->list->SetVisible(1, 0.0f);
     paf::PhXmList *list = ctx->list;
-    list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
+    list->SetItemNum(func_00009FAC(D_00022EE0->table));
     FadeInList(ctx->list, 200.0f);
     s32 row = ctx->pageMgr->unk04;
     if (row != -1) {
@@ -1562,14 +1562,14 @@ extern "C" s32 func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
             if (res < 0) {
                 return func_00001610(ctx, res);
             }
-            s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
+            s32 n = func_00009FAC(D_00022EE0->table);
             SuListPage *page = ctx->pageMgr;
             n = __builtin_allegrex_min(n, ctx->list->unk334);
             func_000103B8((SpJob3C_271 *) page, n);
             ctx->list->SetItemType(7, 0xFFFF);
             ctx->list->SetVisible(1, 0.0f);
             paf::PhXmList *list = ctx->list;
-            list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
+            list->SetItemNum(func_00009FAC(D_00022EE0->table));
             FadeInList(ctx->list, 200.0f);
             s32 row = ctx->pageMgr->unk04;
             if (row != -1) {
@@ -1746,7 +1746,7 @@ s32 func_00001124(SuStateObj *arg0, s32 job) {
         sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
         return -1;
     }
-    return ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+    return ((SuEntryTable *)arg0->unk28)->Load(0, 0x800);
 }
 #endif
 
@@ -2051,7 +2051,7 @@ extern "C" s32 func_00012868(void *list, s32 id, void *tbl);
 
 extern "C" void func_00001C50(void *arg0, SdItem1C50 *item) {
     SuPageCtx *o = D_00022EE0;
-    if (func_00009FAC((SuStateObj *)(o->table)) <= 0) return;
+    if (func_00009FAC(o->table) <= 0) return;
     if (item->id == -1) return;
     o->list->SetStyle((item->id << 16) | 1, 0x19, 0);
     {
@@ -2099,7 +2099,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
     if (arg1->unk0C != -1) {
         SuPageCtx *ctx = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C((s32)ctx->host), (const char *) &D_0002197C) == 0) {
-            if (((SuEntryTable *)ctx->table)->ready == 1) {
+            if (ctx->table->ready == 1) {
                 if (likely(ctx->pageMgr->unk58 != 0)) {
                     func_000040D0(ctx->pageMgr->unk58);
                 }
@@ -2127,7 +2127,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
     if (arg1->unk0C != -1) {
         temp_s0 = D_00022EE0;
         if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
-            if (((SuEntryTable *)temp_s0->table)->ready == 1) {
+            if (temp_s0->table->ready == 1) {
                 func_000040D0(temp_s0->pageMgr->unk58);
                 func_0000FD8C(temp_s0->unk2C, arg0, arg1->unk0C);
                 temp_a0 = temp_s0->pageMgr;
@@ -2150,7 +2150,7 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     if ((arg1->flags >> 8) & 0x80) return;
     o = D_00022EE0;
     if (((SuEntryTable *)o->unk24)->loaded == 0) return;
-    if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
+    if (func_00009FAC(o->table) == 0) return;
 #if FW_VERSION == 100
     func_000022C8(8);
     (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
@@ -2175,7 +2175,7 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     o = D_00022EE0;
     if (o->unk102_60 != 0) return;
     if (((SuEntryTable *)o->unk24)->loaded == 0) return;
-    if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
+    if (func_00009FAC(o->table) == 0) return;
     func_000022C8(9);
     (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
     SuHost *h = o->host;

@@ -95,7 +95,7 @@ extern "C" void func_00003CCC(SuPageCtx *o) {
     }
     func_0000C860(o->unk2C);
     o->list->SetKeyMask(0);
-    if (func_00008F10((SuStateObj *) o->table) == 0) {
+    if (func_00008F10(o->table) == 0) {
         func_000142C4(1, 0);
         SuResultMgr *m = o->unk14;
         o->unk58 = 7;
@@ -269,7 +269,7 @@ void func_000039A8(SuPageCtx *o) {
     }
 #endif
     func_0000C860(o->unk2C);
-    if (func_00008F10((SuStateObj *)(o->table)) == 0) {
+    if (func_00008F10(o->table) == 0) {
         func_000142C4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;

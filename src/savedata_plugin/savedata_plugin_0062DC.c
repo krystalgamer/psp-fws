@@ -2682,7 +2682,7 @@ extern "C" s32 func_00009B08(SuPageCtx *ctx, s32 job) {
     if (func_00012AB0(ctx->pageMgr, idx) < 0) {
         return 0x80102103;
     }
-    func_0000A988((SuEntryTable *) ctx->table, idx);
+    func_0000A988(ctx->table, idx);
     return 0;
 }
 #endif
@@ -2884,7 +2884,7 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     o->host->vslot1C();
     SuHost *h = o->host;
     func_00011224((SuOptionMenu *) h, (s32) h->GetView24(), (s32) D_000223B4, (s32) D_000223C8);
-    if (likely(func_00009FAC((SuStateObj *)(o->table)) != 0)) {
+    if (likely(func_00009FAC(o->table) != 0)) {
         o->list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
         o->list->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
         func_000022C8(3);
@@ -3038,7 +3038,7 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     o->host->vslot1C();
     SuHost *h = o->host;
     func_00011224((SuOptionMenu *) h, (s32) h->GetView24(), (s32) D_000223B4, (s32) D_000223C8);
-    if (likely(func_00009FAC((SuStateObj *)(o->table)) != 0)) {
+    if (likely(func_00009FAC(o->table) != 0)) {
         o->list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
         o->list->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
         func_000022C8(3);

@@ -1638,7 +1638,7 @@ void func_0000BAD8(Class_00025160 *arg0) {
 #endif
 
 #if FW_VERSION < 250
-s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries(SuEntryTable * t) {
     VStr *name;
     void *w;
 
@@ -2272,7 +2272,7 @@ s32 func_0000C0F8(SuC0F8Obj *obj, M2C_UNK arg1, s32 arg2) {
     func_00013458((SuStateObj *)(it.node->value), (s32)arg1, 1);
     func_00015834((SdSaveEntry *)((SuC0F8Item *)it.node->value)->unk1C);
     void *p1c = ((SuC0F8Item *)it.node->value)->unk1C;
-    const char *s = (const char *)func_000098BC((SuTable10 *)arg2, (s32)arg1);
+    const char *s = (const char *)func_000098BC((SuEntryTable *)arg2, (s32)arg1);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     func_0000B978((SuStateObj *)(it.node->value), 4);
     s32 r = ((SuC0F8Vtable *)((SuC0F8Item *)it.node->value)->unk1C)->vC();
@@ -2379,7 +2379,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     void *u = r->entry;
     func_0000E818((SuStateObj *)(u), 3);
     func_0000B978((SuStateObj *)(r), 4);
-    SuTable10 *tb = q->table;
+    SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_000098BC(tb, 0));
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) &q->unk54->icon0);
@@ -2407,7 +2407,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     }
     func_0000E818((SuStateObj *)(u), 3);
     func_0000B978((SuStateObj *)(r), 4);
-    SuTable10 *tb = q->table;
+    SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_000098BC(tb, 0));
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) &q->unk54->icon0);
@@ -2466,7 +2466,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     }
     func_0000E818((SuStateObj *)(u), 3);
     func_0000B978((SuStateObj *)(r), 4);
-    SuTable10 *tb = q->table;
+    SuEntryTable *tb = q->table;
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_000098BC(tb, 0));
     func_00007848((Su7848 *) q, (Su7848_5 *) r, (Su7848_6 *) &q->unk54->icon0);
@@ -2494,7 +2494,7 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
     }
     func_00015834((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
-    const char *s = (const char *)func_000098BC((SuTable10 *)o->table, item->unk10);
+    const char *s = (const char *)func_000098BC(o->table, item->unk10);
     ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;

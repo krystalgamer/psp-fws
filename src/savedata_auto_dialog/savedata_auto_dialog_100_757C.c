@@ -163,7 +163,7 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
         case 4: {
             ret = sd_0784(ctx, o->unk54);
             if (ret == 0) {
-                const char *name = (const char *) func_0000974C((SuStateObj *)o->table, item->id);
+                const char *name = func_0000974C(o->table, item->id);
                 sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
             }
             return ret;
@@ -192,7 +192,7 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
             }
             if (sret > 0) {
                 if (func_00001870(o) == 5) {
-                    const char *name = (const char *) func_0000974C((SuStateObj *)o->table, item->id);
+                    const char *name = func_0000974C(o->table, item->id);
                     sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
                 }
                 SuListItem *cur = (SuListItem *) func_0000FCE4(o->pageMgr);
@@ -204,7 +204,7 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
                     return -1;
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
-                func_00009338((SuEntryTable *)o->table, item->id);
+                func_00009338(o->table, item->id);
                 func_00005438(o, item);
                 w50->CalcDirSize((s32) o, (s32) cur->entry->name, cur->id);
             }
@@ -219,8 +219,8 @@ extern "C" s32 func_000078D0(SuPageCtx *o, s32 job) {
             if (ret < 0) {
                 return ret;
             }
-            void *w28 = o->table;
-            func_00009CCC((SuEntryTable *)w28, o->list->GetFocus());
+            SuEntryTable *w28 = o->table;
+            func_00009CCC(w28, o->list->GetFocus());
             return 0;
         }
         case 0:
@@ -357,7 +357,7 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
         case 4: {
             ret = func_00000908((SuStateObj *) ctx, o->unk54);
             if (ret == 0) {
-                const char *name = (const char *) func_0000974C((SuStateObj *)o->table, item->id);
+                const char *name = func_0000974C(o->table, item->id);
                 sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
             }
             return ret;
@@ -392,7 +392,7 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
             }
             if (sret > 0) {
                 if (func_00001870(o) == 5) {
-                    const char *name = (const char *) func_0000974C((SuStateObj *)o->table, item->id);
+                    const char *name = func_0000974C(o->table, item->id);
                     sce_paf_private_memcpy(o->unk54->saveName, name, sce_paf_private_strlen((s32) name));
                 }
                 SuListItem *cur = (SuListItem *) func_0000FCE4((Class_0001F9F8 *) o->pageMgr);
@@ -405,7 +405,7 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
                 }
                 func_00007824((SuStateObj *)(ctx), 1);
 #if FW_VERSION >= 103
-                func_00009338((SuEntryTable *)o->table, item->id);
+                func_00009338(o->table, item->id);
 #else
                 func_0000F314((SdSaveEntry *) ctx);
 #endif
@@ -429,8 +429,8 @@ extern "C" s32 func_00008290(SuPageCtx *o, s32 job) {
             if (ret < 0) {
                 return ret;
             }
-            void *w28 = o->table;
-            func_00009CCC((SuEntryTable *)w28, o->list->GetFocus());
+            SuEntryTable *w28 = o->table;
+            func_00009CCC(w28, o->list->GetFocus());
             return 0;
         }
         case 0:

@@ -397,7 +397,7 @@ Class_0001FA18_2::~Class_0001FA18_2() {
 #endif
 
 #if FW_VERSION < 150
-s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries(SuEntryTable * t) {
     VStr *name;
     void *w;
 

@@ -153,7 +153,7 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetVisible(1, 0.0f);
     {
         paf::PhXmList *l = o->unk38;
-        l->SetItemNum(func_000092F0((SuStateObj *)(o->unk28)));
+        l->SetItemNum(func_000092F0((SuEntryTable *)(o->unk28)));
     }
     {
         float t = D_0001FC10;
@@ -329,7 +329,7 @@ s32 SuPageCtx::SetupList(s32 job) {
     s32 n;
     s32 lim;
     SdSaveParam *p = this->unk54;
-    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000070CC, job);
+    n = func_00009A68(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000070CC, job);
     if (n == 0) {
         return 0x80102101;
     }
@@ -352,7 +352,7 @@ s32 SuPageCtx::SetupList() {
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
+    n = func_00009A68(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -393,7 +393,7 @@ s32 func_00006F0C(struct Sd2738 *o) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_000092F0((SuStateObj *)(o->unk28));
+    s32 n = func_000092F0((SuEntryTable *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(200.0f, 1, 0);
@@ -421,7 +421,7 @@ extern "C" s32 func_00006F0C(struct Sd2738 *o, s32 a, s32 ret) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_000092F0((SuStateObj *)(o->unk28));
+    s32 n = func_000092F0((SuEntryTable *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(200.0f, 1, 0);
@@ -444,7 +444,7 @@ extern "C" s32 func_000079B0(SuPageCtx *o, s32 job) {
     s32 n;
     s32 r;
     SdSaveParam *p = o->unk54;
-    n = func_00009784((struct Obj_9784 *)o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000070CC, job);
+    n = func_00009784(o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000070CC, job);
     func_000056A8(o->pageMgr);
     r = 0x80102101;
     if (n > 0) {
@@ -469,7 +469,7 @@ s32 SuPageCtx::PopulateList() {
     SdSaveParam *p = this->unk54;
     SuDialogFlag *x;
 
-    n = func_00009784((struct Obj_9784 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
+    n = func_00009784(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     x = this->unk24;
     if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008E80((SuStateObj *)x);
@@ -513,7 +513,7 @@ s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_000092F0((SuStateObj *)(o->unk28));
+    s32 n = func_000092F0((SuEntryTable *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001FC24, 1, 0);
@@ -596,18 +596,18 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_00020BC0);
 
 #if FW_VERSION < 150
 s32 func_00007308(struct Sd2738 *o, s32 a, s32 b) {
-    s32 n = func_000092F0((SuStateObj *)(o->unk28));
+    s32 n = func_000092F0((SuEntryTable *)(o->unk28));
     s32 m = o->unk38->unk334;
     if (n < m) {
         void *t = o->unk20;
-        func_0000F76C((SuStateObj *)(t), func_000092F0((SuStateObj *)(o->unk28)));
+        func_0000F76C((SuStateObj *)(t), func_000092F0((SuEntryTable *)(o->unk28)));
     } else {
         func_0000F76C((SuStateObj *)(o->unk20), m);
     }
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 cnt = func_000092F0((SuStateObj *)(o->unk28));
+    s32 cnt = func_000092F0((SuEntryTable *)(o->unk28));
     l->SetItemNum(cnt);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001FC2C, 1, 0);
@@ -638,9 +638,9 @@ s32 func_00007458(SuStateObj *arg0, s32 arg1) {
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
 #if FW_VERSION >= 102
-        var_v1 = ((SuTable10 *)arg0->unk28)->Load(0, 0x800, 0, 0);
+        var_v1 = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800, 0, 0);
 #else
-        var_v1 = ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+        var_v1 = ((SuEntryTable *)arg0->unk28)->Load(0, 0x800);
 #endif
     }
     return var_v1;

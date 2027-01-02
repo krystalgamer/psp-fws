@@ -787,7 +787,7 @@ extern "C" void func_00003390(paf::PhWidget *w, SuPageCtx *o) {
             s.s.Assign((const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1));
         } else {
 #if FW_VERSION != 102
-            const paf::DateTime *dt = (const paf::DateTime *)func_000092F8((SuStateObj *)o->table, ent->id);
+            const paf::DateTime *dt = (const paf::DateTime *)func_000092F8(o->table, ent->id);
 #else
             const paf::DateTime *dt = (const paf::DateTime *)info->date14;
 #endif

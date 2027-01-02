@@ -482,7 +482,7 @@ extern "C" s32 func_00016830(void *list, s32 id, void *tbl);
 extern "C" void func_00001230(void *arg0, SdItem1230 *item) {
     SuPageCtx *o = D_000205B0;
     if (func_000008C0(o) == 2) return;
-    if (func_00008F10((SuStateObj *)(o->table)) > 0) {
+    if (func_00008F10(o->table) > 0) {
 #if FW_VERSION >= 150
         o->list->SetStyle((item->id << 16) | 1, 0x19, 0);
 #else

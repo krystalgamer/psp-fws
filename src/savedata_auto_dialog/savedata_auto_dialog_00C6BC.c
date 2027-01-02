@@ -515,7 +515,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->id);
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -544,7 +544,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->id);
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -604,7 +604,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18((SuEntryTable *)o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
 #endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
@@ -637,7 +637,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18((SuEntryTable *)o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
 #endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
@@ -852,7 +852,7 @@ extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str;
-    s32 info = func_000092F8((SuStateObj *)ctx->table, e->id);
+    s32 info = func_000092F8(ctx->table, e->id);
     s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
     func_0000D694((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
@@ -996,7 +996,7 @@ extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str(D_00020E64);
-    const paf::DateTime *info = (const paf::DateTime *) func_000092F8((SuStateObj *)ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_000092F8(ctx->table, e->id);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
         func_0000D694(info, lbl, (VWStr *)&str);
@@ -1553,7 +1553,7 @@ void func_0000EF10(SuStateObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
 
-s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuEntryTable * t) {
     VStr *name;
     void *w;
 

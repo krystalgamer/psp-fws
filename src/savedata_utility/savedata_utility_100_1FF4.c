@@ -227,7 +227,7 @@ s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetVisible(1, 0.0f);
     {
         paf::PhXmList *l = o->unk38;
-        l->SetItemNum(func_00008F10((SuStateObj *)(o->unk28)));
+        l->SetItemNum(func_00008F10((SuEntryTable *)(o->unk28)));
     }
     {
         float t = D_00024508;
@@ -371,13 +371,13 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-extern "C" s32 func_00002E00(SuTable10 *t, SdSaveParam *p);
+extern "C" s32 func_00002E00(SuEntryTable *t, SdSaveParam *p);
 extern "C" s32 func_00001F04(s32 job);
 s32 SuPageCtx::SetupList(s32 job) {
     s32 n;
     s32 lim;
     SdSaveParam *p = unk54;
-    n = func_00009688((struct Obj_9688 *)table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_00001F04, job);
+    n = func_00009688(table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_00001F04, job);
     if (n == 0) {
         return 0x80102101;
     }
@@ -407,7 +407,7 @@ s32 SuPageCtx::SetupList(s32 job) {
     s32 n;
     s32 lim;
     SdSaveParam *p = this->unk54;
-    n = func_00009688((struct Obj_9688 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
+    n = func_00009688(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
     if (n == 0) {
         return 0x80102101;
     }
@@ -430,7 +430,7 @@ s32 SuPageCtx::SetupList() {
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-    n = func_00009688((struct Obj_9688 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
+    n = func_00009688(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -506,7 +506,7 @@ s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_00008F10((SuStateObj *)(o->unk28));
+    s32 n = func_00008F10((SuEntryTable *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(*(float *) &D_0001F4A0, 1, 0);
@@ -539,13 +539,13 @@ s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-extern "C" s32 func_00002E00(SuTable10 *t, SdSaveParam *p);
+extern "C" s32 func_00002E00(SuEntryTable *t, SdSaveParam *p);
 extern "C" s32 func_00001F04(s32 job);
 extern "C" s32 func_00002838(SuPageCtx *o, s32 job) {
     s32 n;
     s32 lim;
     SdSaveParam *p = o->unk54;
-    n = func_000093A4((struct Obj_93A4 *)o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_00001F04, job);
+    n = func_000093A4(o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_00001F04, job);
     func_00007ED4(o->pageMgr);
     if (n == 0) {
         return 0x80102101;
@@ -576,7 +576,7 @@ extern "C" s32 func_00002C9C(SuPageCtx *o, s32 job) {
     s32 n;
     s32 r;
     SdSaveParam *p = o->unk54;
-    n = func_000093A4((struct Obj_93A4 *)o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
+    n = func_000093A4(o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
     func_00007ED4(o->pageMgr);
     r = 0x80102101;
     if (n > 0) {
@@ -601,7 +601,7 @@ s32 SuPageCtx::PopulateList() {
     SdSaveParam *p = this->unk54;
     SuDialogFlag *x;
 
-    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
+    n = func_000093A4(this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     x = this->unk24;
     if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008AA0((SuStateObj *)x);
@@ -649,7 +649,7 @@ s32 func_00002910(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 n = func_00008F10((SuStateObj *)(o->unk28));
+    s32 n = func_00008F10((SuEntryTable *)(o->unk28));
     l->SetItemNum(n);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001F4A4, 1, 0);
@@ -742,18 +742,18 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_1FF4", D_0002031C);
 
 #if FW_VERSION < 250
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
-    s32 n = func_00008F10((SuStateObj *)(o->unk28));
+    s32 n = func_00008F10((SuEntryTable *)(o->unk28));
     s32 m = o->unk38->unk334;
     if (n < m) {
         void *t = o->unk20;
-        func_0000F38C(t, func_00008F10((SuStateObj *)(o->unk28)));
+        func_0000F38C(t, func_00008F10((SuEntryTable *)(o->unk28)));
     } else {
         func_0000F38C(o->unk20, m);
     }
     o->unk38->SetItemType(7, 0xFFFF);
     o->unk38->SetVisible(1, 0.0f);
     XmL2738 *l = o->unk38;
-    s32 cnt = func_00008F10((SuStateObj *)(o->unk28));
+    s32 cnt = func_00008F10((SuEntryTable *)(o->unk28));
     l->SetItemNum(cnt);
     XmL2738 *w2 = o->unk38;
     w2->ShowFade(D_0001F4AC, 1, 0);
@@ -821,11 +821,11 @@ has_root:
     o->unk58 = 4;
 }
 
-extern "C" s32 func_0000AB64(SuTable10 *t, const char *name, s32 len);
-extern "C" s32 func_0000AC58(SuTable10 *t, bool newest, bool used);
-extern "C" s32 func_0000AE40(SuTable10 *t, bool forward, bool used);
+extern "C" s32 func_0000AB64(SuEntryTable *t, const char *name, s32 len);
+extern "C" s32 func_0000AC58(SuEntryTable *t, bool newest, bool used);
+extern "C" s32 func_0000AE40(SuEntryTable *t, bool forward, bool used);
 /* the entry of the save list that gets the focus first */
-extern "C" s32 func_00002E00(SuTable10 *t, SdSaveParam *p) {
+extern "C" s32 func_00002E00(SuEntryTable *t, SdSaveParam *p) {
     bool listed;
     if (p == 0) {
         return 0;
@@ -843,7 +843,7 @@ extern "C" s32 func_00002E00(SuTable10 *t, SdSaveParam *p) {
     case 1:
         return 0;
     case 2:
-        return func_00008F10((SuStateObj *) t) - 1;
+        return func_00008F10((SuEntryTable *) t) - 1;
     case 3:
         if (listed) {
             return func_0000AC58(t, true, false);
@@ -861,7 +861,7 @@ extern "C" s32 func_00002E00(SuTable10 *t, SdSaveParam *p) {
         return func_0000AE40(t, true, true);
     case 6:
         if (listed) {
-            return func_00008F10((SuStateObj *) t) - 1;
+            return func_00008F10((SuEntryTable *) t) - 1;
         }
         return func_0000AE40(t, false, true);
     case 7:
