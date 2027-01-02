@@ -890,7 +890,7 @@ s32 func_0009755C(s32 arg0) {
 }
 
 void func_00097564(struct Unk_func_00097564_0 *arg0) {
-    sceHVNetfront_Module_D611E938((u8 *)arg0 + 0x10, 0, 0x20);
+    sceHVNetfront_Module_D611E938(arg0->unk10, 0, 0x20);
     arg0->unk14 = -1;
 }
 
@@ -904,7 +904,7 @@ void func_000975D8(struct Unk_func_000975D8_0 *arg0) {
         sceHVNetfront_Module_88977645(temp_v0, -1);
         arg0->unkC = 0;
     }
-    func_00096D70((u8 *)arg0 + 0x30);
+    func_00096D70(arg0->unk30);
 }
 
 s32 func_0009761C(s32 arg0, s32 arg1, s32 arg2) {
@@ -943,7 +943,7 @@ s32 func_000978CC(s32 arg0) {
 }
 
 void func_000978D4(struct Unk_func_000978D4_0 *arg0, s32 arg1) {
-    func_00094378((u8 *)arg0 + 4);
+    func_00094378(arg0->unk4);
     arg0->unk8 = arg1;
 }
 
@@ -956,7 +956,7 @@ void func_0009795C(void) {
 }
 
 void func_00097964(struct Unk_func_00097964_0 *arg0, s32 arg1) {
-    func_00094378((u8 *)arg0 + 0x48);
+    func_00094378(arg0->unk48);
     arg0->unk4C = arg1;
 }
 
@@ -980,7 +980,7 @@ void sceHVNetfront_Module_D42BFA17(struct Unk_sceHVNetfront_Module_D42BFA17_0 *a
     arg0->unk14 = func_00097A58;
     arg0->unkC = func_00097964;
     arg0->unk4 = func_0009799C;
-    sceHVNetfront_Module_457A4136((u8 *)arg0 + 0x24, 0x10);
+    sceHVNetfront_Module_457A4136(arg0->unk24, 0x10);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", sceHVNetfront_Module_31827CC9);
@@ -1028,7 +1028,7 @@ s32 func_000994F4(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000994FC);
 
 void func_000997DC(struct Unk_func_000997DC_0 *arg0, s32 arg1) {
-    func_000994FC(arg0->unk4, arg1, (u8 *)arg0 + 0xC, (s32) (&arg0->unk4), (s32) ((u8 *)arg0 + 8));
+    func_000994FC(arg0->unk4, arg1, arg0->unkC, (s32) &arg0->unk4, (s32) arg0->unk8);
 }
 
 void sceHVNetfront_Module_20A7707B(struct Unk_sceHVNetfront_Module_20A7707B_0 *arg0, s32 arg1, s32 arg2) {
@@ -1039,7 +1039,7 @@ void sceHVNetfront_Module_20A7707B(struct Unk_sceHVNetfront_Module_20A7707B_0 *a
 }
 
 void func_0009982C(struct Unk_func_0009982C_0 *arg0, s32 arg1) {
-    func_00097CF0((u8 *)arg0 + 0xC);
+    func_00097CF0(arg0->unkC);
     arg0->unk10 = arg1;
 }
 
@@ -1277,7 +1277,7 @@ void func_0009B3E4(struct Unk_func_0009B3E4_0 *arg0, s32 arg1, s32 arg2, s32 arg
     arg0->unk1C = 0;
     arg0->unk20 = 0;
     func_0009B32C((s32) arg0);
-    sceHVNetfront_Module_0F5AA1D5((u8 *)arg0 + 0x28, 0xC);
+    sceHVNetfront_Module_0F5AA1D5(arg0->unk28, 0xC);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_0009B434);
@@ -1293,7 +1293,7 @@ void func_0009B460(struct Unk_func_0009B460_0 *arg0) {
 s32 func_0009B46C(struct Unk_func_0009B46C_0 *arg0) {
     s32 temp_s1;
 
-    temp_s1 = sceHVNetfront_Module_9DAD41C2(arg0->unkC, arg0->unk10 + arg0->unk8, (u8 *)arg0 + 4, (s32) (&arg0->unk8), 0, 0);
+    temp_s1 = sceHVNetfront_Module_9DAD41C2(arg0->unkC, arg0->unk10 + arg0->unk8, arg0->unk4, (s32) &arg0->unk8, 0, 0);
     func_0009B32C((s32) arg0);
     return temp_s1;
 }
@@ -1349,7 +1349,7 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_0009CF1C);
 
 void func_0009CFA0(struct Unk_func_0009CFA0_0 *arg0) {
     arg0->unk0 = 0;
-    sceHVNetfront_Module_2A34EDF3((u8 *)arg0 + 4);
+    sceHVNetfront_Module_2A34EDF3(arg0->unk4);
     sceHVNetfront_Module_A2F4AC9E(arg0->unk5C);
 }
 
@@ -1444,7 +1444,7 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_0009DBB0);
 s32 func_0009DC84(struct Unk_func_0009DC84_0 *arg0) {
     void *sp0;
     func_0009D30C((s32) arg0, arg0->unk54, 0, &sp0, &arg0->unk54);
-    arg0->unk44 = func_0008952C(arg0->unk0, sp0, (u8 *)arg0 + 0x48);
+    arg0->unk44 = func_0008952C(arg0->unk0, sp0, arg0->unk48);
     return 1;
 }
 
@@ -1542,14 +1542,14 @@ void sceHVNetfront_Module_692B427C(void **arg0, s32 arg1, s32 arg2) {
     struct Unk_sceHVNetfront_Module_692B427C_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
-    sceHVNetfront_Module_42E27595((s32) ((u8 *)temp_a0 + 0xC), temp_a0->unk4, arg1, arg2);
+    sceHVNetfront_Module_42E27595((s32) temp_a0->unkC, temp_a0->unk4, arg1, arg2);
 }
 
 void sceHVNetfront_Module_2B3ECF44(void **arg0, M2C_UNK arg1, M2C_UNK arg2) {
     struct Unk_sceHVNetfront_Module_2B3ECF44_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
-    sceHVNetfront_Module_D1EF37CB((u8 *)temp_a0 + 0xC, temp_a0->unk4, arg1, arg2);
+    sceHVNetfront_Module_D1EF37CB(temp_a0->unkC, temp_a0->unk4, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_0009F430);
@@ -1942,7 +1942,7 @@ void func_000A2B28(struct Unk_func_000A2B28_0 *arg0) {
 }
 
 void func_000A2B34(struct Unk_func_000A2B34_0 *arg0) {
-    func_000A17D8((s32) ((u8 *)arg0 + 4), arg0->unk6C, 0);
+    func_000A17D8((s32) arg0->unk4, arg0->unk6C, 0);
 }
 
 void func_000A2B58(struct Unk_func_000A2B28_0 *arg0) {
@@ -3623,7 +3623,7 @@ s32 func_000BEAE4(struct Unk_func_000BEAE4_0 *arg0, s32 arg1) {
     var_v0 = 0;
     if (temp_v1 != 0) {
         if (arg1 != 0) {
-            func_000874F0((s32) ((u8 *)arg0 + 0x410), temp_v1, arg1);
+            func_000874F0((s32) arg0->unk410, temp_v1, arg1);
         }
         var_v0 = 1;
     }
@@ -3666,7 +3666,7 @@ void func_000BF224(void ****arg0, struct Unk_func_000BF224_1 *arg1) {
     if (temp_v0 == NULL) {
         arg1->unkC = arg0;
     }
-    func_000CBC8C((s32) arg1->unkC, (u8 *)arg1 + 8);
+    func_000CBC8C((s32) arg1->unkC, arg1->unk8);
     if (arg1->unk0 != 0) {
         func_000BEFFC(***arg0, (s32) arg0, arg1->unk4, (s32) func_000BF224, (s32) arg1);
     }
@@ -3687,7 +3687,7 @@ s32 func_000BF3D0(struct Unk_func_000BF3D0_0 *arg0, s32 arg1, s32 arg2, s32 arg3
         arg0->unk0 = sceHVNetfront_Module_D9FE99F5(arg2, sceHVNetfront_Module_15875ED4(arg2));
     }
     if (arg3 != 0) {
-        sceHVNetfront_Module_1A02495A((s32) ((u8 *)arg0 + 4), arg3, 0xC);
+        sceHVNetfront_Module_1A02495A((s32) arg0->unk4, arg3, 0xC);
     }
     arg0->unk4A8 = &sceHVNetfront_Module_4C5A5066;
     arg0->unk4AC = &sceHVNetfront_Module_AF7B3F4B;
@@ -3925,7 +3925,7 @@ void func_000C51BC(struct Unk_func_000C51BC_0 *arg0) {
                     func_000C57D0(temp_v0);
                 }
             }
-            var_s0 = (NfNetObj *)((u8 *)var_s0 + 0x40);
+            var_s0 = (NfNetObj *)var_s0->unk40;
         } while (var_s2 < arg0->unk0);
     }
     if (arg0->unk0 > 0) {
@@ -4063,7 +4063,7 @@ void func_000C7138(struct Unk_func_000C7138_0 *arg0, s32 arg1) {
 }
 
 void func_000C7190(struct Unk_func_000BF3D0_0 *arg0) {
-    sceHVNetfront_Module_0F5AA1D5((u8 *)arg0 + 0x7C, 4);
+    sceHVNetfront_Module_0F5AA1D5(arg0->unk7C, 4);
     arg0->unk498 = 0;
     arg0->unk49C = 0;
 }

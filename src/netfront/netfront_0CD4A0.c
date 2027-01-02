@@ -432,7 +432,7 @@ INCLUDE_ASM("nonmatchings/netfront_0CD4A0", func_000D536C);
 
 void func_000D5418(struct Unk_func_000D5418_0 *arg0) {
     sceHVNetfront_Module_D611E938(arg0, 0, 0x10);
-    sceHVNetfront_Module_D611E938((u8 *)arg0 + 0x30, 0, 0x10);
+    sceHVNetfront_Module_D611E938(arg0->unk30, 0, 0x10);
     arg0->unk40 = 0;
 }
 
@@ -1628,7 +1628,7 @@ void *func_000E4B48(NfNetObj *arg0, s32 arg1) {
                 var_a3 = temp_v1;
                 var_a2 = var_a0;
             }
-            var_a0 = (NfNetObj *)((u8 *)var_a0 + 0x20);
+            var_a0 = (NfNetObj *)&var_a0->unk20;
         } while (var_a1 != 0);
     }
     return var_a2;

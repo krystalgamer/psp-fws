@@ -1143,7 +1143,7 @@ s32 func_00014D4C(struct Unk_func_00014D4C_0 *arg0, s32 arg1) {
     var_v1 = 0;
     if (func_00015FE0(arg0) != 0) {
         arg0->unk40 = 1;
-        sceHVNetfront_Module_BB5E8F0E((u8 *)arg0 + 0x48, (s32) &D_0011E1E4);
+        sceHVNetfront_Module_BB5E8F0E(arg0->unk48, (s32) &D_0011E1E4);
         do {
 
         } while (func_000161A4(arg0, arg1) != 0);
@@ -1232,8 +1232,8 @@ INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0001576C);
 s32 func_000157BC(s32 arg0, struct Unk_func_000157BC_1 *arg1) {
     arg1->unk0 = 0;
     arg1->unk4 = 0;
-    func_000158A4((u8 *)arg1 + 0x28);
-    return func_00018200(arg0, (u8 *)arg1 + 0x4C) != 0;
+    func_000158A4(arg1->unk28);
+    return func_00018200(arg0, arg1->unk4C) != 0;
 }
 
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_00015810);
@@ -3216,7 +3216,7 @@ void func_0002EE38(s32 arg0) {
     if (temp_v0 != NULL) {
         temp_v0_2 = sceHVNetfront_Module_896E55F6(temp_v0);
         func_0002E900(temp_v0_2);
-        sceHVNetfront_Module_C04FADD9((u8 *)temp_v0_2 + 0x14);
+        sceHVNetfront_Module_C04FADD9(temp_v0_2->unk14);
         temp_v0_3 = temp_v0_2->unk3C;
         if (temp_v0_3 != 0) {
             sceHVNetfront_Module_0D525122(temp_v0_3);
