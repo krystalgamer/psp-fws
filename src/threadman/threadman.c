@@ -14,21 +14,24 @@
 #include "likely.h"
 #include "threadman_inline.h"
 
+/* puts a thread at the end of a wait queue (helper inferred) */
+static inline void waitQInsertTail(SceThread *thread, SceThread *queue) {
+    thread->next = queue;
+    thread->prev = queue->prev;
+    queue->prev = thread;
+    thread->prev->next = thread;
+}
+
+/* in front of func_000000B0, from 1.50 on behind it */
 #if FW_VERSION < 150
 void func_00000000(SceThreadQueue *queue, s32 waitType) {
     SceThread *thread = g_threadmanInfo.currentThread;
-    SceThread *prev;
 
-    prev = queue->prev;
-    thread->next = (SceThread *)queue;
-    thread->prev = prev;
-    queue->prev = thread;
-    prev = thread->prev;
     thread->status = THREAD_WAITING;
     thread->waitType = waitType;
-    prev->next = thread;
-    thread->waitRet = 0;
     thread->waitObj = NULL;
+    thread->waitRet = 0;
+    waitQInsertTail(thread, (SceThread *)queue);
 }
 #endif
 
@@ -55,7 +58,6 @@ static inline void waitQInsertPrio(SceThread *thread, SceSysmemUidCB *cb) {
 s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *timeout) {
     SceThread *thread = g_threadmanInfo.currentThread;
     SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
-    SceThread *queue;
     s32 ret;
 
     thread->unk38 = 0;
@@ -75,11 +77,7 @@ s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *
     if (attr & 0x100) {
         waitQInsertPrio(thread, cb);
     } else {
-        queue = (SceThread *)&wq->waitQueue;
-        thread->next = queue;
-        thread->prev = queue->prev;
-        queue->prev = thread;
-        thread->prev->next = thread;
+        waitQInsertTail(thread, (SceThread *)&wq->waitQueue);
     }
     g_threadmanInfo.nextThread = NULL;
     func_000007F4(1, 1);
@@ -92,7 +90,15 @@ INCLUDE_ASM("nonmatchings/threadman", func_000000B0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00000000);
+void func_00000000(SceThreadQueue *queue, s32 waitType) {
+    SceThread *thread = g_threadmanInfo.currentThread;
+
+    thread->status = THREAD_WAITING;
+    thread->waitType = waitType;
+    thread->waitObj = NULL;
+    thread->waitRet = 0;
+    waitQInsertTail(thread, (SceThread *)queue);
+}
 #endif
 
 #if FW_VERSION >= 201

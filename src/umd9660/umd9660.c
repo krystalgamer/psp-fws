@@ -341,7 +341,30 @@ unlock:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umd9660", func_000007CC);
+s32 func_000007CC(SceIoIob *iob, s32 cmd, void *indata, s32 inlen, s32 *outdata, u32 outlen) {
+    s32 *priv;
+
+    priv = iob->i_private;
+    if (iob == NULL || iob->i_private == NULL) {
+        return 0x80010016;
+    }
+    switch (cmd) {
+    case 0x208001:
+    case 0x208003:
+    case 0x208010:
+    case 0x208011:
+        return 0;
+    case 0x01D20001:
+        if (outdata == NULL || outlen < 4) {
+            return 0x80010016;
+        }
+        break;
+    default:
+        return 0x8001B000;
+    }
+    *outdata = *priv;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
