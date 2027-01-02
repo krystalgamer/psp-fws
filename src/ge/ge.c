@@ -41,7 +41,9 @@ s32 _sceGeReset(void) {
     sceKernelCpuResumeIntr(oldIntr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", _sceGeReset);
 #endif
 
@@ -123,7 +125,6 @@ INCLUDE_RODATA("nonmatchings/ge", D_00005C9C);
 INCLUDE_ASM("nonmatchings/ge", sceGeInit);
 #endif
 
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 /* 2.01+: argument check before the $k1 shift, register read with interrupts disabled */
 
@@ -155,10 +156,7 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetReg);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetReg);
-#endif
 
-
-#if FW_VERSION >= 201
 s32 sceGeGetCmd(u32 cmdOff) {
     u32 oldK1;
     s32 oldIntr;
@@ -185,7 +183,6 @@ INCLUDE_ASM("nonmatchings/ge", sceGeSetCmd);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 s32 sceGeGetMtx(s32 id, s32 *mtx) {
-#if FW_VERSION >= 201
     u32 oldK1;
     s32 oldIntr;
     s32 oldBus;
@@ -196,23 +193,11 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
         return 0x80000102;
     }
     oldK1 = geShiftK1();
-#else
-    u32 oldK1 = geShiftK1();
-    s32 oldBus;
-    s32 i;
-
-    if ((u32)id >= 12) {
-        setK1(oldK1);
-        return 0x80000102;
-    }
-#endif
     if (k1IsUserMode() && (s32)mtx < 0) {
         setK1(oldK1);
         return 0x80000023;
     }
-#if FW_VERSION >= 201
     oldIntr = sceKernelCpuSuspendIntr();
-#endif
     oldBus = sceSysregAwRegABusClockEnable();
     if (id < 10) {
         volatile s32 *src = (volatile s32 *)(0xBD400C00 + id * 48);
@@ -232,9 +217,7 @@ s32 sceGeGetMtx(s32 id, s32 *mtx) {
     if (oldBus == 0) {
         sceSysregAwRegABusClockDisable();
     }
-#if FW_VERSION >= 201
     sceKernelCpuResumeIntr(oldIntr);
-#endif
     setK1(oldK1);
     return 0;
 }
@@ -246,14 +229,9 @@ INCLUDE_ASM("nonmatchings/ge", sceGeGetMtx);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSetMtx);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeSaveContext);
-#endif
 
-
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", sceGeRestoreContext);
 #endif
 
@@ -285,8 +263,6 @@ INCLUDE_RODATA("nonmatchings/ge", D_00004D64);
 INCLUDE_ASM("nonmatchings/ge", func_00001B60);
 #endif
 
-
-
 #if FW_VERSION >= 282
 void func_00001790(s32 arg0) {
     func_000017E0(2, 0, arg0, 0);
@@ -313,9 +289,7 @@ INCLUDE_ASM("nonmatchings/ge", func_00001A38);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ge", _sceGeSysEventHandler);
-#endif
 
-#if FW_VERSION >= 201
 s32 module_start(void) {
     sceGeInit();
     return 0;
@@ -362,10 +336,7 @@ s32 sceGeSetGeometryClock(s32 arg0) {
     *(s32 *)0xBD400200 = arg0 & 1;
     return temp_a3 & 1;
 }
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00001FA4(s32 arg0) {
     func_00001908(1, arg0, 0, 0);
 }
@@ -383,9 +354,7 @@ s32 func_00001FF8(void) {
     ((GeCmdPair *)temp_a1)->cmd0 = 0x0F000000;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", func_00000EA8);
 #endif
 
@@ -428,15 +397,9 @@ INCLUDE_ASM("nonmatchings/ge", func_00002110);
 INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #endif
 
-#if FW_VERSION >= 271
-#define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 271
-#define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
-#endif
-
 #if FW_VERSION >= 201
+#define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
+
 s32 sceGeEdramSetRefreshParam(s32 mode, u32 arg1, u32 arg2, u32 arg3) {
     u32 val;
 
@@ -471,7 +434,7 @@ void *sceGeEdramGetAddr(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceGeEdramSetAddrTranslation(s32 width) {
     s32 ret;
 
@@ -508,7 +471,7 @@ INCLUDE_ASM("nonmatchings/ge", _sceGeEdramSuspend);
 INCLUDE_ASM("nonmatchings/ge", _sceGeEdramResume);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 static inline void edramDelay(s32 n) {
     __asm__ volatile(".set push\n.set noreorder\n1:\tbnez %0, 1b\n\taddiu %0, %0, -1\n.set pop" : "+r"(n)); /* ASM-EXCEPTION: user-approved; no C loop gives this counter: about 370 tried, gcc unrolls it or adds a move, and the register renames fit a loop inside one basic block */
 }
@@ -531,7 +494,7 @@ s32 sceGeEdramInit(void) {
 INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 u32 sceGeEdramGetSize(void) {
     s32 oldBus = sceSysregAwRegABusClockEnable();
     u32 size = (HW_GE_EDRAM_HW_SIZE & 0xFFFF) << 10;
@@ -552,17 +515,11 @@ u32 sceGeEdramGetSize(void) {
 void *sceGeEdramGetAddr(void) {
     return (void *)0x04000000;
 }
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", func_00001410);
 
 INCLUDE_ASM("nonmatchings/ge", func_000016DC);
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/ge", D_00003174);
 #endif
 
@@ -584,31 +541,19 @@ INCLUDE_ASM("nonmatchings/ge", func_00002940);
 INCLUDE_ASM("nonmatchings/ge", func_00002D48);
 #endif
 
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeListDeQueue);
 
 INCLUDE_ASM("nonmatchings/ge", sceGeListUpdateStallAddr);
 
 INCLUDE_ASM("nonmatchings/ge", sceGeListSync);
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeDrawSync);
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeBreak);
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeContinue);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
 
@@ -658,17 +603,11 @@ s32 _sceGeQueueEnd(void) {
 }
 #endif
 
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 s32 _sceGeQueueStatus(void) {
-#if FW_VERSION < 201
-    return (g_AwQueue.active_first == NULL) ? 0 : -1;
-#else
     return (D_00003ABC == 0) ? 0 : -1;
-#endif
 }
 #endif
-
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", func_0000254C);
@@ -684,80 +623,41 @@ s32 sceGeEdramGetHwSize(void) {
 INCLUDE_ASM("nonmatchings/ge", func_000025F0);
 
 INCLUDE_ASM("nonmatchings/ge", func_000028BC);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/ge", D_00005E34);
-#endif
 
-
-
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", func_000029A8);
 
 INCLUDE_ASM("nonmatchings/ge", func_00002E78);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeListDeQueue);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeListUpdateStallAddr);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeListSync);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeDrawSync);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeBreak);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeContinue);
-#endif
 
-
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGeSetCallback);
 #endif
-
-
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void _sceGeErrorInterrupt(u32 attr, u32 unk1, s32 arg2) {
 
 }
-#endif
 
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 sceGeListEnQueue(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return func_0000428C((s32) arg0, (s32) arg1, arg2, (s32) arg3, 0);
 }
-#endif
 
-
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 sceGeListEnQueueHead(void *arg0, void *arg1, s32 arg2, void *arg3) {
     return func_0000428C((s32) arg0, (s32) arg1, arg2, (s32) arg3, 1);
 }
 #endif
-
-
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", sceGePutBreakpoint);
@@ -837,8 +737,6 @@ INCLUDE_ASM("nonmatchings/ge", func_0000428C);
 
 INCLUDE_ASM("nonmatchings/ge", func_000046DC);
 #endif
-
-
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ge", func_00004DAC);
