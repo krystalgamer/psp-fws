@@ -3295,12 +3295,12 @@ struct Stat34274 {
 };
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_0003695C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 152
 extern "C" s32 func_00034274(const char *path) {
+#else
+extern "C" s32 func_0003695C(const char *path) {
+#endif
     Class_0005CFA0 p1((s32) path);
     const char *dir = (const char *) func_0001B96C((s32) &p1);
     if (dir == NULL) {
@@ -3361,11 +3361,13 @@ rm_tmp:
         sceIoRemove(tmpPath);
     } else {
         Stat34274 st;
-        if (sceIoGetstat(path, (SceIoStat *) &st) < 0) {
+        s32 r = sceIoGetstat(path, (SceIoStat *) &st);
+        if (r < 0) {
             ret = 0x80070005;
         } else if (__builtin_expect((st.attr & 0x20) == 0, 1)) {
             st.attr |= 0x20;
-            if (sceIoChstat(path, (SceIoStat *) &st, 2) < 0) {
+            r = sceIoChstat(path, (SceIoStat *) &st, 2);
+            if (r < 0) {
                 ret = 0x80070005;
             }
         }
