@@ -627,7 +627,7 @@ s32 func_00007308(struct Sd2738 *o, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = (s32) Job_Start(0, (void (*)()) func_00007458, (s32) o, -1, -1, (s32 (*)(s32)) func_000074A4);
     func_0000AFC4(w, job);
-    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
+    func_0000B084((struct SuJobMgr *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
     return 0;
 }
 #endif
@@ -663,7 +663,7 @@ extern "C" void func_00007E30(s32 result, SuPageCtx *o, s32 job, s32 code) {
 #if FW_VERSION >= 103
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
 #endif
-    func_0000B084((struct SdMgrB084 *)o->jobMgr, (void *) job, 3);
+    func_0000B084(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) {
         return;
     }
@@ -696,7 +696,7 @@ extern "C" void func_00007E30(s32 result, SuPageCtx *o, s32 job, s32 code) {
         return;
     }
     func_0000EDAC((SuStateObj *) o->unk2C, 0);
-    func_0000B084((struct SdMgrB084 *)o->jobMgr, (void *) job, 3);
+    func_0000B084(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) {
         return;
     }
@@ -758,7 +758,7 @@ struct Sd74A4 {
 extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_0000B084((struct SdMgrB084 *)j, (void *) arg2, 3);
+    func_0000B084((struct SuJobMgr *)j, (void *) arg2, 3);
     if (o->unk51 != 0) {
         return;
     }

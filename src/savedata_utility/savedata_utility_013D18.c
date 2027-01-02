@@ -395,7 +395,7 @@ extern "C" void func_0000E4D8(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
     if (ctx == 0) {
         return;
     }
-    SuStateObj *jobMgr = (SuStateObj *) ctx->jobMgr;
+    SuJobMgr *jobMgr = ctx->jobMgr;
     if (func_0000ABD8(jobMgr) != 0) {
         return;
     }
@@ -1133,7 +1133,7 @@ extern "C" void func_0000F090(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
     if (e == 0) return;
     Data_D338 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000ABD8((SuStateObj *)(ctx->f18)) != 0) goto stop;
+    if (func_0000ABD8((SuJobMgr *)(ctx->f18)) != 0) goto stop;
     if (ctx->b51 != 0) goto stop;
     {
         s32 cur = ctx->f20->f50->f10;
@@ -1223,7 +1223,7 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) 
     if (e == 0) return;
     Data_D338 *d = e->f1C;
     if (d == 0) return;
-    if (func_0000ABD8((SuStateObj *)(ctx->f18)) != 0) goto kill;
+    if (func_0000ABD8((SuJobMgr *)(ctx->f18)) != 0) goto kill;
     if (ctx->b51 != 0) goto kill;
     {
         s32 cur = ctx->f20->f50->f10;

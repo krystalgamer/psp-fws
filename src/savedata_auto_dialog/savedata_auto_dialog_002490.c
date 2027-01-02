@@ -717,7 +717,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
 void func_00002E08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
     SuWidget *c;
-    if (o->unk51 != 0 || func_0000AFB8((SuStateObj *)(o->jobMgr)) != 0) {
+    if (o->unk51 != 0 || func_0000AFB8(o->jobMgr) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

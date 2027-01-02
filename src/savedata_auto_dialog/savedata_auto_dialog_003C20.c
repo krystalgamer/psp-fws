@@ -26,7 +26,7 @@ Class_0001F988::~Class_0001F988() {
 #if FW_VERSION == 100
 /* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
 void Class_0001F988::vfunc_last() {
-    if (func_0000AFB8((SuStateObj *) unk34) != 0) {
+    if (func_0000AFB8((SuJobMgr *) unk34) != 0) {
         return;
     }
     s32 found = 0;
@@ -51,7 +51,7 @@ void Class_0001F988::vfunc_last() {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void Class_0001F988::vfunc_last() {
-    if (func_0000AFB8((SuStateObj *) unk34) != 0) {
+    if (func_0000AFB8((SuJobMgr *) unk34) != 0) {
         return;
     }
     s32 found = 0;
@@ -488,7 +488,7 @@ s32 func_000045EC(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) o, -1, -1, (s32 (*)(s32)) func_000045D0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, (void *) o->jobId, 3);
+    func_0000B084(o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 
@@ -748,7 +748,7 @@ void func_00004CF8(void *a, s32 b, s32 c, void *d) {
     if (x->unk51 != 0) {
         return;
     }
-    if (func_0000AFB8((SuStateObj *)(x->jobMgr)) != 0) {
+    if (func_0000AFB8(x->jobMgr) != 0) {
         return;
     }
     ((paf::PhWidget *) a)->SetInterval(0x70, 16.0f, func_00004D74, d);

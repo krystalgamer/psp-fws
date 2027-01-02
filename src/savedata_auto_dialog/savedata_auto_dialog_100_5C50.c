@@ -182,7 +182,7 @@ extern "C" void func_00006838(void) {
     void *jobMgr = D_00020A20->jobMgr;
     s32 job = Job_Start(0, (void (*)()) func_00006038, (s32) D_00020A20, -1, -1, (s32 (*)(s32)) func_000069F0);
     func_0000AFC4(jobMgr, job);
-    func_0000B084((struct SdMgrB084 *) D_00020A20->jobMgr, (void *) job, 2);
+    func_0000B084(D_00020A20->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -200,7 +200,7 @@ void func_00005F78(void) {
     void *jobMgr = D_00020A20->jobMgr;
     s32 job = Job_Start(0, (void (*)()) func_00006038, (s32) D_00020A20, -1, -1, (s32 (*)(s32)) func_000060A0);
     func_0000AFC4(jobMgr, job);
-    func_0000B084((struct SdMgrB084 *) D_00020A20->jobMgr, (void *) job, 2);
+    func_0000B084(D_00020A20->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -236,26 +236,26 @@ extern "C" void func_000069F0(s32 err, SuPageCtx *o, s32 job, s32 res) {
 #if FW_VERSION >= 103
     func_0000EDAC((SuStateObj *) o->unk2C, 0);
 #endif
-    func_0000B084((struct SdMgrB084 *) o->jobMgr, (void *) job, 3);
+    func_0000B084(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
         if (res == (s32) 0x80101001) {
             o->unk58 = 1;
             s32 m = o->unk14;
-            func_0000A570((SuJobCtx *) m, func_00001F34(0x80101001), (s32) func_000022D0);
+            func_0000A570((SuResultMgr *) m, func_00001F34(0x80101001), (s32) func_000022D0);
             return;
         }
         o->unk58 = 7;
         s32 m = o->unk14;
-        func_0000A570((SuJobCtx *) m, func_00001F34(res), (s32) func_000022D0);
+        func_0000A570((SuResultMgr *) m, func_00001F34(res), (s32) func_000022D0);
         return;
     }
     s32 r = o->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         s32 m = o->unk14;
-        func_0000A570((SuJobCtx *) m, func_00001F34(r), (s32) func_000022D0);
+        func_0000A570((SuResultMgr *) m, func_00001F34(r), (s32) func_000022D0);
         return;
     }
     s32 m = func_00001870(o);
@@ -280,7 +280,7 @@ struct SdAuto60A0 {
 #if FW_VERSION == 100
 extern "C" void func_000060A0(s32 err, SdAuto60A0 *o, s32 job, s32 res) {
     void *j = o->unk18;
-    func_0000B084((struct SdMgrB084 *)j, (void *) job, 3);
+    func_0000B084((struct SuJobMgr *)j, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {

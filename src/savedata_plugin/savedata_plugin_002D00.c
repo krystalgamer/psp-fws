@@ -186,7 +186,7 @@ extern "C" void func_000032B0(SuJobCtx *obj, SuPageCtx *x, void * y, s32 z) {
                 p = x->jobMgr;
                 obj->unk0C = Job_Start(0, (M2C_UNK *) func_00004DE4, obj, -1, -1, (M2C_UNK *) func_000036F8);
                 func_0000E500(p, obj->unk0C);
-                func_0000E554((struct SdMgrE554 *)x->jobMgr, (void *) obj->unk0C, 2);
+                func_0000E554(x->jobMgr, (void *) obj->unk0C, 2);
             }
         }
     }
@@ -553,7 +553,7 @@ static inline void set_icon_b_36F8(s32 gui, const paf::MiconRCPtr<Mp_00005BC4> &
 
 #if FW_VERSION == 100
 extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3) {
-    func_0000E554((struct SdMgrE554 *)arg1->f04->f18, (void *) arg2, 3);
+    func_0000E554((struct SuJobMgr *)arg1->f04->f18, (void *) arg2, 3);
     if (arg1->f04->f51 != 0) {
         arg1->f14 = -1;
         func_0000C9A4((SuStateObj *)(arg1), 0x10);
@@ -638,14 +638,14 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
         return;
     }
     if (unlikely(o->f04->f51 != 0)) {
-        func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+        func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);
         func_0000C9A4((SuStateObj *) o, 0x10);
         return;
     }
-    func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+    func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
     if (cancelled != 0) {
         if (o->f14 == -1) {
             set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
@@ -733,7 +733,7 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     if (o == 0) {
         return;
     }
-    func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+    func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
     if (unlikely(o->f04->f51 != 0)) {
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
@@ -851,7 +851,7 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
     p = loader->owner->jobMgr;
     loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
     func_0000E500(p, loader->jobId);
-    func_0000E554((struct SdMgrE554 *)loader->owner->jobMgr, (void *) loader->jobId, 3);
+    func_0000E554(loader->owner->jobMgr, (void *) loader->jobId, 3);
     return 1;
 }
 #endif
@@ -898,7 +898,7 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
     void *jobMgr = loader->owner->jobMgr;
     loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
     func_0000E500(jobMgr, loader->jobId);
-    func_0000E554((struct SdMgrE554 *) loader->owner->jobMgr, (void *) loader->jobId, 2);
+    func_0000E554(loader->owner->jobMgr, (void *) loader->jobId, 2);
     return 1;
 }
 #endif

@@ -238,9 +238,9 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
             ctx->f8->b51 = true;
             if (evt->unk10 == 2) {
                 ctx->b4 = false;
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
+                func_0000A1BC(ctx->f8->f14, 0x80101003);
             } else {
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101001);
+                func_0000A1BC(ctx->f8->f14, 0x80101001);
             }
             break;
         case 1:
@@ -267,7 +267,7 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
             } else if (r < 0) {
                 return;
             }
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            func_0000A1BC(ctx->f8->f14, 0x80101004);
             break;
         }
     }
@@ -346,15 +346,15 @@ extern "C" void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx)
 #endif
             if (evt->unk10 == 2) {
                 ctx->b4 = false;
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
+                func_0000A1BC(ctx->f8->f14, 0x80101003);
             } else {
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101001);
+                func_0000A1BC(ctx->f8->f14, 0x80101001);
             }
             break;
         case 1:
             break;
         case 3:
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x8010100C);
+            func_0000A1BC(ctx->f8->f14, 0x8010100C);
             break;
         case 2: {
             ctx->b4 = true;
@@ -382,7 +382,7 @@ extern "C" void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx)
             } else if (r < 0) {
                 return;
             }
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            func_0000A1BC(ctx->f8->f14, 0x80101004);
             break;
         }
     }
@@ -404,15 +404,15 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
 #endif
             if (evt->unk10 == 2) {
                 ctx->b4 = false;
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
+                func_0000A1BC(ctx->f8->f14, 0x80101003);
             } else {
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101001);
+                func_0000A1BC(ctx->f8->f14, 0x80101001);
             }
             break;
         case 1:
             break;
         case 3:
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x8010100C);
+            func_0000A1BC(ctx->f8->f14, 0x8010100C);
             break;
         case 2: {
             ctx->b4 = true;
@@ -440,7 +440,7 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
             } else if (r < 0) {
                 return;
             }
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            func_0000A1BC(ctx->f8->f14, 0x80101004);
             break;
         }
     }
@@ -458,15 +458,15 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
             ctx->f8->b51 = true;
             if (evt->unk10 == 2) {
                 ctx->b4 = false;
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
+                func_0000A1BC(ctx->f8->f14, 0x80101003);
             } else {
-                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101001);
+                func_0000A1BC(ctx->f8->f14, 0x80101001);
             }
             break;
         case 1:
             break;
         case 3:
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x8010100C);
+            func_0000A1BC(ctx->f8->f14, 0x8010100C);
             break;
         case 2: {
             ctx->b4 = true;
@@ -490,7 +490,7 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
             } else if (r < 0) {
                 return;
             }
-            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            func_0000A1BC(ctx->f8->f14, 0x80101004);
             break;
         }
     }

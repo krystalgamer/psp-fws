@@ -29,7 +29,6 @@ struct SaveDirEntry;
 struct Sd1F34;
 struct Sd91A4;
 struct SfoCtx15374;
-struct SuAB4C;
 struct SuSfoWrap;
 struct Vec12Ptr;
 struct Vec20Full;
@@ -152,40 +151,6 @@ public:
     };
     iterator begin() { return iterator(head->next); }
     iterator end() { return iterator(head); }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
-   back() keeps the `count - 1` index unfolded */
-struct Elem12 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-struct Vec12 {
-    Elem12 *data;
-    s32 count;
-    s32 capacity;
-    Elem12 &operator[](s32 i) { return data[i]; }
-    Elem12 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-struct Vec20 {
-    Elem20 *data;
-    s32 count;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
 };
 #endif
 
@@ -1128,14 +1093,6 @@ struct SuArrS {
     SuStrEntry *data;
     s32 count;
     s32 capacity;
-};
-#endif
-
-#ifdef __cplusplus
-struct SuCb12 {
-    void (*fn)(void *, void *);
-    void *a;
-    void *b;
 };
 #endif
 
@@ -2937,10 +2894,10 @@ s32 func_0000AD20(struct Unk_func_0000AD20_0 *arg0, s32 arg1);
 void func_0000AD30(M2C_UNK **arg0);
 void func_0000AE00(struct Unk_func_0000AE00_0 *arg0);
 s32 func_0000AF00(struct Unk_func_0000AF00_0 *arg0);
-void func_0000B090(SuJobCtx *arg0, paf::PhWidget *arg1);
+void func_0000B090(SuResultMgr *mgr, paf::PhWidget *w);
 s32 func_0000B0FC(SuStateObj *arg0, s32 arg1);
-void func_0000B22C(void *arg0, s32 arg1, s32 arg2);
-void func_0000B258(SuStateObj *arg0, s32 arg1);
+void func_0000B22C(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000B258(SuResultMgr *mgr, s32 result);
 s32 func_0000B34C(s32);
 void func_0000B37C(SuVec *arg0);
 M2C_UNK func_0000B420(s32);
@@ -2958,14 +2915,14 @@ void func_0000B964(void);
 void func_0000B9AC(M2C_UNK **arg0);
 void func_0000B9BC(s32 arg0);
 #if FW_VERSION == 100
-s32 func_0000B9D8(struct SdMgrE554 *mgr, s32 job);
+s32 func_0000B9D8(struct SuJobMgr *mgr, s32 job);
 #else
 s32 func_0000B9D8(void);
 #endif
 s32 func_0000BB94(s32);
-s32 func_0000BC04(SuStateObj *arg0);
-void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
+s32 func_0000BC04(SuJobMgr *mgr);
+void func_0000BC60(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg);
+void func_0000BDF0(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b);
 s32 func_0000BF1C(s32, s32);
 s32 func_0000BF70(s32, s32);
 void func_0000BFA8(void);
@@ -3059,7 +3016,7 @@ s32 func_0000D9C8(SuStateObj *s32,  s32,  s32,  s32);
 #endif
 M2C_UNK func_0000DA2C(s32);
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2);
-void func_0000DD2C(s32 arg0, SuJobCtx *arg1);
+void func_0000DD2C(s32 a, SuPageCtx *ctx);
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0);
 void func_0000DDBC(SuStateObj *arg0);
 void func_0000DE50(SuVec *arr, const void *e);
@@ -3075,9 +3032,9 @@ void func_0000E180(paf::PhWidget *, SuPageCtx *, u8);
 s32 func_0000E180(s32, s32, s32);
 #endif
 void func_0000E274(SuStateObj *arg0, s32 arg1, s32 arg2);
-void func_0000E28C(void *o, s32 x);
+void func_0000E28C(SuJobMgr *mgr, s32 x);
 void func_0000E2DC(s32 arg0);
-void func_0000E500(void *arg0, s32 arg1);
+void func_0000E500(SuJobMgr *mgr, s32 job);
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E768(struct Unk_func_0000E768_0 *arg0);
 void func_0000E83C(SuVec *obj);
@@ -3656,8 +3613,8 @@ extern "C" void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3
 #else
 extern "C" void func_0000CDFC(void);
 #endif
-struct SdMgrE554;
-extern "C" void func_0000E554(struct SdMgrE554 *mgr, void *job, s32 state);
+struct SuJobMgr;
+extern "C" void func_0000E554(struct SuJobMgr *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 #if defined(__cplusplus) && FW_VERSION < 201
 extern "C" void func_00011274(EntArr *, Ent16 *);

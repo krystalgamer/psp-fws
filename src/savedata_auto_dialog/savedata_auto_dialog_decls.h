@@ -30,7 +30,6 @@ struct Sd817C;
 struct SuA720;
 struct Sd_C524;
 struct SfoCtx14E0C;
-struct SuAB4C;
 struct SuSfoWrap;
 struct Vec12Ptr;
 struct Vec20Full;
@@ -149,40 +148,6 @@ public:
     };
     iterator begin() { return iterator(head->next); }
     iterator end() { return iterator(head); }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 12-byte records {data, count} read through inline accessors (real name unknown);
-   back() keeps the `count - 1` index unfolded */
-struct Elem12 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-struct Vec12 {
-    Elem12 *data;
-    s32 count;
-    s32 capacity;
-    Elem12 &operator[](s32 i) { return data[i]; }
-    Elem12 &back() { return (*this)[count - 1]; }
-};
-#endif
-
-#ifdef __cplusplus
-/* an array of 20-byte records {data, count} read through inline accessors (real name unknown) */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-struct Vec20 {
-    Elem20 *data;
-    s32 count;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
 };
 #endif
 
@@ -749,14 +714,6 @@ struct SuArrS {
     SuStrEntry *data;
     s32 count;
     s32 capacity;
-};
-#endif
-
-#ifdef __cplusplus
-struct SuCb12 {
-    void (*fn)(void *, void *);
-    void *a;
-    void *b;
 };
 #endif
 
@@ -2169,11 +2126,11 @@ void func_0000A2DC(SuStateObj *arg0, s32 arg1);
 void func_0000A2F4(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3);
 void func_0000A358(void *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000A374(s32 arg0);
-void func_0000A3D4(SuJobCtx *arg0, paf::PhWidget *arg1);
+void func_0000A3D4(SuResultMgr *mgr, paf::PhWidget *w);
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
-void func_0000A570(void *arg0, s32 arg1, s32 arg2);
-void func_0000A59C(SuStateObj *arg0, s32 arg1);
-void func_0000A5F0(s32 arg0, SuJobCtx *arg1);
+void func_0000A570(SuResultMgr *mgr, s32 result, s32 cb);
+void func_0000A59C(SuResultMgr *mgr, s32 result);
+void func_0000A5F0(s32 a, SuPageCtx *ctx);
 void func_0000A670(SuVec *arg0);
 s32 func_0000A680(s32);
 void func_0000A6C0(SuVec *arg0);
@@ -2205,19 +2162,19 @@ void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_0000AD10(void);
 void func_0000AD18(void);
-void func_0000AD20(void *o, s32 x);
+void func_0000AD20(SuJobMgr *mgr, s32 x);
 void func_0000AD70(s32 arg0);
 void func_0000AEF0(SuSfoData *arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
 s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
-s32 func_0000AFB8(SuStateObj *arg0);
+s32 func_0000AFB8(SuJobMgr *mgr);
 s32 func_0000BA3C(SuStateObj *arg0);
-void func_0000AFC4(void *arg0, s32 arg1);
-void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_0000AFC4(SuJobMgr *mgr, s32 job);
+void func_0000B014(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg);
 void func_0000B134(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0000B168(s32, s32, s32, s32);
 s32 func_0000B19C(struct Unk_func_0000B19C_0 *arg0);
-void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b);
+void func_0000B1A4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b);
 void func_0000B228(void);
 s32 func_0000B270(void);
 s32 func_0000B288(s32, s32, s32);
@@ -2926,14 +2883,14 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
 #else
 extern "C" void func_0000C1B0();
 #endif
-struct SdMgrB084;
-extern "C" void func_0000B084(struct SdMgrB084 *mgr, void *job, s32 state);
+struct SuJobMgr;
+extern "C" void func_0000B084(struct SuJobMgr *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void InputDevice_PspPad_Unlock(void);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-extern "C" s32 func_0000AD8C(struct SdMgrB084 *mgr, s32 job);
+extern "C" s32 func_0000AD8C(struct SuJobMgr *mgr, s32 job);
 #elif FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000AD8C(SdMgrB084 *mgr, s32 job);
+s32 func_0000AD8C(SuJobMgr *mgr, s32 job);
 #else
 s32 func_0000AD8C(void);
 #endif

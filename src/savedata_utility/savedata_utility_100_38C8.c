@@ -106,9 +106,9 @@ extern "C" void func_00003CCC(SuPageCtx *o) {
     o->list->SetKeyMask(0);
     if (func_00008F10((SuStateObj *) o->table) == 0) {
         func_000142C4(1, 0);
-        SuJobCtx *m = (SuJobCtx *) o->unk14;
+        SuResultMgr *m = o->unk14;
         o->unk58 = 7;
-        func_0000BE0C(m, 0x80102101, (void *) func_00001D20);
+        func_0000BE0C(m, 0x80102101, (s32) func_00001D20);
         return;
     }
     if (D_000225C4) {
@@ -231,7 +231,7 @@ extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
             return;
         }
         w->KillTimerCB(0x1F8);
-        func_0000A190((SuJobCtx *) ctx->unk14, 0x80102002, (s32) func_00001D20);
+        func_0000A190(ctx->unk14, 0x80102002, (s32) func_00001D20);
         return;
     }
     switch (func_000008C0(ctx)) {
@@ -382,7 +382,7 @@ extern "C" void func_0000421C(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
             return;
         }
         w->KillTimerCB(0x1F8);
-        func_0000A190((SuJobCtx *) ctx->unk14, 0x80102002, (s32) func_00001438);
+        func_0000A190(ctx->unk14, 0x80102002, (s32) func_00001438);
         return;
     }
     switch (func_000008C0(ctx)) {
@@ -515,7 +515,7 @@ run:
         void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714((struct SdMgr12714 *)arg0->jobMgr, (void *) job, 2);
+        func_00012714(arg0->jobMgr, (void *) job, 2);
         return;
     }
     case 6:
@@ -780,7 +780,7 @@ extern M2C_UNK D_00024784;
 #if FW_VERSION == 100
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *)j, (void *) arg2, 3);
+    func_00012714((struct SuJobMgr *)j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -821,12 +821,12 @@ show_dlg:
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 150
     if (arg1->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) arg1->jobMgr, (void *) arg2, 3);
+        func_00012714(arg1->jobMgr, (void *) arg2, 3);
         return;
     }
 #endif
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *) j, (void *) arg2, 3);
+    func_00012714((struct SuJobMgr *) j, (void *) arg2, 3);
 #if FW_VERSION < 150
     if (arg1->unk51 != 0) {
         return;
@@ -864,7 +864,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *) j, (void *) arg2, 3);
+    func_00012714((struct SuJobMgr *) j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }

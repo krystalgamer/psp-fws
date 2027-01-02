@@ -240,7 +240,7 @@ Class_00024F10::~Class_00024F10() {
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
 /* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
 void Class_00024F10::vfunc_last() {
-    if (func_0000ABD8((SuStateObj *) unk34) != 0) {
+    if (func_0000ABD8((SuJobMgr *) unk34) != 0) {
         return;
     }
     s32 found = 0;
@@ -286,7 +286,7 @@ extern "C" s32 func_00001C0C(void *, void *);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void Class_00024F10::vfunc_last() {
-    if (func_0000ABD8((SuStateObj *) unk34) != 0) {
+    if (func_0000ABD8((SuJobMgr *) unk34) != 0) {
         return;
     }
     s32 found = 0;
@@ -1750,7 +1750,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
-    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, (void *) o->jobId, 3);
+    func_00012714(o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 #endif
@@ -2115,7 +2115,7 @@ void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d) {
     if (x->unk51 != 0) {
         return;
     }
-    if (func_0000ABD8((SuStateObj *)(x->jobMgr)) != 0) {
+    if (func_0000ABD8(x->jobMgr) != 0) {
         return;
     }
     a->SetInterval(0x70, 16.0f, func_000075A0, d);
@@ -2149,7 +2149,7 @@ void func_000075A0(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8((SuStateObj *)arg->ctx->jobMgr) != 0) {
+    if (func_0000ABD8(arg->ctx->jobMgr) != 0) {
         goto kill;
     }
     {
@@ -2188,7 +2188,7 @@ void func_000075A0(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
+    if (func_0000ABD8(arg->ctx->jobMgr) != 0) { goto kill; }
     {
         SuPageCtx *ctx = arg->ctx;
         if (ctx->table->ready == 0) return;
@@ -2257,7 +2257,7 @@ void func_000075A0(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg)
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000ABD8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
+    if (func_0000ABD8(arg->ctx->jobMgr) != 0) { goto kill; }
     {
         SuPageCtx *ctx = arg->ctx;
         if (ctx->table->ready == 0) return;
@@ -2645,7 +2645,7 @@ void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00025348 *c;
-    func_00012714((struct SdMgr12714 *)page->ctx->jobMgr, (void *) job, 3);
+    func_00012714(page->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(page->ctx);
     if (q->unk51 != 0) {
         return;
@@ -2675,10 +2675,10 @@ void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
 void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     SuPageCtx *q = self->ctx;
     if (q->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) q->jobMgr, (void *) job, 3);
+        func_00012714(q->jobMgr, (void *) job, 3);
         return;
     }
-    func_00012714((struct SdMgr12714 *) q->jobMgr, (void *) job, 3);
+    func_00012714(q->jobMgr, (void *) job, 3);
     if (a != 0) {
         return;
     }
@@ -2971,7 +2971,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         return;
     }
     s32 idx;
-    if (func_0000ABD8((SuStateObj *)(s->jobMgr)) != 0) {
+    if (func_0000ABD8(s->jobMgr) != 0) {
         return;
     }
 #if FW_VERSION >= 103
@@ -3865,7 +3865,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
         return;
     }
     s32 idx;
-    if (func_0000ABD8((SuStateObj *)(s->jobMgr)) != 0) {
+    if (func_0000ABD8(s->jobMgr) != 0) {
         return;
     }
     if (s->unk53 != 0) {

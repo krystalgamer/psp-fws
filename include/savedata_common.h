@@ -267,7 +267,7 @@ typedef struct SuJobCtx {
     s32 unk08;
     s32 unk0C;
     s32 unk10;
-    struct SuJobCtx *unk14;
+    struct SuResultMgr *unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;
@@ -474,6 +474,121 @@ struct SuPageListNode {
     void *value;
 };
 
+/* a growing array of 12-byte records read through inline accessors (real name unknown);
+   back() keeps the `count - 1` index unfolded */
+struct Elem12 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct Vec12 {
+    Elem12 *data;
+    s32 count;
+    s32 capacity;
+    Elem12 &operator[](s32 i) { return data[i]; }
+    Elem12 &back() { return (*this)[count - 1]; }
+};
+
+/* the same with 20-byte records */
+struct Elem20 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+struct Vec20 {
+    Elem20 *data;
+    s32 count;
+    s32 capacity;
+    Elem20 &operator[](s32 i) { return data[i]; }
+    Elem20 &back() { return (*this)[count - 1]; }
+};
+
+/* a callback with its two arguments */
+struct SuCb12 {
+    void (*fn)(void *, void *);
+    void *a;
+    void *b;
+};
+struct SuCbVec {
+    SuCb12 *data;
+    s32 count;
+    s32 capacity;
+};
+
+/* one job of the job manager */
+struct SuJobEntry {
+    void *job;
+    s32 state;
+    void (*cb)(s32, s32);
+    s32 cbArg0;
+    s32 cbArg1;
+};
+struct SuJobNode {
+    SuJobNode *prev;
+    SuJobNode *next;
+    SuJobEntry val;
+};
+struct SuJobIter {
+    SuJobNode *p;
+    SuJobIter() : p(0) {}
+    SuJobIter(SuJobNode *x) : p(x) {}
+    ~SuJobIter() {}
+    bool operator==(const SuJobIter &o) const { return p == o.p; }
+    bool operator!=(const SuJobIter &o) const { return p != o.p; }
+    SuJobIter operator++(int) {
+        SuJobIter t = *this;
+        p = p->next;
+        return t;
+    }
+    SuJobEntry *operator->() const { return &p->val; }
+};
+struct SuJobList {
+    SuJobNode *head;
+    s32 count;
+    s32 unk8;
+    SuJobIter begin() { return SuJobIter(head->next); }
+    SuJobIter end() { return SuJobIter(head); }
+    SuJobIter erase(SuJobIter pos);
+};
+struct SuJobQueues {
+    SuJobList *data;
+    s32 count;
+    s32 capacity;
+    inline s32 size() const { return count; }
+    SuJobList &operator[](s32 i) { return data[i]; }
+    SuJobList &back() { return (*this)[count - 1]; }
+};
+
+/* SuPageCtx.jobMgr: the job lists of the nested pages, and what to call when they are done (names inferred) */
+struct SuJobMgr {
+    void *vptr;
+    struct SuPageCtx *owner;
+    SuJobQueues queues;         /* 0x08 */
+    u8 pad14[0x14];
+    SuCbVec callbacks;          /* 0x28 */
+    u8 pad34[4];
+    s32 jobId;                  /* 0x38 the job waiting for the lists */
+};
+
+/* SuPageCtx.unk14: shows the results (names inferred) */
+struct SuResultMgr {
+    void *vptr;
+    SuVec results;              /* 0x04 */
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    u8 unk20;
+    u8 unk21;
+    u8 pad22[2];
+    Vec20 timers;               /* 0x24 a dialog timer with its result and callback */
+    s32 unk30;
+    s32 unk34;
+    struct SuPageCtx *unk38;
+};
+
 struct SuPageList {
     struct SuPageListNode *head;
     s32 count;
@@ -502,7 +617,9 @@ struct SuListPage {
     s32 unk04;
     u8 pad08[4];
     SuPageList list;
-    u8 pad14[0x24];
+    u8 pad14[0x10];
+    Vec20 timers;
+    u8 pad30[8];
     SuPageCtx *ctx;
     u8 pad3C[0x14];
     SdPreviewLoader *unk50;
@@ -535,8 +652,8 @@ struct SuPageCtx {
     s32 unk08;
     s32 unk0C;
     s32 unk10;
-    s32 unk14;
-    void *jobMgr;
+    SuResultMgr *unk14;
+    SuJobMgr *jobMgr;
     SuHost *host;
     SuListPage *pageMgr;
     SuDialogFlag *unk24;

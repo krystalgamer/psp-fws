@@ -324,7 +324,7 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *)(a3->unk38->jobMgr)) != 0) {
+    if (func_0000BC04(a3->unk38->jobMgr) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -350,7 +350,7 @@ extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj1
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+    if (func_0000BC04(o->unk38->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }
@@ -384,7 +384,7 @@ extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj1
         w->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+    if (func_0000BC04(o->unk38->jobMgr) != 0) {
         w->KillTimerCB(0x70);
         return;
     }

@@ -148,7 +148,7 @@ void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, Obj7C6C *obj) {
     void *jobMgr = obj->unk18;
     s32 job = Job_Start(0, (void (*)()) func_000078D0, (s32) obj, -1, -1, (s32 (*)(s32)) func_00007C6C);
     func_0000AFC4(jobMgr, job);
-    func_0000B084((struct SdMgrB084 *) obj->unk18, (void *) job, 2);
+    func_0000B084((struct SuJobMgr *) obj->unk18, (void *) job, 2);
     root->KillTimerCB(0x1F4);
 }
 #endif
@@ -385,7 +385,7 @@ extern "C" void func_000075EC(paf::PhWidget *w, paf::PhTimer *t, int a, Obj7C6C 
     item = (SuStateObj *) obj->unk18;
     s32 job = Job_Start(0, (void (*)()) func_00008290, (s32) obj, -1, -1, (s32 (*)(s32)) func_00008664);
     func_0000AFC4((void *) item, job);
-    func_0000B084((struct SdMgrB084 *) obj->unk18, (void *) job, 2);
+    func_0000B084((struct SuJobMgr *) obj->unk18, (void *) job, 2);
     root->KillTimerCB(0x1F4);
 }
 
@@ -547,7 +547,7 @@ extern "C" void func_00007C6C(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
     paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (root == 0) return;
 
-    func_0000B084((struct SdMgrB084 *)obj->unk18, (void *) job, 3);
+    func_0000B084((struct SuJobMgr *)obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
 
@@ -651,7 +651,7 @@ extern "C" void func_00008664(s32 a0, Obj7C6C *obj, s32 job, s32 res) {
     func_0000EDAC((SuStateObj *) obj->unk2C, 0);
 #endif
     func_0000CC04((SuStateObj *) obj->unk2C);
-    func_0000B084((struct SdMgrB084 *) obj->unk18, (void *) job, 3);
+    func_0000B084((struct SuJobMgr *) obj->unk18, (void *) job, 3);
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
     if (res < 0) {

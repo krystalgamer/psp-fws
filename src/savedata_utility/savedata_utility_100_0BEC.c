@@ -180,7 +180,7 @@ extern "C" void func_00000D40(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000F80);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
+    func_00012714(D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -212,7 +212,7 @@ extern "C" void func_00000DC4(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000F7C);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
+    func_00012714(D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -230,7 +230,7 @@ void func_00000D7C(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000EA4);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
+    func_00012714(D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -267,10 +267,10 @@ extern "C" void func_00000F80(s32 err, SuPageCtx *o, s32 job, s32 res) {
     }
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
     if (o->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
+        func_00012714(o->jobMgr, (void *) job, 3);
         return;
     }
-    func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
+    func_00012714(o->jobMgr, (void *) job, 3);
     if (err != 0) return;
     if (res < 0) {
         if (res == (s32) 0x80101001) {
@@ -310,26 +310,26 @@ extern "C" void func_00000F7C(s32 err, SuPageCtx *o, s32 job, s32 res) {
 #if FW_VERSION >= 103
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
 #endif
-    func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
+    func_00012714(o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
         if (res == (s32) 0x80101001) {
             o->unk58 = 1;
             s32 m = o->unk14;
-            func_0000A190((SuJobCtx *) m, func_00001CC4(0x80101001), (s32) func_00001438);
+            func_0000A190((SuResultMgr *) m, func_00001CC4(0x80101001), (s32) func_00001438);
             return;
         }
         o->unk58 = 7;
         s32 m = o->unk14;
-        func_0000A190((SuJobCtx *) m, func_00001CC4(res), (s32) func_00001438);
+        func_0000A190((SuResultMgr *) m, func_00001CC4(res), (s32) func_00001438);
         return;
     }
     s32 r = o->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         s32 m = o->unk14;
-        func_0000A190((SuJobCtx *) m, func_00001CC4(r), (s32) func_00001438);
+        func_0000A190((SuResultMgr *) m, func_00001CC4(r), (s32) func_00001438);
         return;
     }
     s32 m = func_000008C0(o);
@@ -354,26 +354,26 @@ struct Su0EA4 {
 #if FW_VERSION == 100
 extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
     void *j = o->unk18;
-    func_00012714((struct SdMgr12714 *)j, (void *) job, 3);
+    func_00012714((struct SuJobMgr *)j, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
         if (res == (s32) 0x80101001) {
             o->unk58 = 1;
             void *m = o->unk14;
-            func_0000A190(m, func_00001A98(0x80101001), (void *) func_00001438);
+            func_0000A190(m, func_00001A98(0x80101001), (s32) func_00001438);
             return;
         }
         o->unk58 = 7;
         void *m = o->unk14;
-        func_0000A190(m, func_00001A98(res), (void *) func_00001438);
+        func_0000A190(m, func_00001A98(res), (s32) func_00001438);
         return;
     }
     s32 r = ((SuPageCtx *)o)->DispatchAction(0, res);
     if (r < 0) {
         o->unk58 = 7;
         void *m = o->unk14;
-        func_0000A190(m, func_00001A98(r), (void *) func_00001438);
+        func_0000A190(m, func_00001A98(r), (s32) func_00001438);
         return;
     }
     s32 m = func_000008C0(o);
