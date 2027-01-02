@@ -9,42 +9,8 @@ extern M2C_UNK D_0000A6F4;
 extern M2C_UNK D_0000A704;
 extern M2C_UNK D_0000A714;
 extern M2C_UNK D_0000A724;
-s32 sceKernelSysMemInit(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13);
 s32 func_00009E40(void);
 void func_000046D0(void);
-
-typedef struct {
-    u32 addr; /* 0x00 */
-    u32 size; /* 0x04 */
-    u32 attr; /* 0x08 */
-    SceUID partId; /* 0x0C */
-    u32 unk10[3]; /* 0x10..0x18 */
-} SceSysmemProtectBlock100; /* 0x1C */
-
-typedef struct {
-    u32 unk00; /* 0x00 */
-    u32 numKernelLibs; /* 0x04 */
-    void *kernelLibs[6]; /* 0x08..0x1C */
-    u32 unk20[2]; /* 0x20..0x24 */
-    u32 loadCoreBlock; /* 0x28 */
-    u32 unk2C; /* 0x2C */
-    u32 unk30[6]; /* 0x30..0x44 */
-    u32 initThreadStack; /* 0x48 */
-    u32 unk4C[5]; /* 0x4C..0x5C */
-    void *Kprintf; /* 0x60 */
-} SceSysmemThreadConfig100;
-
-typedef struct {
-    u32 unk00; /* 0x00 */
-    u32 sysmemArgs[14]; /* 0x04..0x38 */
-    s32 dipsLo; /* 0x3C */
-    s32 dipsHi; /* 0x40 */
-    u32 nBlocks; /* 0x44 */
-    SceSysmemProtectBlock100 *memBlocks; /* 0x48 */
-    SceKernelPutchar debugPutchar; /* 0x4C */
-    u32 loadCoreSize; /* 0x50 */
-    SceSysmemThreadConfig100 *threadConf; /* 0x54 */
-} SceSysmemBootConfig100;
 #endif
 
 #if FW_VERSION < 150
@@ -195,7 +161,7 @@ s32 sceKernelSysMemInit(
     func_00004498();
     g_MemInfo_memAddr.memAddr = memAddr;
     g_MemInfo_memAddr.memSize = memSize;
-    *(u32 *)((u8 *)&g_MemInfo_memAddr + 0x40) = 0;
+    g_MemInfo_memAddr.unk40 = 0;
     SYSMEM_DBG_LED(0x01010203);
     D_0000C84C.firstCtlBlk = ctlBlk;
     g_MemInfo_memAddr.main = &D_0000C84C;
