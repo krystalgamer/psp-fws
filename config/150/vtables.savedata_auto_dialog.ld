@@ -1,4 +1,4 @@
-func_00015EC0 = _ZN11SfoCtx14E0C12Method_15EC0EPKc;
+func_00015EC0 = _ZN9SuSfoData9FindEntryEPKc;
 func_000050D4 = func_00014224;
 func_0000541C = func_0001451C;
 D_00020A44 = D_0001086C;
@@ -16,8 +16,8 @@ func_00007448 = func_000163DC;
 D_0002099C = D_000107B8;
 D_0002093C = D_00010758;
 D_0002094C = D_00010768;
-func_000155C4 = _ZN9SdReadObj8ReadFileEPKcPvjii;
-func_00006AB4 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;
+func_000155C4 = _ZN9SuSfoData8ReadFileEPKcPvjii;
+func_00006AB4 = _ZN9SuSfoData9WriteFileEPKcPhjPFiPvfES3_;
 __divdi3 = func_0001E5DC;
 func_00002794 = func_00011834;
 func_00001AF8 = func_00001F34;

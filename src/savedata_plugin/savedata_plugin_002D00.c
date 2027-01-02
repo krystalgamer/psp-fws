@@ -93,9 +93,9 @@ void func_000040D0(SuStateObj *obj) {
         goto L_reset;
     }
 L_cont:
-    func_00005A64((u8 *) obj + 0x20, 0);
-    func_00005ADC((u8 *) obj + 0x24, 0);
-    func_00005B38((u8 *) obj + 0x28, 0);
+    func_00005A64(&((Class_00021DA8 *) obj)->tex, 0);
+    func_00005ADC(&((Class_00021DA8 *) obj)->unk24, 0);
+    func_00005B38(&((Class_00021DA8 *) obj)->unk28, 0);
     return;
 L_reset:
     {

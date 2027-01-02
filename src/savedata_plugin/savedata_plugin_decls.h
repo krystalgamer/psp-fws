@@ -28,8 +28,6 @@ struct Param16944;
 struct SaveDirEntry;
 
 struct Sd91A4;
-struct SfoCtx15374;
-struct SuSfoWrap;
 
 extern "C" {
 #endif
@@ -3151,7 +3149,9 @@ s32 func_0001346C(struct Unk_func_0001346C_0 *arg0);
 s32 func_0001348C(void);
 void func_000134AC(Class_00022B58 *arg0);
 void func_000134FC(struct Unk_func_000134FC_0 *arg0, s32 arg1, s32 arg2);
-s32 func_0001351C(s32);
+#ifdef __cplusplus
+const char *func_0001351C(SuHost *host);
+#endif
 s32 func_00013528(void);
 void func_00013530(const char *arg0, s32 *arg1);
 void func_00013540(struct Unk_func_00013540_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -3235,7 +3235,7 @@ s32 func_00014E64(SuRdr *p);
 #else
 s32 func_00014E64(s32);
 #endif
-s32 func_00014FB0(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
+s32 func_00014FB0(SuSfoData *obj, const char *key, void **val, s32 *len);
 s32 func_00015068(const char *path);
 s32 func_00015094(const char *a, const char *b, s32 len);
 void func_000150F8(const char *dir, char *out);

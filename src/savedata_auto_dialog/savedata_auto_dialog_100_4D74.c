@@ -248,7 +248,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
-    func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
+    func_00000974((SdSaveEntry *) u, (SdSfoParam *) q->unk54->title);
     func_0000BD58((SuStateObj *)(r), 8);
     func_00008ADC((struct Sd8ADC *)a0->unk50, (s32)q->unk54);
     return 0;
@@ -276,7 +276,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     void *w = r->entry;
     ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
     func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
-    func_00000974(u, (SuSfoData *) q->unk54->title);
+    func_00000974(u, (SdSfoParam *) q->unk54->title);
     func_0000BD58((SuStateObj *)(r), 8);
     func_0000BD60((SuStateObj *) a0->unk6C, idx, 1);
     func_00008ADC((s32)a0->unk6C, (s32)q->unk54);
@@ -514,7 +514,7 @@ s32 SuListPage::InitNewEntry() {
 #else
         func_00008ADC((struct Sd8ADC *)this->unk50, d);
 #endif
-        func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
+        func_00000974((SdSaveEntry *) u, (SdSfoParam *) q->unk54->title);
         func_0000BD58(this->unk5C, 8);
     }
     return 1;

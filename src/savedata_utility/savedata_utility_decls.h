@@ -24,10 +24,8 @@ struct Ctx_D338;
 struct SaveDirEntry;
 struct Sd2248;
 struct Sd2738;
-struct SdDSF_18498;
 struct Sd_13C30;
 struct SuA720;
-struct SuSfoWrap;
 struct Wrap573C;
 
 extern "C" {
@@ -1638,11 +1636,6 @@ struct Unk_func_0000B0CC_0 {
     u8 unkA30;
 };
 
-struct Unk_func_0000B0CC_1 {
-    u8 pad0[0x500];
-    u8 unk500;
-};
-
 struct Unk_func_0000B3C4_0 {
     M2C_UNK *unk0;
     u8 pad4[0x18];
@@ -3124,7 +3117,7 @@ void func_0000AF90(M2C_UNK **arg0);
 void func_0000AF9C(void);
 void func_0000AFB8(M2C_UNK **arg0);
 void func_0000AFE0(M2C_UNK **arg0);
-void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1);
+void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, SdSfoParam *arg1);
 SuJobNode **func_0000B360(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
 void func_0000B3C8(SuCbVec *v);
 void func_0000B560(struct Unk_func_0000B560_0 *arg0);
@@ -3291,7 +3284,9 @@ s32 func_0000FE18(Class_000202C8 *arg0);
 s32 func_0000FE38(s32 arg0, s32 arg1);
 void func_0000FF24(Class_000202C8 *arg0);
 void func_0000FF74(SuStateObj *arg0, s32 arg1, s32 arg2);
-s32 func_0000FF94(s32 arg0);
+#ifdef __cplusplus
+const char *func_0000FF94(SuHost *host);
+#endif
 void func_0000FFB8(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_00010000(void);
 void func_0001001C(void);
@@ -3492,8 +3487,7 @@ s32 func_00013DD0(SuAskDialog *arg0, paf::PhWidget *arg1);
 #endif
 s32 func_00013F4C(SuAskDialog *, s32, s32);
 s32 func_00013F5C(const char *name, u16 mode);
-struct SfoCtx14188;
-s32 func_00014188(struct SfoCtx14188 *sfo);
+s32 func_00014188(SuSfoData *sfo);
 void func_0001425C(void);
 void func_000142C4(u8 mask, bool on);
 void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
@@ -3502,7 +3496,7 @@ void func_000143EC(s32 *arg0, s32 arg1, s32 arg2);
 void func_00014410(s32 *arg0, s32 arg1);
 void func_00014420(struct Unk_func_00014420_0 *arg0);
 void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out);
-s32 func_00014468(SfoCtx14188 *obj);
+s32 func_00014468(SuSfoData *obj);
 void func_000145FC(SuStateObj *arg0);
 s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
@@ -3604,11 +3598,11 @@ s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
 #if FW_VERSION != 103
-s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
+s32 func_00018498(SuSfoData *pDSF, const char *path);
 #endif
 s32 func_000186CC(s32 h, u8 *buf);
 s32 func_000187B0(SfFile *f, SfEntryRef *e, const void *data, u32 size);
-s32 func_00018924(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
+s32 func_00018924(SuSfoData *obj, const char *key, void **val, s32 *len);
 s32 func_000189DC(const char *path);
 s32 func_00018A08(const char *a, const char *b, s32 len);
 s32 func_00018A4C(s32, s32);

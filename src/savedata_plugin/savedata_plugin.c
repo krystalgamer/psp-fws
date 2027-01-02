@@ -2098,7 +2098,7 @@ extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root);
 void func_00001E90(s32 arg0, SuStateObj *arg1) {
     if (arg1->unk0C != -1) {
         SuPageCtx *ctx = D_00022EE0;
-        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)ctx->host), (const char *) &D_0002197C) == 0) {
+        if (sce_paf_private_strcmp(func_0001351C(ctx->host), (const char *) &D_0002197C) == 0) {
             if (ctx->table->ready == 1) {
                 if (likely(ctx->pageMgr->unk58 != 0)) {
                     func_000040D0(ctx->pageMgr->unk58);
@@ -2126,7 +2126,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
 
     if (arg1->unk0C != -1) {
         temp_s0 = D_00022EE0;
-        if (sce_paf_private_strcmp((const char *) func_0001351C((s32)temp_s0->host), (const char *) &D_0002197C) == 0) {
+        if (sce_paf_private_strcmp(func_0001351C(temp_s0->host), (const char *) &D_0002197C) == 0) {
             if (temp_s0->table->ready == 1) {
                 func_000040D0(temp_s0->pageMgr->unk58);
                 func_0000FD8C(temp_s0->unk2C, arg0, arg1->unk0C);

@@ -6,17 +6,8 @@
 #include "likely.h"
 #include "savedata_utility_decls.h"
 
-struct SfoCtx14188 {
-    void *data;
-    u32 size;
-    SfFile *sf;
-    u8 pad0C[0xF4];
-    s32 m100[1];
-    s32 Method_1523C(const char *entry);
-};
-
 #if FW_VERSION < 250
-extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
+extern "C" s32 func_00014188(SuSfoData *sfo) {
     u8 buf0[0x80];
     u8 buf1[0x80];
     u8 hash1[0x10];
@@ -27,7 +18,7 @@ extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
     s32 ret;
     s32 r;
 
-    r = func_00011F2C(sfo->sf, D_00020530[7], &ptr, &sz);
+    r = func_00011F2C(sfo->sfo, D_00020530[7], &ptr, &sz);
     if (r < 0) {
 #if FW_VERSION >= 102
         ret = r == (s32)0x80083006 ? 0x80083004 : 0x80083007;
@@ -43,12 +34,12 @@ extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
     sce_paf_private_memcpy(buf0, ptr, 0x80);
     sce_paf_private_memcpy(buf1, ptr, sz);
     sce_paf_private_memset(buf1 + 0x10, 0, 0x10);
-    r = func_0001B830(sfo->sf, D_00020530[7], (void **)&ref);
+    r = func_0001B830(sfo->sfo, D_00020530[7], (void **)&ref);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = func_000187B0(sfo->sf, ref, buf1, sz);
+    r = func_000187B0(sfo->sfo, ref, buf1, sz);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
@@ -67,7 +58,7 @@ extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
     if (func_0001A30C((s8 *)buf0, 1) != 0) {
         sce_paf_private_memset(buf1 + 0x20, 0, 0x10);
         func_0001A320(buf1, 1);
-        r = func_000187B0(sfo->sf, ref, buf1, sz);
+        r = func_000187B0(sfo->sfo, ref, buf1, sz);
         if (r != 0) {
             ret = 0x80083008;
             goto out;
@@ -79,19 +70,19 @@ extern "C" s32 func_00014188(SfoCtx14188 *sfo) {
             goto out;
         }
         if (sce_paf_private_memcmp(hash2, buf0 + 0x20, 0x10) != 0) {
-            func_000143EC(sfo->m100, 0, 2);
+            func_000143EC(sfo->unk100, 0, 2);
         } else {
-            func_000143EC(sfo->m100, 0, 1);
+            func_000143EC(sfo->unk100, 0, 1);
         }
     } else {
-        func_00014410(sfo->m100, 0);
+        func_00014410(sfo->unk100, 0);
     }
-    r = func_0001B830(sfo->sf, D_00020530[7], (void **)&ref);
+    r = func_0001B830(sfo->sfo, D_00020530[7], (void **)&ref);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = func_000187B0(sfo->sf, ref, buf0, sz);
+    r = func_000187B0(sfo->sfo, ref, buf0, sz);
     ret = (r == 0) ? 0 : 0x80083008;
 out:
     return ret;
@@ -117,7 +108,7 @@ void func_0001A320(u8 *flags, u8 bits) {
     *flags &= ~bits;
 }
 
-extern "C" s32 func_00014468(SfoCtx14188 *obj) {
+extern "C" s32 func_00014468(SuSfoData *obj) {
     u8 buf[0x80];
     void *ptr;
     u32 sz;
@@ -143,12 +134,12 @@ extern "C" s32 func_00014468(SfoCtx14188 *obj) {
         goto out;
     }
     func_0001A2FC(buf, 1);
-    r = func_0001B830(obj->sf, D_00020530[7], &out88);
+    r = func_0001B830(obj->sfo, D_00020530[7], &out88);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_000187B0(obj->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_000187B0(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
@@ -158,7 +149,7 @@ extern "C" s32 func_00014468(SfoCtx14188 *obj) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = func_000187B0(obj->sf, (SfEntryRef *)out88, buf, 0x80);
+    r = func_000187B0(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
     ret = (r == 0) ? 0 : (s32)0x80083008;
 out:
     return ret;
@@ -166,12 +157,12 @@ out:
 
 void func_0001A59C(SuSfoData *arg0) {
     arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-    arg0->unk0C = 0;
-    arg0->unkEC = 0;
-    arg0->unkFA = 0;
-    arg0->unk100 = 0xFFF;
+    arg0->size = 0;
+    arg0->sfo = 0;
+    arg0->dir[0] = 0;
+    arg0->name[0] = 0;
+    arg0->openFlags = 0;
+    arg0->unk100[0] = 0xFFF;
 }
 
 void func_000145FC(SuStateObj *arg0) {
@@ -239,7 +230,7 @@ s32 func_00014710(void *sfo) {
     if (unlikely(len == 0)) {
         return 0x80083007;
     }
-    if (unlikely(func_0001486C((char *) sfo + 0xC, buf, 0x20) == 0)) {
+    if (unlikely(func_0001486C(((SuSfoData *)sfo)->dir, buf, 0x20) == 0)) {
         return 0x80083007;
     }
     if (sce_paf_private_memcmp(val, buf, len) != 0) {
@@ -286,16 +277,6 @@ s32 func_0001492C(void *arg0) {
     return var_v0;
 }
 
-struct SdReadObj {
-    void *m0;
-    s32 m4;
-    void *m8;
-    char dir[0xE0];
-    char name[0xE];
-    u16 openFlags;
-    s32 ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5);
-    s32 WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg);
-};
 namespace {
 struct SdIoStat {
     u32 w0, w4;
@@ -304,18 +285,18 @@ struct SdIoStat {
 };
 }
 extern "C" const char D_00025530[];
-extern "C" s32 func_00012048(SdReadObj *, const char *, void *);
+extern "C" s32 func_00012048(SuSfoData *, const char *, void *);
 extern "C" s32 sceSdCreateList(void *, s32, s32, void *, s32);
 extern "C" s32 sceSdCleanList(void *);
 extern "C" s32 func_00014C34(s32, u8 *, u32, void *, void *, s32 (*)(void *, f32), void *);
 #endif
 
 #if FW_VERSION == 100
-s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
-    SdReadObj *self = this;
+s32 SuSfoData::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    SuSfoData *self = this;
     s32 fd = -1;
     if (self == 0) return (s32)0x80082002;
-    if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
+    if (self->data == 0 || self->sfo == 0) return (s32)0x8008200E;
     if (buf == 0 || bufSize == 0) return 0;
     if (((s32 (*)(const char *))func_00013D7C)(filename) < 0) return (s32)0x80083015;
     char path[0x100];
@@ -391,11 +372,11 @@ struct SdBufEnt {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
-    SdReadObj *self = this;
+s32 SuSfoData::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    SuSfoData *self = this;
     s32 fd = -1;
     if (self == 0) return (s32)0x80082002;
-    if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
+    if (self->data == 0 || self->sfo == 0) return (s32)0x8008200E;
     if (buf == 0 || bufSize == 0) return 0;
     if (((s32 (*)(const char *))func_00013D7C)(filename) < 0) return (s32)0x80083015;
     char path[0x100];
@@ -466,12 +447,12 @@ close:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
-    SdReadObj *self = this;
+s32 SuSfoData::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    SuSfoData *self = this;
     s32 fd = -1;
     if ((buf == 0 && bufSize != 0) || (buf != 0 && bufSize == 0)) return (s32)0x8008400D;
     if (self == 0) return (s32)0x80082002;
-    if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
+    if (self->data == 0 || self->sfo == 0) return (s32)0x8008200E;
     if (buf == 0 || bufSize == 0) return 0;
     if (((s32 (*)(const char *))func_00013D7C)(filename) < 0) return (s32)0x80083015;
     char path[0x100];
@@ -596,12 +577,12 @@ err_2002:
 }
 
 extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg);
-extern "C" s32 func_0001523C(struct SfoCtx14188 *a0, const char *entry);
+extern "C" s32 func_0001523C(SuSfoData *a0, const char *entry);
 #endif
 
 #if FW_VERSION < 150
-s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
-    SdReadObj *self = this;
+s32 SuSfoData::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+    SuSfoData *self = this;
     char path[0x100];
     u8 mac[0x10];
     u8 entry[0x20];
@@ -664,7 +645,7 @@ s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(v
     sce_paf_private_memcpy(entry, self->name, len);
     entry[len] = 0;
     sce_paf_private_memcpy(entry + 0xD, mac, 0x10);
-    r = func_0001523C((SfoCtx14188 *)self, (const char *) entry);
+    r = func_0001523C((SuSfoData *)self, (const char *) entry);
     if (r != 0) {
         return (s32) 0x80082003;
     }
@@ -678,8 +659,8 @@ close_ret:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
-    SdReadObj *self = this;
+s32 SuSfoData::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+    SuSfoData *self = this;
     char path[0x100];
     u8 mac[0x10];
     u8 entry[0x20];
@@ -745,7 +726,7 @@ s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(v
     sce_paf_private_memcpy(entry, self->name, len);
     entry[len] = 0;
     sce_paf_private_memcpy(entry + 0xD, mac, 0x10);
-    r = func_0001523C((SfoCtx14188 *)self, (const char *) entry);
+    r = func_0001523C((SuSfoData *)self, (const char *) entry);
     if (r != 0) {
         return (s32) 0x80082003;
     }
@@ -815,14 +796,14 @@ err_2003:
     goto done;
 }
 
-s32 SfoCtx14188::Method_1523C(const char *entry) {
+s32 SuSfoData::FindEntry(const char *entry) {
     char table[99][0x20];
     u32 outSz;
     void *id;
     s32 r;
     s32 ret;
     sce_paf_private_memset(table, 0, sizeof(table));
-    r = func_00011F2C(this->sf, D_00020530[5], (void **)table, &outSz);
+    r = func_00011F2C(this->sfo, D_00020530[5], (void **)table, &outSz);
     if (r != 0) {
         ret = 0x80083006;
         goto out;
@@ -833,12 +814,12 @@ s32 SfoCtx14188::Method_1523C(const char *entry) {
         if (table[i][0] == entry[0] && sce_paf_private_strcmp(table[i], entry) == 0) break;
     }
     sce_paf_private_memcpy(table[i], entry, 0x20);
-    r = func_0001B830(this->sf, D_00020530[5], &id);
+    r = func_0001B830(this->sfo, D_00020530[5], &id);
     if (r != 0) {
         ret = 0x80083006;
         goto out;
     }
-    r = func_000187B0(this->sf, (SfEntryRef *)id, table, sizeof(table));
+    r = func_000187B0(this->sfo, (SfEntryRef *)id, table, sizeof(table));
     ret = (r == 0) ? 0 : 0x80083006;
 out:
     return ret;

@@ -971,7 +971,7 @@ err:
 #if FW_VERSION < 282
 void func_00006064(void *arg0, void *arg1) {
     if (arg1 != NULL) {
-        ((SdSaveParam *)arg0)->unkA30 = ((SuSfoData *)arg1)->unk500;
+        ((SdSaveParam *)arg0)->unkA30 = ((SdSfoParam *)arg1)->parentalLevel;
     }
 #if FW_VERSION == 100
     func_00015AAC((SdSaveEntry *) arg0, arg1);
@@ -1601,9 +1601,9 @@ Class_0001F908::~Class_0001F908() {
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B018);
 
-void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, struct Unk_func_0000B0CC_1 *arg1) {
+void func_0000B0CC(struct Unk_func_0000B0CC_0 *arg0, SdSfoParam *arg1) {
     if (arg1 != NULL) {
-        arg0->unkA30 = (u8) arg1->unk500;
+        arg0->unkA30 = arg1->parentalLevel;
     }
     func_00015AAC();
 }

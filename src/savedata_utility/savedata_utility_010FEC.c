@@ -1554,7 +1554,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D1Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN14Class_000252B8D0Ev);
 
 void func_000157FC(SdSaveParam *arg0) {
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_00015834((SdSaveEntry *) arg0);
 }
 #endif
@@ -1562,7 +1562,7 @@ void func_000157FC(SdSaveParam *arg0) {
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_000157FC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_00015834((SdSaveEntry *) arg0);
 }
 #endif

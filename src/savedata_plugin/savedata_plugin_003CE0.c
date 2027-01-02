@@ -476,7 +476,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o) {
             paf::PhXmList *list = o->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB);
         }
-        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host), D_00020A4C, 0xE) != 0) {
+        if (sce_paf_private_strncmp(func_0001351C(o->host), D_00020A4C, 0xE) != 0) {
             return 1;
         }
         float time = 200.0f;
@@ -573,7 +573,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, SuPageCtx *o) {
             paf::PhXmList *list = o->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
         }
-        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host), D_00020A4C, 0xE) != 0) {
+        if (sce_paf_private_strncmp(func_0001351C(o->host), D_00020A4C, 0xE) != 0) {
             return 1;
         }
         float time = 200.0f;
@@ -645,7 +645,7 @@ extern "C" void func_0000459C(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCt
     key = (const char *) func_0000FB1C(obj->keyTable, 3);
     c = w->FindChild(key, 0);
     if (c != 0 && ((c->unk10 >> 12) & 1)) return;
-    if (sce_paf_private_strncmp((const char *) func_0001351C((s32) obj->host), D_00020A4C, 0xE) != 0) {
+    if (sce_paf_private_strncmp(func_0001351C(obj->host), D_00020A4C, 0xE) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }

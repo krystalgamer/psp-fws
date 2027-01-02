@@ -1547,11 +1547,7 @@ Class_000252B8::~Class_000252B8() {
 
 void func_000157FC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
-#if FW_VERSION == 102
-    sce_paf_private_memset(((u8 *)arg0) + 0xA30, 0, 0x10);
-#else
-    sce_paf_private_memset(((u8 *)arg0) + 0xA20, 0, 0x10);
-#endif
+    sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_00015834((SdSaveEntry *) arg0);
 }
 
@@ -1568,7 +1564,7 @@ void func_00015834(SdSaveEntry *arg0)
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
 #if FW_VERSION == 102
-    sce_paf_private_memset(((u8 *) arg0) + 0x14, 0, 0x10);
+    sce_paf_private_memset(arg0->date14, 0, 0x10);
 #endif
 }
 
