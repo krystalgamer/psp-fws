@@ -465,7 +465,7 @@ func_0001E5DC (DItype u, DItype v)
   return w;
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_divdi3", D_0001B114);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_divdi3", sysFileBlockMagic);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_divdi3", D_0001B4E8);
 #endif

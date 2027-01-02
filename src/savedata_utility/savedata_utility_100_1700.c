@@ -184,7 +184,7 @@ extern "C" void func_00001C80(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
             return;
         }
     }
-    if (likely(++D_000225BC >= 3)) {
+    if (++D_000225BC >= 3) {
         func_0000FE18((Class_000202C8 *) ctx->host);
         D_000205B4 = 0;
         w->KillTimerCB(0x1FA);

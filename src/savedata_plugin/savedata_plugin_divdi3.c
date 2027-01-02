@@ -465,7 +465,7 @@ func_00020568 (DItype u, DItype v)
   return w;
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_divdi3", D_00022BD8);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_divdi3", sysFileBlockMagic);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_divdi3", D_00022BE0);
 #endif

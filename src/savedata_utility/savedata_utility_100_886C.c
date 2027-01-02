@@ -40,11 +40,11 @@ void func_0000A230(SuStateObj *arg0) {
 
 #if FW_VERSION == 152
 extern "C" void func_0000A230(SuStateObj *arg0) {
-    s32 var_v0 = func_00015CEC();
-    if (var_v0 < 0) {
+    s32 type = func_00015CEC();
+    if (type < 0) {
         arg0->unk20 = 1;
     } else {
-        arg0->unk20 = var_v0;
+        arg0->unk20 = type;
     }
 }
 #endif
@@ -95,11 +95,11 @@ s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_0000A378(SuWidget *arg0, u32 arg1) {
-    s32 ret;
-    u32 temp_v0 = arg0->flags10;
-    ret = 0;
-    if (temp_v0 >= 2U) {
-        ret = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+    u32 freeClusters = arg0->flags10;
+    s32 ret = 0;
+
+    if (freeClusters >= 2) {
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (freeClusters - 2)) >= arg1;
     }
     return ret;
 }
@@ -107,11 +107,11 @@ s32 func_0000A378(SuWidget *arg0, u32 arg1) {
 
 #if FW_VERSION == 103
 s32 func_000097B0(SuWidget *arg0, u32 arg1) {
-    s32 ret;
-    u32 temp_v0 = arg0->flags10;
-    ret = 0;
-    if (temp_v0 >= 2U) {
-        ret = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+    u32 freeClusters = arg0->flags10;
+    s32 ret = 0;
+
+    if (freeClusters >= 2) {
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (freeClusters - 2)) >= arg1;
     }
     return ret;
 }

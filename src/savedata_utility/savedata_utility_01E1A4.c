@@ -16,5 +16,5 @@ INCLUDE_ASM("nonmatchings/savedata_utility_01E1A4", func_00023820);
 #endif
 
 #if FW_VERSION >= 250
-INCLUDE_RODATA("nonmatchings/savedata_utility_01E1A4", D_000256F0);
+INCLUDE_RODATA("nonmatchings/savedata_utility_01E1A4", sysFileBlockMagic);
 #endif

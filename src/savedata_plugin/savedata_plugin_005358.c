@@ -290,23 +290,21 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 201
 extern "C" void func_000126DC(void *, s32);
 
-extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
-    void **temp_v0 = (void **)arg0->unk50;
-    if (unlikely(temp_v0 != NULL)) {
-        ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        arg0->unk50 = NULL;
+extern "C" void func_00005E68(Class_00020CB8 *page, s32 arg1) {
+    if (page->unk50 != 0) {
+        delete page->unk50;
+        page->unk50 = 0;
     }
-    temp_v0 = (void **)arg0->unk58;
-    if (unlikely(temp_v0 != NULL)) {
-        ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
-        arg0->unk58 = NULL;
+    if (page->unk58 != 0) {
+        delete page->unk58;
+        page->unk58 = 0;
     }
 #if FW_VERSION >= 102
-    func_000126DC(arg0, arg1);
-    func_00005DEC((SuStateObj *)((s32) arg0), arg0->unk38, arg1);
+    func_000126DC(page, arg1);
+    func_00005DEC((SuStateObj *) page, ((SuJobCtx *) page)->unk38, arg1);
 #else
-    func_00005DEC((SuStateObj *)((s32) arg0), arg0->unk38, arg1);
-    func_000126DC(arg0, arg1);
+    func_00005DEC((SuStateObj *) page, ((SuJobCtx *) page)->unk38, arg1);
+    func_000126DC(page, arg1);
 #endif
 }
 #endif

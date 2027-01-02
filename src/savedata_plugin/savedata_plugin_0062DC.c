@@ -426,10 +426,10 @@ extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
             func_000065FC(2);
             WStrPl msg;
             SuListPage *page = ctx->pageMgr;
-            s32 a, b;
+            s32 passes, pass;
             SuListItem *item = func_00012CB4(page, ListFocus(ctx->list));
-            func_0000978C(item->entry, &a, &b);
-            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_00022200, -1), &msg.s, b, a);
+            func_0000978C(item->entry, &passes, &pass);
+            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_00022200, -1), &msg.s, pass, passes);
 #if FW_VERSION >= 150
             OpenDialog150(ctx->unk2C, root->unk1D0, msg, 3, 0, 2, 0, ctx);
 #else
@@ -636,9 +636,9 @@ extern "C" s32 func_000078EC(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    s32 a, b;
-    func_0000978C(entry, &a, &b);
-    if (b == 1) {
+    s32 passes, pass;
+    func_0000978C(entry, &passes, &pass);
+    if (pass == 1) {
         const char *path = entry->name;
         struct StrP { Str_00011150 s; u8 pad[1]; } s;
         func_0001130C(&s, path);
@@ -677,9 +677,9 @@ extern "C" s32 func_000078EC(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return ret;
     }
-    s32 a, b;
-    func_0000978C(entry, &a, &b);
-    if (b == 1) {
+    s32 passes, pass;
+    func_0000978C(entry, &passes, &pass);
+    if (pass == 1) {
         if (func_00009B04((SuStateObj *) ctx->unk24, ctx->pageMgr->unk50->unk18) == 0) {
             return 0x80105002;
         }
@@ -710,9 +710,9 @@ extern "C" s32 func_00007A48(SuPageCtx *ctx, s32 job) {
     }
     SuListPage *page = ctx->pageMgr;
     SdSaveEntry *entry = (func_00012CB4(page, ListFocus(ctx->list)))->entry;
-    s32 a, b;
-    func_0000978C(entry, &a, &b);
-    if (b == 1) {
+    s32 passes, pass;
+    func_0000978C(entry, &passes, &pass);
+    if (pass == 1) {
         s32 size = ctx->pageMgr->unk50->unk18;
         if (func_00009B04((SuStateObj *) ctx->unk24, size) == 0) {
             return 0x80105002;
@@ -738,9 +738,9 @@ extern "C" s32 func_00007630(SuPageCtx *ctx, s32 job) {
     }
     SuListPage *page = ctx->pageMgr;
     SdSaveEntry *entry = (func_00012CB4(page, ListFocus(ctx->list)))->entry;
-    s32 a, b;
-    func_0000978C(entry, &a, &b);
-    if (b == 1) {
+    s32 passes, pass;
+    func_0000978C(entry, &passes, &pass);
+    if (pass == 1) {
         s32 size = ctx->pageMgr->unk50->unk18;
         if (func_00009B04((SuStateObj *) ctx->unk24, size) == 0) {
             return 0x80105002;
@@ -773,9 +773,9 @@ s32 SuPageCtx::HandleJob6B8C(s32 job) {
     if (Job_isCanceled(job)) {
         return -1;
     }
-    s32 a, b;
-    func_0000978C(e, &a, &b);
-    if (b == 1) {
+    s32 passes, pass;
+    func_0000978C(e, &passes, &pass);
+    if (pass == 1) {
         if (D_00021CAC == 0) {
             return 0x80101011;
         }
@@ -866,7 +866,7 @@ extern "C" void func_00006D58(s32 cancelled, SuPageCtx *self, s32 job, u32 err) 
     if (root == 0) {
         return;
     }
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { VWStr s; s32 pad[6]; } msg;
     if (err == 0) {
         SuListPage *l = self->pageMgr;
         s32 idx = -1;
@@ -880,11 +880,11 @@ extern "C" void func_00006D58(s32 cancelled, SuPageCtx *self, s32 job, u32 err) 
             func_000065FC(0x12);
             func_0000CE64((SdSaveEntry *)(data));
             const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)self->host->GetView24(), &D_00020DB4, -1);
-            sp.s.buf = (u16 *)&PRX_ZERO;
-            sp.s.len = 0;
-            sp.s.Assign(txt);
-            func_0000D7B0(self->unk2C, (s32)root->unk1D0, (s32)&sp, 2, (s32)func_00008C2C, 5, 0, (s32)self);
-            ((Str_000020C4 *)&sp)->~Str_000020C4();
+            msg.s.buf = (u16 *)&PRX_ZERO;
+            msg.s.len = 0;
+            msg.s.Assign(txt);
+            func_0000D7B0(self->unk2C, (s32)root->unk1D0, (s32)&msg, 2, (s32)func_00008C2C, 5, 0, (s32)self);
+            ((Str_000020C4 *)&msg)->~Str_000020C4();
         } else {
             func_00008DC4((SuWidget *) root, self);
         }
@@ -895,11 +895,11 @@ extern "C" void func_00006D58(s32 cancelled, SuPageCtx *self, s32 job, u32 err) 
         func_00010104(3, 1);
         func_000065FC(6);
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)self->host->GetView24(), &D_0002221C, -1);
-        sp.s.buf = (u16 *)&PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign(txt);
-        func_0000D7B0(self->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)func_00008AC8, 2, 1, (s32)self);
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
+        msg.s.buf = (u16 *)&PRX_ZERO;
+        msg.s.len = 0;
+        msg.s.Assign(txt);
+        func_0000D7B0(self->unk2C, (s32)root->unk1D0, (s32)&msg, 0, (s32)func_00008AC8, 2, 1, (s32)self);
+        ((Str_000020C4 *)&msg)->~Str_000020C4();
         break;
     }
     case 0x80101011:
@@ -1094,9 +1094,9 @@ extern "C" void func_00007050(s32 arg0, SuPageCtx *arg1) {
         idx = arg1->list->curIndex;
     }
     SuListItem *item = func_00012CB4(l, idx);
-    s32 sp20, sp24;
-    func_0000978C(item->entry, &sp20, &sp24);
-    struct { VWStr s; s32 pad[6]; } sp;
+    s32 passes, pass;
+    func_0000978C(item->entry, &passes, &pass);
+    struct { VWStr s; s32 pad[6]; } msg;
     if (arg0 == 0) {
         if (func_00006608() != 3) {
             return;
@@ -1108,11 +1108,11 @@ extern "C" void func_00007050(s32 arg0, SuPageCtx *arg1) {
         }
         func_00010104(1, 0);
         func_000065FC(4);
-        sp.s.buf = (u16 *)&PRX_ZERO;
-        sp.s.len = 0;
+        msg.s.buf = (u16 *)&PRX_ZERO;
+        msg.s.len = 0;
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->host->GetView24(), &D_0002223C, -1);
-        func_00009868((s32)txt, &sp.s, sp24, sp20);
-        func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 2, (s32)func_00007798, 2, 0, (s32)arg1);
+        func_00009868((s32)txt, &msg.s, pass, passes);
+        func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&msg, 2, (s32)func_00007798, 2, 0, (s32)arg1);
 #if FW_VERSION >= 103
         func_0000F778(arg1->unk2C, 1);
 #else
@@ -1122,8 +1122,8 @@ extern "C" void func_00007050(s32 arg0, SuPageCtx *arg1) {
         s32 job = Job_Start(0, (s32 *)func_00006B8C, arg1, -1, -1, (s32 *)func_00006D58);
         func_0000E500(obj18, job);
         func_0000E554(arg1->jobMgr, (void *) job, 2);
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
-    } else if (sp24 == 1) {
+        ((Str_000020C4 *)&msg)->~Str_000020C4();
+    } else if (pass == 1) {
 
 #if FW_VERSION >= 103
         if (arg1->unk24->unk04 == 0 || D_00023150 != 0) {
@@ -1140,15 +1140,15 @@ extern "C" void func_00007050(s32 arg0, SuPageCtx *arg1) {
         paf::PhWidget *w = root->unk1D0;
         s32 d2c = arg1->unk2C;
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->host->GetView24(), &D_00022254, -1);
-        sp.s.buf = (u16 *)&PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign(txt);
+        msg.s.buf = (u16 *)&PRX_ZERO;
+        msg.s.len = 0;
+        msg.s.Assign(txt);
 #if FW_VERSION >= 102
-        func_0000D7B0(d2c, (s32)w, (s32)&sp, 0, (s32)func_00007900, 5, 1, (s32)arg1);
+        func_0000D7B0(d2c, (s32)w, (s32)&msg, 0, (s32)func_00007900, 5, 1, (s32)arg1);
 #else
-        func_0000D7B0(d2c, (s32)w, (s32)&sp, 0, (s32)func_00007900, 2, 1, (s32)arg1);
+        func_0000D7B0(d2c, (s32)w, (s32)&msg, 0, (s32)func_00007900, 2, 1, (s32)arg1);
 #endif
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
+        ((Str_000020C4 *)&msg)->~Str_000020C4();
     }
 }
 #endif
@@ -1180,8 +1180,8 @@ extern "C" void func_00007050(s32 cancel, SuPageCtx *ctx) {
     if (entry == 0) {
         return;
     }
-    s32 a, b;
-    func_0000978C(item->entry, &a, &b);
+    s32 passes, pass;
+    func_0000978C(item->entry, &passes, &pass);
     if (cancel == 0) {
         if (func_00006608() != 3) {
             return;
@@ -1194,14 +1194,14 @@ extern "C" void func_00007050(s32 cancel, SuPageCtx *ctx) {
         func_00010104(3, 0);
         func_000065FC(4);
         WStrPl msg;
-        func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
+        func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, pass, passes);
         OpenDialog150(ctx->unk2C, root->unk1D0, msg, 3, 0, 2, 0, ctx);
         func_0000F778(ctx->unk2C, 1);
         void *jobMgr = ctx->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_000078EC, ctx, -1, -1, (M2C_UNK *) func_00006D58);
         func_0000E500(jobMgr, job);
         func_0000E554(ctx->jobMgr, (void *) job, 2);
-    } else if (b == 1) {
+    } else if (pass == 1) {
         func_00010104(3, 0);
         if (ctx->unk24->unk04 == 0 || D_00023150 != 0) {
             func_000081E4(ctx, 0);
@@ -1225,7 +1225,7 @@ extern "C" void func_000072F0(s32 arg0, SuPageCtx *arg1) {
     }
     func_00010260(arg1->unk2C);
     paf::PhWidget *root = (paf::PhWidget *)arg1->host->GetView24()->PageRoot((const char *)&D_000221AC);
-    struct { VWStr s; s32 pad[6]; } sp;
+    struct { VWStr s; s32 pad[6]; } msg;
     if (arg0 == 0) {
         if (func_00006608() != 5) {
             return;
@@ -1237,16 +1237,16 @@ extern "C" void func_000072F0(s32 arg0, SuPageCtx *arg1) {
         }
         func_00010104(2, 1);
         func_000065FC(2);
-        s32 sp20, sp24;
-        sp.s.len = 0;
-        sp.s.buf = (u16 *)&PRX_ZERO;
+        s32 passes, pass;
+        msg.s.len = 0;
+        msg.s.buf = (u16 *)&PRX_ZERO;
         s32 idx = -1;
         SuListPage *l = arg1->pageMgr;
         if (arg1->list->itemCount != 0) {
             idx = arg1->list->curIndex;
         }
         SuListItem *item = func_00012CB4(l, idx);
-        func_0000978C(item->entry, &sp20, &sp24);
+        func_0000978C(item->entry, &passes, &pass);
 #if FW_VERSION >= 150
         func_00010104(3, 0);
 #else
@@ -1258,30 +1258,30 @@ extern "C" void func_000072F0(s32 arg0, SuPageCtx *arg1) {
         vsh::BusyIcon_Inc();
 #endif
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->host->GetView24(), &D_00022200, -1);
-        func_00009868((s32)txt, &sp.s, sp24, sp20);
+        func_00009868((s32)txt, &msg.s, pass, passes);
 #if FW_VERSION >= 150
-        func_0000E840(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 3, 0, 2, 0, (s32)arg1);
+        func_0000E840(arg1->unk2C, (s32)root->unk1D0, (s32)&msg, 3, 0, 2, 0, (s32)arg1);
 #else
-        func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 2, (s32)func_000076E0, 2, 0, (s32)arg1);
+        func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&msg, 2, (s32)func_000076E0, 2, 0, (s32)arg1);
 #endif
         void *obj18 = arg1->jobMgr;
         func_0000E500(obj18, Job_Start(0, (s32 *)func_00007CB4, arg1, -1, -1, (s32 *)func_00006A64));
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
+        ((Str_000020C4 *)&msg)->~Str_000020C4();
     } else {
         func_00010104(3, 1);
         func_000065FC(0xF);
         paf::PhWidget *w = root->unk1D0;
         s32 d2c = arg1->unk2C;
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->host->GetView24(), &D_00022254, -1);
-        sp.s.buf = (u16 *)&PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign(txt);
+        msg.s.buf = (u16 *)&PRX_ZERO;
+        msg.s.len = 0;
+        msg.s.Assign(txt);
 #if FW_VERSION >= 103
-        func_0000D7B0(d2c, (s32)w, (s32)&sp, 0, (s32)func_00007900, 5, 1, (s32)arg1);
+        func_0000D7B0(d2c, (s32)w, (s32)&msg, 0, (s32)func_00007900, 5, 1, (s32)arg1);
 #else
-        func_0000D7B0(d2c, (s32)w, (s32)&sp, 0, (s32)func_00007900, 2, 1, (s32)arg1);
+        func_0000D7B0(d2c, (s32)w, (s32)&msg, 0, (s32)func_00007900, 2, 1, (s32)arg1);
 #endif
-        ((Str_000020C4 *)&sp)->~Str_000020C4();
+        ((Str_000020C4 *)&msg)->~Str_000020C4();
     }
 }
 
@@ -1302,10 +1302,10 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
         paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
         WStrPl msg;
         SuListPage *page = ctx->pageMgr;
-        s32 a, b;
+        s32 passes, pass;
         SuListItem *item = func_00012CB4(page, ListFocus(ctx->list));
-        func_0000978C(item->entry, &a, &b);
-        func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
+        func_0000978C(item->entry, &passes, &pass);
+        func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, pass, passes);
         OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_00007798, 2, 0, ctx);
 #if FW_VERSION >= 103
         func_0000F778(ctx->unk2C, 1);
@@ -1334,10 +1334,10 @@ extern "C" s32 func_00008AC8(s32 cancel, SuPageCtx *ctx) {
             paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
             WStrPl msg;
             SuListPage *page = ctx->pageMgr;
-            s32 a, b;
+            s32 passes, pass;
             SuListItem *item = func_00012CB4(page, ListFocus(ctx->list));
-            func_0000978C(item->entry, &a, &b);
-            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
+            func_0000978C(item->entry, &passes, &pass);
+            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, pass, passes);
             OpenDialog150(ctx->unk2C, root->unk1D0, msg, 3, 0, 2, 0, ctx);
             func_0000F778(ctx->unk2C, 1);
             void *jobMgr = ctx->jobMgr;
@@ -1365,9 +1365,9 @@ extern "C" void func_000076E0(s32, SuPageCtx *a1) {
         Job_Cancel(0, D_00021CB0);
     }
     SuListItem *s = PageItem(a1->pageMgr, (a1->list->itemCount != 0) ? a1->list->curIndex : -1);
-    s32 sp0, sp4;
-    func_0000978C(s->entry, (s32)&sp0, (s32)&sp4);
-    if (sp4 == 1) {
+    s32 passes, pass;
+    func_0000978C(s->entry, &passes, &pass);
+    if (pass == 1) {
         func_0000BDF0(a1->jobMgr, (void (*)(void *, void *))func_000080E0, a1, 0);
     } else {
         func_0000BDF0(a1->jobMgr, (void (*)(void *, void *))&func_000077F8, a1, 0);
@@ -1385,9 +1385,9 @@ extern "C" void func_000076E0(s32, SuPageCtx *a1) {
     }
     func_00010260(a1->unk2C);
     SuListItem *s = PageItem(a1->pageMgr, (a1->list->itemCount != 0) ? a1->list->curIndex : -1);
-    s32 sp0, sp4;
-    func_0000978C(s->entry, (s32)&sp0, (s32)&sp4);
-    if (sp4 == 1) {
+    s32 passes, pass;
+    func_0000978C(s->entry, &passes, &pass);
+    if (pass == 1) {
         func_0000BDF0(a1->jobMgr, (void (*)(void *, void *))func_000080E0, a1, 0);
     } else {
         func_0000BDF0(a1->jobMgr, (void (*)(void *, void *))&func_000077F8, a1, 0);
@@ -1425,14 +1425,14 @@ void func_000077F8(SuPageCtx *arg0) {
         s32 d2c = (s32)arg0->unk2C;
         v1c = arg0->host;
         s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_00022254, -1);
-        struct { Str_000020C4 s; s32 pad[6]; } sp;
-        sp.s.buf = (u16 *)&PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign((const u16 *)txt);
+        struct { Str_000020C4 s; s32 pad[6]; } msg;
+        msg.s.buf = (u16 *)&PRX_ZERO;
+        msg.s.len = 0;
+        msg.s.Assign((const u16 *)txt);
 #if FW_VERSION >= 103
-        func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 5, 1, (s32)arg0);
+        func_0000D7B0(d2c, w, (s32)&msg, 0, (s32)&func_00007900, 5, 1, (s32)arg0);
 #else
-        func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
+        func_0000D7B0(d2c, w, (s32)&msg, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
 #endif
     }
 }
@@ -1498,8 +1498,8 @@ void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
     func_00010104(3, 1);
     func_000065FC(3);
     host = arg1->host;
-    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    Str_000020C4 text = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &text, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 #endif
 
@@ -1509,8 +1509,8 @@ void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
     func_00010104(3, 1);
     func_000065FC(3);
     SuHost *host = arg1->host;
-    Str_000020C4 sp10 = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp10, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
+    Str_000020C4 text = paf::FormatString((const wchar_t *) (scePaf_BB3CBD19((s32)host->GetView24(), &D_00022270, -1)), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &text, 5, (s32) &func_00007C24, 5, 0, (s32) arg1);
 }
 #endif
 
@@ -1520,15 +1520,15 @@ extern s32 D_00022294;
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
 
 s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
-    M133S sp;
+    M133S msg;
     s32 w;
     s32 h;
     SuHost *host;
     SuListItem *p;
     s32 idx;
     void *l;
-    sp.s.buf = (u16 *) &PRX_ZERO;
-    sp.s.len = 0;
+    msg.s.buf = (u16 *) &PRX_ZERO;
+    msg.s.len = 0;
     func_00010104(3, 1);
     func_000065FC(5);
     l = arg1->pageMgr;
@@ -1539,8 +1539,8 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     p = func_00012CB4((SuListPage *) l, idx);
     func_0000978C(p->entry, &w, &h);
     host = arg1->host;
-    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_00022294, -1), &sp.s, h, w);
-    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, (s32) arg1);
+    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_00022294, -1), &msg.s, h, w);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &msg, 5, (s32) &func_000072F0, 5, 0, (s32) arg1);
 }
 
 extern s32 D_000222B4;
@@ -1556,15 +1556,15 @@ extern "C" void func_00007050(s32 cancel, SuPageCtx *ctx);
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
-    M133S sp;
+    M133S msg;
     s32 w;
     s32 h;
     SuHost *host;
     SuListItem *p;
     s32 idx;
     void *l;
-    sp.s.buf = (u16 *) &PRX_ZERO;
-    sp.s.len = 0;
+    msg.s.buf = (u16 *) &PRX_ZERO;
+    msg.s.len = 0;
     func_00010104(3, 1);
     func_000065FC(3);
     l = arg1->pageMgr;
@@ -1575,22 +1575,22 @@ s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     p = func_00012CB4((SuListPage *) l, idx);
     func_0000978C(p->entry, &w, &h);
     host = arg1->host;
-    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_000222B4, -1), &sp.s, h, w);
-    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
+    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_000222B4, -1), &msg.s, h, w);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &msg, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
 }
 #endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
-    M133S sp;
+    M133S msg;
     s32 w;
     s32 h;
     SuHost *host;
     SuListItem *p;
     s32 idx;
     void *l;
-    sp.s.buf = (u16 *) &PRX_ZERO;
-    sp.s.len = 0;
+    msg.s.buf = (u16 *) &PRX_ZERO;
+    msg.s.len = 0;
     func_00010104(3, 1);
     func_000065FC(3);
     l = arg1->pageMgr;
@@ -1601,8 +1601,8 @@ extern "C" s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     p = func_00012CB4((SuListPage *) l, idx);
     func_0000978C(p->entry, &w, &h);
     host = arg1->host;
-    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_000222B4, -1), &sp.s, h, w);
-    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
+    func_00009868(scePaf_BB3CBD19((s32)host->GetView24(), &D_000222B4, -1), &msg.s, h, w);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &msg, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
 }
 #endif
 
@@ -2046,21 +2046,21 @@ void func_000081E4(SuPageCtx *arg0, s32 arg1) {
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 
 extern "C" void func_000097D4(s32 arg0, VWStr *arg1, s32 arg2) {
-    u16 sp10[8];
-    sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
-    Str_000020C4 sp20 = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, 0, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) &sp20;
+    u16 number[8];
+    sce_paf_private_swprintf(number, 4, D_00022348, arg2);
+    Str_000020C4 text = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) number, 0, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = text;
 }
 
 extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
 
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3) {
-    u16 sp10[8];
-    u16 sp20[8];
-    sce_paf_private_swprintf(sp10, 4, D_00022348, arg2);
-    sce_paf_private_swprintf(sp20, 4, D_00022348, arg3);
-    Str_000020C4 sp30 = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, (const wchar_t *) sp20, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) &sp30;
+    u16 number1[8];
+    u16 number2[8];
+    sce_paf_private_swprintf(number1, 4, D_00022348, arg2);
+    sce_paf_private_swprintf(number2, 4, D_00022348, arg3);
+    Str_000020C4 text = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) number1, (const wchar_t *) number2, 0, 0, 0, 0, 0, 0, 0);
+    *arg1 = text;
 }
 
 Str_00011150::~Str_00011150() {

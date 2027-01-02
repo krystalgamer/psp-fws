@@ -128,8 +128,8 @@ extern "C" s32 func_00014A00(const u8 *fileName) {
             if (sce_paf_private_memcmp("PIC", fileName, 3) == 0) {
                 return 0x80083015;
             }
-            if (unlikely(sce_paf_private_memcmp("SND", fileName, 3) == 0)) {
-                return 0x80083015;
+            if (sce_paf_private_memcmp("SND", fileName, 3) == 0) {
+                return (s32) 0x80083015;
             }
         }
     }
@@ -183,8 +183,8 @@ extern "C" s32 func_00005AE0(void) {
 }
 
 extern "C" s32 func_00005B2C(s32 mode) {
-    if (unlikely((u32) (mode - 1) >= 2U)) {
-        return 0x8008400D;
+    if ((u32) (mode - 1) >= 2U) {
+        return (s32) 0x8008400D;
     }
     s32 val = mode;
     s32 ret = sceIoDevctl(D_00010480, 0x2025808, &val, 4, 0, 0);
@@ -231,7 +231,7 @@ s32 func_00014BE0(const char *name, u16 mode) {
         sce_paf_private_sprintf(path, D_00020610, "ms0:/PSP/SAVEDATA", name);
         ret = func_00008DEC(sfo, path);
         if (ret != 0) {
-            func_00015280((SuStateObj *)(sfo));
+            func_00015280(sfo);
 #if FW_VERSION >= 102
             if (ret == (s32)0x80082009) {
                 return (s32)0x80083009;
@@ -242,12 +242,12 @@ s32 func_00014BE0(const char *name, u16 mode) {
         sce_paf_private_sprintf(((SuSfoData *)sfo)->dir, D_00020618, path);
         ret = func_00014E0C(sfo);
         if (ret < 0) {
-            func_00015280((SuStateObj *)(sfo));
+            func_00015280(sfo);
             return ret;
         }
         ret = func_00015394(sfo);
         if (ret != 0) {
-            func_00015280((SuStateObj *)(sfo));
+            func_00015280(sfo);
             return ret;
         }
         ((SuSfoData *)sfo)->openFlags = func_000125E8(mode);
@@ -269,7 +269,7 @@ s32 func_000150EC(SuSfoData *obj);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000A734(SuBufHdr *arg0) {
+s32 func_0000A734(SuSfoData *arg0) {
     static const char kParamSfo[] = "PARAM.SFO";
 #if FW_VERSION >= 102
     static const char kMs0[] = "ms0:";
@@ -283,7 +283,7 @@ s32 func_0000A734(SuBufHdr *arg0) {
     sce_paf_private_sprintf(path, D_00020610, ((SuSfoData *)arg0)->dir, kParamSfo);
     ret = func_00009330(path);
     if (ret == 1) {
-        func_00015280((SuStateObj *)(arg0));
+        func_00015280(arg0);
         return 0;
     }
     if (unlikely(func_000150EC((SuSfoData *)arg0) < 0)) {
@@ -307,10 +307,10 @@ s32 func_0000A734(SuBufHdr *arg0) {
 #if FW_VERSION >= 102
     sceIoSync(kMs0, 0x10);
 #endif
-    func_00015280((SuStateObj *)(arg0));
+    func_00015280(arg0);
     return 0;
 fail:
-    func_00015280((SuStateObj *)arg0);
+    func_00015280(arg0);
     return ret;
 }
 #endif

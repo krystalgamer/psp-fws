@@ -14,7 +14,7 @@ extern "C" s32 func_00014188(SuSfoData *sfo) {
     u8 hash2[0x10];
     void *ptr;
     u32 sz;
-    SfEntryRef *ref;
+    void *handle;
     s32 ret;
     s32 r = func_00011F2C(sfo->sfo, D_00020530[7], &ptr, &sz);
     if (r < 0) {
@@ -32,12 +32,12 @@ extern "C" s32 func_00014188(SuSfoData *sfo) {
     sce_paf_private_memcpy(buf0, ptr, 0x80);
     sce_paf_private_memcpy(buf1, ptr, sz);
     sce_paf_private_memset(buf1 + 0x10, 0, 0x10);
-    r = sceSystemFileGetIndex(sfo->sfo, D_00020530[7], (void **)&ref);
+    r = sceSystemFileGetIndex(sfo->sfo, D_00020530[7], &handle);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = sysFileSetValue(sfo->sfo, ref, buf1, sz);
+    r = sysFileSetValue(sfo->sfo, handle, buf1, sz);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
@@ -56,7 +56,7 @@ extern "C" s32 func_00014188(SuSfoData *sfo) {
     if (func_0001A30C((s8 *)buf0, 1) != 0) {
         sce_paf_private_memset(buf1 + 0x20, 0, 0x10);
         func_0001A320(buf1, 1);
-        r = sysFileSetValue(sfo->sfo, ref, buf1, sz);
+        r = sysFileSetValue(sfo->sfo, handle, buf1, sz);
         if (r != 0) {
             ret = 0x80083008;
             goto out;
@@ -75,12 +75,12 @@ extern "C" s32 func_00014188(SuSfoData *sfo) {
     } else {
         func_00014410(sfo->unk100, 0);
     }
-    r = sceSystemFileGetIndex(sfo->sfo, D_00020530[7], (void **)&ref);
+    r = sceSystemFileGetIndex(sfo->sfo, D_00020530[7], &handle);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = sysFileSetValue(sfo->sfo, ref, buf0, sz);
+    r = sysFileSetValue(sfo->sfo, handle, buf0, sz);
     ret = (r == 0) ? 0 : 0x80083008;
 out:
     return ret;
@@ -137,7 +137,7 @@ extern "C" s32 func_00014468(SuSfoData *obj) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = sysFileSetValue(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
+    r = sysFileSetValue(obj->sfo, out88, buf, 0x80);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
@@ -147,7 +147,7 @@ extern "C" s32 func_00014468(SuSfoData *obj) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = sysFileSetValue(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
+    r = sysFileSetValue(obj->sfo, out88, buf, 0x80);
     ret = (r == 0) ? 0 : (s32)0x80083008;
 out:
     return ret;
@@ -163,17 +163,14 @@ void func_0001A59C(SuSfoData *arg0) {
     arg0->unk100[0] = 0xFFF;
 }
 
-void func_000145FC(SuStateObj *arg0) {
-    s32 temp_v1;
-
-    if (arg0 != NULL) {
-        sceSystemFileFree(arg0->unk08);
-        temp_v1 = arg0->unk00;
-        if (temp_v1 != 0) {
-            func_00017678(temp_v1);
-            arg0->unk00 = 0;
+void func_000145FC(SuSfoData *sfo) {
+    if (sfo != NULL) {
+        sceSystemFileFree(sfo->sfo);
+        if (sfo->data != NULL) {
+            func_00017678((s32) sfo->data);
+            sfo->data = NULL;
         }
-        func_00017678((s32) arg0);
+        func_00017678((s32) sfo);
     }
 }
 
@@ -202,32 +199,32 @@ s32 func_00014710(void *sfo) {
     s32 len;
     s32 ret;
 
-    if (unlikely(func_00018924(sfo, D_00020530[0], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00018924(sfo, D_00020530[0], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00018924(sfo, D_00020530[1], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00018924(sfo, D_00020530[1], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
     if (func_00018924(sfo, D_00020530[4], &val, &len) != 0) {
         return 0x80083007;
     }
-    if (unlikely(*(u16 *) val != 0x534D)) {
-        return 0x80083007;
+    if (*(u16 *) val != 0x534D) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00018924(sfo, D_00020530[5], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00018924(sfo, D_00020530[5], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00018924(sfo, D_00020530[7], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00018924(sfo, D_00020530[7], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00018924(sfo, D_00020530[6], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00018924(sfo, D_00020530[6], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(len == 0)) {
-        return 0x80083007;
+    if (len == 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_0001486C(((SuSfoData *)sfo)->dir, buf, 0x20) == 0)) {
-        return 0x80083007;
+    if (func_0001486C(((SuSfoData *)sfo)->dir, buf, 0x20) == 0) {
+        return (s32) 0x80083007;
     }
     if (sce_paf_private_memcmp(val, buf, len) != 0) {
         return 0x80083004;
@@ -813,7 +810,7 @@ s32 SuSfoData::FindEntry(const char *entry) {
         ret = 0x80083006;
         goto out;
     }
-    r = sysFileSetValue(this->sfo, (SfEntryRef *)id, table, sizeof(table));
+    r = sysFileSetValue(this->sfo, id, table, sizeof(table));
     ret = (r == 0) ? 0 : 0x80083006;
 out:
     return ret;
@@ -862,8 +859,8 @@ s32 func_0001B948(s32 dir, SuStateObj *obj, s32 idx) {
     if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
-    if (unlikely((u32) idx >= 4)) {
-        return 0x80084009;
+    if ((u32) idx >= 4) {
+        return (s32) 0x80084009;
     }
     sce_paf_private_sprintf(path, D_00025560, D_0002556C, (const char *) dir, D_00020560[idx]);
     ret = func_0001BA70(path, obj->unk00, obj->unk04);
@@ -877,11 +874,11 @@ extern "C" const char D_000255C8[];
 extern "C" s32 func_0001BA70(const char *path, s32 buf, s32 size);
 
 extern "C" s32 func_000154EC(const char *a0, s32 a1, s32 a2) {
-    if (unlikely(a0 == 0 || a1 == 0) || a2 == 0) {
-        return 0x8008400D;
+    if (a0 == 0 || a1 == 0 || a2 == 0) {
+        return (s32) 0x8008400D;
     }
     if (sce_paf_private_memcmp(D_000255C8, a0, sce_paf_private_strlen(D_000255C8)) != 0) {
-        return 0x8008400D;
+        return (s32) 0x8008400D;
     }
     return func_0001BA70(a0, a1, a2);
 }
@@ -895,10 +892,10 @@ s32 func_0001BA70(const char *path, s32 buf, s32 size) {
         return r;
     }
     if (sz == 0) {
-        return 0x80082009;
+        return (s32) 0x80082009;
     }
-    if (likely((u32) size < (u32) sz)) {
-        return 0x8008400D;
+    if ((u32) size < (u32) sz) {
+        return (s32) 0x8008400D;
     }
     fd = sceIoOpen((void *) path, 1, 0x124);
     if (fd < 0) {

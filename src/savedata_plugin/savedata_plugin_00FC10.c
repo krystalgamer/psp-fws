@@ -82,9 +82,9 @@ extern "C" s32 func_0000FE74(SuAskDialog *arg0, paf::PhWidget *arg1) {
 }
 
 void func_0000D6C8(void) {
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) -1));
 }
 
 void func_00010104(u8 mask, bool on) {
@@ -960,7 +960,7 @@ extern "C" void func_0000E4B8(s32, SuPageCtx *ctx, s32 size) {
 }
 
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {
@@ -1091,7 +1091,7 @@ void Class_000226A0::SetBusy(bool on) {
 
 #if FW_VERSION == 100
 void func_0000E8B8(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {

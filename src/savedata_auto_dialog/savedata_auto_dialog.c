@@ -1616,12 +1616,12 @@ s32 func_00000654(SdSaveParam *arg0) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000007C4(const char *name, SdSaveParam *param) {
     s32 r;
-    SuBufHdr *buf;
+    SuSfoData *buf;
     if (MsInserted() == 0) {
         return 0x80101001;
     }
     r = func_00014BE0(name, 0);
-    buf = (SuBufHdr *) r;
+    buf = (SuSfoData *) r;
     if (r < 0 || buf == 0) {
         goto err;
     }
@@ -1646,8 +1646,8 @@ err:
 
 extern "C" s32 func_00000908(SuStateObj *arg0, void *arg1) {
     s32 r = func_00014BE0((const char *) arg0->unk04, 0);
-    SuBufHdr *buf;
-    buf = (SuBufHdr *) r;
+    SuSfoData *buf;
+    buf = (SuSfoData *) r;
     if (r < 0 || buf == 0) {
         goto err;
     }
@@ -2068,15 +2068,16 @@ s32 func_00000BC0(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
 }
 
 u32 func_00000CE4(s32 arg0, SuStateObj *arg1, u32 arg2) {
-    s32 temp_v1;
-    u32 ret = 0;
-    if ((((arg0 == 0) | (arg1 == NULL)) == 0) && (arg1->unk00 != 0)) {
-        temp_v1 = arg1->unk04;
-        if (temp_v1 != 0) {
-            ret = (u32) ((temp_v1 + arg2) - 1) / arg2;
+    u32 pages = 0;
+
+    if (((arg0 == 0) | (arg1 == NULL)) == 0 && arg1->unk00 != 0) {
+        s32 count = arg1->unk04;
+
+        if (count != 0) {
+            pages = (count + arg2 - 1) / arg2;
         }
     }
-    return ret;
+    return pages;
 }
 
 s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out) {
@@ -5198,9 +5199,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0D8);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0E4);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0EC);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileDefaultMagic);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileTypeToString);
 
@@ -5284,7 +5285,7 @@ void func_0001270C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B114);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileBlockMagic);
 #endif
 
 #if FW_VERSION == 201
@@ -8233,7 +8234,7 @@ void func_0001425C(s32 arg0, s32 arg1) {
     D_0001C240 = arg1;
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B114);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileBlockMagic);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00014270);
 

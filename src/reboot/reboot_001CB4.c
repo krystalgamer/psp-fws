@@ -2,7 +2,6 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags: -O1 */
 #include "common.h"
 #include "k1.h"
 #include "reboot_decls.h"
