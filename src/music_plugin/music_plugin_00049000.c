@@ -18,7 +18,7 @@ struct Id3Obj49000 {
 };
 extern "C" {
 s32 func_00048D60(void *, s32 *);
-s32 func_0004D008(MusicIoBuf4000 *);
+s32 func_0004D008(Class_00060948 *);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
 struct Src491E8; struct StrBuf491E8;
 s32 func_000491E8(Src491E8 *, StrBuf491E8 *, s32 *);
@@ -74,7 +74,7 @@ s32 Id3Obj49000::Method_49000(s32 tag, Id3Out49000 *out, s32 *outErr) {
     if (out->size < maxLen + 2) {
         maxLen = out->size - 2;
     }
-    s32 pos = func_0004D008((MusicIoBuf4000 *)this->f04) + off - 0x80;
+    s32 pos = func_0004D008((Class_00060948 *)this->f04) + off - 0x80;
     if (pos < 0) {
         *outErr = 0x1006;
         return 0;
@@ -116,12 +116,12 @@ extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
         *arg2 = -1;
         return 0;
     }
-    n = func_0004D008((MusicIoBuf4000 *)arg0->unk4) - 1;
+    n = func_0004D008((Class_00060948 *)arg0->unk4) - 1;
     if (n < 0) {
         *arg2 = 0x1006;
         return 0;
     }
-    q = (u8 *)func_0004D020(arg0->unk4, func_0004D008((MusicIoBuf4000 *)arg0->unk4) - 1, 1, 0, arg2);
+    q = (u8 *)func_0004D020(arg0->unk4, func_0004D008((Class_00060948 *)arg0->unk4) - 1, 1, 0, arg2);
     if (q == 0)
         return 0;
     s = (char *)func_000492F0(*q);
@@ -362,13 +362,13 @@ struct Obj499F4 {
     s32 unk1C;
     s32 unk20;
     s32 unk24;
-    MusicIoBuf4000 *unk28;
+    Class_00060948 *unk28;
 };
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* reads the ID3v2 tag header: at the start (flag), since 1.50 also at 0x80, or 10 bytes before the end (the footer) */
 extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8 flag, s32 *out) {
-    MusicIoBuf4000 *h = obj->unk28;
+    Class_00060948 *h = obj->unk28;
     if (h == 0) {
         *out = -1;
         return 0;
@@ -600,11 +600,11 @@ extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32 flag_, s32 *out) {
         obj->unk20 = 0;
         return 1;
     } else {
-        if (func_0004D008((MusicIoBuf4000 *)obj->unk28) - 10 < 0) {
+        if (func_0004D008((Class_00060948 *)obj->unk28) - 10 < 0) {
             *out = 0x1006;
             return 0;
         }
-        void *p = func_0004D020(obj->unk28, func_0004D008((MusicIoBuf4000 *)obj->unk28) - 10, 10, 0, out);
+        void *p = func_0004D020(obj->unk28, func_0004D008((Class_00060948 *)obj->unk28) - 10, 10, 0, out);
         if (p == 0) {
             if (*out != 0x1007) {
                 return 0;

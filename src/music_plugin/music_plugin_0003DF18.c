@@ -571,52 +571,40 @@ Class_0005F838::~Class_0005F838() {
     }
 }
 
-Class_0005F860::Class_0005F860(s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
-    func_000402E0(temp_v0, arg1);
-    this->unk4 = temp_v0;
-
+Class_0005F860::Class_0005F860(const VStr &path) {
+    reader = new Class_0005F880(path);
 }
 
 Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
-    s32 t = (s32)operator new(0x4184);
-    s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04);
-    func_000402E0(t, v);
-    this->unk4 = t;
+    reader = new Class_0005F880(*o.reader->GetPath());
 }
 
-Class_0005F860::Class_0005F860() : unk4(0) {
+Class_0005F860::Class_0005F860() : reader(0) {
 }
 
 Class_0005F860::~Class_0005F860() {
-    if (unk4) {
-        delete (Class_0005D078 *) unk4;
-        unk4 = 0;
+    if (reader) {
+        delete reader;
+        reader = 0;
     }
 }
 
 /* the implicit copy constructor of Class_0005F880 (func_0003FA6C) is emitted here at 1.00 */
-extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
-    if (arg0->unk4) {
-        delete (Class_0005D078 *) arg0->unk4;
-        arg0->unk4 = 0;
+Class_0005F860 &Class_0005F860::operator=(const Class_0005F860 &o) {
+    if (reader) {
+        delete reader;
+        reader = 0;
     }
-    arg0->unk4 = (s32) new Class_0005F880(*(const Class_0005F880 *) arg1->unk4);
-    return arg0;
+    reader = new Class_0005F880(*o.reader);
+    return *this;
 }
 
-s32 func_0003F6A0(MusicMainObj *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (__builtin_expect(temp_v0 != 0, 1)) {
-        var_v1 = func_00040608(temp_v0);
+s32 Class_0005F860::Open() {
+    s32 ret = -1;
+    if (__builtin_expect(reader != 0, 1)) {
+        ret = reader->Open();
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -1359,62 +1347,49 @@ Class_0005F838::~Class_0005F838() {
     }
 }
 
-Class_0005F860::Class_0005F860(s32 arg1) {
-    s32 temp_v0;
-
-    temp_v0 = ((s32 *) operator new((unsigned int) (0x4184)));
-    func_000402E0(temp_v0, arg1);
-    this->unk4 = temp_v0;
-
+Class_0005F860::Class_0005F860(const VStr &path) {
+    reader = new Class_0005F880(path);
 }
 
 Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
-    s32 t = (s32)operator new(0x4184);
-    s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04);
-    func_000402E0(t, v);
-    this->unk4 = t;
+    reader = new Class_0005F880(*o.reader->GetPath());
 }
 
-Class_0005F860::Class_0005F860() : unk4(0) {
+Class_0005F860::Class_0005F860() : reader(0) {
 }
 
 Class_0005F860::~Class_0005F860() {
-    if (unk4) {
-        delete (Class_0005D078 *) unk4;
-        unk4 = 0;
+    if (reader) {
+        delete reader;
+        reader = 0;
     }
 }
 
-extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
-    if (arg0->unk4) {
-        delete (Class_0005D078 *) arg0->unk4;
-        arg0->unk4 = 0;
+Class_0005F860 &Class_0005F860::operator=(const Class_0005F860 &o) {
+    if (reader) {
+        delete reader;
+        reader = 0;
     }
-    arg0->unk4 = (s32) new Class_0005F880(*(const Class_0005F880 *) arg1->unk4);
-    return arg0;
+    reader = new Class_0005F880(*o.reader);
+    return *this;
 }
 
-s32 func_0003F6A0(MusicMainObj *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = -1;
-    temp_v0 = arg0->unk04;
-    if (__builtin_expect(temp_v0 != 0, 1)) {
-        var_v1 = func_00040608(temp_v0);
+s32 Class_0005F860::Open() {
+    s32 ret = -1;
+    if (__builtin_expect(reader != 0, 1)) {
+        ret = reader->Open();
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0003F6D4(s32 arg0) {
-    s32 r = -1;
-    s32 p = M2C_VFIELD(arg0, s32, 4);
-    if (__builtin_expect(p != 0, 1)) {
-        r = ((s32 (*)(s32))func_00040624)(p);
+s32 Class_0005F860::Close() {
+    s32 ret = -1;
+    if (__builtin_expect(reader != 0, 1)) {
+        ret = reader->Close();
     }
-    return r;
+    return ret;
 }
 #endif
 

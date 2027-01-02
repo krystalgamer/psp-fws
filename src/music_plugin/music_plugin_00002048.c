@@ -573,7 +573,7 @@ void func_00019808(s32, s32);
 void func_0001E324(s32);
 void func_000101A8(void);
 s32 func_00010C84(void);
-void func_00003E94(s32, s32);
+void func_00003E94(paf::PhWidget *, s32);
 void func_000108B4(void);
 void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
 void func_00003434(u32 arg0);
@@ -714,7 +714,7 @@ extern "C" s32 func_000029B8(s32 mode) {
         break;
     }
     if (error != 0) {
-        func_00003E94((s32) D_00061E44, error);
+        func_00003E94(D_00061E44, error);
     }
     return 0;
 }
@@ -845,7 +845,7 @@ extern "C" s32 func_00002900(s32 mode) {
         break;
     }
     if (error != 0) {
-        func_00003E94((s32) D_00061E44, error);
+        func_00003E94(D_00061E44, error);
     }
     return 0;
 }
@@ -955,7 +955,7 @@ extern "C" s32 func_00002840(s32 arg0) {
         if (r == 0) {
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94((s32)D_00061E44, r);
+            func_00003E94(D_00061E44, r);
         }
         break;
     }
@@ -1745,17 +1745,16 @@ extern "C" {
     extern s32 D_000613D0;
     extern s32 D_00061E14;
     
-    struct ArgB304;
-void func_0000B304(s32, ArgB304 *);
+void func_0000B304(s32, paf::PhWidget *);
     void func_0000B7E8(s32);
     s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 }
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00003E94(s32 arg0, s32 arg1) {
+extern "C" void func_00003E94(paf::PhWidget *page, s32 error) {
     WStr3E94 msg((const u16 *) D_000021EC);
-    switch (arg1) {
+    switch (error) {
     case (s32) 0x80040004:
     case 0x96C2:
     case 0x96C3:
@@ -1810,13 +1809,13 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
         func_0000B7E8(func_00014020(D_00061E14));
         return;
     }
-    func_000032EC(*(s32 *) (arg0 + 4), 1, 0.3f);
+    func_000032EC(page->pageId, 1, 0.3f);
     func_000032EC((s32) D_0005B8AC, D_000613D0 + 1, 0.3f);
     D_00061E08->fn18(0xC);
     if (D_00061E38 != 0) {
         D_00061E38->HideDelete();
     }
-    D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382(arg0, (s32)&msg, 2, (s32)func_0000B304, 7, 0, arg0);
+    D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382((s32) page, (s32)&msg, 2, (s32)func_0000B304, 7, 0, (s32) page);
     vsh::ShowButtonNavigation_Back(true);
 }
 #endif
@@ -1824,15 +1823,15 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // music_plugin_00002048.c:1301
 extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
-extern "C" void func_00003E94(s32 arg0, s32 arg1) {
+extern "C" void func_00003E94(paf::PhWidget *page, s32 error) {
     WStr3E94 msg((const u16 *) D_000021EC);
-    switch (arg1) {
+    switch (error) {
     case (s32) 0x80040004:
     case (s32) 0x80070005:
     case 0x96C2:
     case 0x96C3:
         msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback", -1));
-        sceVshCommonUtil_7EEFA381(&msg, arg1 | 0x80040000);
+        sceVshCommonUtil_7EEFA381(&msg, error | 0x80040000);
         break;
     case (s32) 0x8000FFFF:
     case (s32) 0x80041006:
@@ -1880,7 +1879,7 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
         return;
     }
     if (D_000613D0 >= 0) {
-        func_000032EC(*(s32 *) (arg0 + 4), 1, 0.3f);
+        func_000032EC(page->pageId, 1, 0.3f);
         func_000032EC((s32) D_0005B8AC, D_000613D0 + 1, 0.3f);
     }
 #if FW_VERSION >= 150
@@ -1891,7 +1890,7 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
     if (D_00061E38 != 0) {
         D_00061E38->HideDelete();
     }
-    D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382(arg0, (s32)&msg, 2, (s32)func_0000B304, 7, 0, arg0);
+    D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382((s32) page, (s32)&msg, 2, (s32)func_0000B304, 7, 0, (s32) page);
     vsh::ShowButtonNavigation_Back(true);
 }
 #endif
@@ -2680,7 +2679,7 @@ void func_000101A8(void);
 s32 func_000166C4(MusicDbRef, s32);
 s32 func_00010C84(void);
 void func_000108B4(void);
-void func_00003E94(s32, s32);
+void func_00003E94(paf::PhWidget *, s32);
 }
 #define GET_CHILD_4C00() ((paf::PhWidget *) D_00061E44->GetChild(D_000613D0 + 1))
 #endif
@@ -2710,7 +2709,7 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             D_00061E00->PlaySound(D_0005BD54);
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94((s32)D_00061E44, r);
+            func_00003E94(D_00061E44, r);
         }
         break;
     }
@@ -2756,7 +2755,7 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         if (r == 0) {
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94((s32)D_00061E44, r);
+            func_00003E94(D_00061E44, r);
         }
         break;
     }
@@ -2848,7 +2847,7 @@ extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
             D_00061E00->PlaySound(D_0005BD54);
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94((s32)D_00061E44, r);
+            func_00003E94(D_00061E44, r);
         }
         break;
     }
@@ -2882,7 +2881,7 @@ extern "C" void func_00004F9C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
         if (r == 0) {
             paf::Framework::Instance()->unk8C = 0;
         } else {
-            func_00003E94((s32)D_00061E44, r);
+            func_00003E94(D_00061E44, r);
         }
         break;
     }
@@ -4020,7 +4019,7 @@ extern "C" void func_000071D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
-                func_00003E94((s32)parent, r);
+                func_00003E94(parent, r);
             }
             return;
         }
@@ -4152,7 +4151,7 @@ extern "C" void func_000071F0(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
-                func_00003E94((s32)parent, r);
+                func_00003E94(parent, r);
             }
             return;
         }
@@ -4284,7 +4283,7 @@ extern "C" void func_000073FC(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
-                func_00003E94((s32)parent, r);
+                func_00003E94(parent, r);
             }
             return;
         }
@@ -4412,7 +4411,7 @@ extern "C" void func_000068D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
                 const char *pname = parent->name;
                 vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
             } else {
-                func_00003E94((s32)parent, r);
+                func_00003E94(parent, r);
             }
             return;
         }
@@ -7743,7 +7742,6 @@ void func_0000B2E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 }
 
-struct ArgB304 { s32 f0; s32 f4; };
 extern "C" s32 D_000613D0;
 extern "C" Ops61E08 *D_00061E08;
 extern "C" s32 D_00061E14;
@@ -7751,10 +7749,10 @@ extern "C" char D_0005B8AC[];
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000B304(s32 a0, ArgB304 *a1) {
+extern "C" void func_0000B304(s32 a0, paf::PhWidget *page) {
     D_00061E38 = 0;
     if (a0 == -1) {
-        func_000032EC(a1->f4, 1, 1.0f);
+        func_000032EC(page->pageId, 1, 1.0f);
         func_000032EC((s32)D_0005B8AC, D_000613D0 + 1, 1.0f);
         D_00061E08->fn18(10);
     }
@@ -7772,7 +7770,7 @@ extern "C" void func_0000B304(s32 a0, ArgB304 *a1) {
 extern "C" void func_000032EC(s32 page, s32 idx, float red);
 #endif
 
-extern "C" void func_0000B304(s32 a0, ArgB304 *a1) {
+extern "C" void func_0000B304(s32 a0, paf::PhWidget *page) {
     D_00061E38 = 0;
     if (a0 == -1) {
         if (D_000613D0 < 0) {
@@ -7783,7 +7781,7 @@ extern "C" void func_0000B304(s32 a0, ArgB304 *a1) {
             }
             D_00061E14 = 0;
         } else {
-        func_000032EC(a1->f4, 1, 1.0f);
+        func_000032EC(page->pageId, 1, 1.0f);
         func_000032EC((s32)D_0005B8AC, D_000613D0 + 1, 1.0f);
 #if FW_VERSION < 150
         D_00061E08->fn18(12);
