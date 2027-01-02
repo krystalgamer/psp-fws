@@ -356,7 +356,8 @@ struct Unk_func_00000784_1 {
 };
 
 struct Unk_func_00000EE0_0 {
-    u8 pad0[0x8];
+    u8 pad0[0x4];
+    u8 unk4[0x4];
     s32 unk8;
 };
 
