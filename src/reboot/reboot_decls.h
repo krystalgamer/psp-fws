@@ -9,9 +9,14 @@
 /* PSP module relocation (section type 0x700000A0): segment indices instead of a symbol */
 typedef struct {
     u32 r_offset;
-    u8 r_type;
-    u8 r_ofsBase; /* segment that holds the relocated word */
-    u16 r_addrBase; /* segment whose address is added */
+    union {
+        struct {
+            u8 r_type;
+            u8 r_ofsBase; /* segment that holds the relocated word */
+            u16 r_addrBase; /* segment whose address is added */
+        };
+        u32 r_info; /* the three fields as one word (1.50, 1.51) */
+    };
 } SceElf32PspRel;
 typedef void (*SceKernelPutchar)(s16 *work, s32 c);
 

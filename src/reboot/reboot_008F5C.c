@@ -1025,7 +1025,6 @@ s32 func_00008368(SceIoIob *iob, s32 offset, s32 whence) {
     return f->pos;
 }
 
-#if FW_VERSION == 100
 s32 func_0000DDA8(const char *path, s32 flags, s32 mode);
 s32 func_0000E1DC(void *arg);
 s32 func_0000E178(void);
@@ -1057,7 +1056,11 @@ typedef struct {
     u16 fsVer; /* boot sector 0x2A */
     u16 fsInfo; /* boot sector 0x30 */
     u16 bootSig; /* last 2 bytes of the boot sector */
+#if FW_VERSION < 150
     u8 pad16[0x4A];
+#else
+    u8 pad16[0xA];
+#endif
 } MountBpb;
 
 static inline s32 dev_open(const char *devname, s32 flags) {
@@ -1369,9 +1372,6 @@ err:
     func_0000E178();
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00008444);
-#endif
 
 s32 func_00008D1C(SceIoIob *iob) {
     u32 oldK1 = shiftK1Noreorder();
@@ -1553,7 +1553,31 @@ s32 func_000093E8(SceIoIob *iob) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009414);
+/* ufat_devctl (lfatfs): 0x100 and 0x5802 write all mounted units back */
+static inline s32 ufat_devctl(SceIoIob *iob, const char *name, s32 cmd) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x100:
+    case 0x5802:
+        ret = func_00009490();
+        if (ret < 0) {
+            return ret;
+        }
+        func_0000E028();
+        return 0;
+    }
+    return 0x80010016;
+}
+
+s32 func_00009414(SceIoIob *iob, const char *name, s32 cmd) {
+    s32 ret;
+
+    func_0000E028();
+    ret = ufat_devctl(iob, name, cmd);
+    func_0000E028();
+    return ret;
+}
 #endif
 
 s32 func_00009484(void) {
@@ -2185,7 +2209,42 @@ s32 func_0000A52C(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen)
     return 0x80010016;
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000A52C);
+s32 func_0000A52C(SceIoIob *iob, s32 cmd, s32 a2, s32 a3, void *arg, u32 outlen) {
+    UFatUnit *unit;
+    s32 ret;
+
+    if (cmd == 0x55465404) {
+        if (outlen < 0x14) {
+            return 0x80010016;
+        }
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    switch (cmd) {
+    case 0x5001:
+        if (iob == NULL) {
+            break;
+        }
+        ret = iob2unit(iob, &unit);
+        if (ret < 0) {
+            return ret;
+        }
+        ret = func_000099D0(unit);
+        if (ret < 0) {
+            return ret;
+        }
+        func_0000E028();
+        return 0;
+    case 0x8003:
+        return 0;
+    case 0x55465400:
+    case 0x55465401:
+    case 0x55465402:
+    case 0x55465403:
+    case 0x55465404:
+        return func_0000CBD4(iob, cmd, arg);
+    }
+    return 0x80010016;
+}
 #endif
 
 #if FW_VERSION < 151

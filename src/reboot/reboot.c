@@ -1,6 +1,6 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
-/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
+/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
 /* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "reboot_decls.h"
