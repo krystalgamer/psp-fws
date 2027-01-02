@@ -1805,8 +1805,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_0005E5A8);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_0005E5B8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_0005E5BC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00034BF0);
 #endif
 
 #if FW_VERSION == 150
@@ -1854,7 +1852,7 @@ s32 func_0003B1B0(Class_0005CF20 *track);
 /* list the music of a device: the HIFI playlists, or all in one node if the lists do not agree; then /PSP/MUSIC */
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* in/out block of the memory stick driver's "read entry with long name" ioctl */
 struct Reader1AB24;
 extern "C" s32 func_0001AB24(Reader1AB24 *reader, const u16 *name);
