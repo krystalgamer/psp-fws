@@ -1016,7 +1016,7 @@ extern "C" void func_00004F68(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageC
         w->KillTimerCB(0xD4);
         return;
     }
-    if (likely(func_0000CA3C(o->pageMgr->unk58) == 0)) return;
+    if (func_0000CA3C(o->pageMgr->unk58) == 0) return;
 #if FW_VERSION == 102
     if (func_00003214(o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xD4);
@@ -1067,7 +1067,7 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
         w->KillTimerCB(0xD4);
         return;
     }
-    if (likely(func_0000CA3C(o->pageMgr->unk58) == 0)) return;
+    if (func_0000CA3C(o->pageMgr->unk58) == 0) return;
     if (func_00003214(o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xD4);
         return;

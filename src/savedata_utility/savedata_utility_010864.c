@@ -351,7 +351,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     if (alloc == 0) {
         sceSystemFileFree(sfo);
-        func_000145FC((SuStateObj *)(obj));
+        func_000145FC(obj);
         return sfoSize;
     }
     obj->data = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -371,7 +371,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     return (s32)obj;
 fail:
     sceSystemFileFree(sfo);
-    func_000145FC((SuStateObj *)(obj));
+    func_000145FC(obj);
     return 0;
 }
 #endif
@@ -430,7 +430,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     if (alloc == 0) {
         sceSystemFileFree(sfo);
-        func_000145FC((SuStateObj *)(obj));
+        func_000145FC(obj);
         return sfoSize;
     }
     obj->data = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -450,7 +450,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     return (s32)obj;
 fail:
     sceSystemFileFree(sfo);
-    func_000145FC((SuStateObj *)(obj));
+    func_000145FC(obj);
     return 0;
 }
 #endif
@@ -509,7 +509,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     if (alloc == 0) {
         sceSystemFileFree(sfo);
-        func_000145FC((SuStateObj *)(obj));
+        func_000145FC(obj);
         return sfoSize;
     }
     obj->data = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -529,7 +529,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     return (s32)obj;
 fail:
     sceSystemFileFree(sfo);
-    func_000145FC((SuStateObj *)(obj));
+    func_000145FC(obj);
     return 0;
 }
 #endif
@@ -588,7 +588,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     if (alloc == 0) {
         sceSystemFileFree(sfo);
-        func_000145FC((SuStateObj *)(obj));
+        func_000145FC(obj);
         return sfoSize;
     }
     obj->data = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -608,7 +608,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     return (s32)obj;
 fail:
     sceSystemFileFree(sfo);
-    func_000145FC((SuStateObj *)(obj));
+    func_000145FC(obj);
     return 0;
 }
 #endif
@@ -667,7 +667,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     if (alloc == 0) {
         sceSystemFileFree(sfo);
-        func_000145FC((SuStateObj *)(obj));
+        func_000145FC(obj);
         return sfoSize;
     }
     obj->data = (u8 *)func_00017620(((sfoSize + 15) >> 4) << 4);
@@ -687,7 +687,7 @@ extern "C" s32 func_000179AC(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     return (s32)obj;
 fail:
     sceSystemFileFree(sfo);
-    func_000145FC((SuStateObj *)(obj));
+    func_000145FC(obj);
     return 0;
 }
 #endif
@@ -1280,23 +1280,23 @@ extern "C" s32 func_00011DB0(SuSfoData *obj, u32 idx, const void *val, s32 len) 
     s32 max;
     s32 r;
 
-    if (unlikely(idx >= 4)) {
-        return 0x8008400D;
+    if (idx >= 4) {
+        return (s32) 0x8008400D;
     }
-    if (unlikely(sceSystemFileGetIndex(obj->sfo, D_00020530[idx], &entry) != 0)) {
-        return 0x80083016;
+    if (sceSystemFileGetIndex(obj->sfo, D_00020530[idx], &entry) != 0) {
+        return (s32) 0x80083016;
     }
     if (sceSystemFileGetIndexInfo(obj->sfo, entry, &name, &cur, (u32 *) &max) != 0) {
-        return 0x80083007;
+        return (s32) 0x80083007;
     }
-    if (likely(max >= len)) {
+    if (max >= len) {
         r = sysFileSetValue(obj->sfo, entry, val, len);
         r = r == 0;
         r = -r;
         r &= 0x7FF7CFEA;
         return r - 0x7FF7CFEA;
     }
-    return 0x8008400D;
+    return (s32) 0x8008400D;
 }
 
 extern "C" s32 func_00018924(SuSfoData *obj, const char *key, void **out, s32 *size) {
@@ -1374,14 +1374,14 @@ s32 Obj11DB0::Read(u32 idx, void *buf, s32 size) {
     Obj11DB0 *self = this;
     s32 r;
     s32 key, a, b, len;
-    if (unlikely(idx >= 4)) return 0x8008400D;
+    if (idx >= 4) return (s32) 0x8008400D;
     r = sceSystemFileGetIndex(self->m08, D_00020530[idx], (s32)&key);
-    if (unlikely(r != 0)) return 0x80083016;
+    if (r != 0) return (s32) 0x80083016;
     r = sceSystemFileGetIndexInfo(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
-    if (r != 0) return 0x80083007;
-    if (likely(len < size)) return 0x8008400D;
+    if (r != 0) return (s32) 0x80083007;
+    if (len < size) return (s32) 0x8008400D;
     r = sysFileSetValue(self->m08, key, (s32)buf, size);
-    if (r != 0) return 0x80083016;
+    if (r != 0) return (s32) 0x80083016;
     return 0;
 }
 #endif

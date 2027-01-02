@@ -46,8 +46,8 @@ extern const char *D_00021C38;
 extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     char *p = 0;
     s32 n = 0;
-    if (unlikely(func_00014FB0(arg0, D_00021C38, (void **)&p, &n) != 0) || p == 0) {
-        return 0x80083007;
+    if (func_00014FB0(arg0, D_00021C38, (void **)&p, &n) != 0 || p == 0) {
+        return (s32) 0x80083007;
     }
     for (s32 i = 0; i < 99; i++) {
         if (p[i * 32] == arg1[0] && sce_paf_private_strcmp((const char *)&p[i * 32], (const char *)arg1) == 0) {
@@ -55,7 +55,7 @@ extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
             return 0;
         }
     }
-    return 0x8008300C;
+    return (s32) 0x8008300C;
 }
 #endif
 

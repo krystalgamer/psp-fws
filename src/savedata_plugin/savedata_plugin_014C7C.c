@@ -118,8 +118,8 @@ extern "C" s32 func_00015EAC(const u8 *fileName) {
             if (sce_paf_private_memcmp("PIC", fileName, 3) == 0) {
                 return 0x80083015;
             }
-            if (unlikely(sce_paf_private_memcmp("SND", fileName, 3) == 0)) {
-                return 0x80083015;
+            if (sce_paf_private_memcmp("SND", fileName, 3) == 0) {
+                return (s32) 0x80083015;
             }
         }
     }
@@ -191,8 +191,8 @@ extern "C" s32 func_00016470(void) {
 
 #if FW_VERSION == 152
 extern "C" s32 func_000164BC(s32 mode) {
-    if (unlikely((u32) (mode - 1) >= 2U)) {
-        return 0x8008400D;
+    if ((u32) (mode - 1) >= 2U) {
+        return (s32) 0x8008400D;
     }
     s32 val = mode;
     s32 ret = sceIoDevctl(D_00022BA0, 0x2025808, &val, 4, 0, 0);
@@ -205,8 +205,8 @@ extern "C" s32 func_000164BC(s32 mode) {
 
 #if FW_VERSION == 150
 extern "C" s32 func_000164BC(s32 mode) {
-    if (unlikely((u32) (mode - 1) >= 2U)) {
-        return 0x8008400D;
+    if ((u32) (mode - 1) >= 2U) {
+        return (s32) 0x8008400D;
     }
     s32 val = mode;
     s32 ret = sceIoDevctl(D_00022BB0_v150, 0x2025808, &val, 4, 0, 0);
@@ -251,7 +251,7 @@ s32 func_00015148(const char *name, u16 mode) {
         sce_paf_private_sprintf(path, D_00022954, "ms0:/PSP/SAVEDATA", name);
         ret = func_00014B24(sfo, path);
         if (ret != 0) {
-            func_000157E8((SuStateObj *)(sfo));
+            func_000157E8(sfo);
 #if FW_VERSION >= 102
             if (ret == (s32)0x80082009) {
                 return (s32)0x80083009;
@@ -262,12 +262,12 @@ s32 func_00015148(const char *name, u16 mode) {
         sce_paf_private_sprintf(((SuSfoData *)sfo)->dir, D_0002295C, path);
         ret = func_00015374(sfo);
         if (ret < 0) {
-            func_000157E8((SuStateObj *)(sfo));
+            func_000157E8(sfo);
             return ret;
         }
         ret = func_000158FC(sfo);
         if (ret != 0) {
-            func_000157E8((SuStateObj *)(sfo));
+            func_000157E8(sfo);
             return ret;
         }
         ((SuSfoData *)sfo)->openFlags = func_00012B50(mode);
@@ -285,7 +285,7 @@ extern const char D_00022954[];
 s32 func_00015654(SuSfoData *obj);
 }
 
-s32 func_0001646C(SuBufHdr *arg0) {
+s32 func_0001646C(SuSfoData *arg0) {
 #if FW_VERSION >= 102
     static const char kParamSfo[] = "PARAM.SFO";
     static const char kMs0[] = "ms0:";
@@ -303,7 +303,7 @@ s32 func_0001646C(SuBufHdr *arg0) {
 #endif
     ret = func_00015068(path);
     if (ret == 1) {
-        func_000157E8((SuStateObj *)(arg0));
+        func_000157E8(arg0);
         return 0;
     }
     if (unlikely(func_00015654((SuSfoData *)arg0) < 0)) {
@@ -327,10 +327,10 @@ s32 func_0001646C(SuBufHdr *arg0) {
 #if FW_VERSION >= 102
     sceIoSync(kMs0, 0x10);
 #endif
-    func_000157E8((SuStateObj *)(arg0));
+    func_000157E8(arg0);
     return 0;
 fail:
-    func_000157E8((SuStateObj *)arg0);
+    func_000157E8(arg0);
     return ret;
 }
 #endif

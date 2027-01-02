@@ -909,11 +909,11 @@ s32 func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 
 #if FW_VERSION == 103
 s32 func_00009C9C_h(SuWidget *arg0, u32 arg1) {
-    s32 ret;
-    u32 temp_v0 = arg0->flags10;
-    ret = 0;
-    if (temp_v0 >= 2U) {
-        ret = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+    u32 freeClusters = arg0->flags10;
+    s32 ret = 0;
+
+    if (freeClusters >= 2) {
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (freeClusters - 2)) >= arg1;
     }
     return ret;
 }

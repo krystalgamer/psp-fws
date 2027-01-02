@@ -296,10 +296,10 @@ extern "C" s32 func_000032F0(SuPageCtx *o, s32 job) {
         }
         case 3:
         case 5: {
-            s32 sp10 = 0;
-            s32 sret = func_00006C30(ctx, o->unk54, &sp10, 0, 0);
-            if (sp10 != 0) {
-                o->pageMgr->unk68 = sp10;
+            s32 needed = 0;
+            s32 sret = func_00006C30(ctx, o->unk54, &needed, 0, 0);
+            if (needed != 0) {
+                o->pageMgr->unk68 = needed;
             }
             if (sret > 0) {
                 if (func_000008C0(o) == 5) {
@@ -526,10 +526,10 @@ extern "C" s32 func_0000357C(SuPageCtx *o, s32 job) {
                         return (s32) 0x80101088;
                 }
             }
-            s32 sp10 = 0;
-            s32 sret = func_00006BC0(ctx, o->unk54, &sp10, 0, 0);
-            if (sp10 != 0) {
-                o->pageMgr->unk68 = sp10;
+            s32 needed = 0;
+            s32 sret = func_00006BC0(ctx, o->unk54, &needed, 0, 0);
+            if (needed != 0) {
+                o->pageMgr->unk68 = needed;
             }
             if (sret > 0) {
                 if (func_000008C0(o) == 5) {
@@ -751,10 +751,10 @@ extern "C" s32 func_000030FC(SuPageCtx *o, s32 job) {
                         return (s32) 0x80101088;
                 }
             }
-            s32 sp10 = 0;
-            s32 sret = su_611c(ctx, o->unk54, &sp10, 0, 0);
-            if (sp10 != 0) {
-                o->pageMgr->unk68 = sp10;
+            s32 needed = 0;
+            s32 sret = su_611c(ctx, o->unk54, &needed, 0, 0);
+            if (needed != 0) {
+                o->pageMgr->unk68 = needed;
             }
             if (sret > 0) {
                 if (func_000008C0(o) == 5) {

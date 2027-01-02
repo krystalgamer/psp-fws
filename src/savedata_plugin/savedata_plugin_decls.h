@@ -192,24 +192,25 @@ public:
 }
 extern "C++" {
 namespace vsh {
-    int GetString_Back();
-    int GetString_Enter();
-    int GetString_Option();
+    const wchar_t *GetString_Back();
+    const wchar_t *GetString_Enter();
+    const wchar_t *GetString_Option();
 }
 }
 enum Locale {};
 extern "C++" {
 namespace vsh {
-    int GetString_Back(Locale);
-    int GetString_Enter(Locale);
-    int GetString_Option(Locale);
+    const wchar_t *GetString_Back(Locale);
+    const wchar_t *GetString_Enter(Locale);
+    const wchar_t *GetString_Option(Locale);
 }
 }
 extern "C++" {
+class Str_000020C4;
 namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-    RetByValue SetButtonNavigationString_Option(wchar_t const*);
+    Str_000020C4 SetButtonNavigationString_Back(wchar_t const*);
+    Str_000020C4 SetButtonNavigationString_Enter(wchar_t const*);
+    Str_000020C4 SetButtonNavigationString_Option(wchar_t const*);
 }
 }
 #endif
@@ -2581,7 +2582,9 @@ void func_00005D5C(M2C_UNK **arg0);
 void func_00005D84(M2C_UNK **arg0);
 void func_00005DAC(M2C_UNK **arg0);
 void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2);
-void func_00005E68(SuJobCtx *, s32);
+#ifdef __cplusplus
+void func_00005E68(class Class_00020CB8 *page, s32);
+#endif
 void func_00005EF8(Class_00020CB8 *arg0);
 void func_00005FCC(SuListPage *arg0, paf::PhWidget *w);
 void func_00006048(SuListPage *arg0);
@@ -2986,7 +2989,7 @@ s32 func_00010994(SuStateObj *arg0);
 void func_0001099C(Class_000227B8Ex *o);
 void func_00010BE0(struct VList *list);
 s32 func_00010C38(s32);
-void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2);
+VListNode **func_00010E54(VListNode **ret, SuVec *list, VListNode **pos);
 s32 func_00011004(Class_00022B58 *arg0);
 #if FW_VERSION < 201
 s32 func_00011024(s32 arg0, s32 arg1);
@@ -3189,7 +3192,7 @@ s32 func_000156D4(s32 (*isCanceled)(s32), s32 job);
 #else
 s32 func_000156D4(s32 arg0, s32 arg1);
 #endif
-void func_000157E8(SuStateObj *arg0);
+void func_000157E8(SuSfoData *sfo);
 s32 func_000158FC(void *sfo);
 M2C_UNK func_000159A4(s32, s32, s32, s32);
 s32 func_00015A58(const char *s, char *out, s32 size);
@@ -3206,7 +3209,7 @@ s32 func_0001603C(s32);
 s32 func_00016100(s32 arg0);
 void func_000161EC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000162CC(s32, s32, s32, s32);
-s32 func_0001646C(SuBufHdr *arg0);
+s32 func_0001646C(SuSfoData *arg0);
 s32 func_00016470(void);
 void func_00016560(s32 arg0, s8 arg1);
 s32 func_00016578(void);

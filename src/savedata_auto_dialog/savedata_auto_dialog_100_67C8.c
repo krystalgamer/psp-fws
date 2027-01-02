@@ -116,17 +116,19 @@ s32 func_000069B0(SuPageCtx *arg0)
 
 #if FW_VERSION < 150
 {
-    s32 temp_a1;
+    SdSaveParam *param;
     s32 ret;
-    s32 var_v1;
 
     func_0000F76C((SuStateObj *)(arg0->pageMgr), 1);
-    temp_a1 = (s32) arg0->unk54;
-    ret = func_00009668((s32) arg0->table, temp_a1 + 0x3C, temp_a1 + 0x4C, 1);
-    if ((ret < 0) || (ret = func_00004EB0((struct Sd4EB0Obj *)arg0->pageMgr, 0, (s32) arg0->table), var_v1 = 0, (ret < 0))) {
-        var_v1 = ret;
+    param = (SdSaveParam *) arg0->unk54;
+    ret = func_00009668((s32) arg0->table, (s32) param->titleId, (s32) param->saveName, 1);
+    if (ret >= 0) {
+        ret = func_00004EB0((struct Sd4EB0Obj *)arg0->pageMgr, 0, (s32) arg0->table);
+        if (ret >= 0) {
+            return 0;
+        }
     }
-    return var_v1;
+    return ret;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001ACB8);

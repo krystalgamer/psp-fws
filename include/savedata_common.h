@@ -359,11 +359,6 @@ typedef struct SuFlagEntry {
     s32 unk10;
 } SuFlagEntry;
 
-typedef struct SuBufHdr {
-    void *data;
-    s32 size;
-} SuBufHdr;
-
 typedef struct SuLinkedNode {
     s32 unk0;
     struct SuLinkedNode *next;

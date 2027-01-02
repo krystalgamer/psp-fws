@@ -109,9 +109,9 @@ extern "C" s32 func_00006DD8(void *root, SuPageCtx *ctx, s32 code) {
             if (entry == 0) {
                 return 0;
             }
-            s32 a, b;
-            func_0000978C(entry, &a, &b);
-            if (b == 1) {
+            s32 passes, pass;
+            func_0000978C(entry, &passes, &pass);
+            if (pass == 1) {
                 func_00006504(ctx);
                 func_0000283C(ctx, 0x80101003);
                 func_00000B18(ctx, 0x80101017);
@@ -273,9 +273,9 @@ extern "C" s32 func_000063BC(void *root, SuPageCtx *ctx, s32 code) {
             if (entry == 0) {
                 return 0;
             }
-            s32 a, b;
-            func_0000978C(entry, &a, &b);
-            if (b == 1) {
+            s32 passes, pass;
+            func_0000978C(entry, &passes, &pass);
+            if (pass == 1) {
                 func_00006504(ctx);
                 func_0000283C(ctx, 0x80101003);
                 func_00000B18(ctx, 0x80101017);

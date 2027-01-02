@@ -185,9 +185,9 @@ extern "C" s32 func_00014034(SuAskDialog *arg0, paf::PhWidget *arg1) {
 }
 
 void func_0000C69C(s32 arg0) {
-    { Str_000015CC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
-    { Str_000015CC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
-    { Str_000015CC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) -1));
 }
 
 void func_000142C4(u8 mask, bool on) {

@@ -534,7 +534,7 @@ s32 func_00000764(SpPageFlags *arg0) {
     s32 obj20 = arg0->unk20;
     arg0->unk51 = 0;
     if (obj20 != 0) {
-        func_00005E68((SuJobCtx *)obj20, 0);
+        func_00005E68((Class_00020CB8 *) obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -551,7 +551,7 @@ s32 func_00000764(SpPageFlags *arg0) {
     arg0->unk53 = 0;
     arg0->unk60 = 0;
     if (obj20 != 0) {
-        func_00005E68((SuJobCtx *)obj20, 0);
+        func_00005E68((Class_00020CB8 *) obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -563,7 +563,7 @@ s32 func_00000764(SpPageFlags *arg0) {
     arg0->unk51 = 0;
     arg0->unk53 = 0;
     if (obj20 != 0) {
-        func_00005E68((SuJobCtx *)obj20, 0);
+        func_00005E68((Class_00020CB8 *) obj20, 0);
     }
     return func_00013C5C(arg0) != 0;
 }
@@ -648,7 +648,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     arg0->unk53 = 0;
     arg0->unk60 = 0;
     if (obj20 != 0) {
-        func_00005E68((SuJobCtx *)obj20, 0);
+        func_00005E68((Class_00020CB8 *) obj20, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -682,7 +682,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     arg0->unk4E = 0;
     arg0->unk5C = 0;
     if (obj14 != 0) {
-        func_00005E68((SuJobCtx *)obj14, 0);
+        func_00005E68((Class_00020CB8 *) obj14, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -697,7 +697,7 @@ s32 func_00000778(SpPageFlags *arg0) {
     arg0->unk4F = 0;
     arg0->unk5C = 0;
     if (obj14 != 0) {
-        func_00005E68((SuJobCtx *)obj14, 0);
+        func_00005E68((Class_00020CB8 *) obj14, 0);
     }
     return func_00012C54(arg0) != 0;
 }
@@ -1083,7 +1083,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
     case 0x80101003:
         if (obj->unk52 == 0) {
             func_00004670(page, obj, 1);
-            func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
+            func_00005E68((Class_00020CB8 *) obj->pageMgr, obj->list->unk334);
         }
         func_00001258((SuPageCtx *)obj, 0x80101001);
         break;
@@ -1136,7 +1136,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
 #endif
         if (obj->unk52 == 0) {
             func_00004670(page, obj, 1);
-            func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
+            func_00005E68((Class_00020CB8 *) obj->pageMgr, obj->list->unk334);
         }
 #if FW_VERSION >= 150
         func_00001820(obj, 0x80101001);
@@ -1158,7 +1158,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
 #endif
         if (err == (s32) 0x80101017) {
             func_00004670(page, obj, 1);
-            func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
+            func_00005E68((Class_00020CB8 *) obj->pageMgr, obj->list->unk334);
             func_00001498(obj);
         }
         obj->unk52 = 0;
@@ -1263,7 +1263,7 @@ void func_00000F20(SuPageCtx *o) {
 #if FW_VERSION == 103
     func_0000FE74(o->unk2C, w);
 #endif
-    func_00005E68((SuJobCtx *)o->pageMgr, 0);
+    func_00005E68((Class_00020CB8 *) o->pageMgr, 0);
     func_0000D214(o->table);
     func_00009EC0((s32)o->table);
     if (likely(o->pageMgr->unk58 != 0)) {
@@ -1290,7 +1290,7 @@ void func_00000F20(SuPageCtx *o) {
     if (w == 0) return;
     func_00004670(w, o, 1);
     func_0000FE74(o->unk2C, w);
-    func_00005E68((SuJobCtx *)o->pageMgr, 0);
+    func_00005E68((Class_00020CB8 *) o->pageMgr, 0);
     func_0000D214(o->table);
     func_00009EC0((s32)o->table);
     if (likely(o->pageMgr->unk58 != 0)) func_000040D0(o->pageMgr->unk58);

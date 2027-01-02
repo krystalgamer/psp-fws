@@ -22,11 +22,11 @@ extern "C" s32 func_00012BB0(SysFile *f, const char *key, void **out, u32 *size)
     u32 max;
     s32 r;
 
-    if (unlikely(sceSystemFileGetIndex(f, key, &entry) != 0)) {
-        return 0x80083006;
+    if (sceSystemFileGetIndex(f, key, &entry) != 0) {
+        return (s32) 0x80083006;
     }
-    if (unlikely(sceSystemFileGetValuePtr(f, entry, out) != 0)) {
-        return 0x80083007;
+    if (sceSystemFileGetValuePtr(f, entry, out) != 0) {
+        return (s32) 0x80083007;
     }
     r = sceSystemFileGetIndexInfo(f, entry, &name, size, &max);
     r = r == 0;

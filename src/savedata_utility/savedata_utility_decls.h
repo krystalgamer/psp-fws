@@ -246,24 +246,31 @@ public:
 }
 extern "C++" {
 namespace vsh {
-    int GetString_Back();
-    int GetString_Enter();
-    int GetString_Option();
+    const wchar_t *GetString_Back();
+    const wchar_t *GetString_Enter();
+    const wchar_t *GetString_Option();
 }
 }
 enum Locale {};
 extern "C++" {
 namespace vsh {
-    int GetString_Back(Locale);
-    int GetString_Enter(Locale);
-    int GetString_Option(Locale);
+    const wchar_t *GetString_Back(Locale);
+    const wchar_t *GetString_Enter(Locale);
+    const wchar_t *GetString_Option(Locale);
 }
 }
 extern "C++" {
+class Str_000015CC;
 namespace vsh {
+#if FW_VERSION < 282
+    Str_000015CC SetButtonNavigationString_Back(wchar_t const*);
+    Str_000015CC SetButtonNavigationString_Enter(wchar_t const*);
+    Str_000015CC SetButtonNavigationString_Option(wchar_t const*);
+#else
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
     RetByValue SetButtonNavigationString_Enter(wchar_t const*);
     RetByValue SetButtonNavigationString_Option(wchar_t const*);
+#endif
 }
 }
 #endif
@@ -3203,7 +3210,7 @@ void func_0000F970(Class_00025348 *o);
 u32 func_0000F9CC(SuStateObj *arg0, u32 arg1);
 M2C_UNK func_0000FAF4(...);
 void func_0000FBB4(struct VList *list);
-void ***func_0000FC68(void ***arg0, SuVec *arg1, void **arg2);
+VListNode **func_0000FC68(VListNode **ret, SuVec *list, VListNode **pos);
 void func_0000FD48(M2C_UNK **arg0);
 void func_0000FD70(M2C_UNK **arg0);
 void func_0000FDD4(s32 a, s32 b, const char *page);
@@ -3424,7 +3431,7 @@ void func_00014410(s32 *arg0, s32 arg1);
 void func_00014420(struct Unk_func_00014420_0 *arg0);
 void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out);
 s32 func_00014468(SuSfoData *obj);
-void func_000145FC(SuStateObj *arg0);
+void func_000145FC(SuSfoData *sfo);
 s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001486C(const char *s, char *out, s32 size);
@@ -3550,7 +3557,7 @@ void func_0001962C(s32 arg0, s32 arg1);
 s32 func_00019820(...);
 M2C_UNK func_00019930(s32);
 void func_00019A20(s32 arg0);
-s32 func_00019DE0(SuBufHdr *arg0);
+s32 func_00019DE0(SuSfoData *arg0);
 s32 func_00019E68(u8 *arg0, s32 arg1);
 void func_00019E90(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_0001A23C(s32);

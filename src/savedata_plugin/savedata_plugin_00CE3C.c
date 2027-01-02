@@ -384,11 +384,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A798);
 
 #if FW_VERSION == 152
 extern "C" void func_0000A798(SuStateObj *arg0) {
-    s32 var_v0 = func_00016470();
-    if (var_v0 < 0) {
+    s32 type = func_00016470();
+    if (type < 0) {
         arg0->unk20 = 1;
     } else {
-        arg0->unk20 = var_v0;
+        arg0->unk20 = type;
     }
 }
 #endif
@@ -3203,17 +3203,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E3A4);
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 void func_0000D6C8(void) {
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter())))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option())))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter());
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back());
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option());
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 void func_0000D6C8(void) {
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) -1));
 }
 #endif
 
@@ -3221,9 +3221,9 @@ void func_0000D6C8(void) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FFF8);
 
 void func_0001009C(void) {
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter())))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back())))); }
-    { Str_000020C4 sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option())))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter());
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back());
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option());
 }
 #endif
 
@@ -3351,7 +3351,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010268);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {
@@ -3420,7 +3420,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000225B4);
 
 #if FW_VERSION >= 300
 void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {

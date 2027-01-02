@@ -69,18 +69,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000131FC);
 #endif
 
 #if FW_VERSION < 282
-void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
+VListNode **func_00010E54(VListNode **ret, SuVec *list, VListNode **pos) {
+    VListNode *node = *pos;
+    VListNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    list->count--;
+    return ret;
 }
 #endif
 
@@ -1195,17 +1193,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00016C28);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_000157E8(SuStateObj *arg0) {
-    s32 temp_v1;
-
-    if (arg0 != NULL) {
-        sceSystemFileFree(arg0->unk08);
-        temp_v1 = arg0->unk00;
-        if (temp_v1 != 0) {
-            func_00013D04(temp_v1);
-            arg0->unk00 = 0;
+void func_000157E8(SuSfoData *sfo) {
+    if (sfo != NULL) {
+        sceSystemFileFree(sfo->sfo);
+        if (sfo->data != NULL) {
+            func_00013D04((s32) sfo->data);
+            sfo->data = NULL;
         }
-        sce_paf_private_memset((s32) arg0, 0, (0x108 + LAYOUT_271_P4));
+        sce_paf_private_memset((s32) sfo, 0, (0x108 + LAYOUT_271_P4));
     }
 }
 #endif

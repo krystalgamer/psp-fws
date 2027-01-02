@@ -95,9 +95,9 @@ extern "C" s32 func_0000C904(SuAskDialog *arg0, paf::PhWidget *arg1) {
 }
 
 void func_0000CA7C(s32) {
-    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (-1)))))); }
-    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (-1)))))); }
-    { Str_00003AAC sp0; new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (-1)))))); }
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+    vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) -1));
 }
 
 void func_0000CAE4(u8 mask, bool on) {
@@ -864,7 +864,7 @@ extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
 }
 
 void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {
@@ -890,7 +890,7 @@ void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
 }
 
 void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
-    void *sp0;
+    void *unused;               /* 1.00 only: inferred from the size of the stack frame */
     s32 row;
 
     {
@@ -1382,13 +1382,12 @@ clr:
     return 0;
 }
 
-void func_0000E9F8(SdSaveEntry *arg0) {
-    s32 temp_v0 = (s32) arg0->iconBuf;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) temp_v0);
-        arg0->iconBuf = 0;
-        arg0->iconBufSize = 0;
-        arg0->iconSize = 0;
+void func_0000E9F8(SdSaveEntry *entry) {
+    if (entry->iconBuf != NULL) {
+        delete[] entry->iconBuf;
+        entry->iconBuf = NULL;
+        entry->iconBufSize = 0;
+        entry->iconSize = 0;
     }
 }
 #endif
@@ -2205,40 +2204,30 @@ extern "C" void func_0000FF94(VList *list) {
 #endif
 
 #if FW_VERSION < 150
-void func_0000FFEC(VList *arg0) {
-    VListNode *temp_v0;
-    VListNode *var_v1;
-    VListNode *temp_s0;
-    VListNode *var_v0;
+void func_0000FFEC(VList *list) {
+    VListNode *node = list->head->next;
 
-    var_v1 = arg0->head;
-    var_v0 = var_v1->next;
-    if (var_v0 != var_v1) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = arg0->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
+    while (node != list->head) {
+        VListNode *next = node->next;
+
+        sce_paf_private_free2(node);
+        node = next;
     }
-    var_v1->next = var_v1;
-    arg0->count = 0;
-    temp_v0 = arg0->head;
-    temp_v0->prev = temp_v0;
+    list->head->next = list->head;
+    list->count = 0;
+    list->head->prev = list->head;
 }
 
-void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
+VListNode **func_00010048(VListNode **ret, SuVec *list, VListNode **pos) {
+    VListNode *node = *pos;
+    VListNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    list->count--;
+    return ret;
 }
 #endif
 

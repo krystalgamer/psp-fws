@@ -165,17 +165,14 @@ void func_00016C28(SuSfoData *arg0) {
     arg0->unk100[0] = 0xFFF;
 }
 
-void func_000157E8(SuStateObj *arg0) {
-    s32 temp_v1;
-
-    if (arg0 != NULL) {
-        sceSystemFileFree(arg0->unk08);
-        temp_v1 = arg0->unk00;
-        if (temp_v1 != 0) {
-            func_00013D04(temp_v1);
-            arg0->unk00 = 0;
+void func_000157E8(SuSfoData *sfo) {
+    if (sfo != NULL) {
+        sceSystemFileFree(sfo->sfo);
+        if (sfo->data != NULL) {
+            func_00013D04((s32) sfo->data);
+            sfo->data = NULL;
         }
-        func_00013D04((s32) arg0);
+        func_00013D04((s32) sfo);
     }
 }
 
@@ -204,32 +201,32 @@ s32 func_000158FC(void *sfo) {
     s32 len;
     s32 ret;
 
-    if (unlikely(func_00014FB0(sfo, D_00021C24[0], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00014FB0(sfo, D_00021C24[0], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00014FB0(sfo, D_00021C24[1], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00014FB0(sfo, D_00021C24[1], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
     if (func_00014FB0(sfo, D_00021C24[4], &val, &len) != 0) {
         return 0x80083007;
     }
-    if (unlikely(*(u16 *) val != 0x534D)) {
-        return 0x80083007;
+    if (*(u16 *) val != 0x534D) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00014FB0(sfo, D_00021C24[5], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00014FB0(sfo, D_00021C24[5], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00014FB0(sfo, D_00021C24[7], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00014FB0(sfo, D_00021C24[7], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00014FB0(sfo, D_00021C24[6], &val, &len) != 0)) {
-        return 0x80083007;
+    if (func_00014FB0(sfo, D_00021C24[6], &val, &len) != 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(len == 0)) {
-        return 0x80083007;
+    if (len == 0) {
+        return (s32) 0x80083007;
     }
-    if (unlikely(func_00015A58(((SuSfoData *)sfo)->dir, buf, 0x20) == 0)) {
-        return 0x80083007;
+    if (func_00015A58(((SuSfoData *)sfo)->dir, buf, 0x20) == 0) {
+        return (s32) 0x80083007;
     }
     if (sce_paf_private_memcmp(val, buf, len) != 0) {
         return 0x80083004;
@@ -864,8 +861,8 @@ s32 func_00017FD4(s32 dir, SuStateObj *obj, s32 idx) {
     if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
-    if (unlikely((u32) idx >= 4)) {
-        return 0x80084009;
+    if ((u32) idx >= 4) {
+        return (s32) 0x80084009;
     }
     sce_paf_private_sprintf(path, D_000229D0, D_000229DC, (const char *) dir, D_00021C54[idx]);
     ret = func_000180FC(path, obj->unk00, obj->unk04);
@@ -880,11 +877,11 @@ extern "C" const char D_00022A38[];
 extern "C" s32 func_000180FC(const char *path, s32 buf, s32 size);
 
 extern "C" s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
-    if (unlikely(a0 == 0 || a1 == 0) || a2 == 0) {
-        return 0x8008400D;
+    if (a0 == 0 || a1 == 0 || a2 == 0) {
+        return (s32) 0x8008400D;
     }
     if (sce_paf_private_memcmp(D_00022A38, a0, sce_paf_private_strlen(D_00022A38)) != 0) {
-        return 0x8008400D;
+        return (s32) 0x8008400D;
     }
     return func_000180FC(a0, a1, a2);
 }
@@ -898,10 +895,10 @@ s32 func_000180FC(const char *path, s32 buf, s32 size) {
         return r;
     }
     if (sz == 0) {
-        return 0x80082009;
+        return (s32) 0x80082009;
     }
-    if (likely((u32) size < (u32) sz)) {
-        return 0x8008400D;
+    if ((u32) size < (u32) sz) {
+        return (s32) 0x8008400D;
     }
     fd = sceIoOpen((void *) path, 1, 0x124);
     if (fd < 0) {

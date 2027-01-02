@@ -175,16 +175,17 @@ public:
 enum Locale {};
 extern "C++" {
 namespace vsh {
-    int GetString_Back(Locale);
-    int GetString_Enter(Locale);
-    int GetString_Option(Locale);
+    const wchar_t *GetString_Back(Locale);
+    const wchar_t *GetString_Enter(Locale);
+    const wchar_t *GetString_Option(Locale);
 }
 }
 extern "C++" {
+class Str_00003AAC;
 namespace vsh {
-    RetByValue SetButtonNavigationString_Back(wchar_t const*);
-    RetByValue SetButtonNavigationString_Enter(wchar_t const*);
-    RetByValue SetButtonNavigationString_Option(wchar_t const*);
+    Str_00003AAC SetButtonNavigationString_Back(wchar_t const*);
+    Str_00003AAC SetButtonNavigationString_Enter(wchar_t const*);
+    Str_00003AAC SetButtonNavigationString_Option(wchar_t const*);
 }
 }
 #endif
@@ -2033,7 +2034,7 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2);
 void func_0000A570(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 void func_0000A59C(SuResultMgr *mgr, s32 result);
 void func_0000A5F0(s32 a, SuPageCtx *ctx);
-s32 func_0000A734(SuBufHdr *arg0);
+s32 func_0000A734(SuSfoData *arg0);
 void func_0000A764(SuDialogTimerVec *v, const SuDialogTimer *e);
 s32 func_0000A7D4(u8 *arg0, s32 arg1);
 void func_0000A7FC(s32 *arg0, s32 arg1, s32 arg2);
@@ -2210,7 +2211,7 @@ M2C_UNK func_0000FEAC(s32);
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o);
 void func_0000FF94(struct VList *list);
 void func_0000FFEC(VList *arg0);
-void ***func_00010048(void ***arg0, SuVec *arg1, void **arg2);
+VListNode **func_00010048(VListNode **ret, SuVec *list, VListNode **pos);
 void func_000100B0(SuOptionMenu *arg0);
 void func_000100EC(SuOptionMenu *arg0);
 void func_00010128(M2C_UNK **arg0);
@@ -2398,7 +2399,7 @@ void func_00015094(s32 *arg0, s32 arg1);
 M2C_UNK func_00015094(...);
 #endif
 M2C_UNK func_00015118(...);
-void func_00015280(SuStateObj *arg0);
+void func_00015280(SuSfoData *sfo);
 M2C_UNK func_000152DC(...);
 M2C_UNK func_00015304(...);
 s32 func_00015394(void *sfo);
