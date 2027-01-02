@@ -1,8 +1,6 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "ge_decls.h"
 #include "k1.h"
@@ -435,7 +433,7 @@ INCLUDE_ASM("nonmatchings/ge", sceGeEdramInit);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
-#define GE_REFRESH_MASK23(x) __builtin_allegrex_ext(x, 0, 23)
+#define GE_REFRESH_MASK23(x) ((x) & 0x7FFFFF)
 #endif
 
 #if FW_VERSION >= 201

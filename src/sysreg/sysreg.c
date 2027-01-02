@@ -1,8 +1,8 @@
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340]: -O2 -frename-registers -mext */
-/* cflags[100-260]: -O2 -frename-registers -fno-merge-constants */
-/* cflags[270-271]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags[100,102,103,150,152,201,250,260]: -O2 -frename-registers -fno-merge-constants -mext */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "sysreg_decls.h"
 
@@ -408,7 +408,7 @@ const float g_pllRatio[16] = {
 
 float sceSysregPllUpdateFrequency(void) {
     u32 sel = *(volatile u32 *)0xBC100068 & 0xF;
-    u32 mul = __builtin_allegrex_ext(*(volatile u32 *)0xBC1000FC, 8, 8);
+    u32 mul = (*(volatile u32 *)0xBC1000FC >> 8) & 0xFF;
     return g_pllFrequency = (s32)mul * 37.0f * g_pllRatio[sel];
 }
 #endif
@@ -1124,7 +1124,7 @@ s32 sceSysregAudioClkoutClkSelect(u32 sel) {
     }
     intr = sceKernelCpuSuspendIntr();
     v = *(volatile u32 *)0xBC100060;
-    ret = __builtin_allegrex_ext(v, 18, 1);
+    ret = (v >> 18) & 1;
     *(volatile u32 *)0xBC100060 = (v & ~0x40000) | (sel << 18);
     sceKernelCpuResumeIntr(intr);
     return ret;
@@ -1174,7 +1174,7 @@ s32 sceSysregLcdcClkSelect(u32 a, u32 b) {
     intr = sceKernelCpuSuspendIntr();
     v = *(u32 *)0xBC100060;
     *(volatile u32 *)0xBC100060 = (v & 0xFF8FFFFF) | (a << 22) | (b << 20);
-    ret = __builtin_allegrex_ext(v, 20, 3);
+    ret = (v >> 20) & 7;
     sceKernelCpuResumeIntr(intr);
     return ret;
 end:
@@ -1195,7 +1195,7 @@ s32 sceSysregAtaClkSelect(u32 sel) {
     }
     intr = sceKernelCpuSuspendIntr();
     v = *(volatile u32 *)0xBC10005C;
-    ret = __builtin_allegrex_ext(v, 4, 2);
+    ret = (v >> 4) & 3;
     *(volatile u32 *)0xBC10005C = (v & ~0x30) | (sel << 4);
     sceKernelCpuResumeIntr(intr);
     return ret;
@@ -1217,7 +1217,7 @@ s32 sceSysregAudioClkoutClkSelect(u32 sel) {
     }
     intr = sceKernelCpuSuspendIntr();
     v = *(volatile u32 *)0xBC100060;
-    ret = __builtin_allegrex_ext(v, 18, 1);
+    ret = (v >> 18) & 1;
     *(volatile u32 *)0xBC100060 = (v & ~0x40000) | (sel << 18);
     sceKernelCpuResumeIntr(intr);
     return ret;
@@ -1674,7 +1674,7 @@ s32 sceSysregUsbGetConnectStatus(void) {
 }
 
 s32 sceSysregUsbQueryIntr(void) {
-    return __builtin_allegrex_ext(*(volatile u32 *)0xBC100080, 1, 4);
+    return (*(volatile u32 *)0xBC100080 >> 1) & 0xF;
 }
 
 s32 sceSysregUsbAcquireIntr(s32 arg0) {
@@ -1682,7 +1682,7 @@ s32 sceSysregUsbAcquireIntr(s32 arg0) {
     s32 temp_s0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
-    temp_s0 = __builtin_allegrex_ext(*(s32 *)0xBC100080, 1, 4);
+    temp_s0 = (*(s32 *)0xBC100080 >> 1) & 0xF;
     *(s32 *)0xBC100080 = (arg0 & temp_s0) * 2;
     sceKernelCpuResumeIntrWithSync(temp_a0);
     return temp_s0;
@@ -1889,7 +1889,7 @@ INCLUDE_ASM("nonmatchings/sysreg", sceClkcSetCpuGear);
 
 s32 sceClkcGetCpuGear(s32 *num, s32 *den) {
     if (num != NULL) {
-        *num = __builtin_allegrex_ext(*(volatile u32 *)0xBC200000, 16, 9);
+        *num = (*(volatile u32 *)0xBC200000 >> 16) & 0x1FF;
     }
     if (den != NULL) {
         *den = *(volatile u32 *)0xBC200000 & 0x1FF;
@@ -1912,7 +1912,7 @@ INCLUDE_ASM("nonmatchings/sysreg", sceClkcSetBusGear);
 
 s32 sceClkcGetBusGear(s32 *num, s32 *den) {
     if (num != NULL) {
-        *num = __builtin_allegrex_ext(*(volatile u32 *)0xBC200004, 16, 9);
+        *num = (*(volatile u32 *)0xBC200004 >> 16) & 0x1FF;
     }
     if (den != NULL) {
         *den = *(volatile u32 *)0xBC200004 & 0x1FF;
@@ -1941,7 +1941,7 @@ INCLUDE_ASM("nonmatchings/sysreg", sceClkcSetCpuFrequency);
 float sceClkcGetCpuFrequency(void) {
     float pll = sceSysregPllGetFrequency();
     u32 v = *(volatile u32 *)0xBC200000;
-    return pll * (s32)__builtin_allegrex_ext(v, 16, 9) / (s32)(v & 0x1FF);
+    return pll * (s32)((v >> 16) & 0x1FF) / (s32)(v & 0x1FF);
 }
 
 #if FW_VERSION < 271
@@ -1965,5 +1965,5 @@ INCLUDE_ASM("nonmatchings/sysreg", sceClkcSetBusFrequency);
 float sceClkcGetBusFrequency(void) {
     float pll = sceSysregPllGetFrequency();
     u32 v = *(volatile u32 *)0xBC200004;
-    return pll * (s32)__builtin_allegrex_ext(v, 16, 9) / (s32)((v & 0x1FF) * 2);
+    return pll * (s32)((v >> 16) & 0x1FF) / (s32)((v & 0x1FF) * 2);
 }
