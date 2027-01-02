@@ -224,7 +224,7 @@ typedef float DFtype __attribute__ ((mode (DF)));
 typedef int word_type __attribute__ ((mode (__word__)));
 extern DItype __muldi3 (DItype, DItype);
 extern DItype __divdi3 (DItype, DItype);
-extern UDItype func_00013AD8 (UDItype, UDItype);
+extern UDItype __udivdi3 (UDItype, UDItype);
 extern UDItype __umoddi3 (UDItype, UDItype);
 extern DItype __moddi3 (DItype, DItype);
 extern DItype __negdi2 (DItype);
@@ -419,7 +419,7 @@ __udivmoddi4 (UDItype n, UDItype d, UDItype *rp)
   return ww.ll;
 }
 UDItype
-func_00013AD8 (UDItype n, UDItype d)
+__udivdi3 (UDItype n, UDItype d)
 {
   return __udivmoddi4 (n, d, (UDItype *) 0);
 }
