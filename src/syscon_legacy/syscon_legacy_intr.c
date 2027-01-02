@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[102,103]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -mext */
 #include "common.h"
 #include "syscon_legacy_decls.h"
 
@@ -90,22 +92,22 @@ s32 func_00000360(s32 ev, void *argp) {
         D_00004600.unk4D = st;
         tmp = prev ^ st;
         if ((tmp | st) & 0x20) {
-            callSysconCallback(0, __builtin_allegrex_ext(st, 5, 1));
+            callSysconCallback(0, (st >> 5) & 1);
         }
         if (tmp & 0x10) {
-            callSysconCallback(1, __builtin_allegrex_ext(st, 4, 1));
+            callSysconCallback(1, (st >> 4) & 1);
         }
         if (tmp & 0x08) {
-            callSysconCallback(2, __builtin_allegrex_ext(st ^ 8, 3, 1));
+            callSysconCallback(2, !(st & 8));
         }
         if (tmp & 0x01) {
             callSysconCallback(3, st & 1);
         }
         if (tmp & 0x02) {
-            callSysconCallback(9, __builtin_allegrex_ext(st, 1, 1));
+            callSysconCallback(9, (st >> 1) & 1);
         }
         if (tmp & 0x04) {
-            callSysconCallback(8, __builtin_allegrex_ext(st, 2, 1));
+            callSysconCallback(8, (st >> 2) & 1);
         }
 
         switch (pkt->tx[0]) {
@@ -125,8 +127,8 @@ s32 func_00000360(s32 ev, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(4, on);
             }
-            on = __builtin_allegrex_ext(pkt->rx[4] ^ 0x40, 6, 1);
-            if (__builtin_allegrex_ext(D_00004600.baryonVersion, 8, 8) == 1 || __builtin_allegrex_ext(D_00004600.baryonVersion, 8, 8) == 0x11) {
+            on = !(pkt->rx[4] & 0x40);
+            if (((D_00004600.baryonVersion >> 8) & 0xFF) == 1 || ((D_00004600.baryonVersion >> 8) & 0xFF) == 0x11) {
                 on = 1;
             }
             old = (s8)D_00004600.unk41;
@@ -134,21 +136,21 @@ s32 func_00000360(s32 ev, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(5, on);
             }
-            on = __builtin_allegrex_ext(pkt->rx[4] ^ 0x20, 5, 1);
+            on = !(pkt->rx[4] & 0x20);
             old = (s8)D_00004600.unk42;
             D_00004600.unk42 = on;
             if (old == -1 || old != on) {
                 callSysconCallback(6, on);
             }
             if (pkt->tx[0] == 7 || pkt->tx[0] == 8) {
-                on = __builtin_allegrex_ext(pkt->rx[5], 4, 1);
+                on = (pkt->rx[5] >> 4) & 1;
                 old = (s8)D_00004600.unk43;
                 D_00004600.unk43 = on;
                 if (old == -1 || old != on) {
                     callSysconCallback(7, on);
                 }
                 if (baryonTimeStamp() <= BARYON_NO_HR_STATUS) {
-                    D_00004600.cbs.hrPower = __builtin_allegrex_ext(pkt->rx[5], 5, 1);
+                    D_00004600.cbs.hrPower = (pkt->rx[5] >> 5) & 1;
                 }
             }
             break;

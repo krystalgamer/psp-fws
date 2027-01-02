@@ -3,7 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103,150,151,152]: -O2 -frename-registers -mulsw -mext */
-/* cflags[201,250,260]: -O2 -frename-registers -mulsw */
+/* cflags[201,250,260]: -O2 -frename-registers -mulsw -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "syscon_decls.h"
@@ -64,13 +64,13 @@ s32 sceSysconInit(void) {
     }
     D_00004600.unk120 = ts;
     sceSysconGetPowerStatus(&powerStatus);
-    D_00004600.unk3C = __builtin_allegrex_ext(powerStatus, 9, 1);
-    D_00004600.unk3D = __builtin_allegrex_ext(powerStatus, 12, 1);
-    D_00004600.unk3E = __builtin_allegrex_ext(powerStatus, 20, 1);
-    D_00004600.unk3F = __builtin_allegrex_ext(powerStatus, 1, 1);
-    D_00004600.unk40 = __builtin_allegrex_ext(powerStatus, 2, 1);
-    D_00004600.unk41 = __builtin_allegrex_ext(powerStatus, 3, 1);
-    D_00004600.unk42 = __builtin_allegrex_ext(powerStatus, 19, 1);
+    D_00004600.unk3C = (powerStatus >> 9) & 1;
+    D_00004600.unk3D = (powerStatus >> 12) & 1;
+    D_00004600.unk3E = (powerStatus >> 20) & 1;
+    D_00004600.unk3F = (powerStatus >> 1) & 1;
+    D_00004600.unk40 = (powerStatus >> 2) & 1;
+    D_00004600.unk41 = (powerStatus >> 3) & 1;
+    D_00004600.unk42 = (powerStatus >> 19) & 1;
     D_00004600.unk43 = (D_00004600.unk46 >> 2) & 1;
     return 0;
 }
@@ -108,17 +108,17 @@ s32 func_00000204(s32 ev, char *name, void *param) {
         sceKernelEnableSubIntr(4, 4);
         D_00004600.unk28 = sceKernelGetSystemTimeLow();
         D_00004600.unk3C = 0;
-        D_00004600.unk3D = __builtin_allegrex_ext(p[8], 21, 1);
-        D_00004600.unk3E = __builtin_allegrex_ext(p[6], 1, 1);
+        D_00004600.unk3D = (p[8] >> 21) & 1;
+        D_00004600.unk3E = (p[6] >> 1) & 1;
         D_00004600.unk3F = 1;
         D_00004600.unk40 = 1;
         D_00004600.unk41 = 1;
         D_00004600.unk42 = 1;
-        D_00004600.unk43 = __builtin_allegrex_ext(p[6], 2, 1);
-        D_00004600.unk38 = __builtin_allegrex_ext(p[8], 15, 1);
-        D_00004600.unk39 = __builtin_allegrex_ext(~p[8], 14, 1);
-        D_00004600.unk3A = __builtin_allegrex_ext(~p[8], 13, 1);
-        D_00004600.unk3B = __builtin_allegrex_ext(p[8], 20, 1);
+        D_00004600.unk43 = (p[6] >> 2) & 1;
+        D_00004600.unk38 = (p[8] >> 15) & 1;
+        D_00004600.unk39 = (~p[8] >> 14) & 1;
+        D_00004600.unk3A = (~p[8] >> 13) & 1;
+        D_00004600.unk3B = (p[8] >> 20) & 1;
         break;
     case 0x1000F:
         D_00004600.pollingMode = 0;
@@ -255,7 +255,7 @@ s32 func_00000360(s32 intr_no, s32 subintr, void *argp) {
             callSysconCallback(1, (st >> 4) & 1);
         }
         if (tmp & 0x08) {
-            callSysconCallback(2, ((st ^ 8) >> 3) & 1);
+            callSysconCallback(2, !(st & 8));
         }
         if (tmp & 0x01) {
             callSysconCallback(3, st & 1);
@@ -281,7 +281,7 @@ s32 func_00000360(s32 intr_no, s32 subintr, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(4, on);
             }
-            on = ((pkt->rx[4] ^ 0x40) >> 6) & 1;
+            on = !(pkt->rx[4] & 0x40);
             if (((D_00004600.baryonVersion >> 8) & 0xFF) == 1 || ((D_00004600.baryonVersion >> 8) & 0xFF) == 0x11) {
                 on = 1;
             }
@@ -290,7 +290,7 @@ s32 func_00000360(s32 intr_no, s32 subintr, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(5, on);
             }
-            on = ((pkt->rx[4] ^ 0x20) >> 5) & 1;
+            on = !(pkt->rx[4] & 0x20);
             old = (s8)D_00004600.unk3A;
             D_00004600.unk3A = on;
             if (old == -1 || old != on) {
@@ -461,7 +461,7 @@ s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysco
         D_00004600.queue[0][prio] = packet;
         D_00004600.queue[1][prio] = packet;
     } else if (flags & 1) {
-        if (__builtin_allegrex_ext(head->status, 17, 2) == 0) {
+        if (((head->status >> 17) & 3) == 0) {
             packet->next = head;
             D_00004600.queue[0][prio] = packet;
         } else {
@@ -730,17 +730,17 @@ s32 sceSysconResume(s32 *arg0)
     sceKernelEnableSubIntr(4, 4);
     D_00004600.unk28 = sceKernelGetSystemTimeLow();
     D_00004600.unk3C = 0;
-    D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);
-    D_00004600.unk3E = __builtin_allegrex_ext(arg0[6], 1, 1);
+    D_00004600.unk3D = (arg0[8] >> 21) & 1;
+    D_00004600.unk3E = (arg0[6] >> 1) & 1;
     D_00004600.unk3F = 1;
     D_00004600.unk40 = 1;
     D_00004600.unk41 = 1;
     D_00004600.unk42 = 1;
-    D_00004600.unk43 = __builtin_allegrex_ext(arg0[6], 2, 1);
-    D_00004600.unk38 = __builtin_allegrex_ext(arg0[8], 15, 1);
-    D_00004600.unk39 = __builtin_allegrex_ext(~arg0[8], 14, 1);
-    D_00004600.unk3A = __builtin_allegrex_ext(~arg0[8], 13, 1);
-    D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
+    D_00004600.unk43 = (arg0[6] >> 2) & 1;
+    D_00004600.unk38 = (arg0[8] >> 15) & 1;
+    D_00004600.unk39 = (~arg0[8] >> 14) & 1;
+    D_00004600.unk3A = (~arg0[8] >> 13) & 1;
+    D_00004600.unk3B = (arg0[8] >> 20) & 1;
     return 0;
 }
 #endif
@@ -1001,7 +1001,7 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconIsFalling);
 
 #if FW_VERSION >= 310
 u32 sceSysconIsLowBattery(void) {
-    return __builtin_allegrex_ext(D_0000447B, 5, 1);
+    return (D_0000447B >> 5) & 1;
 }
 #endif
 
@@ -1011,7 +1011,7 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconIsLowBattery);
 
 #if FW_VERSION >= 310
 u32 sceSysconGetPowerSwitch(void) {
-    return __builtin_allegrex_ext(D_0000447B, 4, 1);
+    return (D_0000447B >> 4) & 1;
 }
 #endif
 
@@ -1021,7 +1021,7 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconGetPowerSwitch);
 
 #if FW_VERSION >= 310
 u32 sceSysconIsAlarmed(void) {
-    return __builtin_allegrex_ext(D_0000447B ^ 8, 3, 1);
+    return !(D_0000447B & 8);
 }
 #endif
 
@@ -1125,7 +1125,7 @@ s8 sceSysconGetUmdSwitch(void) {
 
 #if FW_VERSION >= 310
 u32 sceSysconGetHRPowerStatus(void) {
-    return __builtin_allegrex_ext(D_0000447B, 2, 1);
+    return (D_0000447B >> 2) & 1;
 }
 #endif
 
@@ -1135,11 +1135,11 @@ INCLUDE_ASM("nonmatchings/syscon", sceSysconGetHRPowerStatus);
 
 #if FW_VERSION >= 310
 u32 sceSysconGetHRWakeupStatus(void) {
-    return __builtin_allegrex_ext(D_0000447D, 1, 1);
+    return (D_0000447D >> 1) & 1;
 }
 
 u32 sceSysconGetWlanPowerStatus(void) {
-    return __builtin_allegrex_ext(D_0000447B, 1, 1);
+    return (D_0000447B >> 1) & 1;
 }
 #endif
 
@@ -1165,7 +1165,7 @@ s32 sceSysconGetHddPowerStatus(void) {
 
 #if FW_VERSION >= 310
 u32 sceSysconGetBtPowerStatus(void) {
-    return __builtin_allegrex_ext(D_0000447D, 1, 1);
+    return (D_0000447D >> 1) & 1;
 }
 #endif
 
@@ -2209,7 +2209,7 @@ s32 func_00003424(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+    if ((((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 1) || (((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 0x11)) {
         var_s0 = 1;
     }
     return var_s0;
@@ -2225,7 +2225,7 @@ s32 func_00003B1C(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+    if ((((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 1) || (((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 0x11)) {
         var_s0 = 1;
     }
     return var_s0;
