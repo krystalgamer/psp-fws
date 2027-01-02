@@ -399,9 +399,7 @@ s32 sceUsbstorBootSetCapacity(u32 size)
 }
 
 #if FW_VERSION > 152
-#if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootSetLoadAddr);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 302
 s32 sceUsbstorBootGetDataSize(u32 *size)
@@ -430,7 +428,6 @@ s32 sceUsbstorBootGetDataSize(u32 *size)
 INCLUDE_ASM("nonmatchings/usbstorboot", sceUsbstorBootGetDataSize);
 #endif
 
-#if FW_VERSION >= 102
 s32 sceUsbstorBootSetStatus(s32 status)
 {
     u32 k1 = shiftK1();
@@ -492,7 +489,6 @@ s32 sceUsbstorBootUnregisterNotify(SceUID evf)
     setK1(k1);
     return ret;
 }
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00000C00(u32 *out)
@@ -560,65 +556,11 @@ INCLUDE_ASM("nonmatchings/usbstorboot", module_stop);
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CE8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_00000CC8(u8 *cdb, u8 *sense) {
-    u32 mode = cdb[0xA];
-    u32 len = ((u32)cdb[7] << 8) | cdb[8];
-    u8 *buf = (u8 *)D_00001F20.unk18[1];
-    s32 ret;
-
-    if ((mode != 1 && mode != 2) || (mode == 1 && len != 0x20) || (mode == 2 && len != 0x20)) {
-        sense[1] = 5;
-        sense[2] = 0x24;
-        sense[3] = 0;
-        return -1;
-    }
-    if (sceUsbstorRecvData(buf, len, 1000000) < 0) {
-        return -1;
-    }
-    if (mode == 1) {
-        __builtin_memcpy(D_00001F20.unk44 + 0x40, buf, 0x20);
-        ret = func_00000000();
-        if (ret == 0) {
-            ret = sceSemawm_4C268535(D_00001F20.unk44, D_00001F20.unk44 + 0x40, D_00001F20.unk44 + 0x60);
-            if (ret == 0) {
-                __builtin_memcpy((void *)D_00001F20.unk18[0], D_00001F20.unk44 + 0x60, 0x20);
-                D_00001F20.flags |= 2;
-            }
-        }
-    } else if (mode != 2) {
-    err_80:
-        sense[1] = 9;
-        sense[2] = 0x80;
-        sense[3] = 0;
-        return -1;
-    } else {
-        if (__builtin_expect(!(D_00001F20.flags & 2), 1)) {
-            sense[1] = 9;
-            sense[2] = 0x80;
-            sense[3] = 0;
-            return -1;
-        }
-        __builtin_memcpy(D_00001F20.unk44 + 0x80, buf, 0x20);
-        ret = sceSemawm_5B6C204D(D_00001F20.unk44, D_00001F20.unk44 + 0x80, D_00001F20.unk44 + 0xA0);
-        if (ret == 0) {
-            __builtin_memcpy((void *)D_00001F20.unk18[0], D_00001F20.unk44 + 0xA0, 0x20);
-            D_00001F20.flags |= 4;
-        }
-    }
-    if (ret < 0) {
-        goto err_80;
-    }
-    D_00001F20.status = 0;
-    return 0;
-}
-#endif
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00000CF0);
 #endif
 
-#if FW_VERSION >= 102
 s32 func_00001068(u8 *cdb, u8 *sense) {
     SceUsbstorBoot *sb = &D_00001F20;
     u32 len = (cdb[7] << 8) | cdb[8];
@@ -642,7 +584,6 @@ s32 func_00001068(u8 *cdb, u8 *sense) {
         sb->flags |= 8;
     return 0;
 }
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00001128(u8 *cdb, u8 *sense) {
@@ -690,7 +631,6 @@ s32 func_00001128(u8 *cdb, u8 *sense) {
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001128);
 #endif
 
-#if FW_VERSION >= 102
 s32 func_00001234(u8 *cdb, u8 *sense) {
     SceUsbstorBoot *sb = &D_00001F20;
     u32 *buf = (u32 *)sb->unk18[1];
@@ -706,7 +646,6 @@ s32 func_00001234(u8 *cdb, u8 *sense) {
         return -1;
     return 0;
 }
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_000012B4(u8 *sense) {
@@ -776,46 +715,10 @@ s32 func_0000137C(u8 *sense) {
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000137C);
 #endif
 
-#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/usbstorboot", func_00001434);
 
 INCLUDE_ASM("nonmatchings/usbstorboot", func_0000150C);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-s32 func_000013F0(u8 *cdb, u8 *sense) {
-    u8 *buf = (u8 *)D_00001F20.unk18[1];
-    u32 pc = cdb[2] >> 6;
-    u32 page = cdb[2] & 0x3F;
-    u32 len = (cdb[7] << 8) | cdb[8];
-    s32 ret;
-    u32 size;
-
-    buf[0] = 0;
-    buf[1] = 6;
-    buf[2] = 0;
-    buf[3] = 0;
-    buf[4] = 0;
-    buf[5] = 0;
-    buf[6] = 0;
-    if (len < 8)
-        size = len;
-    else
-        size = 8;
-    ret = sceUsbstorSendData(buf, size, 1000000);
-    if (ret < 0)
-        return -1;
-    if ((pc != 0 && pc != 2) || page != 0x3F) {
-        sense[1] = 5;
-        sense[2] = 0x24;
-        sense[3] = 0;
-        return -1;
-    }
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/usbstorboot", func_000014CC);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 282
 s32 func_00001754(void) {
