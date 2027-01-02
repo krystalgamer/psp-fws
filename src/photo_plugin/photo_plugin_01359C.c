@@ -871,16 +871,12 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 D_000268D4;
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 D_000256E4;
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" s32 D_000248B4;
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 D_00025634;
+extern "C" s32 D_000248B4;
 extern "C" s32 D_00025638;
 #endif
 
@@ -924,13 +920,13 @@ extern "C" void func_00021A70(void *s) {
     D_000248B4 = v1;
     D_000256E8 = v2;
 #elif FW_VERSION == 103
-    D_000268D4 = v1;
+    D_000248B4 = v1;
     D_000256E8 = v2;
 #elif FW_VERSION == 150
-    D_000256E4 = v1;
+    D_000248B4 = v1;
     D_000256E8 = v2;
 #else
-    D_00025634 = v1;
+    D_000248B4 = v1;
     D_00025638 = v2;
 #endif
 }
@@ -979,9 +975,7 @@ struct Self21B78 {
     u8 pad2[0x14];
     paf::PhWidget *w20;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
     if (obj->w20 == 0) return;
 
@@ -1098,76 +1092,7 @@ static inline void ensure_loaded_node(PhEntryNode *n) {
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00021EFC(PhListOwner *obj) {
-    if (obj->list != NULL) {
-        obj->list->ScrollDown(500.0f, NULL);
-    }
-}
-
-PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
-    this->unk18 = 0;
-    this->unk19 = 0;
-    this->unk1A = 0;
-    this->unk1C = 0;
-    this->unk20 = 0;
-    ENSURE_LOADED(D_000248E8)
-    s32 rootAdded = -1;
-    for (u32 i = 0; i < this->root->GetCount(); i++) {
-        PhEntryNode *child = this->root->GetChild(i);
-        if (rec && child->GetType() == 1) {
-            ENSURE_LOADED(child)
-            if (child->GetSubCount() != 0) {
-                this->arr.PushBack((s32) child);
-                s32 added = 0;
-                for (u32 j = 0; j < child->GetSubCount(); j++) {
-                    s32 fmt = func_0001A984((PhFmtItem *) func_00007000(child, j));
-                    if (fmt == 2 || fmt == 3) {
-                        this->arr.PushBack(func_00007000(child, j));
-                        added++;
-                    }
-                    if (this->arr.Size() >= 1000) {
-                        break;
-                    }
-                }
-                if (added == 0) {
-                    func_00026324((Unk_func_00026324_0 *) &this->arr);
-                }
-            }
-        } else if (child->GetType() == 0) {
-            if (rec && rootAdded == -1) {
-                PhEntryNode *p = child->parent;
-                if (p->GetType() == 2) {
-                    this->arr.PushBack((s32) p);
-                    rootAdded = 0;
-                }
-            }
-            s32 fmt = func_0001A984((PhFmtItem *) child);
-            if (fmt == 2 || fmt == 3) {
-                this->arr.PushBack((s32) child);
-                if (rootAdded >= 0) {
-                    rootAdded++;
-                }
-            }
-        }
-        if (this->arr.Size() >= 1000) {
-            break;
-        }
-    }
-    if (rootAdded == 0) {
-        func_00026324((Unk_func_00026324_0 *) &this->arr);
-    }
-}
-
-extern "C" void func_00014DB8(PhArrOwner *o) {
-    o->unk0 = 0;
-    o->unk4 = 0;
-    o->arr.Clear();
-    func_00009658(&o->arr);
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00013FEC(PhListOwner *obj) {
     if (obj->list != NULL) {
         obj->list->ScrollDown(500.0f, NULL);
@@ -1227,7 +1152,18 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
         func_00026324((Unk_func_00026324_0 *) &this->arr);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00014DB8(PhArrOwner *o) {
+    o->unk0 = 0;
+    o->unk4 = 0;
+    o->arr.Clear();
+    func_00009658(&o->arr);
+}
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_0001468C(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
@@ -1552,112 +1488,7 @@ struct Self136B8 {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-/* go to the next (dir 1) or previous (dir -1) entry of the slide show; at the end without repeat: back to the first
-   picture (`stop`) or a message */
-extern "C" bool func_0002291C(struct Self136B8 *obj, s32 dir, bool stop) {
-    if (dir != -1 && dir != 1) {
-        return false;
-    }
-
-    func_00024724(obj);
-    Item214B8 *cur = (Item214B8 *) D_00031B40->unk4;
-    if (cur == 0) {
-        return false;
-    }
-
-    s32 curIdx = func_00022F88((PhListModel *) obj, (s32) cur);
-    s32 nextIdx = curIdx + dir;
-    s32 lastIdx = obj->arr.Size() - 1;
-    Item214B8 *next = 0;
-
-    if (curIdx != -1 && nextIdx >= 0 && nextIdx <= lastIdx) {
-        next = obj->arr[nextIdx];
-    }
-    if (next == 0) {
-        if (obj->unk19 != 0) {
-            if (nextIdx < 0) {
-                nextIdx = lastIdx;
-                next = obj->arr[lastIdx];
-            } else if (nextIdx >= (s32) obj->arr.Size()) {
-                nextIdx = 0;
-                next = obj->arr.data[0];
-            }
-        }
-    }
-
-    if (next != 0) {
-        if ((dir == -1 && nextIdx == lastIdx) || (dir == 1 && nextIdx == 0)) {
-            if (obj->list20 != 0) {
-                for (u32 i = 0; i < obj->arr.Size(); i++) {
-                    View214B8 *v = obj->arr.At(i)->view14;
-                    if (v != 0) v->v4();
-                }
-                obj->list20->Redraw(nextIdx);
-            }
-        } else if (dir == -1) {
-            func_00021EC4((PhListOwner *) obj);
-        } else if (dir == 1) {
-            func_00021EFC((PhListOwner *) obj);
-        }
-
-        if (cur->v10() != 0 && next->v10() == 0) {
-            ((void (*)(void *)) func_00023F14)(obj);
-            func_00013D8C((Self13D8C *)obj, (Item13D8C *)obj->prev4, (Item13D8C *)next);
-        } else if (cur->v10() == 0 && next->v10() != 0) {
-            ((void (*)(void *)) func_00023E24)(obj);
-            func_00015E08((Self15E08 *)obj, (Item15E08 *)next);
-            obj->prev4 = cur;
-        } else if (cur->v10() == 0 && next->v10() == 0) {
-            func_00013D8C((Self13D8C *)obj, (Item13D8C *)cur, (Item13D8C *)next);
-        }
-
-        ((void (*)(s32, s32, s32)) func_00003F04)((s32) D_00031B40, (s32) next, dir > 0);
-        D_00031B30->PlaySound(D_00030DF4);
-        if (dir == 1) {
-            func_0002468C(obj, (s32) next);
-        }
-        return true;
-    }
-
-    if (stop) {
-        Item214B8 *found;
-        u32 i = 0;
-        do {
-            found = obj->arr[i++];
-            if (found->v10() == 0) break;
-        } while (i < obj->arr.Size());
-        func_00020F80((s32) found, 0);
-    } else {
-        paf::PhScene *sc = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00030C74));
-        if (sc != 0) {
-            if (D_00031DEC != 0) {
-                D_00031DEC->HideDelete();
-            }
-            WStr136B8 s((dir > 0) ? scePaf_BB3CBD19(D_00031B30, D_00030E04, -1) : scePaf_BB3CBD19(D_00031B30, D_00030E1C, -1));
-            D_00031DEC = (vsh::MessageDialog *) sceVshCommonGui_FE305D6D(sc, (Str_000038CC *) &s, 2, func_00024BD0, 0);
-        }
-    }
-    return false;
-}
-
-extern "C" void func_00022D9C(struct Self136B8 *obj) {
-    if (D_00031DF0 != 0) {
-        return;
-    }
-    paf::PhWidget *w = D_00031B30->FindWidget(D_00030C74);
-    if (w != 0 && (u8) w->IsTimerCB(0)) {
-        return;
-    }
-    if (obj->unk18 != 0) {
-        if (func_0002291C(obj, 1, true)) {
-            func_00022E30((s32) obj);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* go to the next (dir 1) or previous (dir -1) entry of the slide show; at the end without repeat: back to the first
    picture (`stop`) or a message */
 extern "C" bool func_0002291C(struct Self136B8 *obj, s32 dir, bool stop) {
@@ -2387,7 +2218,12 @@ struct PhW24298 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern s32 D_000248B4;
+extern vec4 D_00024780;
+#endif
+
+#if FW_VERSION < 152
 extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
     paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
@@ -2460,160 +2296,8 @@ extern "C" void func_00024298(void *unused_) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern s32 D_000268D4;
-extern vec4 D_00024780;
-
-extern "C" void func_00024298(void *unused_) {
-    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
-    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
-    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F44);
-    if (w1 != 0 && w2 != 0 && w3 != 0) {
-        float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
-        switch (D_000268D4) {
-        case 0: {
-            w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
-            w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00031064);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        case 1: {
-            w2->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w3->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
-            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        case 2: {
-            w3->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w2->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
-            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        }
-    }
-
-    paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F6C);
-    if (w4 != 0) {
-        if (D_000256E8 == 1) {
-            w4->unk1FE = 1;
-            w4->unk1FF = 1;
-            w4->UpdateCameras();
-        } else {
-            w4->unk1FE = 0;
-            w4->unk1FF = 0;
-            w4->UpdateCameras();
-        }
-    }
-
-    paf::PhWidget *w5 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E64);
-    if (w5 != 0) {
-        vec4 *p320 = (vec4 *)&w5->unk320;
-        vec4 p = *p320;
-        if (D_000256E8 == 1) {
-            w5->SetSize(vec4(145.0f, p.y, p.z, 1.0f));
-        } else {
-            w5->SetSize(vec4(145.0f - D_00024780.x, p.y, p.z, 1.0f));
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern s32 D_000256E4;
-extern vec4 D_00024780;
-
-extern "C" void func_00024298(void *unused_) {
-    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
-    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
-    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F44);
-    if (w1 != 0 && w2 != 0 && w3 != 0) {
-        float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
-        switch (D_000256E4) {
-        case 0: {
-            w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
-            w3->SetPos(vec4(159.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00031064);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        case 1: {
-            w2->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w3->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
-            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        case 2: {
-            w3->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
-            w2->SetPos(vec4(119.0f, y, 0.0f, 1.0f));
-            w1->SetPos(vec4(141.0f, y, 0.0f, 1.0f));
-            paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003104C);
-            if (w != 0) {
-                w->unk1FE = 0;
-                w->unk1FF = 0;
-                w->UpdateCameras();
-            }
-            break;
-        }
-        }
-    }
-
-    paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F6C);
-    if (w4 != 0) {
-        if (D_000256E8 == 1) {
-            w4->unk1FE = 1;
-            w4->unk1FF = 1;
-            w4->UpdateCameras();
-        } else {
-            w4->unk1FE = 0;
-            w4->unk1FF = 0;
-            w4->UpdateCameras();
-        }
-    }
-
-    paf::PhWidget *w5 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030E64);
-    if (w5 != 0) {
-        vec4 *p320 = (vec4 *)&w5->unk320;
-        vec4 p = *p320;
-        if (D_000256E8 == 1) {
-            w5->SetSize(vec4(145.0f, p.y, p.z, 1.0f));
-        } else {
-            w5->SetSize(vec4(145.0f - D_00024780.x, p.y, p.z, 1.0f));
-        }
-    }
-}
-#endif
-
 #if FW_VERSION == 152
-extern s32 D_00025634;
+extern s32 D_000248B4;
 extern s32 D_00025638;
 extern vec4 D_00024780;
 
@@ -2623,7 +2307,7 @@ extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F44);
     if (w1 != 0 && w2 != 0 && w3 != 0) {
         float y = w1->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).y;
-        switch (D_00025634) {
+        switch (D_000248B4) {
         case 0: {
             w1->SetPos(vec4(97.0f, y, 0.0f, 1.0f));
             w2->SetPos(vec4(137.0f, y, 0.0f, 1.0f));
@@ -2690,7 +2374,7 @@ extern "C" void func_00024298(void *unused_) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00024BDC(s32, void *, s32);
+extern "C" void func_00016D38(s32, void *, s32);
 
 extern "C" void func_0002468C(struct Self136B8 *obj, s32 item) {
     s32 idx = func_00022F88((PhListModel *) obj, item) + 1;
@@ -2703,14 +2387,7 @@ extern "C" void func_0002468C(struct Self136B8 *obj, s32 item) {
     Item214B8 *next = obj->arr[idx];
     if (next->v10() == 0) {
         func_00024724((struct Self136B8 *) obj);
-        D_00031DF0 = func_00011C94(next, (void *) func_00024BDC, 0, 1);
-    }
-}
-
-extern "C" void func_00024724(struct Self136B8 *obj) {
-    if (D_00031DF0 != 0) {
-        func_00027044(D_00031DF0);
-        D_00031DF0 = 0;
+        D_000268E0 = func_00011C94(next, (void *) func_00016D38, 0, 1);
     }
 }
 #endif
@@ -2731,7 +2408,9 @@ extern "C" void func_0002468C(struct Self136B8 *obj, s32 item) {
         D_000268E0 = func_00011C94(next, (void *) func_00016D38, 0, 1);
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00024724(struct Self136B8 *obj) {
     if (D_000268E0 != 0) {
         func_00027044(D_000268E0);
@@ -2751,7 +2430,7 @@ void func_00024760(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00022D9C(struct Self136B8 *obj);
+extern "C" void func_00014E94(struct Self136B8 *obj);
 
 extern "C" void func_00024760(paf::PhWidget *w) {
     if (D_00031B30 != 0) {
@@ -2759,7 +2438,7 @@ extern "C" void func_00024760(paf::PhWidget *w) {
             w->KillTimerCB(0);
         }
         if (__builtin_expect(D_00031DE0 != NULL, 1)) {
-            func_00022D9C((struct Self136B8 *) D_00031DE0);
+            func_00014E94((struct Self136B8 *) D_00031DE0);
         }
     }
 }
@@ -2988,16 +2667,16 @@ void func_00024BD0(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00022D9C(struct Self136B8 *obj);
+extern "C" void func_00014E94(struct Self136B8 *obj);
 
-extern "C" void func_00024BDC(s32 status, void *img, s32 job) {
-    if (D_00031DF0 == 0) {
+extern "C" void func_00016D38(s32 status, void *img, s32 job) {
+    if (D_000268E0 == 0) {
         return;
     }
-    if (job == D_00031DF0) {
-        D_00031DF0 = 0;
+    if (job == D_000268E0) {
+        D_000268E0 = 0;
         if (status == 0 && img != 0 && __builtin_expect(D_00031DE0 != NULL, 1)) {
-            func_00022D9C((struct Self136B8 *) D_00031DE0);
+            func_00014E94((struct Self136B8 *) D_00031DE0);
         }
     }
 }
@@ -3028,9 +2707,7 @@ void func_00015624(void) {
 void func_00024C30(void) {
     sceKernelPowerTick(0);
 }
-#endif
 
-#if FW_VERSION < 201
 void PhSlideView0::Attach(Item21B78 *item_) {
     if (item_->v10() == 0) {
         item = item_;
@@ -3041,9 +2718,7 @@ void PhSlideView0::Attach(Item21B78 *item_) {
         func_00024CFC(this);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void PhSlideView0::Detach() {
     func_00004460((PhJobOwner *) item);
     if (unk10 != 0) {
@@ -3051,9 +2726,7 @@ void PhSlideView0::Detach() {
         unk10 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern char D_000311B8[], D_000311C4[], D_000311EC[], D_00031200[];
 extern vec4 D_00025620[];
 
@@ -3313,9 +2986,7 @@ void PhSlideView1::Detach() {
         unk14 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_00031254[];
 extern const char D_00031264[];
 extern const char D_0003128C[];
@@ -3850,7 +3521,6 @@ extern "C" void func_00009C34(PArr_00018B30 *a, s32 n) {
 #endif
 
 #if FW_VERSION == 100
-
 Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
     data = NULL;
     count = 0;
@@ -4020,5 +3690,4 @@ void PhSlideView0::v8() {
 
 void PhSlideView1::v8() {
 }
-
 #endif
