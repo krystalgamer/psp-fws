@@ -2,7 +2,7 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
+/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
 #include "common.h"
 #include "reboot_decls.h"
 
@@ -11,10 +11,6 @@ s32 func_00003AC8(s32 arg0) {
     D_00014EE4 = arg0;
     return 0;
 }
-
-INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014E18);
-
-INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014EA8);
 
 s32 func_00004B70(u32 *hdr, s32 arg1) {
     s32 ret = 0;
