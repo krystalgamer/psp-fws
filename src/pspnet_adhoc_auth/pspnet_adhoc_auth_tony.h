@@ -274,6 +274,9 @@ typedef struct Peer {
 	AuthBuf3 unk27C;
 	AuthBuf2 unk38C;
 #endif
+#if FW_VERSION >= 201
+	char unk48C[0xC]; /* 2.01+: 12 bytes more somewhere before arg */
+#endif
 	struct alarmarg arg[PEER_TIMER_NUM];
 	int alarm[PEER_TIMER_NUM];
 	unsigned int retryCount;

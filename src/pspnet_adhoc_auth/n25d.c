@@ -1146,78 +1146,49 @@ void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt)
 	}
 }
 
-s32 func_000034C0(void **arg0) {
-    s32 temp_a3;
-    AuthCtx *var_v1;
-
-    var_v1 = (AuthCtx *) *arg0;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 2)) {
-        var_v1->flags = (s32) (temp_a3 | 2);
-        sceKernelSendMbx((u32)var_v1->mbx, (u8 *)var_v1 + 0xCC);
-        var_v1 = (AuthCtx *) *arg0;
+/* alarm handlers: queue the timer's message unless it is still queued */
+s32 func_000034C0(struct alarmarg *arg) {
+    if (!(arg->ctx->flags & 2)) {
+        arg->ctx->flags |= 2;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->ctx->arg.msg);
     }
-    var_v1->alarm = 0;
+    arg->ctx->alarm = 0;
     return 0;
 }
 
-s32 func_00003514(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    Peer *var_v1;
-
-    var_v1 = (Peer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x10)) {
-        var_v1->flags = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x284);
-        var_v1 = (Peer *) arg0->peer;
+s32 func_00003514(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x10)) {
+        arg->peer->flags |= 0x10;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_RETRY].msg);
     }
-    var_v1->alarm[PEER_TIMER_RETRY] = 0;
+    arg->peer->alarm[PEER_TIMER_RETRY] = 0;
     return 0;
 }
 
-s32 func_0000356C(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    Peer *var_v1;
-
-    var_v1 = (Peer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x20)) {
-        var_v1->flags = (s32) (temp_a3 | 0x20);
-        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x29C);
-        var_v1 = (Peer *) arg0->peer;
+s32 func_0000356C(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x20)) {
+        arg->peer->flags |= 0x20;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_DELAY].msg);
     }
-    var_v1->alarm[PEER_TIMER_DELAY] = 0;
+    arg->peer->alarm[PEER_TIMER_DELAY] = 0;
     return 0;
 }
 
-s32 func_000035C4(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    Peer *var_v1;
-
-    var_v1 = (Peer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x40)) {
-        var_v1->flags = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x2CC);
-        var_v1 = (Peer *) arg0->peer;
+s32 func_000035C4(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x40)) {
+        arg->peer->flags |= 0x40;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_TIMEOUT].msg);
     }
-    var_v1->alarm[PEER_TIMER_TIMEOUT] = 0;
+    arg->peer->alarm[PEER_TIMER_TIMEOUT] = 0;
     return 0;
 }
 
-s32 func_0000361C(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    Peer *var_v1;
-
-    var_v1 = (Peer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x80)) {
-        var_v1->flags = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx((u32)arg0->ctx->mbx, (u8 *)var_v1 + 0x2B4);
-        var_v1 = (Peer *) arg0->peer;
+s32 func_0000361C(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x80)) {
+        arg->peer->flags |= 0x80;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_KEEPALIVE].msg);
     }
-    var_v1->alarm[PEER_TIMER_KEEPALIVE] = 0;
+    arg->peer->alarm[PEER_TIMER_KEEPALIVE] = 0;
     return 0;
 }
 
