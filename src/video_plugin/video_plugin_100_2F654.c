@@ -1387,6 +1387,7 @@ void sceGuColor(u32);
 void sceGumPushMatrix(void);
 void sceGumPopMatrix(void);
 void sceGumDrawArray(s32 prim, s32 vtype, s32 count, const void *indices, const void *vertices);
+void sceKernelDcacheWritebackRange(const void *, u32);
 }
 vec4 operator*(const vec4 &a, const vec4 &b);
 vec4 &operator*=(vec4 &a, float f);
@@ -1418,6 +1419,7 @@ public:
     vec4 uv0;
     vec4 uv1;
     VidStripPrim(paf::PhSRender &render);
+    void SetPicture(const paf::SurfaceRCPtr<paf::Surface> &left, const paf::SurfaceRCPtr<paf::Surface> &right, u32 w, u32 h);
     virtual int Render(const paf::PhWidget *w, const vec4 &inCol);
 };
 #endif
@@ -1489,6 +1491,7 @@ public:
     void DrawPicture();
     void OnDrawn();
     void DrawStrips(u8 field);
+    void DrawStrip(s32 idx, u8 field, bool odd);
     void ClearLastLine();
     int CreateSurfaces();
     VidScreen(paf::PhWidget *w);
@@ -1557,6 +1560,8 @@ void VidQuadPrim::SetQuads(u32 count) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+static inline bool HasSurface(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
+
 VidStripPrim::VidStripPrim(paf::PhSRender &render)
     : paf::PhSPrim(render), n0(0), n1(0), tex1(0), uv0(0.0f, 0.0f, 1.0f, 1.0f), uv1(0.0f, 0.0f, 1.0f, 1.0f) {
     for (s32 i = 0; i < 16; i++) {
@@ -1569,9 +1574,62 @@ VidStripPrim::VidStripPrim(paf::PhSRender &render)
     vtx[0].x = vtx[1].x = -0.5f;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00031F0C);
+/* a picture wider than a texture: the left part in one texture, the rest in the other */
+void VidStripPrim::SetPicture(const paf::SurfaceRCPtr<paf::Surface> &left, const paf::SurfaceRCPtr<paf::Surface> &right, u32 w, u32 h) {
+    flags |= 0x8000;
+    tex = left;
+    tex1 = right;
+    if (tex.ptr != 0) {
+        uv0.w = (f32) h / (f32) tex.ptr->height;
+        s32 n;
+        s32 i;
+        if (tex1.ptr != 0) {
+            f32 edge = (f32) tex.ptr->width / (f32) w - 0.5f;
+            n = (tex.ptr->width + 127u) / 128;
+            vtx[n * 2].u = vtx[n * 2 + 1].u = 1.0f;
+            vtx[n * 2].x = vtx[n * 2 + 1].x = edge;
+            for (i = 1; i < n; i++) {
+                f32 u = (f32) i * 128.0f / (f32) tex.ptr->width;
+                vtx[i * 2].u = vtx[i * 2 + 1].u = u;
+                vtx[i * 2].x = vtx[i * 2 + 1].x = u * (edge + 0.5f) - 0.5f;
+            }
+            n0 = n * 2 + 2;
+            uv0.z = 1.0f;
+            u32 rest = w - tex.ptr->width;
+            n = (rest + 127) / 128;
+            vtx[10].x = vtx[10 + 1].x = edge;
+            vtx[10 + n * 2].u = vtx[10 + n * 2 + 1].u = 1.0f;
+            vtx[10 + n * 2].x = vtx[10 + n * 2 + 1].x = 0.5f;
+            for (i = 1; i < n; i++) {
+                f32 u = (f32) i * 128.0f / (f32) rest;
+                vtx[10 + i * 2].u = vtx[10 + i * 2 + 1].u = u;
+                vtx[10 + i * 2].x = vtx[10 + i * 2 + 1].x = u * (0.5f - edge) + edge;
+            }
+            uv1.z = (f32) rest / (f32) tex1.ptr->width;
+            uv1.w = (f32) h / (f32) tex1.ptr->height;
+            n1 = n * 2 + 2;
+        } else {
+            n = (w + 127) / 128;
+            vtx[n * 2].x = vtx[n * 2 + 1].x = 0.5f;
+            vtx[n * 2].u = vtx[n * 2 + 1].u = 1.0f;
+            for (i = 1; i < n; i++) {
+                f32 u = (f32) i * 128.0f / (f32) w;
+                vtx[i * 2].u = vtx[i * 2 + 1].u = u;
+                vtx[i * 2].x = vtx[i * 2 + 1].x = u - 0.5f;
+            }
+            uv0.z = (f32) w / (f32) tex.ptr->width;
+            n0 = n * 2 + 2;
+            n1 = 0;
+        }
+        if (n0 != 0) {
+            sceKernelDcacheWritebackRange(vtx, n0 * sizeof(Vtx));
+        }
+        if (n1 != 0) {
+            sceKernelDcacheWritebackRange(&vtx[10], n1 * sizeof(Vtx));
+        }
+    }
+}
 
-static inline bool HasSurface(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
 int VidStripPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
     if (!visible) {
 skip:
@@ -2192,12 +2250,8 @@ void func_00030B7C(VideoDispState100 *arg0) {
 extern "C" {
 void func_00031094(VidScreen *, s32, bool);
 #if FW_VERSION >= 150
-void func_00034BB8_v150(VidScreen *, s32, s32, s32);
-#define BLIT_STRIP func_00034BB8_v150
 #define LAST_STRIP (iD60 - 1)
 #else
-void func_0003379C(VidScreen *, s32, s32, s32);
-#define BLIT_STRIP func_0003379C
 #define LAST_STRIP 3
 #endif
 }
@@ -2219,7 +2273,7 @@ void VidScreen::DrawStrips(u8 field) {
             if (i == iD60 - 1) {
                 OnDrawn();
             }
-            BLIT_STRIP(this, i, field, odd);
+            DrawStrip(i, field, odd);
             odd = !odd;
             if (i == iD60 - 1) {
                 primB0.Render(owner, vec4(0.0f, 0.0f, 0.0f, 1.0f));
@@ -2235,7 +2289,7 @@ void VidScreen::DrawStrips(u8 field) {
             if (i == LAST_STRIP) {
                 OnDrawn();
             }
-            BLIT_STRIP(this, i, 0, 0);
+            DrawStrip(i, 0, false);
             func_00031804((s32) this);
         }
         bC44 = true;
@@ -2690,16 +2744,66 @@ void Obj31094::Method_31094(s32 idx, bool odd) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00034BB8_v150);
-#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* helper names inferred */
+static inline void SetUV(vec4 &uv, paf::Surface *s, s32 x, s32 y, s32 w, s32 h) {
+    f32 sx = 1.0f / (f32) s->width;
+    f32 sy = 1.0f / (f32) s->height;
+    uv.x = (f32) x * sx;
+    uv.y = (f32) y * sy;
+    uv.z = (f32) w * sx;
+    uv.w = (f32) h * sy;
+}
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00034A68);
-#endif
+static inline vec4 FadedColor(const paf::PhWidget *w) {
+    vec4 col = w->color;
+    col.w *= w->metaAlpha;
+    return col;
+}
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_0003379C);
+void VidScreen::DrawStrip(s32 idx, u8 field, bool odd) {
+    if (idx < 0 || idx >= iD60) {
+        return;
+    }
+    s32 h = height;
+    if (bC40) {
+        h >>= 1;
+    }
+    s32 x;
+    if (iD60 == 2) {
+        x = (idx != 0) ? 16 : 0;
+    } else {
+        x = 8;
+    }
+    s32 y = odd ? h + 1 : 0;
+    if (field) {
+        if (bC43) {
+            SetUV(prim30.uv, prim30.tex.ptr, x, y, 88, h);
+            prim30.SetStyle(0x10, stripPos2[idx * 2]);
+            prim30.Sprite(owner, 480, 272, FadedColor(owner));
+            SetUV(prim30.uv, prim30.tex.ptr, x + 88, y, 88, h);
+            prim30.SetStyle(0x10, stripPos2[idx * 2 + 1]);
+            prim30.Sprite(owner, 480, 272, FadedColor(owner));
+        } else {
+            quads.SetStyle(0x10, vec4(0.0f, -1.0f, 0.0f, 1.0f));
+            SetUV(quads.uv, quads.tex.ptr, x, y, 176, h);
+            quads.Draw(owner, idx, FadedColor(owner));
+        }
+    } else {
+        if (bC43) {
+            SetUV(prim30.uv, prim30.tex.ptr, x, y, 88, h);
+            prim30.SetStyle(0x10, stripPos[idx * 2]);
+            prim30.Sprite(owner, 480, 272, FadedColor(owner));
+            SetUV(prim30.uv, prim30.tex.ptr, x + 88, y, 88, h);
+            prim30.SetStyle(0x10, stripPos[idx * 2 + 1]);
+            prim30.Sprite(owner, 480, 272, FadedColor(owner));
+        } else {
+            quads.SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            SetUV(quads.uv, quads.tex.ptr, x, y, 176, h);
+            quads.Draw(owner, idx, FadedColor(owner));
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
