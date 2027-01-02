@@ -325,7 +325,6 @@ out:
     return ret;
 }
 
-#if FW_VERSION == 150
 s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
     s32 ret = 0;
     s32 r;
@@ -347,18 +346,14 @@ s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
     r = waitBusDone(bus, 1000);
     if (r != 0) {
         if (r == -2)
-            goto out;
+            return ret;
         if (r == -1)
             ret = -1;
     }
-
     setBusCtrl(bus, 0x800);
 out:
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_000097DC);
-#endif
 
 s32 func_00007C78(SceWlanBus *bus, u32 *data, u32 cmd) {
     s32 ret = 0;
