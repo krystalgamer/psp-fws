@@ -1880,11 +1880,7 @@ Class_0005F7B8 *Class_0005F800::StartEx(s32 type, s32 *outOff) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EF04);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {
     if (unkC == 0) {
         return 0;
@@ -1900,7 +1896,7 @@ Class_0005F7B8 *Class_0005F800::FindEntry(s32 type, u8 flag, s32 *outOff) {
         }
         s32 len = GetU16(off + 4);
         if (len < 0x10 || len > 0x3980) break;
-        if (len & 3) return 0;
+        if (len & 3) break;
         if (GetU8(off + 2) == type) {
             Class_0005F7B8 *entry = new Class_0005F7B8();
             if (__builtin_expect(entry == 0, 0)) {
