@@ -4259,7 +4259,44 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckPspConfig);
 INCLUDE_ASM("nonmatchings/loadcore", func_00003B74);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_00002C10(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Phdr *phdr;
+    SceModuleInfo *modInfo;
+    s32 i;
+    s32 n;
+
+    execInfo->entryAddr = ehdr->e_entry;
+    phdr = (Elf32_Phdr *)((u8 *)ehdr + ehdr->e_phoff);
+    modInfo = (SceModuleInfo *)((u8 *)ehdr + execInfo->moduleInfoOffset);
+    n = ehdr->e_phnum;
+    execInfo->unk2C = 0;
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->exportsSize = 0;
+    execInfo->importsSize = 0;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->moduleInfo = modInfo;
+    for (i = 0; i < n; i++, phdr++) {
+        if (phdr->p_type == 1) {
+            if (phdr->p_flags & 1) {
+                execInfo->textSize += phdr->p_filesz;
+            } else {
+                execInfo->dataSize += phdr->p_filesz;
+            }
+            if (phdr->p_memsz > phdr->p_filesz) {
+                execInfo->bssSize += phdr->p_memsz - phdr->p_filesz;
+            }
+        }
+    }
+    execInfo->exportsInfo = modInfo->entTop;
+    execInfo->exportsSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    execInfo->importsInfo = modInfo->stubTop;
+    execInfo->importsSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00002C10);
 #endif
 

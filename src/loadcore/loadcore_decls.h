@@ -26,11 +26,11 @@ typedef struct {
     u8 e_ident[16]; /* 0x0 */
     u16 e_type; /* 0x10, 0xFFA0 = PRX */
     u16 e_machine; /* 0x12 */
-    u32 e_version; /* 0x14 */
-    u32 e_entry; /* 0x18 */
-    u32 e_phoff; /* 0x1C */
-    u32 e_shoff; /* 0x20 */
-    u32 e_flags; /* 0x24 */
+    unsigned long e_version; /* 0x14 */
+    unsigned long e_entry; /* 0x18 */
+    unsigned long e_phoff; /* 0x1C */
+    unsigned long e_shoff; /* 0x20 */
+    unsigned long e_flags; /* 0x24 */
     u16 e_ehsize; /* 0x28 */
     u16 e_phentsize; /* 0x2A */
     u16 e_phnum; /* 0x2C */
@@ -49,16 +49,16 @@ typedef struct {
     unsigned long p_align; /* 0x1C */
 } Elf32_Phdr;
 typedef struct {
-    u32 sh_name; /* 0x0 */
-    u32 sh_type; /* 0x4 */
-    u32 sh_flags; /* 0x8 */
-    u32 sh_addr; /* 0xC */
-    u32 sh_offset; /* 0x10 */
-    u32 sh_size; /* 0x14 */
-    u32 sh_link; /* 0x18 */
-    u32 sh_info; /* 0x1C */
-    u32 sh_addralign; /* 0x20 */
-    u32 sh_entsize; /* 0x24 */
+    unsigned long sh_name; /* 0x0 */
+    unsigned long sh_type; /* 0x4 */
+    unsigned long sh_flags; /* 0x8 */
+    unsigned long sh_addr; /* 0xC */
+    unsigned long sh_offset; /* 0x10 */
+    unsigned long sh_size; /* 0x14 */
+    unsigned long sh_link; /* 0x18 */
+    unsigned long sh_info; /* 0x1C */
+    unsigned long sh_addralign; /* 0x20 */
+    unsigned long sh_entsize; /* 0x24 */
 } Elf32_Shdr;
 
 /* "~PSP" encrypted module header (fields used by the 1.00 asm; uOFW PSP_Header) */
