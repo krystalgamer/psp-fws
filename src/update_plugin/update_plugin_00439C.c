@@ -69,7 +69,7 @@ s32 func_0000454C(UpdApp *app, const char *page) {
         return -1;
     }
     stack = &app->unk4;
-    if (__builtin_expect(!StackIsEmpty(stack), 0)) {
+    if (!StackIsEmpty(stack)) {
         VStr *top = app->unk4.data + stack->count;
         app->unk0->PageClose(top[-1].buf);
         func_00004F5C(stack);

@@ -177,8 +177,7 @@ s32 sceSysconPowerSuspend(u32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
-#if FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 sceSysconPowerSuspend(u32 arg0) {
     u8 buf[4];
     s32 isNew = 0;
@@ -200,9 +199,10 @@ s32 sceSysconPowerSuspend(u32 arg0) {
     ((void (*)(u8 *, s32))0x10000)(buf, isNew);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconPowerSuspend);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconPowerSuspend);
 #endif
 
 #if FW_VERSION < 271
@@ -740,23 +740,6 @@ s32 sceSysconCtrlTachyonVoltage(s32 voltage) {
 INCLUDE_ASM("nonmatchings/syscon_1A08", sceSysconCtrlTachyonVoltage);
 #endif
 
-#if FW_VERSION < 151
-s32 sceSyscon_driver_9C4E3CA9(float *out)
-{
-    s32 val;
-    s32 ret;
-
-    ret = sceSysconGetTachyonTemp(&val);
-    if (ret < 0)
-        return ret;
-    if ((u32)val < 0x3326)
-        return 0x80250010;
-    *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 271
 #if FW_VERSION < 201
 s32 sceSyscon_driver_9C4E3CA9(float *out)
 {
@@ -771,12 +754,11 @@ s32 sceSyscon_driver_9C4E3CA9(float *out)
     *out = __builtin_sqrtf((1.8639f - (float)val * 3.818426194e-5f) / 3.88e-6f + 2196200.0f) + (-1481.96f) + 6.0f;
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
+
 s32 func_00002CE4(void) {
     s32 ver = _sceSysconGetBaryonVersion();
     if (__builtin_allegrex_ext(ver, 16, 8) < 0x10) {
