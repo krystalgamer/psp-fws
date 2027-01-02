@@ -7,6 +7,7 @@
 #endif
 
 #include "common.h"
+#include "likely.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -1080,12 +1081,19 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001C3A4(s32 *, s32, s32 *);
 extern "C" s32 func_000154B8(s32);
 /* the position of the group's first track that has no error (0: found); stops at a memory stick that is gone */
 extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out) {
-    s32 n = func_000165FC(arg0[1], arg1);
+    s32 db = arg0[1];
+    s32 n = func_000165FC(db, arg1);
+#if FW_VERSION >= 150
+    /* Obj1C1A0::Method_0001C1A0 has the same annotated check; no plain form gives this register order */
+    if (unlikely(n == 0)) {
+        return 0x80040A03;
+    }
+#endif
     for (s32 i = 0; i < n; i++) {
         s32 r = func_00017BA8(arg0[1], func_0001C3A4(arg0, i, (s32 *) arg1));
         if (r == 0) {
@@ -1137,14 +1145,8 @@ struct Obj1D6D8 {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F8);
-
 // music_plugin_0001E7E0.c:871
 extern "C" s32 func_00017BA8(s32, s32);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F8);
 #endif
 
 #if FW_VERSION < 201
