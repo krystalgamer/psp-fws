@@ -34,7 +34,11 @@ typedef struct {
     s32 size;
 } SceMSAudioEkb;
 
-extern u8 D_000031B8[]; /* 0x1000 sequence page + 0x200 pool page (D_000041B8) */
+/* MagicGate pages of the stick */
+extern struct MsaudioMgPages {
+    MgSeqPage seq;              /* 0x0000 */
+    MgPoolEntry pool[16];       /* 0x1000 (D_000041B8) */
+} D_000031B8;
 extern s32 D_00003090;
 extern u8 D_000041B8[];
 s32 sceKernelPowerLock(s32);

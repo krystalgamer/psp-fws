@@ -961,35 +961,27 @@ extern "C" void func_0000E4B8(s32, SuPageCtx *ctx, s32 size) {
 
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s2 = arg2 << 0x10;
-        arg1->SetTexture(tex, temp_s2 | 1);
+        row = arg2 << 0x10;
+        arg1->SetTexture(tex, row | 1);
     }
-    arg1->SetStyle(temp_s2, 0x19, 3);
+    arg1->SetStyle(row, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210EC));
-        arg1->SetTexture(tex, temp_s2);
+        arg1->SetTexture(tex, row);
     }
-    temp_s0 = temp_s2 | 7;
-    arg1->SetStyle(temp_s0, 0x19, 3);
+    arg1->SetStyle(row | 7, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_000210FC));
-        arg1->SetTexture(tex, temp_s0);
+        arg1->SetTexture(tex, row | 7);
     }
-    temp_s0_2 = temp_s2 | 0xE;
-    arg1->SetStyle(temp_s0_2, 0x19, 3);
+    arg1->SetStyle(row | 0xE, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021110));
-        arg1->SetTexture(tex, temp_s0_2);
+        arg1->SetTexture(tex, row | 0xE);
     }
 }
 #endif
@@ -1100,35 +1092,27 @@ void Class_000226A0::SetBusy(bool on) {
 #if FW_VERSION == 100
 void func_0000E8B8(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s2 = arg2 << 0x10;
-        arg1->SetTexture(tex, temp_s2 | 1);
+        row = arg2 << 0x10;
+        arg1->SetTexture(tex, row | 1);
     }
-    arg1->SetStyle(temp_s2, 0x19, 3);
+    arg1->SetStyle(row, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021124));
-        arg1->SetTexture(tex, temp_s2);
+        arg1->SetTexture(tex, row);
     }
-    temp_s0 = temp_s2 | 7;
-    arg1->SetStyle(temp_s0, 0x19, 3);
+    arg1->SetStyle(row | 7, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_00021138));
-        arg1->SetTexture(tex, temp_s0);
+        arg1->SetTexture(tex, row | 7);
     }
-    temp_s0_2 = temp_s2 | 0xE;
-    arg1->SetStyle(temp_s0_2, 0x19, 3);
+    arg1->SetStyle(row | 0xE, 0x19, 3);
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) (D_0002114C));
-        arg1->SetTexture(tex, temp_s0_2);
+        arg1->SetTexture(tex, row | 0xE);
     }
 }
 #endif
@@ -1464,11 +1448,9 @@ extern "C" void func_0001186C(SdSaveEntry *arg0) {
 }
 
 void func_0000F480(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA34;
-    if (temp_v0 != 0) {
-        func_0001646C(temp_v0);
+    s32 bufA34 = arg0->unkA34;
+    if (bufA34 != 0) {
+        func_0001646C(bufA34);
         arg0->unkA34 = 0;
     }
 }
@@ -1582,11 +1564,9 @@ clr:
 }
 
 void func_0000F644(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;

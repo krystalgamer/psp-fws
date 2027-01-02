@@ -202,7 +202,7 @@ s32 rtrequest(s32 req, struct sockaddr *dst, struct sockaddr *gateway, struct so
             senderr(3);
         rt = (struct rtentry *)rn;
         if ((rt->rt_flags & RTF_CLONING) != 0)
-            rnh->rnh_walktree(rnh, func_0000D264, rt);
+            rnh->rnh_walktree(rnh, rtflushclone1, rt);
         if ((rn = rnh->rnh_deladdr(dst, netmask, rnh)) == NULL)
             senderr(3);
         rt = (struct rtentry *)rn;
@@ -313,7 +313,7 @@ s32 rtrequest(s32 req, struct sockaddr *dst, struct sockaddr *gateway, struct so
             rt->rt_refcnt++;
         }
         if ((rt->rt_flags & RTF_CLONING) != 0)
-            rnh->rnh_walktree(rnh, func_0000D264, rt);
+            rnh->rnh_walktree(rnh, rtflushclone1, rt);
         break;
     }
 bad:

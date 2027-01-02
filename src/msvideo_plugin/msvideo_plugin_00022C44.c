@@ -375,13 +375,6 @@ extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 /* decode one access unit into a frame and queue it */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_000247F4(u8 *queue, s32 item);
-extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
-
-/* decode one access unit into a frame and queue it */
-#endif
-
 #if FW_VERSION == 103
 void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
     func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
@@ -411,7 +404,7 @@ Class_00064BB8::~Class_00064BB8() {
     }
 }
 
-void func_0000FFE4(s32 arg0) {
+void func_000252A0_h(s32 arg0) {
     D_00049F20 = arg0;
 }
 #endif

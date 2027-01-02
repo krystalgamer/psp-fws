@@ -576,30 +576,22 @@ s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1) {
 
 #if FW_VERSION == 100
 void func_000059E4(SuListPage *arg0) {
-    s32 temp_v0;
-    SuHost *temp_a0;
-
-    temp_a0 = arg0->ctx->host;
-    temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
-    if (temp_v0 == 0) {
-
-    } else {
-        func_00005A50((paf::PhWidget *) temp_v0, 0, 0, arg0);
+    s32 page;
+    SuHost *host2 = arg0->ctx->host;
+    page = ((s32) host2->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
+    if (page != 0) {
+        func_00005A50((paf::PhWidget *) page, 0, 0, arg0);
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000059E4(SuListPage *arg0) {
-    s32 temp_v0;
-    SuHost *temp_a0;
-
-    temp_a0 = arg0->ctx->host;
-    temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
-    if (temp_v0 == 0) {
-
-    } else {
-        func_00005A50(temp_v0, 0, 0, (s32) arg0);
+    s32 page;
+    SuHost *host2 = arg0->ctx->host;
+    page = ((s32) host2->GetView24()->paf::View::PageRoot((char const*) (&D_0001F9E0)));
+    if (page != 0) {
+        func_00005A50(page, 0, 0, (s32) arg0);
     }
 }
 #endif

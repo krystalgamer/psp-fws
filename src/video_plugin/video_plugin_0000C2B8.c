@@ -274,7 +274,7 @@ s32 ObjC40C::Method_C40C() {
             if (has1 != 0 && (msg1.f14 != 0 && msg1.f14 != 2)) {
                 self->f40 = 0;
 #if FW_VERSION >= 150
-                func_00002EC0(func_00002DD0(msg1.f14), 0);
+                func_00002C04(func_00002DD0(msg1.f14), 0);
 #else
                 func_00002C04(func_00002B14(msg1.f14), 0);
 #endif
@@ -2922,7 +2922,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00046B88);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" float func_0000ECD8(s32 a) {
+extern "C" float func_00010684(s32 a) {
     return (float)(u32)func_0000EC0C(a) * D_00041E00 / D_00041E04;
 }
 
@@ -3897,7 +3897,7 @@ extern "C" s32 func_0000FB88(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00011224(s32 *arg0, void *arg1) {
+extern "C" s32 func_0000FBE0(s32 *arg0, void *arg1) {
     s32 r = 0;
     s32 p = arg0[2];
     if (p) {

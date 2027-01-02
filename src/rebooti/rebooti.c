@@ -608,7 +608,7 @@ s32 func_00000E6C(RebootParam *bootParam, s32 idx, RbiSysParam *sysParam) {
             Kprintf(D_00012A14, D_00012A34, "kactivate", 0x224);
             sceKernelAssert(ok, 0);
         }
-        if ((*(u16 *)((u8 *)info + 0x58) & 0x1000) != 0) {
+        if ((info->modInfoAttribute & 0x1000) != 0) {
             info->topAddr = mod->loadAddr;
         } else {
             Kprintf("../loadexec/boot.c:%s:nModule %d, nLoad %d\n", "kactivate", idx, bootParam->count);

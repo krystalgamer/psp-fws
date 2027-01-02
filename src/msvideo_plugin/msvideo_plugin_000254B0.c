@@ -6,7 +6,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -195,7 +194,6 @@ void Class_00048EB0::InitC1() {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -214,7 +212,6 @@ Class_00048EB0::~Class_00048EB0() {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -487,7 +484,7 @@ extern "C" u8 D_0007C340[];
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" char D_0004C644[];
-extern "C" u8 D_0007D240[];
+extern "C" u8 D_0007C340[];
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -498,7 +495,7 @@ Class_0004B7F8::Class_0004B7F8()
     sce_paf_private_memset(D_0007C340, 0, 0x4000);
 #else
     : m154(D_0004C644) {
-    sce_paf_private_memset(D_0007D240, 0, 0x4000);
+    sce_paf_private_memset(D_0007C340, 0, 0x4000);
 #endif
 }
 
@@ -508,27 +505,22 @@ s32 sceAudiocodecGetEDRAM(void *, s32);
 s32 sceAudiocodecInit(void *, s32);
 s32 sceAudiocodecReleaseEDRAM(void *);
 #if FW_VERSION == 103
-void func_00027B00(void);
+void func_00028678(void);
 s32 func_0002B2F4(s32);
 extern u8 D_0007C340[];
 extern AudiocodecCtx D_0007C2C0;
 #else
 void func_00028678(void);
 s32 func_0002BE6C(s32);
-extern u8 D_0007D240[];
-extern AudiocodecCtx D_0007D1C0;
+extern u8 D_0007C340[];
+extern AudiocodecCtx D_0007C2C0;
 #endif
 }
 
 Class_0004B7F8::~Class_0004B7F8() {
     func_000250D4((VideoStateObj *) &this->m154);
-#if FW_VERSION == 103
     sce_paf_private_memset(D_0007C340, 0, 0x4000);
     sceAudiocodecReleaseEDRAM(&D_0007C2C0);
-#else
-    sce_paf_private_memset(D_0007D240, 0, 0x4000);
-    sceAudiocodecReleaseEDRAM(&D_0007D1C0);
-#endif
     func_000250F0((VideoStateObj *) &this->m154);
 }
 
@@ -553,7 +545,7 @@ s32 Class_0004B7F8::InitAudio() {
             func_0002B2F4(this->pad40);
         }
 #else
-        AudiocodecCtx *buf = &D_0007D1C0;
+        AudiocodecCtx *buf = &D_0007C2C0;
         if (sceAudiocodecCheckNeedMem(buf, 0x1003) < 0) {
             func_0002BE6C(this->pad40);
         }
@@ -574,11 +566,7 @@ s32 Class_0004B7F8::InitAudio() {
             this->m68[i].f1C = 0;
         }
     }
-#if FW_VERSION == 103
-    func_00027B00();
-#else
     func_00028678();
-#endif
     func_000250F0((VideoStateObj *) &this->m154);
     return ret;
 }
@@ -586,7 +574,9 @@ s32 Class_0004B7F8::InitAudio() {
 
 #if FW_VERSION == 103
 extern "C" s32 func_0002BE6C(s32);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
     Mv25AE4Src *src = in->p10;
     this->mtx154.Lock();
@@ -662,79 +652,6 @@ s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
-    Mv25AE4Src *src = in->p10;
-    this->mtx154.Lock();
-    Mv25AE4Out *out = this->pool108.Alloc();
-    if (in->b0) {
-        this->f5C = false;
-        out->f4 = in->f4;
-        this->f58 = in->f4;
-        if (this->f50 < 0xF00) {
-            if (this->f54 > 0xF00) {
-                u32 rest = 0xF00 - this->f50;
-                if (this->f54 >= rest) {
-                    this->f54 -= rest;
-                } else {
-                    this->f54 = 0;
-                }
-                this->f50 = 0xF00;
-            }
-        }
-    } else {
-        this->f58 += 0xF00;
-        out->f4 = in->f4;
-    }
-    out->b1 = false;
-    out->b0 = in->b0;
-    out->f8 = in->f8;
-    out->fC = 0xBB80;
-    out->f20 = 0xF00;
-    if (in->b0) {
-        func_00028678();
-    }
-    AudiocodecCtx *codec = &D_0007D1C0;
-    codec->in = src->f10;
-    codec->out = (u16 *)D_0007D240;
-    if (sceAudiocodecDecode(codec, 0x1003) < 0) {
-        sceAudiocodecReleaseEDRAM(codec);
-        func_0002BE6C((s32)this->p40);
-    } else {
-        func_0002868C((s16 *)codec->out, (s16 *)out->f10);
-        if (this->f50 < 0xBBB) {
-            if (this->f5D) {
-                this->f5D = false;
-                out->b0 = true;
-            }
-            if (this->f54 != 0) {
-                if (this->f54 <= 0xF00) {
-                    out->b1 = true;
-                    this->p40->v54();
-                    while (this->head60 != 0) {
-                        this->p40->v5C(this->head60);
-                        this->head60 = this->head60->next;
-                    }
-                    this->tail64 = &this->head60;
-                    this->f54 = 0;
-                } else {
-                    this->f54 -= 0xF00;
-                }
-                func_000247F4(this->q128, out);
-            }
-        } else {
-            this->f5D = true;
-            this->pool108.Free(out);
-            if (this->f50 < 0xF00) {
-                this->f50 = 0;
-            } else {
-                this->f50 -= 0xF00;
-            }
-        }
-    }
-    this->mtx154.Unlock();
-    return 0;
-}
-
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C644);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C660);

@@ -34,8 +34,22 @@ typedef struct {
     s32 (*stop)(void);     /* 0x10 */
 } UsbStorHandler;
 
-typedef struct { u8 data[0x1F]; } UsbStorCbw;
-typedef struct { u8 data[0xD]; } UsbStorCsw;
+/* bulk-only transport wrappers (USB mass storage class); 0x1F and 0xD bytes on the bus */
+typedef struct {
+    u32 dCBWSignature;          /* 0x00, "USBC" */
+    u32 dCBWTag;                /* 0x04 */
+    u32 dCBWDataTransferLength; /* 0x08 */
+    u8 bmCBWFlags;              /* 0x0C, 0x80 = device to host */
+    u8 bCBWLUN;                 /* 0x0D */
+    u8 bCBWCBLength;            /* 0x0E */
+    u8 CBWCB[16];               /* 0x0F */
+} UsbStorCbw;
+typedef struct {
+    u32 dCSWSignature;          /* 0x00, "USBS" */
+    u32 dCSWTag;                /* 0x04 */
+    u32 dCSWDataResidue;        /* 0x08 */
+    u8 bCSWStatus;              /* 0x0C */
+} UsbStorCsw;
 
 typedef struct {
     u8 valid;

@@ -196,6 +196,9 @@ struct Unk_func_000174CC_temp_s0 {
 struct Unk_func_0001768C_temp_s0 {
     s32 unk0;
     s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
 };
 
 struct Unk_func_00017764_temp_s0 {

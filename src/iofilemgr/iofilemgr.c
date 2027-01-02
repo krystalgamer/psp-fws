@@ -1713,7 +1713,7 @@ INCLUDE_ASM("nonmatchings/iofilemgr", func_00001F7C);
 #if FW_VERSION >= 152 && FW_VERSION < 260
 #if FW_VERSION == 152
 s32 func_00001D08(SceIoIob *iob, s32 dtype, SceIoDeviceEntry *de, u32 flgs, s32 unit) {
-    if ((s32)((u32 *)iob)[0x80 / 4] < (s32)((u32)dtype >> 28))
+    if (iob->userLevel < (s32)((u32)dtype >> 28))
         return 0x800200D1;
     iob->d_type = dtype;
     iob->i_de = de;

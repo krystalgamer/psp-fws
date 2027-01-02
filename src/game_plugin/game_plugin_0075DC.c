@@ -4,6 +4,15 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+/* inferred: inline accessors (the values are loaded into registers of their own) */
+static inline ImageMode GetImageMode(const paf::ImageAttr *attr) {
+    return attr->mode;
+}
+
+static inline paf::SurfacePool *GetSurfacePool(paf::View *view) {
+    return view->unk1B4;
+}
+
 /* this unit's instance of the paf smart pointer for paf::SurfaceCLUT (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::SurfaceCLUT>::AddRef();
 template <> paf::SurfaceRCPtr<paf::SurfaceCLUT>::SurfaceRCPtr(paf::SurfaceCLUT *p);
@@ -301,14 +310,12 @@ void func_00006B84(float t) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" extern GameHostFuncs *D_00011CB0;
-
 extern "C" void func_000074B4(bool flag) {
-    if (D_00011CB0 != 0) {
+    if (D_0001157C.callbacks != 0) {
         if (flag) {
-            D_00011CB0->unk18(0xC);
+            D_0001157C.callbacks->unk18(0xC);
         } else {
-            D_00011CB0->unk18(0xD);
+            D_0001157C.callbacks->unk18(0xD);
         }
     }
 }
@@ -317,11 +324,11 @@ extern "C" void func_000074B4(bool flag) {
 #if FW_VERSION == 100
 void func_00006BA0(bool flag)
 {
-    if (D_00011590 != 0) {
+    if (D_0001157C.callbacks != 0) {
         if (flag) {
-            D_00011590->unk18(10);
+            D_0001157C.callbacks->unk18(10);
         } else {
-            D_00011590->unk18(11);
+            D_0001157C.callbacks->unk18(11);
         }
     }
 }
@@ -330,11 +337,7 @@ void func_00006BA0(bool flag)
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_00006BA0(bool flag)
 {
-#if FW_VERSION == 152
-    GameHostFuncs *host = D_00012970;
-#else
-    GameHostFuncs *host = D_00012990;
-#endif
+    PmCallbacks *host = D_0001157C.callbacks;
     if (host != 0) {
         if (flag) {
             host->unk1C(12);
@@ -394,13 +397,8 @@ s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path)
         paf::ImageExtent ext = img->GetExtent();
         paf::Image::ImageBuffer image = img->ToBuffer(true);
         u16 align = attr->align;
-        void *mem = ::operator new(sizeof(paf::Surface));
-        paf::SurfacePool *pool = D_0001157C.view->unk1B4;
-        ImageMode mode = attr->mode;
-        paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
-                                                      false, img->GetBufferSize().h);
-
-        *out = surf;
+        *out = ::new paf::Surface(GetSurfacePool(D_0001157C.view), img->GetExtent().w, img->GetExtent().h,
+                                   attr->mode, (ImageOrder) 2, false, img->GetBufferSize().h);
         paf::Surface *s = out->ptr;
         bool ok = s != 0;
         if (ok) {
@@ -419,13 +417,11 @@ s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path)
                 case 0:
                 case 1:
                 case 2: {
-                    void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                    clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 1);
+                    clut = new paf::SurfaceCLUT(GetSurfacePool(D_0001157C.view), img->clutMode, clutData.size >> 1);
                     break;
                 }
                 case 3: {
-                    void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                    clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 2);
+                    clut = new paf::SurfaceCLUT(GetSurfacePool(D_0001157C.view), img->clutMode, clutData.size >> 2);
                     break;
                 }
                 }
@@ -469,9 +465,9 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
 #if FW_VERSION < 201
 /* the pools the icons are allocated from: 1.02 and later have one of their own for the surfaces */
 #if FW_VERSION == 100
-#define GP_CLUT_POOL D_0001157C.view->unk1B4
+#define GP_CLUT_POOL GetSurfacePool(D_0001157C.view)
 #else
-#define GP_CLUT_POOL D_00011580->unk1B4
+#define GP_CLUT_POOL GetSurfacePool(D_00011580)
 #endif
 #if FW_VERSION == 102
 #define GP_SURFACE_POOL D_00011D9C
@@ -494,27 +490,15 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
     paf::Image::ImageBuffer image = img->ToBuffer(true);
     u16 align = attr->align;
 #if FW_VERSION == 100
-    void *mem = ::operator new(sizeof(paf::Surface));
-    paf::SurfacePool *pool = D_0001157C.view->unk1B4;
-    ImageMode mode = attr->mode;
-    paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
-                                                  false, img->GetBufferSize().h);
-
-    *out = surf;
+    *out = ::new paf::Surface(GetSurfacePool(D_0001157C.view), img->GetExtent().w, img->GetExtent().h,
+                               attr->mode, (ImageOrder) 2, false, img->GetBufferSize().h);
 #else
     if (GP_SURFACE_POOL != 0) {
-        void *mem = ::operator new(sizeof(paf::Surface));
-        ImageMode mode = attr->mode;
-        paf::Surface *surf = ::new (mem) paf::Surface(GP_SURFACE_POOL, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
-                                        false, img->GetBufferSize().h);
-        *out = surf;
+        *out = ::new paf::Surface(GP_SURFACE_POOL, img->GetExtent().w, img->GetExtent().h,
+                                   GetImageMode(attr), (ImageOrder) 2, false, img->GetBufferSize().h);
     } else {
-        void *mem = ::operator new(sizeof(paf::Surface));
-        paf::SurfacePool *pool = D_00011580->unk1B4;
-        ImageMode mode = attr->mode;
-        paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
-                                        false, img->GetBufferSize().h);
-        *out = surf;
+        *out = ::new paf::Surface(GetSurfacePool(D_00011580), img->GetExtent().w, img->GetExtent().h,
+                                   attr->mode, (ImageOrder) 2, false, img->GetBufferSize().h);
     }
 #endif
     paf::Surface *s = out->ptr;
@@ -535,13 +519,11 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
             case 0:
             case 1:
             case 2: {
-                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = ::new (mem) paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 1);
+                clut = new paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 1);
                 break;
             }
             case 3: {
-                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = ::new (mem) paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 2);
+                clut = new paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 2);
                 break;
             }
             }

@@ -377,68 +377,6 @@ static inline vec4 mkvec4_32EAC(float x, float y, float z, float w) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
-    Panel32EAC *self = this;
-    self->HandleKeycodeEvent((paf::PhEvent *)ev);
-    if (self->m1FE && ev->m4 == 0x11) {
-        switch ((u32)ev->b8) {
-        case 1: {
-            s32 cur = self->m4B0;
-            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
-            s32 row = self->m510 - 1;
-            if (row < 0) row = 2;
-            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
-            if (idx >= 0) {
-                self->m4B0 = idx;
-                self->m510 = row;
-            }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
-            break;
-        }
-        case 2: {
-            s32 cur = self->m4B0;
-            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
-            s32 row = self->m510 + 1;
-            if (row >= 3) row = 0;
-            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
-            if (idx >= 0) {
-                self->m4B0 = idx;
-                self->m510 = row;
-            }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
-            break;
-        }
-        case 4: {
-            s32 cur = self->m4B0;
-            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
-            s32 next = self->m338[cur].right;
-            if (next >= 0) {
-                self->m4B0 = next;
-                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
-                self->m50C = pos.x;
-            }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
-            break;
-        }
-        case 3: {
-            s32 cur = self->m4B0;
-            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
-            s32 next = self->m338[cur].left;
-            if (next >= 0) {
-                self->m4B0 = next;
-                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
-                self->m50C = pos.x;
-            }
-            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
-            break;
-        }
-        }
-    }
-    return 1;
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Obj_32DE0::Method_32DE0(u32 idx) {
     Obj_32DE0 *self = this;
@@ -472,7 +410,9 @@ s32 Obj_32DE0::Method_32DE0(u32 idx) {
     }
     return res;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     Panel32EAC *self = this;
     self->HandleKeycodeEvent((paf::PhEvent *)ev);
@@ -532,9 +472,7 @@ s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00033178(paf::PhWidget *);
 
 extern "C" void func_00033114(paf::PhWidget *w) {
@@ -1026,7 +964,6 @@ void func_00033BF4(VideoDispRect *arg0, s8 arg1) {
 #endif
 
 #if FW_VERSION < 201
-
 struct Obj_33C20 {
     u8 pad0[0x460];
     paf::PhWidget *widgets[19];
@@ -1651,32 +1588,7 @@ s32 func_0003406C(void) {
 s32 func_00034078(s32 arg0) {
     return arg0 + 0x334;
 }
-#endif
 
-#if FW_VERSION == 150
-extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
-
-extern "C" void func_00034080(u8 *o, s32 a1) {
-    paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
-    paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
-    if (root != 0 && v != 0) {
-        /* enter and cancel change places */
-        bool swap = InputDevice_PspPad_GetKeyAssign() == 1;
-        for (u32 i = 0; i < 9; i++) {
-            paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_000459A0[i].widget, 0);
-            if (w != 0) {
-                const char *id = swap && (i == 3 || i == 4) ? D_000459A0[7 - i].msg : D_000459A0[i].msg;
-                s32 msg = scePaf_BB3CBD19((s32) v, (M2C_UNK *) id, -1);
-                VWStrLocal_34080 text;
-                func_0000BDFC(&text.str, (const u16 *) msg);
-                w->vfuncB0(&text.str, 0);
-            }
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 152
 extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
 
 extern "C" void func_00034080(u8 *o, s32 a1) {
@@ -1765,9 +1677,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D20);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D30);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D54);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_000021AC(void);
 
 extern "C" void func_00034280(u8 *o) {
@@ -1808,9 +1718,7 @@ extern "C" void func_00034280(u8 *o) {
     }
     vsh::ShowButtonNavigation_Back(true);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00002164(void);
 
 extern "C" s32 func_00034424(void) {
@@ -2106,9 +2014,7 @@ s32 func_000349A0(VideoThumbCtx *arg0) {
     arg0->plane = NULL;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 static inline bool HasSurface(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
 
 /* shows the captured picture of the screen behind the menu; faded for most menus (name inferred) */
@@ -2574,7 +2480,7 @@ public:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000279E4(s32 arg0) {
+void func_00039008(s32 arg0) {
     D_00045B94 = arg0;
 }
 
@@ -2650,7 +2556,7 @@ extern "C" s32 func_00035860(s32 owner, s32 a1, s32 a2, AtItem39450 **item) {
 #endif
 
 #if FW_VERSION == 103
-void func_00028A14(s32 arg0) {
+void func_00037A04(s32 arg0) {
     D_00045B98 = arg0;
 }
 
@@ -2929,13 +2835,13 @@ s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
     func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
 extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
 extern "C" void func_0002BF9C(u8 *a0, s32);
+#endif
 
+#if FW_VERSION == 103
 s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
     void *au = pkt->au;
 
@@ -2999,18 +2905,6 @@ s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0002BF9C(u8 *a0, s32);
-#endif
-
-#if FW_VERSION == 152
-extern "C" void func_0002BF9C(u8 *a0, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

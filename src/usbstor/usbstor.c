@@ -132,9 +132,9 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.sendReq;
     UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
-    u8 *cbw = (u8 *)ctx->cbw;
+    UsbStorCbw *cbw = ctx->cbw;
     u32 xferred = ctx->unk68;
-    u32 dataLen = *(u32 *)(cbw + 8);
+    u32 dataLen = cbw->dCBWDataTransferLength;
     u32 remain = dataLen - xferred;
     u32 sent = 0;
 
@@ -142,13 +142,13 @@ s32 sceUsbstorSendData(void *buf, u32 size, u32 timeout)
         return 0x80243103;
     ctx->unk64 = 2;
     ctx->unk68 = xferred + size;
-    if ((s8)cbw[0xC] >= 0)
+    if ((s8)cbw->bmCBWFlags >= 0)
         return 0x80243107;
     if (xferred >= dataLen || size == 0)
         return 0;
     if (remain < size)
         size = remain;
-    if ((size & (*(u32 *)((u8 *)ctx + 0x54) - 1)) == 0 && req->size == 0) {
+    if ((size & ((u32)ctx->maxPacket - 1)) == 0 && req->size == 0) {
         req->size = size;
         req->data = buf;
         sent = func_00001758(timeout);
@@ -178,16 +178,16 @@ s32 sceUsbstorRecvData(void *buf, u32 size, u32 timeout)
 {
     UsbStorReq *req = &D_000029F0.recvReq;
     UsbStorCtx *ctx = (UsbStorCtx *)&D_000029F0;
-    u8 *cbw = (u8 *)ctx->cbw;
+    UsbStorCbw *cbw = ctx->cbw;
     u32 xferred = ctx->unk68;
-    u32 dataLen = *(u32 *)(cbw + 8);
+    u32 dataLen = cbw->dCBWDataTransferLength;
     u32 remain = dataLen - xferred;
 
     if (buf == NULL)
         return 0x80243103;
     ctx->unk64 = 1;
     ctx->unk68 = xferred + size;
-    if ((s8)cbw[0xC] < 0)
+    if ((s8)cbw->bmCBWFlags < 0)
         return 0x80243107;
     if (xferred >= dataLen || size == 0)
         return 0;
@@ -427,7 +427,7 @@ s32 func_000008E4(void) {
     s32 ret = -1;
     s32 i;
 
-    if (ST->req4.recvsize != 0x1F || *(u32 *)&ST->cbw->data[0] != 0x43425355) {
+    if (ST->req4.recvsize != 0x1F || ST->cbw->dCBWSignature != 0x43425355) {
         Kprintf("%serror - receive invalid CBW\n", (char *)&D_00002724);
         ST->errFlags |= 0xC;
         sceUsbbdStall(&D_00002BCC[0]);
@@ -438,25 +438,25 @@ s32 func_000008E4(void) {
     ST->sendReq.size = 0;
     ST->unk68 = 0;
     ST->pad6C = 0;
-    ST->unk64 = ((s8)ST->cbw->data[0xC] < 0) ? 2 : 1;
+    ST->unk64 = ((s8)ST->cbw->bmCBWFlags < 0) ? 2 : 1;
     {
-        u8 b = ST->cbw->data[0xD];
-        dlen = *(u32 *)&ST->cbw->data[8];
-        lun = (b != 0) ? b : (ST->cbw->data[0x10] >> 5);
+        u8 b = ST->cbw->bCBWLUN;
+        dlen = ST->cbw->dCBWDataTransferLength;
+        lun = (b != 0) ? b : (ST->cbw->CBWCB[1] >> 5);
     }
     if (lun >= 8) {
         lun = 7;
     } else {
-        if (ST->cbw->data[0xF] == 3) {
+        if (ST->cbw->CBWCB[0] == 3) {
             s32 idx = ST->unk30[lun];
             if (idx >= 0 && ST->handlers[idx]->pad1 != 0 && ST->handlers[idx]->fn4 != NULL) {
                 UsbStorSense dummy;
-                ret = ((s32 (*)(s32, u8 *, UsbStorSense *))ST->handlers[idx]->fn4)(lun, &ST->cbw->data[0xF], &dummy);
+                ret = ((s32 (*)(s32, u8 *, UsbStorSense *))ST->handlers[idx]->fn4)(lun, ST->cbw->CBWCB, &dummy);
             } else {
                 ret = -3;
                 for (i = 0; i < ST->numHandlers; i++) {
                     if (ST->handlers[i]->lun == 0xFF || ST->handlers[i]->lun == lun) {
-                        ret = func_00000EDC(lun, &ST->cbw->data[0xF]);
+                        ret = func_00000EDC(lun, ST->cbw->CBWCB);
                         break;
                     }
                 }
@@ -467,7 +467,7 @@ s32 func_000008E4(void) {
             for (i = 0; i < ST->numHandlers; i++) {
                 UsbStorHandler *h = ST->handlers[i];
                 if (h->fn4 != NULL && (h->lun == 0xFF || h->lun == lun)) {
-                    ret = ((s32 (*)(s32, u8 *, UsbStorSense *))h->fn4)(lun, &ST->cbw->data[0xF], &ST->sense[lun]);
+                    ret = ((s32 (*)(s32, u8 *, UsbStorSense *))h->fn4)(lun, ST->cbw->CBWCB, &ST->sense[lun]);
                     if (ret != -3) {
                         ST->unk30[lun] = i;
                         break;
@@ -496,7 +496,7 @@ s32 func_000008E4(void) {
             if (ST->unk68 != 0) {
                 ret = -2;
             }
-        } else if ((s32)(ST->cbw->data[0xC] & 0x80) > 0) {
+        } else if ((s32)(ST->cbw->bmCBWFlags & 0x80) > 0) {
             if (ST->unk64 == 1) {
                 ret = -2;
             } else if (dlen < ST->unk68) {
@@ -562,19 +562,19 @@ s32 func_000008E4(void) {
         st->errFlags &= ~1;
     }
 
-    *(u32 *)&ST->csw->data[0] = 0x53425355;
-    *(u32 *)&ST->csw->data[4] = *(u32 *)&ST->cbw->data[4];
-    *(u32 *)&ST->csw->data[8] = ST->pad6C;
+    ST->csw->dCSWSignature = 0x53425355;
+    ST->csw->dCSWTag = ST->cbw->dCBWTag;
+    ST->csw->dCSWDataResidue = ST->pad6C;
     switch (ret) {
     case 0:
-        ST->csw->data[0xC] = 0;
+        ST->csw->bCSWStatus = 0;
         break;
     case -1:
-        ST->csw->data[0xC] = 1;
+        ST->csw->bCSWStatus = 1;
         break;
     case -2:
     default:
-        ST->csw->data[0xC] = 2;
+        ST->csw->bCSWStatus = 2;
         ST->errFlags |= 4;
         break;
     }
@@ -1207,7 +1207,7 @@ s32 func_00001BD8(void) {
             break;
         }
         if (ev & 4) {
-            if (*(s32 *)((u8 *)ST + 0x114) < 0) {
+            if (ST->req4.retcode < 0) {
                 state = 1;
             } else {
                 state = 0;

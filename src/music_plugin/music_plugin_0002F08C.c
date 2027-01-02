@@ -410,7 +410,7 @@ extern "C" s32 func_0002F680(s32 arg0) {
 #if FW_VERSION < 201
 s32 func_0002F8D0(s32 arg0) {
     func_0002F904();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 
@@ -474,7 +474,7 @@ s32 func_0002FAD8(void) {
 
 extern "C" s32 func_0002FAF8(s32 arg0) {
     if (((MusicReadReq *)arg0)->unk18 == 1) {
-        func_00026A6C((struct Obj26A6C *)(arg0), 0);
+        func_00026A6C((MusicAuMsg *) arg0, 0);
     }
     return 0;
 }
@@ -503,7 +503,7 @@ extern "C" s32 func_0002FB30(void) {
 
 s32 func_0002FB90(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 #endif

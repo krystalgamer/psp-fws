@@ -14,16 +14,6 @@
 void func_0002753C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002714C(arg0 - 0x38, arg1, arg2, arg3);
 }
-
-Class_00043A98::~Class_00043A98() {
-    (((Class_000440B8 *) ((u8 *) (u8 *) this + 8)))->Class_000440B8::~Class_000440B8();
-}
-
-void func_0002759C(M2C_UNK **arg0) {
-    *arg0 = &D_00043A98;
-    (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
-    _ZN14Class_00044158D2Ev((s32) arg0);
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -31,9 +21,7 @@ struct Node50_26F90 {
     u8 pad0[0x10];
     Node50_26F90 *next;
 };
-#endif
 
-#if FW_VERSION == 152
 struct Sink40_26F90 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -92,70 +80,7 @@ struct Pool272D0 {
     u8 pad10[8];
     s32 lock;
 };
-#endif
 
-#if FW_VERSION == 150
-struct Sink40_26F90 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void Put(Node50_26F90 *);
-};
-
-struct Q_26F90 {
-    s32 *data;
-    u8 pad4[4];
-    volatile u32 count;
-    volatile u32 cap;
-    s32 m10;
-    u8 pad14[4];
-    CMutex mtx;
-    u8 pad20[8];
-    void Remove(s32 val) {
-        mtx.Lock();
-        for (u32 i = 0; i < count; i++) {
-            if (data[i] == val) {
-                s32 v = data[i];
-                u32 n = count;
-                count--;
-                u32 c = count;
-                data[i] = data[n - 1];
-                data[c] = v;
-                break;
-            }
-        }
-        mtx.Unlock();
-    }
-    bool Full() const { return count >= cap; }
-    void Clear() { count = 0; }
-};
-
-struct Obj26F90 {
-    u8 pad0[0x40];
-    Sink40_26F90 *sink;
-    CMutex mtx;
-    u8 pad4C[4];
-    Node50_26F90 *head;
-    Node50_26F90 **tail;
-    u8 pad58[0x188];
-    Q_26F90 q;
-    void Method_26F90(u32 cmd, Node50_26F90 *item);
-};
-
-struct Pool272D0 {
-    void **items;
-    u32 f04;
-    u32 used;
-    u32 cap;
-    u8 pad10[8];
-    s32 lock;
-};
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AA0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AB0);
@@ -181,7 +106,9 @@ void func_000286FC(s32);
 extern "C" void func_00028BAC(s32 arg0) {
     func_000286FC(arg0 - PAF_BASE_SIZE);
 }
+#endif
 
+#if FW_VERSION < 201
 Class_00043A98::~Class_00043A98() {
     (((Class_000440B8 *) ((u8 *) (u8 *) this + 8)))->Class_000440B8::~Class_000440B8();
 }
@@ -746,7 +673,6 @@ struct MsvItem {
     bool NotDone() const { return !(done & 1); }
 };
 
-
 struct MsvQueue {
     s32 *data;
     u8 pad4[4];
@@ -787,7 +713,6 @@ struct MsvQueue {
     }
 };
 
-
 class MsvSink {
 public:
     virtual void v0();
@@ -816,7 +741,6 @@ public:
     virtual void v21();
     virtual s32 Put(MsvItem *it);
 };
-
 
 struct VidInfo_28068 {
     u8 p0;

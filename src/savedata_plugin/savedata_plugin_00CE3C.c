@@ -150,15 +150,13 @@ extern "C" s32 func_00009838(SdSaveParam *arg0) {
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
 s32 func_0000B74C(SpSaveA40 *arg0) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0x80103002;
-    temp_v0 = arg0->unkA40;
-    if (temp_v0 != 0) {
-        var_v1 = __builtin_allegrex_min(func_0000CB48(temp_v0), 0);
+    s32 bufA40;
+    s32 ret = 0x80103002;
+    bufA40 = arg0->unkA40;
+    if (bufA40 != 0) {
+        ret = __builtin_allegrex_min(func_0000CB48(bufA40), 0);
     }
-    return var_v1;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
@@ -296,15 +294,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D18C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D304);
 
 s32 func_0000D47C(SuStateObj *arg0, u32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
+    s32 valueC;
+    s32 ret;
 
-    temp_v1 = arg0->unk0C;
-    var_a2 = 0;
-    if ((temp_v1 != 0) && ((u32) arg0->unk04 >= arg1)) {
-        var_a2 = temp_v1 + (arg1 * 0x68);
+    valueC = arg0->unk0C;
+    ret = 0;
+    if ((valueC != 0) && ((u32) arg0->unk04 >= arg1)) {
+        ret = valueC + (arg1 * 0x68);
     }
-    return var_a2;
+    return ret;
 }
 #endif
 
@@ -397,13 +395,11 @@ extern "C" void func_0000A798(SuStateObj *arg0) {
 
 #if FW_VERSION == 150
 void func_0000A798(SuStateObj *arg0) {
-    s32 var_v0;
-
-    var_v0 = func_00016470();
-    if (var_v0 < 0) {
-        var_v0 = 1;
+    s32 ret = func_00016470();
+    if (ret < 0) {
+        ret = 1;
     }
-    arg0->unk20 = var_v0;
+    arg0->unk20 = ret;
 }
 #endif
 
@@ -463,29 +459,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009A10);
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
-    s32 var_a1;
-    u32 temp_v0;
-
-    temp_v0 = (u32)arg0->unk10;
-    var_a1 = 0;
-    if (temp_v0 >= 2U) {
-        var_a1 = (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2)) >= arg1;
+    s32 ret;
+    u32 obj10 = (u32)arg0->unk10;
+    ret = 0;
+    if (obj10 >= 2U) {
+        ret = (u32) (arg0->unk0C * arg0->unk18 * (obj10 - 2)) >= arg1;
     }
-    return var_a1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 103
 s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
-    s32 var_v1;
-    u32 temp_v0;
-
-    temp_v0 = (u32)arg0->unk10;
-    var_v1 = 0;
-    if (temp_v0 >= 2U) {
-        var_v1 = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (temp_v0 - 2));
+    s32 ret;
+    u32 obj10 = (u32)arg0->unk10;
+    ret = 0;
+    if (obj10 >= 2U) {
+        ret = arg1 < (u32) (arg0->unk0C * arg0->unk18 * (obj10 - 2));
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -3053,13 +3045,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F298);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5C8);
 
 s32 func_0000CA04(SuJobSlot *slot, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((slot->state & 0xD8) == 0) || (arg1 != slot->curIndex)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -3081,13 +3071,11 @@ s32 func_0000CA3C(SuJobSlot *slot) {
 }
 
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -3101,13 +3089,11 @@ s32 func_0000CA78(SuJobSlot *slot) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F2F8);
 
 s32 func_0000F364(struct Unk_func_0000F364_0 *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((arg0->unk8 & 0xD8) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0000F38C(struct Unk_func_0000F38C_0 *arg0) {
@@ -3119,13 +3105,11 @@ s32 func_0000F398(struct Unk_func_0000F398_0 *arg0) {
 }
 
 s32 func_0000F3A8(struct Unk_func_0000F3A8_0 *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if ((((arg0->unk8 ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -3271,11 +3255,9 @@ void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_00010224(struct Unk_func_00010184_0 *arg0) {
-    vsh::MessageDialog *temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (unlikely(temp_v0 != NULL)) {
-        temp_v0->HideDelete();
+    vsh::MessageDialog *obj10 = arg0->unk10;
+    if (unlikely(obj10 != NULL)) {
+        obj10->HideDelete();
         arg0->unk10 = NULL;
     }
 }
@@ -3370,43 +3352,39 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00010268);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s0 = arg2 << 0x10;
+        row = arg2 << 0x10;
 #if FW_VERSION >= 250
-        arg1->SetTexture(tex, temp_s0 | 1);
+        arg1->SetTexture(tex, row | 1);
 #else
-        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 1);
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, row | 1);
 #endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
 #if FW_VERSION >= 250
-        arg1->SetTexture(tex, temp_s0);
+        arg1->SetTexture(tex, row);
 #else
-        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0);
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, row);
 #endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
 #if FW_VERSION >= 250
-        arg1->SetTexture(tex, temp_s0 | 7);
+        arg1->SetTexture(tex, row | 7);
 #else
-        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 7);
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, row | 7);
 #endif
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
 #if FW_VERSION >= 250
-        arg1->SetTexture(tex, temp_s0 | 0xE);
+        arg1->SetTexture(tex, row | 0xE);
 #else
-        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, temp_s0 | 0xE);
+        ((M2C_UNK (*)(void *, s32 *, s32))((SuVt *)(*(void **)arg1))->fnAC)(arg1, (s32*) &tex, row | 0xE);
 #endif
     }
 }
@@ -3443,28 +3421,24 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000225B4);
 #if FW_VERSION >= 300
 void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2) {
     void *sp0;
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s0 = arg2 << 0x10;
-        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 1);
+        row = arg2 << 0x10;
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, row | 1);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
-        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0);
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, row);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
-        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 7);
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, row | 7);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
-        (*arg1)->unkAC((void **) arg1, (s32*) &tex, temp_s0 | 0xE);
+        (*arg1)->unkAC((void **) arg1, (s32*) &tex, row | 0xE);
     }
 }
 #endif
@@ -3472,28 +3446,24 @@ void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s3
 #if FW_VERSION == 282
 void func_00010664(paf::View *arg0, struct Unk_vt_func_00010664_arg1 ** arg1, s32 arg2) {
     struct Unk_func_00010664_sp0 *sp0;
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
+    s32 row;
 
     {
         paf::SurfaceRCPtr<paf::Surface> tex((paf::Surface *) (0));
-        temp_s0 = arg2 << 0x10;
-        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 1);
+        row = arg2 << 0x10;
+        (*arg1)->unkAC(arg1, (s32*) &tex, row | 1);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data"));
-        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0);
+        (*arg1)->unkAC(arg1, (s32*) &tex, row);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_f"));
-        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 7);
+        (*arg1)->unkAC(arg1, (s32*) &tex, row | 7);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> tex = arg0->paf::View::GetTexture((const char *) ("tex_broken_data_s"));
-        (*arg1)->unkAC(arg1, (s32*) &tex, temp_s0 | 0xE);
+        (*arg1)->unkAC(arg1, (s32*) &tex, row | 0xE);
     }
 }
 #endif
@@ -3689,11 +3659,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0001195C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0000F480(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA34;
-    if (temp_v0 != 0) {
-        func_0001646C(temp_v0);
+    s32 bufA34 = arg0->unkA34;
+    if (bufA34 != 0) {
+        func_0001646C(bufA34);
         arg0->unkA34 = 0;
     }
 }
@@ -3725,11 +3693,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000119F0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000F644(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;
@@ -3739,11 +3705,9 @@ void func_0000F644(SdSaveParam *arg0) {
 
 #if FW_VERSION >= 282
 void func_00011AA0(struct Unk_func_00011AA0_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;
