@@ -67,6 +67,8 @@ segments:
       - { start: 0x68A8, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x691C, type: prxpad, order: .rodata }
       - [0x6940, .rodata, loadcore]
+      - { start: 0x7654, type: prxpad, order: .rodata }
+      - [0x7680, rodata, loadcore_inflate] # 64 byte aligned table of the hand-written inflate object
   - name: loadcore_seg1
     type: code
     start: 0x7740

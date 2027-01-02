@@ -1,4 +1,4 @@
-/* cflags[150,151]: -O2 -frename-registers -mext -mno-split-addresses */
+/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
@@ -117,7 +117,9 @@ static inline s32 isBlock64(void *p, u32 size) {
     return ret;
 }
 
-/* fills whole 64 byte lines without reading them from memory first */
+/* fills whole 64 byte lines without reading them from memory first.
+   The line is one asm statement here and in the copies below: `cache 0x18` has no C form, and in the binary the
+   accesses after it are never scheduled into or around the loop code (the copies also always go through $t0). */
 static inline void fillBlock64(void *dst, u32 c, u32 size) {
     u32 *p;
     u32 *end = (u32 *)((u8 *)dst + size);

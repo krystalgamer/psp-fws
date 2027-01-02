@@ -239,3 +239,4 @@ g_HeapUidCB = 0x0000FC88;
 __udivdi3 = 0x0000C990; // type:func rom:0xCA10
 __umoddi3 = 0x0000CEE0; // type:func rom:0xCF60
 __clz_tab = 0x0000F240; // rom:0xF2C0
+func_00004554 = 0x00004588; // type:func rom:0x4608

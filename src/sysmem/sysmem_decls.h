@@ -148,11 +148,7 @@ typedef struct {
     u32 addr; /* 0x0: address of this structure - 1 */
     u32 size; /* 0x4 */
     u32 busyBlocks; /* 0x8 */
-#if FW_VERSION < 150
     SceSysmemLowheapBlock *firstBlock; /* 0xC */
-#else
-    u32 firstBlock; /* 0xC: its address */
-#endif
 } SceSysmemLowheap;
 
 typedef struct {
@@ -179,18 +175,18 @@ typedef struct SceSysmemSeg {
     u32 size : 30; /* in 0x100 units */
 #else
     union {
-        u32 word4;
+        unsigned long word4;
         struct {
-            u32 used : 1;
-            u32 offset : 31; /* from the partition start, in 0x100 units */
+            unsigned long used : 1;
+            unsigned long offset : 31; /* from the partition start, in 0x100 units */
         };
     }; /* 0x4 */
     union {
-        u32 word8;
+        unsigned long word8;
         struct {
-            u32 isProtected : 1;
-            u32 sizeLocked : 1;
-            u32 size : 30; /* in 0x100 units */
+            unsigned long isProtected : 1;
+            unsigned long sizeLocked : 1;
+            unsigned long size : 30; /* in 0x100 units */
         };
     }; /* 0x8 */
 #endif
@@ -211,7 +207,7 @@ typedef struct SceSysmemMemoryPartition {
         };
     };
     SceSysmemCtlBlk *firstCtlBlk; /* 0x10 */
-    unsigned long ctlBlkCount; /* 0x14 */
+    u32 ctlBlkCount; /* 0x14 */
     volatile unsigned long unk18; /* 0x18 */
 } SceSysmemMemoryPartition; /* 1.00: 0x1C (UID data) */
 typedef struct {
@@ -661,7 +657,7 @@ s32 sceKernelCallUIDObjCommonFunction(SceSysmemUidCB *uid, SceSysmemUidCB *uidWi
 s32 sceKernelCallUIDObjFunction(SceSysmemUidCB *uid, s32 funcId, ...);
 s32 sceKernelCheckDebugHandler(void);
 SceUID sceKernelCreateHeap(s32 mpid, u32 size, u32 flag, const char *name);
-s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, SceSysmemUidCB **outUid);
+s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, void **outUid);
 s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
 s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut);
 s32 sceKernelDebugEcho(void);

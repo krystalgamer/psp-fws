@@ -1,6 +1,9 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses -g */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
+/* -mext (1.50, 1.51): func_000011B4 has compiler-generated ext for the flag tests (ext $t8,$t1,3,1), as prnt has.
+   -g (1.50, 1.51): func_00000784 clears a global right before a jal whose delay slot is a nop; only the block label
+   that -g keeps stops the store from filling it. */
 /* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "k1.h"
@@ -654,7 +657,8 @@ void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
         : : "r"(entry), "r"(argSize), "r"(argp), "r"(sp) : "$2");
 }
 #else
-/* fill in the start parameters of sysmem and of the reboot module and start both */
+/* fill in the start parameters of sysmem and of the reboot module and start both.
+   The same function as in 1.00; there it follows kactivate in the binary, from 1.50 on it comes before it. */
 s32 bootprx(RebootParam *param) {
     RebootEntry *sysmem;
     RebootEntry *next;
@@ -684,15 +688,15 @@ s32 bootprx(RebootParam *param) {
         D_00019100.part3Size = 0x01800000;
     }
 
+    sysmem->loadAddr = param->memBase;
     next = &sysmem[1];
     D_00019100.memSize = param->memSize;
     D_00019100.unk40 = D_0001712C;
-    D_00019100.unk48 = param->unk20;
     D_00019100.unk44 = param->unk1C;
+    D_00019100.unk48 = param->unk20;
     D_00019100.unk50 = next->size;
-    D_00019100.callback = func_000044D0;
-    sysmem->loadAddr = param->memBase;
     D_00019100.nextParam = (unsigned long)&D_0001927C;
+    D_00019100.callback = func_000044D0;
 
     intr = func_00002C2C();
     kactivate(param, 0, (RbSysParam *)&D_00019100);
@@ -1031,7 +1035,9 @@ s32 kactivate(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
         func_00000E4C(info->entryAddr, 8, args, (u32)sysParam->stackTop);
 #else
         callWithStack(info->entryAddr, 8, args, (u32)sysParam->stackTop);
-        __asm__ volatile("nop"); /* in the original after the stack switch, not in func_00000700 */
+        /* evidence: 0xFC8 (1.50) holds a nop between the stack switch's `move $sp` delay slot and the `j` to the
+           return, which the compiler never emits there; func_00000700, the same asm out of line, has none */
+        __asm__ volatile("nop");
 #endif
     } else {
         Kprintf(D_0001484C, D_0001486C, "kactivate", 0x25D);

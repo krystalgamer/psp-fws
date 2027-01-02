@@ -163,7 +163,95 @@ s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_block", SysMemForKernel_2F3B7611);
+static inline SceUID addrToUid(u32 addr) {
+    SceSysmemUidCB *cur;
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
+        SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
+        if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
+            return cur->uid;
+        }
+    }
+    return -1;
+}
+
+s32 SysMemForKernel_2F3B7611(SceUID blockId) {
+    char name[30];
+    s32 oldIntr = suspendIntr();
+    SceSysmemMemoryBlock *blk;
+    SceSysmemSeg *seg;
+    SceSysmemSeg *cur;
+    u32 addr;
+    SceUID uid;
+    u32 i;
+
+    Kprintf("\n ++++ BLOCK INFO ... ++++ \n\n");
+    blk = UID_CB_TO_DATA((SceSysmemUidCB *)((((u32)blockId >> 7) << 2) | 0x88000000), g_MemBlockType, SceSysmemMemoryBlock);
+    seg = findSeg(blk->part, (u32)blk->addr);
+    {
+        SceSysmemSeg *p = blk->part->firstCtlBlk->segs;
+        if (seg != p) {
+            do {
+                cur = p;
+                p = p->next;
+            } while (p != seg);
+            addr = blk->part->addr + (cur->offset << 8);
+            Kprintf("Prev Block Info      : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+                    cur->used ? "USED" : "FREE",
+                    addr,
+                    addr + (cur->size << 8),
+                    cur->size << 8);
+            if (cur->used) {
+                uid = addrToUid(addr);
+                if (uid < 0) {
+                    Kprintf("\n");
+                } else if (sceKernelGetUIDname(uid, 30, name) != 0) {
+                    Kprintf("Can't Get Block name ... [UID 0x%08x]\n\n", uid);
+                    resumeIntr(oldIntr);
+                    return 0x80020001;
+                } else {
+                    Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", uid, name);
+                }
+            } else {
+                Kprintf("\n");
+            }
+        }
+    }
+    if (sceKernelGetUIDname(blockId, 30, name) != 0) {
+        resumeIntr(oldIntr);
+        return 0;
+    }
+    Kprintf("Aforesaid Block Info : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+            seg->used ? "USED" : "FREE",
+            blk->addr,
+            (u32)blk->addr + (seg->size << 8),
+            seg->size << 8);
+    Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", blockId, name);
+    cur = seg->next;
+    for (i = 1; i < 4 && cur != NULL; i++, cur = cur->next) {
+        addr = blk->part->addr + (cur->offset << 8);
+        Kprintf("Next Block Info (%d)  : status <%s>, range 0x%08x - 0x%08x (size 0x%08x)\n",
+                i,
+                cur->used ? "USED" : "FREE",
+                addr,
+                addr + (cur->size << 8),
+                cur->size << 8);
+        if (cur->used) {
+            uid = addrToUid(addr);
+            if (uid >= 0) {
+                if (sceKernelGetUIDname(uid, 30, name) != 0) {
+                    resumeIntr(oldIntr);
+                    return 0;
+                }
+                Kprintf("                     : UID [0x%08x], Block name [%s]\n\n", uid, name);
+            }
+        } else {
+            Kprintf("\n");
+        }
+    }
+    Kprintf("\n ++++ BLOCK INFO END ++++ \n\n");
+    resumeIntr(oldIntr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem_block", func_00002D28);
 
@@ -410,18 +498,7 @@ void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr) {
     findSeg(part, addr)->isProtected = 1;
 }
 
-#if FW_VERSION >= 151
-static inline SceUID addrToUid(u32 addr) {
-    SceSysmemUidCB *cur;
-    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
-        SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
-        if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
-            return cur->uid;
-        }
-    }
-    return -1;
-}
-#else
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/sysmem_block", func_00003D28);
 #endif
 
@@ -642,44 +719,4 @@ static inline SceUID addrToPartId(u32 addr) {
 void _QueryMemoryInfo(u32 addr, SceUID *partId, SceUID *blockId) {
     *partId = addrToPartId(addr);
     *blockId = addrToBlockId(addr);
-}
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_block", func_00004588);
-#else
-INCLUDE_ASM("nonmatchings/sysmem_block", func_00004554);
-#endif
-
-INCLUDE_ASM("nonmatchings/sysmem_block", func_000046D4);
-
-void func_000049E0(SceSysmemLowheap *lh, u32 size) {
-    u32 nblocks, cnt;
-    SceSysmemLowheapBlock *first, *end;
-
-    if (lh == NULL || size < 0x29) {
-        return;
-    }
-    nblocks = (size - sizeof(SceSysmemLowheap)) / sizeof(SceSysmemLowheapBlock);
-    cnt = nblocks - 1;
-    first = (SceSysmemLowheapBlock *)(lh + 1);
-    end = first + nblocks - 1;
-    lh->addr = (u32)lh - 1;
-    lh->size = size;
-    lh->firstBlock = (u32)first;
-    lh->busyBlocks = 0;
-    first->next = end;
-    first->count = cnt;
-    end->next = first;
-    end->count = 0;
-}
-
-s32 func_00004A38(SceSysmemLowheap *lowh) {
-    if (lowh == NULL || lowh->addr != (u32)lowh - 1) {
-        return 0;
-    }
-    return lowh->busyBlocks == 0;
-}
-
-s32 func_000048E0(SceSysmemObj *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
 }
