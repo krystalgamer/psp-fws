@@ -7,6 +7,7 @@
 /* cflags[151,152]: -O2 -frename-registers -mext */ /* compiler-generated ext, e.g. sceKernelApplyElfRelSection */
 /* cflags: -Os -frename-registers */
 #include "common.h"
+#include "likely.h"
 #include "loadcore_decls.h"
 
 /* SCE assert helper (loadcore.c): the inlined __FILE__/__FUNCTION__ arguments end up in
@@ -6581,7 +6582,344 @@ s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
+s32 sceUtilsGetLoadModuleCLength();
+s32 sceUtilsGetLoadModuleDLength();
+s32 sceUtilsGetLoadModuleILength();
+s32 sceUtilsGetLoadModuleJLength();
+s32 sceUtilsGetLoadModuleKLength();
+s32 sceUtilsGetLoadModuleLLength();
+s32 sceUtilsGetLoadModuleMLength();
+s32 sceUtilsGetLoadModuleNLength();
+s32 sceKernelIsToolMode(void);
+
+s32 func_00004630(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo, u32 *newSize) {
+    u32 size[4];
+    s32 result;
+    u32 mode;
+
+    switch (execInfo->apiType) {
+    case 0x0:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x10:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 0)
+                goto decrypt;
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x11:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x20:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x21:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x30:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x50:
+        if ((hdr->modAttribute & 0x1E00) == 0x1000 && hdr->decryptMode == 1)
+            goto decrypt;
+        break;
+    case 0x51:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            break;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            break;
+        }
+    case 0x52:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x70:
+        if (sceKernelIsToolMode()) {
+            switch (hdr->modAttribute & 0x1E00) {
+            case 0:
+                if (hdr->decryptMode == 0)
+                    goto decrypt;
+                if (hdr->decryptMode == 4)
+                    goto decrypt;
+                goto error;
+            case 0x800:
+                if (hdr->decryptMode == 3)
+                    goto decrypt;
+                goto error;
+            case 0x1000:
+                if (hdr->decryptMode == 1)
+                    goto decrypt;
+                goto error;
+            }
+        }
+        break;
+    case 0x100:
+        break;
+    case 0x110:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            if (hdr->decryptMode != 0)
+                goto error;
+            goto decrypt;
+        }
+        break;
+    case 0x120:
+        if ((hdr->modAttribute & 0x1E00) == 0 && hdr->decryptMode == 9)
+            goto decrypt;
+        break;
+    case 0x121:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x122:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0) {
+            if (likely(hdr->decryptMode == 0)) /* likely(): only matching form, it decides the branch sense here */
+                goto decrypt;
+            if (hdr->decryptMode == 9)
+                goto decrypt;
+        }
+        break;
+    case 0x130:
+        if ((hdr->modAttribute & 0x1E00) == 0x400 && hdr->decryptMode == 0xA)
+            goto decrypt;
+        break;
+    case 0x131:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0x400) {
+            switch (hdr->decryptMode) {
+            case 0xA:
+            case 0xB:
+                goto decrypt;
+            }
+        }
+        break;
+    case 0x140:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 0xC)
+            goto decrypt;
+        break;
+    case 0x141:
+        if ((hdr->modAttribute & 0x1E00) == 0 && hdr->decryptMode == 0xD)
+            goto decrypt;
+        break;
+    case 0x142:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            if (hdr->decryptMode != 0xE)
+                goto error;
+            goto decrypt;
+        }
+        break;
+    case 0x200:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x210:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x220:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    }
+error:
+    return 0x80020148;
+decrypt:
+    mode = hdr->decryptMode;
+    switch (mode) {
+    case 0:
+        execInfo->isDecrypted = 0;
+        goto done;
+    case 1:
+        if ((hdr->modAttribute & 0x1E00) == 0x1000) {
+            if (D_000075B4 != 0)
+                result = ((s32 (*)(PspHeader *, u32, u32 *))D_000075B4)(hdr, execInfo->execSize, newSize);
+            else
+                result = sceUtilsGetLoadModuleABLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 3:
+        if ((hdr->modAttribute & 0x1E00) == 0x800) {
+            result = sceUtilsGetLoadModuleCLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 4:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleDLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 9:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleILength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xA:
+        if ((hdr->modAttribute & 0x1E00) == 0x400) {
+            result = sceUtilsGetLoadModuleJLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xB:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0x400) {
+            result = sceUtilsGetLoadModuleKLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xC:
+        if ((hdr->modAttribute & 0x1E00) == 0x800) {
+            result = sceUtilsGetLoadModuleLLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xD:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleMLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xE:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleNLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    }
+    return 0x80020148;
+done:
+    result = 0;
+    if (execInfo->execAttribute & 1) {
+        if (execInfo->topAddr != 0) {
+            if (execInfo->topAddr == -1) {
+                result = 0x80020148;
+            } else {
+                s32 ret;
+
+                if (mode == 0)
+                    hdr++;
+                ret = func_000055E0((void *)execInfo->topAddr, execInfo->decSize, hdr, size);
+                if (ret < 0)
+                    result = ret;
+            }
+        }
+    } else if (mode == 0) {
+        return 0x80020148;
+    }
+    return result;
+}
 #endif
 
 #if FW_VERSION == 150
