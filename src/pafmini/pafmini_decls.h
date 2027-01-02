@@ -5583,7 +5583,7 @@ namespace paf {
 #endif
 class PhXmList : public PhWidget {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     PhXmList(PhWidget *parent, PhAppear *appear);
 #endif
     virtual ~PhXmList();

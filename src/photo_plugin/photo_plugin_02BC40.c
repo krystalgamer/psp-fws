@@ -1502,13 +1502,13 @@ void Class_00024F70::ScanDir(void *job) {
     s32 fd;
 
     dent.d_private = priv;
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         while (sceIoDread(fd, pd) > 0) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -1521,13 +1521,13 @@ void Class_00024F70::ScanDir(void *job) {
         }
         sceIoDclose(fd);
     }
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         while (sceIoDread(fd, pd) > 0) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (likely(job != NULL) && Job_isCanceled(job) != 0) { /* only the likely() form matches here */
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -1613,7 +1613,6 @@ void func_0001BD20(PhTwoLists *o) {
     }
 }
 
-#if FW_VERSION == 152
 /* lists the photo folder: first its subfolders, then its JPG files (up to 1000 of each), with their long names */
 void Class_00024F70::ScanDir(void *job) {
     PhIoDirent dent;
@@ -1625,7 +1624,7 @@ void Class_00024F70::ScanDir(void *job) {
     s32 fd;
 
     dent.d_private = priv;
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         ld.dent = pd;
         ld.longName[0] = 0;
@@ -1651,7 +1650,7 @@ void Class_00024F70::ScanDir(void *job) {
         }
         sceIoDclose(fd);
     }
-    fd = sceIoDopen(dir.buf);
+    fd = sceIoDopen(dir.c_str());
     if (fd >= 0) {
         ld.dent = pd;
         ld.longName[0] = 0;
@@ -1685,9 +1684,6 @@ void Class_00024F70::ScanDir(void *job) {
     }
     unk28 = 2;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE64);
-#endif
 #endif
 
 #if FW_VERSION == 103

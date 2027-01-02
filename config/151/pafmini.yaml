@@ -196,7 +196,8 @@ segments:
       - { start: 0xE8BF8, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xE8BFC, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xE8C00, .rodata, pafmini]
-      - [0xE94A0, .rodata, pafmini_00CC38]
+      - [0xE94A0, .rodata, pafmini_00DC60]
+      - [0xE94B8, .rodata, pafmini_00CC38]
       - [0xE95B0, .rodata, pafmini_00DD54]
       - [0xE9DC4, .rodata, pafmini_100_01B708]
       - [0xEA1E4, rodata, pafmini_151_020CB4_rodata]
