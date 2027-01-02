@@ -517,30 +517,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_00005874(void) {
-    s32 temp_v0;
-    s32 var_s0;
-
-    temp_v0 = sceNetAdhocDownloadAbortRecv();
-    var_s0 = temp_v0;
-    if (temp_v0 >= 0) {
-        if (D_0000EAD0 < 0) {
-            var_s0 = D_0000EAD0;
-        }
-        if (Job_Cancel(0, D_00007128) != 0) {
-            M2C_VFIELD(&D_00006EAC, s32, 0) = 4;
-            M2C_VFIELD(&D_00006EAC, s32, 4) = var_s0;
-            var_s0 = 0;
-        } else {
-            var_s0 = 0x80108604;
-        }
-    }
-    return var_s0;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00005874(void) {
     s32 temp_v0;
     s32 var_s0;
