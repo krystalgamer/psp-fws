@@ -198,7 +198,8 @@ segments:
       - { start: 0xEA99C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0xEA9A0, type: prxpad, order: .rodata }
       - [0xEA9C0, .rodata, pafmini]
-      - [0xEB260, .rodata, pafmini_00CC38]
+      - [0xEB260, .rodata, pafmini_00DC60]
+      - [0xEB278, .rodata, pafmini_00CC38]
       - [0xEB370, .rodata, pafmini_00DD54]
       - [0xEBB84, .rodata, pafmini_100_01B708]
       - [0xEBFA4, rodata, pafmini_152_020CB4_rodata]

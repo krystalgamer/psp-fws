@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - { start: 0xA4, type: prxpad, order: .text }
       - [0xB0, c, paf]
+      - [0xE87C, c, paf_00E7FC]
       - [0x16018, c, paf_015F14]
       - [0x16840, c, paf_016744]
       - [0x1C048, c, paf_01C19C]
@@ -288,6 +289,7 @@ segments:
       - { start: 0x112348, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x11234C, type: prxpad, order: .rodata }
       - [0x112380, .rodata, paf]
+      - [0x112C90, .rodata, paf_00E7FC]
       - [0x113130, .rodata, paf_016744]
       - [0x1133E0, .rodata, paf_01C19C]
       - [0x1135B4, .rodata, paf_01C97C]
