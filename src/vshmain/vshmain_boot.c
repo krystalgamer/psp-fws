@@ -260,11 +260,9 @@ extern void *D_0001DECC;
 
 #if FW_VERSION < 201
 void func_00005504(void) {
-    s32 temp_s0;
-
-    temp_s0 = D_0001A98C;
-    if (temp_s0 != 0) {
-        delete (paf::Framework *) temp_s0;
+    s32 fw = D_0001A98C;
+    if (fw != 0) {
+        delete (paf::Framework *) fw;
     }
 #if FW_VERSION >= 102 && FW_VERSION < 150
     sce_paf_private_free(D_0001DEC8);
@@ -519,9 +517,7 @@ extern "C" s32 func_00005C74(s32 media, s32 *usable) {
 #if FW_VERSION == 100
 s32 func_00005758(s32 *a, s32 *b) {
     s32 info[4];
-    s32 ret;
-
-    ret = vshIoDevctl("umd0:", 0x1E280DA, 0, 0, info, sizeof(info));
+    s32 ret = vshIoDevctl("umd0:", 0x1E280DA, 0, 0, info, sizeof(info));
     if (ret < 0) {
         sce_paf_private_printf("vshIoDevctl failed : 0x%x\n", ret);
         return ret;

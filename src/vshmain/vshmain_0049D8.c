@@ -153,17 +153,12 @@ s32 func_0000286C(void) {
 
 #if FW_VERSION < 150
 s32 func_00002950(void) {
-    s32 temp_v0;
-
     func_00002750("flash0:/kd/me_for_vsh.prx", 0);
     D_0001A86C = func_00002750("flash0:/kd/videocodec.prx", 0);
     D_0001A870 = func_00002750("flash0:/kd/audiocodec.prx", 0);
     D_0001A874 = func_00002750("flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
-    D_0001A878 = temp_v0;
-    if (temp_v0 == 0) {
-
-    } else {
+    D_0001A878 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
+    if (D_0001A878 != 0) {
         sceMpegInit();
     }
     return 0;
@@ -172,17 +167,12 @@ s32 func_00002950(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002950(void) {
-    s32 temp_v0;
-
     func_00002750("flash0:/kd/me_for_vsh.prx", 0);
     D_00020920 = func_00002750("flash0:/kd/videocodec.prx", 0);
     D_00020924 = func_00002750("flash0:/kd/audiocodec.prx", 0);
     D_00020928 = func_00002750("flash0:/kd/mpegbase.prx", 0);
-    temp_v0 = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
-    D_0002092C = temp_v0;
-    if (temp_v0 == 0) {
-
-    } else {
+    D_0002092C = func_00002750("flash0:/kd/mpeg_vsh.prx", 0);
+    if (D_0002092C != 0) {
         sceMpegInit();
     }
     return 0;
@@ -295,14 +285,10 @@ void func_00002A6C(void) {
 }
 
 s32 func_00002AA0(void) {
-    s32 temp_v0;
-
     D_0001A880 = func_00002750("flash0:/kd/usbstor.prx", 0);
     D_0001A884 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
     D_0001A888 = func_00002750("flash0:/kd/usbstorms.prx", 0);
-    temp_v0 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
-    D_0001A88C = temp_v0;
-    return temp_v0;
+    return D_0001A88C = func_00002750("flash0:/kd/usbstorboot.prx", 0);
 }
 #endif
 
@@ -428,11 +414,9 @@ extern "C" void func_00002A70(u32 code) {
 }
 
 void func_00002AC8(s32 arg0) {
-    s32 temp_a0;
-
-    temp_a0 = sceKernelSuspendDispatchThread();
+    s32 state = sceKernelSuspendDispatchThread();
     D_0001D9B8 = arg0;
-    sceKernelResumeDispatchThread(temp_a0);
+    sceKernelResumeDispatchThread(state);
 }
 
 extern "C" void func_00003AC8(s32 idx, void *dst, u32 len);
@@ -461,14 +445,10 @@ void func_00002B14(void) {
 
 void vsh::RaiseFatalError(unsigned int cxxp1) {
     s32 arg0 = (s32) cxxp1;
-    s32 temp_a0;
-    s32 temp_v0;
-
-    temp_v0 = sceKernelSuspendDispatchThread();
-    temp_a0 = temp_v0;
+    s32 state = sceKernelSuspendDispatchThread();
     D_0001A890 = arg0;
-    D_0001A894 = temp_v0;
-    sceKernelResumeDispatchThread(temp_a0);
+    D_0001A894 = state;
+    sceKernelResumeDispatchThread(state);
 }
 #endif
 
@@ -490,11 +470,9 @@ void RaiseFatalError(u32 code) {
 }
 
 void func_00002B18(s32 arg0) {
-    s32 temp_a0;
-
-    temp_a0 = sceKernelSuspendDispatchThread();
+    s32 state = sceKernelSuspendDispatchThread();
     D_00020948 = arg0;
-    sceKernelResumeDispatchThread(temp_a0);
+    sceKernelResumeDispatchThread(state);
 }
 
 extern "C" void vsh_741C9BE1(s32 idx, void *dst, u32 len);
@@ -576,14 +554,9 @@ void func_00002C28(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00002C28(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = sce_paf_private_strlen(D_00020974) + 1;
-    D_000209FC = temp_v0;
-    temp_v0_2 = sce_paf_private_malloc(temp_v0);
-    D_00020A00 = temp_v0_2;
-    sce_paf_private_memset(temp_v0_2, 0, D_000209FC);
+    D_000209FC = sce_paf_private_strlen(D_00020974) + 1;
+    D_00020A00 = sce_paf_private_malloc(D_000209FC);
+    sce_paf_private_memset(D_00020A00, 0, D_000209FC);
     sce_paf_private_snprintf(D_00020A00, D_000209FC, D_00020974);
     return 0;
 }
@@ -640,14 +613,9 @@ s32 func_00002CFC(void) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_00002CFC(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = sce_paf_private_strlen(&D_0001A8C0) + 1;
-    D_0001A948 = temp_v0;
-    temp_v0_2 = sce_paf_private_malloc(temp_v0);
-    D_0001A94C = temp_v0_2;
-    sce_paf_private_memset(temp_v0_2, 0, D_0001A948);
+    D_0001A948 = sce_paf_private_strlen(&D_0001A8C0) + 1;
+    D_0001A94C = sce_paf_private_malloc(D_0001A948);
+    sce_paf_private_memset(D_0001A94C, 0, D_0001A948);
     sce_paf_private_snprintf(D_0001A94C, D_0001A948, &D_0001A8C0);
     return 0;
 }
@@ -655,14 +623,9 @@ extern "C" s32 func_00002CFC(void) {
 
 #if FW_VERSION == 102
 s32 func_00002CFC(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = sce_paf_private_strlen(&D_0001A8C0) + 1;
-    D_0001A948 = temp_v0;
-    temp_v0_2 = sce_paf_private_malloc(temp_v0);
-    D_0001A94C = (void *) temp_v0_2;
-    sce_paf_private_memset(temp_v0_2, 0, D_0001A948);
+    D_0001A948 = sce_paf_private_strlen(&D_0001A8C0) + 1;
+    D_0001A94C = (void *) sce_paf_private_malloc(D_0001A948);
+    sce_paf_private_memset((s32) D_0001A94C, 0, D_0001A948);
     sce_paf_private_snprintf((s32) D_0001A94C, D_0001A948, &D_0001A8C0);
     return 0;
 }
@@ -1144,33 +1107,25 @@ void vsh_8F76CA2A(void) {
 #endif
 
 #if FW_VERSION == 100
-s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1) {
-    s32 var_s1;
-    void *temp_a0;
-
-    var_s1 = arg0;
+s32 module_start(s32 arglen, struct Unk_module_start_1 *argp) {
     func_00000000();
-    temp_a0 = sceVshCommonUtil_B55DCA45();
-    if (var_s1 >= 0x401) {
-        var_s1 = 0x400;
+    void *param = sceVshCommonUtil_B55DCA45();
+    if (arglen > 0x400) {
+        arglen = 0x400;
     }
-    sce_paf_private_memcpy(temp_a0, arg1, var_s1);
+    sce_paf_private_memcpy(param, argp, arglen);
     func_0000EAB4(0, 0);
     return 0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 module_start(s32 arg0, struct Unk_module_start_1 *arg1) {
-    s32 temp_s2;
-
+s32 module_start(s32 arglen, struct Unk_module_start_1 *argp) {
     func_00000000();
-    if (((arg0 == 0x400) | (arg0 == 0x20)) != 0) {
-        temp_s2 = arg1->unk0;
-        if (temp_s2 == arg0) {
-            if (arg1->unk4 == 0x20) {
-                sce_paf_private_memcpy(vsh_B55DCA45(), arg1, temp_s2);
-            }
+    if ((arglen == 0x400) | (arglen == 0x20)) {
+        s32 size = argp->unk0;
+        if (size == arglen && argp->unk4 == 0x20) {
+            sce_paf_private_memcpy(vsh_B55DCA45(), argp, size);
         }
     }
     func_0000EAB4(0, 0);
@@ -1234,119 +1189,34 @@ void func_000035B0(void) {
 }
 
 void func_0000377C(void) {
-    s32 temp_s0;
-    s32 temp_s0_10;
-    s32 temp_s0_11;
-    s32 temp_s0_12;
-    s32 temp_s0_13;
-    s32 temp_s0_14;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s0_5;
-    s32 temp_s0_6;
-    s32 temp_s0_7;
-    s32 temp_s0_8;
-    s32 temp_s0_9;
-
-    temp_s0 = D_0001A958;
-    if (temp_s0 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0;
-    }
-    temp_s0_2 = D_0001A954;
+    delete (paf::Module *) D_0001A958;
     D_0001A958 = 0;
-    if (temp_s0_2 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_2;
-    }
-    temp_s0_3 = D_0001A950;
+    delete (paf::Module *) D_0001A954;
     D_0001A954 = 0;
-    if (temp_s0_3 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_3;
-    }
-    temp_s0_4 = D_0001A95C;
+    delete (paf::Module *) D_0001A950;
     D_0001A950 = 0;
-    if (temp_s0_4 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_4;
-    }
-    temp_s0_5 = D_0001A960;
+    delete (paf::Module *) D_0001A95C;
     D_0001A95C = 0;
-    if (temp_s0_5 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_5;
-    }
-    temp_s0_6 = D_0001A964;
+    delete (paf::Module *) D_0001A960;
     D_0001A960 = 0;
-    if (temp_s0_6 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_6;
-    }
-    temp_s0_7 = D_0001A96C;
+    delete (paf::Module *) D_0001A964;
     D_0001A964 = 0;
-    if (temp_s0_7 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_7;
-    }
-    temp_s0_8 = D_0001A970;
+    delete (paf::Module *) D_0001A96C;
     D_0001A96C = 0;
-    if (temp_s0_8 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_8;
-    }
-    temp_s0_9 = D_0001A974;
+    delete (paf::Module *) D_0001A970;
     D_0001A970 = 0;
-    if (temp_s0_9 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_9;
-    }
-    temp_s0_10 = D_0001A978;
+    delete (paf::Module *) D_0001A974;
     D_0001A974 = 0;
-    if (temp_s0_10 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_10;
-    }
-    temp_s0_11 = D_0001A968;
+    delete (paf::Module *) D_0001A978;
     D_0001A978 = 0;
-    if (temp_s0_11 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_11;
-    }
-    temp_s0_12 = D_0001A97C;
+    delete (paf::Module *) D_0001A968;
     D_0001A968 = 0;
-    if (temp_s0_12 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_12;
-    }
-    temp_s0_13 = D_0001A980;
+    delete (paf::Module *) D_0001A97C;
     D_0001A97C = 0;
-    if (temp_s0_13 == 0) {
-
-    } else {
-        delete (paf::Module *) temp_s0_13;
-    }
-    temp_s0_14 = D_0001A984;
+    delete (paf::Module *) D_0001A980;
     D_0001A980 = 0;
-    if (temp_s0_14 == 0) {
-        D_0001A984 = 0;
-    } else {
-        delete (paf::Module *) temp_s0_14;
-        D_0001A984 = 0;
-    }
+    delete (paf::Module *) D_0001A984;
+    D_0001A984 = 0;
 }
 #endif
 
@@ -1410,20 +1280,13 @@ s32 func_0000B844(void) {
 
 #if FW_VERSION == 100
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregitserCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregitserCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_0001A988);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_0001A988);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1431,20 +1294,13 @@ s32 func_00003A3C(void) {
 
 #if FW_VERSION == 152
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregisterCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregisterCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_00020CFC);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_00020CFC);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1452,20 +1308,13 @@ s32 func_00003A3C(void) {
 
 #if FW_VERSION == 151
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregisterCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregisterCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_0002094C_v151);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_0002094C_v151);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1473,20 +1322,13 @@ s32 func_00003A3C(void) {
 
 #if FW_VERSION == 150
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregisterCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregisterCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_00020A3C);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_00020A3C);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1569,20 +1411,13 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE08);
 
 #if FW_VERSION == 103
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregisterCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregisterCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_0001DD5C);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_0001DD5C);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1612,20 +1447,13 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A44C);
 
 #if FW_VERSION == 102
 s32 func_00003A3C(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-
-    temp_v0 = scePowerUnregitserCallback(0);
-    if (temp_v0 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to unregister. 0x%x\n", temp_v0);
+    s32 ret = scePowerUnregitserCallback(0);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to unregister. 0x%x\n", ret);
     }
-    temp_v0_2 = sceKernelDeleteCallback(D_0001DAAC);
-    if (temp_v0_2 >= 0) {
-
-    } else {
-        sce_paf_private_printf("failed to detete callback. 0x%x\n", temp_v0_2);
+    ret = sceKernelDeleteCallback(D_0001DAAC);
+    if (ret < 0) {
+        sce_paf_private_printf("failed to detete callback. 0x%x\n", ret);
     }
     return 0;
 }
@@ -1670,9 +1498,7 @@ extern "C" void func_00003AC8(s32 idx, void *dst, u32 len) {
 #if FW_VERSION == 100
 s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2) {
     sce_paf_private_printf("power callback : 0x%x\n", arg1);
-    if (!(arg1 & 0x40000)) {
-
-    } else {
+    if (arg1 & 0x40000) {
         PhiPostSystemEvent(0x402, 0, 0);
     }
     return 0;
@@ -1681,18 +1507,16 @@ s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2) {
 
 #if FW_VERSION < 103
 s32 func_0000BB08(const char *arg0) {
-    s32 temp_v0;
-    s32 var_v0;
+    s32 err = sceIoRemove(arg0);
+    s32 ret = 0;
 
-    temp_v0 = sceIoRemove(arg0);
-    var_v0 = 0;
-    if (temp_v0 < 0) {
-        if (temp_v0 != 0x80010002) {
-            sce_paf_private_printf("Error: sceIoRemove failed 0x%x\n", temp_v0);
-            var_v0 = temp_v0;
+    if (err < 0) {
+        if (err != 0x80010002) {
+            sce_paf_private_printf("Error: sceIoRemove failed 0x%x\n", err);
+            ret = err;
         }
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -2100,9 +1924,7 @@ s32 func_00003CCC(void *sf, const char *key, void *value) {
     s32 a;
     u32 type;
     s32 b;
-    s32 ret;
-
-    ret = sceSystemFileGetIndex(sf, key, &index);
+    s32 ret = sceSystemFileGetIndex(sf, key, &index);
     if (ret != 0) {
         sce_paf_private_printf(D_00029580, ret);
         return ret;
@@ -2136,9 +1958,7 @@ s32 func_0000CBFC(void *sf, const char *key, void *value, u32 bufsize) {
     s32 a;
     u32 size;
     s32 b;
-    s32 ret;
-
-    ret = sceSystemFileGetIndex(sf, key, &index);
+    s32 ret = sceSystemFileGetIndex(sf, key, &index);
     if (ret != 0) {
         sce_paf_private_printf(D_00029580, ret);
         return ret;
@@ -2251,13 +2071,11 @@ struct RegEF3D {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00004378(void) {
-    s32 var_s0;
-
-    var_s0 = func_000043B0();
+    s32 ret = func_000043B0();
     if (sceUmdCheckMedium() == 0) {
-        var_s0 = 1;
+        ret = 1;
     }
-    return var_s0;
+    return ret;
 }
 
 extern const char D_0001D15C[];
