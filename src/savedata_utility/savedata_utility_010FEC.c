@@ -1146,11 +1146,9 @@ s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
 }
 
 void func_0000BA5C(SuJobSlot *slot) {
-    s32 temp_v0;
-
-    temp_v0 = slot->jobId;
-    if (temp_v0 != 0) {
-        Job_Cancel(0, temp_v0);
+    s32 jobId = slot->jobId;
+    if (jobId != 0) {
+        Job_Cancel(0, jobId);
         slot->jobId = 0;
     }
 }
@@ -1175,11 +1173,9 @@ s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1) {
 }
 
 void func_00013594(struct Unk_func_00013594_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkC;
-    if (temp_v0 != 0) {
-        Job_Cancel(0, temp_v0);
+    s32 valueC = arg0->unkC;
+    if (valueC != 0) {
+        Job_Cancel(0, valueC);
         arg0->unkC = 0;
     }
 }
@@ -1381,11 +1377,9 @@ void func_00014344(struct Unk_func_00014344_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 
 void func_000143E4(struct Unk_func_00014344_0 *arg0) {
-    vsh::MessageDialog *temp_v0;
-
-    temp_v0 = arg0->unk10;
-    if (unlikely(temp_v0 != NULL)) {
-        temp_v0->HideDelete();
+    vsh::MessageDialog *obj10 = arg0->unk10;
+    if (unlikely(obj10 != NULL)) {
+        obj10->HideDelete();
         arg0->unk10 = NULL;
     }
 }
@@ -1581,11 +1575,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001598C);
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000E454(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA34;
-    if (temp_v0 != 0) {
-        func_00019DE0(temp_v0);
+    s32 bufA34 = arg0->unkA34;
+    if (bufA34 != 0) {
+        func_00019DE0(bufA34);
         arg0->unkA34 = 0;
     }
 }
@@ -1609,11 +1601,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000159B8);
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 void func_0000E618(SdSaveParam *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;
@@ -1623,11 +1613,9 @@ void func_0000E618(SdSaveParam *arg0) {
 
 #if FW_VERSION >= 282
 void func_00015A68(struct Unk_func_00015A68_0 *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unkA20;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
+    s32 bufA20 = arg0->unkA20;
+    if (bufA20 != 0) {
+        operator delete[]((void *) (bufA20));
         arg0->unkA20 = 0;
         arg0->unkA24 = 0;
         arg0->unkA28 = 0;

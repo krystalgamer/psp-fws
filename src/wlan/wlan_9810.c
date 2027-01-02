@@ -3827,7 +3827,7 @@ s32 func_0000FC6C(SceWlanMac *mac, s32 type, void *data) {
                 __builtin_memcpy(mac->bss[i]->bssid, req->addrs[i], 6);
                 mac->bss[i]->len = req->txLen - 0x18;
                 mac->bss[i]->flags = 0;
-                mac->bss[i]->info = (u8 *)mac->bss[i] + sizeof(SceWlanBssEnt);
+                mac->bss[i]->info = (SceWlanBssInfo *)(mac->bss[i] + 1);
                 memset(mac->bss[i]->info, 0, mac->bss[i]->len + 0x18);
                 if (i == mac->unkD2)
                     __builtin_memcpy(mac->bss[i]->info, mac->txDst.addr, 6);
@@ -4209,7 +4209,7 @@ s32 func_0000F7A0(SceWlanMac *mac, s32 type, void *data) {
                 mac->bss[i] = q->buf;
                 __builtin_memcpy(mac->bss[i]->bssid, req->addrs[i], 6);
                 mac->bss[i]->len = req->txLen - 0x18;
-                mac->bss[i]->info = (u8 *)mac->bss[i] + sizeof(SceWlanBssEnt);
+                mac->bss[i]->info = (SceWlanBssInfo *)(mac->bss[i] + 1);
                 memset(mac->bss[i]->info, 0, mac->bss[i]->len + 0x18);
                 if (i == mac->unkD2)
                     __builtin_memcpy(mac->bss[i]->info, mac->txDst.addr, 6);
@@ -4644,85 +4644,7 @@ void func_00010A58(SceWlanMac *dev)
 /* Reads the BSS table from the firmware and updates the matching entries (enabled is shared by both unkF0 tests). */
 #endif
 
-#if FW_VERSION == 100
-void func_00010C1C(SceWlanMac *mac) {
-    SceWlanMlmeSync *sync = mac->sync;
-    SceWlanSoftc *sc = mac->sc;
-    u16 entSize;
-    u16 entCount;
-    s32 clearedCount;
-    u8 *buf;
-    u8 *p;
-    u16 i;
-    s32 j;
-    u32 len;
-    s32 enabled;
-
-    sync->unk48 = func_0000F550(mac, sync->unk50, 0x93A);
-    sceKernelClearEventFlag(sync->evf34, ~2U);
-    sceKernelWaitSema(sync->sema3C, 1, NULL);
-    if (sync->unk48 != 0) {
-        buf = (u8 *)sync->unk50;
-        len = sync->unk48;
-        if (mac->unk0CC != 0) {
-            *(SceWlanBytes2 *)&entSize = *(SceWlanBytes2 *)(buf + 0x10);
-            p = buf + 0x14;
-            len -= 0x14;
-            *(SceWlanBytes2 *)&entCount = *(SceWlanBytes2 *)(buf + 0x12);
-            clearedCount = 0;
-            if (len == (u32)entSize * (u32)entCount) {
-                for (i = 0; i < entCount; i++) {
-                    for (j = 0; j < mac->nAddrs; j++) {
-                        SceWlanBssEnt *ent = mac->bss[j];
-                        if (memcmp(p + 6, ent->bssid, 6) == 0) {
-                            ent->flags |= 1;
-                            *(SceWlanBytes6 *)(ent->info + 0) = *(SceWlanBytes6 *)(p + 0);
-                            *(SceWlanBytes6 *)(ent->info + 6) = *(SceWlanBytes6 *)(p + 6);
-                            *(SceWlanBytes2 *)(ent->info + 0xC) = *(SceWlanBytes2 *)(p + 0x14);
-                            *(SceWlanBytes2 *)(ent->info + 0xE) = *(SceWlanBytes2 *)(p + 0x16);
-                            memcpy(ent->info + 0x10, p + 0x18, entSize - 0x18);
-                            enabled = mac->unkF0;
-                            if (enabled != 0) {
-                                mac->unk108[j]++;
-                                if ((((p[0x17] << 8) | p[0x16]) >> mac->unkD2) & 1) {
-                                    if (mac->unk15C == 0) {
-                                        mac->unk15C = 1;
-                                        mac->unk14C = mac->unk154 - 1;
-                                    }
-                                    ent->flags |= 0x10000;
-                                } else {
-                                    ent->flags &= ~0x10000;
-                                    clearedCount++;
-                                }
-                                if ((mac->unk14A >> j) & 1) {
-                                    if ((((p[0x17] << 8) | p[0x16]) >> j) & 1) {
-                                        mac->unk14A &= ~(1 << j);
-                                    }
-                                }
-                            }
-                            break;
-                        }
-                    }
-                    p += entSize;
-                }
-            }
-            enabled = mac->unkF0;
-            if (enabled != 0) {
-                if (clearedCount == mac->nAddrs - 1) {
-                    mac->unk15C = 0;
-                }
-            }
-        }
-        if (sc->gpCallback > 0) {
-            sceKernelNotifyCallback(sc->gpCallback, 2);
-        }
-        sync->unk70 = 1;
-    }
-    sceKernelSignalSema(sync->sema3C, 1);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 201
 void func_00010C1C(SceWlanMac *mac) {
     SceWlanMlmeSync *sync = mac->sync;
     SceWlanSoftc *sc = mac->sc;
@@ -4743,22 +4665,22 @@ void func_00010C1C(SceWlanMac *mac) {
         buf = (u8 *)sync->unk50;
         len = sync->unk48;
         if (mac->unk0CC != 0) {
-            *(SceWlanBytes2 *)&entSize = *(SceWlanBytes2 *)(buf + 0x10);
-            p = buf + 0x14;
-            len -= 0x14;
-            *(SceWlanBytes2 *)&entCount = *(SceWlanBytes2 *)(buf + 0x12);
+            *(SceWlanBytes2 *)&entSize = ((SceWlanBssReportHdr *)buf)->entSize;
+            p = buf + sizeof(SceWlanBssReportHdr);
+            len -= sizeof(SceWlanBssReportHdr);
+            *(SceWlanBytes2 *)&entCount = ((SceWlanBssReportHdr *)buf)->entCount;
             clearedCount = 0;
             if (len == (u32)entSize * (u32)entCount) {
                 for (i = 0; i < entCount; i++) {
                     for (j = 0; j < mac->nAddrs; j++) {
                         SceWlanBssEnt *ent = mac->bss[j];
-                        if (memcmp(p + 6, ent->bssid, 6) == 0) {
+                        if (memcmp(&((SceWlanBssReport *)p)->bssid, ent->bssid, 6) == 0) {
                             ent->flags |= 1;
-                            *(SceWlanBytes6 *)(ent->info + 0) = *(SceWlanBytes6 *)(p + 0);
-                            *(SceWlanBytes6 *)(ent->info + 6) = *(SceWlanBytes6 *)(p + 6);
-                            *(SceWlanBytes2 *)(ent->info + 0xC) = *(SceWlanBytes2 *)(p + 0x14);
-                            *(SceWlanBytes2 *)(ent->info + 0xE) = *(SceWlanBytes2 *)(p + 0x16);
-                            memcpy(ent->info + 0x10, p + 0x18, entSize - 0x18);
+                            ent->info->src = ((SceWlanBssReport *)p)->src;
+                            ent->info->bssid = ((SceWlanBssReport *)p)->bssid;
+                            ent->info->unk0C = ((SceWlanBssReport *)p)->unk14;
+                            ent->info->peerMask = ((SceWlanBssReport *)p)->peerMask;
+                            memcpy(ent->info->elements, ((SceWlanBssReport *)p)->elements, entSize - sizeof(SceWlanBssReport));
                             enabled = mac->unkF0;
                             if (enabled != 0) {
                                 mac->unk108[j]++;

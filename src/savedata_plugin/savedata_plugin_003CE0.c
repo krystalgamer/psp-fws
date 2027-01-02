@@ -91,24 +91,16 @@ template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
 }
 
 Class_00020A08::~Class_00020A08() {
-    s32 temp_v1;
-
-    temp_v1 = this->unk8;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(this->unkC, 0, temp_v1);
+    s32 data = this->unk8;
+    if (data != 0) {
+        Heap_Free(this->unkC, 0, data);
     }
 }
 
 Class_00021DC0::~Class_00021DC0() {
-    s32 temp_v1;
-
-    temp_v1 = this->unk8;
-    if (temp_v1 == 0) {
-
-    } else {
-        Heap_Free(this->unkC, 0, temp_v1);
+    s32 data = this->unk8;
+    if (data != 0) {
+        Heap_Free(this->unkC, 0, data);
     }
 }
 

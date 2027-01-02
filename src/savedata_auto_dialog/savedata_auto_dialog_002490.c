@@ -90,9 +90,7 @@ u8 func_000024E8(void) {
 }
 
 s32 func_000024F4(void) {
-    if (D_00020A20 == 0) {
-
-    } else {
+    if (D_00020A20 != 0) {
         ((M2C_UNK (*)(void *))D_00020A20->vptr->fn0C)(D_00020A20);
         func_000026EC((s32) D_00020A1C);
     }
@@ -992,9 +990,7 @@ Str_00003AAC::~Str_00003AAC() {
 }
 
 VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }

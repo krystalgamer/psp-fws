@@ -121,17 +121,11 @@ Class_0001FD00::~Class_0001FD00() {
 
 #if FW_VERSION == 100
 void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        ((void (*)(s32)) func_00011BDC)(temp_v0);
+    s32 obj14 = arg0->unk14;
+    if (obj14 != 0) {
+        ((void (*)(s32)) func_00011BDC)(obj14);
     }
-    if (arg0->unk18 == 0) {
-
-    } else {
+    if (arg0->unk18 != 0) {
         func_0001244C(arg0->unk18, arg1);
     }
     arg1->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));
@@ -140,17 +134,11 @@ void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->unk14;
-    if (temp_v0 == 0) {
-
-    } else {
-        func_00011BDC(temp_v0);
+    s32 obj14 = arg0->unk14;
+    if (obj14 != 0) {
+        func_00011BDC(obj14);
     }
-    if (arg0->unk18 == 0) {
-
-    } else {
+    if (arg0->unk18 != 0) {
         func_0001244C(arg0->unk18, arg1);
     }
     arg1->paf::PhHandler::SetCallBack(0x2000B, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_000173B0), (void*) (arg0));

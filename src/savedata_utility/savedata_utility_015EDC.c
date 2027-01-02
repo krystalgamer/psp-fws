@@ -71,17 +71,17 @@ void VStrArray::PushBack(const VStr &s) {
 }
 
 void func_00016058(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
+    s32 count;
+    s32 last;
 
     ((SuMem_00000464 *) ((arg0->unk00 + (arg0->unk04 * 0xC)) - 0xC))->~SuMem_00000464();
-    temp_v1 = arg0->unk04 - 1;
-    temp_v0 = arg0->unk08;
-    arg0->unk04 = temp_v1;
-    if (temp_v1 >= (temp_v0 - 0x14)) {
+    last = arg0->unk04 - 1;
+    count = arg0->unk08;
+    arg0->unk04 = last;
+    if (last >= (count - 0x14)) {
 
     } else {
-        func_000160CC((s32) arg0, temp_v0 - 0xA);
+        func_000160CC((s32) arg0, count - 0xA);
     }
 }
 

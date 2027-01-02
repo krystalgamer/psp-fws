@@ -12,13 +12,13 @@ s32 func_00011F2C(SfFile *f, const char *key, void **out, s32 *size) {
     u32 max;
     s32 r;
 
-    if (unlikely(func_0001B830(f, key, &entry) != 0)) {
+    if (unlikely(sceSystemFileGetIndex(f, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (unlikely(func_0001B688(f, entry, out) != 0)) {
+    if (unlikely(sceSystemFileGetValuePtr(f, entry, out) != 0)) {
         return 0x80083007;
     }
-    r = func_0001CACC(f, entry, &name, (u32 *) size, &max);
+    r = sceSystemFileGetIndexInfo(f, entry, &name, (u32 *) size, &max);
     r = r == 0;
     r = -r;
     r &= 0x7FF7CFF9;

@@ -343,13 +343,11 @@ void func_0000F298(SuJobSlot *slot, s32 arg1, s32 arg2) {
 }
 
 s32 func_0000CA04(SuJobSlot *slot, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((slot->state & 0x18) == 0) || (arg1 != slot->curIndex)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0000CA2C(SuStateObj *arg0) {
@@ -361,13 +359,11 @@ s32 func_0000CA3C(SuJobSlot *slot) {
 }
 
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 1;
+    s32 ret = 1;
     if (((((u8)arg0->flags ^ 1) & 1) == 0) || (arg1 != arg0->unk10)) {
-        var_v1 = 0;
+        ret = 0;
     }
-    return var_v1;
+    return ret;
 }
 
 s32 func_0000CA78(SuJobSlot *slot) {
@@ -375,11 +371,9 @@ s32 func_0000CA78(SuJobSlot *slot) {
 }
 
 void func_0000F3D4(SuJobSlot *slot) {
-    s32 temp_v0;
-
-    temp_v0 = slot->jobId;
-    if (temp_v0 != 0) {
-        Job_Cancel(0, temp_v0);
+    s32 jobId = slot->jobId;
+    if (jobId != 0) {
+        Job_Cancel(0, jobId);
         slot->state = 1;
         slot->jobId = 0;
     }

@@ -481,22 +481,16 @@ VList::VList(const VAlloc &) : count(0) {
     this->head->next = this->head;
 }
 
-void func_00010BE0(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
-
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
-        do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+void func_00010BE0(VList *list) {
+    VListNode *head = list->head;
+    VListNode *node = head->next;
+    while (node != head) {
+        VListNode *next = node->next;
+        sce_paf_private_free2(node);
+        head = list->head;
+        node = next;
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(head);
 }
 #endif
 

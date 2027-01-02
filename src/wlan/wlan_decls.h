@@ -255,12 +255,46 @@ typedef struct {
     u32 unk3C;
 } SceWlanWakeScan;
 
+typedef struct {
+    u8 b[2];
+} SceWlanBytes2;
+
+/* unaligned MAC address copy */
+typedef struct {
+    u8 b[6];
+} SceWlanBytes6;
+
+/* stored part of a BSS report (field names inferred) */
+typedef struct {
+    SceWlanBytes6 src;          /* 0x00 */
+    SceWlanBytes6 bssid;        /* 0x06 */
+    SceWlanBytes2 unk0C;
+    SceWlanBytes2 peerMask;     /* 0x0E one bit per station of the group */
+    u8 elements[0];             /* 0x10 */
+} SceWlanBssInfo;
+
+/* the firmware's BSS table: header and one record per station */
+typedef struct {
+    u8 unk00[0x10];
+    SceWlanBytes2 entSize;      /* 0x10 */
+    SceWlanBytes2 entCount;     /* 0x12 */
+} SceWlanBssReportHdr;
+
+typedef struct {
+    SceWlanBytes6 src;          /* 0x00 */
+    SceWlanBytes6 bssid;        /* 0x06 */
+    u8 unk0C[8];
+    SceWlanBytes2 unk14;
+    SceWlanBytes2 peerMask;     /* 0x16 */
+    u8 elements[0];             /* 0x18 */
+} SceWlanBssReport;
+
 /* scan result entry */
 typedef struct {
     u8 bssid[6];                /* 0x00 */
     u16 len;                    /* 0x06 length of the element part of info */
     u32 flags;                  /* 0x08 bit 0: new */
-    u8 *info;                   /* 0x0C */
+    SceWlanBssInfo *info;       /* 0x0C */
 } SceWlanBssEnt;
 
 typedef struct {
@@ -275,15 +309,6 @@ typedef struct {
     SceWlanCisEnt ent[7];       /* 0x06 */
 } SceWlanChipInfo;
 typedef char chk_SceWlanChipInfo[(sizeof(SceWlanChipInfo) == 0x3E) ? 1 : -1];
-
-typedef struct {
-    u8 b[2];
-} SceWlanBytes2;
-
-/* unaligned MAC address copy */
-typedef struct {
-    u8 b[6];
-} SceWlanBytes6;
 
 typedef struct {
     u8 code;
