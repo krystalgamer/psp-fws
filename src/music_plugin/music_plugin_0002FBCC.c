@@ -4871,16 +4871,16 @@ Class_0005E718::~Class_0005E718() {
     func_00035C84(this);
 }
 
-extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
+extern "C" s32 func_00035A8C(Class_0005E718 *file, const char *path) {
     s32 r = 0x80070057;
-    if (arg1 != 0) {
+    if (path != 0) {
         r = 0x8000FFFF;
-        if (arg0[4] == 0) {
-            s32 fd = sceIoOpen(arg1, 1, 0);
-            *(s32 *)(arg0 + 8) = fd;
+        if (file->unk4 == 0) {
+            s32 fd = sceIoOpen(path, 1, 0);
+            file->unk8 = fd;
             r = 0x80070005;
             if (fd >= 0) {
-                arg0[4] = 1;
+                file->unk4 = 1;
                 r = 0;
             }
         }
@@ -4911,8 +4911,8 @@ s32 func_00035B4C(MusicMainObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-extern "C" s32 func_00035BD0(s32 *a0, s32 off, s32 whence) {
-    return (sceIoLseek(a0[2], off, whence) < 0) ? (s32)0x80004005 : 0;
+extern "C" s32 func_00035BD0(Class_0005E718 *file, s32 off, s32 whence) {
+    return (sceIoLseek(file->unk8, off, whence) < 0) ? (s32)0x80004005 : 0;
 }
 
 extern "C" s32 func_00035C14(Class_0005E718 *obj, s32 arg1) {
@@ -4941,10 +4941,10 @@ extern "C" s32 func_00035C84(Class_0005E718 *arg0) {
     return 0;
 }
 
-u8 func_00035CCC(s32 *arg0, s32 arg1) {
+u8 func_00035CCC(Class_0005E718 *file, s32 off) {
     u8 r = 0;
-    if (arg1 >= 0 && arg0[5] >= arg1 + 1) {
-        r = ((u8 *) arg0[3])[arg1];
+    if (off >= 0 && file->unk14 >= off + 1) {
+        r = file->unkC[off];
     }
     return r;
 }

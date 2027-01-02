@@ -1116,79 +1116,80 @@ s32 func_00043CB0(s32 arg0, s32 *arg1) {
     return 0;
 }
 
-void func_00043CBC(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk3C = arg1;
+void func_00043CBC(Class_0005FB00 *dec, s32 speed) {
+    dec->speed = speed;
 }
 
-s32 func_00043CC4(MusicMainObj *arg0) {
-    return arg0->unk3C;
+s32 func_00043CC4(Class_0005FB00 *dec) {
+    return dec->speed;
 }
 
-extern "C" s32 func_00043CCC(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00043CCC(Class_0005FB00 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x40) = arg1;
-    *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->startMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-extern "C" s32 func_00043D48(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00043D48(Class_0005FB00 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x44) = arg1;
-    *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->endMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-s32 func_00043DC4(MusicMainObj *arg0) {
-    return arg0->unk40;
+s32 func_00043DC4(Class_0005FB00 *dec) {
+    return dec->startMs;
 }
 
-s32 func_00043DCC(MusicMainObj *arg0) {
-    return arg0->unk44;
+s32 func_00043DCC(Class_0005FB00 *dec) {
+    return dec->endMs;
 }
 
-extern "C" s32 func_00043DD4(char *arg0) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x48) >= 0) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
-        return *(s32 *)(arg0 + 0x48);
+/* length of the song in ms, -1 if it is not known */
+extern "C" s32 func_00043DD4(Class_0005FB00 *dec) {
+    func_0002DC5C(&dec->m10);
+    if (dec->duration >= 0) {
+        func_0002DC98(&dec->m10);
+        return dec->duration;
     }
-    if (*(s32 *)(arg0 + 0x58) == 0) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    if (dec->reader == 0) {
+        func_0002DC98(&dec->m10);
         return -1;
     }
-    if (func_0004DA5C(*(s32 *)(arg0 + 0x58)) < 0) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    if (func_0004DA5C((s32) dec->reader) < 0) {
+        func_0002DC98(&dec->m10);
         return -1;
     }
-    s32 tmp = -1;
-    if (func_0004DAB0(*(s32 *)(arg0 + 0x58), (s32 *)(arg0 + 0x48), &tmp) == 0) {
-        func_0004DA78(*(s32 *)(arg0 + 0x58));
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    u32 err = -1;
+    if (dec->reader->GetDuration(&dec->duration, &err) == 0) {
+        func_0004DA78((s32) dec->reader);
+        func_0002DC98(&dec->m10);
         return -1;
     }
-    func_0004DA78(*(s32 *)(arg0 + 0x58));
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
-    return *(s32 *)(arg0 + 0x48);
+    func_0004DA78((s32) dec->reader);
+    func_0002DC98(&dec->m10);
+    return dec->duration;
 }
 
-extern "C" s32 func_00043E88(char *arg0) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00043E88(Class_0005FB00 *dec) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(float *)(arg0 + 0x4C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 

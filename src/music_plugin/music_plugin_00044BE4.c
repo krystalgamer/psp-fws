@@ -917,44 +917,44 @@ s32 Self44BE4::Method_4681C(const char *path) {
 #endif
 
 #if FW_VERSION < 201
-void func_0004699C(MusicDecCtx *arg0, s32 arg1) {
-    arg0->unk48 = arg1;
+void func_0004699C(Class_0005FCC0 *dec, s32 speed) {
+    dec->speed = speed;
 }
 
-s32 func_000469A4(MusicDecCtx *arg0) {
-    return arg0->unk48;
+s32 func_000469A4(Class_0005FCC0 *dec) {
+    return dec->speed;
 }
 
-extern "C" s32 func_000469AC(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_000469AC(Class_0005FCC0 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x4C) = arg1;
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->startMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-extern "C" s32 func_00046A28(char *arg0, s32 arg1) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00046A28(Class_0005FCC0 *dec, s32 ms) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(s32 *)(arg0 + 0x50) = arg1;
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->endMs = ms;
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 
-s32 func_00046AA4(MusicDecCtx *arg0) {
-    return arg0->unk4C;
+s32 func_00046AA4(Class_0005FCC0 *dec) {
+    return dec->startMs;
 }
 
-s32 func_00046AAC(MusicMainObj *arg0) {
-    return arg0->unk50;
+s32 func_00046AAC(Class_0005FCC0 *dec) {
+    return dec->endMs;
 }
 #endif
 
@@ -996,14 +996,14 @@ extern "C" s32 func_00046AB4(Self46AB4 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00046B68(char *arg0) {
-    func_0002DC5C((Class_0005E098 *) (arg0 + 0x14));
-    if (*(s32 *)(arg0 + 0x20) != 2) {
-        func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+extern "C" s32 func_00046B68(Class_0005FCC0 *dec) {
+    func_0002DC5C(&dec->m10);
+    if (dec->unk1C != 2) {
+        func_0002DC98(&dec->m10);
         return 0x21;
     }
-    *(float *)(arg0 + 0x5C) = -1.0f;
-    func_0002DC98((Class_0005E098 *) (arg0 + 0x14));
+    dec->curTime = -1.0f;
+    func_0002DC98(&dec->m10);
     return 0;
 }
 

@@ -5394,42 +5394,57 @@ extern s32 D_00060D58;
 extern s32 D_00060D70;
 extern s32 D_00060D88;
 extern M2C_UNK D_00060EB8;
-/* a cached file: 9 slots at D_000620E0 */
 #ifdef __cplusplus
-struct FileSlot22598 {
-    char path[0x100];
-    u8 refcnt;
-    u8 pad101[3];
-    u8 *buf;
-    s32 fd;
-    s32 unk10C;
-    u8 unk110;
-    u8 pad111[7];
-    s64 size64;
-    s32 unk120;
-    void *unk124;
-    s64 unk128;
-    long sema;
-    s32 pad134;
-};
-#endif
-extern s32 D_000620E0;
-struct FileEnt22F24 {
-    u8 pad0[0x104];
-    u8 *page;
-    s32 fd;
-    u8 pad1[4];
-    u8 flags;
-    u8 pad2[7];
-    s64 pos;
+/* a read or write of a file: POS counts pages of 0x4000 bytes, sectors or bytes, depending on the function */
+struct MsIoRequest {
     s8 c0;
     s8 c1;
-    u8 pad3[2];
-    s32 buf;
-    s64 size;
-    s32 sema;
-    u8 pad4[4];
+    u8 *buf;
+    s64 pos;
 };
+struct MsFileInfo {
+    u8 attr; /* 0x80: write protected, 1: read only */
+    s64 size;
+};
+/* the first page of a track file, numbers big-endian (field names inferred) */
+struct MsHeadTrack {
+    u16 lastPage;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4[0x14];
+};
+struct MsHeadPage {
+    char magic[4]; /* "HD-0" */
+    u8 unk4[2];
+    u16 unk6;
+    u8 unk8[4];
+    s32 unkC;
+    u8 unk10[6];
+    u16 trackCount;
+    u32 totalTime;
+    u8 unk1C[4];
+    char title[0x100];
+    char artist[0x250];
+    MsHeadTrack tracks[2];
+    u8 unk3A0[0x3C50];
+    char tailMagic[4];
+    u8 tailUnk4[2];
+    u16 tailUnk6;
+    u8 tailUnk8[4];
+    s32 tailUnkC;
+};
+/* an open file with its first page */
+struct MsFileSlot {
+    char path[0x100];
+    u8 refcnt;
+    u8 *buf;
+    s32 fd;
+    MsFileInfo info;
+    MsIoRequest req;
+    long sema;
+};
+extern MsFileSlot D_000620E0[9];
+#endif
 extern M2C_UNK D_00061028;
 extern s32 D_00061090;
 extern M2C_UNK D_000610F0;
@@ -6843,7 +6858,7 @@ s32 func_00035B00(Class_0005E718 *arg0);
 s32 func_00035B4C(MusicMainObj *arg0, s32 arg1);
 s32 func_00035C14(Class_0005E718 *obj, s32 arg1);
 s32 func_00035C84(Class_0005E718 *obj);
-u8 func_00035CCC(s32 *arg0, s32 arg1);
+u8 func_00035CCC(Class_0005E718 *file, s32 off);
 s32 func_00035CFC(MusicMainObj *arg0, s32 arg1);
 s32 func_00035D38(MusicMainObj *arg0, s32 arg1);
 void func_00035DB8(void *arg0);
@@ -7128,10 +7143,10 @@ void func_000435C8(void);
 s32 func_0004381C(s32);
 s32 func_000438A0(s32);
 s32 func_00043CB0(s32 arg0, s32 *arg1);
-void func_00043CBC(MusicMainObj *arg0, s32 arg1);
-s32 func_00043CC4(MusicMainObj *arg0);
-s32 func_00043DC4(MusicMainObj *arg0);
-s32 func_00043DCC(MusicMainObj *arg0);
+void func_00043CBC(Class_0005FB00 *dec, s32 speed);
+s32 func_00043CC4(Class_0005FB00 *dec);
+s32 func_00043DC4(Class_0005FB00 *dec);
+s32 func_00043DCC(Class_0005FB00 *dec);
 s32 func_00043F38(MusicCommonObj *arg0);
 s32 func_00044620(s32);
 s32 func_00044694(s32);
@@ -7175,10 +7190,10 @@ s32 func_0004681C(struct Self44BE4 *, const char *);
 #else
 s32 func_0004681C(void);
 #endif
-void func_0004699C(MusicDecCtx *arg0, s32 arg1);
-s32 func_000469A4(MusicDecCtx *arg0);
-s32 func_00046AA4(MusicDecCtx *arg0);
-s32 func_00046AAC(MusicMainObj *arg0);
+void func_0004699C(Class_0005FCC0 *dec, s32 speed);
+s32 func_000469A4(Class_0005FCC0 *dec);
+s32 func_00046AA4(Class_0005FCC0 *dec);
+s32 func_00046AAC(Class_0005FCC0 *dec);
 u8 *func_000472B4(MusicMainObj *arg0, s32 *arg1);
 void func_00047304(s32 arg0);
 void func_00047320(s32 arg0);
