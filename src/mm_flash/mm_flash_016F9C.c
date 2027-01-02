@@ -22,8 +22,8 @@ void func_00016F9C(struct Unk_func_00016F9C_0 *arg0, s32 arg1) {
 }
 
 void func_0001700C(struct Unk_func_0001700C_0 *arg0) {
-    func_000170A8((s32) ((u8 *)arg0 + 0x30), *arg0->unk20);
-    func_000170A8((s32) ((u8 *)arg0 + 0x38), *arg0->unk20);
+    func_000170A8((s32) arg0->unk30, *arg0->unk20);
+    func_000170A8((s32) arg0->unk38, *arg0->unk20);
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_016F9C", func_00017050);

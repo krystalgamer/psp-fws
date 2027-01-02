@@ -343,7 +343,7 @@ struct Unk_func_00000520_0 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    u8 padC[0x10];
+    u8 unkC[0x10];
     s32 unk1C;
 };
 
@@ -351,7 +351,7 @@ struct Unk_func_00000558_0 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    u8 padC[0x10];
+    u8 unkC[0x10];
     s32 unk1C;
 };
 
@@ -369,7 +369,8 @@ struct Unk_func_0000119C_0 {
 };
 
 struct Unk_func_00008FBC_0 {
-    u8 pad0[0x38];
+    u8 pad0[0x18];
+    u8 unk18[0x20];
     s32 unk38;
 };
 
@@ -527,6 +528,10 @@ struct Unk_func_00016F9C_0 {
 struct Unk_func_0001700C_0 {
     u8 pad0[0x20];
     s32 *unk20;
+    u8 pad24[0xC];
+    u8 unk30[4];
+    u8 pad34[0x4];
+    u8 unk38[4];
 };
 
 struct Unk_func_00017118_0 {
@@ -810,6 +815,7 @@ struct Unk_func_0002F800_0 {
 struct Unk_func_0002F810_0 {
     u8 pad0[0x4C];
     s32 unk4C;
+    u8 unk50[4];
 };
 
 struct Unk_func_0002F9F0_0 {
@@ -840,6 +846,7 @@ struct Unk_func_000309CC_0 {
 struct Unk_func_00030CF8_0 {
     u8 pad0[0x14];
     s32 unk14;
+    u8 unk18[4];
 };
 
 struct Unk_func_00030FDC_0 {
@@ -895,7 +902,8 @@ struct Unk_func_00037594_0 {
     M2C_UNK *unk6C;
     u8 pad70[0xC];
     s32 unk7C;
-    u8 pad80[0x94];
+    u8 pad80[0x8];
+    u8 unk88[0x8C];
     s32 unk114;
     u8 pad118[0x18];
     M2C_UNK *unk130;
@@ -967,8 +975,18 @@ struct Unk_func_0003D734_0 {
 };
 
 struct Unk_func_0003DC34_0 {
-    u8 pad0[0x2C8];
+    u8 pad0[0x30];
+    u8 unk30[0x158];
+    u8 unk188[0x140];
     void *unk2C8;
+    u8 pad2CC[0x23C];
+    u8 unk508[0x20];
+    u8 unk528[0x20];
+    u8 unk548[0x20];
+    u8 unk568[0xC];
+    u8 unk574[0xC];
+    u8 unk580[0xC];
+    u8 unk58C[4];
 };
 
 struct Unk_func_0003DC34_var_v1 {
@@ -979,8 +997,18 @@ struct Unk_func_0003DC34_var_v1 {
 };
 
 struct Unk_func_0003DCBC_0 {
-    u8 pad0[0x2C8];
+    u8 pad0[0x30];
+    u8 unk30[0x158];
+    u8 unk188[0x140];
     void *unk2C8;
+    u8 pad2CC[0x23C];
+    u8 unk508[0x20];
+    u8 unk528[0x20];
+    u8 unk548[0x20];
+    u8 unk568[0xC];
+    u8 unk574[0xC];
+    u8 unk580[0xC];
+    u8 unk58C[4];
 };
 
 struct Unk_func_0003DCBC_var_v1 {
@@ -1039,16 +1067,21 @@ struct Unk_func_0003E530_var_s1 {
 struct Unk_func_0003E590_0 {
     u8 pad0[0xE8];
     s32 unkE8;
+    u8 padEC[0x18];
+    u8 unk104[4];
 };
 
 struct Unk_func_0003EB08_0 {
     u8 pad0[0xE0];
     s32 unkE0;
     s32 unkE4;
+    u8 padE8[0x1C];
+    u8 unk104[4];
 };
 
 struct Unk_func_0003F104_0 {
-    u8 pad0[0x100];
+    u8 pad0[0x30];
+    u8 unk30[0xD0];
     s32 unk100;
 };
 
@@ -1340,6 +1373,8 @@ struct Unk_func_00052214_0 {
 struct Unk_func_00052214_temp_a3 {
     u8 pad0[0xB];
     u8 unkB;
+    u8 padC[0x8];
+    u8 unk14[4];
 };
 
 struct Unk_func_0005228C_0 {
@@ -1402,6 +1437,7 @@ struct Unk_func_000589E4_temp_v0 {
     u8 unkC;
     u8 padD[0x3];
     s32 unk10;
+    u8 unk14[4];
 };
 
 struct Unk_func_000589E4_temp_v1 {
@@ -1422,11 +1458,15 @@ struct Unk_func_0005A7A4_0 {
 struct Unk_func_0005AF10_0 {
     u8 pad0[0x8];
     s32 unk8;
+    u8 padC[0x4];
+    u8 unk10[4];
 };
 
 struct Unk_func_0005AF64_0 {
     u8 pad0[0x8];
     s32 unk8;
+    u8 padC[0x4];
+    u8 unk10[4];
 };
 
 struct Unk_func_0005AFB8_0 {
@@ -1892,11 +1932,21 @@ struct Unk_func_0008269C_0 {
 struct Unk_func_000837CC_0 {
     s32 unk0;
     s32 unk4;
+    u8 unk8[4];
+    u8 padC[0xC];
+    u8 unk18[4];
+    u8 pad1C[0x4];
+    u8 unk20[4];
 };
 
 struct Unk_func_00083824_0 {
     s32 unk0;
     s32 unk4;
+    u8 unk8[4];
+    u8 padC[0xC];
+    u8 unk18[4];
+    u8 pad1C[0x4];
+    u8 unk20[4];
 };
 
 struct Unk_func_00087A70_0 {
@@ -2301,7 +2351,8 @@ struct Unk_func_00098E88_0 {
 
 struct Unk_func_00099B74_0 {
     void *unk0;
-    u8 pad4[0x70];
+    u8 pad4[0xC];
+    u8 unk10[0x64];
     s32 unk74;
 };
 
@@ -2325,7 +2376,7 @@ struct Unk_func_0009A650_temp_v0 {
 struct Unk_func_0009B0E4_0 {
     s32 unk0;
     s32 unk4;
-    u8 pad8[0xC];
+    u8 unk8[0xC];
     s32 unk14;
 };
 
@@ -2597,7 +2648,9 @@ struct Unk_func_0009DAD8_0 {
 };
 
 struct Unk_func_0009DAE0_0 {
-    u8 pad0[0xFFC];
+    u8 pad0[0x8];
+    u8 unk8[0x5B8];
+    u8 unk5C0[0xA3C];
     struct Unk_Unk_func_0009DAE0_0_FFC *unkFFC;
 };
 

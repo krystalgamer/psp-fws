@@ -1079,7 +1079,7 @@ void func_0002F800(struct Unk_func_0002F800_0 *arg0, s32 arg1) {
 
 void func_0002F810(struct Unk_func_0002F810_0 *arg0, s32 arg1) {
     arg0->unk4C = 0;
-    func_0001D094((s32) ((u8 *)arg0 + 0x50), arg1);
+    func_0001D094((s32) arg0->unk50, arg1);
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_01E9D0", func_0002F830);
@@ -1219,7 +1219,7 @@ void func_00030CF8(struct Unk_func_00030CF8_0 *arg0, s32 arg1) {
     if (arg0->unk14 == 0) {
 
     } else {
-        func_000308AC((u8 *)arg0 + 0x18, arg1 & 0xFF);
+        func_000308AC(arg0->unk18, arg1 & 0xFF);
     }
 }
 
@@ -1611,7 +1611,7 @@ void func_00037594(struct Unk_func_00037594_0 *arg0) {
     if (var_a1 != NULL) {
         do {
             temp_s0_2 = *var_a1;
-            func_00022068((s32) ((u8 *)arg0 + 0x88), var_a1);
+            func_00022068((s32) arg0->unk88, var_a1);
             var_a1 = temp_s0_2;
         } while (temp_s0_2 != NULL);
     }
@@ -1907,7 +1907,7 @@ void func_0003DC34(struct Unk_func_0003DC34_0 *arg0) {
     void *temp_v0;
     struct Unk_func_0003DC34_var_v1 *var_v1;
 
-    func_00050610((u8 *)arg0 + 0x30);
+    func_00050610(arg0->unk30);
     var_v1 = arg0->unk2C8;
     if (var_v1 != NULL) {
         do {
@@ -1917,21 +1917,21 @@ void func_0003DC34(struct Unk_func_0003DC34_0 *arg0) {
             arg0->unk2C8 = temp_v0;
         } while (temp_v0 != NULL);
     }
-    func_00041450((u8 *)arg0 + 0x58C);
-    func_00041450((u8 *)arg0 + 0x580);
-    func_00041450((u8 *)arg0 + 0x574);
-    func_00041450((u8 *)arg0 + 0x568);
-    func_00021E0C((u8 *)arg0 + 0x548);
-    func_00021E0C((u8 *)arg0 + 0x528);
-    func_00021E0C((u8 *)arg0 + 0x508);
-    func_000358EC((u8 *)arg0 + 0x188);
+    func_00041450(arg0->unk58C);
+    func_00041450(arg0->unk580);
+    func_00041450(arg0->unk574);
+    func_00041450(arg0->unk568);
+    func_00021E0C(arg0->unk548);
+    func_00021E0C(arg0->unk528);
+    func_00021E0C(arg0->unk508);
+    func_000358EC(arg0->unk188);
 }
 
 void func_0003DCBC(struct Unk_func_0003DCBC_0 *arg0) {
     void *temp_v0;
     struct Unk_func_0003DCBC_var_v1 *var_v1;
 
-    func_00050610((u8 *)arg0 + 0x30);
+    func_00050610(arg0->unk30);
     var_v1 = arg0->unk2C8;
     if (var_v1 != NULL) {
         do {
@@ -1941,14 +1941,14 @@ void func_0003DCBC(struct Unk_func_0003DCBC_0 *arg0) {
             arg0->unk2C8 = temp_v0;
         } while (temp_v0 != NULL);
     }
-    func_00041450((u8 *)arg0 + 0x58C);
-    func_00041450((u8 *)arg0 + 0x580);
-    func_00041450((u8 *)arg0 + 0x574);
-    func_00041450((u8 *)arg0 + 0x568);
-    func_00021E0C((u8 *)arg0 + 0x548);
-    func_00021E0C((u8 *)arg0 + 0x528);
-    func_00021E0C((u8 *)arg0 + 0x508);
-    func_000358EC((u8 *)arg0 + 0x188);
+    func_00041450(arg0->unk58C);
+    func_00041450(arg0->unk580);
+    func_00041450(arg0->unk574);
+    func_00041450(arg0->unk568);
+    func_00021E0C(arg0->unk548);
+    func_00021E0C(arg0->unk528);
+    func_00021E0C(arg0->unk508);
+    func_000358EC(arg0->unk188);
 }
 
 void func_0003DD44(struct Unk_func_0003DD44_0 *arg0, struct Unk_func_0003DD44_1 *arg1) {
@@ -2021,7 +2021,7 @@ void func_0003E530(s32 arg0, void **arg1) {
 void func_0003E590(struct Unk_func_0003E590_0 *arg0, s32 arg1) {
     arg0->unkE8 = arg1;
     func_0003EA70();
-    func_0003E3B4(arg0, (u8 *)arg0 + 0x104);
+    func_0003E3B4(arg0, arg0->unk104);
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_01E9D0", func_0003E5C4);
@@ -2037,7 +2037,7 @@ void func_0003EACC(void *arg0) {
 void func_0003EB08(struct Unk_func_0003EB08_0 *arg0, s32 arg1, s32 arg2) {
     if (arg0->unkE4 < arg2) {
         if (arg0->unkE0 != arg1) {
-            func_0003E3B4(arg0, (u8 *)arg0 + 0x104);
+            func_0003E3B4(arg0, arg0->unk104);
             arg0->unkE0 = arg1;
         }
         arg0->unkE4 = arg2;
@@ -2050,7 +2050,7 @@ INCLUDE_ASM("nonmatchings/mm_flash_01E9D0", func_0003EBC0);
 
 void func_0003F104(struct Unk_func_0003F104_0 *arg0) {
     if (arg0->unk100 != 0) {
-        func_00050704((u8 *)arg0 + 0x30, arg0, 0);
+        func_00050704(arg0->unk30, arg0, 0);
         arg0->unk100 = 0;
     }
 }

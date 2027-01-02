@@ -125,7 +125,7 @@ void func_00099B74(struct Unk_func_00099B74_0 *arg0) {
             var_v0 = var_v0->unk0;
         } while (var_v0 != NULL);
     }
-    sceHVNetfront_Module_D611E938((s32) ((u8 *)arg0 + 0x10), 0, 0x64);
+    sceHVNetfront_Module_D611E938((s32) arg0->unk10, 0, 0x64);
     arg0->unk74 = 0;
 }
 
@@ -187,7 +187,7 @@ void func_0009B0E4(struct Unk_func_0009B0E4_0 *arg0, s32 arg1) {
     arg0->unk14 = 0;
     arg0->unk14 = func_0009B084(arg1);
     arg0->unk4 = arg1;
-    sceHVNetfront_Module_D611E938((s32) ((u8 *)arg0 + 8), 0, 0xB);
+    sceHVNetfront_Module_D611E938((s32) arg0->unk8, 0, 0xB);
 }
 
 INCLUDE_ASM("nonmatchings/mm_flash_098888", func_0009B13C);
