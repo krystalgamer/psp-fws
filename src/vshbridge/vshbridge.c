@@ -171,7 +171,9 @@ s32 vshCtrlReadBufferPositive(void *pad, s32 count) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshChkregGetPsCode);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshCtrlReadBufferPositive);
@@ -199,7 +201,9 @@ s32 vshRtcSetCurrentTick(u64 *tick) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshRtcSetCurrentTick);
 #endif
 
@@ -245,13 +249,13 @@ s32 vshIdStorageLookup(u16 key, u32 offset, void *buf, u32 len) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/vshbridge", vshIoDevctl);
-
-INCLUDE_ASM("nonmatchings/vshbridge", vshIdStorageLookup);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/vshbridge", vshIoDevctl);
+
+INCLUDE_ASM("nonmatchings/vshbridge", vshIdStorageLookup);
+
 INCLUDE_ASM("nonmatchings/vshbridge", vshIoIoctl);
 #endif
 
@@ -291,7 +295,9 @@ s32 vshAudioSRCOutputBlocking(s32 vol, void *buf) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshVaudioOutputBlocking);
 
 INCLUDE_ASM("nonmatchings/vshbridge", vshAudioSRCOutputBlocking);
@@ -333,7 +339,9 @@ s32 vshLflashFatfmtStartFatfmt(s32 argc, char **argv) {
     setK1(oldK1);
     return ret;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshLflashFatfmtStartFatfmt);
 #endif
 
@@ -596,7 +604,9 @@ s32 vshChkregCheckRegion(u32 umdRegion, u32 psp) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshChkregCheckRegion(u32 umdRegion, u32 psp) {
     u32 oldK1;
     s32 ret;
@@ -1078,7 +1088,9 @@ s32 vshImposeGetStatus(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshImposeGetStatus(void) {
     u32 oldK1;
     s32 ret;
@@ -1102,7 +1114,9 @@ s32 vshImposeSetStatus(s32 status) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshImposeSetStatus(s32 status) {
     u32 oldK1;
     s32 ret;
@@ -1126,7 +1140,9 @@ s32 vshImposeGetParam(s32 param) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshImposeGetParam(s32 param) {
     u32 oldK1;
     s32 ret;
@@ -1150,7 +1166,9 @@ s32 vshImposeSetParam(s32 param, s32 value) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshImposeSetParam(s32 param, s32 value) {
     u32 oldK1;
     s32 ret;
@@ -1174,7 +1192,9 @@ s32 vshImposeChanges(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshImposeChanges(void) {
     u32 oldK1;
     s32 ret;
@@ -1404,7 +1424,9 @@ s32 vshMSAudioInit(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioInit(void) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -1422,7 +1444,9 @@ s32 vshMSAudioEnd(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioEnd(void) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -1460,7 +1484,9 @@ s32 vshMSAudioAuth(s32 a0) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioAuth(s32 a0) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -1478,7 +1504,9 @@ s32 vshMSAudioCheckICV(s32 a0) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioCheckICV(s32 a0) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -1496,7 +1524,9 @@ s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioCheckICVn(s32 a0, s32 a1, s32 a2) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -1514,7 +1544,9 @@ s32 vshMSAudioDeauth(void) {
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 152
 s32 vshMSAudioDeauth(void) {
     if (sceKernelGetUserLevel() < 4) {
         asm volatile("break");
@@ -3166,7 +3198,7 @@ s32 vshKernelLoadExecBufferPlain0(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferPlain0(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferPlain0(size, buf, param);
 }
@@ -3182,7 +3214,7 @@ s32 vshKernelLoadExecBufferPlain(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferPlain(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferPlain(size, buf, param);
 }
@@ -3214,16 +3246,6 @@ s32 func_0000095C(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecBufferPlain0(s32 size, void *buf, void *param) {
-    return sceKernelLoadExecBufferPlain0(size, buf, param);
-}
-
-s32 vshKernelLoadExecBufferPlain(s32 size, void *buf, void *param) {
-    return sceKernelLoadExecBufferPlain(size, buf, param);
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExec(const char *file, void *param) {
     return sceKernelLoadExec(file, param);
@@ -3248,15 +3270,7 @@ s32 vshKernelExitVSH(void) {
     setK1(oldK1);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 vshKernelExitVSH(void) {
-    return sceKernelExitGame();
-}
-#endif
-
-#if FW_VERSION < 103
 s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelLoadExecVSHDiscUpdater(file, param);
@@ -3272,12 +3286,6 @@ s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
         asm volatile("break");
         return 0x80000023;
     }
-    return sceKernelLoadExecVSHDiscUpdater(file, param);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHDiscUpdater(const char *file, void *param) {
     return sceKernelLoadExecVSHDiscUpdater(file, param);
 }
 #endif
@@ -3302,12 +3310,6 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
-    return sceKernelLoadExecVSHDisc(file, param);
-}
-#endif
-
 #if FW_VERSION < 103
 s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     u32 oldK1 = shiftK1Noreorder();
@@ -3324,12 +3326,6 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
         asm volatile("break");
         return 0x80000023;
     }
-    return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
 #endif
@@ -3398,7 +3394,9 @@ s32 vshKernelLoadExecVSHMs3(const char *file, void *param) {
 s32 func_0000095C(void) {
     return sceKernelExitGame();
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelExitVSH(void) {
     return sceKernelExitGame();
 }
@@ -3414,9 +3412,7 @@ s32 vshKernelLoadExecVSHDisk(const char *file, void *param) {
 s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHUsbWlan(size, buf, param);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecVSHMs1(const char *file, void *param) {
     return sceKernelLoadExecVSHMs1(file, param);
 }
@@ -3470,13 +3466,7 @@ s32 vshKernelExitVSHVSH(void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelExitVSHVSH(void *param) {
-    return sceKernelExitVSHVSH(param);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelExitVSHVSH(void *param) {
     return sceKernelExitVSHVSH(param);
 }
@@ -3492,13 +3482,7 @@ s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
-    return sceKernelLoadExecBufferVSHPlain(size, buf, param);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHPlain(size, buf, param);
 }
@@ -3631,13 +3615,7 @@ s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION == 103
-s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
-    return sceKernelLoadExecBufferVSHFromHost(size, buf, param);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
     return sceKernelLoadExecBufferVSHFromHost(size, buf, param);
 }
@@ -3666,7 +3644,9 @@ void vshLflashFatfmtStartFatfmt(void) {
 s32 sceLflashFatfmtStartFatfmt(s32 argc, char **argv) {
 
 }
-#elif FW_VERSION <= 201
+#endif
+
+#if FW_VERSION < 152 || FW_VERSION == 201
 void sceLflashFatfmtStartFatfmt(void) {
 
 }

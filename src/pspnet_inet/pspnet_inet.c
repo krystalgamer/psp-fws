@@ -886,7 +886,7 @@ s32 func_00001624(s32 sock, struct rt_msghdr *rtm, s32 type, void *dst, void *gw
     s32 ret = 0;
 
     pid = sceKernelGetThreadId();
-    if (__builtin_expect(pid < 0, 0)) {
+    if (pid < 0) {
         return pid;
     }
     if (type != 2) {

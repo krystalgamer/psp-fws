@@ -130,14 +130,21 @@ struct Mp3Reader15C1C {
     Mp3Reader15C1C();
     ~Mp3Reader15C1C();
 };
+#endif
 
 #if FW_VERSION == 152
 #define CANCEL_15C1C func_00015B4C
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 #define CANCEL_15C1C func_00015C3C
-#else
+#endif
+
+#if FW_VERSION < 150
 #define CANCEL_15C1C func_000155C8
 #endif
+
+#if FW_VERSION < 201
 static inline void decodeImage15C1C(paf::Image *img, void *job, u8 flag, paf::ImageBuf &buf) {
     if (job != NULL) {
         img->SetCancelFunc((bool (*)(void *))CANCEL_15C1C, job);
@@ -583,9 +590,7 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
@@ -600,26 +605,7 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     func_00012F80(arg0, src);
     return arg0;
 }
-#endif
 
-#if FW_VERSION == 103
-extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    if (func_00015BAC(arg1, arg2, arg3) == 0) {
-        V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
-        ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
-    }
-    s32 *src;
-    if (arg3) {
-        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface1;
-    } else {
-        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface0;
-    }
-    func_00012F80(arg0, src);
-    return arg0;
-}
-#endif
-
-#if FW_VERSION < 150
 extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
     s32 t = arg1->unk0C;
     if (t != 0) {
@@ -691,9 +677,7 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00015BAC(s32, s32, s32);
 
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
@@ -710,9 +694,7 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     func_00012F80(arg0, src);
     return arg0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
     s32 t = arg1->unk0C;
     if (t != 0) {
@@ -819,9 +801,7 @@ extern "C" s32 func_000166C4(s32 *arg0) {
     }
     return res;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00016728(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;

@@ -1114,14 +1114,6 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-PhSlideshowList::~PhSlideshowList() {
-    root = 0;
-    unk4 = 0;
-    arr.Clear();
-}
-#endif
-
 #if FW_VERSION == 100
 void func_00012D9C(PhListOwner *obj) {
     if (obj->list != NULL) {
@@ -1182,15 +1174,14 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 PhSlideshowList::~PhSlideshowList() {
     root = 0;
     unk4 = 0;
     arr.Clear();
 }
-#endif
-
-#if FW_VERSION < 201
 
 // symbol: func_00022604
 extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);

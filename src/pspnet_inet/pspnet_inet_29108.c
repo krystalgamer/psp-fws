@@ -831,7 +831,7 @@ s32 func_0002C4CC(const u8 *cp, u8 *addr, s32 strict){
         val |= (parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8);
         break;
     }
-    if (__builtin_expect(addr != NULL, 1)) {
+    if (addr != NULL) {
         val = __builtin_allegrex_wsbw(val);
         __builtin_memcpy(addr, &val, 4);
     }

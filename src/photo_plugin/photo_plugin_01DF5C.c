@@ -593,14 +593,16 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void PhDcfDir::SetUnique(bool on) {
     unique = on;
     for (u32 i = 0; i < files.Size(); i++) {
         files.At(i)->unk28 = unique;
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_000250E8::Class_000250E8(s32 x) : Class_000250D0(Str_0000389C(D_000250A8)), child(0) {
     unk10 = x;
     unk28 = 1;
@@ -641,18 +643,6 @@ extern "C" Str_0000389C func_0002149C(PhImgItem150 *it) {
 
 Class_000250D0::Class_000250D0(Str_0000389C n) {
     SetName(n.c_str());
-}
-#endif
-
-#if FW_VERSION < 150
-#endif
-
-#if FW_VERSION == 103
-void PhDcfDir::SetUnique(bool on) {
-    unique = on;
-    for (u32 i = 0; i < files.Size(); i++) {
-        files.At(i)->unk28 = unique;
-    }
 }
 #endif
 

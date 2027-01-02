@@ -574,7 +574,9 @@ void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize)
     table->inpt_lastlow = 0x3FF; /* IPPORT_RESERVEDMAX */
     table->inpt_lastport = (u16)D_0002E5EC + (sceNetRand() % (u32)((D_0002E5F0 - D_0002E5EC) + 1));
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void in_pcbinit(struct inpcbtable *table, s32 bindhashsize, s32 connecthashsize) {
     table->inpt_queue.cqh_first = (struct inpcb *)table;
     table->inpt_queue.cqh_last = (struct inpcb *)table;
@@ -654,13 +656,13 @@ void in_pcbdetach(void *v) {
     sceNetFreeInternal(inp);
 }
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014260);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000142CC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void in_setsockaddr(struct inpcb *inp, struct mbuf *nam) {
     struct sockaddr_in *sin;
 
@@ -760,7 +762,7 @@ struct rtentry *in_pcbrtentry(struct inpcb *inp) {
     return ro->ro_rt;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void func_00014588(void) {
     tcp_syn_cache_size = 0x125;
     tcp_syn_cache_limit = 0x280F;
@@ -772,7 +774,7 @@ void func_00014588(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 void func_00014588(void) {
     tcp_syn_cache_size = 0x125;
     D_0002C228 = 0x280F;
@@ -796,11 +798,11 @@ void func_00014588(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00014668);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 extern s32 D_0002E7AC;
 extern s32 D_0002E7B4;
 extern s32 D_0002E7B8;
@@ -863,7 +865,7 @@ void ip_init(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000145F4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 s32 func_00015ADC(struct mbuf *m);
 void func_000161A0(struct mbuf *m, s32 srcrt);
 struct mbuf *func_000150C8(struct ipqent *ipqe, struct ipq *fp);
@@ -1044,11 +1046,13 @@ found:
 bad:
     sceNetMFreem(m);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_input);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 struct mbuf *func_000150C8(struct ipqent *ipqe, struct ipq *fp) {
     struct mbuf *m = ipqe->ipqe_m;
     struct ipqent *nq, *p, *q;
@@ -1169,11 +1173,12 @@ dropfrag:
     sceNetFreeInternal(ipqe);
     return NULL;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000150C8);
 #endif
 
-#if FW_VERSION < 282
 void ip_freef(struct ipq *fp) {
     struct ipqent *q, *p;
 
@@ -1187,35 +1192,12 @@ void ip_freef(struct ipq *fp) {
     sceNetFreeInternal(fp);
     D_0002C57C--;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015278);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
-    struct sockaddr_in *sin;
-
-    sin = (struct sockaddr_in *)&D_0002FF98.ro_dst;
-    if (D_0002FF98.ro_rt == 0 || dst.s_addr != sin->sin_addr.s_addr) {
-        if (D_0002FF98.ro_rt) {
-            RTFREE(D_0002FF98.ro_rt);
-            D_0002FF98.ro_rt = 0;
-        }
-        sin->sin_family = AF_INET;
-        sin->sin_len = sizeof(*sin);
-        sin->sin_addr = dst;
-        rtalloc(&D_0002FF98);
-    }
-    if (D_0002FF98.ro_rt == 0) {
-        return NULL;
-    }
-    return (struct in_ifaddr *)D_0002FF98.ro_rt->rt_ifa;
-}
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 extern struct sockaddr_in D_0002E7CC __attribute__((aligned(4)));
 void func_000161A0(struct mbuf *m, s32 srcrt);
 
@@ -1226,9 +1208,7 @@ struct ip_timestamp_15adc {
     u32 ipt_flg:4,
         ipt_oflw:4;
 } __attribute__((packed));
-#endif
 
-#if FW_VERSION < 153
 s32 func_00015ADC(struct mbuf *m) {
     struct ip *ip = mtod(m, struct ip *);
     u8 *cp, *cp0;
@@ -1400,7 +1380,9 @@ bad:
     D_0002D960.ips_badoptions++;
     return 1;
 }
+#endif
 
+#if FW_VERSION < 282
 struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
     struct sockaddr_in *sin;
 
@@ -1423,26 +1405,12 @@ struct in_ifaddr *ip_rtaddr(struct in_addr dst) {
 #endif
 
 #if FW_VERSION >= 282
-void ip_freef(struct ipq *fp) {
-    struct ipqent *q, *p;
-
-    for (q = fp->ipq_fragq.lh_first; q != NULL; q = p) {
-        p = q->ipqe_q.le_next;
-        sceNetMFreem(q->ipqe_m);
-        LIST_REMOVE(q, ipqe_q);
-        sceNetFreeInternal(q);
-    }
-    LIST_REMOVE(fp, ipq_q);
-    sceNetFreeInternal(fp);
-    D_0002C57C--;
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000156F8);
 
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015BD8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void save_rte(u8 *option, struct in_addr dst) {
     u32 olen;
 
@@ -1453,15 +1421,17 @@ void save_rte(u8 *option, struct in_addr dst) {
     ip_nhops = (olen - 2 - 1) / sizeof(struct in_addr);
     ip_srcrt.dst = dst;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", save_rte);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00015888);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void func_000161A0(struct mbuf *m, s32 srcrt) {
     struct ip *ip = mtod(m, struct ip *);
     struct sockaddr_in *sin;
@@ -1682,7 +1652,9 @@ s32 func_000161F0(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, 
         return 0x5F;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000161F0);
 #endif
 
@@ -1739,7 +1711,7 @@ void ip_drain(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00016830);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 struct mbuf *ip_srcroute(void) {
     struct in_addr *p, *q;
     struct mbuf *m;
@@ -1771,7 +1743,7 @@ struct mbuf *ip_srcroute(void) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_srcroute);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void ip_stripoptions(struct mbuf *m, struct mbuf *mopt) {
     s32 i;
     struct ip *ip = mtod(m, struct ip *);
@@ -1815,7 +1787,7 @@ void ip_stripoptions(struct mbuf *m, struct mbuf *mopt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_stripoptions);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 struct ip_bf {
     u8 ip_hl:4, ip_v:4;
     u8 ip_tos;
@@ -2123,7 +2095,7 @@ bad:
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_output);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen) {
     struct ipoption *p = mtod(opt, struct ipoption *);
     struct mbuf *n;
@@ -2166,7 +2138,9 @@ struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen) {
     ip->ip_len += optlen;
     return (m);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen) {
     struct ipoption *p = mtod(opt, struct ipoption *);
     struct mbuf *n;
@@ -2211,7 +2185,7 @@ struct mbuf *ip_insertoptions(struct mbuf *m, struct mbuf *opt, s32 *phlen) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 s32 ip_optcopy(struct ip *ip, struct ip *jp) {
     u8 *cp, *dp;
     s32 opt, optlen, cnt;
@@ -2243,7 +2217,9 @@ s32 ip_optcopy(struct ip *ip, struct ip *jp) {
     }
     return optlen;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 s32 ip_optcopy(struct ip *ip, struct ip *jp) {
     u8 *cp, *dp;
     s32 opt, optlen, cnt;
@@ -2281,7 +2257,7 @@ s32 ip_optcopy(struct ip *ip, struct ip *jp) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001788C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 s32 ip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **mp) {
     struct inpcb *inp = (struct inpcb *)so->so_pcb;
     struct mbuf *m = *mp;
@@ -2623,7 +2599,7 @@ s32 ip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf 
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 s32 ip_pcbopts(struct mbuf **pcbopt, struct mbuf *m) {
     s32 cnt, optlen;
     u8 *cp;
@@ -3282,7 +3258,9 @@ s32 ip_optlen(struct inpcb *inp) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", ip_optlen);
 #endif
 
@@ -3388,7 +3366,9 @@ void icmp_error(struct mbuf *n, s32 type, s32 code, u32 dest, struct ifnet *dest
 freeit:
 	sceNetMFreem(n);
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 #endif
 
@@ -3396,7 +3376,7 @@ INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", icmp_error);
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018B28);
 #endif
 
-#if FW_VERSION > 152 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00018640);
 #endif
 
@@ -3825,7 +3805,7 @@ s32 icmp_sysctl(s32 *name, u32 namelen, void *oldp, u32 *oldlenp, void *newp, u3
     return error;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void icmp_mtudisc(struct icmp *icp, struct in_addr faddr) {
     struct SceNetInetKeyNode *mc;
     struct sockaddr *dst = (struct sockaddr *)&D_0002E834;
@@ -4019,7 +3999,9 @@ s32 ip_next_mtu(s32 mtu, s32 dir) {
 s32 icmp_ratelimit(const struct in_addr *dst, s32 type, s32 code) {
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_00019A98(const struct in_addr *dst, s32 type, s32 code) {
     return 0;
 }
@@ -4043,11 +4025,11 @@ void icmp_mtudisc_callback_register(void *key) {
     }
 }
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_00019BCC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void func_0001A49C(void) {
     D_0002C270 = 8;
     D_0002C5B4 = 0;
@@ -4082,7 +4064,7 @@ void icmp_mtudisc_timeout(struct rtentry *rt) {
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_000197EC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 #define IN_LOCAL_GROUP_100(i) (((u32)(i) & __builtin_allegrex_wsbw(0xffffff00)) == __builtin_allegrex_wsbw(0xe0000000))
 #define INADDR_ALLHOSTS_100 __builtin_allegrex_wsbw(0xe0000001)
 #define IN_CLASSA_NET_100 __builtin_allegrex_wsbw(0xff000000)
@@ -4403,7 +4385,7 @@ void igmp_sendpkt(struct in_multi *inm, s32 type) {
     ++igmp_stat.igps_snd_reports;
 }
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void func_0001B398(void) {
     func_0002C94C(&igmp_stat, 0, 0x48);
     igmp_timers_are_running = 0;
@@ -4411,7 +4393,7 @@ void func_0001B398(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 void func_0001B398(void) {
     sceNetMemset(&igmp_stat, 0, 0x48);
     igmp_timers_are_running = 0;
@@ -4473,11 +4455,11 @@ void igmp_slowtimo(void) {
     _sce_pspnet_splunlock(s);
 }
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001ABA4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION <= 152
 void rip_input(struct mbuf *m, ...) {
     s32 off, proto;
     struct ip *ip = mtod(m, struct ip *);
@@ -4652,7 +4634,9 @@ s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf
     }
     return (error);
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 s32 rip_ctloutput(s32 op, struct socket *so, s32 level, s32 optname, struct mbuf **m) {
     struct inpcb *inp = (struct inpcb *)so->so_pcb;
     s32 error = 0;
@@ -4933,6 +4917,6 @@ void rip_disconnect(struct inpcb *inp) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_in_cksum2", func_0001B820);
 #endif

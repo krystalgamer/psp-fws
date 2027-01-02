@@ -32,7 +32,9 @@ s32 func_0000DC84(void) {
     }
     return temp_s0;
 }
-#else
+#endif
+
+#if FW_VERSION < 350
 s32 func_0000DC84(void) {
     s32 temp_s0;
 
@@ -229,7 +231,9 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EF40);
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000EFEC);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F130);
-#else
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F14C);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F2A4);
@@ -263,14 +267,15 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F468);
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F4C0);
-#else
+#endif
+
+#if FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0000F700);
 #endif
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023994);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023B30);
-
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023B38);
 
@@ -372,7 +377,6 @@ void func_0001281C(void) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023C38);
-
 #endif
 
 #if FW_VERSION < 350 || FW_VERSION == 352
@@ -406,7 +410,6 @@ void func_0001281C(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023C80);
-
 #endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012860);
@@ -427,7 +430,9 @@ void func_00012B60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     sceVshCommonUtil_0587F20C(&D_000236A4, 4, 0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 350
 void func_00012B60(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000BFF0(0);
     func_00001960();
@@ -463,7 +468,9 @@ void func_00012EC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         sceVshCommonUtil_0587F20C(&D_000236A4, 4, 0);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00012EC4);
 #endif
 
@@ -567,7 +574,6 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00015724);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000157FC);
 
-#if FW_VERSION < 350
 Class_00023D78::~Class_00023D78() {
     s32 temp_v1;
 
@@ -577,19 +583,6 @@ Class_00023D78::~Class_00023D78() {
         this->unk4 = 0;
     }
 }
-#endif
-
-#if FW_VERSION >= 350
-Class_00023D78::~Class_00023D78() {
-    s32 temp_v1;
-
-    temp_v1 = this->unk4;
-    if (temp_v1 != 0) {
-        operator delete[]((void *) (temp_v1));
-        this->unk4 = 0;
-    }
-}
-#endif
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000159CC);
 
@@ -672,13 +665,9 @@ Class_00023E20_3::~Class_00023E20_3() {
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023D78);
 
-#if FW_VERSION < 350 || FW_VERSION == 352
-#endif
-
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023D90);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DA8);
-
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DB8);
 
@@ -686,15 +675,11 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DC8);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DD8);
 
-
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023DF0);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E08);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E20);
-
-
-
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_000164A0);
 
@@ -786,11 +771,6 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017C4C);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023E88);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023EB0);
-
-
-
-
-
 
 Class_00023EB0_5::~Class_00023EB0_5() {
 }
@@ -964,7 +944,6 @@ s32 func_00019F3C(CamObj *arg0) {
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023FC0);
-
 #endif
 
 #if FW_VERSION == 330
@@ -1065,11 +1044,6 @@ INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023ED0);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00023EF8);
 
-
-
-
-
-
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017F20);
 
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_0001814C);
@@ -1167,7 +1141,6 @@ s32 func_00019DD8(struct Unk_func_00019DD8_0 *arg0) {
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00024008);
 
-
 INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00019DE4);
 #endif
 
@@ -1245,30 +1218,24 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017540);
 
 #if FW_VERSION >= 350 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_000240B0);
-
 #endif
 
 #if FW_VERSION >= 310 && FW_VERSION < 350
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00022CA8);
-
 #endif
 
 #if FW_VERSION >= 330 && FW_VERSION < 352
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00024148);
 
-
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_000241E0);
-
 #endif
 
 #if FW_VERSION < 310
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00022AA0);
-
 #endif
 
 #if FW_VERSION < 330
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00024148);
-
 #endif
 
 #if FW_VERSION == 352
@@ -1425,7 +1392,9 @@ void func_0001AE88(void) {
 #if FW_VERSION >= 330
 Class_00022C20::Class_00022C20() {
 }
-#else
+#endif
+
+#if FW_VERSION < 330
 void func_0001AE90(M2C_UNK **arg0) {
     *arg0 = &D_000241E0;
 }
@@ -1438,7 +1407,9 @@ void func_0001AEA0(M2C_UNK **arg0) {
 #if FW_VERSION >= 330
 Class_00022C20::~Class_00022C20() {
 }
-#else
+#endif
+
+#if FW_VERSION < 330
 Class_00022C20_2::~Class_00022C20_2() {
 }
 
@@ -1449,11 +1420,6 @@ INCLUDE_ASM("nonmatchings/camera_plugin_00D554", func_00017F18);
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_000241E0);
 
 INCLUDE_RODATA("nonmatchings/camera_plugin_00D554", D_00022C20);
-
-
-
-
-
 
 Class_00022C20_6::~Class_00022C20_6() {
 }

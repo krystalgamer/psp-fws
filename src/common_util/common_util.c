@@ -1160,8 +1160,8 @@ int vshRegSysconfSetUserName(void *value, int len) {
     int r;
     char *k = D_0000ABA0;
 
-    if (__builtin_expect(len >= 0x80, 0)) {
-        return 0x80108401;
+    if (len >= 0x80) {
+        return (s32) 0x80108401;
     }
     r = vshRegSysconfOpenRegistry(&reg, &h);
     if (r != 0) {
@@ -1236,8 +1236,8 @@ int vshRegSysconfSetTimezoneArea(void *value, int len) {
     int r;
     char *k = D_0000ABD8;
 
-    if (__builtin_expect(len >= 0x30, 0)) {
-        return 0x80108401;
+    if (len >= 0x30) {
+        return (s32) 0x80108401;
     }
     r = vshRegSysconfOpenRegistry(&reg, &h);
     if (r != 0) {

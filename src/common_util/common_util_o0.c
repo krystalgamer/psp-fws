@@ -912,8 +912,9 @@ s32 sysFileSetFormatW(SysFile *f, const void *magic, s32 major, s32 minor) {
     file->header->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
     return 0;
 }
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA3C);
 
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA40);
@@ -929,10 +930,13 @@ INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA7C);
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA90);
 #endif
 
+#if FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileMagic);
 
 INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileDefaultMagic);
+#endif
 
+#if FW_VERSION < 201
 /* "Vs", "Vi", "Vf", or 'F'/'R' and the number of bits */
 char *sysFileTypeToString(char *buf, s32 type) {
     switch (type) {
@@ -1286,26 +1290,6 @@ void sysFileQuickSort(void *base, u32 count, s32 size, SysFileCompare compare) {
     sysFileQuickSort(pivot, smaller, size, compare);
     sysFileQuickSort(last + size, count - smaller - 1, size, compare);
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA3C);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA40);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA54);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA60);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA70);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA7C);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA90);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileMagic);
-
-INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileDefaultMagic);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

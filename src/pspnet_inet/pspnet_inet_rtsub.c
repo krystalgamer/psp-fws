@@ -95,7 +95,9 @@ s32 rtdeletemsg(struct rtentry *rt) {
     }
     return error;
 }
-#else
+#endif
+
+#if FW_VERSION >= 153
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", rtdeletemsg);
 #endif
 
@@ -195,9 +197,6 @@ INCLUDE_RODATA("nonmatchings/pspnet_inet_rtsub", D_0002B7DC);
 #define brdaddr info.rti_info[7]
 #define senderr(e) do { error = (e); goto flush; } while (0)
 
-#endif
-
-#if FW_VERSION < 153
 s32 func_0000D6D0(struct mbuf *m, ...) {
     struct rt_msghdr *rtm = 0;
     struct radix_node *rn = 0;
@@ -388,9 +387,7 @@ flush:
     }
     return error;
 }
-#endif
 
-#if FW_VERSION < 201
 #undef dst
 #undef gate
 #undef netmask
@@ -405,7 +402,6 @@ flush:
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000D6D0);
 #endif
 
-#if FW_VERSION < 282
 void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out) {
 #define metric(f, e) if (which & (f)) out->e = in->e
     metric(RTV_RPIPE, rmx_recvpipe);
@@ -418,7 +414,6 @@ void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out) {
     metric(RTV_EXPIRE, rmx_expire);
 #undef metric
 }
-#endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000DF80);
@@ -444,19 +439,6 @@ void rt_xaddrs(u8 *cp, u8 *cplim, struct rt_addrinfo *rtinfo) {
 #endif
 
 #if FW_VERSION >= 282
-void rt_setmetrics(s32 which, struct rt_metrics *in, struct rt_metrics *out) {
-#define metric(f, e) if (which & (f)) out->e = in->e
-    metric(RTV_RPIPE, rmx_recvpipe);
-    metric(RTV_SPIPE, rmx_sendpipe);
-    metric(RTV_SSTHRESH, rmx_ssthresh);
-    metric(RTV_RTT, rmx_rtt);
-    metric(RTV_RTTVAR, rmx_rttvar);
-    metric(RTV_HOPCOUNT, rmx_hopcount);
-    metric(RTV_MTU, rmx_mtu);
-    metric(RTV_EXPIRE, rmx_expire);
-#undef metric
-}
-
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000DE58);
 #endif
 
@@ -531,7 +513,9 @@ again:
 		*lenp = len;
 	return (0);
 }
-#else
+#endif
+
+#if FW_VERSION >= 153
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000DF08);
 #endif
 
@@ -857,7 +841,9 @@ s32 func_0000E928(struct rtentry *rt, void *v){
 	}
 	return (error);
 }
-#else
+#endif
+
+#if FW_VERSION >= 153
 s32 func_0000E928(struct rtentry *rt, void *v){
 	struct walkarg *w = v;
 	int error = 0, size;
@@ -1190,7 +1176,9 @@ release:
 	_sce_pspnet_splunlock(s);
 	return (error);
 }
-#else
+#endif
+
+#if FW_VERSION >= 153
 INCLUDE_ASM("nonmatchings/pspnet_inet_rtsub", func_0000F040);
 #endif
 

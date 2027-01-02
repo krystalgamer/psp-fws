@@ -206,7 +206,7 @@ s32 sceAtaEnableClkIo(u32 flags) {
     return 0;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000025C(void) {
     s32 neg1 = -1;
     g_ataDrive.driveId = neg1;
@@ -220,8 +220,6 @@ s32 func_0000025C(void) {
     g_ataDrive.state = 0;
     return 0;
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ata", func_0000025C);
 #endif
 
 #if FW_VERSION < 150
@@ -471,43 +469,23 @@ s32 sceAtaWaitBusBusy1(void) {
 INCLUDE_ASM("nonmatchings/ata", sceAtaWaitBusBusy1);
 #endif
 
-#if FW_VERSION == 100
-static inline s32 callAtaCb(void) {
-    SceAtaCallBack *cb = &D_000046A8;
-    s32 r;
-    u32 gp;
-
-    if (D_000046A8.func != NULL) {
-        gp = pspSetGp(cb->gp);
-        r = D_000046A8.func();
-        pspSetGp(gp);
-        if (r != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-static inline s32 callAtaCb(void) {
-    SceAtaCallBack *cb = &D_000046A8;
-    s32 r;
-    u32 gp;
-
-    if (D_000046A8.func != NULL) {
-        gp = pspSetGp(cb->gp);
-        r = D_000046A8.func();
-        pspSetGp(gp);
-        if (r != 0) {
-            return 1;
-        }
-    }
-    return 0;
-}
-#endif
-
 #if FW_VERSION < 150
+static inline s32 callAtaCb(void) {
+    SceAtaCallBack *cb = &D_000046A8;
+    s32 r;
+    u32 gp;
+
+    if (D_000046A8.func != NULL) {
+        gp = pspSetGp(cb->gp);
+        r = D_000046A8.func();
+        pspSetGp(gp);
+        if (r != 0) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 s32 sceAtaWaitBusBusy2(void) {
     s32 i = 0;
     u8 status;
@@ -665,7 +643,9 @@ s32 sceAtaSelectDevice(s8 dev) {
     }
     return ret;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* alternate status read: the wait after a device change */
 static inline void ataReadStatus(void) {
     volatile u32 status;
@@ -696,7 +676,9 @@ s32 sceAtaSelectDevice(s8 dev) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", sceAtaSelectDevice);
 #endif
 
@@ -1566,9 +1548,7 @@ s32 func_00000FF0(s32 id) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceAtaWaitBusBusyIE(void) {
     volatile u8 stat;
     s32 alarm;
@@ -1991,9 +1971,7 @@ INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPortIE);
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckXferReadyIE);
 
 INCLUDE_ASM("nonmatchings/ata", sceAtaCheckPacketCmdCompleteIE);
-#endif
 
-#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPortTS);
 
 s32 sceAtaGetIntrStateFlag(void) {
@@ -2120,7 +2098,9 @@ s32 sceAtaSetupAtaBlock(void) {
     }
     return 0xC021A005;
 }
-#elif FW_VERSION < 200
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 typedef struct {
     u16 lo;
     u16 hi;
@@ -2136,7 +2116,9 @@ s32 sceAtaSetupAtaBlock(void) {
     func_00001810();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", sceAtaSetupAtaBlock);
 #endif
 
@@ -2157,7 +2139,9 @@ loop:
     sceKernelDelayThread(2000);
     return sceAtaWaitBusBusy1();
 }
-#else
+#endif
+
+#if FW_VERSION >= 102
 s32 sceAtaDoSoftResetBit(void) {
     s32 i;
     sceSysregAtaBusClockEnable();
@@ -2256,7 +2240,9 @@ s32 sceAtaGetDriveStat(s32 arg0) {
     }
     return var_v0;
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 sceAtaGetDriveStat(s32 arg0) {
     SceAtaDrive *temp_v0;
     s32 var_v0;
@@ -2285,7 +2271,9 @@ s32 sceAtaIsReadableDriveStat(u32 id) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 sceAtaIsReadableDriveStat(u32 id) {
     SceAtaDrive *temp_v0;
     s32 var_v0;
@@ -2493,7 +2481,7 @@ void func_00001810(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00001810(void) {
     SceAtaAhbBlock *b = func_00002160();
     func_00001EC0(b->pioMode, b->pioArg);
@@ -2509,11 +2497,7 @@ void func_00001810(void) {
     }
     func_00001FFC(b->ahb0, b->ahb1, b->ahb2);
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/ata", func_00001810);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 sceAtaAhbSetupBus(void) {
     SceAtaAhbBlock *b = &D_00004280;
     func_00001EC0(b->pioMode, b->pioArg);
@@ -2530,7 +2514,9 @@ s32 sceAtaAhbSetupBus(void) {
     func_00001FFC(b->ahb0, b->ahb1, b->ahb2);
     return 0;
 }
-#elif FW_VERSION >= 200
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", sceAtaAhbSetupBus);
 #endif
 
@@ -2945,7 +2931,9 @@ void sceAta_driver_4222D6F3(void) {
     ATA_AHB_REG(0x10) = 0;
     asm volatile("sync");
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 void sceAta_driver_4D225674(void) {
     asm volatile("sync");
     ATA_AHB_REG(0x10) = 0;
@@ -2959,7 +2947,9 @@ void sceAta_driver_4D225674(void) {
     ATA_AHB_REG(0x10) = 1;
     asm volatile("sync");
 }
-#else
+#endif
+
+#if FW_VERSION < 150
 void sceAtaAhbEnableIntr(u32 mask) {
     asm volatile("sync");
     ATA_AHB_REG(0x44) = ~mask & 0xFFFF0000;
@@ -3077,7 +3067,9 @@ s32 sceAta_driver_76C0923D(u32 *stat) {
     asm volatile("sync");
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 s32 sceAta_driver_76C0923D(u32 *stat) {
     if (stat == NULL) {
         return 0x800001FF;
@@ -3123,7 +3115,9 @@ void sceAta_driver_F61EAFC0(void) {
     ATA_AHB_REG(0x38) = 0x10100;
     asm volatile("sync");
 }
-#else
+#endif
+
+#if FW_VERSION >= 150
 void sceAta_driver_F61EAFC0(void) {
     ATA_AHB_REG(0x38) = 0x10100;
     asm volatile("sync");

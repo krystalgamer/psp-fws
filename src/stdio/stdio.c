@@ -39,7 +39,9 @@ void func_00000000(void *arg, s32 c) {
         ctx->len = 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/stdio", func_00000000);
 #endif
 
@@ -132,7 +134,9 @@ void func_000001A4(s32 fd, const char *fmt, void *ap) {
     buf.len = 0;
     prnt(func_00000000, &buf, fmt, ap);
 }
-#elif FW_VERSION > 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/stdio", func_000001A4);
 #endif
 
@@ -172,7 +176,6 @@ s32 fdputc(s32 c, s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 330
 #if FW_VERSION == 150
 s32 fdputc(s32 c, s32 fd) {
     char ch = c;
@@ -203,7 +206,8 @@ s32 fdputc(s32 c, s32 fd) {
     }
     return c;
 }
-#else
+#endif
+
 #if FW_VERSION == 152
 s32 fdputc(s32 c, s32 fd) {
     char ch = c;
@@ -234,10 +238,10 @@ s32 fdputc(s32 c, s32 fd) {
     }
     return c;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdputc);
-#endif
-#endif
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -312,7 +316,9 @@ char *fdgets(char *s, s32 fd) {
         }
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 330
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", fdgets);
 #endif
 
@@ -334,7 +340,6 @@ s32 fdputs(const char *s, s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 330
 #if FW_VERSION == 152
 s32 fdputs(const char *s, s32 fd) {
     s32 c;
@@ -345,9 +350,10 @@ s32 fdputs(const char *s, s32 fd) {
         fdputc(c, fd);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/stdio", fdputs);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", fdputs);
 #endif
 
 #if FW_VERSION == 150
@@ -360,7 +366,9 @@ s32 puts(const char *s) {
         fdputc(c, 1);
     return 0;
 }
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 s32 puts(const char *s) {
     s32 c;
 
@@ -370,7 +378,9 @@ s32 puts(const char *s) {
         fdputc(c, 1);
     return 0;
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 330
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 330
 INCLUDE_ASM("nonmatchings/stdio", puts);
 #endif
 
@@ -378,7 +388,9 @@ INCLUDE_ASM("nonmatchings/stdio", puts);
 void puts(s32 arg0) {
     fdputs(arg0, 1);
 }
+#endif
 
+#if FW_VERSION < 152
 s32 fdgetc(s32 fd) {
     u8 c;
     s32 ret;
@@ -392,20 +404,7 @@ s32 fdgetc(s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION == 150
-s32 fdgetc(s32 fd) {
-    u8 c;
-    s32 ret;
-
-    if (D_00001190 != 0) {
-        if (sceIoRead(D_00001560, &c, 1) != 1)
-            return -1;
-    } else if (sceKernelDebugRead(fd, &c, 1) != 1)
-        return -1;
-    return c;
-}
-#elif FW_VERSION == 152
+#if FW_VERSION == 152
 s32 fdgetc(s32 fd) {
     u8 c;
 
@@ -419,9 +418,10 @@ s32 fdgetc(s32 fd) {
         return -1;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/stdio", fdgetc);
 #endif
 
 #if FW_VERSION < 150 || (FW_VERSION >= 282 && FW_VERSION < 330)
@@ -445,7 +445,9 @@ static inline s32 read_fd150(s32 fd) {
 s32 getchar(void) {
     return read_fd150(0);
 }
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 s32 getchar(void) {
     u8 c;
 
@@ -459,11 +461,11 @@ s32 getchar(void) {
         return -1;
     }
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/stdio", getchar);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/stdio", getchar);
+
 INCLUDE_ASM("nonmatchings/stdio", gets);
 #endif
 
@@ -648,7 +650,7 @@ s32 sceKernelStdioLseek(s32 fd, s32 offset, s32 whence) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150 || FW_VERSION == 152
 s32 sceKernelStdioLseek(s32 fd, s32 offset, s32 whence) {
     Kprintf("sysservice.c:%s:(%d, %d, %d)\n", "sceKernelStdioLseek", fd, offset, whence);
     if ((u32)fd < 3)
@@ -695,32 +697,11 @@ s32 sceKernelStdioClose(s32 fd) {
 }
 #endif
 
-#if FW_VERSION < 150
-s32 sceIoOpen(const char *path, s32 flags, s32 mode);
-#endif
-
-#if FW_VERSION == 150
-s32 sceIoOpen(const char *path, s32 flags, s32 mode);
-#endif
-
 #if FW_VERSION < 152
-s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
-    static const char fmt[] = "sysservice.c:%s:(pathname %s, flags 0x%x)\n";
-    static const char name[] = "sceKernelStdioOpen";
-    static const char fmt2[] = "%s: fd=%d\n";
-    s32 fd;
-
-    Kprintf(fmt, name, path, flags);
-    fd = sceIoOpen(path, flags, mode);
-    Kprintf(fmt2, name, fd);
-    if (fd < 0) {
-        return fd;
-    }
-    return fd + 3;
-}
+s32 sceIoOpen(const char *path, s32 flags, s32 mode);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION < 201
 s32 sceKernelStdioOpen(const char *path, s32 flags, s32 mode) {
     static const char fmt[] = "sysservice.c:%s:(pathname %s, flags 0x%x)\n";
     static const char name[] = "sceKernelStdioOpen";
@@ -743,7 +724,7 @@ void module_bootstart(void) {
 }
 #endif
 
-#if FW_VERSION <= 152
+#if FW_VERSION < 201
 s32 func_00000C78(void) {
     s32 on = 1;
     if (sceKernelDipsw(14) == on) {
@@ -781,14 +762,6 @@ s32 func_00000C78(void) {
     D_00001190 = on;
 end:
     return 0;
-}
-#elif FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/stdio", func_00000C78);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 282
-void module_bootstart(void) {
-    func_00000C78();
 }
 #endif
 
@@ -935,7 +908,7 @@ INCLUDE_RODATA("nonmatchings/stdio", D_00001508);
 INCLUDE_RODATA("nonmatchings/stdio", D_0000151C);
 #endif
 
-#if FW_VERSION >= 282
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/stdio", func_00000C78);
 #endif
 
@@ -943,7 +916,7 @@ INCLUDE_ASM("nonmatchings/stdio", func_00000C78);
 INCLUDE_ASM("nonmatchings/stdio", module_bootstart);
 #endif
 
-#if FW_VERSION >= 282 && FW_VERSION < 330
+#if FW_VERSION >= 150 && FW_VERSION < 330
 void module_bootstart(void) {
     func_00000C78();
 }
@@ -1038,13 +1011,13 @@ s32 sceKernelStderrReopen(const char *file, s32 flags, s32 mode) {
     }
     return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 330
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStdoutReopen);
-
-INCLUDE_ASM("nonmatchings/stdio", sceKernelStderrReopen);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 330
+INCLUDE_ASM("nonmatchings/stdio", sceKernelStdoutReopen);
+
+INCLUDE_ASM("nonmatchings/stdio", sceKernelStderrReopen);
+
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStdoutReset);
 
 INCLUDE_ASM("nonmatchings/stdio", sceKernelStderrReset);

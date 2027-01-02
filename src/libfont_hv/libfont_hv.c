@@ -436,7 +436,7 @@ INCLUDE_ASM("nonmatchings/libfont_hv", func_00003A04);
 
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00003CBC);
 
-#if FW_VERSION >= 260 && FW_VERSION < 340
+#if FW_VERSION >= 260
 s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;
@@ -462,20 +462,7 @@ s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 340
-s32 func_00004204(struct Unk_func_00004204_0 *arg0, s32 *arg1) {
-    s32 temp_a5;
-    u8 temp_a3;
-
-    temp_a5 = ((u32) ((arg0->unk1E8 * arg0->unk1E4) + 7) >> 3) * 2;
-    *arg1 = temp_a5;
-    temp_a3 = arg0->unk1EA;
-    *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 340
+#if FW_VERSION >= 260
 s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
     s32 temp_a5;
     u8 temp_a3;
@@ -501,26 +488,15 @@ s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 340
-s32 func_00004254(struct Unk_func_00004254_0 *arg0, s32 *arg1) {
-    s32 temp_a5;
-    u8 temp_a3;
-
-    temp_a5 = ((u32) ((arg0->unk1F0 * arg0->unk1EC) + 7) >> 3) * 2;
-    *arg1 = temp_a5;
-    temp_a3 = arg0->unk1F2;
-    *arg1 = ((s32) ((temp_a5 + temp_a3) - 1) / (s32) temp_a3) * temp_a3;
-    return 0;
-}
-#endif
-
 INCLUDE_ASM("nonmatchings/libfont_hv", func_000042A4);
 
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00004804);
 
 #if FW_VERSION < 340
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00003EF8);
-#else
+#endif
+
+#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/libfont_hv", func_00004CD8);
 #endif
 
