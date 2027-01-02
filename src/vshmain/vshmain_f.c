@@ -1372,46 +1372,42 @@ s32 vsh_3E00F3B4(void) {
 }
 
 s32 vsh_4A619A1D(void) {
-    if (D_0001AAC4 == 0) {
-
-    } else {
+    if (D_0001AAC4 != 0) {
         vshMSAudioEnd();
     }
     return 0;
 }
 
 u8 vsh_2695A5B8(u8 arg0) {
-    u8 temp_v0;
-
-    temp_v0 = D_0001AAC4;
+    u8 prev = D_0001AAC4;
     D_0001AAC4 = arg0;
-    return temp_v0;
+    return prev;
 }
 
 void func_00015598(VecHeader *arg0, s32 arg1) {
-    s32 temp_v0;
+    s32 p;
 
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
     D_0001AAC8 = arg0;
-    temp_v0 = sce_paf_private_malloc2(arg1);
-    arg0->data = temp_v0;
-    if (temp_v0 != 0) {
+    p = sce_paf_private_malloc2(arg1);
+    arg0->data = p;
+    if (p != 0) {
         arg0->count = arg1;
     }
 }
 
 void func_000251F4(struct Unk_func_000251F4_0 *arg0, s32 arg1) {
-    s32 temp_v0;
+    s32 p;
 
     arg0->unk0 = 0;
     arg0->unk4 = 0;
     arg0->unk8 = 0;
     D_0001AAC8 = arg0;
-    temp_v0 = sce_paf_private_malloc2(arg1);
-    arg0->unk0 = temp_v0;
-    if (temp_v0 != 0) {
+    p = sce_paf_private_malloc2(arg1);
+    arg0->unk0 = p;
+    if (p != 0) {
         arg0->unk4 = arg1;
     }
 }

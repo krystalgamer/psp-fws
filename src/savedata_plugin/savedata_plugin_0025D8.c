@@ -68,7 +68,7 @@ extern "C" void func_000026A0(void) {
     D_00022EE0->list->BlinkEnd(10.0f);
     D_00022EE0->list->ShowItems(200.0f, 0.0f);
     D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
+    void *g = (void *)D_00022EE0->pageMgr->unk58->gui;
 #if FW_VERSION >= 102 && FW_VERSION < 150
     if (g != 0) ((vsh::ContentInfo *)g)->Menu(200.0f, 0.0f);
 #else
@@ -96,9 +96,9 @@ extern "C" void func_0000273C(SuPageCtx *arg0) {
     arg0->list->BlinkStart(0.0f);
     arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(-148.0f, 0.0f, 0.0f, one));
 #if FW_VERSION < 150
-    sceVshCommonGui_01B60A5C((void *) arg0->pageMgr->unk58->unk1C, t, 0.0f);
+    sceVshCommonGui_01B60A5C((void *) arg0->pageMgr->unk58->gui, t, 0.0f);
 #else
-    void *gui = (void *) arg0->pageMgr->unk58->unk1C;
+    void *gui = (void *) arg0->pageMgr->unk58->gui;
     if (gui != 0) {
         sceVshCommonGui_01B60A5C(gui, t, 0.0f);
     }

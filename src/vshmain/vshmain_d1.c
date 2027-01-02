@@ -14,15 +14,13 @@ template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *
 
 #if FW_VERSION == 100
 void func_0001E734(paf::PhHandler *arg0) {
-    paf::PhList *temp_v0;
+    paf::PhList *list;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
-    if (D_0003089C->xmbar == 0) {
-
-    } else {
-        temp_v0 = (paf::PhList *) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu"));
-        if (temp_v0 != NULL) {
-            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
+    if (D_0003089C->xmbar != 0) {
+        list = (paf::PhList *) D_0001A9C0->FindWidget((char const*) ("mlist_optionmenu"));
+        if (list != NULL) {
+            list->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }
@@ -30,15 +28,13 @@ void func_0001E734(paf::PhHandler *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0001E734(paf::PhHandler *arg0) {
-    paf::PhList *temp_v0;
+    paf::PhList *list;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00014A8C), (void*) (0));
-    if (D_0003089C->xmbar == 0) {
-
-    } else {
-        temp_v0 = (paf::PhList *) D_00020E80->FindWidget((char const*) ("mlist_optionmenu"));
-        if (temp_v0 != NULL) {
-            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
+    if (D_0003089C->xmbar != 0) {
+        list = (paf::PhList *) D_00020E80->FindWidget((char const*) ("mlist_optionmenu"));
+        if (list != NULL) {
+            list->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }
@@ -109,15 +105,13 @@ void func_00014B1C(void) {
 extern "C" paf::View *D_0001DEE8;
 
 void func_0001E734(paf::PhHandler *arg0) {
-    paf::PhList *temp_v0;
+    paf::PhList *list;
 
     arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
-    if (D_0003089C->xmbar == 0) {
-
-    } else {
-        temp_v0 = (paf::PhList *) D_0001DEE8->FindWidget((char const*) ("mlist_optionmenu"));
-        if (temp_v0 != NULL) {
-            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
+    if (D_0003089C->xmbar != 0) {
+        list = (paf::PhList *) D_0001DEE8->FindWidget((char const*) ("mlist_optionmenu"));
+        if (list != NULL) {
+            list->SetItemNum((int) (func_000165C8(D_0003089C)));
         }
     }
 }

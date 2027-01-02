@@ -28,8 +28,8 @@ s32 func_000081AC(SceWlanMac *mac) {
     return wlanMsifStart(mac);
 }
 
-s32 func_000082D4(s32 arg0, s32 arg1) {
-    return -(func_000091D4(arg0 + 0xC, arg1) < 0);
+s32 func_000082D4(SceWlanMac *mac, u8 *out) {
+    return -(func_000091D4(&mac->bus, out) < 0);
 }
 
 s32 func_0000ABA0(SceWlanMac *mac) {
@@ -129,10 +129,10 @@ s32 func_000085CC(SceWlanMac *mac, s32 bit) {
     return 0;
 }
 
-s32 func_0000ACEC(void *p) {
+s32 func_0000ACEC(SceWlanMac *mac) {
     u8 v = 0;
 
-    func_000091D4((u8 *)p + 0xC, &v);
+    func_000091D4(&mac->bus, &v);
     return v == 0x88;
 }
 
@@ -167,14 +167,14 @@ s32 func_000080E0(SceWlanMac *mac) {
 #endif
 
 #if FW_VERSION == 150
-s32 func_000082D4(s32 arg0, s32 arg1) {
-    return -(func_000091D4(arg0 + 0xC, arg1) < 0);
+s32 func_000082D4(SceWlanMac *mac, u8 *out) {
+    return -(func_000091D4(&mac->bus, out) < 0);
 }
 #endif
 
 #if FW_VERSION == 152
-s32 func_000082D4(s32 arg0, s32 arg1) {
-    return (func_000091D4(arg0 + 0xC, arg1) >= 0) ? 0 : -1;
+s32 func_000082D4(SceWlanMac *mac, u8 *out) {
+    return (func_000091D4(&mac->bus, out) >= 0) ? 0 : -1;
 }
 #endif
 
@@ -276,10 +276,10 @@ s32 func_000085CC(SceWlanMac *mac, s32 bit) {
     return 0;
 }
 
-s32 func_0000ACEC(void *p) {
+s32 func_0000ACEC(SceWlanMac *mac) {
     u8 v = 0;
 
-    func_000091D4((u8 *)p + 0xC, &v);
+    func_000091D4(&mac->bus, &v);
     return v == 0x88;
 }
 

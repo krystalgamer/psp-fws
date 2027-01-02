@@ -365,9 +365,9 @@ extern "C" void func_0000ED90(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         idx = obj->list->curIndex;
     }
     void *r = func_00012CB4(l, idx);
-    if (r != 0 && func_0000CA3C((SuStateObj *) r) != 0) {
+    if (r != 0 && func_0000CA3C((SuJobSlot *) r) != 0) {
         SdPreviewLoader *p = obj->pageMgr->unk50;
-        if (func_0000CA3C((SuStateObj *) p) != 0) {
+        if (func_0000CA3C(p) != 0) {
             s32 cur = ((SuStateObj *) p)->unk10;
             s32 focus = -1;
             if (obj->list->itemCount != 0) {
@@ -540,8 +540,8 @@ extern "C" void func_0000DB9C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         idx = obj->list->curIndex;
     }
     r = func_00012CB4(l, idx);
-    if (r != 0 && func_0000CA3C((SuStateObj *)(r)) != 0
-        && func_0000CA3C((SuStateObj *)(obj->pageMgr->unk50)) != 0) {
+    if (r != 0 && func_0000CA3C((SuJobSlot *) (r)) != 0
+        && func_0000CA3C(obj->pageMgr->unk50) != 0) {
         func_0000DC30(w, obj);
         w->KillTimerCB(0xCA);
     }
@@ -613,7 +613,7 @@ extern "C" void func_0000DC30(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_00010268(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_000210C4, -1), &dateStr.s);
@@ -646,7 +646,7 @@ extern "C" void func_0000DC30(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00009FB4(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_00010268(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_000210C4, -1), &dateStr.s);
@@ -815,8 +815,8 @@ extern "C" void func_0000F588(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *
         s32 cur = ctx->pageMgr->unk50->curIndex;
         if (cur != ctx->list->GetFocus()) goto stop;
     }
-    if (func_0000CA3C((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
-    if (func_0000CA3C((SuStateObj *)(e)) == 0) return;
+    if (func_0000CA3C(ctx->pageMgr->unk50) == 0) return;
+    if (func_0000CA3C(e) == 0) return;
     if (d->state != 1) goto stop;
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto stop;
     if (w != 0) {
@@ -848,7 +848,7 @@ extern "C" void func_0000F6B8(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_E4B8 str(D_00022710);
-    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->table, e->curIndex);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
         func_00010268(info, lbl, (VWStr *)&str);
@@ -858,7 +858,7 @@ extern "C" void func_0000F6B8(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_000210E4 + WStr_E4B8(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210C4);
@@ -919,8 +919,8 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *
         s32 cur = ctx->pageMgr->unk50->curIndex;
         if (cur != ctx->list->GetFocus()) goto kill;
     }
-    if (func_0000CA3C((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
-    if (func_0000CA3C((SuStateObj *)(e)) == 0) return;
+    if (func_0000CA3C(ctx->pageMgr->unk50) == 0) return;
+    if (func_0000CA3C(e) == 0) return;
     if (d->state != 1) goto kill;
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto kill;
     {
@@ -948,7 +948,7 @@ extern "C" void func_0000E4B8(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_E4B8 str;
-    s32 info = func_00009FB4(ctx->table, e->id);
+    s32 info = func_00009FB4(ctx->table, e->curIndex);
     s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
     func_00010268((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
@@ -956,7 +956,7 @@ extern "C" void func_0000E4B8(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_000210E4 + WStr_E4B8(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 void func_0000E6A0(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
@@ -1179,7 +1179,7 @@ extern "C" void func_0000EB50(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *) buf, 0x100, size);
         str += (D_000210E4 + WStr_E4B8(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 #endif
 
@@ -1197,7 +1197,7 @@ extern "C" void func_0000EB50(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_E4B8 str(D_00021DCC);
-    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->table, e->curIndex);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
         func_00010268(info, lbl, (VWStr *)&str);
@@ -1207,7 +1207,7 @@ extern "C" void func_0000EB50(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_000210E4 + WStr_E4B8(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 #endif
 

@@ -360,13 +360,12 @@ s32 sceNandReadPages(u32 ppn, void *user, void *spare, u32 len) {
 }
 
 s32 sceNandWritePages(u32 ppn, void *user, void *spare, u32 len) {
-    s32 var_a4;
+    s32 mode = (user == NULL) * 0x10;
 
-    var_a4 = (user == NULL) * 0x10;
     if (spare == NULL) {
-        var_a4 |= 0x20;
+        mode |= 0x20;
     }
-    return func_000115B8(ppn, user, spare, len, var_a4);
+    return func_000115B8(ppn, user, spare, len, mode);
 }
 
 s32 sceNandReadPagesRawExtra(u32 ppn, void *user, void *spare, u32 len) {

@@ -142,313 +142,139 @@ extern "C" s32 func_00022E48(const char *product) {
 
 #if FW_VERSION == 100
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_0001AA48 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_0001AA70;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_0001AA7C;
+        delete (paf::Module *) D_0001AA70;
         D_0001AA70 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_0001AA78;
+        delete (paf::Module *) D_0001AA7C;
         D_0001AA7C = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_0001AA74;
+        delete (paf::Module *) D_0001AA78;
         D_0001AA78 = 0;
-        if (temp_s0_4 == 0) {
-            D_0001AA74 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_0001AA74 = 0;
-        }
+        delete (paf::Module *) D_0001AA74;
+        D_0001AA74 = 0;
     }
     D_0001AA48 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 152
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_00021224 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_0002124C;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_00021258;
+        delete (paf::Module *) D_0002124C;
         D_0002124C = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_00021254;
+        delete (paf::Module *) D_00021258;
         D_00021258 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_00021250;
+        delete (paf::Module *) D_00021254;
         D_00021254 = 0;
-        if (temp_s0_4 == 0) {
-            D_00021250 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_00021250 = 0;
-        }
+        delete (paf::Module *) D_00021250;
+        D_00021250 = 0;
     }
     D_00021224 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 151
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_00020E74 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_00020E9C;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_00020EA8;
+        delete (paf::Module *) D_00020E9C;
         D_00020E9C = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_00020EA4;
+        delete (paf::Module *) D_00020EA8;
         D_00020EA8 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_00020EA0;
+        delete (paf::Module *) D_00020EA4;
         D_00020EA4 = 0;
-        if (temp_s0_4 == 0) {
-            D_00020EA0 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_00020EA0 = 0;
-        }
+        delete (paf::Module *) D_00020EA0;
+        D_00020EA0 = 0;
     }
     D_00020E74 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 150
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_00020F64 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_00020F8C;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_00020F98;
+        delete (paf::Module *) D_00020F8C;
         D_00020F8C = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_00020F94;
+        delete (paf::Module *) D_00020F98;
         D_00020F98 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_00020F90;
+        delete (paf::Module *) D_00020F94;
         D_00020F94 = 0;
-        if (temp_s0_4 == 0) {
-            D_00020F90 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_00020F90 = 0;
-        }
+        delete (paf::Module *) D_00020F90;
+        D_00020F90 = 0;
     }
     D_00020F64 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 103
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_0001E278 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_0001E2A0;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_0001E2AC;
+        delete (paf::Module *) D_0001E2A0;
         D_0001E2A0 = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_0001E2A8;
+        delete (paf::Module *) D_0001E2AC;
         D_0001E2AC = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_0001E2A4;
+        delete (paf::Module *) D_0001E2A8;
         D_0001E2A8 = 0;
-        if (temp_s0_4 == 0) {
-            D_0001E2A4 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_0001E2A4 = 0;
-        }
+        delete (paf::Module *) D_0001E2A4;
+        D_0001E2A4 = 0;
     }
     D_0001E278 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 102
 s32 func_000139D0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_v0;
-    s32 var_s2;
+    s32 ret = 0;
 
-    var_s2 = 0;
     if (D_0001DFC4 == 1) {
-        temp_v0 = sceNetAdhocctlTerm();
-        var_s2 = temp_v0;
-        if (temp_v0 == 0) {
-
-        } else {
-            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", temp_v0);
+        ret = sceNetAdhocctlTerm();
+        if (ret != 0) {
+            sce_paf_private_printf("sceNetAdhocctlTerm() failed. ret = %d\n", ret);
         }
-        temp_s0 = D_0001DFEC;
-        if (temp_s0 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0;
-        }
-        temp_s0_2 = D_0001DFF8;
+        delete (paf::Module *) D_0001DFEC;
         D_0001DFEC = 0;
-        if (temp_s0_2 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_2;
-        }
-        temp_s0_3 = D_0001DFF4;
+        delete (paf::Module *) D_0001DFF8;
         D_0001DFF8 = 0;
-        if (temp_s0_3 == 0) {
-
-        } else {
-            delete (paf::Module *) temp_s0_3;
-        }
-        temp_s0_4 = D_0001DFF0;
+        delete (paf::Module *) D_0001DFF4;
         D_0001DFF4 = 0;
-        if (temp_s0_4 == 0) {
-            D_0001DFF0 = 0;
-        } else {
-            delete (paf::Module *) temp_s0_4;
-            D_0001DFF0 = 0;
-        }
+        delete (paf::Module *) D_0001DFF0;
+        D_0001DFF0 = 0;
     }
     D_0001DFC4 -= 1;
-    return var_s2;
+    return ret;
 }
 #endif
 

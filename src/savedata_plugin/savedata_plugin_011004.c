@@ -75,8 +75,9 @@ void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_0001351C(s32 arg0) {
-    return ((Vec12 *) (arg0 + 0x20))->back().unk0;
+/* the name of the page on top */
+const char *func_0001351C(SuHost *host) {
+    return host->pages.back().name;
 }
 #endif
 

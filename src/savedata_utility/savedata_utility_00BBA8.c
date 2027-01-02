@@ -22,7 +22,7 @@ s32 func_000136D8(s32 job) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_00013458((SuStateObj *)this, idx, 1);
+    func_00013458(this, idx, 1);
     if (p == 0) {
         return;
     }
@@ -32,14 +32,14 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     if (p->unk51 != 0) {
         return;
     }
-    if (func_0000BA4C((SuStateObj *)(this)) != 0) {
+    if (func_0000BA4C(this) != 0) {
         return;
     }
     if (q != 0) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000B978((SuStateObj *)(this), 2);
+        func_0000B978(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
         func_000126C0(w, this->jobId);
@@ -50,8 +50,8 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 
 #if FW_VERSION == 102
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_00013458((SuStateObj *)(this), idx, 1);
-    if (func_0000BA4C((SuStateObj *)(this)) != 0) {
+    func_00013458(this, idx, 1);
+    if (func_0000BA4C(this) != 0) {
         return;
     }
     if (p->unk51 != 0) {
@@ -64,7 +64,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000B978((SuStateObj *)(this), 2);
+        func_0000B978(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
         func_000126C0(w, this->jobId);

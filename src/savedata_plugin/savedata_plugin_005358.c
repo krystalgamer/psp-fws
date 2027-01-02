@@ -322,13 +322,13 @@ extern "C" s32 func_00006760(SuListPage *page) {
     if (root != 0) {
         func_000068E0(root);
     }
-    if (func_0000CA3C((SuStateObj *) page->unk50) == 0 && page->unk50->state != 1) {
+    if (func_0000CA3C(page->unk50) == 0 && page->unk50->state != 1) {
         return 0;
     }
     if (func_00011D6C(page) == 0) {
         return 0;
     }
-    return (page->unk58->unk08 & 6) == 0;
+    return (page->unk58->state & 6) == 0;
 }
 #endif
 
@@ -342,13 +342,13 @@ extern "C" s32 func_00006464(SuListPage *page) {
     if (root != 0) {
         func_00006254(root);
     }
-    if (func_0000CA3C((SuStateObj *) page->unk50) == 0 && page->unk50->state != 0) {
+    if (func_0000CA3C(page->unk50) == 0 && page->unk50->state != 0) {
         return 0;
     }
     if (func_00011728(page) == 0) {
         return 0;
     }
-    return (page->unk58->unk08 & 6) == 0;
+    return (page->unk58->state & 6) == 0;
 }
 #endif
 

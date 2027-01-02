@@ -523,11 +523,11 @@ s32 func_0000725C(void) {
     return 0;
 }
 
-s32 func_000072BC(s32 a0, s32 a1) {
+s32 func_000072BC(void *buf, s32 len) {
     if (!(D_00017364 & 4)) {
         return -1;
     }
-    return func_000079E4(D_000184A0, a0, a1, 0);
+    return func_000079E4(D_000184A0, buf, len, 0);
 }
 
 s64 func_000072FC(SceOff off, s32 whence)
@@ -1425,27 +1425,27 @@ void func_00008E78(SceIoIob *iob, const char *path, s32 flags, s32 mode) {
     func_00007E50(iob, path, flags, mode);
 }
 
-s32 func_00008ED4(s32 arg0) {
-    s32 temp_s0;
+s32 func_00008ED4(SceIoIob *iob) {
+    s32 ret;
 
     func_0000E028();
-    temp_s0 = func_00008268(arg0);
+    ret = func_00008268(iob);
     func_0000E028();
-    return temp_s0;
+    return ret;
 }
 
-void func_00008F0C(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void func_00008F0C(SceIoIob *iob, u8 *buf, s32 len) {
     func_0000E028();
-    func_000079E4(arg0->unk10, arg1, arg2, 0);
+    func_000079E4(iob->i_private, buf, len, 0);
 }
 
-s32 func_00008F5C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_s1;
+s32 func_00008F5C(SceIoIob *iob, const u8 *buf, s32 len) {
+    s32 ret;
 
     func_0000E028();
-    temp_s1 = func_0000A3B4(arg0, arg1, arg2);
+    ret = func_0000A3B4(iob, buf, len);
     func_0000E028();
-    return temp_s1;
+    return ret;
 }
 
 s64 func_00008FB4(void *iob, SceOff off, s32 whence) {
@@ -1464,11 +1464,11 @@ s32 func_0000900C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5) {
     return ret;
 }
 
-s32 func_00009094(s32 arg0, s32 arg1) {
+s32 func_00009094(SceIoIob *iob, const char *path) {
     s32 ret;
 
     func_0000E028();
-    ret = func_0000A654(arg0, arg1);
+    ret = func_0000A654(iob, path);
     func_0000E028();
     return ret;
 }
@@ -1482,22 +1482,22 @@ s32 func_000090DC(SceIoIob *iob, const char *path, s32 mode) {
     return ret;
 }
 
-s32 func_00009134(s32 arg0, s32 arg1) {
-    s32 temp_s1;
+s32 func_00009134(SceIoIob *iob, const char *path) {
+    s32 ret;
 
     func_0000E028();
-    temp_s1 = func_0000ABCC(arg0, arg1);
+    ret = func_0000ABCC(iob, path);
     func_0000E028();
-    return temp_s1;
+    return ret;
 }
 
-s32 func_0000917C(s32 arg0, s32 arg1) {
-    s32 temp_s1;
+s32 func_0000917C(SceIoIob *iob, const char *path) {
+    s32 ret;
 
     func_0000E028();
-    temp_s1 = func_0000AE8C(arg0, arg1);
+    ret = func_0000AE8C(iob, path);
     func_0000E028();
-    return temp_s1;
+    return ret;
 }
 
 s32 func_000091C4(SceIoIob *iob) {
@@ -1507,14 +1507,14 @@ s32 func_000091C4(SceIoIob *iob) {
     return 0;
 }
 
-void func_00009254(s32 arg0, M2C_UNK arg1) {
+void func_00009254(SceIoIob *iob, SceIoDirent *dir) {
     func_0000E028();
-    func_0000AFCC(arg0, arg1);
+    func_0000AFCC(iob, dir);
 }
 
-void func_00009290(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void func_00009290(SceIoIob *iob, const char *path, SceIoStat *stat) {
     func_0000E028();
-    func_0000B148(arg0, arg1, arg2);
+    func_0000B148(iob, path, stat);
 }
 
 s32 func_000092DC(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -1526,30 +1526,28 @@ s32 func_000092DC(s32 a0, s32 a1, s32 a2, s32 a3) {
     return ret;
 }
 
-s32 UFatRename(s32 arg0, s32 arg1, s32 arg2) {
-    Kprintf("%s: iob=%p oldname=%s newname=%s\n", "UFatRename", arg0, arg1, arg2);
+s32 UFatRename(SceIoIob *iob, const char *oldname, const char *newname) {
+    Kprintf("%s: iob=%p oldname=%s newname=%s\n", "UFatRename", iob, oldname, newname);
     return 0x8001B000;
 }
 
-s32 UFatChdir(s32 arg0, s32 arg1) {
-    Kprintf((s32) "%s: iob=%p name=%s\n", (s32) "UFatChdir", arg0, arg1);
+s32 UFatChdir(SceIoIob *iob, const char *name) {
+    Kprintf("%s: iob=%p name=%s\n", "UFatChdir", iob, name);
     return 0x8001B000;
 }
 
 s32 func_000093BC(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen) {
-    s32 temp_s0;
+    s32 ret = func_00008444(iob, name, devname, mode, arg, arglen);
 
-    temp_s0 = func_00008444(iob, name, devname, mode, arg, arglen);
     func_0000E028();
-    return temp_s0;
+    return ret;
 }
 
 s32 func_000093E8(SceIoIob *iob) {
-    s32 temp_s0;
+    s32 ret = func_00008D1C(iob);
 
-    temp_s0 = func_00008D1C(iob);
     func_0000E028();
-    return temp_s0;
+    return ret;
 }
 
 #if FW_VERSION >= 150
@@ -3580,8 +3578,9 @@ void func_0000D588(UFatUnit *unit, u8 *ent, s32 first, s32 last, const u8 *name)
     }
 }
 
-s32 func_0000D694(struct Unk_func_0000D694_0 *arg0) {
-    return (arg0->unk2 << 8) | arg0->unk3;
+/* the logical block number of a block, from the spare area of its first page (big endian) */
+s32 func_0000D694(LFlashSpare *spare) {
+    return (spare->lbnHi << 8) | spare->lbnLo;
 }
 
 u16 func_0000D6A8(LFlashDev *dev, u32 lbn) {
@@ -3685,19 +3684,12 @@ s32 func_0000D964(LFlashDev *dev) {
     return 0;
 }
 
-void func_0000D9E0(RebootPart *arg0, s32 arg1, u8 * arg2) {
-    s32 temp_v1;
-    u8 temp_a5;
-    u8 temp_a6;
+void func_0000D9E0(RebootPart *part, s32 page, u8 *data) {
+    s32 secSize = part->secSize;
 
-    temp_v1 = arg0->secSize;
-    memcpy(arg0->buf + (arg1 * temp_v1), arg2, temp_v1);
-    if (arg1 == 0) {
-        temp_a5 = *arg2;
-        temp_a6 = *arg0->buf;
-        if (temp_a6 != temp_a5) {
-            Kprintf("lflash.c:%s:buffer[0] = 0x%02x, data=0x%02x\n", "LFlashBlockBufferWritePage", temp_a6, temp_a5);
-        }
+    memcpy(part->buf + page * secSize, data, secSize);
+    if (page == 0 && part->buf[0] != data[0]) {
+        Kprintf("lflash.c:%s:buffer[0] = 0x%02x, data=0x%02x\n", "LFlashBlockBufferWritePage", part->buf[0], data[0]);
     }
 }
 
@@ -3794,47 +3786,13 @@ s32 func_0000DBB8(void *arg) {
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
-
-    if (&D_0002B79C != NULL) {
-        var_v0 = df_open_locked(arg0, arg1, arg2, arg3, (s32) &D_0002B79C);
-    } else {
-        Kprintf((s32) "lflash.c:%s:Mallocfailed: 0x%08x\n", (s32) "df_open", 0, arg3);
-        var_v0 = 0x8001000C;
+s32 func_0000DC4C(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
+    if (&g_dfFile == NULL) {
+        Kprintf("lflash.c:%s:Mallocfailed: 0x%08x\n", "df_open", 0, mode);
+        return 0x8001000C;
     }
-    return var_v0;
+    return df_open_locked(iob, name, flags, mode, &g_dfFile);
 }
-#endif
-
-#if FW_VERSION == 150
-s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
-
-    if (&D_0002DB34 != NULL) {
-        var_v0 = df_open_locked(arg0, arg1, arg2, arg3, (s32) &D_0002DB34);
-    } else {
-        Kprintf((s32) "lflash.c:%s:Mallocfailed: 0x%08x\n", (s32) "df_open", 0, arg3);
-        var_v0 = 0x8001000C;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION == 151
-s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_v0;
-
-    if (&D_0002DBF4 != NULL) {
-        var_v0 = df_open_locked(arg0, arg1, arg2, arg3, (s32) &D_0002DBF4);
-    } else {
-        Kprintf((s32) "lflash.c:%s:Mallocfailed: 0x%08x\n", (s32) "df_open", 0, arg3);
-        var_v0 = 0x8001000C;
-    }
-    return var_v0;
-}
-#endif
 
 s32 func_0000DC9C(SceIoIob *iob) {
     LFlashDev *dev = &D_0001D890;
@@ -3967,64 +3925,33 @@ LFlashFreeBlock *func_0000CB2C(LFlashFreeBlock *b)
     return ret;
 }
 
-#if FW_VERSION == 151
-s32 func_0000CBB0(s32 arg0) {
+s32 func_0000CBB0(s32 readOnly) {
     static const char str1[] = "lflash.c:%s:(mode %d)\n";
     static const char str2[] = "lflash_read_only_mode";
-    Kprintf((s8 *) str1, str2, arg0);
-    D_0001DA58 = arg0;
+    Kprintf(str1, str2, readOnly);
+    g_lflashReadOnly = readOnly;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-s32 func_0000CBB0(s32 arg0) {
-    static const char str1[] = "lflash.c:%s:(mode %d)\n";
-    static const char str2[] = "lflash_read_only_mode";
-    Kprintf((s8 *) str1, str2, arg0);
-    D_0001D998 = arg0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000CBB0(s32 arg0) {
-    static const char str1[] = "lflash.c:%s:(mode %d)\n";
-    static const char str2[] = "lflash_read_only_mode";
-    Kprintf((s8 *) str1, str2, arg0);
-    D_0001B600 = arg0;
-    return 0;
-}
-#else
+#if FW_VERSION != 100
 s32 func_0000E020(void) {
     return 0;
 }
 #endif
 
-#if FW_VERSION == 100
 s32 func_0000E028(void) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
-    if ((&D_0001D890 != NULL) && (D_0001D890.unk1B4 != 0)) {
-        var_v1 = func_0000E924(&D_0001D890);
-    }
-    return var_v1;
-}
-#else
-s32 func_0000E028(void) {
-    s32 ret;
-
-    ret = 0;
     if ((&D_0001D890 != NULL) && (D_0001D890.unk1B4 != 0)) {
         ret = func_0000E924(&D_0001D890);
+#if FW_VERSION >= 150
         if (ret < 0) {
             Kprintf(D_00015D38, "LFlashSync", ret);
         }
+#endif
     }
     return ret;
 }
-#endif
 
 s32 func_0000E098(void) {
     func_0000FC60();
@@ -4032,10 +3959,9 @@ s32 func_0000E098(void) {
 }
 
 s32 func_0000E0B8(void) {
-    M2C_UNK *temp_v0;
+    const char *name = "del_lflash_driver";
 
-    temp_v0 = "del_lflash_driver";
-    Kprintf("lflash.c:%s:()\n", temp_v0, temp_v0);
+    Kprintf("lflash.c:%s:()\n", name, name);
     return 0;
 }
 
@@ -4543,7 +4469,7 @@ s32 func_0000EBA0(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
                 }
             }
         }
-        lbn = func_0000D694((struct Unk_func_0000D694_0 *)extra);
+        lbn = func_0000D694((LFlashSpare *)extra);
         if (lbn == 0xFFFF) {
             func_0000D754(dev, seg, pbn);
             continue;
@@ -5048,7 +4974,7 @@ s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
     return 0;
 }
 
-s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00010E20(s32 a0, s32 a1, s32 cmd);
 
 extern char D_0001855C[];
 
@@ -5217,14 +5143,14 @@ s32 func_0000FFF8(LFlashDev *dev, u32 lpn, u8 *buf) {
     case 0:
         return 0;
     case (s32)0x80230003: {
-        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        s32 lbn = func_0000D694((LFlashSpare *)spare);
         if (lbn != 0xFFFF) {
             Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
         }
         return 0x80230003;
     }
     case (s32)0x80230009: {
-        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        s32 lbn = func_0000D694((LFlashSpare *)spare);
         if (lbn != 0xFFFF) {
             Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
         }
@@ -5264,16 +5190,12 @@ s32 func_0000ED28(LFlashDev *dev, s32 ppn, void *extra) {
     return 0;
 }
 
-void func_00010328(s32 arg0) {
-    s32 var_a1;
-    s8 *temp_v0;
+void func_00010328(u8 *extra) {
+    s32 i;
 
-    var_a1 = 0;
-    do {
-        temp_v0 = arg0 + var_a1;
-        var_a1 += 1;
-        *temp_v0 = -1;
-    } while (var_a1 < 0xC);
+    for (i = 0; i < 12; i++) {
+        extra[i] = 0xFF;
+    }
 }
 
 s32 func_0001034C(LFlashDev *dev) {
@@ -5560,13 +5482,13 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016A30);
 
 extern char D_00016A30[];
 
-s32 df_dclose(RebootPart *arg0) {
-    Kprintf(D_00016A30, "df_dclose", **arg0->iob);
+s32 df_dclose(RebootPart *part) {
+    Kprintf(D_00016A30, "df_dclose", **part->iob);
     return 0x8001B000;
 }
 
-s32 df_dread(RebootPart *arg0) {
-    Kprintf(D_00016A30, "df_dread", **arg0->iob);
+s32 df_dread(RebootPart *part) {
+    Kprintf(D_00016A30, "df_dread", **part->iob);
     return 0x8001B000;
 }
 
@@ -5598,29 +5520,21 @@ s32 func_00010E14(void) {
     return 0x8001B000;
 }
 
-s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2) {
-    s32 var_v0;
-
-    switch (arg2) {                                 /* irregular */
-    default:
-        var_v0 = 0;
-        break;
+s32 func_00010E20(s32 a0, s32 a1, s32 cmd) {
+    switch (cmd) {
     case 0x3D802:
         func_0000E2F0(&D_0001D890);
-        var_v0 = 0;
-        break;
+        return 0;
     case 0x3D806:
         func_0000F3D8(&D_0001D890);
-        var_v0 = 0;
-        break;
+        return 0;
     case 0x3D805:
-        var_v0 = func_0000E7B0();
-        break;
+        return func_0000E7B0();
     case 0x3D804:
-        var_v0 = func_00010EC8();
-        break;
+        return func_00010EC8();
+    default:
+        return 0;
     }
-    return var_v0;
 }
 
 s32 func_00010EBC(void) {

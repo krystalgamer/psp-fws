@@ -286,7 +286,7 @@ void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const c
 }
 
 Class_0001FEA0::Class_0001FEA0(s32 arg1) {
-    func_0000BD48((SuStateObj *)(this));
+    func_0000BD48((SuJobSlot *) (this));
     this->owner = (SuPageCtx *) arg1;
     this->curIndex = -1;
     this->nextIndex = -1;
@@ -295,35 +295,35 @@ Class_0001FEA0::Class_0001FEA0(s32 arg1) {
 Class_0001FEA0::~Class_0001FEA0() {
 }
 
-void func_0000BD48(SuStateObj *arg0) {
-    arg0->unk08 = 1;
-    arg0->unk0C = 0;
+void func_0000BD48(SuJobSlot *slot) {
+    slot->state = 1;
+    slot->jobId = 0;
 }
 
-void func_0000BD58(SuStateObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0000BD58(SuJobSlot *slot, s32 arg1) {
+    slot->state = arg1;
 }
 
-extern "C" void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk08 & 0x19) {
-        arg0->unk10 = arg1;
-        arg0->unk14 = -1;
+extern "C" void func_0000BD60(SuJobSlot *slot, s32 arg1, s32 arg2) {
+    if (slot->state & 0x19) {
+        slot->curIndex = arg1;
+        slot->nextIndex = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            func_0000BD48((SuStateObj *)(arg0));
+            func_0000BD48((SuJobSlot *) (slot));
         }
     } else {
-        arg0->unk14 = arg1;
-        func_0000BE3C((SuStateObj *)(arg0));
+        slot->nextIndex = arg1;
+        func_0000BE3C(slot);
     }
 }
 
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1) {
+s32 func_0000BDB8(SuJobSlot *slot, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
+    if (!(slot->state & 0x18) || (arg1 != slot->curIndex)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -333,8 +333,8 @@ s32 func_0000BDE0(SuFlagEntry *arg0) {
     return (arg0->flags >> 4) & 1;
 }
 
-s32 func_0000BDF0(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x18) != 0;
+s32 func_0000BDF0(SuJobSlot *slot) {
+    return (slot->state & 0x18) != 0;
 }
 
 s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1) {
@@ -347,18 +347,18 @@ s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0000BE2C(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x19) == 0;
+s32 func_0000BE2C(SuJobSlot *slot) {
+    return (slot->state & 0x19) == 0;
 }
 
-void func_0000BE3C(SuStateObj *arg0) {
+void func_0000BE3C(SuJobSlot *slot) {
     s32 temp_v0;
 
-    temp_v0 = arg0->unk0C;
+    temp_v0 = slot->jobId;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        arg0->unk08 = 1;
-        arg0->unk0C = 0;
+        slot->state = 1;
+        slot->jobId = 0;
     }
 }
 
@@ -386,7 +386,7 @@ extern "C" s32 func_0000BF88(s32 job) {
 
 #if FW_VERSION == 103
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_0000BD60((SuStateObj *)this, idx, 1);
+    func_0000BD60(this, idx, 1);
     if (p == 0) {
         return;
     }
@@ -396,14 +396,14 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     if (p->unk51 != 0) {
         return;
     }
-    if (func_0000BE2C((SuStateObj *)(this)) != 0) {
+    if (func_0000BE2C(this) != 0) {
         return;
     }
     if (q != 0) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000BD58((SuStateObj *)(this), 2);
+        func_0000BD58(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (void ( *)()) func_0000C130, this, -1, -1, (s32 ( *)(int)) func_0000C1B0);
         func_0000AFC4(w, this->jobId);
@@ -414,8 +414,8 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 
 #if FW_VERSION == 102
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_0000BD60((SuStateObj *)(this), idx, 1);
-    if (func_0000BE2C((SuStateObj *)(this)) != 0) {
+    func_0000BD60(this, idx, 1);
+    if (func_0000BE2C(this) != 0) {
         return;
     }
     if (p->unk51 != 0) {
@@ -428,7 +428,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000BD58((SuStateObj *)(this), 2);
+        func_0000BD58(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (void (*)()) func_0000C130, (s32) this, -1, -1, (s32 (*)(s32)) func_0000C1B0);
         func_0000AFC4(w, this->jobId);

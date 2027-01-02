@@ -10,48 +10,48 @@ void bzero(void *s, u32 n) {
 }
 
 #if FW_VERSION == 100
-s32 func_00001D2C(s32 arg0) {
-    s32 var_v0;
+/* toupper */
+s32 func_00001D2C(s32 c) {
+    s32 ret = c;
 
-    var_v0 = arg0;
-    if (look_ctype_table(arg0) & 2) {
-        var_v0 = (arg0 & 0xFF) - 0x20;
+    if (look_ctype_table(c) & 2) {
+        ret = (c & 0xFF) - 0x20;
     }
-    return var_v0;
+    return ret;
 }
 
-s32 func_00001D68(s32 arg0) {
-    s32 var_v0;
+/* tolower */
+s32 func_00001D68(s32 c) {
+    s32 ret = c;
 
-    var_v0 = arg0;
-    if (look_ctype_table(arg0) & 1) {
-        var_v0 = (arg0 & 0xFF) + 0x20;
+    if (look_ctype_table(c) & 1) {
+        ret = (c & 0xFF) + 0x20;
     }
-    return var_v0;
+    return ret;
 }
 #else
 static inline s32 ctype_of(s32 c) {
     return D_00016DF1[c];
 }
 
-s32 func_00002D2C(s32 arg0) {
-    s32 var_v0;
+/* toupper */
+s32 func_00002D2C(s32 c) {
+    s32 ret = c;
 
-    var_v0 = arg0;
-    if (ctype_of(arg0) & 2) {
-        var_v0 = (arg0 & 0xFF) - 0x20;
+    if (ctype_of(c) & 2) {
+        ret = (c & 0xFF) - 0x20;
     }
-    return var_v0;
+    return ret;
 }
 
-s32 func_00002D50(s32 arg0) {
-    s32 var_v0;
+/* tolower */
+s32 func_00002D50(s32 c) {
+    s32 ret = c;
 
-    var_v0 = arg0;
-    if (ctype_of(arg0) & 1) {
-        var_v0 = (arg0 & 0xFF) + 0x20;
+    if (ctype_of(c) & 1) {
+        ret = (c & 0xFF) + 0x20;
     }
-    return var_v0;
+    return ret;
 }
 #endif
 
@@ -59,8 +59,8 @@ s32 look_ctype_table(s32 c) {
     return D_00016DF1[c];
 }
 
-M2C_UNK *get_ctype_table(void) {
-    return &D_00016DF1;
+const u8 *get_ctype_table(void) {
+    return D_00016DF1;
 }
 
 void *memchr(const void *s, s32 c, s32 n) {

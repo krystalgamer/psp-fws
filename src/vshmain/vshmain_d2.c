@@ -1776,12 +1776,12 @@ u8 func_00012088(void) {
 
 #if FW_VERSION == 100
 s32 *func_00012094(s32 *arg0) {
-    void **temp_v0;
+    void **w;
 
     func_0000F360(arg0, 0);
-    temp_v0 = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
-    if (temp_v0 != NULL) {
-        (*(VshMainVt **)temp_v0)->fnAC(temp_v0, arg0, 0);
+    w = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
+    if (w != NULL) {
+        (*(VshMainVt **)w)->fnAC(w, arg0, 0);
     }
     return arg0;
 }
@@ -1789,12 +1789,12 @@ s32 *func_00012094(s32 *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 *func_00012094(s32 *arg0) {
-    void **temp_v0;
+    void **w;
 
     func_00013700(arg0, 0);
-    temp_v0 = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
-    if (temp_v0 != NULL) {
-        (*(VshMainVt **)temp_v0)->fnAC(temp_v0, arg0, 0);
+    w = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
+    if (w != NULL) {
+        (*(VshMainVt **)w)->fnAC(w, arg0, 0);
     }
     return arg0;
 }
@@ -1802,12 +1802,12 @@ s32 *func_00012094(s32 *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 *func_00012094(s32 *arg0) {
-    void **temp_v0;
+    void **w;
 
     func_00010D9C(arg0, 0);
-    temp_v0 = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
-    if (temp_v0 != NULL) {
-        (*(VshMainVt **)temp_v0)->fnAC(temp_v0, arg0, 0);
+    w = ((void **) D_000308BC->paf::View::FindWidget((char const*) ((const char*) &D_00018CA0)));
+    if (w != NULL) {
+        (*(VshMainVt **)w)->fnAC(w, arg0, 0);
     }
     return arg0;
 }
@@ -2355,9 +2355,7 @@ extern "C" void func_00017ED8(u8 on) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00017F64(s32 arg0) {
-    if (D_00020F00 == NULL) {
-
-    } else {
+    if (D_00020F00 != NULL) {
         D_00020F00->vfunc6C(6, arg0);
     }
     if (D_00020F0C != NULL) {
@@ -2427,9 +2425,7 @@ extern "C" void func_000152D0(bool on) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00015364(s32 arg0) {
-    if (D_0001DF60 == NULL) {
-
-    } else {
+    if (D_0001DF60 != NULL) {
         D_0001DF60->vfunc6C(6, arg0);
     }
     if (D_0001DF6C != NULL) {

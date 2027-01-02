@@ -991,9 +991,7 @@ extern "C" void func_00006C4C(paf::PhWidget *, paf::PhTimer *, int, void *) {
 void func_00005ED8(paf::PhHandler *arg0) {
     if (D_0003089C->slots[1].unk0 == 0) {
         if (D_0003089C->slots[2].unk0 == 0) {
-            if (D_0003089C->unk55 == 0) {
-
-            } else {
+            if (D_0003089C->unk55 != 0) {
                 func_0000A0A8((MgrA0A8 *) D_0003089C);
                 arg0->paf::PhHandler::KillTimerCB(0x76);
             }
@@ -1468,11 +1466,9 @@ void func_000074D0(s32 kind, s32 item) {
 
 extern "C" void func_00007714(void);
 extern "C" void func_00007614(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_000120FC(arg0);
-    if (temp_v0 != 0) {
-        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007714);
+    s32 view = func_000120FC(arg0);
+    if (view != 0) {
+        paf::View::Unload((paf::View *)view, (void (*)(const char *))&func_00007714);
     } else {
         func_00006654(D_0003089C->unk120, D_0003089C->unk124);
     }
@@ -1542,14 +1538,12 @@ void func_000061D4(u32 mode) {
 }
 
 void func_00006300(s32 arg0, VshMainObj *arg1) {
-    s32 temp_s0;
+    s32 mode;
 
     if ((D_0003089C->unk56 == 0) && (arg1->unk10 >= 0)) {
-        if (D_0003089C->xmbar == 0) {
-
-        } else {
-            temp_s0 = func_000163A0(D_0003089C);
-            func_00006378(temp_s0, func_00016458(D_0003089C));
+        if (D_0003089C->xmbar != 0) {
+            mode = func_000163A0(D_0003089C);
+            func_00006378(mode, func_00016458(D_0003089C));
         }
     }
 }
@@ -1693,11 +1687,9 @@ void func_00007CF0(s32 kind, s32 item) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00007E44(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_000120FC(arg0);
-    if (temp_v0 != 0) {
-        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007E94);
+    s32 view = func_000120FC(arg0);
+    if (view != 0) {
+        paf::View::Unload((paf::View *)view, (void (*)(const char *))&func_00007E94);
     } else {
         func_00007EC4(((VshMainVer152 *)D_0003089C)->unk38C, ((VshMainVer152 *)D_0003089C)->unk390);
     }
@@ -1935,11 +1927,9 @@ void func_000074D0(s32 kind, s32 item) {
 extern "C" void func_00007664(void);
 extern "C" void func_000076A0(s32 a, s32 b);
 extern "C" void func_00007614(s32 arg0) {
-    s32 temp_v0;
-
-    temp_v0 = func_000120FC(arg0);
-    if (temp_v0 != 0) {
-        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007664);
+    s32 view = func_000120FC(arg0);
+    if (view != 0) {
+        paf::View::Unload((paf::View *)view, (void (*)(const char *))&func_00007664);
     } else {
         func_000076A0(D_0003089C->unk120, D_0003089C->unk124);
     }
@@ -5604,15 +5594,13 @@ void func_00013668(void) {
 
 #if FW_VERSION == 152
 void func_0000A658(s32 arg0, M2C_UNK arg1) {
-    s32 temp_v1;
-    s32 var_a3;
+    s32 col = arg0;
 
-    var_a3 = arg0;
     if ((D_0003089C->unk4C == 8) & (arg0 == 3)) {
-        temp_v1 = D_0003089C->unk152_64;
-        var_a3 = (temp_v1 >= 0) ? temp_v1 : var_a3;
+        s32 next = D_0003089C->unk152_64;
+        col = (next >= 0) ? next : col;
     }
-    D_0003089C->xmbar->Redraw(var_a3, arg1);
+    D_0003089C->xmbar->Redraw(col, arg1);
 }
 #endif
 
@@ -6247,11 +6235,9 @@ Str_0000F020 func_00008C5C(void) {
 }
 
 u8 func_00008D18(u8 arg0) {
-    u8 temp_v0;
-
-    temp_v0 = D_0003089C->unk56;
+    u8 old = D_0003089C->unk56;
     D_0003089C->unk56 = arg0;
-    return temp_v0;
+    return old;
 }
 
 void func_00008D2C(s32 kind, s32 arg) {
@@ -6426,9 +6412,7 @@ VStr &VStr::Append(const char *s, s32 n) {
 
 #if FW_VERSION < 201
 VWStr &VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }

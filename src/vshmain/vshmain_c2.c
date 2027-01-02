@@ -999,34 +999,29 @@ extern "C" void func_0000C864(paf::PhXmBar *bar, paf::PhTimer *t, int id, Unk_D_
 
 #if FW_VERSION == 100
 void func_0000B150(Unk_D_0003089C *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_s0;
-    s32 var_s2;
+    s32 flags = ((VshMainObj *)arg0)->unk90;
+    s32 item;
+    s32 column;
 
-    temp_v1 = ((VshMainObj *)arg0)->unk90;
-    if ((temp_v1 & 0x100) == 0) {
-        if ((temp_v1 & 0x400) == 0) {
-            if (temp_v1 & 0x200) {
-                var_s0 = func_0000A620(arg0, 1);
-                var_s2 = 2;
-            } else {
-                var_s0 = func_0000A620(arg0, 0xB);
-                var_s2 = 0;
-            }
-        } else {
-            var_s0 = func_0000A620(arg0, 4);
-            var_s2 = 3;
-        }
+    if (flags & 0x100) {
+        item = func_0000A620(arg0, 8);
+        column = 4;
+    } else if (flags & 0x400) {
+        item = func_0000A620(arg0, 4);
+        column = 3;
+    } else if (flags & 0x200) {
+        item = func_0000A620(arg0, 1);
+        column = 2;
     } else {
-        var_s0 = func_0000A620(arg0, 8);
-        var_s2 = 4;
+        item = func_0000A620(arg0, 0xB);
+        column = 0;
     }
-    if (var_s0 < 0) {
-        var_s0 = func_0000A620(arg0, 0xB);
-        var_s2 = 0;
+    if (item < 0) {
+        item = func_0000A620(arg0, 0xB);
+        column = 0;
     }
     if (func_0000D738(arg0) != 0) {
-        func_000172DC(arg0, var_s2, var_s0);
+        func_000172DC(arg0, column, item);
     }
 }
 
@@ -3405,15 +3400,12 @@ void func_0000C99C(void *a, Unk_D_0003089C *m) {
 }
 
 s32 func_0000C9CC(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    temp_v0 = ((VshMainVer150_C0 *)arg0)->unkC0;
-    if (temp_v0 != 0) {
-        var_v1 = ((VmMainC0 *) temp_v0)->GetFlag(arg1);
+    s32 ret = 0;
+    s32 c0 = ((VshMainVer150_C0 *)arg0)->unkC0;
+    if (c0 != 0) {
+        ret = ((VmMainC0 *) c0)->GetFlag(arg1);
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -3435,29 +3427,23 @@ extern "C" void func_0000FDE0(void *a, Unk_D_0003089C *m) {
 }
 
 s32 func_0000C9CC(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    temp_v0 = ((VshMainVer150_C0 *)arg0)->unkC0;
-    if (temp_v0 != 0) {
-        var_v1 = func_0000E770(temp_v0, arg1);
+    s32 ret = 0;
+    s32 c0 = ((VshMainVer150_C0 *)arg0)->unkC0;
+    if (c0 != 0) {
+        ret = func_0000E770(c0, arg1);
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 103
 s32 func_0000C9CC(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    temp_v0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
-    if (temp_v0 != 0) {
-        var_v1 = func_0000E770(temp_v0, arg1);
+    s32 ret = 0;
+    s32 c0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
+    if (c0 != 0) {
+        ret = func_0000E770(c0, arg1);
     }
-    return var_v1;
+    return ret;
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
@@ -4131,55 +4117,51 @@ s32 func_0000D738(struct Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 s32 func_0000D7C4(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
 #if FW_VERSION >= 150
-        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
+        ret = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
 #elif FW_VERSION >= 102
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
 #else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
 #endif
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 extern "C" s32 func_00010EF0(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
+        ret = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_0000F190(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 100
 s32 func_0000D804(VshMainObj *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
     }
-    return var_v1;
+    return ret;
 }
 
 void func_0000D844(Unk_D_0003089C *m) {
@@ -4201,13 +4183,12 @@ void func_0000D844(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 152
 extern "C" s32 func_000110E4(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
+        ret = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
     }
-    return var_v1;
+    return ret;
 }
 #endif
 
@@ -5166,12 +5147,10 @@ extern "C" void func_00011C84(Unk_D_0003089C *m) {
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_0000DD94(Unk_D_0003089C *obj) {
-    s32 temp_s0;
-
-    temp_s0 = (s32) obj->unkC0;
-    if (temp_s0 != 0) {
-        func_0001C8D4(temp_s0);
-        operator delete((void *) (temp_s0));
+    s32 c0 = (s32) obj->unkC0;
+    if (c0 != 0) {
+        func_0001C8D4(c0);
+        operator delete((void *) (c0));
         obj->unkC0 = 0;
     }
 }
@@ -5179,11 +5158,9 @@ void func_0000DD94(Unk_D_0003089C *obj) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00011DE4(VshMainVer152 *arg0) {
-    VshMainObj *temp_v1;
-
-    temp_v1 = (VshMainObj *)(arg0->unk338);
-    if (temp_v1 != NULL) {
-        temp_v1->unk14 = -1;
+    VshMainObj *obj338 = (VshMainObj *)(arg0->unk338);
+    if (obj338 != NULL) {
+        obj338->unk14 = -1;
     }
 }
 #endif
@@ -5359,15 +5336,12 @@ extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m) {
 }
 
 s32 func_0000C9CC(void *arg0, s32 arg1) {
-    s32 temp_v0;
-    s32 var_v1;
-
-    var_v1 = 0;
-    temp_v0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
-    if (temp_v0 != 0) {
-        var_v1 = func_0000E770(temp_v0, arg1);
+    s32 ret = 0;
+    s32 c0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
+    if (c0 != 0) {
+        ret = func_0000E770(c0, arg1);
     }
-    return var_v1;
+    return ret;
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
@@ -5572,23 +5546,21 @@ extern "C" s32 func_0000EE78(Unk_D_0003089C *m) {
 }
 
 s32 func_0000D7C4(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
     }
-    return var_v1;
+    return ret;
 }
 
 extern "C" s32 func_0000EF58(Unk_D_0003089C *arg0) {
-    s32 var_v1;
+    s32 ret = 0;
 
-    var_v1 = 0;
     if (arg0->unk54 != 0) {
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+        ret = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
     }
-    return var_v1;
+    return ret;
 }
 
 void func_0000D844(Unk_D_0003089C *m) {
@@ -5862,12 +5834,10 @@ extern "C" void func_0000F664(Unk_D_0003089C *m) {
 }
 
 void func_0000DD94(Unk_D_0003089C *obj) {
-    s32 temp_s0;
-
-    temp_s0 = (s32) obj->unkC0;
-    if (temp_s0 != 0) {
-        func_0001C8D4(temp_s0);
-        operator delete((void *) (temp_s0));
+    s32 c0 = (s32) obj->unkC0;
+    if (c0 != 0) {
+        func_0001C8D4(c0);
+        operator delete((void *) (c0));
         obj->unkC0 = 0;
     }
 }
@@ -6024,17 +5994,10 @@ extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind);
 
 #if FW_VERSION < 150
 s32 func_0000E1AC(s32 arg0) {
-    s32 temp_s0;
-
 #if FW_VERSION == 102 || FW_VERSION == 103
-    temp_s0 = func_0000FC08(arg0, 4);
+    return func_0000FC08(arg0, 4) + func_0000FC08(arg0, 5) <= 0x7D000;
 #else
-    temp_s0 = func_0000E204(arg0, 4);
-#endif
-#if FW_VERSION == 102 || FW_VERSION == 103
-    return (temp_s0 + func_0000FC08(arg0, 5)) <= 0x7D000;
-#else
-    return (temp_s0 + func_0000E204(arg0, 5)) <= 0x7D000;
+    return func_0000E204(arg0, 4) + func_0000E204(arg0, 5) <= 0x7D000;
 #endif
 }
 #endif

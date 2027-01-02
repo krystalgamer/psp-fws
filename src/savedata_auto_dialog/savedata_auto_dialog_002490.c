@@ -487,7 +487,7 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             if (o->list->itemCount != 0) {
                 idx = o->list->curIndex;
             }
-            if (func_0000BDF0((SuStateObj *)(func_0000FC80(l, idx))) != 0) {
+            if (func_0000BDF0((SuJobSlot *) (func_0000FC80(l, idx))) != 0) {
                 func_00002A98(w, o);
                 w->KillTimerCB(0xDC);
             }
@@ -516,7 +516,7 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
     }
-    SuStateObj *e = (SuStateObj *) func_0000FC80(l, idx);
+    SuListItem *e = (SuListItem *) func_0000FC80(l, idx);
     if (e != 0 && func_0000BDF0(e) != 0) {
         func_00002A98(w, o);
         w->KillTimerCB(0xDC);
@@ -537,23 +537,23 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
     if (info->state == 3) {
         SuListItem *def = (SuListItem *)o->pageMgr->unk58;
         if (def == 0) return 1;
-        o->list->vfunc6C((item->id << 16) | 0x30, 1);
+        o->list->vfunc6C((item->curIndex << 16) | 0x30, 1);
         const u16 *txt = def->entry->title;
         if (txt != 0) {
             paf::PhWidget *list = (paf::PhWidget *)o->list;
             WStr2A98 s(txt);
-            list->vfuncB0(&s, (item->id << 16) | 4);
+            list->vfuncB0(&s, (item->curIndex << 16) | 4);
         } else {
             paf::View *v = o->host->GetView24();
             paf::PhWidget *list = (paf::PhWidget *)o->list;
             const u16 *t2 = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)"msgsavedata_cmn_new", -1);
             WStr2A98 s(t2);
-            list->vfuncB0(&s, (item->id << 16) | 4);
+            list->vfuncB0(&s, (item->curIndex << 16) | 4);
         }
         func_00002EE4(w, o, true);
         return 1;
     }
-    if (func_0000E0B4(o, info, item->id) != 0 || func_0000E180(o, info, item->id) != 0) {
+    if (func_0000E0B4(o, info, item->curIndex) != 0 || func_0000E180(o, info, item->curIndex) != 0) {
         func_00002EE4(w, o, true);
         return 1;
     }
@@ -580,7 +580,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView24()->GetTexture("tex_line");
         bool has = tex.ptr != 0;
         if (has) {
-            o->list->SetTexture(tex, (item->id << 16) | 0xA);
+            o->list->SetTexture(tex, (item->curIndex << 16) | 0xA);
 #if FW_VERSION == 102
             tex = (paf::Surface *) 0;
 #endif
@@ -590,7 +590,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
     if (info->titleLen > 0) {
         paf::PhWidget *list = (paf::PhWidget *)o->list;
         WStr2A98 s(info->title);
-        list->vfuncB0(&s, (item->id << 16) | 4);
+        list->vfuncB0(&s, (item->curIndex << 16) | 4);
     }
     w->KillTimerCB(0xC8);
     w->SetInterval(0xC8, 16.0f, func_00002E08, o);
@@ -630,8 +630,8 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     SuListPage *l = obj->pageMgr;
     SuListItem *item = (SuListItem *)(func_0000FC80(l, obj->list->GetFocus()));
     if (item == 0) return;
-    s32 id = item->id;
-    if ((id != obj->list->GetFocus() || item->unk14 != -1) && show == 1) return;
+    s32 id = item->curIndex;
+    if ((id != obj->list->GetFocus() || item->nextIndex != -1) && show == 1) return;
     if (show == 1) {
         col.x = 1.0f;
         col.y = 1.0f;
@@ -651,10 +651,10 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
             List2EE4(obj)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
             
             { paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA); }
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->curIndex << 16) | 0xA); }
 #if FW_VERSION >= 103
             { paf::PhXmList *list = obj->list;
-            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB); }
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->curIndex << 16) | 0xB); }
 #endif
 
             return;
@@ -699,7 +699,7 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
         paf::SurfaceRCPtr<paf::Surface> tex = obj->host->GetView24()->GetTexture("tex_line");
         bool has = tex.ptr != 0;
         if (has) {
-            obj->list->SetTexture(tex, (item->id << 16) | 0xA);
+            obj->list->SetTexture(tex, (item->curIndex << 16) | 0xA);
 #if FW_VERSION == 102
             tex = (paf::Surface *) 0;
 #endif
@@ -708,22 +708,22 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
         {
             paf::PhXmList *list = obj->list;
             paf::View *v = obj->host->GetView24();
-            list->SetTexture(v->GetTexture("tex_line"), (item->id << 16) | 0xA);
+            list->SetTexture(v->GetTexture("tex_line"), (item->curIndex << 16) | 0xA);
         }
         {
             paf::PhXmList *list = obj->list;
             paf::View *v = obj->host->GetView24();
-            list->SetTexture(v->GetTexture("tex_line_s"), (item->id << 16) | 0xB);
+            list->SetTexture(v->GetTexture("tex_line_s"), (item->curIndex << 16) | 0xB);
         }
 #endif
 
     } else {
         obj->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
         { paf::PhXmList *list = obj->list;
-        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA); }
+        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->curIndex << 16) | 0xA); }
 #if FW_VERSION >= 103
         { paf::PhXmList *list = obj->list;
-        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB); }
+        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->curIndex << 16) | 0xB); }
 #endif
 
     }
@@ -757,7 +757,7 @@ extern "C" void func_00003390(paf::PhWidget *w, SuPageCtx *o) {
         return;
     }
     if (info->state == 3 && func_00001870(o) != 3) {
-        info = o->pageMgr->unk5C->unk1C;
+        info = o->pageMgr->unk5C->gui;
     }
     paf::PhXmList *c;
     if (info->state == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
@@ -787,7 +787,7 @@ extern "C" void func_00003390(paf::PhWidget *w, SuPageCtx *o) {
             s.s.Assign((const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1));
         } else {
 #if FW_VERSION != 102
-            const paf::DateTime *dt = (const paf::DateTime *)func_000092F8(o->table, ent->id);
+            const paf::DateTime *dt = (const paf::DateTime *)func_000092F8(o->table, ent->curIndex);
 #else
             const paf::DateTime *dt = (const paf::DateTime *)info->date14;
 #endif
@@ -854,7 +854,7 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
         if (id2 != o->unk38->GetFocus()) {
             return;
         }
-        if (func_0000BDF0((SuStateObj *)(item2)) != 0 && func_0000BDF0((SuStateObj *)(item)) != 0) {
+        if (func_0000BDF0((SuJobSlot *) (item2)) != 0 && func_0000BDF0((SuJobSlot *) (item)) != 0) {
             func_00003390(w, (SuPageCtx *)o);
             w->KillTimerCB(0xCA);
         }
@@ -894,7 +894,7 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
     if (id2 != o->unk38->GetFocus()) {
         return;
     }
-    if (func_0000BDF0((SuStateObj *)(item2)) != 0 && func_0000BDF0((SuStateObj *)(item)) != 0) {
+    if (func_0000BDF0((SuJobSlot *) (item2)) != 0 && func_0000BDF0((SuJobSlot *) (item)) != 0) {
         func_00003390(w, (SuPageCtx *)o);
         w->KillTimerCB(0xCA);
     }

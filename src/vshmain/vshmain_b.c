@@ -54,9 +54,7 @@ VMapVal &VMap::operator[](const Str_00003E3C &key) {
 
 // symbol: func_00003F40
 Str_00003E3C &Str_00003E3C::operator=(const char *s) {
-    s32 n;
-
-    n = 0;
+    s32 n = 0;
     if (s != 0) {
         n = sce_paf_private_strlen(s);
     }
@@ -311,28 +309,25 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     return n;
 }
 
-void *func_0000482C(void **arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
-    VshPtrNode *var_a0;
-    void *var_v0;
-    VshPtrNode *var_v1;
+/* rightmost node of a tree (inferred) */
+void *func_0000482C(void **head) {
+    VshPtrNode *node = (VshPtrNode *) *head;
+    void *last = NULL;
 
-    var_a0 = (VshPtrNode *)(*arg0);
-    var_v0 = NULL;
-    if (var_a0 != NULL) {
-        temp_v0 = var_a0->unk04;
-        if (temp_v0 != NULL) {
-            var_v1 = (VshPtrNode *)(temp_v0);
+    if (node != NULL) {
+        VshPtrNode *right = (VshPtrNode *) node->unk04;
+        if (right != NULL) {
+            VshPtrNode *cur = right;
+            VshPtrNode *next;
             do {
-                temp_v0_2 = var_v1->unk04;
-                var_a0 = (VshPtrNode *)(var_v1);
-                var_v1 = (VshPtrNode *)(temp_v0_2);
-            } while (temp_v0_2 != NULL);
+                next = (VshPtrNode *) cur->unk04;
+                node = cur;
+                cur = next;
+            } while (next != NULL);
         }
-        var_v0 = var_a0;
+        last = node;
     }
-    return var_v0;
+    return last;
 }
 #endif
 

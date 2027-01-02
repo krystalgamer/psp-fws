@@ -1870,9 +1870,9 @@ extern "C" s32 func_000007A0(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
 #endif
 
 #if FW_VERSION < 150
-void func_00000974(SdSaveEntry *arg0, SuSfoData *arg1) {
+void func_00000974(SdSaveEntry *arg0, SdSfoParam *arg1) {
     if (arg1 != NULL) {
-        arg0->unkA30 = arg1->unk500;
+        arg0->unkA30 = arg1->parentalLevel;
     }
 #if FW_VERSION == 100
     func_0000EA3C(arg0, (char *) arg1);
@@ -1907,7 +1907,7 @@ extern "C" s32 func_00000C48(SuStateObj *arg0, SdSaveParam *param, s32 *outNeede
     if (r != 0) {
         goto failed;
     }
-    func_00000974((SdSaveEntry *) arg0, (SuSfoData *) param->title);
+    func_00000974((SdSaveEntry *) arg0, (SdSfoParam *) param->title);
     return param->dataBufSize;
 failed:
     if (r == 0x80083015) {
@@ -1924,7 +1924,7 @@ s32 SuStateObj::CompareEntry(SuStateObj *p) {
     if (r != 0) {
         goto err;
     }
-    func_00000974((SdSaveEntry *) this, (SuSfoData *) &p->unk80);
+    func_00000974((SdSaveEntry *) this, (SdSfoParam *) &p->unk80);
     return p->unk78;
 err:
     if (r == 0x80083015) {
