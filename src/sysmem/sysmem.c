@@ -717,9 +717,49 @@ void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAlloc
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemoryWithOption);
+#if FW_VERSION < 200
+void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt) {
+    SceSysmemUidCB *uid;
+    SceSysmemHeap *heap;
+    s32 ret; /* error code, then the block: pointer held in int, reproduces the original register choice */
+    s32 oldIntr = suspendIntr();
 
+    ret = sceKernelGetUIDcontrolBlockWithType(id, g_HeapType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return NULL;
+    }
+    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    if (opt != NULL)
+        ret = (s32)_AllocHeapMemory(heap, size, opt->align);
+    else
+        ret = (s32)_AllocHeapMemory(heap, size, 0);
+    resumeIntr(oldIntr);
+    return (void *)ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemoryWithOption);
+#endif
+
+#if FW_VERSION < 200
+void *sceKernelAllocHeapMemory(SceUID id, u32 size) {
+    SceSysmemUidCB *uid;
+    s32 ret; /* error code, then the block: pointer held in int, reproduces the original register choice */
+    s32 oldIntr = suspendIntr();
+
+    ret = sceKernelGetUIDcontrolBlockWithType(id, g_HeapType, &uid);
+    if (ret != 0) {
+        ret = 0;
+        resumeIntr(oldIntr);
+        return (void *)ret;
+    }
+    ret = (s32)_AllocHeapMemory(UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap), size, 0);
+    resumeIntr(oldIntr);
+    return (void *)ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemory);
+#endif
 #endif
 
 #if FW_VERSION < 150

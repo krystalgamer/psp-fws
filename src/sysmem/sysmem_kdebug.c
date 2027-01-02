@@ -33,7 +33,12 @@ s32 sceKernelDipswCpTime(void) {
 }
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/sysmem_kdebug", sceKernelIsToolMode);
+s32 sceKernelIsToolMode(void) {
+    if (__builtin_allegrex_ext(D_0000FB84, 30, 1) == 1 || __builtin_allegrex_ext(D_0000FB84, 28, 1) == 1) {
+        return 1;
+    }
+    return 0;
+}
 
 s32 sceKernelIsDevelopmentToolMode(void) {
     return __builtin_allegrex_ext(D_0000FB84, 0x1E, 1);
@@ -76,7 +81,25 @@ s32 func_0000AAD8(u32 bit, s32 set) {
 
 INCLUDE_ASM("nonmatchings/sysmem_kdebug", func_0000AB74);
 
-INCLUDE_ASM("nonmatchings/sysmem_kdebug", sceKernelPrintf);
+s32 sceKernelPrintf(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 oldIntr;
+    s32 ret = 0;
+    u32 oldK1 = shiftK1();
+
+    if (k1IsUserMode() && (s32)fmt < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    __builtin_va_start(ap, fmt);
+    oldIntr = suspendIntr();
+    if (g_kprintfHandler != NULL) {
+        ret = ((s32 (*)(void *, const char *, __builtin_va_list, s32))g_kprintfHandler)(g_kprintfArg, fmt, ap, 1);
+    }
+    resumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
 
 s32 Kprintf(const char *fmt, ...) {
     __builtin_va_list ap;

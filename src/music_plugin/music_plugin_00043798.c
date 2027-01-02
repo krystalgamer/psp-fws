@@ -1039,7 +1039,74 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043B24);
+static inline bool samePath(const char **a, const char **b) {
+    s32 r = 0;
+    if (**a == **b && sce_paf_private_strcmp(*a, *b) == 0) {
+        r = 1;
+    }
+    return r;
+}
+
+extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
+    if (path == 0) {
+        return 0xF1;
+    }
+    func_0002DC5C(&obj->lock);
+    if (obj->file != 0) {
+        const char **name = ((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->file);
+        s32 cmp;
+        {
+            VStr43B24 tmp(path);
+            cmp = sce_paf_private_strcmp(*name, tmp.b.buf);
+        }
+        if (cmp == 0) {
+            func_0002DC98((s32) &obj->lock);
+            return 0;
+        }
+        if (samePath(((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->file),
+                     ((const char **(*)(MuFile43B24 *)) func_0004DA94)(obj->current))) {
+            obj->file = obj->current;
+            func_0002DC98((s32) &obj->lock);
+            return 0;
+        }
+        func_0004DA78((s32) obj->file);
+        if (obj->current == obj->file) {
+            obj->file = 0;
+        } else {
+            if (obj->file != 0) {
+                delete obj->file;
+            }
+            obj->file = 0;
+        }
+    }
+    VStr43B24 s(path);
+    obj->file = new MuFile43B24(s);
+    if (obj->file == 0) {
+        func_0002DC98((s32) &obj->lock);
+        return 4;
+    }
+    s32 tmp20 = 0;
+    u32 tmp24 = (u32) -1;
+    if (func_0004DA5C((s32) obj->file) < 0) {
+        func_0002DC98((s32) &obj->lock);
+        return 0x11;
+    }
+    if (func_0004DAB0((s32) obj->file, &tmp20, (s32 *) &tmp24) != 0) {
+        func_0004DA78((s32) obj->file);
+        func_0002DC98((s32) &obj->lock);
+        return 0;
+    }
+    s32 err;
+    switch (tmp24) {
+    case 0x1003: err = 0x14; break;
+    case 0x1004: err = 0x13; break;
+    case 0x1006: err = 0x51; break;
+    default: err = -1; break;
+    }
+    func_0004DA78((s32) obj->file);
+    func_0002DC98((s32) &obj->lock);
+    return err;
+}
 #endif
 
 #if FW_VERSION < 201

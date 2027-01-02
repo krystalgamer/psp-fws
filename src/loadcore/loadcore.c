@@ -5492,7 +5492,128 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003D4C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
+/* copies backwards when the destination lies above the source */
+static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
+    unsigned long *end;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        sceKernelMemmove(dst, src, size);
+    } else {
+        end = src + (size >> 2);
+        dst += size >> 2;
+        while (src < end)
+            *--dst = *--end;
+    }
+}
+
+s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    u32 segVaddr[4];
+    u32 segSrc[4];
+    u32 segSize[4];
+    u32 segAlign[4];
+    void *bssAddr = NULL;
+    s32 bssSize = 0;
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    Elf32_Shdr *shdr = NULL;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    segVaddr[0] = execInfo->topAddr;
+    segSrc[0] = (u32)(buf + phdr->p_offset);
+    segSize[0] = phdr->p_filesz;
+    segAlign[0] = phdr->p_align;
+    nSeg = 1;
+    while (nSeg < nph && phdr[nSeg].p_type == 1) {
+        segVaddr[nSeg] = phdr[nSeg].p_vaddr + execInfo->topAddr;
+        segSrc[nSeg] = (u32)(buf + phdr[nSeg].p_offset);
+        segSize[nSeg] = phdr[nSeg].p_filesz;
+        segAlign[nSeg] = phdr[nSeg].p_align;
+        nSeg++;
+    }
+    execInfo->numSegments = nSeg;
+    execInfo->segmentAddr[0] = segVaddr[0];
+    execInfo->segmentSize[0] = phdr->p_memsz;
+    execInfo->segmentAlign[0] = segAlign[0];
+    {
+        s32 j;
+        for (j = 1; j < 4; j++) {
+            if (j < nSeg) {
+                execInfo->segmentAddr[j] = segVaddr[j];
+                execInfo->segmentSize[j] = phdr[j].p_memsz;
+                execInfo->segmentAlign[j] = segAlign[j];
+            } else {
+                execInfo->segmentAddr[j] = 0;
+                execInfo->segmentSize[j] = 0;
+                execInfo->segmentAlign[j] = 0;
+            }
+        }
+    }
+    execInfo->topAddr = segVaddr[0];
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += segVaddr[0];
+    }
+    execInfo->unk2C += segVaddr[0];
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + segVaddr[0]);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + segVaddr[0]);
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[shdr[i].sh_info].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            sceKernelApplyPspRelSection(segVaddr, segSrc, segSize, nSeg, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize);
+        }
+        if (shdr[i].sh_type == 9) {
+            sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[nSeg - 1].p_memsz > phdr[nSeg - 1].p_filesz) {
+            bssSize = phdr[nSeg - 1].p_memsz - phdr[nSeg - 1].p_filesz;
+            bssAddr = (void *)(execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
+        for (i = 0; i < nSeg; i++) {
+            copySegment((unsigned long *)segSrc[i], (unsigned long *)segVaddr[i], segSize[i]);
+        }
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf(D_00006E0C, "loadrelelf");
+        loadelfAssert(0, D_00006D78, "loadrelelf", 0x8B9);
+        break;
+    }
+    if (bssSize != 0) {
+        sceKernelMemset32(bssAddr, 0, bssSize);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 151
@@ -6187,7 +6308,71 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_000079C8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
+/* the address range that the segments of a ~PSP file span */
+static inline void calcCodeSize(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
+    u32 end;
+    s32 i;
+
+    if (execInfo->execAttribute & 2)
+        execInfo->elfType = 3;
+    else
+        execInfo->elfType = 1;
+    execInfo->topAddr = hdr->segAddress[0];
+    execInfo->modCodeSize = 0;
+    end = 0;
+    for (i = 0; i < hdr->nSegments; i++) {
+        if (hdr->segAddress[i] < execInfo->topAddr)
+            execInfo->topAddr = hdr->segAddress[i];
+        if (end < hdr->segAddress[i] + hdr->segSize[i])
+            end = hdr->segAddress[i] + hdr->segSize[i];
+    }
+    execInfo->modCodeSize = end - execInfo->topAddr;
+}
+
+s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
+{
+    u32 buf[4];
+
+    execInfo->isDecrypted = 0;
+    if (((u32)hdr & 0x3F) != 0) {
+        execInfo->elfType = -1;
+        return 0x80020148;
+    }
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        if (hdr->decryptMode == 0)
+            execInfo->modInfoAttribute = hdr->modAttribute & ~0x1E00;
+        else
+            execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->entry;
+        if (hdr->modInfoOffset < 0) {
+            if (hdr->decryptMode != 0)
+                execInfo->isKernelMod = 1;
+            else
+                execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = BITS(hdr->modInfoOffset, 0, 31);
+        } else {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == 0) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        return func_00004630(hdr, execInfo, buf);
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
 #endif
@@ -6338,7 +6523,292 @@ s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00004490);
+s32 sceUtilsGetLoadModuleCLength();
+s32 sceUtilsGetLoadModuleDLength();
+s32 sceUtilsGetLoadModuleILength();
+s32 sceUtilsGetLoadModuleJLength();
+s32 sceUtilsGetLoadModuleLLength();
+s32 sceUtilsGetLoadModuleMLength();
+s32 sceUtilsGetLoadModuleNLength();
+
+/* checks that the module's ~PSP attribute and decrypt mode are allowed for the load API, then decrypts it */
+s32 func_00004490(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo, u32 *newSize) {
+    u32 size[4];
+    s32 ret = 0;
+
+    switch (execInfo->apiType) {
+    case 0x0:
+        break;
+    case 0x10:
+        switch (hdr->modAttribute & 0x1E00) {
+        default:
+            return 0x80020148;
+        case 0:
+            switch (hdr->decryptMode) {
+            case 0:
+            case 4:
+                break;
+            default:
+                return 0x80020148;
+            }
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        }
+        break;
+    case 0x11:
+        switch (hdr->modAttribute & 0x1E00) {
+        default:
+            return 0x80020148;
+        case 0:
+            if (hdr->decryptMode != 4)
+                return 0x80020148;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        }
+        break;
+    case 0x20:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            switch (hdr->decryptMode) {
+            case 0:
+            case 4:
+                break;
+            default:
+                return 0x80020148;
+            }
+            break;
+        case 0x800:
+            if (hdr->decryptMode != 3)
+                return 0x80020148;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x21:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode != 4)
+                return 0x80020148;
+            break;
+        case 0x800:
+            if (hdr->decryptMode != 3)
+                return 0x80020148;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x30:
+        switch (hdr->modAttribute & 0x1E00) {
+        default:
+            return 0x80020148;
+        case 0:
+            if (hdr->decryptMode != 4)
+                return 0x80020148;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        }
+        break;
+    case 0x50:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode != 4)
+                return 0x80020148;
+            break;
+        case 0x800:
+            if (hdr->decryptMode != 3)
+                return 0x80020148;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode != 1)
+                return 0x80020148;
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x100:
+        break;
+    case 0x110:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        if (hdr->decryptMode != 0)
+            return 0x80020148;
+        break;
+    case 0x120:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        if (hdr->decryptMode != 9)
+            return 0x80020148;
+        break;
+    case 0x121:
+        if ((hdr->modAttribute & 0x1E00) != 0x800)
+            return 0x80020148;
+        if (hdr->decryptMode != 3)
+            return 0x80020148;
+        break;
+    case 0x122:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        switch (hdr->decryptMode) {
+        case 0:
+        case 9:
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x130:
+        if ((hdr->modAttribute & 0x1E00) != 0x400)
+            return 0x80020148;
+        if (hdr->decryptMode != 0xA)
+            return 0x80020148;
+        break;
+    case 0x131:
+        if ((hdr->modAttribute & 0x1E00) != 0x400)
+            return 0x80020148;
+        switch (hdr->decryptMode) {
+        case 0xA:
+        case 0xB:
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x140:
+        if ((hdr->modAttribute & 0x1E00) != 0x800)
+            return 0x80020148;
+        if (hdr->decryptMode != 0xC)
+            return 0x80020148;
+        break;
+    case 0x141:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        if (hdr->decryptMode != 0xD)
+            return 0x80020148;
+        break;
+    case 0x142:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        if (hdr->decryptMode != 0xE)
+            return 0x80020148;
+        break;
+    case 0x210:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            switch (hdr->decryptMode) {
+            case 0:
+            case 4:
+                break;
+            default:
+                return 0x80020148;
+            }
+            break;
+        case 0x800:
+            if (hdr->decryptMode != 3)
+                return 0x80020148;
+            break;
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 0x220:
+        if ((hdr->modAttribute & 0x1E00) != 0x800)
+            return 0x80020148;
+        if (hdr->decryptMode != 3)
+            return 0x80020148;
+        break;
+    default:
+        return 0x80020148;
+    }
+    switch (hdr->decryptMode) {
+    case 0:
+        break;
+    case 1:
+        if ((hdr->modAttribute & 0x1E00) != 0x1000)
+            return 0x80020148;
+        if (D_000075B4 != 0) {
+            ret = ((s32 (*)(PspHeader *, u32, u32 *))D_000075B4)(hdr, execInfo->execSize, newSize);
+            setDecryptResult(execInfo, ret);
+        } else {
+            ret = sceUtilsGetLoadModuleABLength(hdr, execInfo->execSize, newSize);
+            setDecryptResult(execInfo, ret);
+            if (ret != 0)
+                ret = sceUtilsGetLoadModuleABLengthByPolling(hdr, execInfo->execSize, newSize);
+        }
+        break;
+    case 3:
+        if ((hdr->modAttribute & 0x1E00) != 0x800)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleCLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 4:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleDLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 9:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleILength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 0xA:
+        if ((hdr->modAttribute & 0x1E00) != 0x400)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleJLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 0xC:
+        if ((hdr->modAttribute & 0x1E00) != 0x800)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleLLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 0xD:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleMLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    case 0xE:
+        if ((hdr->modAttribute & 0x1E00) != 0)
+            return 0x80020148;
+        ret = sceUtilsGetLoadModuleNLength(hdr, execInfo->execSize, newSize);
+        setDecryptResult(execInfo, ret);
+        break;
+    default:
+        return 0x80020148;
+    }
+    if (ret >= 0 && (execInfo->execAttribute & 1) && execInfo->topAddr != 0) {
+        if (execInfo->topAddr == -1) {
+            ret = 0x80020148;
+        } else if (func_000055E0((void *)execInfo->topAddr, execInfo->decSize, hdr, size) > 0) {
+            execInfo->isDecrypted = 1;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6398,12 +6868,12 @@ static inline SceModule *findModuleByName(const char *name) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION == 152
 static inline void renameModuleBlock(SceModule *mod) {
     if (mod->moduleBlockId > 0)
         sceKernelRenameUID(mod->moduleBlockId, mod->modName);
 }
 
+#if FW_VERSION == 152
 s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     SceModuleInfo *modInfo;
     SceModule *dup;
@@ -6427,6 +6897,59 @@ s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     mod->attribute = execInfo->modInfoAttribute | (modInfo->modAttribute & ~0x1E00);
     if (!(mod->attribute & 0x1000))
         mod->status |= 0x100;
+    mod->version[0] = modInfo->modVersion[0];
+    mod->version[1] = modInfo->modVersion[1];
+    strncpy(mod->modName, modInfo->modName, 27);
+    mod->terminal = '\0';
+    mod->entryAddr = execInfo->entryAddr;
+    mod->textAddr = execInfo->topAddr;
+    mod->entTop = modInfo->entTop;
+    mod->textSize = execInfo->textSize;
+    mod->dataSize = execInfo->dataSize;
+    mod->bssSize = execInfo->bssSize;
+    mod->stubTop = modInfo->stubTop;
+    mod->gpValue = (u32)modInfo->gpValue;
+    mod->entSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    mod->stubSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+    mod->nSegments = execInfo->numSegments;
+    for (i = 0; i < 4; i++) {
+        mod->segmentAddr[i] = execInfo->segmentAddr[i];
+        mod->segmentSize[i] = execInfo->segmentSize[i];
+    }
+    renameModuleBlock(mod);
+    return 0;
+}
+#elif FW_VERSION < 201
+static inline s32 isKernelModuleInfo(SceModuleInfo *modInfo) {
+    if (modInfo == NULL)
+        return 0;
+    return modInfo->modAttribute & 0x1000;
+}
+
+s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    SceModule *dup;
+    s32 i;
+    if (mod == NULL) {
+        Kprintf("module.c:%s:invalid arg: 0x%p\n", "sceKernelAssignModule", mod);
+        return 0x80020001;
+    }
+    mod->next = NULL;
+    modInfo = execInfo->moduleInfo;
+    dup = findModuleByName(modInfo->modName);
+    if (dup == NULL) {
+        mod->status = 0;
+    } else {
+        Kprintf("module.c:%s:Duplicated module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+        if (dup->attribute & 2) {
+            Kprintf("module.c:%s:Cann't load module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+            return 0x80020139;
+        }
+        mod->status = 0;
+    }
+    if (!isKernelModuleInfo(modInfo))
+        mod->status |= 0x100;
+    mod->attribute = modInfo->modAttribute | execInfo->modInfoAttribute;
     mod->version[0] = modInfo->modVersion[0];
     mod->version[1] = modInfo->modVersion[1];
     strncpy(mod->modName, modInfo->modName, 27);

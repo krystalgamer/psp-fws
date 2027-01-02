@@ -1590,7 +1590,124 @@ extern s32 D_00061FE8;
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
+extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
+    MusicPlayerEvent ev = *arg0;
+    s32 code;
+    PlayerLock1EB48 lock;
+    arg0 = &ev; /* from here on the parameter points at the copy */
+
+    bool known = true;
+    switch (ev.error) {
+        case 0x500E:
+        case 0x500F:
+        case 0x5010:
+        default:
+            known = false;
+            break;
+        case 0x5009:
+        case 0x500A:
+            code = ev.code;
+            if (code != 22) {
+                D_00061FF8 = ev;
+                code = arg0->code;
+            }
+        check:
+            switch (code) {
+            case 6:
+            case 8:
+                break;
+            default:
+                return 0;
+            }
+            break;
+        case 0:
+        case 0x5011:
+        case 0x5012:
+            D_00062028 = *arg0;
+            code = arg0->code;
+            break;
+        case 0x500D:
+            code = ev.code;
+            goto check;
+    }
+    if (!known) {
+        D_00061FF8 = *arg0;
+        return arg0->error;
+    }
+
+    switch (code) {
+        case 10:
+            if (arg0->error == 0) {
+                D_00061FF4 = arg0->unk20;
+                D_00061FF0 = arg0->unkC;
+                D_00061FDD = 1;
+            } else if (arg0->error == 0x5012) {
+                D_00061FF4 = arg0->unk20;
+            }
+            if (D_00061FE0 != arg0->speed) {
+                D_00061FE0 = arg0->speed;
+                D_00061FD8 = 1;
+            }
+            break;
+        case 2:
+            D_00061FE4 = arg0->state;
+            D_00061FDD = 1;
+            D_00061FD8 = 1;
+            break;
+        case 3:
+        case 4:
+            D_00061FDD = 1;
+            break;
+        case 8:
+        note_state:
+            D_00064CFC = arg0->state;
+        case 5:
+        case 7:
+        case 9:
+        case 11:
+        case 12:
+            if (arg0->state != 4) {
+                D_00061FE4 = arg0->state;
+            }
+            break;
+        case 13:
+        case 14:
+            D_00061FE0 = arg0->speed;
+            D_00061FD8 = 1;
+            break;
+        case 19:
+            D_00061FDC = 1;
+            break;
+        case 21:
+            if (D_00061FE0 != arg0->speed) {
+                D_00061FE0 = arg0->speed;
+                D_00061FD8 = 1;
+            }
+            D_00061FDD = 1;
+            goto note_state;
+        case 6:
+        case 22:
+            if (D_00061FDA != 0) {
+                if (arg0->state != 4) {
+                    D_00061FE8 = arg0->state;
+                } else {
+                    D_00061FDB = 1;
+                }
+            } else {
+                if (arg0->state == 4) {
+                    D_00061FE4 = arg0->state;
+                }
+            }
+            break;
+    }
+
+    if (D_00061FE0 == 2) {
+        D_00061FDE = arg0->length - arg0->position < 1000;
+    } else {
+        D_00061FDE = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1909,6 +2026,8 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D078);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_000618BC);
@@ -2502,6 +2621,8 @@ void func_0001E680(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_000618B0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_000618BC);
