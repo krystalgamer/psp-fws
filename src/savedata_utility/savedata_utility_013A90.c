@@ -184,7 +184,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000220C8);
 extern "C" {
 extern const char D_000254E4[];
 extern const char D_000254EC[];
-s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
+s32 func_00018498(SuSfoData *pDSF, const char *path);
 }
 
 s32 func_00013F5C(const char *name, u16 mode) {
@@ -219,8 +219,8 @@ s32 func_00013F5C(const char *name, u16 mode) {
 #endif
             return ret;
         }
-        sce_paf_private_sprintf((char *)sfo + 0xC, D_000254EC, path);
-        ret = func_00014188((struct SfoCtx14188 *)sfo);
+        sce_paf_private_sprintf(((SuSfoData *)sfo)->dir, D_000254EC, path);
+        ret = func_00014188((SuSfoData *)sfo);
         if (ret < 0) {
             func_000145FC((SuStateObj *)(sfo));
             return ret;
@@ -230,7 +230,7 @@ s32 func_00013F5C(const char *name, u16 mode) {
             func_000145FC((SuStateObj *)(sfo));
             return ret;
         }
-        ((SuSfoData *)sfo)->unkFA = func_00011964(mode);
+        ((SuSfoData *)sfo)->openFlags = func_00011964(mode);
         return (s32)sfo;
     }
     return (s32)0x80083014;
@@ -252,16 +252,16 @@ s32 func_00019DE0(SuBufHdr *arg0) {
         return (s32)0x80082007;
     }
 #if FW_VERSION >= 102
-    sce_paf_private_sprintf(path, D_000254E4, (char *)arg0 + 0xC, kParamSfo);
+    sce_paf_private_sprintf(path, D_000254E4, ((SuSfoData *)arg0)->dir, kParamSfo);
 #else
-    sce_paf_private_sprintf(path, D_000254E4, (char *)arg0 + 0xC, "PARAM.SFO");
+    sce_paf_private_sprintf(path, D_000254E4, ((SuSfoData *)arg0)->dir, "PARAM.SFO");
 #endif
     ret = func_000189DC(path);
     if (ret == 1) {
         func_000145FC((SuStateObj *)(arg0));
         return 0;
     }
-    if (unlikely(func_00014468((struct SfoCtx14188 *)arg0) < 0)) {
+    if (unlikely(func_00014468((SuSfoData *)arg0) < 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }

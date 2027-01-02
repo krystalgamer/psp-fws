@@ -385,16 +385,13 @@ struct SceIoDirent {
     s32 dummy; /* 0x15C */
 };
 
-struct Unk_func_00008F0C_0 {
-    u8 pad0[0x10];
-    s32 unk10;
-};
-
-struct Unk_func_0000D694_0 {
-    u8 pad0[0x2];
-    u8 unk2;
-    u8 unk3;
-};
+/* spare area of a flash page (fields inferred) */
+typedef struct LFlashSpare {
+    u8 pad0[2];
+    u8 lbnHi;
+    u8 lbnLo;
+    u8 pad4[8];
+} LFlashSpare;
 
 static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
 
@@ -485,7 +482,9 @@ struct SceIoDeviceTable {
 };
 
 extern void *D_00014D00;
-extern s32 (*D_00014EE4)(s32, u32);
+/* decrypts a ~PSP file (name inferred) */
+typedef s32 (*SceRebootDecrypt)(u8 *buf, u32 size, u32 *outSize);
+extern SceRebootDecrypt g_rebootDecrypt;
 extern u16 D_0002C79C[];
 extern char D_00015B34[];
 extern char D_00015B54[];
@@ -498,20 +497,21 @@ extern char D_00015DBC[];
 extern u8 D_00016564[];
 extern u8 D_00016764[];
 extern const SceNandChipEntry D_00016C14[17];
-extern s32 (*D_00016DE4)(); /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
-extern void *D_00016DE8;
+typedef s32 (*SceKernelKprintfHandler)();
+extern SceKernelKprintfHandler g_kprintfHandler; /* (void *arg, const char *fmt, va_list ap[, 0 in 1.50]) */
+extern void *g_kprintfArg;
 extern s32 D_00014CFC;
-extern s32 D_00016DEC;
+extern s32 g_debugEcho;
 extern s8 D_00016DF1[];
-extern void (*D_00017124)(s32);
-extern SceKernelPutchar D_00017134;
-extern s32 (*D_00017138)(void);
-extern s32 (*D_0001713C)(void);
-extern u32 D_00017140;
-extern s32 D_00017144;
-extern s32 D_00017148;
+extern void (*g_assertHandler)(s32);
+extern SceKernelPutchar g_debugPutchar;
+typedef s32 (*SceKernelDebugIoHandler)(s32 fd, void *data, s32 len);
+extern SceKernelDebugIoHandler g_debugWrite;
+extern SceKernelDebugIoHandler g_debugRead;
+extern u32 g_dipsw;
+extern s32 g_dipswCpTime;
+extern s32 g_sm1Ops;
 #if FW_VERSION == 150 || FW_VERSION == 151
-extern s32 D_00017334;
 #endif
 extern s32 D_0001733C; /* unit count */
 extern UFatUnit *D_00017340; /* unit array */
@@ -554,54 +554,26 @@ extern SceNandInfo D_00018BCC;
 extern u32 D_00018BD0;
 extern u32 D_00018BD4;
 extern u8 D_00019690[];
-#if FW_VERSION == 100
-extern s32 D_0001B600;
-#endif
 extern LFlashDev D_0001D890;
-#if FW_VERSION == 150
-extern s32 D_0001D998;
-#endif
-#if FW_VERSION == 151
-extern s32 D_0001DA58;
-#endif
+extern s32 g_lflashReadOnly; /* name inferred */
 extern u8 D_0001DA68[];
 extern LFlashFreeBlock D_0001DBE8[0x1000];
 extern u8 D_00029BE8[];
-extern M2C_UNK D_0002B79C;
-extern M2C_UNK D_0002DB34;
-extern M2C_UNK D_0002DBF4;
+extern s32 g_dfFile; /* name inferred */
 extern u8 D_000309F4[];
 extern u8 D_00030AD4[];
 
-#if FW_VERSION == 100
-M2C_UNK D_00013B50();
-#endif
-#if FW_VERSION == 100
-M2C_UNK D_00013B68();
-#endif
-#if FW_VERSION == 150
-M2C_UNK D_00015D0C();
-#endif
-#if FW_VERSION == 150
-M2C_UNK D_00015D24();
-#endif
-#if FW_VERSION == 151
-M2C_UNK D_00015DCC();
-#endif
-#if FW_VERSION == 151
-M2C_UNK D_00015DE4();
-#endif
 s32 Kprintf(const char *fmt, ...);
-s32 UFatChdir(s32 arg0, s32 arg1);
-s32 UFatRename(s32 arg0, s32 arg1, s32 arg2);
+s32 UFatChdir(SceIoIob *iob, const char *name);
+s32 UFatRename(SceIoIob *iob, const char *oldname, const char *newname);
 s32 bcmp(const void *a, const void *b, s32 n);
 void bcopy(const void *src, void *dst, u32 n);
 void bzero(void *s, u32 n);
 s32 df_chdir(void *iob, char *name);
 s32 df_chstat(void *iob, char *name);
-s32 df_dclose(RebootPart *arg0);
+s32 df_dclose(RebootPart *part);
 s32 df_dopen(void *iob, char *name);
-s32 df_dread(RebootPart *arg0);
+s32 df_dread(RebootPart *part);
 s32 df_getstat(void *iob, char *name, void *stat);
 s32 df_mkdir(void *iob, char *name);
 s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf);
@@ -614,48 +586,48 @@ s32 sceKernelBootLoadFileFlash(struct BootLoadFile *);
 s32 func_00000554(char *dst, const char *src, s32 len);
 #endif
 #if FW_VERSION == 100
-s32 func_00000768(void *arg0);
+s32 func_00000768(struct BootLoadFile *file);
 #endif
 void *func_000012BC(const void *s, s32 c, s32 n);
 s32 func_000012F4(const char *s);
-s32 func_00001AE0(void);
+s32 func_00001AE0(s32 fd, void *data, s32 len);
 SceKernelPutchar func_00001C08(void);
-void func_00001C14(SceKernelPutchar arg0);
-s32 func_00001C64(s32 arg0);
+void func_00001C14(SceKernelPutchar putchar);
+s32 func_00001C64(SceKernelDebugIoHandler handler);
 #if FW_VERSION >= 150
-s32 func_00001C74(s32 a0, s32 a1, s32 a2);
+s32 func_00001C74(s32 fd, void *data, s32 len);
 #else
-s32 func_00001C74(void);
+s32 func_00001C74(s32 fd, void *data, s32 len);
 #endif
-s32 func_00001CA4(s32 (*arg0)(void));
+s32 func_00001CA4(SceKernelDebugIoHandler handler);
 s32 func_00001CB4(void);
-s32 func_00001CC0(s32 arg0);
-s32 func_00001CD0(u32 arg0, s32 arg1);
-s32 func_00001CE8(u32 arg0);
+s32 func_00001CC0(s32 echo);
+s32 func_00001CD0(u32 dipsw, s32 cpTime);
+s32 func_00001CE8(u32 bit);
 s32 func_00001D14(void);
-s32 func_00001D2C(s32 arg0);
+s32 func_00001D2C(s32 c);
 s32 func_00001D58(void);
-s32 func_00001D64(s32 arg0);
-s32 func_00001D68(s32 arg0);
+s32 func_00001D64(s32 ops);
+s32 func_00001D68(s32 c);
 s32 func_00001D74(void);
 s32 func_00001D80(u32 intrNum, s32 *state);
 s32 func_00001F84(const char *s1, const char *s2);
 s32 func_00002144(const char *s1, const char *s2, s32 n);
-void func_00002A00(u8 *arg0, u8 *arg1);
-void func_00002A4C(u8 *arg0, u8 *arg1, u32 arg2);
+void func_00002A00(char *dst, const char *src);
+void func_00002A4C(char *dst, const char *src, u32 max);
 s32 func_00002C2C(void);
 s32 func_00002C58(s32 intr);
-s32 func_00002CB8(s32 arg0);
+s32 func_00002CB8(s32 value);
 s32 func_00002F5C(const char *a, const char *b);
 void *func_00002FDC(void *dst, const void *src, s32 n);
 s32 func_0000326C(s32 baud);
-s32 func_000032F8(s8 arg0);
+s32 func_000032F8(s8 no);
 s32 func_000033C4(void);
 s32 func_000033EC(void);
-void func_0000348C(s8 arg0);
-s32 func_00003AC8(s32 arg0);
+void func_0000348C(s8 no);
+s32 func_00003AC8(SceRebootDecrypt handler);
 void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret);
-s32 func_00003B68(s32 arg0, SceLoadCoreExecFileInfo *execInfo);
+s32 func_00003B68(void *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 func_00003DD8(SceHeader *hdr);
 s32 func_000040CC(void);
 s32 func_00004244(s8 c);
@@ -679,23 +651,23 @@ s32 func_000071F0(void);
 s32 func_000071F8(void);
 s32 func_0000725C(void);
 s32 func_00007978(const u8 *a, const char *b);
-M2C_UNK func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir);
+s32 func_000079E4(UFatNode *node, u8 *buf, s32 len, s32 isDir);
 s32 func_00007E50(SceIoIob *iob, const char *path, s32 flags, s32 mode);
-s32 func_00008268(SceIoIob *arg0);
+s32 func_00008268(SceIoIob *iob);
 s32 func_00008444();
 s32 func_00008D1C();
 s32 func_00008E68(void);
 s32 func_00008E70(void);
 void func_00008E78(SceIoIob *iob, const char *path, s32 flags, s32 mode);
-s32 func_00008ED4(s32 arg0);
-void func_00008F0C(struct Unk_func_00008F0C_0 *arg0, M2C_UNK arg1, M2C_UNK arg2);
-s32 func_00008F5C(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00008ED4(SceIoIob *iob);
+void func_00008F0C(SceIoIob *iob, u8 *buf, s32 len);
+s32 func_00008F5C(SceIoIob *iob, const u8 *buf, s32 len);
 s32 func_000090DC(SceIoIob *iob, const char *path, s32 mode);
-s32 func_00009134(s32 arg0, s32 arg1);
-s32 func_0000917C(s32 arg0, s32 arg1);
+s32 func_00009134(SceIoIob *iob, const char *path);
+s32 func_0000917C(SceIoIob *iob, const char *path);
 s32 func_000091C4(SceIoIob *iob);
-void func_00009254(s32 arg0, M2C_UNK arg1);
-void func_00009290(s32 arg0, M2C_UNK arg1, M2C_UNK arg2);
+void func_00009254(SceIoIob *iob, SceIoDirent *dir);
+void func_00009290(SceIoIob *iob, const char *path, SceIoStat *stat);
 s32 func_000093BC(SceIoIob *iob, const char *name, const char *devname, s32 mode, void *arg, s32 arglen);
 s32 func_000093E8(SceIoIob *iob);
 s32 func_00009484(void);
@@ -704,18 +676,18 @@ s32 func_0000A3B4(SceIoIob *iob, const u8 *buf, s32 len);
 s32 func_0000A7F4(SceIoIob *iob, const char *path, s32 mode);
 s32 func_0000ABCC(SceIoIob *iob, const char *path);
 s32 func_0000AE8C(SceIoIob *iob, const char *path);
-M2C_UNK func_0000AFCC(SceIoIob *iob, SceIoDirent *dir);
-M2C_UNK func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat);
+s32 func_0000AFCC(SceIoIob *iob, SceIoDirent *dir);
+s32 func_0000B148(SceIoIob *iob, const char *path, SceIoStat *stat);
 s32 func_0000BFFC(UFatUnit *unit);
 s32 func_0000C0B4(UFatUnit *unit, s32 cluster);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151
-s32 func_0000CBB0(s32 arg0);
+s32 func_0000CBB0(s32 readOnly);
 #endif
 s32 func_0000D34C(UFatUnit *unit);
 s32 func_0000D3DC(UFatUnit *unit);
-s32 func_0000D694(struct Unk_func_0000D694_0 *arg0);
-void func_0000D9E0(RebootPart *arg0, s32 arg1, u8 * arg2);
-s32 func_0000DC4C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0000D694(LFlashSpare *spare);
+void func_0000D9E0(RebootPart *part, s32 page, u8 *data);
+s32 func_0000DC4C(SceIoIob *iob, const char *name, s32 flags, s32 mode);
 s32 func_0000E020(void);
 s32 func_0000E028(void);
 s32 func_0000F2F0(LFlashDev *dev);
@@ -734,18 +706,13 @@ s32 func_0000E7B0(void);
 s32 func_0000F3D8(LFlashDev *dev);
 s64 func_0000FAE0(void *iob, SceOff off, s32 whence);
 #if FW_VERSION < 151
-#if FW_VERSION == 100
-M2C_UNK func_0000FC60();
-#endif
-#if FW_VERSION == 150
 s32 func_0000FC60(void);
-#endif
 #endif
 #if FW_VERSION == 151
 s32 func_0000FC60(void);
 #endif
 const char *func_0000FC60_v100(const char *s, s32 *out);
-void func_00010328(s32 arg0);
+void func_00010328(u8 *extra);
 #if FW_VERSION == 100
 s32 func_0001048C(void);
 #endif
@@ -753,7 +720,7 @@ s32 func_00010960(void);
 s32 func_00010E08(void);
 s32 func_00010E14(void);
 #if FW_VERSION == 100
-s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2);
+s32 func_00010E20(s32 a0, s32 a1, s32 cmd);
 #endif
 s32 func_00010EBC(void);
 #if FW_VERSION == 100
@@ -814,7 +781,7 @@ s32 func_000138D8(void);
 s32 func_000138F8(void);
 s32 func_00013A60(u32 bit, s32 on);
 s32 func_00013AAC(u32 mask, s32 on);
-M2C_UNK *get_ctype_table(void);
+const u8 *get_ctype_table(void);
 s32 look_ctype_table(s32 c);
 void *memchr(const void *s, s32 c, s32 n);
 s32 memcmp(const void *a, const void *b, s32 n);
@@ -825,8 +792,8 @@ s32 module_bootstart(void);
 s32 prnt(void (*put)(char **, s32), char **arg, const char *fmt, __builtin_va_list ap);
 void bzero(void *s, u32 n);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
-void sceKernelRegisterAssertHandler(void (*arg0)(s32));
-void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1);
+void sceKernelRegisterAssertHandler(void (*handler)(s32));
+void sceKernelRegisterKprintfHandler(SceKernelKprintfHandler handler, void *arg);
 s32 sceNandCalcEcc(u8 *buf);
 s32 sceNandCollectEcc(u8 *buf, u32 ecc);
 s32 sceNandEraseBlockWithRetry(u32 ppn);

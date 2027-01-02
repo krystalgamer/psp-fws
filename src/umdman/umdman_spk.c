@@ -375,27 +375,27 @@ u32 func_00005BD0(void) {
 }
 
 #if FW_VERSION < 152
-s32 func_00005BE8(s32 arg0) {
+s32 func_00005BE8(s32 cmd) {
     u32 val;
 
-    if (arg0 < 0) {
+    if (cmd < 0) {
         return 0x80211005;
     }
     __asm__ volatile("sync");
     val = *(volatile u32 *)0xBDF00018;
     if (!(val & 0x10)) {
-        if (arg0 == 0xB0) {
+        if (cmd == 0xB0) {
             return 0;
         }
         return 0x80211005;
     }
     sceKernelWaitSema(D_00012C10, 1, NULL);
     if (val & 0x100) {
-        if (arg0 == 0xB0) {
+        if (cmd == 0xB0) {
             *(volatile u32 *)0xBDF00018 = *(volatile u32 *)0xBDF00018;
         }
     } else {
-        if (arg0 != 0xB0) {
+        if (cmd != 0xB0) {
             *(volatile u32 *)0xBDF00018 |= 1;
         }
     }
@@ -407,27 +407,27 @@ s32 func_00005BE8(s32 arg0) {
 
 #if FW_VERSION == 152
 /* 1.52 drops the error prefix */
-s32 func_00005BE8(s32 arg0) {
+s32 func_00005BE8(s32 cmd) {
     u32 val;
 
-    if (arg0 < 0) {
+    if (cmd < 0) {
         return 0x1005;
     }
     __asm__ volatile("sync");
     val = *(volatile u32 *)0xBDF00018;
     if (!(val & 0x10)) {
-        if (arg0 == 0xB0) {
+        if (cmd == 0xB0) {
             return 0;
         }
         return 0x1005;
     }
     sceKernelWaitSema(D_00012C10, 1, NULL);
     if (val & 0x100) {
-        if (arg0 == 0xB0) {
+        if (cmd == 0xB0) {
             *(volatile u32 *)0xBDF00018 = *(volatile u32 *)0xBDF00018;
         }
     } else {
-        if (arg0 != 0xB0) {
+        if (cmd != 0xB0) {
             *(volatile u32 *)0xBDF00018 |= 1;
         }
     }
@@ -1625,12 +1625,12 @@ void func_00006F58(s64 arg) {
     }
 }
 
-void func_00007328(s32 arg0) {
-    s32 temp_a0;
+void func_00007328(s32 flags) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_0000EC40 |= arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_0000EC40 |= flags;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_00007184(void) {
@@ -1675,7 +1675,7 @@ s32 func_00007184(void) {
 }
 
 s32 func_00009D24(void) {
-    s32 var_v0;
+    s32 ret;
 
     sceKernelDisableSubIntr(6, 1);
     sceKernelDisableSubIntr(6, 2);
@@ -1684,36 +1684,36 @@ s32 func_00009D24(void) {
     sceKernelDisableSubIntr(6, 5);
     sceKernelDisableSubIntr(6, 6);
     sceKernelDisableSubIntr(6, 7);
-    var_v0 = sceKernelReleaseSubIntrHandler(6, 1);
-    if (var_v0 >= 0) {
-        var_v0 = sceKernelReleaseSubIntrHandler(6, 2);
-        if (var_v0 >= 0) {
-            var_v0 = sceKernelReleaseSubIntrHandler(6, 3);
-            if (var_v0 >= 0) {
-                var_v0 = sceKernelReleaseSubIntrHandler(6, 4);
-                if (var_v0 >= 0) {
-                    var_v0 = sceKernelReleaseSubIntrHandler(6, 5);
-                    if (var_v0 >= 0) {
-                        var_v0 = sceKernelReleaseSubIntrHandler(6, 6);
-                        if (var_v0 >= 0) {
-                            var_v0 = __builtin_allegrex_min(sceKernelReleaseSubIntrHandler(6, 7), 0);
+    ret = sceKernelReleaseSubIntrHandler(6, 1);
+    if (ret >= 0) {
+        ret = sceKernelReleaseSubIntrHandler(6, 2);
+        if (ret >= 0) {
+            ret = sceKernelReleaseSubIntrHandler(6, 3);
+            if (ret >= 0) {
+                ret = sceKernelReleaseSubIntrHandler(6, 4);
+                if (ret >= 0) {
+                    ret = sceKernelReleaseSubIntrHandler(6, 5);
+                    if (ret >= 0) {
+                        ret = sceKernelReleaseSubIntrHandler(6, 6);
+                        if (ret >= 0) {
+                            ret = __builtin_allegrex_min(sceKernelReleaseSubIntrHandler(6, 7), 0);
                         }
                     }
                 }
             }
         }
     }
-    return var_v0;
+    return ret;
 }
 
 s32 func_000073D4(s32 unused, s32 *arg) {
     void *sp0;
     u32 sp4;
-    s32 temp_a1;
+    s32 intrNo;
 
     func_000087C4(&sp0);
-    temp_a1 = *arg;
-    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+    intrNo = *arg;
+    if ((((intrNo == 8) | (intrNo == 0xA)) != 0) || ((u32) (intrNo - 6) >= 2U)) {
 
     } else if (func_00005CE4(0xC) != 0) {
         func_000087C4(&sp4);
@@ -1888,8 +1888,8 @@ s32 func_00007BC8_v152(void) {
     return D_00012D00[0].numKeys; /* the format version */
 }
 
-void func_00007BD4(s32 arg0) {
-    D_00011114 = arg0 + 0x30000;
+void func_00007BD4(s32 size) {
+    D_00011114 = size + 0x30000;
 }
 
 s32 func_00007BE8(void) {
@@ -2029,11 +2029,11 @@ s32 func_00007A74(void) {
 }
 
 s32 func_00007B94(void) {
-    s32 temp_s0;
+    s32 ret;
 
-    temp_s0 = func_00006CE0();
+    ret = func_00006CE0();
     sceKernelDeleteSema(D_00012C10);
-    return temp_s0;
+    return ret;
 }
 
 void func_00007BC8(u32 *src, u32 size) {
@@ -2043,8 +2043,8 @@ void func_00007BC8(u32 *src, u32 size) {
         D_00012CC0[i] = src[i];
 }
 
-void func_0000A2B8(s32 arg0, s32 arg1) {
-    func_00007F24(arg0, arg1);
+void func_0000A2B8(s32 stat, s32 out) {
+    func_00007F24(stat, out);
 }
 
 M2C_UNK *func_00007C24(void) {
@@ -2085,7 +2085,7 @@ void func_0000A364(void) {
     sceKernelSignalSema(D_00012C10, 1);
 }
 
-s32 func_00007CF4(s32 arg0) {
+s32 func_00007CF4(s32 cmd) {
     u32 *p1 = (u32 *)func_00006D6C();
     u32 *p2 = (u32 *)func_0000995C();
     SceUmdManSpkInit st;
@@ -2112,7 +2112,7 @@ s32 func_00007CF4(s32 arg0) {
     st.len1[2] = 0;
     st.len1[3] = 0;
 
-    ret = func_00005BE8(arg0);
+    ret = func_00005BE8(cmd);
     if (ret < 0) {
         return ret;
     }
@@ -2372,8 +2372,8 @@ s32 func_000081EC(void *buf) {
     return func_00005EAC(1, &reply, 0);
 }
 
-s32 func_000080B8(s32 arg0) {
-    return (arg0 != 0) ? 0 : 0x80010016;
+s32 func_000080B8(s32 ptr) {
+    return (ptr != 0) ? 0 : 0x80010016;
 }
 
 s32 func_00008284(void) {
@@ -2444,11 +2444,11 @@ s32 func_00008410(s32 cmd, SceUmdSpkParam *spk) {
     return 0;
 }
 
-s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+s32 func_000084A0(UmdLbaKey entry, s32 a, s32 b) {
     if (entry.w.hi >= 0) {
         return 0;
     }
-    return (arg2 | arg3) == entry.w.lo;
+    return (a | b) == entry.w.lo;
 }
 
 INCLUDE_RODATA("nonmatchings/umdman_spk", D_0000FC98);

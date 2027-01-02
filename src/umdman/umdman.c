@@ -2199,7 +2199,7 @@ s32 func_000012D4(SceUmdDrive *drive) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_000016C8(s32 arg0, SceUmdDrive *drive) {
+s32 func_000016C8(s32 cmd, SceUmdDrive *drive) {
     u16 buf[2];
     void *data;
     const char *ver;
@@ -2229,7 +2229,7 @@ check_ver:
             ret = 0x8001006E;
             break;
         }
-        ret = sceUmdExecAdjustDataCmd(arg0, drive, buf, data);
+        ret = sceUmdExecAdjustDataCmd(cmd, drive, buf, data);
         if (ret == 0) {
             break;
         }
@@ -2284,7 +2284,7 @@ s32 func_000016C8(SceUmdDrive *drive, void *param) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000016C8(s32 arg0, SceUmdDrive *drive) {
+s32 func_000016C8(s32 cmd, SceUmdDrive *drive) {
     u16 buf[2];
     void *data;
     const char *ver;
@@ -2314,7 +2314,7 @@ check_ver:
             ret = 0x8001006E;
             break;
         }
-        ret = sceUmdExecAdjustDataCmd(arg0, drive, buf, data);
+        ret = sceUmdExecAdjustDataCmd(cmd, drive, buf, data);
         if (ret == 0) {
             break;
         }
@@ -2730,38 +2730,38 @@ s32 func_00001894(SceUmdDrive *drive) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdManUMDDrivePreStart(void) {
-    s32 temp_s0;
+    s32 evFlag;
 
     func_00002714();
-    temp_s0 = func_00002738();
+    evFlag = func_00002738();
     sceUmd_0F7E578A();
     sceUmdMan_driver_7E2A680C(0x800);
-    sceKernelClearEventFlag(temp_s0, ~0x800U);
-    sceKernelSetEventFlag(temp_s0, 0x800U);
+    sceKernelClearEventFlag(evFlag, ~0x800U);
+    sceKernelSetEventFlag(evFlag, 0x800U);
     return 0;
 }
 
 s32 sceUmdManUMDDrivePostStart(void) {
-    s32 temp_s0;
+    s32 evFlag;
 
     func_00002714();
-    temp_s0 = func_00002738();
+    evFlag = func_00002738();
     sceUmd_0F7E578A();
     sceUmdMan_driver_7E2A680C(0x1000);
-    sceKernelClearEventFlag(temp_s0, ~0x1000U);
-    return sceKernelSetEventFlag(temp_s0, 0x1000U);
+    sceKernelClearEventFlag(evFlag, ~0x1000U);
+    return sceKernelSetEventFlag(evFlag, 0x1000U);
 }
 
 s32 sceUmdManDVDDriveStart(void) {
-    s32 temp_s0;
+    s32 sema;
 
-    temp_s0 = func_0000272C();
+    sema = func_0000272C();
     sceUmd_0F7E578A();
-    sceKernelWaitSema(temp_s0, 1, NULL);
-    temp_s0 = func_00002738();
+    sceKernelWaitSema(sema, 1, NULL);
+    sema = func_00002738();
     sceUmdMan_driver_7E2A680C(0x80);
-    sceKernelClearEventFlag(temp_s0, ~0x80U);
-    sceKernelSetEventFlag(temp_s0, 0x80U);
+    sceKernelClearEventFlag(sema, ~0x80U);
+    sceKernelSetEventFlag(sema, 0x80U);
     return 0;
 }
 #endif
@@ -2842,8 +2842,8 @@ out:
     return 0;
 }
 
-void func_00001BE4(s32 arg0) {
-    D_00011014 = arg0;
+void func_00001BE4(s32 bootFrom) {
+    D_00011014 = bootFrom;
 }
 
 s32 func_00001BF0(SceUmdDrive *drive, u32 limit) {
@@ -2893,50 +2893,50 @@ s32 sceUmdManGetErrorStatus(void) {
     return D_000187C8;
 }
 
-void func_00001B6C(s32 arg0) {
-    s32 temp_a0;
+void func_00001B6C(s32 error) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    if ((u32) (arg0 + 0x7FDEEF60) < 2U) {
+    intr = sceKernelCpuSuspendIntr();
+    if (error == 0x802110A0 || error == 0x802110A1) {
         D_000187C8 = 0x80210003;
     } else {
-        D_000187C8 = arg0;
+        D_000187C8 = error;
     }
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
 }
 #endif
 
 #if FW_VERSION == 100
 s32 sceUmdManUMDDrivePreStart(void) {
-    s32 temp_s0;
+    s32 evFlag;
 
     func_00002714();
-    temp_s0 = func_00002738();
+    evFlag = func_00002738();
     sceKernelSetEventFlag(sceUmd_0F7E578A(), 0x40000U);
     sceUmdMan_driver_7E2A680C(0x800);
-    sceKernelSetEventFlag(temp_s0, 0x800U);
-    sceKernelClearEventFlag(temp_s0, -0x801U);
+    sceKernelSetEventFlag(evFlag, 0x800U);
+    sceKernelClearEventFlag(evFlag, -0x801U);
     return 0;
 }
 
 s32 sceUmdManUMDDrivePostStart(void) {
-    s32 temp_s0;
+    s32 evFlag;
 
     func_00002714();
-    temp_s0 = func_00002738();
+    evFlag = func_00002738();
     sceKernelSetEventFlag(sceUmd_0F7E578A(), 0x40000U);
     sceUmdMan_driver_7E2A680C(0x1000);
-    sceKernelSetEventFlag(temp_s0, 0x1000U);
+    sceKernelSetEventFlag(evFlag, 0x1000U);
     return 0;
 }
 
 s32 sceUmdManDVDDriveStart(void) {
-    s32 temp_s0;
+    s32 evFlag;
 
     sceKernelWaitSema(func_0000272C(), 1, NULL);
-    temp_s0 = func_00002738();
+    evFlag = func_00002738();
     sceUmdMan_driver_7E2A680C(0x80);
-    sceKernelSetEventFlag(temp_s0, 0x80U);
+    sceKernelSetEventFlag(evFlag, 0x80U);
     return 0;
 }
 #endif
@@ -2944,8 +2944,8 @@ s32 sceUmdManDVDDriveStart(void) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00001B8C);
 
-void func_00001C40(s32 arg0) {
-    D_00012BDC = arg0;
+void func_00001C40(s32 value) {
+    D_00012BDC = value;
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_00001C4C);
@@ -2958,35 +2958,35 @@ s32 sceUmdManGetErrorStatus(void) {
     return D_00011B48;
 }
 
-void func_00001D94(s32 arg0) {
-    s32 temp_a0;
+void func_00001D94(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    if ((u32) (arg0 + 0x7FDEEF60) < 2U) {
+    intr = sceKernelCpuSuspendIntr();
+    if ((u32) (value + 0x7FDEEF60) < 2U) {
         D_00011B48 = 0x80210003;
     } else {
-        D_00011B48 = arg0;
+        D_00011B48 = value;
     }
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_00001DF4(void) {
     return D_00011B44;
 }
 
-void func_00001E00(s32 arg0) {
-    if (arg0 < 0) {
+void func_00001E00(s32 value) {
+    if (value < 0) {
         D_00011B44 = 0;
     }
-    D_00011B44 = arg0;
+    D_00011B44 = value;
 }
 
 s32 func_00001E18(void) {
     return D_00012BE0;
 }
 
-void func_00001E24(s32 arg0) {
-    D_00012BE0 = arg0;
+void func_00001E24(s32 value) {
+    D_00012BE0 = value;
 }
 #endif
 
@@ -3028,18 +3028,18 @@ s32 sceUmdMan_driver_F6BE91FC(s32 prio) {
     return old;
 }
 
-void func_000019DC(s32 arg0) {
-    if (arg0 < 0) {
+void func_000019DC(s32 value) {
+    if (value < 0) {
         D_0000E940 = 0;
     }
-    D_0000E940 = arg0;
+    D_0000E940 = value;
 }
 
 s32 sceUmdManGetXferStat(void) {
-    s32 temp_s0;
+    s32 start;
 
-    temp_s0 = func_00007B48();
-    return func_00007B34() - temp_s0;
+    start = func_00007B48();
+    return func_00007B34() - start;
 }
 
 s32 sceUmdManDriveStop(void) {
@@ -3276,16 +3276,16 @@ s32 sceUmdManCreateStateManThread(void) {
 #endif
 
 #if FW_VERSION < 150
-void sceUmdMan_driver_7E2A680C(s32 arg0) {
-    s32 temp_a0;
+void sceUmdMan_driver_7E2A680C(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_0000EB00 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_0000EB00 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
-void func_00001CF8(s32 arg0) {
-    D_0000EB80 = arg0;
+void func_00001CF8(s32 value) {
+    D_0000EB80 = value;
 }
 #endif
 
@@ -3568,18 +3568,18 @@ s32 sceUmdManInsertEjectMedia(s32 mode) {
 
 #if FW_VERSION < 150
 s32 func_0000222C(void) {
-    s32 temp_s1;
-    s32 var_s0;
-    u32 temp_s0;
+    s32 intr;
+    s32 ret;
+    u32 port;
 
-    var_s0 = 1;
+    ret = 1;
     if (!(sceKernelDipswAll() & 0x10000)) {
-        temp_s1 = sceKernelCpuSuspendIntr();
-        temp_s0 = sceGpioPortRead();
-        sceKernelCpuResumeIntr(temp_s1);
-        var_s0 = (temp_s0 >> 0x1A) & 1;
+        intr = sceKernelCpuSuspendIntr();
+        port = sceGpioPortRead();
+        sceKernelCpuResumeIntr(intr);
+        ret = (port >> 0x1A) & 1;
     }
-    return var_s0;
+    return ret;
 }
 #endif
 
@@ -3878,12 +3878,12 @@ s32 func_00002550(void) {
     return D_0000EB90;
 }
 
-void func_0000255C(s32 arg0) {
-    D_0000EBA0 = arg0;
+void func_0000255C(s32 value) {
+    D_0000EBA0 = value;
 }
 
-void func_00002568(s32 arg0) {
-    D_0000EBA0 = arg0;
+void func_00002568(s32 value) {
+    D_0000EBA0 = value;
 }
 #endif
 
@@ -3970,16 +3970,16 @@ s32 sceUmdMan_driver_C634697D(void) {
     return D_0000EB00;
 }
 
-void sceUmdMan_driver_43255AD6(s32 arg0) {
-    s32 temp_a0;
+void sceUmdMan_driver_43255AD6(s32 error) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    if ((u32) (arg0 + 0x7FDEEF60) < 2U) {
+    intr = sceKernelCpuSuspendIntr();
+    if (error == 0x802110A0 || error == 0x802110A1) {
         D_0000EB10 = 0x80210003;
     } else {
-        D_0000EB10 = arg0;
+        D_0000EB10 = error;
     }
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
 }
 #endif
 
@@ -3990,11 +3990,11 @@ s32 func_00002714(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00001BD8(s32 arg0) {
-    if (arg0 < 0) {
+void func_00001BD8(s32 value) {
+    if (value < 0) {
         D_0000EB20 = 0;
     }
-    D_0000EB20 = arg0;
+    D_0000EB20 = value;
 }
 #endif
 
@@ -4053,10 +4053,10 @@ s32 sceUmdManTerm(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00001C64(void) {
-    s32 temp_s0;
+    s32 start;
 
-    temp_s0 = func_00007B48();
-    return func_00007B34() - temp_s0;
+    start = func_00007B48();
+    return func_00007B34() - start;
 }
 #endif
 
@@ -4112,27 +4112,27 @@ void sceUmdMan_driver_10089E13(void) {
 
 #if FW_VERSION < 150
 s32 sceUmdManLeptonAliveOnOff(void) {
-    s32 temp_s0;
+    s32 intr;
 
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     return 0;
 }
 
 s32 func_000027F4(void) {
-    s32 temp_s0;
+    s32 ret;
 
     sceKernelWaitSema(D_0000EB50, 1, NULL);
-    temp_s0 = func_00002BC4();
+    ret = func_00002BC4();
     sceKernelSignalSema(D_0000EB50, 1);
-    return temp_s0;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002F04(s32 arg0) {
-    D_00013280 = arg0;
+void func_00002F04(s32 value) {
+    D_00013280 = value;
 }
 
 s32 func_00002F10(void) {
@@ -6448,10 +6448,10 @@ s32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2)
 }
 #else
 s32 func_00001E94(void) {
-    s32 temp_s0;
+    s32 start;
 
-    temp_s0 = func_00007B48();
-    return func_00007B34() - temp_s0;
+    start = func_00007B48();
+    return func_00007B34() - start;
 }
 
 void func_00001EC0(void) {
@@ -7475,18 +7475,18 @@ INCLUDE_ASM("nonmatchings/umdman", func_00006D6C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_00006D78);
 
-void func_00007148(s32 arg0) {
-    s32 temp_a0;
+void func_00007148(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_00012CD0 |= arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_00012CD0 |= value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007184);
 
 s32 func_000072E0(void) {
-    s32 var_v0;
+    s32 ret;
 
     sceKernelDisableSubIntr(6, 1);
     sceKernelDisableSubIntr(6, 2);
@@ -7495,36 +7495,36 @@ s32 func_000072E0(void) {
     sceKernelDisableSubIntr(6, 5);
     sceKernelDisableSubIntr(6, 6);
     sceKernelDisableSubIntr(6, 7);
-    var_v0 = sceKernelReleaseSubIntrHandler(6, 1);
-    if (var_v0 >= 0) {
-        var_v0 = sceKernelReleaseSubIntrHandler(6, 2);
-        if (var_v0 >= 0) {
-            var_v0 = sceKernelReleaseSubIntrHandler(6, 3);
-            if (var_v0 >= 0) {
-                var_v0 = sceKernelReleaseSubIntrHandler(6, 4);
-                if (var_v0 >= 0) {
-                    var_v0 = sceKernelReleaseSubIntrHandler(6, 5);
-                    if (var_v0 >= 0) {
-                        var_v0 = sceKernelReleaseSubIntrHandler(6, 6);
-                        if (var_v0 >= 0) {
-                            var_v0 = __builtin_allegrex_min(sceKernelReleaseSubIntrHandler(6, 7), 0);
+    ret = sceKernelReleaseSubIntrHandler(6, 1);
+    if (ret >= 0) {
+        ret = sceKernelReleaseSubIntrHandler(6, 2);
+        if (ret >= 0) {
+            ret = sceKernelReleaseSubIntrHandler(6, 3);
+            if (ret >= 0) {
+                ret = sceKernelReleaseSubIntrHandler(6, 4);
+                if (ret >= 0) {
+                    ret = sceKernelReleaseSubIntrHandler(6, 5);
+                    if (ret >= 0) {
+                        ret = sceKernelReleaseSubIntrHandler(6, 6);
+                        if (ret >= 0) {
+                            ret = __builtin_allegrex_min(sceKernelReleaseSubIntrHandler(6, 7), 0);
                         }
                     }
                 }
             }
         }
     }
-    return var_v0;
+    return ret;
 }
 
 s32 func_000073D4(s32 unused, s32 *arg) {
     void *sp0;
     u32 sp4;
-    s32 temp_a1;
+    s32 intrNo;
 
     func_0000590C(&sp0);
-    temp_a1 = *arg;
-    if ((((temp_a1 == 8) | (temp_a1 == 0xA)) != 0) || ((u32) (temp_a1 - 6) >= 2U)) {
+    intrNo = *arg;
+    if ((((intrNo == 8) | (intrNo == 0xA)) != 0) || ((u32) (intrNo - 6) >= 2U)) {
 
     } else if (func_0000599C(0xC) != 0) {
         func_0000590C(&sp4);
@@ -7564,22 +7564,22 @@ s32 func_000076B4(void) {
     return D_00012D00[0].numKeys; /* the format version */
 }
 
-void func_000076C0(s32 arg0) {
-    D_00012CD4 = arg0 + 0x30000;
+void func_000076C0(s32 value) {
+    D_00012CD4 = value + 0x30000;
 }
 #endif
 
 #if FW_VERSION >= 260
 s32 sceUmdManGetFmtVersion(void) {
-    s32 temp_v0;
-    s32 var_v0;
+    s32 ret;
+    s32 ret2;
 
-    temp_v0 = func_000076B4();
-    var_v0 = 1;
-    if (!(temp_v0 & 0x10000)) {
-        var_v0 = !(temp_v0 & 0x10100) ? 0 : 2;
+    ret = func_000076B4();
+    ret2 = 1;
+    if (!(ret & 0x10000)) {
+        ret2 = !(ret & 0x10100) ? 0 : 2;
     }
-    return var_v0;
+    return ret2;
 }
 #endif
 
@@ -7658,11 +7658,11 @@ s32 func_00007B5C(void) {
 }
 
 s32 func_00007B94(void) {
-    s32 temp_s0;
+    s32 ret;
 
-    temp_s0 = func_00006CE0();
+    ret = func_00006CE0();
     sceKernelDeleteSema(D_00012C10);
-    return temp_s0;
+    return ret;
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_00007BC8);
@@ -7767,8 +7767,8 @@ s32 func_000081EC(void *buf) {
     return func_00005B6C(1, reply, 0);
 }
 
-s32 func_00008274(s32 arg0) {
-    return (arg0 != 0) ? 0 : 0x80010016;
+s32 func_00008274(s32 value) {
+    return (value != 0) ? 0 : 0x80010016;
 }
 
 s32 func_00008284(void) {
@@ -7815,11 +7815,11 @@ s32 func_00008374(SceUmdDiscKeyTbl *tbl, s32 n, s32 a, s32 b) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_00008410);
 
-s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
+s32 func_000084A0(UmdLbaKey entry, s32 a, s32 b) {
     if (entry.w.hi >= 0) {
         return 0;
     }
-    return (arg2 | arg3) == entry.w.lo;
+    return (a | b) == entry.w.lo;
 }
 #endif
 
@@ -8099,19 +8099,19 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009A68);
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_F4AFF62D);
 
-void func_00009F10(s32 arg0) {
-    s32 temp_a0;
+void func_00009F10(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_0001BE38 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_0001BE38 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 sceUmdManLeptonReset(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
-    s32 var_s0;
+    s32 ret;
 
     sceSysconResetDevice(2, 1);
     sceClockgenLeptonClkDisable();
@@ -8119,21 +8119,21 @@ s32 sceUmdManLeptonReset(void) {
     sceSysconCtrlLeptonPower(0);
     sceKernelDelayThread(0x2710U);
     temp_v0 = sceSysconCtrlLeptonPower(1);
-    var_s0 = temp_v0;
+    ret = temp_v0;
     if (temp_v0 >= 0) {
         sceKernelDelayThread(0x2710U);
         temp_v0_2 = sceClockgenLeptonClkEnable();
-        var_s0 = temp_v0_2;
+        ret = temp_v0_2;
         if (temp_v0_2 >= 0) {
             sceKernelDelayThread(0x2710U);
             temp_v0_3 = sceSysconResetDevice(2, 0);
-            var_s0 = temp_v0_3;
+            ret = temp_v0_3;
             if (temp_v0_3 >= 0) {
                 sceUmdManSPKRestart(0xB0);
             }
         }
     }
-    return var_s0;
+    return ret;
 }
 
 s32 func_00009FE8(void) {
@@ -8196,18 +8196,18 @@ INCLUDE_ASM("nonmatchings/umdman", func_00009C3C);
 
 #if FW_VERSION == 271
 s32 func_00009C3C(void) {
-    s32 temp_v0;
-    s32 var_s0;
+    s32 ret;
+    s32 ret2;
 
-    var_s0 = sceKernelRegisterSubIntrHandler(4, 0x18, func_0000B344, 0);
-    if (var_s0 >= 0) {
-        temp_v0 = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000A358, 0);
-        var_s0 = temp_v0;
-        if (temp_v0 >= 0) {
+    ret2 = sceKernelRegisterSubIntrHandler(4, 0x18, func_0000B344, 0);
+    if (ret2 >= 0) {
+        ret = sceKernelRegisterSubIntrHandler(4, 0x1A, func_0000A358, 0);
+        ret2 = ret;
+        if (ret >= 0) {
             func_0000A6CC();
         }
     }
-    return var_s0;
+    return ret2;
 }
 #endif
 
@@ -8267,28 +8267,28 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A654);
 
 #if FW_VERSION >= 271
 s32 func_0000A654(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelEnableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION == 201
 s32 func_0000A654(void) {
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 intr;
+    s32 ret;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelEnableSubIntr(4, 0x1A);
-    if (temp_v0 < 0) {
-        Kprintf(&D_00011254, &D_000110B4, "_sceUmdManEnableUMDDetectIntr", temp_v0);
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x1A);
+    if (ret < 0) {
+        Kprintf(&D_00011254, &D_000110B4, "_sceUmdManEnableUMDDetectIntr", ret);
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_v0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -8300,13 +8300,13 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A6CC);
 
 #if FW_VERSION >= 271
 s32 func_0000A6CC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelDisableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -8318,13 +8318,13 @@ INCLUDE_RODATA("nonmatchings/umdman", D_000112EC);
 INCLUDE_ASM("nonmatchings/umdman", func_0000A744);
 
 s32 func_0000A7EC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x1A, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x1A, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -8338,37 +8338,37 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000A834);
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
 s32 func_0000A8DC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x18, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 201
 s32 func_0000A924(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x19, 0);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x19, 0);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
 s32 func_0000A96C(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x19, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x19, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -8381,8 +8381,8 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000AB38);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AB68);
 
-void func_0000AC20(s32 arg0) {
-    D_0001BE90 = arg0;
+void func_0000AC20(s32 value) {
+    D_0001BE90 = value;
 }
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000AC2C);
@@ -8409,32 +8409,32 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000AD94);
 #endif
 
 #if FW_VERSION >= 201
-s32 sceUmdManCancelAlarm(s32 arg0) {
-    s32 temp_a0;
+s32 sceUmdManCancelAlarm(s32 alarm) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0001BE6C = 0;
-    sceKernelCpuResumeIntr(temp_a0);
-    return sceKernelCancelAlarm(arg0);
+    sceKernelCpuResumeIntr(intr);
+    return sceKernelCancelAlarm(alarm);
 }
 
-void func_0000AEA4(s32 arg0) {
+void func_0000AEA4(s32 value) {
     D_0001BE68 = 0;
-    sceKernelCancelAlarm(arg0);
+    sceKernelCancelAlarm(value);
 }
 
-s32 sceUmdManSetAlarm(u32 arg0) {
-    s32 temp_a0;
+s32 sceUmdManSetAlarm(u32 usec) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0001BE6C = 0;
-    sceKernelCpuResumeIntr(temp_a0);
-    return sceKernelSetAlarm(arg0, (s32) &func_0000B2FC, NULL);
+    sceKernelCpuResumeIntr(intr);
+    return sceKernelSetAlarm(usec, (s32) &func_0000B2FC, NULL);
 }
 
-void func_0000AF0C(u32 arg0) {
+void func_0000AF0C(u32 value) {
     D_0001BE68 = 0;
-    sceKernelSetAlarm(arg0, (s32) &func_0000B330, NULL);
+    sceKernelSetAlarm(value, (s32) &func_0000B330, NULL);
 }
 
 s32 func_0000AF38(void) {
@@ -8448,44 +8448,44 @@ s32 sceUmdManGetCommandTimerFlag(void) {
 
 #if FW_VERSION >= 271
 s32 func_0000AF50(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelDisableSubIntr(4, 0x18);
-    temp_s0 = sceKernelDisableSubIntr(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    ret = sceKernelDisableSubIntr(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 310
 s32 func_0000A838(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
     func_0000A7EC();
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x18, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 271
 s32 func_0000A7AC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelReleaseSubIntrHandler(4, 0x18);
-    temp_s0 = sceKernelReleaseSubIntrHandler(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    ret = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
-void func_0000A800(s32 arg0) {
-    func_00007AF0(~arg0 & 0xFFFF);
+void func_0000A800(s32 value) {
+    func_00007AF0(~value & 0xFFFF);
 }
 #endif
 
@@ -8503,13 +8503,13 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000B0C0);
 
 #if FW_VERSION >= 310
 void func_0000B0E0(void) {
-    s32 temp_s0;
+    s32 intr;
 
     func_0000AB38();
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelReleaseSubIntrHandler(4, 0x18);
     sceKernelReleaseSubIntrHandler(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_0000A838();
     func_000072E0();
     sceKernelReleaseIntrHandler(6);
@@ -8519,13 +8519,13 @@ void func_0000B0E0(void) {
 
 #if FW_VERSION >= 300 && FW_VERSION < 310
 void func_0000B0E0(void) {
-    s32 temp_s0;
+    s32 intr;
 
     func_0000AB38();
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelReleaseSubIntrHandler(4, 0x18);
     sceKernelReleaseSubIntrHandler(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_00009CA8();
     func_000072E0();
     sceKernelReleaseIntrHandler(6);
@@ -8540,23 +8540,23 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000B0E0);
 
 #if FW_VERSION == 201
 void func_0000B0E0(void) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
+    s32 intr;
+    s32 ret;
+    s32 ret2;
 
     func_0000AB38();
-    temp_s0 = sceKernelCpuSuspendIntr();
-    temp_v0 = sceKernelReleaseSubIntrHandler(4, 0x18);
-    if (temp_v0 >= 0) {
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelReleaseSubIntrHandler(4, 0x18);
+    if (ret >= 0) {
 
     } else {
-        Kprintf(&D_00011490, &D_000110B4, &D_00011478, temp_v0);
+        Kprintf(&D_00011490, &D_000110B4, &D_00011478, ret);
     }
-    temp_v0_2 = sceKernelReleaseSubIntrHandler(4, 0x1A);
-    if (temp_v0_2 < 0) {
-        Kprintf(&D_00011490, &D_000110B4, &D_00011478, temp_v0_2);
+    ret2 = sceKernelReleaseSubIntrHandler(4, 0x1A);
+    if (ret2 < 0) {
+        Kprintf(&D_00011490, &D_000110B4, &D_00011478, ret2);
     }
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_0000A28C();
     func_000072E0();
     sceKernelUnregisterSysEventHandler(&D_00011ACC);
@@ -8566,13 +8566,13 @@ void func_0000B0E0(void) {
 
 #if FW_VERSION >= 280 && FW_VERSION < 300
 void func_0000B0E0(void) {
-    s32 temp_s0;
+    s32 intr;
 
     func_0000AB38();
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelReleaseSubIntrHandler(4, 0x18);
     sceKernelReleaseSubIntrHandler(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_00009CA8();
     func_000072E0();
     sceKernelReleaseIntrHandler(6);
@@ -8583,13 +8583,13 @@ void func_0000B0E0(void) {
 
 #if FW_VERSION == 271
 void func_0000B0E0(void) {
-    s32 temp_s0;
+    s32 intr;
 
     func_0000AB38();
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceKernelReleaseSubIntrHandler(4, 0x18);
     sceKernelReleaseSubIntrHandler(4, 0x1A);
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     func_00009CA8();
     func_000072E0();
     sceKernelUnregisterSysEventHandler(&D_000109C0);
@@ -8599,45 +8599,45 @@ void func_0000B0E0(void) {
 
 #if FW_VERSION >= 271
 s32 func_0000A890(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelEnableSubIntr(4, 0x18);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x18);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 s32 func_0000A8D8(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceKernelDisableSubIntr(4, 0x18);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelDisableSubIntr(4, 0x18);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 310
 s32 func_0000A8DC(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x18, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x18, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 
 s32 func_0000A96C(void) {
-    s32 temp_s0;
-    s32 temp_s1;
+    s32 ret;
+    s32 intr;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioSetPortMode(0x19, 2);
-    sceKernelCpuResumeIntr(temp_s1);
-    return temp_s0;
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceGpioSetPortMode(0x19, 2);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif
 
@@ -8666,13 +8666,13 @@ s32 func_0000A92C(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_0000B2AC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v0;
+    s32 ret;
 
-    temp_v0 = func_0000B378(arg0, arg1, arg2);
-    if (temp_v0 == 0) {
+    ret = func_0000B378(arg0, arg1, arg2);
+    if (ret == 0) {
 
     } else {
-        Kprintf("%sERROR: %s: sceUmdManIntrCallSubIntr(%x)\n", &D_000110B4, "SPKCallIntrHandler", temp_v0);
+        Kprintf("%sERROR: %s: sceUmdManIntrCallSubIntr(%x)\n", &D_000110B4, "SPKCallIntrHandler", ret);
     }
     return -1;
 }
@@ -8680,11 +8680,11 @@ s32 func_0000B2AC(s32 arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION >= 201
 u32 func_0000B2FC(void *common) {
-    s32 temp_a0;
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0001BE6C = 1;
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
     return 0U;
 }
 
@@ -8694,11 +8694,11 @@ u32 func_0000B330(void *common) {
 }
 
 s32 func_0000B344(void) {
-    s32 temp_s0;
+    s32 intr;
 
-    temp_s0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s0);
+    sceKernelCpuResumeIntr(intr);
     return 0;
 }
 
@@ -8732,24 +8732,24 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000BF1C);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000BF6C);
 
-void func_0000BFD0(s32 arg0) {
-    s32 temp_a0;
+void func_0000BFD0(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_0001BF14 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_0001BF14 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_0000C004(void) {
     return D_0001BF14;
 }
 
-void func_0000C010(s32 arg0) {
-    s32 temp_a0;
+void func_0000C010(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_0001BF18 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_0001BF18 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 sceUmdManGetReadyFlag(void) {
@@ -8766,8 +8766,8 @@ s32 sceUmdMan_driver_85AEA6C5(void) {
     return D_0001ADF0;
 }
 
-void sceUmdMan_driver_5FB669CE(s32 arg0) {
-    D_0001ADF0 = arg0;
+void sceUmdMan_driver_5FB669CE(s32 value) {
+    D_0001ADF0 = value;
 }
 #endif
 
@@ -8778,8 +8778,8 @@ INCLUDE_ASM("nonmatchings/umdman", func_0000C124);
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000C1D8);
 
-void func_0000C2BC(s32 arg0) {
-    D_0001BF1C = arg0;
+void func_0000C2BC(s32 value) {
+    D_0001BF1C = value;
 }
 
 s32 func_0000C2C8(void) {
@@ -8847,13 +8847,13 @@ s32 func_0000CD24(void) {
 }
 
 void sceUmdMan_driver_A869CAB3(void) {
-    s32 temp_a0;
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0001BF3C = 0;
     D_0001BF40 = 0;
     D_0001BF24 = 0;
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
 }
 
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManRegisterImposeCallBack);
@@ -8865,13 +8865,13 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManUnRegisterImposeCallBack);
 
 #if FW_VERSION >= 271
 s32 sceUmdManUnRegisterImposeCallBack(void) {
-    s32 temp_a0;
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
+    intr = sceKernelCpuSuspendIntr();
     D_0001BF28 = 0;
     D_0001BF2C = 0;
     D_0001BF30 = 0;
-    sceKernelCpuResumeIntr(temp_a0);
+    sceKernelCpuResumeIntr(intr);
     return 0;
 }
 
@@ -8879,8 +8879,8 @@ s32 func_0000CADC(void) {
     return D_0001AE1C;
 }
 
-void func_0000CAE8(s32 arg0) {
-    D_0001AE1C = arg0;
+void func_0000CAE8(s32 value) {
+    D_0001AE1C = value;
 }
 
 void sceUmdManIsDvdDrive(void) {
@@ -8909,32 +8909,32 @@ s32 func_0000E0AC(void) {
     return D_0001BF48;
 }
 
-void func_0000E0B8(s32 arg0) {
-    D_0001BF48 = arg0;
+void func_0000E0B8(s32 value) {
+    D_0001BF48 = value;
 }
 #endif
 
 #if FW_VERSION >= 271
 s32 func_0000E0C4(void) {
-    s32 temp_s1;
-    u32 temp_s0;
+    s32 intr;
+    u32 port;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s1);
-    return __builtin_allegrex_ext(temp_s0, 0x1A, 1);
+    intr = sceKernelCpuSuspendIntr();
+    port = sceGpioPortRead();
+    sceKernelCpuResumeIntr(intr);
+    return __builtin_allegrex_ext(port, 0x1A, 1);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 s32 func_0000E0C4(void) {
-    s32 temp_s1;
-    u32 temp_s0;
+    s32 intr;
+    u32 port;
 
-    temp_s1 = sceKernelCpuSuspendIntr();
-    temp_s0 = sceGpioPortRead();
-    sceKernelCpuResumeIntr(temp_s1);
-    return (temp_s0 >> 0x1A) & 1;
+    intr = sceKernelCpuSuspendIntr();
+    port = sceGpioPortRead();
+    sceKernelCpuResumeIntr(intr);
+    return (port >> 0x1A) & 1;
 }
 #endif
 
@@ -9034,24 +9034,24 @@ void sceUmdManSignalSema(void) {
 #endif
 
 #if FW_VERSION >= 271
-void func_0000F020(s32 arg0) {
-    sceKernelCancelMutex(D_0001AF24, arg0, NULL);
+void func_0000F020(s32 value) {
+    sceKernelCancelMutex(D_0001AF24, value, NULL);
 }
 #endif
 
 #if FW_VERSION >= 201
 s32 sceUmdManGetProcessingTaskId(void) {
-    s32 var_v0;
+    s32 ret;
 
-    var_v0 = -1;
+    ret = -1;
     if (D_0001BF54 != NULL) {
-        var_v0 = *D_0001BF54;
+        ret = *D_0001BF54;
     }
-    return var_v0;
+    return ret;
 }
 
-s32 sceUmdManTaskIsInQueue(s32 arg0) {
-    return (D_0001C034 & arg0) != 0;
+s32 sceUmdManTaskIsInQueue(s32 mask) {
+    return (D_0001C034 & mask) != 0;
 }
 
 s32 sceUmdManGetQueueingTask(void) {
@@ -9120,8 +9120,8 @@ s32 func_0000FD1C(void) {
     return 0;
 }
 
-void func_0000FD4C(s32 arg0) {
-    if (arg0 != 2) {
+void func_0000FD4C(s32 value) {
+    if (value != 2) {
         func_0000FD80();
     } else {
         func_0000FBE4();
@@ -9129,20 +9129,20 @@ void func_0000FD4C(s32 arg0) {
 }
 
 s32 func_0000FD80(void) {
-    s32 temp_s1;
-    s32 var_s0;
+    s32 intr;
+    s32 ret;
 
-    var_s0 = 0;
-    temp_s1 = sceKernelCpuSuspendIntr();
+    ret = 0;
+    intr = sceKernelCpuSuspendIntr();
     if (D_0001C05C == 2) {
         if (!(sceUmdGetDriveStatus() & 0x20)) {
-            var_s0 = 0x80210001;
+            ret = 0x80210001;
         } else {
             D_0001C05C = 1;
             sceKernelSetAllowReplaceUmd(0U);
         }
     }
-    sceKernelCpuResumeIntr(temp_s1);
-    return var_s0;
+    sceKernelCpuResumeIntr(intr);
+    return ret;
 }
 #endif

@@ -305,15 +305,6 @@ err:
     return (s32)0x8008400D;
 }
 
-struct SfoObj11AB8 {
-    u8 *buf;
-    u32 size;
-    SfFile *sfo;
-    char path[0xEE];
-    u16 flagFA;
-    u8 padFC[8];
-};
-
 extern "C" {
 extern void *D_0002093C[];
 extern u32 D_0002094C[];
@@ -333,7 +324,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     u8 *p;
     s32 i;
     s32 tlen;
-    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00007F74(0x104);
+    SuSfoData *obj = (SuSfoData *)func_00007F74(0x104);
     if (obj == NULL) {
         return 0;
     }
@@ -381,20 +372,20 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
-    obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
-    if (obj->buf == NULL) {
+    obj->data = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
+    if (obj->data == NULL) {
         goto fail;
     }
     obj->size = sfoSize;
-    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+    sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
     func_00019028(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->buf, &obj->sfo);
-    sce_paf_private_sprintf(obj->path, "%s", path_v);
-    obj->flagFA = func_000125E8(flag);
+    func_00018578(obj->data, &obj->sfo);
+    sce_paf_private_sprintf(obj->dir, "%s", path_v);
+    obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
     func_00019028(sfo);
@@ -417,7 +408,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     u8 *p;
     s32 i;
     s32 tlen;
-    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00007F74(0x104);
+    SuSfoData *obj = (SuSfoData *)func_00007F74(0x104);
     if (obj == NULL) {
         return 0;
     }
@@ -461,20 +452,20 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
-    obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
-    if (obj->buf == NULL) {
+    obj->data = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
+    if (obj->data == NULL) {
         goto fail;
     }
     obj->size = sfoSize;
-    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+    sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
     func_00019028(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->buf, &obj->sfo);
-    sce_paf_private_sprintf(obj->path, "%s", path_v);
-    obj->flagFA = func_000125E8(flag);
+    func_00018578(obj->data, &obj->sfo);
+    sce_paf_private_sprintf(obj->dir, "%s", path_v);
+    obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
     func_00019028(sfo);
@@ -497,7 +488,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     u8 *p;
     s32 i;
     s32 tlen;
-    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00007F74(0x104);
+    SuSfoData *obj = (SuSfoData *)func_00007F74(0x104);
     if (obj == NULL) {
         return 0;
     }
@@ -541,20 +532,20 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         func_00015280((SuStateObj *)(obj));
         return sfoSize;
     }
-    obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
-    if (obj->buf == NULL) {
+    obj->data = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
+    if (obj->data == NULL) {
         goto fail;
     }
     obj->size = sfoSize;
-    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (func_0001A75C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+    sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A75C((char *)obj->data, obj->size, (s32)sfo) != 0) {
         goto fail;
     }
     func_00019028(sfo);
     obj->sfo = NULL;
-    func_00018578(obj->buf, &obj->sfo);
-    sce_paf_private_sprintf(obj->path, "%s", path_v);
-    obj->flagFA = func_000125E8(flag);
+    func_00018578(obj->data, &obj->sfo);
+    sce_paf_private_sprintf(obj->dir, "%s", path_v);
+    obj->openFlags = func_000125E8(flag);
     return (s32)obj;
 fail:
     func_00019028(sfo);
@@ -970,13 +961,7 @@ u32 func_000125E8(u16 mode) {
     return mode & 0xE00;
 }
 
-struct SdDSF_8DEC {
-    void *buf;
-    s32 size;
-    SfFile *sf;
-};
-
-extern "C" s32 func_00008DEC(SdDSF_8DEC *pDSF, const char *pDirPath) {
+extern "C" s32 func_00008DEC(SuSfoData *pDSF, const char *pDirPath) {
     char path[0x100];
     SceIoStat st;
     s32 fd = -1;
@@ -1018,25 +1003,25 @@ extern "C" s32 func_00008DEC(SdDSF_8DEC *pDSF, const char *pDirPath) {
     if (fd < 0) {
         return fd;
     }
-    if (pDSF->buf != 0) {
-        func_00007FCC((s32) pDSF->buf);
+    if (pDSF->data != 0) {
+        func_00007FCC((s32) pDSF->data);
     }
-    pDSF->buf = func_00007FA0(0x10, (u32) (((st.st_size + 0xF) / 0x10) * 0x10));
-    if (pDSF->buf == 0) {
+    pDSF->data = func_00007FA0(0x10, (u32) (((st.st_size + 0xF) / 0x10) * 0x10));
+    if (pDSF->data == 0) {
         ret = 0x80084003;
         goto end;
     }
-    ret = sceIoRead(fd, pDSF->buf, (s32) st.st_size);
+    ret = sceIoRead(fd, pDSF->data, (s32) st.st_size);
     if (ret != (s32) st.st_size) {
-        if (pDSF->buf != 0) {
-            func_00007FCC((s32) pDSF->buf);
-            pDSF->buf = 0;
+        if (pDSF->data != 0) {
+            func_00007FCC((s32) pDSF->data);
+            pDSF->data = 0;
         }
         sceIoClose(fd);
         goto end;
     }
     pDSF->size = ret;
-    ret = func_00018578(pDSF->buf, &pDSF->sf);
+    ret = func_00018578(pDSF->data, &pDSF->sfo);
     if (ret != 0) {
         if (ret == (s32) 0x80120004) ret = 0x8008300B; else ret = 0x80082002;
         sceIoClose(fd);
@@ -1070,30 +1055,30 @@ s32 func_00009020(s32 h, u8 *buf) {
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
-extern "C" s32 func_00012928(struct SuSfoWrap *obj, const u8 *buf) {
+extern "C" s32 func_00012928(SuSfoData *obj, const u8 *buf) {
     void *entry;
     s32 i;
     const u8 *p = buf;
 
     for (i = 0; i < 3; i++) {
-        if (func_0001BC10(obj->file, D_0002097C[i], &entry) != 0) {
+        if (func_0001BC10(obj->sfo, D_0002097C[i], &entry) != 0) {
             continue;
         }
         s32 n = func_00009548((const char *) p, D_0002095C[i]);
         if (n > 0 && n < D_0002095C[i]) {
-            if (func_00018B90(obj->file, (SfEntryRef *) entry, p, n) != 0) {
+            if (func_00018B90(obj->sfo, (SfEntryRef *) entry, p, n) != 0) {
                 continue;
             }
         }
         p += D_0002095C[i];
     }
     if (buf[0x500] < 12) {
-        func_00018B90(obj->file, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
+        func_00018B90(obj->sfo, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
     }
     return 0;
 }
 
-extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s32 len) {
+extern "C" s32 func_00012A34(SuSfoData *obj, u32 idx, const void *val, s32 len) {
     void *entry;
     const char *name;
     u32 cur;
@@ -1103,14 +1088,14 @@ extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s3
     if (unlikely(idx >= 4)) {
         return 0x8008400D;
     }
-    if (unlikely(func_0001BC10(obj->file, D_0002097C[idx], &entry) != 0)) {
+    if (unlikely(func_0001BC10(obj->sfo, D_0002097C[idx], &entry) != 0)) {
         return 0x80083016;
     }
-    if (func_0001CEAC(obj->file, entry, &name, &cur, (u32 *) &max) != 0) {
+    if (func_0001CEAC(obj->sfo, entry, &name, &cur, (u32 *) &max) != 0) {
         return 0x80083007;
     }
     if (likely(max >= len)) {
-        r = func_00018B90(obj->file, (SfEntryRef *) entry, val, len);
+        r = func_00018B90(obj->sfo, (SfEntryRef *) entry, val, len);
         r = r == 0;
         r = -r;
         r &= 0x7FF7CFEA;
@@ -1119,19 +1104,19 @@ extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s3
     return 0x8008400D;
 }
 
-extern "C" s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **out, s32 *size) {
+extern "C" s32 func_00009278(SuSfoData *obj, const char *key, void **out, s32 *size) {
     void *entry;
     const char *name;
     u32 max;
     s32 r;
 
-    if (unlikely(func_0001BC10(obj->file, key, &entry) != 0)) {
+    if (unlikely(func_0001BC10(obj->sfo, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (unlikely(func_0001BA68(obj->file, entry, out) != 0)) {
+    if (unlikely(func_0001BA68(obj->sfo, entry, out) != 0)) {
         return 0x80083007;
     }
-    r = func_0001CEAC(obj->file, entry, &name, (u32 *) size, &max);
+    r = func_0001CEAC(obj->sfo, entry, &name, (u32 *) size, &max);
     r = r == 0;
     r = -r;
     r &= 0x7FF7CFF9;
@@ -1165,19 +1150,19 @@ extern "C" s32 func_00018B90(SfFile *f, SfEntryRef *e, const void *data, u32 siz
 #endif
 
 #if FW_VERSION == 100
-s32 SuSfoWrap::ReadSfo(u8 * buf) {
+s32 SuSfoData::ReadSfo(u8 * buf) {
     u8 *p = buf;
     SfEntryRef *ref;
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (func_0001BC10(this->file, D_0002097C[i], (void **) &ref) != 0) {
+        if (func_0001BC10(this->sfo, D_0002097C[i], (void **) &ref) != 0) {
             continue;
         }
         {
             n = func_00009548((const char *) p, D_0002095C[i]);
             if (n > 0 && n < D_0002095C[i]) {
-                if (func_00018B90(this->file, ref, p, n) != 0) {
+                if (func_00018B90(this->sfo, ref, p, n) != 0) {
                     continue;
                 }
             }
@@ -1185,7 +1170,7 @@ s32 SuSfoWrap::ReadSfo(u8 * buf) {
         }
     }
     if (buf[0x500] < 12) {
-        func_00018B90(this->file, ref, buf + 0x500, D_00020968);
+        func_00018B90(this->sfo, ref, buf + 0x500, D_00020968);
     }
     return 0;
 }

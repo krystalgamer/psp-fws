@@ -239,7 +239,7 @@ s32 func_00014BE0(const char *name, u16 mode) {
 #endif
             return ret;
         }
-        sce_paf_private_sprintf((char *)sfo + 0xC, D_00020618, path);
+        sce_paf_private_sprintf(((SuSfoData *)sfo)->dir, D_00020618, path);
         ret = func_00014E0C(sfo);
         if (ret < 0) {
             func_00015280((SuStateObj *)(sfo));
@@ -250,7 +250,7 @@ s32 func_00014BE0(const char *name, u16 mode) {
             func_00015280((SuStateObj *)(sfo));
             return ret;
         }
-        ((SuSfoData *)sfo)->unkFA = func_000125E8(mode);
+        ((SuSfoData *)sfo)->openFlags = func_000125E8(mode);
         return (s32)sfo;
     }
     return (s32)0x80083014;
@@ -264,7 +264,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014714", D_00020618);
 
 extern "C" {
 extern const char D_00020610[];
-s32 func_000150EC(struct SfoCtx14E0C *obj);
+s32 func_000150EC(SuSfoData *obj);
 }
 #endif
 
@@ -280,13 +280,13 @@ s32 func_0000A734(SuBufHdr *arg0) {
     if (arg0 == NULL) {
         return (s32)0x80082007;
     }
-    sce_paf_private_sprintf(path, D_00020610, (char *)arg0 + 0xC, kParamSfo);
+    sce_paf_private_sprintf(path, D_00020610, ((SuSfoData *)arg0)->dir, kParamSfo);
     ret = func_00009330(path);
     if (ret == 1) {
         func_00015280((SuStateObj *)(arg0));
         return 0;
     }
-    if (unlikely(func_000150EC((struct SfoCtx14E0C *)arg0) < 0)) {
+    if (unlikely(func_000150EC((SuSfoData *)arg0) < 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }

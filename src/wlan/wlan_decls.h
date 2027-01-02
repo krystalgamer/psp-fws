@@ -153,8 +153,8 @@ typedef struct SceWlanMlmeMsg {
         u16 arg16;
         struct {                    /* cmd 0x105/0x106 */
             u8 unk10;
-            u8 rateIdx;             /* 0x11 index into D_00018FEC */
-            u16 rate;               /* 0x12 */
+            u8 powerIdx;            /* 0x11 index into D_00018FEC */
+            u16 power;              /* 0x12 */
         };
     };
     union {
@@ -1161,6 +1161,32 @@ typedef struct {
     u32 unk18;
 } WlanDF68Dst;
 
+/* Commands of the Marvell wireless chip's firmware. The numbers agree with the names of the chip vendor's public
+   drivers; which names Sony used is unknown. 0x2A, 0x41, 0x42, 0x43 and 0x47 are not identified. */
+#define WLAN_CMD_GET_HW_SPEC      0x03
+#define WLAN_CMD_RESET            0x05
+#define WLAN_CMD_SCAN             0x06
+#define WLAN_CMD_AUTHENTICATE     0x11
+#define WLAN_CMD_ASSOCIATE        0x12
+#define WLAN_CMD_SET_WEP          0x13
+#define WLAN_CMD_SNMP_MIB         0x16
+#define WLAN_CMD_MAC_REG_ACCESS   0x19
+#define WLAN_CMD_BBP_REG_ACCESS   0x1A
+#define WLAN_CMD_RF_REG_ACCESS    0x1B
+#define WLAN_CMD_RADIO_CONTROL    0x1C
+#define WLAN_CMD_RF_CHANNEL       0x1D
+#define WLAN_CMD_RF_TX_POWER      0x1E
+#define WLAN_CMD_RF_ANTENNA       0x20
+#define WLAN_CMD_PS_MODE          0x21
+#define WLAN_CMD_DATA_RATE        0x22
+#define WLAN_CMD_DEAUTHENTICATE   0x24
+#define WLAN_CMD_DISASSOCIATE     0x26
+#define WLAN_CMD_MAC_CONTROL      0x28
+#define WLAN_CMD_AD_HOC_START     0x2B
+#define WLAN_CMD_AD_HOC_JOIN      0x2C
+#define WLAN_CMD_AD_HOC_STOP      0x40
+#define WLAN_CMD_BEACON_STOP      0x49
+
 typedef struct __attribute__((packed)) {
     u16 cmd;          /* 0x00 */
     u16 len;          /* 0x02 */
@@ -1432,7 +1458,7 @@ void func_00002350(SceWlanSoftc *sc, void *buf);
 void func_00002350(SceWlanSoftc250 *obj, s32 arg1);
 #endif
 void func_000023EC(SceWlanSoftc *arg0);
-s32 func_00002BC8(SceWlanSoftc250 *arg0, s32 arg1);
+s32 func_00002BC8(SceWlanSoftc250 *sc, s32 event);
 void func_00003114(struct Unk_func_00003114_0 *arg0);
 void func_00003138(struct Unk_func_00003114_0 *arg0);
 void func_00003158(struct Unk_func_00003158_0 *arg0);
@@ -1446,7 +1472,7 @@ void func_000034CC(SceWlanSoftc250 *arg0);
 s32 func_000035F4(SceWlanSoftc250 *arg0);
 void func_00003664(SceWlanSoftc250 *arg0);
 s32 func_000036EC(s32 arg);
-s32 func_000037A4(s32 *arg0);
+s32 func_000037A4(s32 *arg);
 #if FW_VERSION >= 300
 s32 func_00003CE0(SceWlanSoftc250 *obj);
 #else
@@ -1455,11 +1481,11 @@ s32 func_00003CE0(struct Unk_func_00003CE0_0 *arg0);
 s32 func_00004A04(s32);
 s32 func_00004B20(s32 *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out);
+s32 func_00006338(SceWlanSoftc *sc, s32 addrNo, void *buf, u32 size, s32 *out);
 #else
 s32 func_00006338(SceWlanSoftc250 *obj, s32 arg1, s32 arg2, u32 arg3, s32 arg4);
 #endif
-s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1);
+s32 func_00006458(SceWlanSoftc *sc, SceWlanGPInfo *info);
 #if FW_VERSION < 201
 s32 func_00006574(SceWlanSoftc *sc, SceWlanEtherAddr16 *addr);
 #else
@@ -1467,9 +1493,9 @@ s32 func_00006574(SceWlanSoftc250 *arg0, SceWlanEtherAddr16 *arg1);
 #endif
 s32 func_000065D4(SceWlanQueue *q);
 void func_000065E4(SceWlanQueue *q);
-s32 func_000066FC(s32 *arg0);
+s32 func_000066FC(s32 *flag);
 SceUID func_00006708(u32 size);
-void func_00006738(u32 arg0);
+void func_00006738(SceUID vpl);
 void func_000067B8(SceWlanSoftc250 *arg0, void * arg1);
 s32 func_00006B04(SceWlanMac *mac);
 #if FW_VERSION < 201
@@ -1479,7 +1505,7 @@ void func_0000806C(SceWlanMac250 *obj);
 #endif
 s32 func_0000829C(struct Unk_func_0000829C_0 *arg0);
 void func_000082AC(void);
-s32 func_000082D4(s32 arg0, s32 arg1);
+s32 func_000082D4(SceWlanMac *mac, u8 *out);
 void func_00008394(void);
 s32 func_000083B4(s32 *arg0);
 void func_000083C0(u32 arg0);
@@ -1495,7 +1521,7 @@ void func_00008424(SceWlanMac250 *obj);
 #endif
 void func_00008470(struct Unk_func_00008470_0 *arg0, struct Unk_func_00008470_1 *arg1);
 s32 func_000086B0(s32);
-void func_00008854(s32 arg0, s32 arg1);
+void func_00008854(SceWlanMac *mac, s32 ms);
 #if FW_VERSION < 201
 s32 func_00008914(SceWlanMac *obj, s32 arg1, u16 *arg2);
 #else
@@ -1591,7 +1617,7 @@ s32 func_00017BCC(struct Unk_func_00003114_0 *arg0, s32 arg1, s32 arg2);
 s32 func_00017EA4(struct Unk_func_00003114_0 *arg0, struct Unk_func_00017EA4_1 *arg1);
 s32 func_00017FC4(struct Unk_func_00003114_0 *arg0, struct Unk_func_00017FC4_1 *arg1);
 s32 module_reboot_before(void);
-M2C_UNK sceKernelCallSubIntrHandler(s32, M2C_UNK, s32, M2C_UNK);
+s32 sceKernelCallSubIntrHandler(s32, s32, s32, s32);
 s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelCallback(s32);
 s32 sceKernelClearEventFlag(s32, u32);
@@ -1610,7 +1636,7 @@ s32 sceKernelDeleteVpl(u32);
 s32 sceKernelDmaOpAlloc(void);
 s32 sceKernelDmaOpAssign(s32 op, s32 a, s32 b, u32 attr, s32 c);
 s32 sceKernelDmaOpEnQueue(s32 op);
-M2C_UNK sceKernelDmaOpFree(s32);
+s32 sceKernelDmaOpFree(s32);
 s32 sceKernelDmaOpSetCallback(s32 op, void *cb, void *arg);
 s32 sceKernelDmaOpSetupLink(s32 op, u32 attr, void *link);
 s32 sceKernelDmaOpSetupNormal(s32 op, u32 attr, u32 dst, u32 src, u32 ctrl);
@@ -1622,9 +1648,9 @@ s32 sceKernelSetAlarm(u32, s32, void *);
 s32 sceKernelSetEventFlag(s32, u32);
 s32 sceKernelSignalSema(u32, s32);
 s32 sceKernelWaitSema(u32, s32, void *);
-M2C_UNK sceNetDestroyIfhandleEther(void *);
-M2C_UNK sceNetDetachIfhandleEther(void *);
-void sceNetFlagIfEvent(void *, M2C_UNK, M2C_UNK);
+s32 sceNetDestroyIfhandleEther(void *);
+s32 sceNetDetachIfhandleEther(void *);
+void sceNetFlagIfEvent(void *ifh, s32 event, s32 arg);
 void *sceNetGetIfhandleOpt(void *ifh);
 SceWlanMbuf *sceNetIfDequeue(void *ifh);
 void sceNetIfEnqueue(void *ifh, SceWlanMbuf *m);
@@ -1635,17 +1661,17 @@ void sceSysconSetWlanSwitchCallback();
 void sceNetMFreem(SceWlanMbuf *m);
 void *sceNetMallocInternal(u32 size);
 void sceNetSendIfEvent(void *ifh, s32 ev, s32 arg);
-M2C_UNK sceSysconResetDevice(M2C_UNK, M2C_UNK);
-M2C_UNK sceSysregMsifBusClockDisable(M2C_UNK);
-M2C_UNK sceSysregMsifBusClockEnable(M2C_UNK);
-M2C_UNK sceSysregMsifClkDisable(M2C_UNK);
-M2C_UNK sceSysregMsifClkEnable(M2C_UNK);
-M2C_UNK sceSysregMsifClkSelect(M2C_UNK, M2C_UNK);
-M2C_UNK sceSysregMsifDelaySelect(M2C_UNK, M2C_UNK);
-M2C_UNK sceSysregMsifIoDisable(M2C_UNK);
-M2C_UNK sceSysregMsifIoEnable(M2C_UNK);
-M2C_UNK sceSysregMsifResetDisable(M2C_UNK);
-M2C_UNK sceSysregMsifResetEnable(M2C_UNK);
+s32 sceSysconResetDevice(s32, s32);
+s32 sceSysregMsifBusClockDisable(s32);
+s32 sceSysregMsifBusClockEnable(s32);
+s32 sceSysregMsifClkDisable(s32);
+s32 sceSysregMsifClkEnable(s32);
+s32 sceSysregMsifClkSelect(s32, s32);
+s32 sceSysregMsifDelaySelect(s32, s32);
+s32 sceSysregMsifIoDisable(s32);
+s32 sceSysregMsifIoEnable(s32);
+s32 sceSysregMsifResetDisable(s32);
+s32 sceSysregMsifResetEnable(s32);
 void sceWlanDevDetach(void);
 s32 sceWlanDevEnd(void);
 s32 sceWlanDropCheck(void);

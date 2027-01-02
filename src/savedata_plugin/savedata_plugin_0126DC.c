@@ -53,7 +53,7 @@ s32 func_0001276C(SuListPage *page, s32 pos, s32 b, s32 c) {
         return 0;
     }
     func_0000F280(p);
-    func_0000F298(p, pos, 1);
+    func_0000F298((SuJobSlot *) p, pos, 1);
     func_0000FB5C((SuStateObj *)(p), b);
     s32 idx = -1;
     if (page->ctx->list->itemCount != 0) {
@@ -116,7 +116,7 @@ s32 Obj_12868::Seek(s32 pos) {
         list_splice1_12868(&self->list, self->list.begin(), self->list, list_dec_12868(it));
         it = self->list.begin();
     }
-    func_0000F298(*it, pos, 1);
+    func_0000F298((SuJobSlot *) *it, pos, 1);
     self->f08 = pos;
     return 1;
 }
@@ -124,7 +124,7 @@ s32 Obj_12868::Seek(s32 pos) {
 void func_0001060C(Class_000227B8Ex *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        func_0000F3D4((SuStateObj *)(*it));
+        func_0000F3D4((SuJobSlot *) (*it));
     }
 }
 #endif
@@ -169,7 +169,7 @@ s32 func_00012AB0(SuListPage *page, s32 idx) {
         Class_00022578 *item = (Class_00022578 *) *it;
         ret = item->unk10;
         if (ret > idx) {
-            func_0000F298(item, ret - 1, 0);
+            func_0000F298((SuJobSlot *) item, ret - 1, 0);
         }
     }
     return 0;
@@ -453,7 +453,7 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00011D6C(Class_000227B8Ex *o) {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        if (func_0000CA3C((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+        if (func_0000CA3C((SuJobSlot *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
             return 0;
         }
     }
@@ -464,7 +464,7 @@ extern "C" s32 func_00011D6C(Class_000227B8Ex *o) {
 #if FW_VERSION == 103
 extern "C" s32 func_00011728(Class_000227B8Ex *o) {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        if (func_0000CA3C((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+        if (func_0000CA3C((SuJobSlot *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
             return 0;
         }
     }

@@ -21,16 +21,17 @@ static inline s32 FlashInitialize(void) {
     return 0;
 }
 
+/* a file read from the flash by sceKernelBootLoadFileFlash */
 typedef struct BootLoadFile {
     const char *path;
-    u32 buf;
+    void *buf;
     s32 size;
 } BootLoadFile;
 
 extern s32 D_00017120;
-extern u32 D_00016DE0;
+extern void *D_00016DE0;
 s32 func_000070A4(const char *path);
-s32 func_000072BC(u32 buf, s32 size);
+s32 func_000072BC(void *buf, s32 size);
 
 s32 sceKernelBootLoadFileFlash(BootLoadFile *info) {
     s32 ret;
@@ -52,7 +53,7 @@ s32 sceKernelBootLoadFileFlash(BootLoadFile *info) {
         info->size = 0;
         return ret;
     }
-    D_00016DE0 = ((D_00016DE0 + 0x3F) >> 6) << 6;
+    D_00016DE0 = (void *)((((u32)D_00016DE0 + 0x3F) >> 6) << 6);
     info->buf = D_00016DE0;
     do {
         n = func_000072BC(D_00016DE0, chunk);
@@ -74,15 +75,16 @@ s32 func_0000015C(void) {
 }
 #endif
 
-/* module to load */
+/* module to load, one line of the boot configuration file (pspbtcnf) */
 typedef struct RebootEntry {
-    u32 nameOffset;
-    u8 *buf;
-    u32 size;
-    void *loadAddr;
-    u32 unk10;
-    u32 unk14;
-    u32 unk18[2];
+    void *path;         /* 0x00 */
+    void *buf;          /* 0x04 */
+    u32 size;           /* 0x08 */
+    void *loadAddr;     /* 0x0C */
+    u32 flags;          /* 0x10 */
+    void *unk14;        /* 0x14 */
+    u32 unk18;          /* 0x18 */
+    u32 unk1C;          /* 0x1C */
 } RebootEntry;
 
 typedef struct RebootParam {
@@ -170,7 +172,7 @@ typedef struct RebootState {
 extern RebootState D_00018BDC;
 
 void func_000044D0(void *p, s32 c);
-s32 func_00000450(u32 *, char *, char *, char *);
+s32 func_00000450(RebootParam *param, const char *key, const char *conf, char *path);
 s32 bootprx(RebootParam *);
 char *strncpy(char *, const char *, u32);
 
@@ -264,7 +266,7 @@ s32 sceKernelReboot(RebootParam *param, RebootArg *arg, u32 unk2) {
         {
             RebootEntry *e = param->list;
             e += param->count;
-            e[-1].unk14 = unk2;
+            e[-1].unk14 = (void *)unk2;
         }
     } else {
         param->unk38 = D_00018BDC.arg.str1C;
@@ -278,8 +280,8 @@ s32 module_bootstart(void) {
     return 0;
 }
 
-void sceKernelRegisterAssertHandler(void (*arg0)(s32)) {
-    D_00017124 = arg0;
+void sceKernelRegisterAssertHandler(void (*handler)(s32)) {
+    g_assertHandler = handler;
 }
 
 #if FW_VERSION == 100
@@ -290,8 +292,8 @@ void sceKernelAssert(s32 test, u32 lvl) {
         return;
     }
     if (lvl < cur) {
-        if (D_00017124 != NULL) {
-            D_00017124(0);
+        if (g_assertHandler != NULL) {
+            g_assertHandler(0);
             return;
         }
         Kprintf("There is no assert handler, stop\n");
@@ -308,8 +310,8 @@ void sceKernelAssert(s32 test, s32 lvl) {
         return;
     }
     if (lvl < cur) {
-        if (D_00017124 != NULL) {
-            D_00017124(0);
+        if (g_assertHandler != NULL) {
+            g_assertHandler(0);
             return;
         }
         Kprintf("There is no assert handler, stop\n");
@@ -370,45 +372,20 @@ u32 func_00000684(char **pp) {
     return v;
 }
 
-s32 func_00000768(void *arg0) {
-    return sceKernelBootLoadFileFlash((BootLoadFile *)arg0);
+s32 func_00000768(BootLoadFile *file) {
+    return sceKernelBootLoadFileFlash(file);
 }
-
-typedef struct {
-    void *path;
-    void *buf;
-    u32 size;
-} SceRebootBtcnfEntry;
-
-typedef struct {
-    void *path;   /* 0x00 */
-    void *buf;    /* 0x04 */
-    u32 size;     /* 0x08 */
-    u32 unkC;     /* 0x0C */
-    u32 flags;    /* 0x10 */
-    void *unk14;  /* 0x14 */
-    u32 unk18;    /* 0x18 */
-    u32 unk1C;    /* 0x1C */
-} SceRebootMod100;
-
-typedef struct {
-    u32 unk0[3];
-    s32 num_modules;             /* 0x0C */
-    SceRebootMod100 *modules;    /* 0x10 */
-    u32 unk14;                   /* 0x14 */
-    s32 unk18;                   /* 0x18 */
-} SceRebootBoot100;
 
 extern char D_00016BA8[];
 extern char D_00016D24[];
-extern SceRebootBtcnfEntry D_00016EA4;
+extern BootLoadFile D_00016EA4;
 u32 func_00004B70(void *buf, u32 size);
 
-s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
+s32 func_00000784(RebootParam *param, BootLoadFile *info) {
     u32 next_addr = 0;
     char *p;
     char *end;
-    SceRebootMod100 *mod;
+    RebootEntry *mod;
 
     p = (char *)info->buf;
     info->size = func_00004B70(p, info->size);
@@ -421,8 +398,8 @@ s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
     }
 
     p = (char *)info->buf;
-    param->num_modules = 0;
-    mod = param->modules;
+    param->count = 0;
+    mod = param->list;
     while (p < end) {
         if (*p == '@') {
             p++;
@@ -447,10 +424,10 @@ s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
             p += func_00000554(D_00016BA8, p, 0x100);
             if (pct == 2 && param->unk18 == 2) {
                 mod->path = D_00016BA8;
-                mod->buf = (u32 *)next_addr;
+                mod->buf = (void *)next_addr;
                 mod->size = 0;
                 mod->flags |= 2;
-                param->num_modules++;
+                param->count++;
                 mod++;
             } else {
                 D_00016EA4.path = D_00016BA8;
@@ -479,7 +456,7 @@ s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
                         mod->flags = 0;
                         break;
                     }
-                    param->num_modules++;
+                    param->count++;
                     mod++;
                 }
             }
@@ -492,7 +469,7 @@ s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
     return 0;
 }
 
-s32 func_00000AF4(SceRebootBtcnfEntry *info, const char *key, char *out1, char *out2) {
+s32 func_00000AF4(BootLoadFile *info, const char *key, char *out1, char *out2) {
     s32 found1 = 0;
     s32 found2 = 0;
     char *p;
@@ -546,101 +523,57 @@ s32 func_00000AF4(SceRebootBtcnfEntry *info, const char *key, char *out1, char *
 }
 #endif
 
-#if 1
-extern void func_0000477C(void);
-#endif
+s32 func_0000477C(u8 *buf, u32 size, u32 *newsize);
 
-#if 1
 extern char D_00016EB0[];
-#endif
 
 #if 1
 extern char D_00016AA8[];
 #endif
 
 #if 1
-typedef struct {
-    const char *path;
-    u32 unk4;
-    u32 size;
-    u32 unkC;
-} RebootFileInfo;
 #endif
 
 /* 1.00 calls the file loader through the wrapper func_00000768 */
 #if FW_VERSION == 100
 #define BOOT_LOAD_FILE(info) func_00000768(info)
 #else
-#define BOOT_LOAD_FILE(info) sceKernelBootLoadFileFlash((BootLoadFile *)(info))
+#define BOOT_LOAD_FILE(info) sceKernelBootLoadFileFlash(info)
 #endif
 
-#if FW_VERSION < 151
-s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
-    RebootFileInfo info;
+/* load the boot configuration: pspcnf_tbl.txt maps the key to a configuration file (names inferred) */
+s32 func_00000450(RebootParam *param, const char *key, const char *conf, char *path) {
+    BootLoadFile file;
     s32 ret;
 
     func_00003AC8(func_0000477C);
-    if (arg1 != NULL) {
-        info.path = "/kd/pspcnf_tbl.txt";
-        if (BOOT_LOAD_FILE(&info) >= 0 && info.size != 0) {
-            char *p = D_00016AA8;
-            info.path = arg1;
+    if (key != NULL) {
+        file.path = "/kd/pspcnf_tbl.txt";
+        if (BOOT_LOAD_FILE(&file) >= 0 && file.size != 0) {
+            char *tblPath = D_00016AA8;
+            file.path = key;
             D_00016EB0[0] = 0;
             D_00016AA8[0] = 0;
-            if (func_00000AF4((void *)&info, arg1, D_00016EB0, p) >= 0) {
-                arg2 = D_00016EB0;
-                arg0[0x38 / 4] = (u32)p;
+            if (func_00000AF4(&file, key, D_00016EB0, tblPath) >= 0) {
+                conf = D_00016EB0;
+                param->unk38 = tblPath;
                 goto load;
             }
         }
     }
-    if (arg2 == NULL) {
-        arg2 = "/kd/pspbtcnf_game.txt";
+    if (conf == NULL) {
+        conf = "/kd/pspbtcnf_game.txt";
     }
-    arg0[0x38 / 4] = (u32)arg3;
+    param->unk38 = path;
 load:
-    info.path = arg2;
-    ret = BOOT_LOAD_FILE(&info);
+    file.path = conf;
+    ret = BOOT_LOAD_FILE(&file);
     if (ret < 0) {
         return ret;
     }
-    func_00000784(arg0, (void *)&info);
+    func_00000784(param, &file);
     return 0;
 }
-#else
-s32 func_00000450(u32 *arg0, char *arg1, char *arg2, char *arg3) {
-    RebootFileInfo info;
-    s32 ret;
-
-    func_00003AC8(func_0000477C);
-    if (arg1 != NULL) {
-        info.path = "/kd/pspcnf_tbl.txt";
-        if (_binary_tmp_assets_151_reboot_elf_header_bin_start(&info) >= 0 && info.size != 0) {
-            char *p = D_00016AA8;
-            info.path = arg1;
-            D_00016EB0[0] = 0;
-            D_00016AA8[0] = 0;
-            if (func_00000AF4((void *)&info, arg1, D_00016EB0, p) >= 0) {
-                arg2 = D_00016EB0;
-                arg0[0x38 / 4] = (u32)p;
-                goto load;
-            }
-        }
-    }
-    if (arg2 == NULL) {
-        arg2 = "/kd/pspbtcnf_game.txt";
-    }
-    arg0[0x38 / 4] = (u32)arg3;
-load:
-    info.path = arg2;
-    ret = _binary_tmp_assets_151_reboot_elf_header_bin_start(&info);
-    if (ret < 0) {
-        return ret;
-    }
-    func_00000784(arg0, (void *)&info);
-    return 0;
-}
-#endif
 
 #if FW_VERSION == 100
 void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
@@ -728,12 +661,6 @@ void func_00000700(u32 entry, s32 argSize, void *argp, u32 sp) {
     callWithStack(entry, argSize, argp, sp);
 }
 
-typedef struct {
-    char *path;
-    void *buf;
-    s32 size;
-} RebootFile;
-
 extern char D_0001917C[];
 u32 func_00004B70(void *buf, u32 size);
 
@@ -760,40 +687,20 @@ static inline s32 getToken(char *dst, const char *src, s32 len)
     return i;
 }
 
-/* modules of the boot configuration file (pspbtcnf) */
-typedef struct {
-    void *path;   /* 0x00 */
-    void *buf;    /* 0x04 */
-    u32 size;     /* 0x08 */
-    u32 unkC;     /* 0x0C */
-    u32 flags;    /* 0x10 */
-    void *unk14;  /* 0x14 */
-    u32 unk18;    /* 0x18 */
-    u32 unk1C;    /* 0x1C */
-} RebootMod;
-
-typedef struct {
-    u32 unk0[3];
-    s32 num_modules;    /* 0x0C */
-    RebootMod *modules; /* 0x10 */
-    u32 unk14;
-    s32 unk18;          /* 0x18 */
-} RebootBootParam;
-
 extern char D_00019000[];
-extern RebootFile D_000192FC;
+extern BootLoadFile D_000192FC;
 u32 func_000010CC(char **pp);
 
 
-static inline s32 loadFile(RebootFile *file) {
-    return sceKernelBootLoadFileFlash((BootLoadFile *)file);
+static inline s32 loadFile(BootLoadFile *file) {
+    return sceKernelBootLoadFileFlash(file);
 }
-s32 func_00000784(RebootBootParam *param, RebootFile *info)
+s32 func_00000784(RebootParam *param, BootLoadFile *info)
 {
     u32 next_addr;
     char *p;
     char *end;
-    RebootMod *mod;
+    RebootEntry *mod;
 
     p = (char *)info->buf;
     info->size = func_00004B70(p, info->size);
@@ -815,8 +722,8 @@ s32 func_00000784(RebootBootParam *param, RebootFile *info)
     }
 
     p = (char *)info->buf;
-    param->num_modules = 0;
-    mod = param->modules;
+    param->count = 0;
+    mod = param->list;
     if (p >= end)
         goto done;
     do {
@@ -844,10 +751,10 @@ s32 func_00000784(RebootBootParam *param, RebootFile *info)
             p += getToken(D_00019000, p, 0x100);
             if (pct == 2 && param->unk18 == 2) {
                 mod->path = D_00019000;
-                mod->buf = (u32 *)next_addr;
+                mod->buf = (void *)next_addr;
                 mod->size = 0;
                 mod->flags |= 2;
-                param->num_modules++;
+                param->count++;
                 mod++;
             } else {
                 D_000192FC.path = D_00019000;
@@ -874,7 +781,7 @@ s32 func_00000784(RebootBootParam *param, RebootFile *info)
                         mod->flags = 0;
                         break;
                     }
-                    param->num_modules++;
+                    param->count++;
                     mod++;
                 }
             }
@@ -896,7 +803,7 @@ done:
     return 0;
 }
 
-s32 func_00000AF4(RebootFile *info, const char *key, char *conf, char *path)
+s32 func_00000AF4(BootLoadFile *info, const char *key, char *conf, char *path)
 {
     s32 foundConf = 0;
     s32 foundPath = 0;
@@ -1099,7 +1006,7 @@ s32 bootprx(RebootParam *param) {
 }
 
 SceKernelPutchar func_00001290(void) {
-    return D_00017134;
+    return g_debugPutchar;
 }
 #else
 u32 func_000010CC(char **pp) {
@@ -1163,7 +1070,7 @@ s32 func_000011B4(s16 *work, const char *fmt_arg, __builtin_va_list ap, s32 user
     if (func_00001CE8(12) == 0) {
         return 0;
     }
-    putc = D_00017134;
+    putc = g_debugPutchar;
     work[0] = 1;
     work[1] = 0;
     if (putc == NULL) {
@@ -1480,8 +1387,8 @@ s32 func_00001AAC(const char *fmt, ...) {
     }
     __builtin_va_start(ap, fmt);
     oldIntr = func_00002C2C();
-    if (D_00016DE4 != NULL) {
-        ret = D_00016DE4(D_00016DE8, fmt, ap, 1);
+    if (g_kprintfHandler != NULL) {
+        ret = g_kprintfHandler(g_kprintfArg, fmt, ap, 1);
     }
     func_00002C58(oldIntr);
     setK1(oldK1);
@@ -1495,25 +1402,25 @@ s32 Kprintf(const char *fmt, ...) {
 
     __builtin_va_start(ap, fmt);
     intr = func_00002C2C();
-    if (D_00016DE4 != NULL) {
-        ret = D_00016DE4(D_00016DE8, fmt, ap, 0);
+    if (g_kprintfHandler != NULL) {
+        ret = g_kprintfHandler(g_kprintfArg, fmt, ap, 0);
     }
     func_00002C58(intr);
     return ret;
 }
 
 SceKernelPutchar func_00001C08(void) {
-    return D_00017134;
+    return g_debugPutchar;
 }
 #endif
 
-void func_00001C14(SceKernelPutchar arg0) {
-    D_00017134 = arg0;
+void func_00001C14(SceKernelPutchar putchar) {
+    g_debugPutchar = putchar;
 }
 
-void sceKernelRegisterKprintfHandler(s32 arg0, s32 arg1) {
-    D_00016DE4 = arg0;
-    D_00016DE8 = arg1;
+void sceKernelRegisterKprintfHandler(SceKernelKprintfHandler handler, void *arg) {
+    g_kprintfHandler = handler;
+    g_kprintfArg = arg;
 }
 
 #if FW_VERSION == 100
@@ -1569,7 +1476,7 @@ s32 func_00001328(s16 *work, const char *fmt_arg, __builtin_va_list ap) {
     if (func_00001CE8(12) == 0) {
         return 0;
     }
-    putc = D_00017134;
+    putc = g_debugPutchar;
     work[0] = 1;
     work[1] = 0;
     if (putc == NULL) {
@@ -1830,51 +1737,41 @@ s32 Kprintf(const char *fmt, ...) {
 
     intr = func_00002C2C();
     __builtin_va_start(ap, fmt);
-    if (D_00016DE4 != NULL) {
-        ret = D_00016DE4(D_00016DE8, fmt, ap);
+    if (g_kprintfHandler != NULL) {
+        ret = g_kprintfHandler(g_kprintfArg, fmt, ap);
     }
     func_00002C58(intr);
     return ret;
 }
 
-s32 func_00001AE0(void) {
-    if (D_00017138 != NULL) {
-        return D_00017138();
+s32 func_00001AE0(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
     }
-    return 0x80020001;
+    return g_debugWrite(fd, data, len);
 }
 #else
-s32 func_00001C34(s32 a0, s32 a1, s32 a2) {
-    if (D_00017138 != NULL) {
-        return ((s32 (*)(s32, s32, s32))D_00017138)(a0, a1, a2);
+s32 func_00001C34(s32 fd, void *data, s32 len) {
+    if (g_debugWrite == NULL) {
+        return 0x80020001;
     }
-    return 0x80020001;
+    return g_debugWrite(fd, data, len);
 }
 #endif
 
-s32 func_00001C64(s32 arg0) {
-    D_00017138 = arg0;
+s32 func_00001C64(SceKernelDebugIoHandler handler) {
+    g_debugWrite = handler;
     return 0;
 }
 
-#if FW_VERSION == 100
-s32 func_00001C74(void) {
-    s32 (*f)(void) = D_0001713C;
-    if (f != NULL) {
-        return f();
+s32 func_00001C74(s32 fd, void *data, s32 len) {
+    if (g_debugRead == NULL) {
+        return 0x80020001;
     }
-    return 0x80020001;
+    return g_debugRead(fd, data, len);
 }
-#else
-s32 func_00001C74(s32 a0, s32 a1, s32 a2) {
-    if (D_0001713C != NULL) {
-        return ((s32 (*)(s32, s32, s32))D_0001713C)(a0, a1, a2);
-    }
-    return 0x80020001;
-}
-#endif
 
-s32 func_00001CA4(s32 (*arg0)(void)) {
-    D_0001713C = arg0;
+s32 func_00001CA4(SceKernelDebugIoHandler handler) {
+    g_debugRead = handler;
     return 0;
 }

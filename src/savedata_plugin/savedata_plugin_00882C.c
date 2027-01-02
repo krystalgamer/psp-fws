@@ -154,7 +154,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
     } else {
         paf::PhXmList *l = ctx->list;
         l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
-        void *gui = (void *) ctx->pageMgr->unk58->unk1C;
+        void *gui = (void *) ctx->pageMgr->unk58->gui;
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
         }
@@ -176,7 +176,7 @@ struct SdMediaFlags {
     u8 flags;   /* bit 0: no media, bit 1: read only, bit 2: busy */
 };
 
-extern "C" void *func_00012D18(void *);
+extern "C" SuListItem *func_00012D18(void *);
 namespace paf { void Sleep(int ms); }
 
 /* the delete job: wait until the item and both list icons are loaded, then delete the focused save */
@@ -201,11 +201,11 @@ extern "C" s32 func_00008C80(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
-    void *item = func_00012D18(ctx->pageMgr);
+    SuListItem *item = func_00012D18(ctx->pageMgr);
     if (item == 0) {
         return -1;
     }
-    SuStateObj *a = ctx->pageMgr->unk58;
+    SuJobSlot *a = ctx->pageMgr->unk58;
     if (a == 0) {
         return -1;
     }
@@ -214,7 +214,7 @@ extern "C" s32 func_00008C80(SuPageCtx *ctx, s32 job) {
         return -1;
     }
     while (Job_isCanceled(job) == 0) {
-        if (func_0000CA3C((SuStateObj *)(item)) != 0 && func_0000CA3C(a) != 0 && func_0000CA3C((SuStateObj *)(b)) != 0) {
+        if (func_0000CA3C(item) != 0 && func_0000CA3C(a) != 0 && func_0000CA3C(b) != 0) {
             if (Job_isCanceled(job) != 0) {
                 return -1;
             }
@@ -249,14 +249,6 @@ extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
 extern const float D_00020FB8;
 extern const float D_00020FBC;
 
-/* a deleted save entry (list item) */
-struct SdDelItem {
-    u8 pad0[0x10];
-    s32 id;
-    u8 pad14[8];
-    void *sub;
-};
-
 /* end of the delete job: refresh the list, or report the error */
 #endif
 
@@ -281,9 +273,9 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
         float z = 0.0f;
         float t = D_00020FBC;
         l->ItemScale(idx, vec4(z, z, z, D_00020FB8), t, z);
-        ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(t, 0.0f);
-        sceVshCommonGui_4016357A((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C, t, 0.0f);
-        SuStateObj *info = ctx->pageMgr->unk58;
+        ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->DeleteMotion(t, 0.0f);
+        sceVshCommonGui_4016357A((vsh::ContentInfo *) ctx->pageMgr->unk58->gui, t, 0.0f);
+        SuInfoPanel *info = ctx->pageMgr->unk58;
         if (info != 0) {
             func_000040D0(info);
         }
@@ -309,13 +301,13 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
     float t = D_00020FBC;
     float one = D_00020FB8;
     l->ItemScale(idx, vec4(one, one, one, one), t, 0.0f);
-    ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(t, 0.0f);
-    sceVshCommonGui_4016357A((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C, t, 0.0f);
-    SdDelItem *item = (SdDelItem *) func_00012D18(ctx->pageMgr);
+    ((vsh::ContentInfo *) ctx->pageMgr->unk58->gui)->DeleteMotion(t, 0.0f);
+    sceVshCommonGui_4016357A((vsh::ContentInfo *) ctx->pageMgr->unk58->gui, t, 0.0f);
+    SuListItem *item = func_00012D18(ctx->pageMgr);
     if (item == 0) {
         return;
     }
-    func_0000F844((SuStateObj *)(item->sub), 2);
+    func_0000F844((SuStateObj *)(item->entry), 2);
     paf::View *v = ctx->host->GetView24();
     if (v->PageRoot(D_000223C8) != 0) {
         func_00003F78(ctx, item);
@@ -325,9 +317,9 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
             str.buf = (u16 *) &PRX_ZERO;
             str.len = 0;
             str.Assign((const u16 *) 0);
-            w->vfuncB0(&str, (item->id << 16) | 5);
+            w->vfuncB0(&str, (item->curIndex << 16) | 5);
         }
-        func_00010C74(ctx, item->sub, item->id);
+        func_00010C74(ctx, item->entry, item->curIndex);
         v = ctx->host->GetView24();
         paf::PhWidget *root = v->PageRoot(D_000223D8);
         if (root != 0) {

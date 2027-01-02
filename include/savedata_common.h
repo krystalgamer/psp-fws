@@ -148,14 +148,23 @@ typedef struct SuStateObj {
 #endif
 } SuStateObj;
 
-typedef struct SuListItem {
-    u8 pad0[0xC];
+#ifdef __cplusplus
+/* base of the background loaders: the job and the list position it works on (names inferred) */
+struct SuJobSlot {
+    void *vptr;
+    struct SuPageCtx *owner;
+    s32 state;
     s32 jobId;
-    s32 id;
-    s32 unk14;
+    s32 curIndex;
+    s32 nextIndex;
+};
+
+/* one save of the page's list */
+struct SuListItem : public SuJobSlot {
     s32 unk18;
     SdSaveEntry *entry;
-} SuListItem;
+};
+#endif
 
 typedef struct SuVec {
     void *data;
@@ -164,32 +173,28 @@ typedef struct SuVec {
 } SuVec;
 
 #ifdef __cplusplus
-struct SuPageCtx;
-#endif
-typedef struct SdPreviewLoader {
-    void *unk00;
-#ifdef __cplusplus
-    struct SuPageCtx *owner;
-#else
-    void *owner;
-#endif
-    s32 state;
-    s32 jobId;
-    s32 curIndex;
-    s32 nextIndex;
+struct SdPreviewLoader : public SuJobSlot {
     s32 unk18;
     void *item;
     void *tex;
     s32 unk24;
     void (*cb28)(void *, void *);
-#ifdef __cplusplus
     void Start(struct SuPageCtx *p, void *q, s32 idx);
     s32 CalcDirSize(s32 b, s32 x, s32 c);
     s32 ClearSlot(s32 unused);
     s32 LoadEntries(struct SuEntryTable *t);
     s32 LoadEntries2(struct SuEntryTable *t);
+};
+
+/* the panel with the details of a save (names inferred) */
+struct SuInfoPanel : public SuJobSlot {
+    s32 unk18;
+    void *gui;
+    void *tex;
+    void *movie;                /* the icon movie (0x24) and the sound (0x28) */
+    void *sound;
+};
 #endif
-} SdPreviewLoader;
 
 #ifdef __cplusplus
 class VStr;
@@ -241,20 +246,32 @@ typedef struct SuMemBuf {
 } SuMemBuf;
 
 
+struct SfFile;
+/* an open save data directory: its PARAM.SFO and the paths (names inferred) */
 typedef struct SuSfoData {
-    void *data;
-    s32 count;
-    s32 capacity;
-    s8 unk0C;
-    u8 pad0D[0xDF];
-    s8 unkEC;
-    u8 padED[0xD];
-    u16 unkFA;
+    u8 *data;                   /* the file as read */
+    u32 size;
+    struct SfFile *sfo;
+    char dir[0xE0];             /* 0x0C */
+    char name[0xE];             /* 0xEC */
+    u16 openFlags;              /* 0xFA */
     u8 padFC[4];
-    s32 unk100;
-    u8 pad104[0x3FC];
-    u8 unk500;
+    s32 unk100[1];
+#ifdef __cplusplus
+    s32 ReadSfo(u8 *buf);
+    s32 ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5);
+    s32 WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, float), void *cbArg);
+    s32 FindEntry(const char *entry);
+#endif
 } SuSfoData;
+
+/* the texts of a PARAM.SFO (SDK SceUtilitySavedataSystemFileData) */
+typedef struct SdSfoParam {
+    char title[0x80];
+    char savedataTitle[0x80];
+    char detail[0x400];
+    u8 parentalLevel;
+} SdSfoParam;
 
 typedef struct SuStat {
     u8 pad0[8];
@@ -385,14 +402,6 @@ typedef struct SdNewData {
 } SdNewData;
 
 struct SfFile;
-typedef struct SuSfoWrap {
-    u8 pad0[8];
-    struct SfFile *file;
-#ifdef __cplusplus
-    s32 ReadSfo(u8 *buf);
-#endif
-} SuSfoWrap;
-
 typedef struct SuConfig8 {
     s32 w[8];
 } SuConfig8;
@@ -482,6 +491,20 @@ namespace vsh {
 class MessageDialog;
 }
 
+/* the host's stack of open pages (names inferred) */
+struct SuPageRef {
+    const char *name;
+    s32 unk4;
+    s32 unk8;
+};
+struct SuPageStack {
+    SuPageRef *data;
+    s32 count;
+    s32 capacity;
+    SuPageRef &operator[](s32 i) { return data[i]; }
+    SuPageRef &back() { return (*this)[count - 1]; }    /* keeps the `count - 1` index unfolded */
+};
+
 class SuHost {
 public:
     virtual void vslot00();
@@ -506,23 +529,10 @@ public:
     virtual void vslot4C();         /* +0x4C */
     virtual void vslot50();         /* +0x50 */
     virtual void vslot54(const char *, s32); /* +0x54 */
-    u8 pad04[0x2C];
+    u8 pad04[0x1C];
+    SuPageStack pages;              /* 0x20 */
+    u8 pad2C[4];
     s32 mode30;
-};
-
-/* a growing array of 12-byte records read through inline accessors (real name unknown);
-   back() keeps the `count - 1` index unfolded */
-struct Elem12 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-struct Vec12 {
-    Elem12 *data;
-    s32 count;
-    s32 capacity;
-    Elem12 &operator[](s32 i) { return data[i]; }
-    Elem12 &back() { return (*this)[count - 1]; }
 };
 
 /* one open dialog of the result manager: the timer that polls it, its result and who to tell (names inferred) */
@@ -664,8 +674,8 @@ struct SuListPage {
     u8 pad3C[0x14];
     SdPreviewLoader *unk50;
     s32 unk54;
-    SuStateObj *unk58;
-    SuStateObj *unk5C;
+    SuInfoPanel *unk58;
+    SuInfoPanel *unk5C;
     u8 pad60[8];
     s32 unk68;                  /* clusters a new entry needs (inferred) */
     SdPreviewLoader *unk6C;

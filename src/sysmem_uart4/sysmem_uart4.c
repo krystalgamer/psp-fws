@@ -284,7 +284,7 @@ s32 _HeapTotalFreeSize(SceSysmemHeap *heap) {
     s32 total = 0;
     SceSysmemHeapBlock *cur = heap->firstBlock->next;
     while (1) {
-        total += func_0000435C(cur + 1);
+        total += func_0000435C((SceSysmemLowheap *)(cur + 1));
         if (cur == heap->firstBlock) {
             break;
         }
@@ -496,8 +496,8 @@ s32 func_00000F64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-void sceKernelAllocHeapMemory(s32 arg0, s32 arg1) {
-    sceKernelAllocHeapMemoryWithOption(arg0, arg1, 0);
+void *sceKernelAllocHeapMemory(SceUID heapId, SceSize size) {
+    return sceKernelAllocHeapMemoryWithOption(heapId, size, 0);
 }
 
 SceSysmemMemoryPartition *MpidToCB(s32 mpid) {
@@ -745,11 +745,10 @@ u32 SysMemForKernel_E6581468(s32 mpid) {
 }
 
 void sceKernelMaxFreeMemSize(void) {
-    u32 temp_s0;
+    u32 oldK1 = shiftK1();
 
-    temp_s0 = shiftK1();
     SysMemForKernel_E6581468(2);
-    setK1(temp_s0);
+    setK1(oldK1);
 }
 
 u32 PartitionQueryTotalFreeMemSize(SceSysmemMemoryPartition *part) {
@@ -772,11 +771,10 @@ u32 SysMemForKernel_9697CD32(s32 mpid) {
 }
 
 void sceKernelTotalFreeMemSize(void) {
-    u32 temp_s0;
+    u32 oldK1 = shiftK1();
 
-    temp_s0 = shiftK1();
     SysMemForKernel_9697CD32(2);
-    setK1(temp_s0);
+    setK1(oldK1);
 }
 
 void _memset32(void *dst, u32 size, u32 c) {
@@ -830,12 +828,12 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00001B6C(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B6C(SceSysmemMemoryPartition *part) {
+    return part->wordC;
 }
 
-s32 func_00001B74(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 func_00001B74(SceSysmemMemoryPartition *part) {
+    return part->wordC;
 }
 
 s32 func_00001B7C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
@@ -1336,11 +1334,10 @@ u32 sceKernelGetBlockHeadAddr(SceUID id) {
     return addr;
 }
 
-void func_00002EC4(s32 arg0, s32 arg1) {
-    SceSysmemObj *temp_v0;
+void func_00002EC4(SceSysmemMemoryPartition *part, u32 addr) {
+    SceSysmemSeg *seg = AddrToSeg(part, addr);
 
-    temp_v0 = AddrToSeg(arg0, arg1);
-    temp_v0->unk8 = (s32) (temp_v0->unk8 | 1);
+    seg->isProtected = 1;
 }
 
 s32 SysMemForKernel_2F3B7611(SceUID blockId) {

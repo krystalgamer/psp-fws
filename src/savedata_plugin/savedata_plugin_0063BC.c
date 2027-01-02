@@ -78,7 +78,7 @@ extern "C" void func_00006CF8(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
     func_0000F778(ctx->unk2C, 1);
     w->SetInterval(0x1F4, 16.0f, func_000070C8, ctx);
     ctx->list->BlinkEnd(10.0f);
-    void *gui = (void *) D_00022EE0->pageMgr->unk58->unk1C;
+    void *gui = (void *) D_00022EE0->pageMgr->unk58->gui;
     if (gui != 0) {
         sceVshCommonGui_4016357A(gui, 200.0f, 0.0f);
     }

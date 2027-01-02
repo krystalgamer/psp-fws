@@ -259,7 +259,7 @@ s32 func_00015148(const char *name, u16 mode) {
 #endif
             return ret;
         }
-        sce_paf_private_sprintf((char *)sfo + 0xC, D_0002295C, path);
+        sce_paf_private_sprintf(((SuSfoData *)sfo)->dir, D_0002295C, path);
         ret = func_00015374(sfo);
         if (ret < 0) {
             func_000157E8((SuStateObj *)(sfo));
@@ -270,7 +270,7 @@ s32 func_00015148(const char *name, u16 mode) {
             func_000157E8((SuStateObj *)(sfo));
             return ret;
         }
-        ((SuSfoData *)sfo)->unkFA = func_00012B50(mode);
+        ((SuSfoData *)sfo)->openFlags = func_00012B50(mode);
         return (s32)sfo;
     }
     return (s32)0x80083014;
@@ -282,7 +282,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
 
 extern "C" {
 extern const char D_00022954[];
-s32 func_00015654(struct SfoCtx15374 *obj);
+s32 func_00015654(SuSfoData *obj);
 }
 
 s32 func_0001646C(SuBufHdr *arg0) {
@@ -297,16 +297,16 @@ s32 func_0001646C(SuBufHdr *arg0) {
         return (s32)0x80082007;
     }
 #if FW_VERSION >= 102
-    sce_paf_private_sprintf(path, D_00022954, (char *)arg0 + 0xC, kParamSfo);
+    sce_paf_private_sprintf(path, D_00022954, ((SuSfoData *)arg0)->dir, kParamSfo);
 #else
-    sce_paf_private_sprintf(path, D_00022954, (char *)arg0 + 0xC, "PARAM.SFO");
+    sce_paf_private_sprintf(path, D_00022954, ((SuSfoData *)arg0)->dir, "PARAM.SFO");
 #endif
     ret = func_00015068(path);
     if (ret == 1) {
         func_000157E8((SuStateObj *)(arg0));
         return 0;
     }
-    if (unlikely(func_00015654((struct SfoCtx15374 *)arg0) < 0)) {
+    if (unlikely(func_00015654((SuSfoData *)arg0) < 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }

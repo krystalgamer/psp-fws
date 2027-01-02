@@ -404,7 +404,7 @@ s32 SdPreviewLoader::LoadEntries(SuEntryTable * t) {
     func_0000E7E0((SdSaveEntry *) this->item);
     name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_00009C9C(t, this->curIndex));
-    func_0000BD58((SuStateObj *)(this), 2);
+    func_0000BD58(this, 2);
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) this, -1, -1, (s32 (*)(s32)) func_000045D0);
     func_0000AFC4(w, this->jobId);
@@ -421,7 +421,7 @@ s32 func_00004518(Class_000200B8_2 *o, s32 job)
     if (func_00001870(o->owner) == 5) {
         if (func_00009A4C(o->owner->table, o->curIndex) == 0) {
             o->LoadTexture();
-            func_0000BD58((SuStateObj *)(o), 4);
+            func_0000BD58((SuJobSlot *) (o), 4);
             if (o->unk1C == 0) {
                 return -1;
             }
@@ -455,7 +455,7 @@ s32 func_000045EC(SdPreviewLoader *o) {
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));
-    func_0000BD58((SuStateObj *)(o), 2);
+    func_0000BD58(o, 2);
     p = (SuPageCtx *)(o->owner);
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_00004518, (s32) o, -1, -1, (s32 (*)(s32)) func_000045D0);

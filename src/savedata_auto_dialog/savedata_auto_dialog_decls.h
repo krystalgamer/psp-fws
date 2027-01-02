@@ -27,8 +27,6 @@ struct Sd2738;
 struct Sd6A1C;
 struct SuA720;
 struct Sd_C524;
-struct SfoCtx14E0C;
-struct SuSfoWrap;
 struct Wrap3DE0;
 
 extern "C" {
@@ -1032,7 +1030,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 numEntries;         /* 0x14 */
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
-    u8 unk20[0x14];
+    SfTable ownTable;       /* 0x20: the table of a file made here */
     SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
@@ -1740,7 +1738,7 @@ s32 func_000008F0(s32);
 void func_00000928(void);
 u8 func_00000938(void);
 s32 func_00000944(s32);
-void func_00000974(SdSaveEntry *arg0, SuSfoData *arg1);
+void func_00000974(SdSaveEntry *arg0, SdSfoParam *arg1);
 void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 void func_00000A5C(void);
@@ -2019,7 +2017,7 @@ void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, struct Ctx_8FC8 *ctx);
 s32 func_00009020(s32 h, u8 *buf);
 void func_00009204(s32);
 void func_00009220(SuEntryTable *arg0);
-s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
+s32 func_00009278(SuSfoData *obj, const char *key, void **val, s32 *len);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000927C(SuEntryTable *arg0, s32 (*isCanceled)(s32), s32 job);
 #elif FW_VERSION != 100
@@ -2186,19 +2184,19 @@ void func_0000BCB4(void *arg0, s32 arg1);
 void func_0000BD00(M2C_UNK **arg0);
 void func_0000BD10(M2C_UNK **arg0);
 void func_0000BD20(s32 **arg0);
-void func_0000BD48(SuStateObj *arg0);
-void func_0000BD58(SuStateObj *arg0, s32 arg1);
+void func_0000BD48(struct SuJobSlot *slot);
+void func_0000BD58(struct SuJobSlot *slot, s32 arg1);
 #if FW_VERSION <= 152
-void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2);
+void func_0000BD60(struct SuJobSlot *slot, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION < 201
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1);
+s32 func_0000BDB8(struct SuJobSlot *slot, s32 arg1);
 #endif
 s32 func_0000BDE0(SuFlagEntry *arg0);
-s32 func_0000BDF0(SuStateObj *arg0);
+s32 func_0000BDF0(struct SuJobSlot *slot);
 s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1);
-s32 func_0000BE2C(SuStateObj *arg0);
-void func_0000BE3C(SuStateObj *arg0);
+s32 func_0000BE2C(struct SuJobSlot *slot);
+void func_0000BE3C(struct SuJobSlot *slot);
 void func_0000BE84(s32 **arg0, s32 arg1);
 void func_0000BEBC(s32 **arg0, s32 arg1);
 s32 func_0000BEF4(s32);
@@ -2295,7 +2293,9 @@ s32 func_000101F8(Class_000201C8 *arg0);
 s32 func_00010218(s32 arg0, s32 arg1);
 void func_00010304(Class_000201C8 *arg0);
 void func_00010354(SuStateObj *arg0, s32 arg1, s32 arg2);
-s32 func_00010374(s32 arg0);
+#ifdef __cplusplus
+const char *func_00010374(SuHost *host);
+#endif
 void func_00010398(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000103E0(void);
 void func_000103FC(void);

@@ -292,7 +292,7 @@ s32 SdPreviewLoader::LoadEntries2(SuEntryTable * t) {
     func_0001186C((SdSaveEntry *) this->item);
     name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_0000A958(t, this->curIndex));
-    func_0000C9A4((SuStateObj *)(this), 2);
+    func_0000C9A4(this, 2);
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, this, -1, -1, (M2C_UNK *) func_0000FCFC);
     func_0000E500(w, this->jobId);
@@ -330,7 +330,7 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -360,7 +360,7 @@ extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -391,7 +391,7 @@ extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -420,7 +420,7 @@ extern "C" s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -449,11 +449,11 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000C9A4((SuStateObj *)(loader), 8);
+        func_0000C9A4(loader, 8);
     } else if (a3 == -2) {
         goto bad;
     } else {
-        func_0000C9A4((SuStateObj *)(loader), 0x10);
+        func_0000C9A4(loader, 0x10);
     }
     if (loader->cb28 == 0) return;
     cb = loader->cb28;
@@ -466,7 +466,7 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     cb(loader->owner, loader);
     return;
 bad:
-    func_0000C9A4((SuStateObj *) loader, 0x10);
+    func_0000C9A4(loader, 0x10);
 }
 #endif
 
@@ -484,9 +484,9 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000C9A4((SuStateObj *)(loader), 8);
+        func_0000C9A4(loader, 8);
     } else if (a3 != -2) {
-        func_0000C9A4((SuStateObj *)(loader), 0x10);
+        func_0000C9A4(loader, 0x10);
     } else {
         goto bad;
     }
@@ -501,7 +501,7 @@ extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     cb(loader->owner, loader);
     return;
 bad:
-    func_0000C9A4((SuStateObj *) loader, 0x10);
+    func_0000C9A4(loader, 0x10);
 }
 #endif
 
@@ -530,7 +530,7 @@ s32 func_0000FDE4(SdPreviewLoader *o) {
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_0000A958(p->table, o->curIndex));
-    func_0000C9A4((SuStateObj *)(o), 2);
+    func_0000C9A4(o, 2);
     p = (SuPageCtx *)(o->owner);
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000FC20, o, -1, -1, (M2C_UNK *) func_0000FCFC);

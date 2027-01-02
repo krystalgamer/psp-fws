@@ -118,10 +118,10 @@ s32 func_00004244(s8 c) {
     return 0;
 }
 
-s32 func_000032F8(s8 arg0) {
+s32 func_000032F8(s8 no) {
     do {
 
-    } while (func_00004244((s32) arg0) < 0);
+    } while (func_00004244((s32) no) < 0);
     return 0;
 }
 
@@ -175,8 +175,8 @@ void func_000043B8(void) {
     func_000040CC();
 }
 
-void func_0000348C(s8 arg0) {
-    func_000032F8(arg0);
+void func_0000348C(s8 no) {
+    func_000032F8(no);
 }
 
 s32 func_000043FC(s32 unused, s32 a1, s32 a2) {

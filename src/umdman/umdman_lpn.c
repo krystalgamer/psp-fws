@@ -579,12 +579,12 @@ s32 sceUmdMan_driver_F4AFF62D(SceUmdDrive *drive, s32 a1, s32 a2, s32 a3, s32 a4
     return 0;
 }
 
-void func_00009C78(s32 arg0) {
-    s32 temp_a0;
+void func_00009C78(s32 value) {
+    s32 intr;
 
-    temp_a0 = sceKernelCpuSuspendIntr();
-    D_00019A78 = arg0;
-    sceKernelCpuResumeIntr(temp_a0);
+    intr = sceKernelCpuSuspendIntr();
+    D_00019A78 = value;
+    sceKernelCpuResumeIntr(intr);
 }
 
 s32 func_00009CAC(void) {

@@ -316,37 +316,37 @@ Class_00022578::Class_00022578(s32 arg1) {
 Class_00022578::~Class_00022578() {
 }
 
-void func_0000F280(Class_00022578 *arg0) {
-    arg0->unk8 = 1;
-    arg0->unkC = 0;
+void func_0000F280(Class_00022578 *slot) {
+    slot->unk8 = 1;
+    slot->unkC = 0;
 }
 
-void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0000C9A4(SuJobSlot *slot, s32 arg1) {
+    slot->state = arg1;
 }
 
-void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk8 & 0x19) {
-        arg0->unk10 = arg1;
-        arg0->unk14 = -1;
+void func_0000F298(SuJobSlot *slot, s32 arg1, s32 arg2) {
+    if (slot->state & 0x19) {
+        slot->curIndex = arg1;
+        slot->nextIndex = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            func_0000F280(arg0);
+            func_0000F280((Class_00022578 *) slot);
         }
     } else {
-        arg0->unk14 = arg1;
+        slot->nextIndex = arg1;
 #if FW_VERSION < 150
-        func_0000F3D4((SuStateObj *)((s32) arg0));
+        func_0000F3D4(slot);
 #endif
     }
 }
 
-s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
+s32 func_0000CA04(SuJobSlot *slot, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((arg0->unk08 & 0x18) == 0) || (arg1 != arg0->unk10)) {
+    if (((slot->state & 0x18) == 0) || (arg1 != slot->curIndex)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -356,8 +356,8 @@ s32 func_0000CA2C(SuStateObj *arg0) {
     return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
 
-s32 func_0000CA3C(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x18) != 0;
+s32 func_0000CA3C(SuJobSlot *slot) {
+    return (slot->state & 0x18) != 0;
 }
 
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
@@ -370,18 +370,18 @@ s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_0000CA78(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x19) == 0;
+s32 func_0000CA78(SuJobSlot *slot) {
+    return (slot->state & 0x19) == 0;
 }
 
-void func_0000F3D4(SuStateObj *arg0) {
+void func_0000F3D4(SuJobSlot *slot) {
     s32 temp_v0;
 
-    temp_v0 = arg0->unk0C;
+    temp_v0 = slot->jobId;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        arg0->unk08 = 1;
-        arg0->unk0C = 0;
+        slot->state = 1;
+        slot->jobId = 0;
     }
 }
 
@@ -409,7 +409,7 @@ extern "C" s32 func_0000F518(s32 job) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_0000F298((Class_00022578 *) this, idx, 1);
+    func_0000F298(this, idx, 1);
     if (p == 0) {
         return;
     }
@@ -419,14 +419,14 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     if (p->unk51 != 0) {
         return;
     }
-    if (func_0000CA78((SuStateObj *)(this)) != 0) {
+    if (func_0000CA78(this) != 0) {
         return;
     }
     if (q != 0) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000C9A4((SuStateObj *)(this), 2);
+        func_0000C9A4(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (M2C_UNK *) ((void ( *)()) func_0000CD7C), this, -1, -1, (M2C_UNK *) ((s32 ( *)(int)) func_0000CDFC));
         func_0000E500(w, this->jobId);
@@ -437,8 +437,8 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 
 #if FW_VERSION == 102
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
-    func_0000F298((Class_00022578 *) ((this)), idx, 1);
-    if (func_0000CA78((SuStateObj *)(this)) != 0) {
+    func_0000F298((SuJobSlot *) ((this)), idx, 1);
+    if (func_0000CA78(this) != 0) {
         return;
     }
     if (p->unk51 != 0) {
@@ -451,7 +451,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         void *w;
         this->owner = p;
         this->item = q;
-        func_0000C9A4((SuStateObj *)(this), 2);
+        func_0000C9A4(this, 2);
         w = p->jobMgr;
         this->jobId = Job_Start(0, (M2C_UNK *) ((void (*)()) func_0000CD7C), (s32) this, -1, -1, (M2C_UNK *) ((s32 (*)(s32)) func_0000CDFC));
         func_0000E500(w, this->jobId);
