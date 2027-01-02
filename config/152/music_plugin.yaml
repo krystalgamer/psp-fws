@@ -174,7 +174,7 @@ segments:
       - [0x5FA48, .rodata, music_plugin_00002048]
       - [0x61020, .rodata, music_plugin_000132D8]
       - [0x610B4, .rodata, music_plugin_00015BAC]
-      - [0x610C0, .rodata, music_plugin_018F50]
+      - [0x610B8, .rodata, music_plugin_018F50]
       - [0x61150, .rodata, music_plugin_0001B4A4]
       - [0x611F8, .rodata, music_plugin_0001BA00]
       - [0x61210, .rodata, music_plugin_0001E7E0]
