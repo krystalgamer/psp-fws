@@ -2552,6 +2552,16 @@ void func_0000E770(VideoPlayerCtrl *arg0) {
     }
 }
 
+/* what the core is told to play (names inferred) */
+struct VideoSelect { s32 w0, w4, w8, wC, w10, w14, w18, w1C, w20, w24, w28, w2C; };
+struct VideoAudioInfo { s32 m0, m4, m8, mC, m10, m14, m18, m1C; };
+struct VideoSubInfo {
+    s32 w0, w4, w8, wC, w10;
+    u8 b14;
+    s32 w18;
+    s32 w1C;
+};
+/* the offsets in the names are the ones of FW 1.00; from 1.03 on they are 4 more after vB0 */
 struct Core0E84C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -2561,7 +2571,9 @@ struct Core0E84C {
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v32(); virtual void v33();
+    virtual s32 v88(VideoSelect *);
+    virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41(); virtual void v42();
     virtual s32 vAC();
@@ -2579,6 +2591,11 @@ struct Core0E84C {
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68();
     virtual s32 v114(s32, s32 *);
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73();
+    virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77();
+    virtual void v78();
+    virtual s32 v13C(VideoAudioInfo *);
+    virtual s32 v140(VideoSubInfo *);
 };
 struct Obj0E84C {
     s32 unk0;
@@ -3021,51 +3038,46 @@ extern const char D_00041C0C[];
 extern const char D_00041C24[];
 extern const char D_00041C40[];
 
-struct ObjEE38 {
-    s32 f0;
-    s32 f4;
-};
-
 extern "C" s32 sce_paf_private_snprintf(char *, s32, const char *, ...);
 
-extern "C" s32 func_0000EE38(ObjEE38 *obj, s32 code) {
+extern "C" s32 func_0000EE38(Obj0E84C *obj, s32 code) {
     char buf[0x40];
     switch (code) {
     case 0x6461:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041AF0, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041AF0, -1);
     case 0x656E:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B08, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B08, -1);
     case 0x6465:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B20, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B20, -1);
     case 0x6669:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B38, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B38, -1);
     case 0x6974:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B50, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B50, -1);
     case 0x6672:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B68, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B68, -1);
     case 0x6573:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B80, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B80, -1);
     case 0x6B6F:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041B98, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041B98, -1);
     case 0x6E6F:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041BB0, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041BB0, -1);
     case 0x6E6C:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041BC8, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041BC8, -1);
     case 0x7275:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041BDC, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041BDC, -1);
     case 0x7A68:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041BF4, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041BF4, -1);
     case 0x7376:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041C0C, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041C0C, -1);
     case 0x7074:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041C24, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041C24, -1);
     case 0x6A61:
-        return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) D_00041C40, -1);
+        return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) D_00041C40, -1);
     default:
         for (s32 i = 0; i < 0xB6; i++) {
             if (code == D_000453AC[i]) {
                 sce_paf_private_snprintf(buf, 0x40, D_00041AD0, ((u32) code >> 8) & 0xFF, code & 0xFF);
-                return scePaf_BB3CBD19(obj->f4, (M2C_UNK *) buf, -1);
+                return scePaf_BB3CBD19(obj->unk4, (M2C_UNK *) buf, -1);
             }
         }
         return (s32) D_00041ACC;
@@ -3073,50 +3085,8 @@ extern "C" s32 func_0000EE38(ObjEE38 *obj, s32 code) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010A54);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010C34);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010678);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010858);
-#endif
-
 #if FW_VERSION < 201
-struct S0_F07C { s32 m0, m4, m8, mC, m10, m14, m18, m1C; };
-struct S20_F07C { s32 m0, m4, m8, mC, m10, m14, m18, m1C, m20, m24; };
-struct VideoCoreF07C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33();
-    virtual s32 v34(S20_F07C *); /* +0x88 */
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
-    virtual s32 v43(); /* +0xAC */
-    virtual void v44(); /* +0xB0 */
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
-    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
-    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
-    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
-    virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
-    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
-    virtual void v77(); virtual void v78();
-    virtual s32 v79(S0_F07C *); /* +0x13C */
-};
-struct ObjF07C {
-    s32 m0, m4;
-    VideoCoreF07C *m8;
+struct ObjF07C : Obj0E84C {
     s32 mC, m10;
     s32 m14;
     s32 Method_F07C();
@@ -3131,43 +3101,43 @@ extern "C" const char D_00041CA4[];
 #if FW_VERSION == 100
 s32 ObjF07C::Method_F07C() {
     ObjF07C *self = this;
-    S0_F07C s0;
-    S20_F07C s20;
+    VideoAudioInfo s0;
+    VideoSelect s20;
     u16 buf[0x40];
     s32 ret = 0;
-    if (self->m8 != 0 && self->m8->v43() == 0) {
-        ret = self->m8->v79(&s0);
+    if (self->unk8 != 0 && self->unk8->vAC() == 0) {
+        ret = self->unk8->v13C(&s0);
         if (ret != 0) {
             sce_paf_private_printf(D_00041928, D_00041940, 0x853);
             sce_paf_private_printf(D_00041C6C, ret);
             func_000001DC(6);
-            self->m8->v44();
+            self->unk8->vB0();
             return ret;
         }
-        s20.m0 = 0xFF;
-        s20.m4 = 0xFF;
-        s20.m8 = s0.m0;
-        s20.mC = s0.m4;
-        s20.m10 = 1;
-        s20.m14 = 2;
-        s20.m18 = 0xFF;
-        s20.m1C = 0xFF;
-        s20.m20 = -1;
-        s20.m24 = s0.m18;
-        ret = self->m8->v34(&s20);
+        s20.w0 = 0xFF;
+        s20.w4 = 0xFF;
+        s20.w8 = s0.m0;
+        s20.wC = s0.m4;
+        s20.w10 = 1;
+        s20.w14 = 2;
+        s20.w18 = 0xFF;
+        s20.w1C = 0xFF;
+        s20.w20 = -1;
+        s20.w24 = s0.m18;
+        ret = self->unk8->v88(&s20);
         if (ret != 0) {
             sce_paf_private_printf(D_00041928, D_00041940, 0x86B);
             sce_paf_private_printf(D_00041CA4, ret);
             func_000001DC(2);
-            self->m8->v44();
+            self->unk8->vB0();
             return ret;
         }
-        self->m8->v44();
+        self->unk8->vB0();
     }
     if (s0.mC == 0) {
-        sce_paf_private_swprintf(buf, 0x40, D_00041C58, func_0000EE38((ObjEE38 *)self, s0.m10));
+        sce_paf_private_swprintf(buf, 0x40, D_00041C58, func_0000EE38(self, s0.m10));
     } else {
-        sce_paf_private_swprintf(buf, 0x40, D_00041C60, func_0000EE38((ObjEE38 *)self, s0.m10), s0.mC);
+        sce_paf_private_swprintf(buf, 0x40, D_00041C60, func_0000EE38(self, s0.m10), s0.mC);
     }
     if (self->m14 != 0) {
         ((void (*)(s32, s32, u16 *))func_0000AC14)(self->m14, 1, buf);
@@ -3176,46 +3146,61 @@ s32 ObjF07C::Method_F07C() {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 ObjF07C::Method_F07C() {
+    VideoAudioInfo info;
+    VideoSelect param;
+    u16 buf[0x40];
+    s32 ret = 2;
+    bool hide = false;
+    if (unk8 != 0 && unk8->vAC() == 0) {
+        hide = func_0000E84C(this) >= 3;
+        ret = unk8->v13C(&info);
+        if (ret == 0x501) {
+            func_000001DC(6);
+            unk8->vB0();
+            return 0x501;
+        }
+        if (ret != 0) {
+            func_000001DC(2);
+            unk8->vB0();
+            return ret;
+        }
+        param.w0 = 0xFF;
+        param.w4 = 0xFF;
+        param.w8 = info.m0;
+        param.wC = info.m4;
+        param.w10 = 1;
+        param.w14 = 2;
+        param.w18 = 0xFF;
+        param.w1C = 0xFF;
+        param.w20 = -1;
+        param.w24 = info.m18;
+        ret = unk8->v88(&param);
+        if (ret == 8) {
+            unk8->vB0();
+            return 8;
+        }
+        if (ret != 0) {
+            func_000001DC(2);
+            unk8->vB0();
+            return ret;
+        }
+        unk8->vB0();
+    }
+    sce_paf_private_swprintf(buf, 0x40, D_00041C60, info.m8, func_0000EE38(this, info.m10));
+    if (m14 != 0) {
+        ((void (*)(s32, s32, u16 *))func_0000AC14)(m14, 1, buf);
+        if (hide) {
+            func_0000B160(m14, 0);
+        }
+    }
+    return ret;
+}
+#endif
+
 #if FW_VERSION < 201
-struct InfoF268 {
-    s32 w0, w4, w8, wC, w10;
-    u8 b14;
-    s32 w18;
-    s32 w1C;
-};
-struct ParamF268 {
-    s32 w0, w4, w8, wC, w10, w14, w18, w1C, w20, w24, w28, w2C;
-};
-struct PlayerF268 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33();
-    virtual s32 v34(ParamF268 *); /* +0x88 */
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42();
-    virtual s32 v43(); /* +0xAC */
-    virtual void v44(); /* +0xB0 */
-    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48();
-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52();
-    virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56();
-    virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
-    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
-    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68();
-    virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
-    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
-    virtual void v77(); virtual void v78(); virtual void v79();
-    virtual s32 v80(InfoF268 *); /* +0x140 */
-};
-struct ObjF268 {
-    s32 m0;
-    s32 m4;
-    PlayerF268 *m8;
+struct ObjF268 : Obj0E84C {
     s32 mC, m10;
     s32 m14;
     s32 Method_F268();
@@ -3230,12 +3215,12 @@ extern "C" void sce_paf_private_wcscpy(u16 *, const u16 *);
 #if FW_VERSION == 100
 s32 ObjF268::Method_F268() {
     ObjF268 *self = this;
-    InfoF268 info;
-    ParamF268 param;
+    VideoSubInfo info;
+    VideoSelect param;
     u16 buf[0x40];
     s32 ret = 0;
-    if (self->m8 != 0 && self->m8->v43() == 0) {
-        ret = self->m8->v80(&info);
+    if (self->unk8 != 0 && self->unk8->vAC() == 0) {
+        ret = self->unk8->v140(&info);
         if (ret != 0) {
             func_000001DC(3);
         } else {
@@ -3249,22 +3234,22 @@ s32 ObjF268::Method_F268() {
             param.w1C = info.w4;
             param.w20 = info.b14;
             param.w24 = info.w18;
-            ret = self->m8->v34(&param);
+            ret = self->unk8->v88(&param);
             if (ret != 0) {
                 func_000001DC(2);
             }
         }
-        self->m8->v44();
+        self->unk8->vB0();
         if (ret != 0) return ret;
     }
     if (info.b14 != 0) {
         if (info.wC == 0) {
-            sce_paf_private_swprintf(buf, 0x40, D_00041C58, func_0000EE38((ObjEE38 *)self, info.w10));
+            sce_paf_private_swprintf(buf, 0x40, D_00041C58, func_0000EE38(self, info.w10));
         } else {
-            sce_paf_private_swprintf(buf, 0x40, D_00041C60, func_0000EE38((ObjEE38 *)self, info.w10), info.wC);
+            sce_paf_private_swprintf(buf, 0x40, D_00041C60, func_0000EE38(self, info.w10), info.wC);
         }
     } else {
-        const u16 *s = (const u16 *)scePaf_BB3CBD19(self->m4, (M2C_UNK *)D_00041CD8, -1);
+        const u16 *s = (const u16 *)scePaf_BB3CBD19(self->unk4, (M2C_UNK *)D_00041CD8, -1);
         if (s != 0) {
             sce_paf_private_wcscpy(buf, s);
         } else {
@@ -3273,6 +3258,65 @@ s32 ObjF268::Method_F268() {
     }
     if (self->m14 != 0) {
         ((void (*)(s32, s32, u16 *))func_0000AC14)(self->m14, 2, buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 ObjF268::Method_F268() {
+    VideoSubInfo info;
+    VideoSelect param;
+    u16 buf[0x40];
+    s32 ret = 2;
+    if (unk8 != 0 && unk8->vAC() == 0) {
+        bool hide = func_0000E84C(this) >= 3;
+        ret = unk8->v140(&info);
+#if FW_VERSION == 103
+        if (ret == 0x501) {
+            func_000001DC(3);
+        } else if (ret != 0) {
+            func_000001DC(2);
+        } else {
+#else
+        if (ret != 0) {
+            func_000001DC(3);
+        } else {
+#endif
+            param.w0 = 0xFF;
+            param.w4 = 0xFF;
+            param.w8 = 0xFF;
+            param.wC = 0xFF;
+            param.w10 = -1;
+            param.w14 = 2;
+            param.w18 = info.w0;
+            param.w1C = info.w4;
+            param.w20 = info.b14;
+            param.w24 = info.w18;
+            ret = unk8->v88(&param);
+            if (ret == 8) {
+            } else if (ret != 0) {
+                func_000001DC(2);
+            }
+        }
+        unk8->vB0();
+        if (ret != 0) return ret;
+        if (info.b14 == 0) {
+            const u16 *s = (const u16 *) scePaf_BB3CBD19(unk4, (M2C_UNK *) D_00041CD8, -1);
+            if (s != 0) {
+                sce_paf_private_wcscpy(buf, s);
+            } else {
+                buf[0] = 0;
+            }
+        } else {
+            sce_paf_private_swprintf(buf, 0x40, D_00041C60, info.w8, func_0000EE38(this, info.w10));
+        }
+        if (m14 != 0) {
+            ((void (*)(s32, s32, u16 *))func_0000AC14)(m14, 2, buf);
+            if (hide) {
+                func_0000B160(m14, 0);
+            }
+        }
     }
     return ret;
 }

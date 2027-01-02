@@ -96,4 +96,15 @@ struct MusicPlayMode {
 };
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* a URL and the file name taken from it */
+struct UrlName3C3BC {
+    void *vt;
+    u16 *url;
+    u16 *name;
+    s32 urlSize;                /* in characters */
+    s32 nameSize;
+};
+#endif
+
 #endif

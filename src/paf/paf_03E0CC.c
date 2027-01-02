@@ -1092,7 +1092,165 @@ struct JpegInfo_50924 {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
+static inline void CeilDivU_3F4E4(s32 &out, s32 a, u32 b) {
+    if (a % b == 0) {
+        out = a / b;
+    } else {
+        out = (s32) ((float) a / (float) b + 1.0f);
+    }
+}
+static inline bool IsEmptyRect_3F4E4(const paf::ImageRect &r) {
+    return r.w <= 0 || r.h <= 0;
+}
+s32 Img_3F4E4::Method(BufInfo_3F0E8 *bufInfo, s32 a2, Attr_3F4E4 *attr, s32 cancelCb_, void *cancelArg) {
+    bool (*cancelCb)(void *) = (bool (*)(void *))cancelCb_;
+    func_00037D88(1);
+    s32 jmp = sce_paf_private_setjmp((s32)this->jmpbuf);
+    if (jmp != 0) {
+        if (jmp == 0x3C || jmp == 0x20 || jmp == 0x44) {
+            func_00037D88(2);
+        } else {
+            func_00037D88(3);
+        }
+        return 0;
+    }
+    if (bufInfo->f8 * bufInfo->fC != 1) {
+        return 0;
+    }
+    BufData_3F0E8 *bd = (BufData_3F0E8 *)((void *(*)(void *))func_000498D8)(bufInfo);
+    u8 *dst = bd->ptr;
+    if ((bd->size < attr->ext.w * attr->ext.h * 4) | (dst == 0)) {
+        return 0;
+    }
+    this->scale_num = 1;
+    this->scale_denom = this->scale654;
+    paf::ImageRect sub = attr->sub;
+    if (IsEmptyRect_3F4E4(sub)) {
+        return 0;
+    }
+    paf::ImageRect sr;
+    CeilDivU_3F4E4(sr.x, sub.x, this->scale_denom);
+    CeilDivU_3F4E4(sr.y, sub.y, this->scale_denom);
+    CeilDivU_3F4E4(sr.w, sub.w, this->scale_denom);
+    CeilDivU_3F4E4(sr.h, sub.h, this->scale_denom);
+    func_0008EBBC(&this->err4);
+    func_0008A69C((s32)&this->err4);
+    u32 row_stride = this->output_width * this->output_components;
+    u8 **rowbuf = this->mem->alloc_sarray(&this->err4, 1, row_stride, 1);
+    s32 pad = func_0004A074(attr, 0) - sr.w * 4;
+    u32 endX = sr.x + sr.w;
+    u32 endY = sr.y + sr.h;
+    if (this->output_height < endY) {
+        sr.y -= endY - this->output_height;
+        endY = this->output_height;
+    }
+    if (this->output_width < endX) {
+        sr.x -= endX - this->output_width;
+    }
+    s32 x;
+    u8 *src;
+    if (this->output_components == 3) {
+        while (this->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+        }
+        while (this->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+            src = rowbuf[0];
+            src += sr.x * 3;
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = src[0];
+                *dst++ = src[1];
+                *dst++ = src[2];
+                *dst++ = 0xFF;
+                src += 3;
+            }
+            dst += pad;
+        }
+        func_0004EAC0((s32)&this->err4);
+        return 1;
+    } else if (this->output_components == 1) {
+        while (this->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+        }
+        while (this->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+            src = rowbuf[0];
+            for (x = 0; x < sr.x; x++) {
+                src++;
+            }
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = src[0];
+                *dst++ = src[0];
+                *dst++ = src[0];
+                *dst++ = 0xFF;
+                src++;
+            }
+            dst += pad;
+        }
+        while (this->output_scanline < this->output_height) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+        }
+    } else if (this->output_components == 4) {
+        while (this->output_scanline < (u32)sr.y) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+        }
+        while (this->output_scanline < endY) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+            src = rowbuf[0];
+            for (x = 0; x < sr.x; x++) {
+                src += 4;
+            }
+            for (x = 0; x < sr.w; x++) {
+                *dst++ = (src[0] * src[3]) / 255;
+                *dst++ = (src[1] * src[3]) / 255;
+                *dst++ = (src[2] * src[3]) / 255;
+                *dst++ = 0xFF;
+                src += 4;
+            }
+            dst += pad;
+        }
+        while (this->output_scanline < this->output_height) {
+            if (cancelCb != 0 && cancelCb(cancelArg)) {
+                func_00037D88(7);
+                return 0;
+            }
+            func_00044724(&this->err4, rowbuf, 1);
+        }
+    } else {
+        func_00037D88(2);
+        return 0;
+    }
+    func_0008A588((s32)&this->err4);
+    return 1;
+}
 
 /* quotient rounded up */
 static inline void CeilDiv_3FC04(s32 &out, s32 a, s32 b) {

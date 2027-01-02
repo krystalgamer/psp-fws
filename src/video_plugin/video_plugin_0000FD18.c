@@ -2188,10 +2188,6 @@ s32 sce_paf_private_sprintf(char *, const char *, ...);
 typedef void (*PhCb11F1C)(paf::PhWidget *, paf::PhEvent *, void *);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000FD18", func_00011F1C);
-#endif
-
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_0000FD18", D_000421A0);
 
@@ -2288,7 +2284,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000FD18", D_000424C0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000FD18", D_000424CC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000FD18", D_000424E4);
+#endif
 
+#if FW_VERSION < 201
 void Obj11F1C::Method_11F1C() {
     Obj11F1C *self = this;
     BtnTbl11F1C tbl = D_000424E4;
@@ -2309,6 +2307,7 @@ void Obj11F1C::Method_11F1C() {
         for (s32 i = 0; i < 19; i++) {
             const char *texName = tbl.d[i].tex;
             if (self->view4 != NULL) {
+#if FW_VERSION == 100
                 if (texName != NULL) {
                     char buf[0x20];
                     const char *fName = tbl.d[i].focusTex;
@@ -2327,6 +2326,23 @@ void Obj11F1C::Method_11F1C() {
                     paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(texName);
                     self->m20->SetTex(t, i + 1);
                 }
+#else
+                if (texName != NULL) {
+                    char buf[0x20];
+                    {
+                        paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(texName);
+                        self->m20->SetTex(t, i + 1);
+                    }
+                    if (tbl.d[i].focusTex == NULL) {
+                        sce_paf_private_sprintf(buf, "%s_focus", texName);
+                        paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(buf);
+                        self->m20->SetTex(t, i + 0x2000001);
+                    } else {
+                        paf::SurfaceRCPtr<paf::Surface> t = self->view4->GetTexture(tbl.d[i].focusTex);
+                        self->m20->SetTex(t, i + 0x2000001);
+                    }
+                }
+#endif
             }
             if (v != NULL) {
                 WStr11F1C ws((const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)tbl.d[i].label, -1));

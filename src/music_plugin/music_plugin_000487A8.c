@@ -311,10 +311,10 @@ Class_0005FDD0::~Class_0005FDD0() {
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
+Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(ID3V1_STATE_UNREAD) {
 }
 
-Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
+Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(ID3V1_STATE_UNREAD) {
 }
 #endif
 

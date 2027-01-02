@@ -2183,7 +2183,7 @@ public:
 #if FW_VERSION < 150 || FW_VERSION >= 201
     PhDcimDir(Str_0000389C p);
 #else
-    PhDcimDir(Str_0000389C p, s32 job);
+    PhDcimDir(Str_0000389C p, void *job);
 #endif
     Arr_0001FA64 folders;       /* +0x0C (+0x00 from 1.50) */
     Arr_0001FAA4 files;         /* +0x1C */
@@ -2194,7 +2194,7 @@ public:
 #if FW_VERSION < 150 || FW_VERSION >= 201
     PhRootDir(Str_0000389C p);
 #else
-    PhRootDir(Str_0000389C p, s32 job);
+    PhRootDir(Str_0000389C p, void *job);
 #endif
     PhDcimDir *dcim;            /* +0x0C (+0x00 from 1.50) */
 };
@@ -2206,7 +2206,7 @@ public:
 #elif FW_VERSION < 150
     PhDcfDir(Str_0000389C p, s32 num);
 #else
-    PhDcfDir(Str_0000389C p, s32 num, s32 job);
+    PhDcfDir(Str_0000389C p, s32 num, void *job);
 #endif
     Class_000250E8 *GetEntry(const char *name);
     Arr_0001FAA4 GetFiles() const;
@@ -3207,8 +3207,8 @@ public:
     void ScanDir();
     void SortItems();
 #else
-    void ScanDir(s32 job);
-    void SortItems(s32 job);
+    void ScanDir(void *job);
+    void SortItems(void *job);
 #endif
     void Cleanup(bool rescan);
     Arr_0000970C items;         /* +0x3C (+0x30 from 1.50; of PhOwned *) */
@@ -3287,7 +3287,7 @@ class Class_00024EF0 : public Class_00024F30 {
 public:
     Class_00024EF0(Str_0000389C path, s32 x);
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    void Scan(s32 job);
+    void Scan(void *job);
 #endif
     virtual ~Class_00024EF0();
 };
@@ -3600,8 +3600,6 @@ extern "C" bool func_0001F5AC(PhEntryUser *u);
 #ifdef __cplusplus
 /* an owner of Class_000250E8 entries at +0x10 (real class unknown) */
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* has the job a scan runs in (0: none) been canceled? (only the "likely" form of the test matches) */
-#define PH_JOB_CANCELED(job) (__builtin_expect((job) != 0, 1) && Job_isCanceled(job) != 0)
 /* a folder of the DCF tree */
 typedef Class_000250E8 PhFolderEntry;
 #endif
@@ -5842,6 +5840,13 @@ struct Unk_ret_vsh_34DA1B67 *vsh_34DA1B67(...);
 #endif
 
 #ifdef __cplusplus
+}
+#endif
+
+#if defined(__cplusplus) && FW_VERSION < 201
+/* the scan runs in a job (NULL: none) that can be canceled */
+static inline bool PhJobCanceled(void *job) {
+    return job != NULL && Job_isCanceled(job) != 0;
 }
 #endif
 
