@@ -58,7 +58,7 @@ Class_0005DFA0::~Class_0005DFA0() {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
+extern "C" s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005E538_b2 **out);
 
 /* the text of an entry, always terminated */
 static inline char *cutText(Class_0005E078 *entry) {
@@ -180,8 +180,8 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                 encoding = 0;
                 break;
             }
-            Class_0005D078 **text = 0;
-            Class_0005D078 **picture = 0;
+            Class_0005E548 **text = 0;
+            Class_0005E538_b2 **picture = 0;
             switch (GetTag(entry)) {
             case 'TIT2':
                 if (unk94 != 0) {
@@ -220,7 +220,7 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                 break;
             }
             if (text != 0) {
-                *text = (Class_0005D078 *) new Class_0005E548((s32) cutText(entry), 0x7A, encoding);
+                *text = new Class_0005E548((s32) cutText(entry), 0x7A, encoding);
                 if (*text == 0) {
                     ret = 0x8007000E;
                 }
@@ -301,7 +301,7 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                                 break;
                             }
                         }
-                        *picture = (Class_0005D078 *) new Class_0005E538_b2((s32) path, 0x9E, encoding, 0, -1);
+                        *picture = new Class_0005E538_b2((s32) path, 0x9E, encoding, 0, -1);
                         if (*picture == 0) {
                             ret = 0x8007000E;
                         }
@@ -562,8 +562,8 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                 encoding = 0;
                 break;
             }
-            Class_0005D078 **text = 0;
-            Class_0005D078 **picture = 0;
+            Class_0005E548 **text = 0;
+            Class_0005E538_b2 **picture = 0;
             switch (GetTag(entry)) {
             case 'TIT2':
                 if (unk94 != 0) {
@@ -609,7 +609,7 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                 break;
             }
             if (text != 0) {
-                *text = (Class_0005D078 *) new Class_0005E548((s32) cutText(entry), 0x7A, encoding);
+                *text = new Class_0005E548((s32) cutText(entry), 0x7A, encoding);
                 if (*text == 0) {
                     ret = 0x8007000E;
                 }
@@ -683,7 +683,7 @@ s32 Class_0005DFA0::Method_2B790(s32 flags) {
                                 break;
                             }
                         }
-                        *picture = (Class_0005D078 *) new Class_0005E538_b2((s32) path, 0x9E, encoding, 0, -1);
+                        *picture = new Class_0005E538_b2((s32) path, 0x9E, encoding, 0, -1);
                         if (*picture == 0) {
                             ret = 0x8007000E;
                         }
@@ -791,29 +791,19 @@ s32 Self2C38C::Method_2C38C() {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void *func_0002C564(u8 *, s32);
-extern "C" void *func_0002C5C8(u8 *, s32);
-extern "C" void *func_0002C62C(u8 *, s32);
-#if FW_VERSION == 103
-extern "C" void *func_0002C690(struct Item2C690 *, s32);
-#else
-extern "C" void *func_0002C690(s32 *, s32);
-#endif
-extern "C" void *func_0002C71C(s32 *, s32);
-#endif
+extern "C" void *func_0002C564(Class_0005DFA0 *, s32);
+extern "C" void *func_0002C5C8(Class_0005DFA0 *, s32);
+extern "C" void *func_0002C62C(Class_0005DFA0 *, s32);
+extern "C" void *func_0002C690(Class_0005DFA0 *, s32);
+extern "C" void *func_0002C71C(Class_0005DFA0 *, s32);
 
-#if FW_VERSION < 150
-extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
-    switch (arg2) {
-    case 1: return func_0002C564(arg0, arg1);
-    case 3: return func_0002C5C8(arg0, arg1);
-    case 4: return func_0002C62C(arg0, arg1);
-#if FW_VERSION == 103
-    case 8: return func_0002C690((struct Item2C690 *)arg0, arg1);
-#else
-    case 8: return func_0002C690((s32 *)arg0, arg1);
-#endif
-    case 15: return func_0002C71C((s32 *)arg0, arg1);
+extern "C" void *func_0002C4D8(Class_0005DFA0 *track, s32 type, u32 which) {
+    switch (which) {
+    case 1: return func_0002C564(track, type);
+    case 3: return func_0002C5C8(track, type);
+    case 4: return func_0002C62C(track, type);
+    case 8: return func_0002C690(track, type);
+    case 15: return func_0002C71C(track, type);
     }
     return 0;
 }
@@ -827,205 +817,80 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_00060C00_v103);
 #endif
 
-#if FW_VERSION < 201
-extern "C" void func_000322B4(void *, s32);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION == 150
-extern "C" void *func_0002F208(struct Item2C690 *, s32);
-#else
-extern "C" void *func_0002EF38(struct Item2C690 *, s32);
-#endif
-extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
-    switch (arg2) {
-    case 1: return func_0002C564(arg0, arg1);
-    case 3: return func_0002C62C(arg0, arg1);
-    case 4: return func_0002C690((s32 *)arg0, arg1);
-#if FW_VERSION == 150
-    case 8: return func_0002F208((struct Item2C690 *)arg0, arg1);
-#else
-    case 8: return func_0002EF38((struct Item2C690 *)arg0, arg1);
-#endif
-    case 15: return func_0002C71C((s32 *)arg0, arg1);
-    }
-    return 0;
-}
-
 INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void *func_0002C564(u8 *arg0, s32 arg1) {
+extern "C" void *func_0002C564(Class_0005DFA0 *track, s32 type) {
     void *r = 0;
-    if (arg1 != 2) return r;
-#if FW_VERSION >= 150
-    if (*(s32 *)(arg0 + 0x98) == 0) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x98));
-#else
-    if (*(s32 *)(arg0 + 0x94) == 0) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x94));
-#endif
-    return r;
-}
-#endif
-
-#if FW_VERSION < 150
-extern "C" void *func_0002C5C8(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (*(s32 *)(arg0 + 0x98) == 0) return r;
-    if (arg1 != 2) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x98));
-    return r;
-}
-#endif
-
-#if FW_VERSION < 201
-extern "C" void *func_0002C62C(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (*(s32 *)(arg0 + 0x9c) == 0) return r;
-    if (arg1 != 2) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x9c));
+    if (type != 2) return r;
+    if (track->unk94 == 0) return r;
+    r = new Class_0005E548(*track->unk94);
     return r;
 }
 
-extern "C" void func_0003221C(void *, void *);
+extern "C" void *func_0002C5C8(Class_0005DFA0 *track, s32 type) {
+    void *r = 0;
+    if (track->unk98 == 0) return r;
+    if (type != 2) return r;
+    r = new Class_0005E548(*track->unk98);
+    return r;
+}
+
+extern "C" void *func_0002C62C(Class_0005DFA0 *track, s32 type) {
+    void *r = 0;
+    if (track->unk9C == 0) return r;
+    if (type != 2) return r;
+    r = new Class_0005E548(*track->unk9C);
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
-extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
-    s32 *r = 0;
-    if (arg0[0x28] != 0) {
-        s32 *t = 0;
-        if (arg1 == 6) {
-            s32 *n = (s32 *)operator new(0x24);
-            s32 *src = (s32 *)arg0[0x28];
-            func_0003221C(n, src);
-            s32 d = src[7];
-            s32 e = src[8];
-            n[0] = (s32)&D_0005E538;
-            n[7] = d;
-            n[8] = e;
-            t = n;
-        }
-        r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
+extern "C" void *func_0002C690(Class_0005DFA0 *track, s32 type) {
     void *r = 0;
-    if (arg0[0x28] == 0) return r;
-    if (arg1 != 2) return r;
-    r = operator new(28);
-    func_000322B4(r, arg0[0x28]);
+    if (track->unkA0 != 0) {
+        void *copy = 0;
+        if (type == 6) {
+            copy = new Class_0005E538_b2(*track->unkA0);
+        }
+        r = copy;
+    }
     return r;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* a list entry of the music list; it may stand for another one */
-struct Item2C690 {
-    u8 pad0[4];
-    s32 type4;
-    u8 pad8[4];
-    void *linkC;
-#if FW_VERSION < 150
-    u8 pad10[0x48];
-#else
-    u8 pad10[0x4C];
-#endif
-    s32 unk58;
-    u8 pad5C[0x24];
-    s32 unk80;
-    u8 pad84[0x1C];
-    Class_0005E538_b2 *cover;
-    s32 unkA4;
-    s32 pictureIndex;
-};
-
-static inline Item2C690 *ResolveTrack(Item2C690 *item) {
-    if (item->linkC != 0) {
-        item = (Item2C690 *) func_00013858(item->linkC);
-    }
-    if (item != 0 && item->type4 == 1 && (item->unk58 ^ 0x80) == 0) {
-        return item;
-    }
-    return 0;
-}
-
-#if FW_VERSION < 150
-#define GET_COVER_2C690 func_0002C690
-#elif FW_VERSION < 152
-#define GET_COVER_2C690 func_0002F208
-#else
-#define GET_COVER_2C690 func_0002EF38
-#endif
-extern "C" void *GET_COVER_2C690(Item2C690 *item, s32 type) {
-    if (item->cover == 0 && item->pictureIndex > 0) {
-        Item2C690 *track = ResolveTrack(item);
-        if (track != 0 && track->unk80 == 2) {
-            func_0002DD3C((MusicDeviceNode *) track, item->pictureIndex, &item->cover);
+extern "C" void *func_0002C690(Class_0005DFA0 *track, s32 type) {
+    if (track->unkA0 == 0 && track->unkA8 > 0) {
+        MusicDeviceNode *device = GetDevice(track);
+        if (device != 0 && device->unk80 == 2) {
+            func_0002DD3C(device, track->unkA8, &track->unkA0);
         }
     }
-    if (item->cover == 0) {
+    if (track->unkA0 == 0) {
         return 0;
     }
     void *copy = 0;
     switch (type) {
     case 6:
-        copy = new Class_0005E538_b2(*item->cover);
+        copy = new Class_0005E538_b2(*track->unkA0);
         break;
     }
     return copy;
 }
 #endif
 
-#if FW_VERSION < 150
-extern "C" void *func_0002C71C(s32 *arg0, s32 arg1) {
-    s32 *r = 0;
-    if (arg0[0x29] != 0) {
-        s32 *t = 0;
-        if (arg1 == 6) {
-            s32 *n = (s32 *)operator new(0x24);
-            s32 *src = (s32 *)arg0[0x29];
-            func_0003221C(n, src);
-            s32 d = src[7];
-            s32 e = src[8];
-            n[0] = (s32)&D_0005E538;
-            n[7] = d;
-            n[8] = e;
-            t = n;
+#if FW_VERSION < 201
+extern "C" void *func_0002C71C(Class_0005DFA0 *track, s32 type) {
+    void *r = 0;
+    if (track->unkA4 != 0) {
+        void *copy = 0;
+        if (type == 6) {
+            copy = new Class_0005E538_b2(*track->unkA4);
         }
-        r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void *func_0002C71C(s32 *arg0, s32 arg1) {
-    s32 *r = 0;
-    if (arg0[0x2A] != 0) {
-        s32 *t = 0;
-        if (arg1 == 6) {
-            s32 *n = (s32 *)operator new(0x24);
-            s32 *src = (s32 *)arg0[0x2A];
-            func_0003221C(n, src);
-            s32 d = src[7];
-            s32 e = src[8];
-            n[0] = (s32)&D_0005E538;
-            n[7] = d;
-            n[8] = e;
-            t = n;
-        }
-        r = t;
+        r = copy;
     }
     return r;
 }

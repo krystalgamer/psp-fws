@@ -42,11 +42,9 @@ typedef s32 MusicDbRef;
 #define MU_VIEW_RESOURCE resource
 #endif
 #if FW_VERSION < 150
-#define MU_SUB19E44_SIZE 0xA0
 #define MU_46AB4_READER unk6C
 #define MU_BOX_3C010 3
 #else
-#define MU_SUB19E44_SIZE 0xA4
 #define MU_46AB4_READER reader
 #define MU_BOX_3C010 0xF0
 #endif
@@ -517,7 +515,8 @@ public:
 
 
 #ifdef __cplusplus
-class Class_0005D078;
+class Class_0005E548;
+class Class_0005E538_b2;
 /* vtable _ZTV14Class_0005DFA0 is data (vptr = label - 8 + 8) */
 class Class_0005DFA0 : public Class_0005CF48 {
 public:
@@ -526,11 +525,11 @@ public:
     s32 unk88;
     s32 *unk8C;
     s32 unk90;
-    Class_0005D078 *unk94;
-    Class_0005D078 *unk98;
-    Class_0005D078 *unk9C;
-    Class_0005D078 *unkA0;
-    Class_0005D078 *unkA4;
+    Class_0005E548 *unk94; /* title, artist, genre */
+    Class_0005E548 *unk98;
+    Class_0005E548 *unk9C;
+    Class_0005E538_b2 *unkA0; /* picture of the track */
+    Class_0005E538_b2 *unkA4;
 #if FW_VERSION >= 103
     s32 unkA8;
 #endif
@@ -756,8 +755,16 @@ public:
 #ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 #if FW_VERSION <= 152
+extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
+
 struct SemaBox {
-    int id;
+    SceUID id;
+    SemaBox(const char *name) {
+        SceUID uid = sceKernelCreateSema(name, 0x100, 1, 1, 0);
+        if (uid > 0) {
+            id = uid;
+        }
+    }
 };
 #endif
 class Class_0005E558 : public Class_0005CF48 {
@@ -789,16 +796,18 @@ public:
     s32 unk5C;
     s32 unk60;
     s32 unk64;
-    s32 unk68;
-    Class_0005D078 *unk6C;
-    Class_0005D078 *unk70;
-    Class_0005D078 *unk74;
-    Class_0005D078 *unk78;
+    u32 unk68;
+    Class_0005E548 *unk6C;
+    Class_0005E548 *unk70;
+    Class_0005E548 *unk74;
+    Class_0005E538_b2 *unk78;
     s32 unk7C;
     Class_0005E500_2();
     virtual ~Class_0005E500_2();
 #if FW_VERSION <= 152
     s32 Method_31164();
+    void *Method_3169C(s32 a1, s32 cmd);
+    void *Method_31D20(s32 a1);
 #endif
 };
 #endif
@@ -2365,13 +2374,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV17Class_00062130_b2 is data (vptr = label - 8 + 8) */
-class Class_00062130_b2 : public Class_0005E558 {
-public:
-    virtual ~Class_00062130_b2();
-};
-#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062328 is data (vptr = label - 8 + 8) */
@@ -2398,13 +2400,6 @@ public:
 };
 #endif
 
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00062798 is data (vptr = label - 8 + 8) */
-class Class_00062798 : public Class_0005E558 {
-public:
-    virtual ~Class_00062798();
-};
-#endif
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062E20 is data (vptr = label - 8 + 8) */
@@ -2435,6 +2430,7 @@ public:
     s32 gpfbSize;
     s32 cnfbPos;
     s32 cnfbSize;
+    Class_0005DE90();
     s32 Method_2AA24(s32 flags);
 #endif
     virtual ~Class_0005DE90();
@@ -2450,22 +2446,17 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV17Class_00062130_b3 is data (vptr = label - 8 + 8) */
-class Class_00062130_b3
-#if FW_VERSION < 201
-    : public Class_0005E558
-#else
-    : public Class_00062E20
-#endif
-{
+/* node of a memory stick; vtable _ZTV14Class_0005E618 is data (vptr = label - 8 + 8) */
+class Class_0005E618 : public Class_0005E558 {
 public:
-    virtual ~Class_00062130_b3();
-#if FW_VERSION <= 152
-    s32 Method_32768(s32 flags);
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION <= 152
     s32 unk88;
 #endif
+#if FW_VERSION <= 152
+    Class_0005E618();
+    s32 Method_32768(s32 flags);
 #endif
+    virtual ~Class_0005E618();
 };
 #endif
 
@@ -4201,11 +4192,9 @@ typedef struct Class_00061208 Class_00061208;
 typedef struct Class_00061220 Class_00061220;
 typedef struct Class_00061F10 Class_00061F10;
 typedef struct Class_00062130 Class_00062130;
-typedef struct Class_00062130_b2 Class_00062130_b2;
-typedef struct Class_00062130_b3 Class_00062130_b3;
+typedef struct Class_0005E618 Class_0005E618;
 typedef struct Class_00062328 Class_00062328;
 typedef struct Class_00062628 Class_00062628;
-typedef struct Class_00062798 Class_00062798;
 typedef struct Class_00062E20 Class_00062E20;
 typedef struct Class_00063FF8 Class_00063FF8;
 typedef struct Class_00084AD0 Class_00084AD0;
@@ -4877,10 +4866,7 @@ struct Class_00061F10 {
 struct Class_00062130 {
     void *vptr;
 };
-struct Class_00062130_b2 {
-    void *vptr;
-};
-struct Class_00062130_b3 {
+struct Class_0005E618 {
     void *vptr;
 };
 struct Class_00062328 {
@@ -4891,9 +4877,6 @@ struct Class_00062328 {
     s32 unk80;
 };
 struct Class_00062628 {
-    void *vptr;
-};
-struct Class_00062798 {
     void *vptr;
 };
 struct Class_00062E20 {
@@ -6809,12 +6792,10 @@ void func_0003205C(s32 **arg0);
 s32 func_00032094(s32, s32, s32, s32);
 #endif
 s32 func_0003234C(s32);
-void func_0003245C(MusicMainObj *arg0);
 #if FW_VERSION <= 152
 void func_0003249C(MusicMainObj *arg0);
 #endif
 s32 func_000324DC(s32);
-void func_0003266C(char *arg0);
 void func_000326E0(s32 **arg0);
 void func_00032708(s32 **arg0);
 void func_00032730(s32 **arg0);
@@ -7853,7 +7834,7 @@ s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCreateEventFlag(void *, u32, u32, void *);
 s32 sceKernelCreateFpl(void *, s32, u32, u32, u32, void *);
 s32 sceKernelCreateMbx(void *, u32, void *);
-s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
+s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 s32 sceKernelDelayThread(u32);
 s32 sceKernelDeleteEventFlag(s32);

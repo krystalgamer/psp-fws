@@ -1240,56 +1240,9 @@ extern "C" char D_0005DDF8[];
 #endif
 
 #if FW_VERSION < 150
-#define D_VT ((char *)&D_0005DE90)
-#endif
-
-#if FW_VERSION == 150
-#define D_VT ((char *)&D_00062798)
-#endif
-
-#if FW_VERSION == 152
-#define D_VT ((char *)&D_00062130)
-#endif
-
-#if FW_VERSION < 150
-extern "C" void func_0002A87C(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x88) = -1;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x80) = 2;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x84) = p;
-}
-
-extern "C" void func_0002A90C(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x88) = -1;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = -1;
-    *(s32 *)(arg0 + 0x98) = -1;
-    *(s32 *)(arg0 + 0x80) = 2;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x84) = p;
+Class_0005DE90::Class_0005DE90() : chdbPos(-1), chdbSize(0), gpfbPos(-1), gpfbSize(0), cnfbPos(-1), cnfbSize(0) {
+    this->unk80 = 2;
+    this->unk84 = new SemaBox(D_0005DDF8);
 }
 #endif
 
@@ -1299,44 +1252,9 @@ Class_0005DE90::~Class_0005DE90() {
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_0002D120(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-extern "C" void func_0002D1B0(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
+Class_0005DE90::Class_0005DE90() : chdbPos(-1), chdbSize(0), gpfbPos(-1), gpfbSize(0), cnfbPos(-1), cnfbSize(0) {
+    this->unk80 = 2;
+    this->unk84 = new SemaBox(D_0005DDF8);
 }
 
 Class_0005DE90::~Class_0005DE90() {
@@ -1346,44 +1264,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0_v152);
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_0002D3C8(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
-}
-
-extern "C" void func_0002D458(char *arg0) {
-    s32 *p;
-    s32 v;
-    func_0003245C((MusicMainObj *)(arg0));
-    *(char **)arg0 = D_VT;
-    *(s32 *)(arg0 + 0x8C) = -1;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x94) = -1;
-    *(s32 *)(arg0 + 0x9C) = -1;
-    *(s32 *)(arg0 + 0x84) = 2;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    p = (s32 *)operator new(4u);
-    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
-    if (v > 0) {
-        *p = v;
-    }
-    *(s32 **)(arg0 + 0x88) = p;
+Class_0005DE90::Class_0005DE90() : chdbPos(-1), chdbSize(0), gpfbPos(-1), gpfbSize(0), cnfbPos(-1), cnfbSize(0) {
+    this->unk80 = 2;
+    this->unk84 = new SemaBox(D_0005DDF8);
 }
 
 Class_0005DE90::~Class_0005DE90() {

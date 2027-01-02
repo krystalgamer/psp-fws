@@ -940,25 +940,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE98);
 #endif
 
 #if FW_VERSION < 201
-struct Sub19E44 {
-    s32 w0, w4;
-    void *parent;
-};
+/* the disc drive */
 struct Obj19E44 {
     s32 w0, w4;
-    Sub19E44 *sub;
-    s32 mC;
+    Class_0005DE90 *root;
+    char path[4];
     s32 Scan();
 };
 struct Obj1A128;
-#if FW_VERSION < 150
-extern "C" void func_0002A90C(void *);
-#elif FW_VERSION == 150
-extern "C" void func_0002D458(void *);
-#else
-extern "C" void func_0002D1B0(void *);
-#endif
-extern "C" s32 func_0001A128(Obj1A128 *, const char *);
+extern "C" s32 func_0001A128(Class_0005CF20 *, const char *);
 extern "C" s32 func_00019F0C(u8 *, s32);
 #endif
 
@@ -972,18 +962,11 @@ s32 Obj19E44::Scan() {
     static const char s_20p01[0x20] = "/UMD_AUDIO/20P01";
     s32 r = func_0002C894((MusicMainObj *)(self));
     if (r < 0) return r;
-    Sub19E44 *s = (Sub19E44 *)operator new(MU_SUB19E44_SIZE);
-#if FW_VERSION < 150
-    func_0002A90C(s);
-#elif FW_VERSION == 150
-    func_0002D458(s);
-#else
-    func_0002D1B0(s);
-#endif
+    Class_0005DE90 *s = new Class_0005DE90;
     if (__builtin_expect(s == 0, 1)) return (s32)0x8007000E;
-    self->sub = s;
-    func_0001A128((Obj1A128 *)s, (const char *)&self->mC);
-    s->parent = self;
+    self->root = s;
+    func_0001A128(s, self->path);
+    s->unk8 = (s32) self;
     func_00019F0C((u8 *)self, (s32)s_umd_audio);
     func_00019F0C((u8 *)self, (s32)s_10f00);
     func_00019F0C((u8 *)self, (s32)s_10f01);

@@ -6324,7 +6324,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00032594);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_0003266C);
 
-Class_00062798::~Class_00062798() {
+Class_0005E618::~Class_0005E618() {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005E500);

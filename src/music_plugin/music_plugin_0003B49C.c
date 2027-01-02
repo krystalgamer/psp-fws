@@ -483,14 +483,14 @@ extern "C" void *func_0003BECC(Node3B588 *, s32);
 extern "C" void *func_0003BF38(Node3B588 *, s32);
 extern "C" void *func_0003BFA4(Node3B588 *, s32);
 extern "C" void *func_0003C26C(u8 *, s32);
-extern "C" void *func_0003C200(u8 *, s32);
+extern "C" void *func_0003C200(Node3B588 *, s32);
 extern "C" void *func_0003C128(Node3B588 *, s32);
 extern "C" Class_0005F638 *func_0003C314(Node3B588 *, s32);
 extern "C" void *func_0003C010(u8 *, s32);
-extern "C" void *func_0003C194(u8 *, s32);
+extern "C" void *func_0003C194(Node3B588 *, s32);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003BDF4((Node3B588 *)a0, a1);
@@ -499,62 +499,17 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         case 4: return func_0003BF38((Node3B588 *)a0, a1);
         case 5: return func_0003BFA4((Node3B588 *)a0, a1);
         case 8: return func_0003C26C(a0, a1);
-        case 9: return func_0003C200(a0, a1);
+        case 9: return func_0003C200((Node3B588 *)a0, a1);
         case 10: return func_0003C128((Node3B588 *)a0, a1);
         case 12: return func_0003C314((Node3B588 *)a0, a1);
         case 13: return func_0003C010(a0, a1);
-        case 14: return func_0003C194(a0, a1);
-        default: return 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" void *func_0003F3E4_v150(u8 *, s32);
-extern "C" void *func_0003C194(u8 *, s32);
-extern "C" void *func_0003C200(u8 *, s32);
-
-extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
-    switch (mode) {
-        case 1: return func_0003BDF4((Node3B588 *)a0, a1);
-        case 2: return func_0003BE60((Node3B588 *)a0, a1);
-        case 3: return func_0003BECC((Node3B588 *)a0, a1);
-        case 4: return func_0003BF38((Node3B588 *)a0, a1);
-        case 5: return func_0003BFA4((Node3B588 *)a0, a1);
-        case 8: return func_0003C26C(a0, a1);
-        case 9: return func_0003F3E4_v150(a0, a1);
-        case 10: return func_0003C194(a0, a1);
-        case 12: return func_0003C314((Node3B588 *)a0, a1);
-        case 13: return func_0003C010(a0, a1);
-        case 14: return func_0003C200(a0, a1);
+        case 14: return func_0003C194((Node3B588 *)a0, a1);
         default: return 0;
     }
 }
 #endif
 
 #if FW_VERSION == 152
-extern "C" void *func_0003F050(u8 *, s32);
-extern "C" void *func_0003C194(u8 *, s32);
-extern "C" Class_0005F638 *func_0003F0E4(Node3B588 *, s32);
-extern "C" void *func_0003C200(u8 *, s32);
-
-extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
-    switch (mode) {
-        case 1: return func_0003BDF4((Node3B588 *)a0, a1);
-        case 2: return func_0003BE60((Node3B588 *)a0, a1);
-        case 3: return func_0003BECC((Node3B588 *)a0, a1);
-        case 4: return func_0003BF38((Node3B588 *)a0, a1);
-        case 5: return func_0003BFA4((Node3B588 *)a0, a1);
-        case 8: return func_0003F050(a0, a1);
-        case 9: return func_0003C314((Node3B588 *)a0, a1);
-        case 10: return func_0003C194(a0, a1);
-        case 12: return func_0003F0E4((Node3B588 *)a0, a1);
-        case 13: return func_0003C010(a0, a1);
-        case 14: return func_0003C200(a0, a1);
-        default: return 0;
-    }
-}
-
 struct Track3EE3C {
     u8 pad0[0x10];
     const char *longPath;
@@ -819,44 +774,30 @@ extern "C" const u32 D_00063FA8_pad[2] = { 0, 0 };
 extern "C" const u32 D_000622C8_pad[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION < 150
-extern "C" void *func_0003C128(Node3B588 *arg0, s32 arg1) {
+#if FW_VERSION < 201
+extern "C" void *func_0003C128(Node3B588 *arg0, s32 type) {
     void *r = 0;
     if (arg0->samplerate < 0) return r;
-    if (arg1 != 1) return r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)arg0->samplerate);
+    if (type != 1) return r;
+    r = new Class_0005E528_b2(arg0->samplerate);
     return r;
 }
 #endif
 
 #if FW_VERSION < 201
-extern "C" void *func_0003C194(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003C194(Node3B588 *arg0, s32 type) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0xA0) < 0) return r;
-    if (arg1 != 1) return r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0xA0));
+    if (arg0->channels < 0) return r;
+    if (type != 1) return r;
+    r = new Class_0005E528_b2(arg0->channels);
     return r;
 }
 
-extern "C" void *func_0003C200(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003C200(Node3B588 *arg0, s32 type) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0xA4) < 0) return r;
-    if (arg1 != 1) return r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0xA4));
-    return r;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" void *func_0003F3E4_v150(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (*(s32 *)(arg0 + 0xA8) < 0) return r;
-    if (arg1 != 1) return r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0xA8));
+    if (arg0->duration < 0) return r;
+    if (type != 1) return r;
+    r = new Class_0005E528_b2(arg0->duration);
     return r;
 }
 #endif
@@ -877,14 +818,14 @@ struct S3C26C {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void *S3C26C::Method_3C26C(s32 arg1) {
     if (this->fB8 < 0) {
         return 0;
     }
     void *r = 0;
     if (arg1 == 6) {
-#if FW_VERSION == 150
+#if FW_VERSION >= 150
         r = new Class_0005E538_b2((s32)this->c_str(), sce_paf_private_strlen(this->c_str()), 0xF0, this->fB8, this->fBC);
 #else
         r = new Class_0005E538_b2((s32)this->c_str(), sce_paf_private_strlen(this->c_str()), 0x90, this->fB8, this->fBC);
@@ -902,17 +843,6 @@ extern "C" Class_0005F638 *func_0003C314(Node3B588 *arg0, s32 arg1) {
         }
     }
     return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" Class_0005F638 *func_0003C314(Node3B588 *arg0, s32 arg1) {
-    void *r = 0;
-    if (arg0->duration < 0) return (Class_0005F638 *)r;
-    if (arg1 != 1) return (Class_0005F638 *)r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)arg0->duration);
-    return (Class_0005F638 *)r;
 }
 #endif
 
@@ -1025,30 +955,6 @@ struct Pair3DBC0_150 {
     const char *p;
     s32 zero;
 };
-#endif
-
-#if FW_VERSION == 152
-void *S3C26C::Method_3C26C(s32 arg1) {
-    if (this->fB8 < 0) {
-        return 0;
-    }
-    void *r = 0;
-    if (arg1 == 6) {
-        r = new Class_0005E538_b2((s32)this->c_str(), sce_paf_private_strlen(this->c_str()), 0xF0, this->fB8, this->fBC);
-    }
-    return r;
-}
-
-extern "C" Class_0005F638 *func_0003F0E4(Node3B588 *arg0, s32 arg1) {
-    Class_0005F638 *r = 0;
-    if (arg0->mtime.year != 0) {
-        if (arg1 == 4) {
-            r = new Class_0005F638(arg0->mtime.year, arg0->mtime.month, arg0->mtime.day,
-                                   arg0->mtime.hour, arg0->mtime.minute, arg0->mtime.second);
-        }
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION < 150
