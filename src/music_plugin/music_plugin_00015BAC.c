@@ -16,9 +16,9 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
         return -4;
     }
     if (arg2) {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x20);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size1;
     } else {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x1C);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size0;
     }
     return r;
 }
@@ -294,20 +294,10 @@ struct V16_16088 {
     s32 err;
 };
 
-/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
-struct SurfCacheEntry {
-#if FW_VERSION == 100
-    u8 unk0[0x1C];
-#else
-    u8 unk0[0xC];
-#endif
-    s32 size[2];                                /* bytes, or an error */
-    paf::SurfaceRCPtr<paf::Surface> surface[2];
-};
-
 struct Self16088 {
     u8 pad0[0xC];
-    u8 map[0x82C - 0xC];
+    VMap map;
+    u8 unk14[0x82C - 0x14];
     paf::SurfacePool *pool0;
     paf::SurfacePool *pool1;
     s32 Method_16088(s32 key, const V16_16088 &info_, u8 flag);
@@ -332,9 +322,9 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
         return -4;
     }
     if (arg2) {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size1;
     } else {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
+        r = ((MediaDb *) arg0)->infos.FindOrInsert(&k)->size0;
     }
     return r;
 }
@@ -580,11 +570,11 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         delete img;
     }
     if (flag) {
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[1] = status;
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[1] = sp.ptr;
+        this->map.FindOrInsert(&key)->size1 = status;
+        this->map.FindOrInsert(&key)->surface1 = sp.ptr;
     } else {
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[0] = status;
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[0] = sp.ptr;
+        this->map.FindOrInsert(&key)->size0 = status;
+        this->map.FindOrInsert(&key)->surface0 = sp.ptr;
     }
     return r;
 }
@@ -598,9 +588,9 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     }
     s32 *src;
     if (arg3) {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x28);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface1;
     } else {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x24);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface0;
     }
     func_00012F80(arg0, src);
     return arg0;
@@ -615,9 +605,9 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     }
     s32 *src;
     if (arg3) {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x18);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface1;
     } else {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x14);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface0;
     }
     func_00012F80(arg0, src);
     return arg0;
@@ -694,11 +684,11 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         delete img;
     }
     if (flag) {
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[1] = status;
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[1] = sp.ptr;
+        this->map.FindOrInsert(&key)->size1 = status;
+        this->map.FindOrInsert(&key)->surface1 = sp.ptr;
     } else {
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[0] = status;
-        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[0] = sp.ptr;
+        this->map.FindOrInsert(&key)->size0 = status;
+        this->map.FindOrInsert(&key)->surface0 = sp.ptr;
     }
     return r;
 }
@@ -714,9 +704,9 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     }
     s32 *src;
     if (arg3) {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x18);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface1;
     } else {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x14);
+        src = (s32 *) &((MediaDb *) arg1)->infos.FindOrInsert(&arg2)->surface0;
     }
     func_00012F80(arg0, src);
     return arg0;

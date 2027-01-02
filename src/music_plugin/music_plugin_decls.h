@@ -3989,6 +3989,33 @@ struct VMapInsertResult {
 #endif
 
 #ifdef __cplusplus
+/* what the media database keeps about an item: the value type of its map. The second text, size and surface are
+   the ones selected by a flag argument. */
+struct MediaCacheEntry {
+    bool unk0;
+#if FW_VERSION == 100
+    u8 text0[0xC];                              /* string objects (see the units that copy them) */
+    u8 text1[0xC];
+#else
+    u16 *text0;                                 /* allocated with new[] */
+    u16 *text1;
+#endif
+    s32 size0;                                  /* bytes, or an error */
+    s32 size1;
+    paf::SurfaceRCPtr<paf::Surface> surface0;
+    paf::SurfaceRCPtr<paf::Surface> surface1;
+    s32 trackIdx;
+    s32 unk30;
+    s32 result;                                 /* an error code */
+    u32 flags;
+#if FW_VERSION >= 103
+    inline MediaCacheEntry();                   /* music_plugin_mediacache.h */
+    inline ~MediaCacheEntry();
+#endif
+};
+#endif
+
+#ifdef __cplusplus
 /* a string-keyed binary-tree map (template instance; real name unknown) */
 class VMap {
 public:
@@ -3996,7 +4023,14 @@ public:
     s32 count;
     VMapNode *InsertNode(const VMapPair &kv, bool *inserted);
     VMapInsertResult Insert(const VMapPair &kv);
-    u8 *FindOrInsert(s32 *key);
+    MediaCacheEntry *FindOrInsert(s32 *key);
+};
+
+/* the start of MusicDatabase */
+struct MediaDb {
+    void *nodes;
+    u8 unk4[8];
+    VMap infos;
 };
 #endif
 
@@ -6000,9 +6034,6 @@ s32 Job_isCanceled(...);
 #endif
 #if FW_VERSION <= 152
 #endif
-s32 _ZN17Class_00060EF0_b2D0Ev(s32);
-s32 _ZN17Class_00060FB8_b2D0Ev(s32);
-s32 _ZN17Class_00061028_b2D0Ev(s32);
 M2C_UNK func_00000000(...);
 #ifdef __cplusplus
 void func_0000015C(paf::Module *arg0);
@@ -7349,7 +7380,6 @@ s32 func_00038A08(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_0003E870(const char *arg0);
 s32 func_00035D8C(const char *arg0);
 s32 func_000172D0(u8 *arg0, s32 arg1);
-u8 *func_000183F0(u8 *arg0, s32 *arg1);
 s32 *func_000186A0(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000145F0(paf::PhWidget *arg0, const char *arg1);
 s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2);
