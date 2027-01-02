@@ -253,7 +253,9 @@ u32 PartitionQueryMaxFreeMemSize(SceSysmemMemoryPartition *part) {
     }
     return max << 8;
 }
-#else
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 151
 u32 PartitionQueryMaxFreeMemSize(SceSysmemMemoryPartition *part) {
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     u32 max = 0;
@@ -301,15 +303,9 @@ static inline u32 partitionMaxFree(SceSysmemMemoryPartition *part) {
     }
     return max << 8;
 }
+#endif
 
-static inline u32 userMaxFree(s32 mpid) {
-    s32 oldIntr = suspendIntr();
-    u32 ret = partitionMaxFree(MpidToCB(mpid));
-
-    resumeIntr(oldIntr);
-    return ret;
-}
-#else
+#if FW_VERSION < 150 || FW_VERSION >= 151
 static inline u32 partitionMaxFree(SceSysmemMemoryPartition *part) {
     SceSysmemSeg *seg = part->firstCtlBlk->segs;
     u32 max = 0;
@@ -322,6 +318,7 @@ static inline u32 partitionMaxFree(SceSysmemMemoryPartition *part) {
     }
     return max << 8;
 }
+#endif
 
 static inline u32 userMaxFree(s32 mpid) {
     s32 oldIntr = suspendIntr();
@@ -330,7 +327,6 @@ static inline u32 userMaxFree(s32 mpid) {
     resumeIntr(oldIntr);
     return ret;
 }
-#endif
 
 u32 sceKernelMaxFreeMemSize(void) {
     u32 oldK1 = shiftK1();
@@ -465,7 +461,9 @@ s32 partition_do_maxfreememsize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc
     *out = max << 8;
     return uid->uid;
 }
-#else
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 151
 s32 partition_do_maxfreememsize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     u32 *out = __builtin_va_arg(ap, u32 *);
     SceSysmemMemoryPartition *part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
@@ -515,4 +513,3 @@ s32 _CreateMemoryPartition(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u
     part->firstCtlBlk = (SceSysmemCtlBlk *)sceKernelGetBlockHeadAddr(sceKernelAllocPartitionMemory(1, "Memory Managing Block", 0, 0x100, 0));
     return 0;
 }
-

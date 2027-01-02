@@ -165,9 +165,7 @@ void InitUid(void) {
 }
 
 static const char s_uidmem_assert[] = "Assertion failed at %s:%s:%04d\n";
-#endif
 
-#if FW_VERSION == 100
 void *AllocSceUIDtypeCB(void) {
     void *buf = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
     if (buf != NULL) {
@@ -249,93 +247,7 @@ void wmemclear(void *dst, u32 size) {
         *p++ = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void *AllocSceUIDtypeCB(void) {
-    void *buf = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemUidCB), 0);
-    if (buf != NULL) {
-        wmemclear(buf, sizeof(SceSysmemUidCB));
-    }
-    return buf;
-}
-
-s32 FreeSceUIDtypeCB(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
-    return 0;
-}
-
-SceSysmemUidCB *AllocSceUIDobjectCB(s32 size) {
-    SceSysmemUidCB *uid = _AllocHeapMemory(&EHeap4UID, size, 0);
-    if (uid != NULL) {
-        wmemclear(uid, size);
-    }
-    return uid;
-}
-
-s32 FreeSceUIDobjectCB(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
-    return 0;
-}
-
-char *AllocSceUIDnamestr(const char *str1, const char *str2) {
-    u32 len1 = uidStrnlen(str1, 31);
-    u32 len2 = uidStrnlen(str2, 31);
-    char *buf;
-    if (len1 + len2 >= 32) {
-        return NULL;
-    }
-    buf = _AllocHeapMemory(&EHeap4UID, len1 + len2 + 1, 0);
-    if (buf != NULL) {
-        uidStrncpy(buf, str1, len1);
-        uidStrncpy(buf + len1, str2, len2);
-        buf[len1 + len2] = '\0';
-    }
-    return buf;
-}
-
-s32 FreeSceUIDnamestr(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
-    return 0;
-}
-
-SceSysmemHoldHead *AllocSceUIDHoldHead(void) {
-    SceSysmemHoldHead *head = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemHoldHead), 0);
-    if (head != NULL) {
-        wmemclear(head, sizeof(SceSysmemHoldHead));
-    }
-    return head;
-}
-
-s32 FreeSceUIDHoldHead(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
-    return 0;
-}
-
-SceSysmemHoldElement *AllocSceUIDHoldElement(void) {
-    SceSysmemHoldElement *elem = _AllocHeapMemory(&EHeap4UID, sizeof(SceSysmemHoldElement), 0);
-    if (elem != NULL) {
-        wmemclear(elem, sizeof(SceSysmemHoldElement));
-    }
-    return elem;
-}
-
-s32 FreeSceUIDHoldElement(void *arg0) {
-    _FreeHeapMemory(&EHeap4UID, arg0);
-    return 0;
-}
-
-void wmemclear(void *dst, u32 size) {
-    s32 *p = dst;
-    s32 n = size >> 2;
-    while (n > 0) {
-        n--;
-        *p++ = 0;
-    }
-}
-#endif
-
-#if FW_VERSION < 150
 void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2) {
     u32 var_a4;
     u8 *var_a0;
@@ -409,9 +321,7 @@ s32 sceKernelCallUIDObjFunction(SceSysmemUidCB *uid, s32 funcId, ...) {
     resumeIntr(oldIntr);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 sceKernelCallUIDObjCommonFunction(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemUidFunc func;
     s32 oldIntr;
@@ -449,53 +359,9 @@ s32 sceKernelLookupUIDFunction(SceSysmemUidCB *uid, s32 id, SceSysmemUidFunc *fu
     resumeIntr(oldIntr);
     return 0x800200CE;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 sceKernelCallUIDObjCommonFunction(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemUidFunc func;
-    s32 oldIntr;
-    s32 ret;
-
-    oldIntr = suspendIntr();
-    sceKernelLookupUIDFunction(uidWithFunc->PARENT1, funcId, &func, &uidWithFunc);
-    if (func != NULL) {
-        ret = func(uid, uidWithFunc, funcId, ap);
-    } else {
-        ret = sceKernelCallUIDObjFunction(uid, 0xB9970352, funcId);
-    }
-    resumeIntr(oldIntr);
-    return ret;
-}
-
-s32 sceKernelLookupUIDFunction(SceSysmemUidCB *uid, s32 id, SceSysmemUidFunc *func, SceSysmemUidCB **parentUidWithFunc) {
-    s32 oldIntr = suspendIntr();
-    *func = NULL;
-    while (uid != NULL) {
-        if (uid->funcTable != NULL) {
-            SceSysmemUidLookupFunc *cur = uid->funcTable;
-            while (cur->func != NULL) {
-                if (cur->id == id) {
-                    *parentUidWithFunc = uid;
-                    *func = cur->func;
-                    resumeIntr(oldIntr);
-                    return 0;
-                }
-                cur++;
-            }
-        }
-        uid = uid->PARENT1;
-    }
-    resumeIntr(oldIntr);
-    return 0x800200CE;
-}
-#endif
-
-#if FW_VERSION < 150
 #define MAKE_UID(cb, count) (((u32)(cb) << 5) | (((count) & 0x3F) << 1) | 1)
-#endif
 
-#if FW_VERSION < 150
 void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
     s32 oldIntr = suspendIntr();
 
@@ -526,9 +392,7 @@ void InitUidRoot(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot,
     g_uidTypeList.metaRoot->funcTable = D_0000C2E8;
     resumeIntr(oldIntr);
 }
-#endif
 
-#if FW_VERSION < 150
 s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
     parent->meta->next.numChild++;
     uidType->meta = metaUidType;
@@ -556,9 +420,7 @@ s32 _sceKernelCreateUIDtypeInherit_sub(SceSysmemUidCB *parent, SceSysmemUidCB *u
     metaUidType->funcTable = metaFuncTable;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/sysmem_100_435C", D_0000EABC);
 
 s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
@@ -776,75 +638,6 @@ s32 sceKernelGetUIDcontrolBlock(SceUID id, SceSysmemUidCB **uidOut) {
 s32 suspendIntr(void);
 #endif
 
-#if FW_VERSION == 100
-s32 sceKernelGetUIDcontrolBlockWithType(SceUID id, SceSysmemUidCB *type, SceSysmemUidCB **outUid) {
-    s32 oldIntr = suspendIntr();
-    SceSysmemUidCB *uid;
-    if (id == 0 || (id & 0x80000001) != 1) {
-        resumeIntr(oldIntr);
-        return 0x800200CB;
-    }
-    uid = UIDCB(id);
-    if (id <= 0 || uid->uid != id) {
-        resumeIntr(oldIntr);
-        return 0x800200CB;
-    }
-    if (uid->meta != type) {
-        resumeIntr(oldIntr);
-        return 0x800200CC;
-    }
-    *outUid = uid;
-    resumeIntr(oldIntr);
-    return 0;
-}
-
-s32 sceKernelIsKindOf(SceSysmemUidCB *uid, SceSysmemUidCB *type) {
-    SceSysmemUidCB *cur = uid->meta;
-    while (cur != NULL && cur != type) {
-        cur = cur->PARENT1;
-    }
-    return cur == type;
-}
-
-s32 func_00005DBC(const char *s1, const char *s2) {
-    if (s1 == s2) {
-        return 1;
-    }
-    if (s1 == NULL || s2 == NULL) {
-        return 0;
-    }
-    while (*s1 == *s2++) {
-        if (*s1++ == '\0') {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-SceSysmemUidCB *search_UidType_By_Name(const char *name) {
-    SceSysmemUidCB *cur = g_uidTypeList.root;
-    do {
-        if (func_00005DBC(name, cur->name)) {
-            return cur;
-        }
-        cur = cur->next.next;
-    } while (cur != g_uidTypeList.root);
-    return NULL;
-}
-
-SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB *type) {
-    SceSysmemUidCB *obj = UID_LINK_TO_CB(type->link.next);
-    SceSysmemUidCB *cur = type;
-    while (obj != cur) {
-        if (func_00005DBC(name, obj->name)) {
-            return obj;
-        }
-        cur = UID_LINK_TO_CB(cur->link.next);
-    }
-    return NULL;
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceKernelCreateUIDtype(const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
     return sceKernelCreateUIDtypeInherit("Basic", name, size, funcTable, metaFuncTable, uidTypeOut);
@@ -1009,7 +802,9 @@ s32 sceKernelGetUIDcontrolBlock(SceUID id, SceSysmemUidCB **uidOut) {
 }
 
 s32 suspendIntr(void);
+#endif
 
+#if FW_VERSION < 150
 s32 sceKernelGetUIDcontrolBlockWithType(SceUID id, SceSysmemUidCB *type, SceSysmemUidCB **outUid) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *uid;
@@ -1076,9 +871,7 @@ SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB
     }
     return NULL;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 obj_no_op(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     return uid->uid;
 }
@@ -1492,39 +1285,6 @@ static inline s32 sysEventSetGp(s32 newGp) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler) {
-    SceSysEventHandler *cur;
-    s32 oldGp;
-    s32 oldIntr;
-    s32 ret;
-
-    oldGp = sysEventGetGp();
-    oldIntr = suspendIntr();
-    ret = 0;
-    for (cur = g_sysEventHandlers; cur != NULL; cur = cur->next) {
-        if ((cur->typeMask & typeMask) != 0) {
-            cur->busy = 1;
-            resumeIntr(oldIntr);
-            sysEventSetGp(cur->gp);
-            ret = cur->handler(id, name, param, result);
-            oldIntr = suspendIntr();
-            cur->busy = 0;
-            if (ret < 0 && breakNonzero != 0) {
-                if (breakHandler != NULL) {
-                    *breakHandler = cur;
-                }
-                break;
-            }
-            ret = 0;
-        }
-    }
-    resumeIntr(oldIntr);
-    sysEventSetGp(oldGp);
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_000065F8(u8 *arg0, u8 *arg1) {
     u8 *var_a0;
@@ -1608,7 +1368,9 @@ s32 sceKernelUnregisterSysEventHandler(SceSysEventHandler *handler) {
         ret = 0x80020068;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32 *result, s32 breakNonzero, SceSysEventHandler **breakHandler) {
     SceSysEventHandler *cur;
     s32 oldGp;
@@ -1639,7 +1401,9 @@ s32 sceKernelSysEventDispatch(s32 typeMask, s32 id, char *name, void *param, s32
     sysEventSetGp(oldGp);
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
     return g_sysEventHandlers;
 }
@@ -1784,9 +1548,7 @@ s32 sceKernelDispatchSuspendHandlers(s32 unk) {
     __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 sceKernelDispatchResumeHandlers(s32 unk) {
     s32 gp;
     s32 old;
@@ -1802,9 +1564,7 @@ s32 sceKernelDispatchResumeHandlers(s32 unk) {
     __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_00006C70);
 
 INCLUDE_ASM("nonmatchings/sysmem_100_435C", func_000089F4);

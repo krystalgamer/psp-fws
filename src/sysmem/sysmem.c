@@ -318,9 +318,7 @@ void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
@@ -719,8 +717,9 @@ void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAlloc
     resumeIntr(oldIntr);
     return ret;
 }
-#else
-#if FW_VERSION < 200
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAllocOption *opt) {
     SceSysmemUidCB *uid;
     SceSysmemHeap *heap;
@@ -740,11 +739,13 @@ void *sceKernelAllocHeapMemoryWithOption(SceUID id, u32 size, SceSysmemHeapAlloc
     resumeIntr(oldIntr);
     return (void *)ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemoryWithOption);
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void *sceKernelAllocHeapMemory(SceUID id, u32 size) {
     SceSysmemUidCB *uid;
     s32 ret; /* error code, then the block: pointer held in int, reproduces the original register choice */
@@ -760,9 +761,10 @@ void *sceKernelAllocHeapMemory(SceUID id, u32 size) {
     resumeIntr(oldIntr);
     return (void *)ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemory);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocHeapMemory);
 #endif
 
 #if FW_VERSION < 150
@@ -859,34 +861,7 @@ s32 sceKernelHeapTotalFreeSize(SceUID id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceKernelHeapTotalFreeSize(SceUID id) {
-    SceSysmemUidCB *uid;
-    SceSysmemHeap *heap;
-    SceSysmemHeapBlock *cur;
-    s32 total;
-    s32 oldIntr = suspendIntr();
-    s32 ret = sceKernelGetUIDcontrolBlockWithType(id, g_HeapType, &uid);
-    if (ret != 0) {
-        resumeIntr(oldIntr);
-        return ret;
-    }
-    heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
-    total = 0;
-    cur = heap->firstBlock->next;
-    while (1) {
-        total += htotalfreesize((SceSysmemLowheap *)(cur + 1));
-        if (cur == heap->firstBlock) {
-            break;
-        }
-        cur = cur->next;
-    }
-    resumeIntr(oldIntr);
-    return total;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 330
+#if FW_VERSION >= 150 && FW_VERSION < 330
 s32 sceKernelHeapTotalFreeSize(SceUID id) {
     SceSysmemUidCB *uid;
     SceSysmemHeap *heap;
@@ -1073,13 +1048,17 @@ s32 heap_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 fun
     heap->firstBlock = NULL;
     return uid->uid;
 }
-#else
+#endif
+
+#if FW_VERSION >= 330
 INCLUDE_ASM("nonmatchings/sysmem", heap_do_initialize);
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", heap_do_delete);
-#else
+#endif
+
+#if FW_VERSION < 201
 s32 heap_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
     if (heap->firstBlock != NULL) {
@@ -1136,45 +1115,24 @@ INCLUDE_ASM("nonmatchings/sysmem", func_00000DCC);
 INCLUDE_ASM("nonmatchings/sysmem", func_00000E9C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 heap_do_totalfreesize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
-    s32 *out = __builtin_va_arg(ap, s32 *);
-    SceSysmemHeapBlock *cur;
-    s32 total = 0;
-
-    cur = heap->firstBlock->next;
-    for (;;) {
-        total += htotalfreesize((SceSysmemLowheap *)(cur + 1));
-        if (cur == heap->firstBlock)
-            break;
-        cur = cur->next;
-    }
-    *out = total;
-    return uid->uid;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 heap_do_totalfreesize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
-    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
-    s32 *out = __builtin_va_arg(ap, s32 *);
-    SceSysmemHeapBlock *cur;
-    s32 total = 0;
-
-    cur = heap->firstBlock->next;
-    for (;;) {
-        total += htotalfreesize((SceSysmemLowheap *)(cur + 1));
-        if (cur == heap->firstBlock)
-            break;
-        cur = cur->next;
-    }
-    *out = total;
-    return uid->uid;
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+s32 heap_do_totalfreesize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    SceSysmemHeap *heap = UID_CB_TO_DATA(uid, g_HeapType, SceSysmemHeap);
+    s32 *out = __builtin_va_arg(ap, s32 *);
+    SceSysmemHeapBlock *cur;
+    s32 total = 0;
+
+    cur = heap->firstBlock->next;
+    for (;;) {
+        total += htotalfreesize((SceSysmemLowheap *)(cur + 1));
+        if (cur == heap->firstBlock)
+            break;
+        cur = cur->next;
+    }
+    *out = total;
+    return uid->uid;
+}
+
 void _DeleteHeap(SceSysmemHeap *heap) {
     SceSysmemHeapBlock *first = heap->firstBlock;
     SceSysmemHeapBlock *cur;
