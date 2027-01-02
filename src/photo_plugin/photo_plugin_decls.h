@@ -375,6 +375,14 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV14Class_00031678 is data (vptr = label - 8 + 8) */
+class Class_00031678 : public Class_00031648 {
+public:
+    virtual ~Class_00031678();
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_000316C0 is data (vptr = label - 8 + 8) */
 class Class_000316C0 : public Class_00031648 {
 public:
@@ -603,16 +611,26 @@ typedef struct PhotoObj {
 } PhotoObj;
 
 typedef struct PhotoVer150M4 {
+#if FW_VERSION == 103
+    u8 pad0[8];
+    struct PhotoVtVer150M4 **unk0C;
+    u8 pad10[8];
+#else
     u8 pad0[0xC + LAYOUT_150_M4];
-    void **unk0C;
+    struct PhotoVtVer150M4 **unk0C;
     u8 pad10[4];
+#endif
     s32 unk14;
     u8 pad18[0xC];
     s32 unk24;
 } PhotoVer150M4;
 
 typedef struct PhotoVer150M8 {
+#if FW_VERSION == 103
+    u8 pad0[0x50];
+#else
     u8 pad0[0x54 + LAYOUT_150_M8];
+#endif
     s32 unk54;
 } PhotoVer150M8;
 
@@ -1093,6 +1111,7 @@ struct PhIntMapNode {
     PhIntMapNode *left;
     PhIntMapNode *right;
     s32 key;
+    class PhMapVal *value;
 };
 /* its key comparator (an empty functor with an empty dtor) */
 class PhIntLess {
@@ -1139,7 +1158,7 @@ public:
         return t;
     }
     PhMapVal *&Value() const {
-        return *(PhMapVal **) ((u8 *) n + 0x10);
+        return n->value;
     }
     PhIntMapNode *n;
 };
@@ -1234,6 +1253,23 @@ class Class_00025020_4 : public Class_000250D0 {
 public:
     virtual ~Class_00025020_4();
 };
+#endif
+
+#ifdef __cplusplus
+#if FW_VERSION < 150
+/* a second copy of Class_00024EC8's destructor (only the deleting one is left) */
+class Class_00024EC8_2 {
+public:
+    virtual ~Class_00024EC8_2();
+    Str_0000389C name;
+};
+#elif FW_VERSION < 201
+/* a second copy of Class_00025100's destructor */
+class Class_00025100_2 : public Class_000250D0 {
+public:
+    virtual ~Class_00025100_2();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2586,8 +2622,14 @@ struct PhLoadInfo {
 };
 class PhOrientItem2 : public PhOrientItem {
 public:
+#if FW_VERSION >= 150
+    u8 unk2A[0x22];
+#elif FW_VERSION == 103
+    u8 unk2A[0x26];
+#else
     u8 unk2A[0x2A];
-    PhLoadInfo *info;           /* +0x54 */
+#endif
+    PhLoadInfo *info;           /* +0x54 (1.00), +0x50 (1.03), +0x4C (1.50+) */
     u16 GetOrient2();
 };
 #endif
@@ -3403,6 +3445,7 @@ public:
     u8 unk4[0x24];
 #endif
     s32 state;                      /* +0x28 (1.00) / +0x1C (1.50+): loader state, < 4 = still loading */
+    s32 selected;                   /* +0x2C (1.00) / +0x20 (1.50+): focused item when the list was left (name inferred) */
 };
 #endif
 
@@ -5588,7 +5631,6 @@ void func_00021D40(M2C_UNK **arg0);
 void func_00021D68(M2C_UNK **arg0);
 void func_00021DA0(M2C_UNK **arg0);
 void func_00021DC8(M2C_UNK **arg0);
-void func_00021E00(s32 **arg0);
 void func_00021E38(s32 **arg0);
 s32 func_00021E50(s32, s32, s32, s32);
 struct PhListModel;
@@ -5737,7 +5779,6 @@ void func_0002BC40(M2C_UNK **arg0);
 void func_0002BC68(M2C_UNK **arg0);
 void func_0002BCA0(M2C_UNK **arg0);
 void func_0002BCC8(M2C_UNK **arg0);
-void func_0002BD00(M2C_UNK **arg0);
 void func_0002BD38(M2C_UNK **arg0);
 void func_0002BD60(M2C_UNK **arg0);
 void func_0002BD88(M2C_UNK **arg0);

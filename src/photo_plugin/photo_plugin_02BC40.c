@@ -21,10 +21,7 @@ Class_000316C0::~Class_000316C0() {
 Class_000316C0_2::~Class_000316C0_2() {
 }
 
-void func_0002BD00(M2C_UNK **arg0) {
-    *arg0 = &D_00031678;
-    _ZN14Class_00031648D2Ev((Unk_func_0002B53C_0*) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_00031678::~Class_00031678() {
 }
 
 void func_0002BD38(M2C_UNK **arg0) {
@@ -2345,7 +2342,7 @@ s32 func_0001A984(PhFmtItem *item) {
     paf::Image *img = paf::Image::Open(path.buf, NULL, (paf::ImageFormat) extFmt, 0, 0);
     s32 res;
     if (img != NULL) {
-        s32 imgFmt = *(s32 *) ((u8 *) img + 0x60);
+        s32 imgFmt = img->info2C.format;
         if (imgFmt == extFmt) {
             switch (imgFmt) {
                 case 1:

@@ -2330,7 +2330,7 @@ void Self15E08::UpdateInfo(Item15E08 *item) {
 }
 
 static inline vec4 getSize320_23834(const paf::PhWidget *w) {
-    const vec4 *p = (const vec4 *)((const char *)w + 0x320);
+    const vec4 *p = (const vec4 *) &w->unk320;
     return *p;
 }
 
@@ -2989,7 +2989,7 @@ extern "C" const char D_00023A48[];
 
 #if FW_VERSION == 100
 extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
-    u32 code = *(u32 *)((u8 *)ev + 8);
+    u32 code = ev->unk8;
     if ((code >> 8) & 0x80) return;
     switch (code & 0xFF) {
     case 0x1A: {
@@ -3404,8 +3404,7 @@ extern "C" void func_00025028(s32 status, struct Image25028 *img, struct Self250
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), obj->idx << 16);
         }
 
-        typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
-        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (obj->idx << 16) | 0xE, 0x19, 3);
+        obj->w->SetStyle((obj->idx << 16) | 0xE, 0x19, 3);
 
         {
             paf::PhWidget *w = obj->w;
@@ -3435,19 +3434,19 @@ extern "C" void func_00025028(s32 status, struct Image25028 *img, struct Self250
         case 1:
         case 2:
         default:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 0);
+            obj->w->SetStyle(obj->idx << 16, 0x18, 0);
             break;
         case 3:
         case 4:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 2);
+            obj->w->SetStyle(obj->idx << 16, 0x18, 2);
             break;
         case 5:
         case 6:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 1);
+            obj->w->SetStyle(obj->idx << 16, 0x18, 1);
             break;
         case 7:
         case 8:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, obj->idx << 16, 0x18, 3);
+            obj->w->SetStyle(obj->idx << 16, 0x18, 3);
             break;
         }
     }

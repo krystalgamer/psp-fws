@@ -745,7 +745,7 @@ struct Item1D690 {
 #else
     u8 pad0[0x4C];
 #endif
-    Class_000250D0 **ptr;
+    PhLoadInfo *info;
     Str_0000389C GetTag(u32 tag);
 };
 static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
@@ -761,7 +761,7 @@ static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
 #if FW_VERSION < 150
 Str_0000389C Item1D690::GetTag(u32 tag) {
     Item1D690 *self = this;
-    Class_000250D0 *exif = *(Class_000250D0 **)((char *)self->ptr + 0x14);
+    Class_000250D0 *exif = self->info->state;
     if (exif != 0) {
         switch (tag) {
         case 1: {
@@ -1074,7 +1074,7 @@ extern "C" VStrN func_0001F6A8(PhNamed *o) {
 }
 
 s32 func_0001DDE8(PhOrientItem2 *o) {
-    Class_000250D0 *l = *(Class_000250D0 **) (*(u8 **) ((u8 *) o + 0x50) + 0x14);
+    Class_000250D0 *l = o->info->state;
 
     if (l == NULL) {
         return -1;

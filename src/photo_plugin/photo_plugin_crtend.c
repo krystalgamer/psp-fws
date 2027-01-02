@@ -223,21 +223,15 @@ Class_00025020_3::~Class_00025020_3() {
 #endif
 
 #if FW_VERSION < 150
-void func_00021E00(s32 **arg0) {
-    *arg0 = &D_00024EC8;
-    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
-    operator delete((void *) ((s32) arg0));
+Class_00024EC8_2::~Class_00024EC8_2() {
 }
 
 void func_00021E38(s32 **arg0) {
     *arg0 = &D_00024EC8;
-    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
+    ((Class_00024EC8_2 *) arg0)->name.~Str_0000389C();
 }
 #else
-void func_00021E00(s32 **arg0) {
-    *arg0 = &D_00025100;
-    _ZN14Class_000250D0D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
+Class_00025100_2::~Class_00025100_2() {
 }
 
 void func_00021E38(s32 **arg0) {

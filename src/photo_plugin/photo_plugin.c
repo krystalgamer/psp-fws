@@ -1105,7 +1105,7 @@ void func_00000EBC(paf::PhHandler *arg0) {
 void func_00000EE8(paf::PhWidget *list, const PhItemPos *ip, s32 node) {
     u8 work[0x10];
 #if FW_VERSION == 103 && PAF_P4_150 == 0
-    s32 res = *(s32 *)((u8 *)D_00031B30 + 0x54);
+    s32 res = D_00031B30->res54;
 #else
     s32 res = D_00031B30->resource;
 #endif
@@ -1434,10 +1434,6 @@ struct ChildList1ADC {
     s32 count;
     s32 Size() const { return count; }
 };
-struct PhWidget1ADC : public paf::PhWidget {
-    paf::PhWidget *GetParent() const { return *(paf::PhWidget **)((const char *)this + 0x1CC); }
-    const ChildList1ADC &Children() const { return *(const ChildList1ADC *)((const char *)this + 0x1D8); }
-};
 struct VSlot0_1ADC {
     virtual s32 IsKindOf(const char *);
 };
@@ -1648,7 +1644,7 @@ static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b)
 #if FW_VERSION < 150
 extern "C" void func_00001CC4(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
+    func_00001BB0((s32) w->name, 1.0f);
 
     paf::PhWidget *fw = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5DC);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
@@ -2144,7 +2140,7 @@ extern "C" void func_00002B98(PhV94 *arg0) {
     paf::PhWidget *w4 = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E6E8);
 
     if (w1 != 0 && w2 != 0 && w3 != 0 && w4 != 0) {
-        vec4 *p1 = (vec4 *) ((u8 *) w1 + 0x320);
+        vec4 *p1 = (vec4 *) &w1->unk320;
         vec4 s1 = *p1;
 #if FW_VERSION < 150
         float w = 237.0f - (v0.x + 4.0f);
@@ -2153,7 +2149,7 @@ extern "C" void func_00002B98(PhV94 *arg0) {
 #endif
         w1->SetSize(vec4(w, s1.y, s1.z, 1.0f));
 
-        vec4 *p2 = (vec4 *) ((u8 *) w2 + 0x320);
+        vec4 *p2 = (vec4 *) &w2->unk320;
         vec4 s2 = *p2;
 #if FW_VERSION < 150
         w2->SetSize(vec4(w + 10.0f, s2.y, s2.z, 1.0f));
@@ -2231,7 +2227,7 @@ struct Iface2B70 {
 #if FW_VERSION == 100
 extern "C" s32 func_00002B70(s32 mode) {
     Iface2B70 *iface = (Iface2B70 *)func_00012DE4();
-    if (iface != 0 && D_00031B40 != 0 && *((u8 *)D_00031B40 + 0x1C) == 0) {
+    if (iface != 0 && D_00031B40 != 0 && D_00031B40->unk1C == 0) {
         iface->fn20(1, 1, 99.9f);
     }
     switch (mode) {

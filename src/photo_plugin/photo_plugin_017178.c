@@ -2524,11 +2524,11 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
     Item4B2C *item = (Item4B2C *)self->unk4;
     D_00031B30->PageOpen(D_00022620, 0, 0);
 
-    float scale = *(float *)((u8 *)self->unk24 + 0x230);
+    float scale = ((paf::PhWidget *) self->unk24)->scale.x;
     paf::PhWidget *guide = (paf::PhWidget *)D_00031B30->FindWidget(D_000302D8);
     if (guide != 0 && texName != 0) {
-        *((u8 *)guide + 0x1FE) = 1;
-        *((u8 *)guide + 0x1FF) = 1;
+        guide->unk1FE = 1;
+        guide->unk1FF = 1;
         guide->UpdateCameras();
         paf::PhWidget *txt = FindText4B2C(D_000302EC);
         if (txt != 0) {
@@ -2545,15 +2545,15 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
             sce_paf_private_sprintf(pctBuf, D_0003031C, (s32)(scale * 100.0f));
             VWStr4B2C pctW = ((VWStr4B2C (*)(const char *const *))func_000101C4)((const char *const *)&VStr4B2C(pctBuf).str.buf);
             full.str.Append(pctW.str.buf, pctW.str.len);
-            ((void (*)(paf::PhWidget *, const VWStr4B2C &, s32))(*(void ***)txt)[0xB0 / 4])(txt, VWStr4B2C(full.str.buf), 0);
+            txt->vfuncB0(&VWStr4B2C(full.str.buf), 0);
             paf::PhWidget *icon = (paf::PhWidget *)D_00031B30->FindWidget(D_00030324);
             if (icon != 0) {
                 icon->SetTexture(D_00031B30->GetTexture(texName), 0);
             }
         }
     } else {
-        *((u8 *)guide + 0x1FE) = 0;
-        *((u8 *)guide + 0x1FF) = 0;
+        guide->unk1FE = 0;
+        guide->unk1FF = 0;
         guide->UpdateCameras();
     }
 
@@ -2615,7 +2615,7 @@ void Unk_D_00031B40::UpdateGuide(const char *texName) {
     paf::PhWidget *page = (paf::PhWidget *)D_00031B30->FindWidget(D_00022620);
     if (page != 0) {
         if (!(u8)page->IsTimerCB(1)) {
-            ((void (*)(paf::PhWidget *, s32, float))(*(void ***)page)[0x54 / 4])(page, 1, 0.0f);
+            page->vfunc54(1, 0.0f);
             page->KillTimerCB(0x1000003);
             page->ShowFade(100.0f, true, 0);
         } else {
@@ -2664,7 +2664,7 @@ extern "C" void func_00005350(s32 status, struct Image67FC *img) {
             surf->Copy(0, ibuf.ptr, order, pitch);
 
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
-            ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
             w->KillTimerCB(0x1000002);
         }
     }
@@ -2710,7 +2710,7 @@ struct SurfPtr5534 {
 };
 
 extern "C" {
-PhSizeC func_0001B2F8(void *);
+PhSizeC func_0001B2F8(struct Unk_D_00031B40 *);
 paf::ImageExtent func_000104AC(s32, s32, s32, s32, bool);
 s32 func_00011C94(void *, void *, void *, bool);
 vec4 func_00010D60(u16 orient);
@@ -2732,8 +2732,7 @@ static inline void Show5534(paf::PhWidget *w, bool b) {
 }
 
 static inline void GetTex5534(paf::PhWidget *w, SurfPtr5534 &out) {
-    typedef s32 (*Fn)(paf::PhWidget *, SurfPtr5534 *, s32);
-    ((Fn)(*(void ***)w)[0xAC / 4])(w, &out, 0);
+    w->vfuncAC((paf::SurfaceRCPtr<paf::Surface> *) &out, 0);
 }
 
 static inline const vec4 &GetScale5534(paf::PhWidget *w) {
@@ -3700,8 +3699,8 @@ extern "C" void func_0001A988(Arg1A988 *arg0) {
     }
     paf::PhXmItem *xm = PHOTO_WIDGET_CAST(paf::PhXmItem, D_00031B30->FindWidget(D_0003048C));
     if (xm != 0) {
-        ((u8 *)xm)[0x1FE] = 1;
-        ((u8 *)xm)[0x1FF] = 1;
+        xm->unk1FE = 1;
+        xm->unk1FF = 1;
         xm->UpdateCameras();
         xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
         xm->SetTexture(D_00031B30->GetTexture(D_000304A4), 0);
@@ -4169,8 +4168,8 @@ void func_0001B1CC(void *v) {
     }
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_0003048C);
     if (w != NULL) {
-        ((u8 *) w)[0x1FE] = 0;
-        ((u8 *) w)[0x1FF] = 0;
+        w->unk1FE = 0;
+        w->unk1FF = 0;
         w->UpdateCameras();
     }
 }
@@ -4180,15 +4179,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 
 #if FW_VERSION < 201
 // symbol: func_0001B2F8
-extern "C" PhSizeC func_0001B2F8(void *obj);
-
-/* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
-extern "C" PhSizeC func_0001B2F8(void *obj) {
-#if FW_VERSION >= 103
-    if ((*(s32 *) ((u8 *) obj + 0x18) & 1) == 0)
-#else
-    if ((*(s32 *) ((u8 *) obj + 0x14) & 1) == 0)
-#endif
+/* the screen size for an orientation (an odd number of quarter turns: portrait) */
+extern "C" PhSizeC func_0001B2F8(struct Unk_D_00031B40 *obj) {
+    if ((obj->unk14 & 1) == 0)
         return PhSizeC(0x1E0, 0x110);
     return PhSizeC(0x110, 0x1E0);
 }
@@ -4207,11 +4200,11 @@ extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *
         paf::PhWidget *c3 = parent->GetChild(3);
         paf::PhWidget *c4 = parent->GetChild(4);
         if (c3 != 0 && c4 != 0) {
-            ((u8 *) c3)[0x1FE] = 0;
-            ((u8 *) c3)[0x1FF] = 0;
+            c3->unk1FE = 0;
+            c3->unk1FF = 0;
             c3->UpdateCameras();
-            ((u8 *) c4)[0x1FE] = 0;
-            ((u8 *) c4)[0x1FF] = 0;
+            c4->unk1FE = 0;
+            c4->unk1FF = 0;
             c4->UpdateCameras();
         }
         paf::PhWidget *c1 = parent->GetChild(1);
@@ -4240,16 +4233,15 @@ extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC 
     if (status == 0 && img != 0) {
         D_00031C40 = 0;
         vec4 pos = arg->w4->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        const vec4 *scalePtr = (const vec4 *) ((u8 *) arg->w8 + 0x230);
+        const vec4 *scalePtr = &arg->w8->scale;
         vec4 scale = *scalePtr;
 
         paf::SurfaceRCPtr<paf::Surface> sp(0);
-        typedef int (*GetTexFn)(paf::PhWidget *, paf::SurfaceRCPtr<paf::Surface> &, int);
-        ((GetTexFn *) *(void **) arg->w0)[0xAC / 4](arg->w0, sp, 0);
+        arg->w0->vfuncAC(&sp, 0);
         if (sp.ptr == 0) {
             paf::PhWidget *w = arg->w0;
-            ((u8 *) w)[0x1FE] = 1;
-            ((u8 *) w)[0x1FF] = 1;
+            w->unk1FE = 1;
+            w->unk1FF = 1;
             w->UpdateCameras();
         }
 
@@ -4615,7 +4607,7 @@ void Unk_D_00031B40::HideOverlay() {
         }
     }
     if (w2 != 0) {
-        ((void (*)(paf::PhWidget *, s32, s32))(*(void ***)w2)[0xB8 / 4])(w2, 0, 0);
+        w2->SetFocus(0, false);
     } else {
         D_00031B30->PageActivate(D_0002294C);
     }
@@ -4721,7 +4713,7 @@ void Unk_D_00031B40::ShowOverlay(float alpha) {
         }
     }
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
-    *((u8 *)self + 0x1C) = 0;
+    self->unk1C = 0;
 }
 #endif
 
@@ -4884,7 +4876,7 @@ extern "C" s32 func_0001BE10(struct Unk_D_00031B40 *arg0) {
         paf::PhWidget *w3 = D_00031B30->FindWidget(arg0->unk20);
         if (w3 != NULL) {
             paf::SurfaceRCPtr<paf::Surface> tex(NULL);
-            ((void (*)(paf::PhWidget *, paf::SurfaceRCPtr<paf::Surface> *, s32)) (*(void ***) w3)[0xAC / 4])(w3, &tex, 0);
+            w3->vfuncAC(&tex, 0);
             w1->SetTexture(tex, 0);
             PhSizeC sz = func_0001B2F8(arg0);
             s32 rotIdx = arg0->unk14;
@@ -4898,7 +4890,7 @@ extern "C" s32 func_0001BE10(struct Unk_D_00031B40 *arg0) {
             vec4 rot = w3->GetRot((paf::PhWidget *)NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0);
             w1->SetRot_ontimer(vec4(0.0f, rot.y, ang, 1.0f), (paf::PhWidget *)NULL, 0);
             w1->KillTimerCB(0x1000006);
-            const vec4 *p320 = (const vec4 *) ((const char *) w3 + 0x320);
+            const vec4 *p320 = (const vec4 *) &w3->unk320;
             vec4 s320 = *p320;
             w1->SetSize(vec4(s320.x * 141.1764679f / 480.0f, s320.y * 80.0f / 272.0f, 0.0f, 1.0f));
             if (arg0->unkC < sz.w || arg0->unk10 < sz.h) {
@@ -4906,8 +4898,8 @@ extern "C" s32 func_0001BE10(struct Unk_D_00031B40 *arg0) {
                 w2->SetVisible(1, 0.0f);
                 w2->SetAnim(0x1000003, 200.0f, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
             } else {
-                ((u8 *) w2)[0x1FE] = 0;
-                ((u8 *) w2)[0x1FF] = 0;
+                w2->unk1FE = 0;
+                w2->unk1FF = 0;
                 w2->UpdateCameras();
             }
         }
@@ -5283,8 +5275,8 @@ void Obj7FE0::SetMode(s32 mode, bool dir) {
             if (c1 != NULL && c2 != NULL) {
                 c1->SetTimeout(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001FF2C, NULL);
                 c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
-                ((u8 *) c2)[0x1FE] = 0;
-                ((u8 *) c2)[0x1FF] = 0;
+                c2->unk1FE = 0;
+                c2->unk1FF = 0;
                 c2->UpdateCameras();
             }
         }
@@ -5739,7 +5731,7 @@ extern "C" vec4 func_000086F0(Unk_D_00031B40 *item) {
     paf::PhWidget *w = (paf::PhWidget *)D_00031B30->FindWidget(buf);
     vec4 v;
     if (w != 0) {
-        const vec4 *p = (const vec4 *)((u8 *)w + 0x230);
+        const vec4 *p = &w->scale;
         v = *p;
         scale = v.x;
     }
@@ -6226,7 +6218,7 @@ extern char D_00022664[];
 }
 
 static inline vec4 GetScale1F444(paf::PhWidget *w) {
-    vec4 *p = (vec4 *)((u8 *)w + 0x230);
+    vec4 *p = &w->scale;
     return *p;
 }
 #endif
@@ -6784,11 +6776,7 @@ void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1) {
     if (((s32 (*)(PhotoVtVer150M4 **))(*arg1)->fn10)(arg1) != 0) {
 
     } else {
-#if FW_VERSION == 103
-        *(PhotoVtVer150M4 ***)((u8 *)arg0 + 0x8) = arg1;
-#else
         arg0->unk0C = arg1;
-#endif
         func_0001A8A8((s32) arg1, (s32) &func_00009CB8, (s32) arg0);
     }
 }
@@ -7524,9 +7512,8 @@ extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154
             w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), idx << 16);
         }
 
-        typedef int (*VFunc7C)(paf::PhWidget *, int, int, int);
-        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (idx << 16) | 7, 0x19, 3);
-        ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, (idx << 16) | 0xE, 0x19, 3);
+        obj->w->SetStyle((idx << 16) | 7, 0x19, 3);
+        obj->w->SetStyle((idx << 16) | 0xE, 0x19, 3);
 
         {
             paf::PhWidget *w = obj->w;
@@ -7560,19 +7547,19 @@ extern "C" void func_0000B154(s32 status, struct Image67FC *img, struct SelfB154
         case 1:
         case 2:
         default:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 0);
+            obj->w->SetStyle(idx << 16, 0x18, 0);
             break;
         case 3:
         case 4:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 2);
+            obj->w->SetStyle(idx << 16, 0x18, 2);
             break;
         case 5:
         case 6:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 1);
+            obj->w->SetStyle(idx << 16, 0x18, 1);
             break;
         case 7:
         case 8:
-            ((VFunc7C *) *(void **) obj->w)[0x7C / 4](obj->w, idx << 16, 0x18, 3);
+            obj->w->SetStyle(idx << 16, 0x18, 3);
             break;
         }
     }
@@ -8692,7 +8679,7 @@ void func_0000C974(PhListOwner2 *o) {
         }
     }
     paf::PhXmList *l = o->list;
-    ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+    o->items->selected = l->GetFocused();
 }
 #endif
 
@@ -8715,7 +8702,7 @@ extern "C" void func_0000C974(PhListOwner2 *o) {
         }
     }
     paf::PhXmList *l = o->list;
-    ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+    o->items->selected = l->GetFocused();
 }
 #endif
 
@@ -8743,7 +8730,7 @@ extern "C" void func_0000C974(PhListOwner2 *o) {
         }
     }
     paf::PhXmList *l = o->list;
-    ((s32 *) o->items)[0x20 / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+    o->items->selected = l->GetFocused();
 }
 #endif
 
@@ -8785,7 +8772,7 @@ void func_0000CC30(PhListPage *pg, bool anim, vec4 pos) {
     pg->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
     if (anim) {
         paf::PhXmList *l = pg->list;
-        pg->list->IconMove(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, pos, 200.0f, 0.0f, true);
+        pg->list->IconMove(l->GetFocused(), pos, 200.0f, 0.0f, true);
     }
     if (pg->holder != NULL) {
         func_0000CAA8(pg->holder, 0);
@@ -10233,7 +10220,7 @@ void func_0000ED4C(s32 r, PhDelReq *q) {
     vsh::ShowButtonNavigation_Back(false);
     if (q->refresh == 0) {
         paf::PhXmList *l = q->list;
-        q->list->DeleteItem(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1, 0.0f);
+        q->list->DeleteItem(l->GetFocused(), 0.0f);
     } else {
         q->list->UpdateItems();
     }
@@ -10284,7 +10271,7 @@ extern "C" void func_0000ED4C(s32 r, PhDelReq *q) {
 #if FW_VERSION < 201
 PhItem *func_0000EE48(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
-    s32 i = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
+    s32 i = l->GetFocused();
 
     if (i >= 0 && i < (s32) o->items->Count()) {
         return o->items->GetItem(i);
@@ -10299,7 +10286,7 @@ void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list) {
     s32 s;
 
     list->KillTimerCB(2);
-    s = ((s32 *) list)[0x330 / 4];
+    s = list->count;
     if (s < n) {
         i = s;
         do {
@@ -10330,7 +10317,7 @@ void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
 
     if (l != NULL) {
-        s32 i = ((s32 *) l)[0x330 / 4];
+        s32 i = l->count;
         s32 n = items->Count();
         for (; __builtin_expect(i < n, 1); i++) {
             l->InsertItem(i);
@@ -11038,11 +11025,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000205C0);
 
 PhItem *PhItem::GetPrev() {
     PhItem *self = this;
-#if FW_VERSION < 150
-    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
-#else
-    PhItemList *l = ((PhItemList **) self)[0xC / 4];
-#endif
+    PhItemList *l = (PhItemList *) self->data;
     u32 i = 0;
     PhItem *c;
 
@@ -11076,11 +11059,7 @@ fail:
 
 PhItem *PhItem::GetNext() {
     PhItem *self = this;
-#if FW_VERSION < 150
-    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
-#else
-    PhItemList *l = ((PhItemList **) self)[0xC / 4];
-#endif
+    PhItemList *l = (PhItemList *) self->data;
     u32 i = 0;
     PhItem *c;
 
@@ -11118,12 +11097,12 @@ extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
 
     if (w != NULL) {
         if (on) {
-            ((u8 *) w)[0x1FE] = 1;
-            ((u8 *) w)[0x1FF] = 1;
+            w->unk1FE = 1;
+            w->unk1FF = 1;
             w->UpdateCameras();
         } else {
-            ((u8 *) w)[0x1FE] = 0;
-            ((u8 *) w)[0x1FF] = 0;
+            w->unk1FE = 0;
+            w->unk1FF = 0;
             w->UpdateCameras();
         }
     }
@@ -12252,7 +12231,7 @@ void func_0000EED4(s32 arg0, s32 n, paf::PhXmList *list) {
     s32 s;
 
     list->KillTimerCB(2);
-    s = ((s32 *) list)[0x330 / 4];
+    s = list->count;
     if (s < n) {
         i = s;
         do {
@@ -12270,7 +12249,7 @@ void func_0000EF8C(paf::PhWidget *w, s32 a1, s32 a2, PhItemList *items) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
 
     if (l != NULL) {
-        s32 i = ((s32 *) l)[0x330 / 4];
+        s32 i = l->count;
         s32 n = items->Count();
         for (; __builtin_expect(i < n, 1); i++) {
             l->InsertItem(i);
@@ -12439,9 +12418,9 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
         ((void (*)(PhListOwner2 *, s32, s32, s32))func_0000CE48)(o, a, b, c);
     }
     Unk_D_00031B40 *g = D_00031B40;
-    if (g != NULL && g->unk1C == 0 && ((PhItem **) g->unk4)[0x10 / 4] == it) {
+    if (g != NULL && g->unk1C == 0 && ((PhItem *) g->unk4)->data == it) {
         paf::PhXmList *l = o->list;
-        o->list->AnimIconStop(((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1);
+        o->list->AnimIconStop(l->GetFocused());
     }
 }
 
@@ -12730,7 +12709,7 @@ Str_000038CC func_000205C0(const PhDateTime *p) {
 
 PhItem *PhItem::GetPrev() {
     PhItem *self = this;
-    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+    PhItemList *l = (PhItemList *) self->data;
     u32 i = 0;
     PhItem *c;
 
@@ -12764,7 +12743,7 @@ fail:
 
 PhItem *PhItem::GetNext() {
     PhItem *self = this;
-    PhItemList *l = ((PhItemList **) self)[0x10 / 4];
+    PhItemList *l = (PhItemList *) self->data;
     u32 i = 0;
     PhItem *c;
 
@@ -12806,12 +12785,12 @@ extern "C" paf::PhWidget *func_00010A38(const char *name, bool on) {
 
     if (w != NULL) {
         if (on) {
-            ((u8 *) w)[0x1FE] = 1;
-            ((u8 *) w)[0x1FF] = 1;
+            w->unk1FE = 1;
+            w->unk1FF = 1;
             w->UpdateCameras();
         } else {
-            ((u8 *) w)[0x1FE] = 0;
-            ((u8 *) w)[0x1FF] = 0;
+            w->unk1FE = 0;
+            w->unk1FF = 0;
             w->UpdateCameras();
         }
     }
