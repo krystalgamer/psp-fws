@@ -4856,13 +4856,13 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000CC20);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00016634);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileCheckVersion);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00016678);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileNew);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00016B74);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileLinkEntries);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00016E0C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSpreadKeys);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000C554);
 #endif
@@ -4878,7 +4878,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E014);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00016EB8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileLoadIndex);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000CD88);
 #endif
@@ -4888,11 +4888,11 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F168);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00017D10);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileWriteValue);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000D3AC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018578);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileLoadAll);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -4904,59 +4904,59 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000DAE8);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018B90);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSetValue);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019028);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileFree);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019168);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileInitFormatW);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000E5C8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000198F4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileFdWrite);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001993C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMemWrite);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019A20);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileWriteZeros);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019B78);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSave);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001A75C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileSaveToMemW);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001A7C4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSaveToFileW);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F420);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001AACC);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileCompareEntries);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F648);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001AE30);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileCompareEntryKey);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F868);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001AF70);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileCompareIndexKey);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F950);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000F9DC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001B35C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileNewIndex);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000FCF8);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001B818);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSetValueSize);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010070);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001BC10);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileGetIndex);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001BD40);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileAddEntry);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001C328);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileAddIndexW);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001C7A4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileRemoveIndexW);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001C894);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileRemoveEntry);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00010F9C);
 
@@ -4964,7 +4964,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00011064);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000111BC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001D25C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSetFormatW);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
@@ -5202,17 +5202,17 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0EC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00012FD8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileTypeToString);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013290);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileParseNumber);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013360);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileParseBits);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001343C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileStringToType);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000EBB4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSetAllocator);
 #endif
 
 #if FW_VERSION >= 282
@@ -5220,33 +5220,33 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013644);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000136B8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileCreateVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001370C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileDeleteVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013748);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMalloc);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013804);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMfree);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013898);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMemcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0001392C);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMemset);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000139A4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileMemcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013A74);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileStrcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013AE8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileStrlen);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013B48);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileStrcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013BE4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileBsearch);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013CD4);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileSwap);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013DD8);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileShellSort);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00013F48);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileQuickSort);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -8506,7 +8506,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000176EC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00017760);
 
-void func_000177EC(s32 arg0, M2C_UNK arg1) {
+void sceSystemFileGetValue(s32 arg0, M2C_UNK arg1) {
     func_000176EC(arg1, arg0);
 }
 
@@ -8645,7 +8645,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018F7C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00018FDC);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019028);
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sceSystemFileFree);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00019074);
 

@@ -551,7 +551,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014888);
 void func_00011A84(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00022F0C, 0, 0x10);
     sce_paf_private_memcpy(&D_00022F0C, arg0, 0x10);
-    func_0001FDE8(arg0->unk00, arg0->unk08);
+    sysFileSetAllocator(arg0->unk00, arg0->unk08);
 }
 #endif
 
@@ -1199,7 +1199,7 @@ void func_000157E8(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_0001C2A0(arg0->unk08);
+        sceSystemFileFree(arg0->unk08);
         temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00013D04(temp_v1);
@@ -1215,7 +1215,7 @@ void func_00016C4C(struct Unk_func_00016C4C_0 *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_0001C2A0(arg0->unk8);
+        sceSystemFileFree(arg0->unk8);
         temp_v1 = arg0->unk0;
         if (temp_v1 != 0) {
             func_00013D04(temp_v1);
@@ -1696,17 +1696,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000190E0);
 Class_00022B58_2::~Class_00022B58_2() {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019268);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileCheckVersion);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000192AC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileNew);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019734);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileLinkEntries);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00019914);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSpreadKeys);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00018FC4);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileWriteIndex);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1732,7 +1732,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001A0E8);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001A8DC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileLoadIndex);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1750,7 +1750,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001B23C);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001B3A8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileWriteValue);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1762,7 +1762,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001B6EC);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001B984);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileLoadAll);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1778,11 +1778,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001BE28);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001BF30);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSetValue);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C2A0);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileFree);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C38C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileInitFormatW);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1794,17 +1794,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C50C);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C8C4);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileFdWrite);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C90C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMemWrite);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001C9F0);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileWriteZeros);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001CB40);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSave);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D2A4);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileSaveToMemW);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D30C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSaveToFileW);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1816,7 +1816,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D364);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D4F4);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileCompareEntries);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1828,7 +1828,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D58C);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D754);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileCompareEntryKey);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1840,7 +1840,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D7AC);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D824);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileCompareIndexKey);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1856,7 +1856,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001D920);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001DAA8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileNewIndex);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1868,7 +1868,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001DC3C);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001DDBC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSetValueSize);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1880,15 +1880,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001DFB4);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001E0CC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileGetIndex);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001E1E0);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileAddEntry);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001E6A4);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sceSystemFileAddIndexW);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001EA68);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileRemoveIndexW);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001EB3C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileRemoveEntry);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1908,7 +1908,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F100);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F204);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSetFormatW);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022B58);
 
@@ -1916,17 +1916,17 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022BA8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022BB0);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F3CC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileTypeToString);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F684);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileParseNumber);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F754);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileParseBits);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001F830);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileStringToType);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FDE8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSetAllocator);
 #endif
 
 #if FW_VERSION >= 282
@@ -1934,31 +1934,31 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FA38);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FAAC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileCreateVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FB00);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileDeleteVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FB3C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMalloc);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FBF8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMfree);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FC8C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMemcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FD20);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMemset);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FD98);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileMemcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FE68);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileStrcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FEDC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileStrlen);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FF3C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileStrcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001FFD8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileBsearch);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000200C8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSwap);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_000201CC);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileShellSort);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0002033C);
+INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileQuickSort);
 #endif

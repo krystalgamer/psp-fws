@@ -6,7 +6,7 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
-s32 func_00019268(s32 x) {
+s32 sysFileCheckVersion(s32 x) {
     s32 ret;
 
     if (x != 0x101) {
@@ -19,7 +19,7 @@ s32 func_00019268(s32 x) {
 #endif
 
 #if FW_VERSION < 150
-SfFile *func_000192AC(s32 a, s32 size) {
+SfFile *sysFileNew(s32 a, s32 size) {
     SfFile *f;
     u32 total;
     u32 entSize;
@@ -37,9 +37,9 @@ SfFile *func_000192AC(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
-    f = (SfFile *) func_0001FB3C(total);
+    f = (SfFile *) sysFileMalloc(total);
     if (f != 0) {
-        func_0001FD20(f, 0, total);
+        sysFileMemset(f, 0, total);
         if (a != 0) {
             f->flags |= 2;
         } else {
@@ -63,7 +63,7 @@ extern "C" extern s32 D_00023118;
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" SfFile *func_000192AC(s32 a, s32 size) {
+extern "C" SfFile *sysFileNew(s32 a, s32 size) {
     SfFile *f;
     u32 total;
     u32 entSize;
@@ -83,7 +83,7 @@ extern "C" SfFile *func_000192AC(s32 a, s32 size) {
     }
     f = (SfFile *) ((void *(*)(u32)) D_00023118)(total);
     if (f != 0) {
-        func_0001FD20(f, 0, total);
+        sysFileMemset(f, 0, total);
         if (a != 0) {
             f->flags |= 2;
         } else {
@@ -103,7 +103,7 @@ extern "C" SfFile *func_000192AC(s32 a, s32 size) {
 #endif
 
 #if FW_VERSION < 201
-void func_00019734(SfFile *f) {
+void sysFileLinkEntries(SfFile *f) {
     u32 i;
     SfIndexEntry *ix;
 
@@ -118,17 +118,17 @@ void func_00019734(SfFile *f) {
     }
 }
 
-void func_00019914(char *buf, SfIndexEntry *idx, s32 n) {
+void sysFileSpreadKeys(char *buf, SfIndexEntry *idx, s32 n) {
     s32 i;
     s32 off;
 
     for (i = n - 1; i > 0; i--) {
         off = idx[i].keyOffset;
-        func_0001FE68(buf + i * 32, buf + off);
+        sysFileStrcpy(buf + i * 32, buf + off);
     }
 }
 
-s32 func_0001A8DC(s32 fd, SfFile **out) {
+s32 sceSystemFileLoadIndex(s32 fd, SfFile **out) {
     SfFile *f;
     u32 n;
     s32 err;
@@ -148,7 +148,7 @@ s32 func_0001A8DC(s32 fd, SfFile **out) {
             err = 0x80120002;
             goto fail;
         }
-        if (func_0001FD98((const char *) hdr, D_00022BA8, 4) != 0) {
+        if (sysFileMemcmp((const char *) hdr, D_00022BA8, 4) != 0) {
             err = 0x80120004;
             goto fail;
         }
@@ -159,11 +159,11 @@ s32 func_0001A8DC(s32 fd, SfFile **out) {
                 goto fail;
             }
         }
-        if (func_00019268(hdr[1]) != 0) {
+        if (sysFileCheckVersion(hdr[1]) != 0) {
             err = 0x80120007;
             goto fail;
         }
-        f = func_000192AC(0, hdr[4]);
+        f = sysFileNew(0, hdr[4]);
         if (f == NULL) {
             ret = 0x80120000;
             ret |= 0x1;
@@ -171,7 +171,7 @@ s32 func_0001A8DC(s32 fd, SfFile **out) {
             if (f->table->dataTable < f->table->keyTable) {
                 goto fail;
             }
-            func_0001FC8C((void *) f->table, hdr, 0x14);
+            sysFileMemcpy((void *) f->table, hdr, 0x14);
             f->numEntries = f->table->count;
             f->usedIndex = f->numEntries;
             f->usedNames = f->numEntries;
@@ -185,8 +185,8 @@ s32 func_0001A8DC(s32 fd, SfFile **out) {
                 err = 0x80120002;
                 goto fail;
             }
-            func_00019914((char *) f->names, (SfIndexEntry *) f->index, f->table->count);
-            func_00019734(f);
+            sysFileSpreadKeys((char *) f->names, (SfIndexEntry *) f->index, f->table->count);
+            sysFileLinkEntries(f);
             f->unkC = fd;
             f->flags |= 1;
             f->flags |= 4;
@@ -194,7 +194,7 @@ s32 func_0001A8DC(s32 fd, SfFile **out) {
             ret = 0;
             goto end;
 fail:
-            func_0001C2A0(f);
+            sceSystemFileFree(f);
             ret = err;
         }
     }
@@ -202,7 +202,7 @@ end:
     return ret;
 }
 
-s32 func_000185F8(SfFile *f, SfEntryRef *e, void *out) {
+s32 sceSystemFileGetValue(SfFile *f, SfEntryRef *e, void *out) {
     SfFile *sf;
     SfFile *mem;
     SfEntryRef *key;
@@ -222,7 +222,7 @@ s32 func_000185F8(SfFile *f, SfEntryRef *e, void *out) {
             mem = sf;
             key = e;
             p = (SfFile *) (mem->count + key->unkC);
-            func_0001FC8C(out, p, (u32) key->name);
+            sysFileMemcpy(out, p, (u32) key->name);
             goto ok;
         }
         p = sf;
@@ -232,7 +232,7 @@ s32 func_000185F8(SfFile *f, SfEntryRef *e, void *out) {
             ret |= 3;
         } else {
             if (key->data != NULL) {
-                func_0001FC8C(out, (void *) key->data, key->idx->size);
+                sysFileMemcpy(out, (void *) key->data, key->idx->size);
                 goto ok;
             }
             if (p->unkC >= 0) {
@@ -259,7 +259,7 @@ end:
     return ret;
 }
 
-s32 func_0001B3A8(SfFile *f, SfEntryRef *e, void *data, u32 size) {
+s32 sysFileWriteValue(SfFile *f, SfEntryRef *e, void *data, u32 size) {
     SfFile *sf;
     SfEntryRef *ent;
     register u32 ret;
@@ -299,7 +299,7 @@ s32 func_0001B3A8(SfFile *f, SfEntryRef *e, void *data, u32 size) {
     return ret;
 }
 
-s32 func_00018FC4(SfFile *f) {
+s32 sysFileWriteIndex(SfFile *f) {
     u32 i;
     SfFile *sf;
     SfEntryRef *ent;
@@ -340,7 +340,7 @@ end:
     return ret;
 }
 
-s32 func_0001B984(void *buf, SfFile **out) {
+s32 sceSystemFileLoadAll(void *buf, SfFile **out) {
     SfFile *f;
     u32 idxStart;
     u32 idxSize;
@@ -355,7 +355,7 @@ s32 func_0001B984(void *buf, SfFile **out) {
         goto end;
     }
     *out = 0;
-    f = func_000192AC(1, 0);
+    f = sysFileNew(1, 0);
     if (f == 0) {
         ret = 0x80120000;
         ret |= 1;
@@ -363,11 +363,11 @@ s32 func_0001B984(void *buf, SfFile **out) {
     }
     f->flags |= 4;
     f->table = (SfTable *) buf;
-    if (func_0001FD98((const char *) f->table, D_00022BA8, 4) != 0) {
+    if (sysFileMemcmp((const char *) f->table, D_00022BA8, 4) != 0) {
         err = 0x80120004;
         goto fail;
     }
-    if (func_00019268(f->table->version) != 0) {
+    if (sysFileCheckVersion(f->table->version) != 0) {
         err = 0x80120007;
         goto fail;
     }
@@ -381,18 +381,18 @@ s32 func_0001B984(void *buf, SfFile **out) {
     f->unkC = keyTable;
     f->count = (u32) f->table + f->table->dataTable;
     f->index = idxStart;
-    func_00019734(f);
+    sysFileLinkEntries(f);
     *out = f;
     ret = 0;
     goto end;
 fail:
-    func_0001C2A0(f);
+    sceSystemFileFree(f);
     ret = err;
 end:
     return ret;
 }
 
-s32 func_0001BF30(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
+s32 sysFileSetValue(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
     SfFile *sp10;
     SfFile *sp14;
     SfEntryRef *sp18;
@@ -419,7 +419,7 @@ s32 func_0001BF30(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
                 goto end;
             }
             sp1C = (SfEntryRef *) (sp14->count + sp18->unkC);
-            func_0001FC8C(sp1C, data, size);
+            sysFileMemcpy(sp1C, data, size);
             sp18->name = (const char *) size;
         } else {
             sp1C = e;
@@ -428,7 +428,7 @@ s32 func_0001BF30(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
                 ret |= 3;
                 goto end;
             }
-            func_0001FC8C(sp1C->data, data, size);
+            sysFileMemcpy(sp1C->data, data, size);
             sp1C->idx->size = size;
             sp1C->unkC |= 1;
         }
@@ -440,7 +440,7 @@ end:
 #endif
 
 #if FW_VERSION < 150
-s32 func_0001C2A0(SfFile *f) {
+s32 sceSystemFileFree(SfFile *f) {
     SfFile *h;
     SfFile *g;
     u32 i;
@@ -454,10 +454,10 @@ s32 func_0001C2A0(SfFile *f) {
         if (!(h->flags & 2)) {
             g = f;
             for (i = 0; i < g->count; i++) {
-                func_0001EB3C(g, g->entries + i);
+                sysFileRemoveEntry(g, g->entries + i);
             }
         }
-        func_0001FBF8(h);
+        sysFileMfree(h);
         ret = 0;
     }
     return ret;
@@ -469,7 +469,7 @@ extern "C" extern s32 D_0002311C;
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0001C2A0(SfFile *f) {
+extern "C" s32 sceSystemFileFree(SfFile *f) {
     SfFile *h;
     SfFile *g;
     u32 i;
@@ -483,7 +483,7 @@ extern "C" s32 func_0001C2A0(SfFile *f) {
         if (!(h->flags & 2)) {
             g = f;
             for (i = 0; i < g->count; i++) {
-                func_0001EB3C(g, g->entries + i);
+                sysFileRemoveEntry(g, g->entries + i);
             }
         }
         ((void (*)(void *)) D_0002311C)(h);
@@ -494,7 +494,7 @@ extern "C" s32 func_0001C2A0(SfFile *f) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_0001C38C(SfFile **out) {
+s32 sceSystemFileInitFormatW(SfFile **out) {
     SfFile *f;
     s32 ret;
 
@@ -504,7 +504,7 @@ s32 func_0001C38C(SfFile **out) {
         ret |= 3;
         goto end;
     }
-    f = func_000192AC(0, 0x200);
+    f = sysFileNew(0, 0x200);
     if (f == 0) {
         ret = 0x80120000;
         ret |= 1;
@@ -512,14 +512,14 @@ s32 func_0001C38C(SfFile **out) {
     }
     f->unkC = -1;
     f->flags |= 0x40;
-    func_0001F204(f, 0, 1, 1);
+    sysFileSetFormatW(f, 0, 1, 1);
     *out = f;
     ret = 0;
 end:
     return ret;
 }
 
-void func_0001A110(SfFile *f, u32 *keySize) {
+void sysFileLayout(SfFile *f, u32 *keySize) {
     u32 i;
     u32 dataOff;
     u32 keyOff;
@@ -527,7 +527,7 @@ void func_0001A110(SfFile *f, u32 *keySize) {
 
     dataOff = 0;
     keyOff = 0;
-    func_0001B9A8(f);
+    sysFileSortEntries(f);
     for (i = 0; i < f->table->count; i++) {
         e = f->entries + i;
         e->unk0->keyOffset = keyOff;
@@ -541,16 +541,16 @@ void func_0001A110(SfFile *f, u32 *keySize) {
         } else {
             dataOff = (dataOff + 3) / 4 * 4;
         }
-        keyOff += func_0001FEDC((const char *) e->name) + 1;
+        keyOff += sysFileStrlen((const char *) e->name) + 1;
     }
     *keySize = keyOff;
 }
 
-s32 func_0001C8C4(void *fd, void *data, u32 size) {
+s32 sysFileFdWrite(void *fd, void *data, u32 size) {
     return sceIoWrite(*(u16 *) fd, data, size);
 }
 
-s32 func_0001C90C(void *ctx, void *data, u32 size) {
+s32 sysFileMemWrite(void *ctx, void *data, u32 size) {
     SfMemBuf *b;
     u32 n;
 
@@ -563,13 +563,13 @@ s32 func_0001C90C(void *ctx, void *data, u32 size) {
     } else {
         n = size;
     }
-    func_0001FC8C(b->base + b->pos, data, n);
+    sysFileMemcpy(b->base + b->pos, data, n);
     b->left = b->left - n;
     b->pos = b->pos + n;
     return n;
 }
 
-s32 func_0001C9F0(SfWriter *w, s32 total, void *buf, s32 chunk) {
+s32 sysFileWriteZeros(SfWriter *w, s32 total, void *buf, s32 chunk) {
     s32 n;
     s32 ret;
 
@@ -577,7 +577,7 @@ s32 func_0001C9F0(SfWriter *w, s32 total, void *buf, s32 chunk) {
         ret = 0;
         goto end;
     }
-    func_0001FD20(buf, 0, chunk);
+    sysFileMemset(buf, 0, chunk);
     n = total / chunk;
     while (n-- != 0) {
         if (w->write(w->ctx, buf, chunk) < chunk) {
@@ -599,7 +599,7 @@ end:
     return ret;
 }
 
-s32 func_0001CB40(SfWriter *w, s32 a) {
+s32 sysFileSave(SfWriter *w, s32 a) {
     SfFile *f;
     s32 pad;
     u32 keySize;
@@ -619,8 +619,8 @@ s32 func_0001CB40(SfWriter *w, s32 a) {
         ret = 0x80120000;
         ret |= 3;
     } else {
-        func_0001A110(f, &keySize);
-        func_0001FD20(zero, 0, 0x20);
+        sysFileLayout(f, &keySize);
+        sysFileMemset(zero, 0, 0x20);
         f->table->keyTable = (f->table->count * 4 + (pad + 3) / 4) * 4;
         f->table->dataTable = f->table->keyTable + ((keySize + 3) >> 2) * 4;
         if (w->write(w->ctx, (void *) f->table, pad) < pad) {
@@ -628,7 +628,7 @@ s32 func_0001CB40(SfWriter *w, s32 a) {
             ret |= 2;
             goto end;
         }
-        if (func_0001C9F0(w, (pad + 3) / 4 * 4 - pad, zero, 0x20) < 0) {
+        if (sysFileWriteZeros(w, (pad + 3) / 4 * 4 - pad, zero, 0x20) < 0) {
             ret = 0x80120000;
             ret |= 2;
             goto end;
@@ -643,14 +643,14 @@ s32 func_0001CB40(SfWriter *w, s32 a) {
         }
         for (i = 0; i < f->table->count; i += 1) {
             s40 = (u32)(f->entries + i);
-            s44 = func_0001FEDC(((SfEntryRef *) s40)->name) + 1;
+            s44 = sysFileStrlen(((SfEntryRef *) s40)->name) + 1;
             if (w->write(w->ctx, (void *) ((SfEntryRef *) s40)->name, s44) < s44) {
                 ret = 0x80120000;
                 ret |= 2;
                 goto end;
             }
         }
-        if (func_0001C9F0(w, ((keySize + 3) >> 2) * 4 - keySize, zero, 0x20) < 0) {
+        if (sysFileWriteZeros(w, ((keySize + 3) >> 2) * 4 - keySize, zero, 0x20) < 0) {
             ret = 0x80120000;
             ret |= 2;
             goto end;
@@ -659,7 +659,7 @@ s32 func_0001CB40(SfWriter *w, s32 a) {
         for (i = 0; i < f->table->count; i += 1) {
             s44 = (u32)(f->entries + i);
             if (pos < ((SfEntryRef *) s44)->idx->dataOffset) {
-                if (func_0001C9F0(w, ((SfEntryRef *) s44)->idx->dataOffset - pos, zero, 0x20) < 0) {
+                if (sysFileWriteZeros(w, ((SfEntryRef *) s44)->idx->dataOffset - pos, zero, 0x20) < 0) {
                     ret = 0x80120000;
                     ret |= 2;
                     goto end;
@@ -683,7 +683,7 @@ s32 func_0001CB40(SfWriter *w, s32 a) {
             s40 = ((SfEntryRef *) s44)->idx->dataOffset + ((SfEntryRef *) s44)->idx->maxSize;
             s40 = ((s40 + 3) >> 2) * 4;
             if (pos < s40) {
-                if (func_0001C9F0(w, s40 - pos, zero, 0x20) < 0) {
+                if (sysFileWriteZeros(w, s40 - pos, zero, 0x20) < 0) {
                     ret = 0x80120000;
                     ret |= 2;
                     goto end;
@@ -696,27 +696,27 @@ end:
     return ret;
 }
 
-s32 func_0001D2A4(char *buf, u32 size, s32 a) {
+s32 sceSystemFileSaveToMemW(char *buf, u32 size, s32 a) {
     SfWriter w;
     SfMemBuf b;
 
     b.base = buf;
     b.left = size;
     b.pos = 0;
-    w.write = func_0001C90C;
+    w.write = sysFileMemWrite;
     w.ctx = &b;
-    return func_0001CB40(&w, a);
+    return sysFileSave(&w, a);
 }
 
-s32 func_0001D30C(s32 fd, s32 a) {
+s32 sysFileSaveToFileW(s32 fd, s32 a) {
     SfWriter w;
     u16 f = fd;
-    w.write = func_0001C8C4;
+    w.write = sysFileFdWrite;
     w.ctx = &f;
-    return func_0001CB40(&w, a);
+    return sysFileSave(&w, a);
 }
 
-s32 func_0001B628(SfFile *f, u32 *out) {
+s32 sceSystemFileCalcSizeW(SfFile *f, u32 *out) {
     SfFile *h;
     u32 size;
     u32 keySize;
@@ -735,7 +735,7 @@ s32 func_0001B628(SfFile *f, u32 *out) {
         ret |= 3;
         goto end;
     }
-    func_0001A110(h, &keySize);
+    sysFileLayout(h, &keySize);
     size = 0x14;
     size += h->table->count * 16;
     size += (keySize + 3) / 4 * 4;
@@ -748,7 +748,7 @@ end:
     return ret;
 }
 
-s32 func_0001D4F4(const void *a, const void *b) {
+s32 sysFileCompareEntries(const void *a, const void *b) {
     const char *na;
     const char *nb;
 
@@ -760,53 +760,53 @@ s32 func_0001D4F4(const void *a, const void *b) {
     if (nb == 0) {
         return -1;
     }
-    return func_0001FF3C(na, nb);
+    return sysFileStrcmp(na, nb);
 }
 
-void func_0001B9A8(SfFile *f) {
+void sysFileSortEntries(SfFile *f) {
     if (f->flags & 4) {
         return;
     }
     if (f->flags & 2) {
         return;
     }
-    func_000201CC((void *) f->entries, f->numEntries, 0x10, func_0001D4F4);
+    sysFileShellSort((void *) f->entries, f->numEntries, 0x10, sysFileCompareEntries);
     f->flags |= 4;
     f->numEntries = f->table->count;
 }
 
-s32 func_0001D754(const void *key, const void *elem) {
+s32 sysFileCompareEntryKey(const void *key, const void *elem) {
     const char *k;
     const SfNamedEntry *e;
 
     k = (const char *) key;
     e = (const SfNamedEntry *) elem;
-    return func_0001FF3C(k, (const char *) e->name);
+    return sysFileStrcmp(k, (const char *) e->name);
 }
 
-void *func_0001BCB0(SfFile *f, const char *name) {
-    func_0001B9A8(f);
-    return func_0001FFD8(name, (void *) f->entries, f->table->count, 0x10, func_0001D754);
+void *sysFileFindEntry(SfFile *f, const char *name) {
+    sysFileSortEntries(f);
+    return sysFileBsearch(name, (void *) f->entries, f->table->count, 0x10, sysFileCompareEntryKey);
 }
 
-s32 func_0001D824(const void *key, const void *elem) {
+s32 sysFileCompareIndexKey(const void *key, const void *elem) {
     const SfKeyCtx *c;
     const SfIndexEntry *e;
 
     c = (const SfKeyCtx *) key;
     e = (const SfIndexEntry *) elem;
-    return func_0001FF3C(c->key, c->keyTable + e->keyOffset);
+    return sysFileStrcmp(c->key, c->keyTable + e->keyOffset);
 }
 
-void *func_0001BDEC(SfFile *f, const char *key) {
+void *sysFileFindIndex(SfFile *f, const char *key) {
     SfKeyCtx ctx;
 
     ctx.key = key;
     ctx.keyTable = (const char *) f->unkC;
-    return func_0001FFD8(&ctx, (void *) f->index, f->table->count, 0x10, func_0001D824);
+    return sysFileBsearch(&ctx, (void *) f->index, f->table->count, 0x10, sysFileCompareIndexKey);
 }
 
-SfEntry *func_0001BEF0(SfFile *f) {
+SfEntry *sysFileNewEntry(SfFile *f) {
     u32 i;
     SfEntry *e;
 
@@ -821,7 +821,7 @@ SfEntry *func_0001BEF0(SfFile *f) {
     return f->entries + f->numEntries++;
 }
 
-SfIndexEntry *func_0001DAA8(SfFile *f) {
+SfIndexEntry *sysFileNewIndex(SfFile *f) {
     u32 i;
     SfIndexEntry *e;
 
@@ -836,7 +836,7 @@ SfIndexEntry *func_0001DAA8(SfFile *f) {
     return (SfIndexEntry *) f->index + f->usedIndex++;
 }
 
-char *func_0001C3D0(SfFile *f) {
+char *sysFileNewKey(SfFile *f) {
     u32 i;
     char *p;
 
@@ -851,7 +851,7 @@ char *func_0001C3D0(SfFile *f) {
     return (char *) f->names + f->usedNames++ * 0x20;
 }
 
-s32 func_0001DDBC(SfFile *f, void *entry, u32 size) {
+s32 sysFileSetValueSize(SfFile *f, void *entry, u32 size) {
     void *e;
     s32 ret;
 
@@ -882,7 +882,7 @@ end:
     return ret;
 }
 
-s32 func_0001C874(SfFile *f, void *entry, void **out) {
+s32 sceSystemFileGetValuePtr(SfFile *f, void *entry, void **out) {
     SfEntry *e;
     s32 ret;
 
@@ -913,7 +913,7 @@ end:
     return ret;
 }
 
-s32 func_0001E0CC(SfFile *f, const char *key, void **out) {
+s32 sceSystemFileGetIndex(SfFile *f, const char *key, void **out) {
     void *x;
     void *y;
     s32 ret;
@@ -926,7 +926,7 @@ s32 func_0001E0CC(SfFile *f, const char *key, void **out) {
     }
     if (f->flags & 2) {
         x = f;
-        y = func_0001BDEC((SfFile *) x, key);
+        y = sysFileFindIndex((SfFile *) x, key);
         if (y == 0) {
             ret = 0x80120000;
             ret |= 5;
@@ -935,7 +935,7 @@ s32 func_0001E0CC(SfFile *f, const char *key, void **out) {
         *out = y;
     } else {
         y = f;
-        x = func_0001BCB0((SfFile *) y, key);
+        x = sysFileFindEntry((SfFile *) y, key);
         if (x == 0) {
             ret = 0x80120000;
             ret |= 5;
@@ -948,7 +948,7 @@ end:
     return ret;
 }
 
-SfEntry *func_0001E1E0(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
+SfEntry *sysFileAddEntry(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
     SfEntry *e;
     SfIndexEntry *ix;
     char *name;
@@ -958,20 +958,20 @@ SfEntry *func_0001E1E0(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
         ret = 0;
         goto end;
     }
-    e = func_0001BEF0(f);
-    name = func_0001C3D0(f);
+    e = sysFileNewEntry(f);
+    name = sysFileNewKey(f);
     if (name == 0) {
         ret = 0;
         goto end;
     }
-    ix = func_0001DAA8(f);
+    ix = sysFileNewIndex(f);
     if (ix == 0) {
         *name = 0;
         ret = 0;
         goto end;
     }
-    func_0001FC8C(name, key, func_0001FEDC(key));
-    func_0001FD20(ix, 0, 0x10);
+    sysFileMemcpy(name, key, sysFileStrlen(key));
+    sysFileMemset(ix, 0, 0x10);
     e->unk0 = ix;
     e->name = (u32) name;
     e->offset = 2;
@@ -986,7 +986,7 @@ end:
     return ret;
 }
 
-s32 func_0001E6A4(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
+s32 sceSystemFileAddIndexW(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
     SfFile *h;
     SfEntry *e;
     u32 len;
@@ -1003,19 +1003,19 @@ s32 func_0001E6A4(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u3
         ret |= 3;
         goto end;
     }
-    len = func_0001FEDC(key);
+    len = sysFileStrlen(key);
     if (len >= 0x20 || len == 0) {
         ret = 0x80120000;
         ret |= 3;
         goto end;
     }
-    e = (SfEntry *) func_0001BCB0(h, key);
+    e = (SfEntry *) sysFileFindEntry(h, key);
     if (e != 0) {
         ret = 0x80120000;
         ret |= 6;
         goto end;
     }
-    e = func_0001E1E0(h, key, 1, 1, 0x100);
+    e = sysFileAddEntry(h, key, 1, 1, 0x100);
     if (e == 0) {
         ret = 0x80120000;
         ret |= 1;
@@ -1032,7 +1032,7 @@ end:
     return ret;
 }
 
-s32 func_0001EA68(SfFile *f, const char *name) {
+s32 sysFileRemoveIndexW(SfFile *f, const char *name) {
     SfFile *h;
     void *e;
     s32 ret;
@@ -1045,19 +1045,19 @@ s32 func_0001EA68(SfFile *f, const char *name) {
         ret = 0x80120000;
         ret |= 3;
     } else {
-        e = func_0001BCB0(h, name);
+        e = sysFileFindEntry(h, name);
         if (e == 0) {
             ret = 0x80120000;
             ret |= 5;
         } else {
-            func_0001EB3C(h, e);
+            sysFileRemoveEntry(h, e);
             ret = 0;
         }
     }
     return ret;
 }
 
-void func_0001EB3C(SfFile *f, SfEntry *entry) {
+void sysFileRemoveEntry(SfFile *f, SfEntry *entry) {
     if (f == 0 || entry == 0) {
         return;
     }
@@ -1081,7 +1081,7 @@ void func_0001EB3C(SfFile *f, SfEntry *entry) {
     f->flags |= 0x40;
 }
 
-s32 func_0001DB9C(SfFile *f) {
+s32 sysFileGetFd(SfFile *f) {
     SfFile *h;
     s32 ret;
 
@@ -1101,7 +1101,7 @@ s32 func_0001DB9C(SfFile *f) {
     return ret;
 }
 
-s32 func_0001DCB8(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize) {
+s32 sceSystemFileGetIndexInfo(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize) {
     SfFile *h;
     SfIndexEntry *e;
     s32 ret;
@@ -1135,7 +1135,7 @@ end:
     return ret;
 }
 
-s32 func_0001DEBC(SfFile *f, s32 *table, s32 *major, s32 *minor) {
+s32 sysFileGetFormat(SfFile *f, s32 *table, s32 *major, s32 *minor) {
     SfFile *h;
     s32 ret;
 
@@ -1158,7 +1158,7 @@ end:
     return ret;
 }
 
-s32 func_0001F204(SfFile *f, const void *magic, s32 major, s32 minor) {
+s32 sysFileSetFormatW(SfFile *f, const void *magic, s32 major, s32 minor) {
     SfFile *h;
     s32 ret;
 
@@ -1179,9 +1179,9 @@ s32 func_0001F204(SfFile *f, const void *magic, s32 major, s32 minor) {
         goto end;
     }
     if (magic == 0) {
-        func_0001FC8C((void *) h->table, D_00022BB0, 4);
+        sysFileMemcpy((void *) h->table, D_00022BB0, 4);
     } else {
-        func_0001FC8C((void *) h->table, magic, 4);
+        sysFileMemcpy((void *) h->table, magic, 4);
     }
     h->table->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
     ret = 0;
@@ -1195,7 +1195,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_019268", D_00022BA8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_019268", D_00022BB0);
 
-char *func_0001F3CC(char *buf, s32 type) {
+char *sysFileTypeToString(char *buf, s32 type) {
     char *ret;
 
     switch (type) {
@@ -1232,19 +1232,19 @@ char *func_0001F3CC(char *buf, s32 type) {
     }
     switch (type & 0xFF) {
     case 4:
-        func_0001FE68(buf + 1, "4");
+        sysFileStrcpy(buf + 1, "4");
         ret = buf;
         break;
     case 8:
-        func_0001FE68(buf + 1, "8");
+        sysFileStrcpy(buf + 1, "8");
         ret = buf;
         break;
     case 0x10:
-        func_0001FE68(buf + 1, "16");
+        sysFileStrcpy(buf + 1, "16");
         ret = buf;
         break;
     case 0x20:
-        func_0001FE68(buf + 1, "32");
+        sysFileStrcpy(buf + 1, "32");
         ret = buf;
         break;
     default:
@@ -1255,7 +1255,7 @@ end:
     return ret;
 }
 
-const char *func_0001F684(const char *s, s32 *out) {
+const char *sysFileParseNumber(const char *s, s32 *out) {
     const char *p;
     s32 v;
 
@@ -1273,11 +1273,11 @@ const char *func_0001F684(const char *s, s32 *out) {
     return p;
 }
 
-const char *func_0001F754(const char *s, s32 *out) {
+const char *sysFileParseBits(const char *s, s32 *out) {
     const char *p;
     s32 v;
 
-    p = func_0001F684(s, &v);
+    p = sysFileParseNumber(s, &v);
     if (p == 0) {
         *out = 0;
     } else {
@@ -1296,7 +1296,7 @@ const char *func_0001F754(const char *s, s32 *out) {
     return p;
 }
 
-extern "C" s32 func_0001F830(const char *arg0) {
+extern "C" s32 sysFileStringToType(const char *arg0) {
     char c;
     s32 val;
     register u32 ret;
@@ -1330,7 +1330,7 @@ extern "C" s32 func_0001F830(const char *arg0) {
                     break;
                 }
             }
-        } else if (func_0001F754((void *) (arg0 + 1), &val) == 0) {
+        } else if (sysFileParseBits((void *) (arg0 + 1), &val) == 0) {
             ret = 0x80120000;
             ret |= 3;
         } else if (val == 0) {
@@ -1351,7 +1351,7 @@ extern "C" s32 func_0001F830(const char *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0001FDE8(s32 a0, s32 a1) {
+extern "C" s32 sysFileSetAllocator(s32 a0, s32 a1) {
     s32 ret;
 
     if (a0 == 0 || a1 == 0) {
@@ -1367,18 +1367,18 @@ extern "C" s32 func_0001FDE8(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_0001FAAC(s32 size) {
+s32 sysFileCreateVpl(s32 size) {
     s32 uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
     return uid;
 }
 
-void func_0001FB00(s32 vpl) {
+void sysFileDeleteVpl(s32 vpl) {
     if (vpl > 0) {
         sceKernelDeleteVpl(vpl);
     }
 }
 
-void *func_0001FB3C(s32 size) {
+void *sysFileMalloc(s32 size) {
     s32 vpl;
     s32 ret;
     s32 total;
@@ -1386,7 +1386,7 @@ void *func_0001FB3C(s32 size) {
     SfBlockHeader *h;
 
     total = size + 0x20;
-    vpl = func_0001FAAC(total);
+    vpl = sysFileCreateVpl(total);
     if (vpl < 0) {
         return 0;
     }
@@ -1395,28 +1395,28 @@ void *func_0001FB3C(s32 size) {
         p = 0;
     } else {
         h = (SfBlockHeader *) p;
-        func_0001FE68(h->magic, D_00022BD8);
+        sysFileStrcpy(h->magic, D_00022BD8);
         h->vpl = vpl;
         p = (char *) p + 0x20;
     }
     return p;
 }
 
-s32 func_0001FBF8(void *p) {
+s32 sysFileMfree(void *p) {
     s32 vpl;
     s32 ret;
     SfBlockHeader *h = (SfBlockHeader *) ((char *) p - 0x20);
-    if (func_0001FF3C(h->magic, D_00022BD8) != 0) {
+    if (sysFileStrcmp(h->magic, D_00022BD8) != 0) {
         return -1;
     }
     vpl = h->vpl;
     p = (char *) p - 0x20;
     ret = sceKernelFreeVpl(vpl, p);
-    func_0001FB00(vpl);
+    sysFileDeleteVpl(vpl);
     return ret;
 }
 
-void *func_0001FC8C(void *dst, const void *src, u32 n) {
+void *sysFileMemcpy(void *dst, const void *src, u32 n) {
     u8 *d;
     const u8 *s;
 
@@ -1428,7 +1428,7 @@ void *func_0001FC8C(void *dst, const void *src, u32 n) {
     return dst;
 }
 
-void *func_0001FD20(void *dst, s32 c, u32 n) {
+void *sysFileMemset(void *dst, s32 c, u32 n) {
     u8 *d;
 
     d = (u8 *) dst;
@@ -1438,7 +1438,7 @@ void *func_0001FD20(void *dst, s32 c, u32 n) {
     return dst;
 }
 
-s32 func_0001FD98(const char *a, const char *b, u32 n) {
+s32 sysFileMemcmp(const char *a, const char *b, u32 n) {
     const char *p;
     const char *q;
 
@@ -1457,14 +1457,14 @@ s32 func_0001FD98(const char *a, const char *b, u32 n) {
     return 0;
 }
 
-char *func_0001FE68(char *dst, const char *src) {
+char *sysFileStrcpy(char *dst, const char *src) {
     char *d = dst;
     while ((*d++ = *src++) != 0) {
     }
     return dst;
 }
 
-s32 func_0001FEDC(const char *s) {
+s32 sysFileStrlen(const char *s) {
     s32 n = 0;
     while (*s++ != 0) {
         n++;
@@ -1472,7 +1472,7 @@ s32 func_0001FEDC(const char *s) {
     return n;
 }
 
-s32 func_0001FF3C(const char *a, const char *b) {
+s32 sysFileStrcmp(const char *a, const char *b) {
     const u8 *p;
     const u8 *q;
     s32 d;
@@ -1492,7 +1492,7 @@ s32 func_0001FF3C(const char *a, const char *b) {
     }
 }
 
-void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
+void *sysFileBsearch(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
     const char *base;
     s32 lim;
     s32 cmp;
@@ -1513,7 +1513,7 @@ void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32
     return 0;
 }
 
-void func_000200C8(void *a, void *b, u32 n) {
+void sysFileSwap(void *a, void *b, u32 n) {
     u8 *p;
     u8 *q;
     u32 i;
@@ -1527,7 +1527,7 @@ void func_000200C8(void *a, void *b, u32 n) {
     }
 }
 
-void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+void sysFileShellSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
     u32 i;
     s32 j;
     s32 k;
@@ -1542,13 +1542,13 @@ void func_000201CC(void *base, u32 n, s32 size, s32 (*compar)(const void *, cons
                 if (compar(b + j * size, b + k * size) <= 0) {
                     break;
                 }
-                func_000200C8(b + j * size, b + k * size, size);
+                sysFileSwap(b + j * size, b + k * size, size);
             }
         }
     }
 }
 
-void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+void sysFileQuickSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
     char *b;
     char *last;
     char *p;
@@ -1562,23 +1562,23 @@ void func_0002033C(void *base, u32 n, s32 size, s32 (*compar)(const void *, cons
         return;
     if (n == 2) {
         if (compar(b, p) > 0)
-            func_000200C8(b, p, size);
+            sysFileSwap(b, p, size);
         return;
     }
-    func_000200C8(b, b + (n >> 1) * size, size);
+    sysFileSwap(b, b + (n >> 1) * size, size);
     last = b;
     for (i = 1; i < n; i++) {
         if (compar(p, b) < 0) {
             cnt++;
             last += size;
             if (p != last)
-                func_000200C8(p, last, size);
+                sysFileSwap(p, last, size);
         }
         p += size;
     }
     if (last != b)
-        func_000200C8(b, last, size);
-    func_0002033C(b, cnt, size, compar);
-    func_0002033C(last + size, n - cnt - 1, size, compar);
+        sysFileSwap(b, last, size);
+    sysFileQuickSort(b, cnt, size, compar);
+    sysFileQuickSort(last + size, n - cnt - 1, size, compar);
 }
 #endif

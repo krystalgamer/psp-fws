@@ -419,7 +419,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0001769C);
 void func_00010898(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00025B2C, 0, 0x10);
     sce_paf_private_memcpy(&D_00025B2C, arg0, 0x10);
-    func_0001F664(arg0->unk00, arg0->unk08);
+    sysFileSetAllocator(arg0->unk00, arg0->unk08);
 }
 #endif
 
@@ -1058,7 +1058,7 @@ void func_000145FC(SuStateObj *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {
-        func_00018C48(arg0->unk08);
+        sceSystemFileFree(arg0->unk08);
         temp_v1 = arg0->unk00;
         if (temp_v1 != 0) {
             func_00017678(temp_v1);
@@ -1675,41 +1675,41 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000256C0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_017068", D_000256C8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022684);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileTypeToString);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0002293C);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileParseNumber);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022A0C);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileParseBits);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022AE8);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileStringToType);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022CF0);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022D64);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileCreateVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022DB8);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileDeleteVpl);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022DF4);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileMalloc);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022EB0);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileMfree);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022F44);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileMemcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00022FD8);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileMemset);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023050);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileMemcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023120);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileStrcpy);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023194);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileStrlen);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000231F4);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileStrcmp);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023290);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileBsearch);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023380);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileSwap);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00023484);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileShellSort);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_000235F4);
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", sysFileQuickSort);
 #endif
