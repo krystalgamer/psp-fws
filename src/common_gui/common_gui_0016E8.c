@@ -82,9 +82,6 @@ void func_000017C4(void) {
 void func_000017CC(void) {
 }
 
-#if FW_VERSION == 200
-INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_614630E6);
-#endif
 
 #if FW_VERSION < 201
 /* checked downcast; the widget expression is evaluated three times */
@@ -328,19 +325,11 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_CBD3BD66);
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", sceVshCommonGui_F4D1E387);
 #endif
 
-#if FW_VERSION == 200
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00006080);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000608C);
-#endif
 
 #if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00003454);
 #endif
 
-#if FW_VERSION == 200
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000060C8);
-#endif
 
 #if FW_VERSION < 201
 // symbol: _ZN3vsh10OptionMenu5CloseEPN3paf4ViewEPKcS5_
@@ -374,9 +363,6 @@ void vsh::OptionMenu::SetAlpha(float alpha) {
 }
 #endif
 
-#if FW_VERSION == 200
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_0000614C);
-#endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_00007E94);
@@ -491,19 +477,6 @@ INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu5CloseEPN3paf4V
 INCLUDE_ASM("nonmatchings/common_gui_0016E8", _ZN3vsh10OptionMenu8SetAlphaEf);
 #endif
 
-#if FW_VERSION == 200
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A0);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A4);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061A8);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061AC);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B0);
-
-INCLUDE_RODATA("nonmatchings/common_gui_0016E8", D_000061B4);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void vsh::OptionMenu::Show() {

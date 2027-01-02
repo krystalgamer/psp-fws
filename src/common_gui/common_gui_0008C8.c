@@ -329,9 +329,6 @@ extern "C" CgDialogCtx *func_00005CA4(s32 plane, s32 msg, s32 done, s32 arg)
 }
 #endif
 
-#if FW_VERSION >= 200 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA4);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" CgDialogCtx *func_00005DAC(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
