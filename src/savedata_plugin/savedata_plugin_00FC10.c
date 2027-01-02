@@ -267,25 +267,13 @@ extern "C" void func_0000E9D0(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
         dlg->unk150_18(dlg->unk150_14, ctx);
     }
 }
-#endif
 
-#if FW_VERSION == 152
 class Rc_000156E0 {
 public:
     virtual ~Rc_000156E0();
     s32 refCount;
 };
-#endif
 
-#if FW_VERSION == 150
-class Rc_000156E0 {
-public:
-    virtual ~Rc_000156E0();
-    s32 refCount;
-};
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0000EA70(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
@@ -552,16 +540,19 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022578);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 102
 class Str_00003AAC : public VWStr {
 public:
     ~Str_00003AAC();
 };
 typedef Str_00003AAC StrDC30;
-#else
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 typedef Str_000020C4 StrDC30;
 #endif
+
+#if FW_VERSION < 201
 struct WStrDC30 {
     StrDC30 s;
     s32 unk8;
@@ -582,9 +573,7 @@ void func_0000E0B4(paf::PhWidget *, paf::PhTimer *, int, SuPageCtx *);
 namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0000DC30(paf::PhWidget *w, SuPageCtx *o) {
     SuListPage *l = o->pageMgr;
     s32 idx = -1;
@@ -676,9 +665,7 @@ extern "C" void func_0000DC30(paf::PhWidget *w, SuPageCtx *o) {
     float dt = D_000211BC;
     w->SetInterval(0xC9, dt, func_0000E0B4, o);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
     const char *r;
     paf::PhWidget *c;
@@ -826,17 +813,9 @@ extern "C" void func_0000F588(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *
 stop:
     w->KillTimerCB(0xCC);
 }
-#endif
 
-#if FW_VERSION == 152
 extern "C" const u16 D_00022710[];
-#endif
 
-#if FW_VERSION == 150
-extern "C" const u16 D_00022710[];
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000F6B8(s32, SuPageCtx *ctx, s32 size) {
     SuListPage *mgr = ctx->pageMgr;
     s32 idx = ctx->list->GetFocus();
@@ -993,21 +972,11 @@ extern "C" void func_0000E6A0(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture("tex_broken_data_f"), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture("tex_broken_data_s"), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION == 152
 extern "C" extern const char D_0002277C[];
 extern "C" extern const char D_00022768[];
 extern "C" extern const char D_00022754[];
-#endif
 
-#if FW_VERSION == 150
-extern "C" extern const char D_0002277C[];
-extern "C" extern const char D_00022768[];
-extern "C" extern const char D_00022754[];
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022754);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022768);

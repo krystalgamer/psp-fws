@@ -134,15 +134,9 @@ s32 Obj9838::Run() {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_000141C0(SuRdr *p);
-#endif
-
-#if FW_VERSION == 102
-extern "C" s32 func_000141C0(SuRdr *p);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_000141C0(SuRdr *p);
+
 extern "C" s32 func_00009838(SdSaveParam *arg0) {
     return func_000141C0(arg0->unkA38) != 0;
 }
@@ -316,7 +310,6 @@ s32 func_000098B8(SdSaveParam *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
 #if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000098B8(SdSaveParam *arg0) {
     char path[0x20];
@@ -326,9 +319,10 @@ s32 func_000098B8(SdSaveParam *arg0) {
     if (err < 0) err = 0x80102000; else err = 0;
     return err;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 #endif
 
 /* header words of the vtable at D_00022488 */
@@ -704,11 +698,7 @@ extern "C" void func_00009C84(paf::PhWidget *, paf::PhEvent *evt, Ctx_9C84 *ctx)
     if ((ctx->b1D & 1) == 0) return;
     switch (evt->unkC) {
         case 0:
-#if FW_VERSION >= 150
             func_00012C88(ctx->f8, 1);
-#else
-            ctx->f8->b51 = true;
-#endif
             if (evt->unk10 == 2) {
                 ctx->b4 = false;
                 func_0000B258(ctx->f8->f14, 0x80101003);
@@ -723,11 +713,7 @@ extern "C" void func_00009C84(paf::PhWidget *, paf::PhEvent *evt, Ctx_9C84 *ctx)
             break;
         case 2: {
             ctx->b4 = true;
-#if FW_VERSION >= 150
             if (func_0000A9D4((SdDevSpace *) ctx) < 0) return;
-#else
-            if (func_00013A90(&ctx->fC, &ctx->f18, &ctx->f10, &ctx->f14) < 0) return;
-#endif
             ctx->b1C = 0;
             s32 r = func_00015574();
             if (r == 1) {
@@ -873,7 +859,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D1FC);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D214);
-#else
+#endif
+
+#if FW_VERSION < 201
 void func_0000D214(SuEntryTable *t) {
     if (t->entries != 0) {
         delete[] t->entries;
@@ -1047,11 +1035,7 @@ s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
         if (ret >= 0) {
             this->count = n;
             this->items = this->entries;
-#if FW_VERSION >= 150
             func_0000A168((SuStateObj *) this, 0, -1);
-#else
-            this->Method_8FEC(n);
-#endif
             this->ready = 1;
             ret = this->count;
         }
@@ -1060,15 +1044,9 @@ s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
 }
 #endif
 
-#if FW_VERSION == 102
-extern "C" s32 func_00014EEC(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 func_00014EEC(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00014EEC(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
+
 s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
@@ -1130,7 +1108,9 @@ s32 func_0000D588(const char *a, const char *b) {
     }
     return func_0000D5E4(a, b);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D588);
 #endif
 
@@ -1154,7 +1134,9 @@ s32 func_0000D5E4(const char *a, const char *b) {
     } while (p - a < 0x21);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5E4);
 #endif
 
@@ -1214,9 +1196,7 @@ extern "C" s32 func_0000B0CC(SuEntryTable *t, const char *name, s32 size) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* the newest (or oldest) entry of the list; `used`: for the oldest, only entries with the flag count */
 extern "C" s32 func_0000B1C0(SuEntryTable *t, bool newest, bool used) {
     s32 ret = 0;
@@ -1448,9 +1428,7 @@ extern "C" s32 func_0000A440(SuEntryTable *obj, const char *dir, const char (*na
         obj->entries = 0;
         return -0x64;
     }
-#if FW_VERSION >= 150
     obj->missing = 0;
-#endif
     for (i = 0; i < count; i++) {
         char full[0x20];
         r = func_00014D5C((s32)dir, (s32)names[i], (s32)full, 0x20);
@@ -1461,20 +1439,14 @@ extern "C" s32 func_0000A440(SuEntryTable *obj, const char *dir, const char (*na
         s32 j;
         for (j = 0; j < nDir; j++) {
             if (dirBuf[j].name[0] == full[0]) {
-#if FW_VERSION >= 150
                 if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)dirBuf[j].name)) == 0) {
-#else
-                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)full)) == 0) {
-#endif
                     break;
                 }
             }
         }
         if (j == nDir) {
             obj->used[i] = false;
-#if FW_VERSION >= 150
             obj->missing++;    /* names without a directory */
-#endif
             sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
             obj->entries[i].origName = names[i];
             sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
@@ -1492,11 +1464,7 @@ extern "C" s32 func_0000A440(SuEntryTable *obj, const char *dir, const char (*na
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00014EEC(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00014EEC(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
 #endif
 
@@ -1532,9 +1500,6 @@ extern "C" s32 func_0000A440(SuEntryTable *obj, const char *dir, const char (*na
         obj->entries = 0;
         return -0x64;
     }
-#if FW_VERSION >= 150
-    obj->missing = 0;
-#endif
     for (i = 0; i < count; i++) {
         char full[0x20];
         r = func_00014D5C((s32)dir, (s32)names[i], (s32)full, 0x20);
@@ -1545,20 +1510,13 @@ extern "C" s32 func_0000A440(SuEntryTable *obj, const char *dir, const char (*na
         s32 j;
         for (j = 0; j < nDir; j++) {
             if (dirBuf[j].name[0] == full[0]) {
-#if FW_VERSION >= 150
-                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)dirBuf[j].name)) == 0) {
-#else
                 if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)full)) == 0) {
-#endif
                     break;
                 }
             }
         }
         if (j == nDir) {
             obj->used[i] = false;
-#if FW_VERSION >= 150
-            obj->missing++;    /* names without a directory */
-#endif
             sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
             obj->entries[i].origName = names[i];
             sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
@@ -1929,7 +1887,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0C1Ev);
 Class_00021038::~Class_00021038() {
     timers.Clear();
 }
-#else
+#endif
+
+#if FW_VERSION >= 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_000224F0D1Ev);
@@ -1952,7 +1912,9 @@ void func_0000D9C8(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3) {
     arg0->unk18 = a2;
     arg0->unk1C = a3;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D9C8);
 #endif
 
@@ -2060,7 +2022,9 @@ void func_0000DB00(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
 #endif
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB00);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC24);
@@ -2076,7 +2040,6 @@ void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* set the result of the newest entry, after telling the manager about it (its virtual +8 gets the result as well: that
    keeps it in the first register) */
@@ -2091,9 +2054,10 @@ extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
         mgr->unk21 = 0;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C374);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C374);
 #endif
 
 #if FW_VERSION == 271
@@ -2150,7 +2114,9 @@ void func_0000DD2C(s32 a, SuPageCtx *ctx) {
     e->result = 0;
     ctx->unk14->unk21 = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DD2C);
 #endif
 
@@ -2188,13 +2154,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E84C);
 #if FW_VERSION < 201
 Arr_0000B37C::Arr_0000B37C(const VAlloc_0000B37C &) : data(NULL), count(0), capacity(0) {
 }
-#elif FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_0000B37C(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 void func_0000DDAC(struct Unk_func_0000DDAC_0 *arg0) {
     arg0->unk0 = 0;
     arg0->unk4 = 0;
@@ -2214,7 +2184,9 @@ Arr_0000B37C::~Arr_0000B37C() {
         sce_paf_private_free2(d);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DDBC);
 #endif
 
@@ -2324,7 +2296,9 @@ void func_0000DF38(SuDialogTimerVec *obj, s32 n) {
     obj->data = p;
     obj->capacity = n;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DF38);
 #endif
 
@@ -2334,7 +2308,9 @@ Class_00022550::Class_00022550(s32 arg1) {
     unk38 = 0;
     unk28.Clear();
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B6D0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E0A8);
@@ -2345,7 +2321,9 @@ Class_00022550::~Class_00022550() {
     unk28.Clear();
     unk8.Clear();
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00022550D1Ev);
@@ -2371,7 +2349,9 @@ void func_0000E274(SuJobEntry *e, void *job, s32 state) {
     e->cbArg0 = 0;
     e->job = job;
 }
-#else
+#endif
+
+#if FW_VERSION >= 260
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E274);
 #endif
 
@@ -2605,7 +2585,9 @@ void func_0000E500(SuJobMgr *mgr, s32 job) {
     func_0000E274(&t, (void *) job, 1);
     func_0000ECAC(&mgr->queues.back(), &t);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E500);
 #endif
 
@@ -2807,43 +2789,23 @@ void func_0000E9B8(SuList *l) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000E9B8);
 #endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 282) || FW_VERSION >= 350
-void func_0000E9F4(SuJobList *list) {
-    SuJobNode *end = list->head;
-    SuJobNode *node = end->next;
-    SuJobNode *next;
-
-    if (node != end) {
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            end = list->head;
-            node = next;
-        } while (next != end);
-    }
-    sce_paf_private_free2(end);
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
-void func_0000E9F4(SuJobList *list) {
-    SuJobNode *end = list->head;
-    SuJobNode *node = end->next;
-    SuJobNode *next;
-
-    if (node != end) {
-        do {
-            next = node->next;
-            sce_paf_private_free2(node);
-            end = list->head;
-            node = next;
-        } while (next != end);
-    }
-    sce_paf_private_free2(end);
-}
-#endif
-
 #if FW_VERSION >= 201
+void func_0000E9F4(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
+
+    if (node != end) {
+        do {
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
+    }
+    sce_paf_private_free2(end);
+}
+
 void func_0000EA4C(SuJobList *list) {
     SuJobNode *end = list->head;
     SuJobNode *node = end->next;
@@ -2912,21 +2874,7 @@ SuJobNode **func_0000D4E8(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
 }
 #endif
 
-#if FW_VERSION >= 350
-SuJobNode **func_0000ED50(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
-    SuJobNode *node = *pos;
-    SuJobNode *next = node->next;
-
-    next->prev = node->prev;
-    node->prev->next = next;
-    sce_paf_private_free2(node);
-    *ret = next;
-    l->count--;
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 282 && FW_VERSION < 350
+#if FW_VERSION >= 282
 SuJobNode **func_0000ED50(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
     SuJobNode *node = *pos;
     SuJobNode *next = node->next;

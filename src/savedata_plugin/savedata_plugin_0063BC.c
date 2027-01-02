@@ -194,28 +194,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000221AC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000221BC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022378_v150);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022348);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -327,7 +305,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000221AC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000221BC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_000213B0);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00022200);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0063BC", D_00020DB4);

@@ -196,11 +196,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_0002292C);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_0002293C);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00011F30(const char *arg0);
 
 extern "C" extern const char D_00022800[];
+#endif
 
+#if FW_VERSION == 152
 extern "C" s32 func_00013124(const char *dirName, s32 title, const char *data, u16 flag) {
     char path[0xE0];
     s32 r;
@@ -240,10 +242,6 @@ extern "C" s32 func_00013124(const char *dirName, s32 title, const char *data, u
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_00011F30(const char *arg0);
-
-extern "C" extern const char D_00022800[];
-
 extern "C" s32 func_00013124(const char *dirName, s32 title, const char *data, u16 flag) {
     char path[0xE0];
     s32 r;
@@ -345,7 +343,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022800);
 #endif
 
 #if FW_VERSION < 201
-
 extern "C" {
 extern s32 D_00021C04[];
 extern s32 (*D_00021CD0)(const char *, ...);
@@ -1263,7 +1260,6 @@ s32 func_00014D58(s32 h, u8 *buf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-
 extern "C" s32 func_00012E90(SuSfoData *obj, const u8 *buf) {
     void *entry;
     s32 i;

@@ -879,9 +879,11 @@ s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00015460(const char *a, const char *b) {
     char path[0x100];
     SceIoStat st;
@@ -897,8 +899,6 @@ extern "C" s32 func_00015460(const char *a, const char *b) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
-
 extern "C" s32 func_00014D5C_v103(const char *a, const char *b) {
     char path[0x100];
     SceIoStat st;
@@ -997,10 +997,12 @@ extern "C" s32 func_000142E8(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sceIoRmdir(const char *path);
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000155BC(const char *path, s32 depth) {
     char sub[0x100];
     SceIoDirent ent;
@@ -1059,10 +1061,6 @@ fail:
 }
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
-
-
-
-
 
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
@@ -1150,9 +1148,6 @@ fail:
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 sceIoRmdir(const char *path);
-extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-
 extern "C" s32 func_000148EC(const char *path, s32 depth) {
     char sub[0x100];
     SceIoDirent ent;
@@ -1211,10 +1206,6 @@ fail:
 }
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
-
-
-
-
 
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000150D4(const char *oldName, const char *newName) {
