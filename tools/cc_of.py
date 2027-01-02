@@ -9,6 +9,8 @@ for those versions (FW numbers, ranges inclusive):
 
     /* compiler: 1.7.1 */                    default (1.7.1 if absent)
     /* compiler[100-152]: 1.5.1 */      versions 1.00 to 1.52
+    /* compiler[150]: 1.5.1-nocmov */         1.5.1 without movz/movn under -mext (C only, never a default;
+                                             psp-compiler-ground cdb8847c9, see setup_toolchain.sh)
     /* cflags: -O2 -frename-registers */      default (-O2 if absent)
     /* cflags[100,150]: -Os */
     /* lang: c++ */                         default language (c if absent)
