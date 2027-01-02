@@ -6,7 +6,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -52,7 +51,6 @@ Class_00064BB8::Class_00064BB8()
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -67,7 +65,6 @@ Class_00064BB8::~Class_00064BB8() {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -320,52 +317,9 @@ s32 func_00023408(MsvQueOwner_18700 *a) {
     return 0;
 }
 
-s32 func_0002346C(MsvWorkerC *arg0) {
-    void *temp_s1;
-
-    temp_s1 = arg0->lock;
-    func_000250D4((VideoStateObj *)((s32) temp_s1));
-    arg0->flag14 = 0;
-    func_000250F0((VideoStateObj *)((s32) temp_s1));
-    return 0;
-}
-
 // symbol: func_000234B0
 
-s32 MsvQueOwner_18700::Post_000234B0(s32 a1, s32 a2, s32 a3) {
-    CMsg msg;
-
-    msg.type = 4;
-    msg.arg0 = a1;
-    msg.arg1 = a2;
-    msg.arg2 = a3;
-    que.Push(&msg);
-    return 0;
-}
-
 // symbol: func_000234EC
-
-s32 MsvQueOwner_18700::Post_000234EC(s32 a1) {
-    CMsg msg;
-
-    msg.type = 5;
-    msg.arg0 = a1;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
-
-s32 func_00023528(MsvWorkerC *arg0, s32 arg1) {
-    arg0->unk150 = arg1;
-    return 0;
-}
-
-s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
-    arg0->owner = arg1;
-    func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
-    return 0;
-}
 #endif
 
 #if FW_VERSION < 201
@@ -544,7 +498,7 @@ s32 func_0002346C(MsvWorkerC *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION < 152
 s32 func_0002346C(MsvWorkerC *arg0) {
     void *temp_s1;
 
@@ -556,7 +510,7 @@ s32 func_0002346C(MsvWorkerC *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 MsvQueOwner_18700::Post_000234B0(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
@@ -589,9 +543,7 @@ s32 func_00023534(MsvWorkerC *arg0, s32 arg1) {
     func_0001D340((s32) ((u8 *) arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
     void *au = pkt->au;
 
@@ -666,7 +618,6 @@ s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -677,7 +628,6 @@ s32 Obj230FC::Method_23560(AtracAu_23560 *pkt) {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -692,13 +642,11 @@ extern const char D_00064BA0[];
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"

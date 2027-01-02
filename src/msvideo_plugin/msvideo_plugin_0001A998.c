@@ -589,22 +589,11 @@ namespace paf {
 struct Wgt1B5C8 {
     virtual bool IsInherit(const char *);
 };
-
-extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
-
-extern "C" void func_0001B5C8(VideoStateObj *arg0) {
-    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
-    if (__builtin_expect(w != NULL, 0)) {
-        arg0->unk20 = (s32)(
-            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
-            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
-            : NULL);
-    }
-}
 #endif
 
 #if FW_VERSION < 201
+extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
+
 extern "C" vsh::MessageDialog *sceVshCommonGui_FE305D6D(paf::PhWidget *scene, VWStr *msg, s32 type, void (*cb)(void), s32 arg);
 
 struct MsgBox1B674 {
@@ -625,9 +614,9 @@ struct VWStrLocal_1B674 {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 namespace paf {
 }
+#endif
 
-extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
-
+#if FW_VERSION < 201
 extern "C" void func_0001B5C8(VideoStateObj *arg0) {
     paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
     if (__builtin_expect(w != NULL, 0)) {
@@ -638,9 +627,7 @@ extern "C" void func_0001B5C8(VideoStateObj *arg0) {
             : NULL);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
     if (o->enabled == 0) {
         return;
@@ -700,34 +687,12 @@ void func_0001B830(struct W_1B830 *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
-inline void Page1BF00::Close() {
-    if (b10 && v24() != 0) {
-        vC();
-        Page1BF00 *prev = 0;
-        if (b18 && func_0000EF10(this) == 0) {
-            prev = (Page1BF00 *)func_0000EFE4(this);
-        }
-        b10 = false;
-        w14 = 0;
-        if (prev != 0 && func_0000EF10(prev) == 0) {
-            prev->v28();
-            prev->v18();
-        }
-    }
-}
-#endif
-
-#if FW_VERSION < 201
 struct Ev168B0 {
     u8 pad[0x1C];
     s32 type;
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 inline void Page1BF00::Close() {
     if (b10 && v24() != 0) {
         vC();
@@ -743,9 +708,7 @@ inline void Page1BF00::Close() {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
     if (ev->type != 2) return;
     Page1BF00 *p = D_0007E590;

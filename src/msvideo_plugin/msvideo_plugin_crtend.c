@@ -7,41 +7,30 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-void func_00043680(s32 a0) {
-    s32 o = *(s32 *)(a0 + 8);
+void func_00043680(VideoStateObj *obj) {
+    s32 o = obj->unk08;
     if (o != 0) func_00041C08((void *)o);
-    func_00041C08((void *)a0);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" void func_0005DE98(struct S5DE98 *obj);
-
-extern "C" void func_0005D68C(s32 a0);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
-extern "C" void func_0005DE98(struct S5DE98 *obj);
-extern "C" void func_0005D68C(s32 a0);
-#endif
-
-#if FW_VERSION < 201
-void func_0005D68C(s32 a0) {
-    func_00043808(a0 + 0x98);
-    func_00043734(a0 + 0x7C);
-    s32 p = *(s32 *)(a0 + 0x28C);
-    if (__builtin_expect(p != 0, 0)) {
-        func_0005D648((VideoStateObj *)((void *)p));
-    }
-    p = *(s32 *)(a0 + 0x288);
-    if (__builtin_expect(p != 0, 0)) {
-        func_0005DE98((void *)p);
-    }
-    func_00041C08((void *)a0);
+    func_00041C08(obj);
 }
 
-void func_00043734(s32 arg0) {
-    func_00043750(arg0 + 8);
+extern "C" void func_0005DE98(struct S5DE98 *obj);
+
+void func_0005D68C(Mp4TrakBox *trak) {
+    func_00043808(&trak->mdia);
+    func_00043734(&trak->edts);
+    Mp4TrefBox *tref = trak->tref;
+    if (__builtin_expect(tref != 0, 0)) {
+        func_0005D648((VideoStateObj *)tref);
+    }
+    Mp4UdtaBox *udta = trak->udta;
+    if (__builtin_expect(udta != 0, 0)) {
+        func_0005DE98((struct S5DE98 *)udta);
+    }
+    func_00041C08(trak);
+}
+
+void func_00043734(Mp4EdtsBox *edts) {
+    func_00043750((VideoStateObj *)&edts->elstSize);
 }
 
 s32 func_00043750(VideoStateObj *arg0) {
@@ -76,70 +65,35 @@ void func_0005D78C(VideoStateObj *arg0) {
     func_00041C08(arg0);
 }
 
-void func_00043808(s32 arg0) {
-    func_0005D7EC(arg0 + 0x94);
+void func_00043808(Mp4MdiaBox *mdia) {
+    func_0005D7EC(&mdia->minf);
 }
 
-void func_0005D7EC(s32 arg0) {
-    s32 *v;
-    func_00043888(arg0 + 0x2C);
-    v = *(s32 **) (arg0 + 0x158);
-    if (v != (s32 *) (arg0 + 0x4C)) {
-        if (__builtin_expect(v != 0, 0)) {
-            func_0005D964((O5D964 *)v);
+void func_0005D7EC(Mp4MinfBox *minf) {
+    Mp4StblBox *stbl;
+    func_00043888(&minf->dinf);
+    stbl = minf->extStbl;
+    if (stbl != &minf->stbl) {
+        if (__builtin_expect(stbl != 0, 0)) {
+            func_0005D964(stbl);
         }
     }
-    *(s32 *) (arg0 + 0x158) = 0;
-    func_00043978(arg0 + 0x4C);
+    minf->extStbl = 0;
+    func_00043978(&minf->stbl);
 }
 
-void func_00043888(s32 arg0) {
-    func_000438A4(arg0 + 8);
+void func_00043888(Mp4DinfBox *dinf) {
+    func_000438A4(&dinf->dref);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-struct Item438A4 {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
-
-struct S438A4 {
-    u8 p0[0xC];
-    u32 fC;
-    u32 f10;
-    Item438A4 *f14;
-};
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
-struct Item438A4 {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
-struct S438A4 {
-    u8 p0[0xC];
-    u32 fC;
-    u32 f10;
-    Item438A4 *f14;
-};
-#endif
-
-#if FW_VERSION < 201
-extern "C" void func_000438A4(struct S438A4 *obj) {
-    for (u16 i = 0; i < obj->fC; i++) {
-        if (obj->f14 != 0 && obj->f14[i].f0 != 0) {
-            func_00043948((VideoStateObj *)(&obj->f14[i]));
+extern "C" void func_000438A4(Mp4DrefBox *dref) {
+    for (u16 i = 0; i < dref->count; i++) {
+        if (dref->entries != 0 && dref->entries[i].size != 0) {
+            func_00043948((VideoStateObj *)(&dref->entries[i]));
         }
     }
-    if (obj->f14 != 0) {
-        func_00041C08(obj->f14);
+    if (dref->entries != 0) {
+        func_00041C08(dref->entries);
     }
 }
 
@@ -154,42 +108,28 @@ void func_00043948(VideoStateObj *arg0) {
     }
 }
 
-void func_00043978(s32 arg0) {
-    func_00049388((Obj49388 *)arg0);
-    func_00043BC4((struct O43BC4 *)(arg0 + 8));
-    func_0005D9EC((VideoStateObj *)(arg0 + 0x24));
-    func_0005DA1C((VideoStateObj *)(arg0 + 0x48));
-    func_0005DA4C((VideoStateObj *)(arg0 + 0x6C));
-    func_0005DA7C((VideoStateObj *)(arg0 + 0x90));
-    func_0005DAAC((VideoStateObj *)(arg0 + 0xB4));
-    func_0005D9BC((VideoStateObj *)(arg0 + 0xD8));
+void func_00043978(Mp4StblBox *stbl) {
+    func_00049388((Obj49388 *)stbl);
+    func_00043BC4((struct O43BC4 *)&stbl->stsd);
+    func_0005D9EC((VideoStateObj *)&stbl->stts);
+    func_0005DA1C((VideoStateObj *)&stbl->stss);
+    func_0005DA4C((VideoStateObj *)&stbl->stsc);
+    func_0005DA7C((VideoStateObj *)&stbl->stsz);
+    func_0005DAAC((VideoStateObj *)&stbl->stco);
+    func_0005D9BC((VideoStateObj *)&stbl->ctts);
 }
-#endif
 
-#if FW_VERSION == 152
-extern "C" void func_00043978(s32 arg0);
-#endif
-
-#if FW_VERSION < 201
-struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_00043978(s32 arg0);
-#endif
-
-#if FW_VERSION < 201
-extern "C" void func_0005D964(O5D964 *o) {
-    func_00049388((Obj49388 *)o);
-    u32 n = o->n;
+extern "C" void func_0005D964(Mp4StblBox *stbl) {
+    func_00049388((Obj49388 *)stbl);
+    u32 n = stbl->stsd.count;
     u32 i = 0;
     if (n != 0) {
         do { i++; } while (i < n);
-        o->f1C = 0;
+        stbl->stsd.entries = 0;
     }
-    o->n = 0;
-    func_00043978(o);
-    func_00041C08(o);
+    stbl->stsd.count = 0;
+    func_00043978(stbl);
+    func_00041C08(stbl);
 }
 
 s32 func_0005D9BC(VideoStateObj *arg0) {
@@ -505,19 +445,20 @@ s32 func_0005E228(struct Unk_func_0005E228_0 *arg0, s32 arg1) {
     return var_v1;
 }
 
-s32 func_00044204(s32 a, s32 b, s32 *out) {
-    u32 n = *(s32 *)(b + 0xC);
+/* finds the entry with an id */
+s32 func_00044204(s32 id, Mp4DrefBox *dref, Mp4UrlBox **out) {
+    u32 n = dref->count;
     u32 i = 0;
-    s32 p;
+    Mp4UrlBox *p;
     if (n != 0) {
-        p = *(s32 *)(b + 0x14);
+        p = dref->entries;
         do {
-            if (*(u16 *)(p + 0x10) == a) {
+            if (p->index == id) {
                 *out = p;
                 return 0;
             }
             i++;
-            p += 0x14;
+            p++;
         } while (i < n);
     }
     return 0x5001;
@@ -561,31 +502,31 @@ extern "C" void func_0005E278(Moov5E278 *obj) {
 }
 
 extern "C" void func_0005E398(Mp4TrakBox *arg0) {
-    s32 *temp_a0;
-    s32 *temp_a0_2;
+    Mp4TrefBox *tref;
+    Mp4UdtaBox *udta;
 
     arg0->size = 8;
     if (arg0->tkhdSize != 0) {
         arg0->tkhdSize = 0x5C;
         arg0->size = 0x64;
     }
-    if (arg0->edtsSize != 0) {
-        func_0004447C((Mp4EdtsBox *)((u8 *)arg0 + 0x7C));
-        arg0->size = (s32) (arg0->size + arg0->edtsSize);
+    if (arg0->edts.size != 0) {
+        func_0004447C(&arg0->edts);
+        arg0->size = (s32) (arg0->size + arg0->edts.size);
     }
-    if (arg0->mdiaSize != 0) {
-        func_0005E520((Mp4MdiaBox *)((u8 *)arg0 + 0x98));
-        arg0->size = (s32) (arg0->size + arg0->mdiaSize);
+    if (arg0->mdia.size != 0) {
+        func_0005E520(&arg0->mdia);
+        arg0->size = (s32) (arg0->size + arg0->mdia.size);
     }
-    temp_a0 = arg0->tref;
-    if (__builtin_expect(temp_a0 != NULL, 0)) {
-        func_00044448((Mp4TrefBox *)(temp_a0));
-        arg0->size = (s32) (arg0->size + *arg0->tref);
+    tref = arg0->tref;
+    if (__builtin_expect(tref != NULL, 0)) {
+        func_00044448(tref);
+        arg0->size = (s32) (arg0->size + arg0->tref->size);
     }
-    temp_a0_2 = arg0->udta;
-    if (__builtin_expect(temp_a0_2 != NULL, 0)) {
-        func_0005E964((Mp4UdtaBox *)(temp_a0_2));
-        arg0->size = (s32) (arg0->size + *arg0->udta);
+    udta = arg0->udta;
+    if (__builtin_expect(udta != NULL, 0)) {
+        func_0005E964(udta);
+        arg0->size = (s32) (arg0->size + arg0->udta->size);
     }
 }
 
@@ -605,7 +546,7 @@ void func_00044448(Mp4TrefBox *arg0_) {
 void func_0004447C(Mp4EdtsBox *arg0_) {
     arg0_->size = 8;
     if (arg0_->elstSize != 0) {
-        func_000444CC((Mp4ElstBox *)((u8 *)arg0_ + 8));
+        func_000444CC((Mp4ElstBox *)&arg0_->elstSize);
         arg0_->size = (s32) (arg0_->size + arg0_->elstSize);
     }
 }
@@ -618,9 +559,9 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
     s32 temp_v0;
 
     arg0_->size = 8;
-    if (arg0_->minfSize != 0) {
-        func_0005E5BC((Mp4MinfBox *)((u8 *)arg0_ + 0x94));
-        arg0_->size = (s32) (arg0_->size + arg0_->minfSize);
+    if (arg0_->minf.size != 0) {
+        func_0005E5BC(&arg0_->minf);
+        arg0_->size = (s32) (arg0_->size + arg0_->minf.size);
     }
     if (arg0_->mdhdSize != 0) {
         arg0_->mdhdSize = 0x20;
@@ -634,7 +575,7 @@ void func_0005E520(Mp4MdiaBox *arg0_) {
 }
 
 void func_0005E5BC(Mp4MinfBox *arg0) {
-    s32 *temp_a0;
+    Mp4StblBox *stbl;
 
     arg0->size = 8;
     if (arg0->vmhdSize != 0) {
@@ -645,156 +586,132 @@ void func_0005E5BC(Mp4MinfBox *arg0) {
         arg0->smhdSize = 0x10;
         arg0->size = (s32) (arg0->size + 0x10);
     }
-    if (arg0->dinfSize != 0) {
-        func_0005EA5C((Mp4DinfBox *)((u8 *)arg0 + 0x2C));
-        arg0->size = (s32) (arg0->size + arg0->dinfSize);
+    if (arg0->dinf.size != 0) {
+        func_0005EA5C(&arg0->dinf);
+        arg0->size = (s32) (arg0->size + arg0->dinf.size);
     }
-    temp_a0 = arg0->extStbl;
-    if (__builtin_expect(temp_a0 == NULL, 1)) {
-        if (arg0->stblSize != 0) {
-            func_0005E698((Mp4StblBox *)((u8 *)arg0 + 0x4C));
-            arg0->size = (s32) (arg0->size + arg0->stblSize);
+    stbl = arg0->extStbl;
+    if (__builtin_expect(stbl == NULL, 1)) {
+        if (arg0->stbl.size != 0) {
+            func_0005E698(&arg0->stbl);
+            arg0->size = (s32) (arg0->size + arg0->stbl.size);
         }
     } else {
-        func_0005E698((Mp4StblBox *)(temp_a0));
-        arg0->size = (s32) (arg0->size + *arg0->extStbl);
+        func_0005E698(stbl);
+        arg0->size = (s32) (arg0->size + arg0->extStbl->size);
     }
 }
 
 void func_0005E698(Mp4StblBox *arg0_) {
     func_0003EB88((Ob3EB88 *)arg0_);
-    if (arg0_->stsdSize != 0) {
-        func_000446AC((struct Stsd446AC *)((u8 *)arg0_ + 8));
-        arg0_->size = (s32) (arg0_->size + arg0_->stsdSize);
+    if (arg0_->stsd.size != 0) {
+        func_000446AC(&arg0_->stsd);
+        arg0_->size = (s32) (arg0_->size + arg0_->stsd.size);
     }
 }
 
-struct Track446AC {
-    u32 size;
-    u8 pad04[0xC];
-    u32 type;
-    u8 pad14[0xC];
-    u16 *m20;
-    u32 *m24;
-    u32 *m28[3];
-};
-
-struct Stsd446AC {
-    u32 size;
-    u8 pad04[0x8];
-    u32 count;
-    u32 pad10;
-    Track446AC *tracks;
-};
-
-extern "C" void func_000446AC(Stsd446AC *obj) {
-    obj->size = 0x10;
-    for (u16 i = 0; i < obj->count; i++) {
-        Track446AC *t = (Track446AC *)(i * sizeof(Track446AC) + (u32)obj->tracks);
-        if (t->size == 0) {
+extern "C" void func_000446AC(Mp4StsdBox *stsd) {
+    stsd->size = 0x10;
+    for (u16 i = 0; i < stsd->count; i++) {
+        Mp4SampleDesc *desc = (Mp4SampleDesc *)(i * sizeof(Mp4SampleDesc) + (u32) stsd->entries);
+        if (desc->size == 0) {
             continue;
         }
-        switch (t->type) {
+        switch (desc->handler) {
         case 0x76696465:
-            t->size = 0x56;
+            desc->size = 0x56;
             break;
         case 0x736F756E:
-            if (*t->m20 == 0) {
-                t->size = 0x24;
+            if (*(u16 *) desc->sampleEntry == 0) {
+                desc->size = 0x24;
             } else {
-                t->size = 0x34;
+                desc->size = 0x34;
             }
             break;
         }
         for (u32 j = 0; j < 3; j++) {
-            if (t->m28[j] != NULL) {
-                t->size += *t->m28[j];
+            if (desc->boxes[j] != NULL) {
+                desc->size += desc->boxes[j]->size;
             }
         }
-        if (t->m24 != NULL) {
-            t->size += *t->m24;
+        if (desc->esds != NULL) {
+            desc->size += desc->esds->size;
         }
-        obj->size += t->size;
+        stsd->size += desc->size;
     }
 }
 
 void func_0005E964(Mp4UdtaBox *arg0_) {
     arg0_->size = 0x18;
-    if (arg0_->sub18Size != 0) {
-        func_0005E9DC((u8 *)arg0_ + 0x18);
-        arg0_->size = (s32) (arg0_->size + arg0_->sub18Size);
+    if (arg0_->titles.size != 0) {
+        func_0005E9DC(&arg0_->titles);
+        arg0_->size = (s32) (arg0_->size + arg0_->titles.size);
     }
-    if (arg0_->sub2CSize != 0) {
-        func_0005EA1C((u8 *)arg0_ + 0x2C);
-        arg0_->size = (s32) (arg0_->size + arg0_->sub2CSize);
-    }
-}
-
-void func_0005E9DC(u8 *a0) {
-    u32 n = *(u16 *)(a0 + 8);
-    u32 i = 0;
-    *(s32 *)a0 = 10;
-    if (n != 0) {
-        u8 *p = *(u8 **)(a0 + 0x10);
-        s32 t = 10;
-        do {
-            t += *(u16 *)p;
-            i++;
-            p += 0x2C;
-        } while (i < n);
-        *(s32 *)a0 = t;
+    if (arg0_->meta.size != 0) {
+        func_0005EA1C(&arg0_->meta);
+        arg0_->size = (s32) (arg0_->size + arg0_->meta.size);
     }
 }
 
-void func_0005EA1C(u8 *a0) {
-    u32 n = *(u16 *)(a0 + 8);
+void func_0005E9DC(Mp4TitleBox *box) {
+    u32 n = box->count;
     u32 i = 0;
-    *(s32 *)a0 = 10;
+    box->size = 10;
     if (n != 0) {
-        u8 *p = *(u8 **)(a0 + 0x10);
+        Mp4TitleItem *item = box->items;
         s32 t = 10;
         do {
-            t += *(u16 *)p;
+            t += item->size;
             i++;
-            p += 0x10;
+            item++;
         } while (i < n);
-        *(s32 *)a0 = t;
+        box->size = t;
+    }
+}
+
+void func_0005EA1C(Mp4MetaBox *box) {
+    u32 n = box->count;
+    u32 i = 0;
+    box->size = 10;
+    if (n != 0) {
+        Mp4MetaItem *item = box->items;
+        s32 t = 10;
+        do {
+            t += item->size;
+            i++;
+            item++;
+        } while (i < n);
+        box->size = t;
     }
 }
 
 void func_0005EA5C(Mp4DinfBox *arg0_) {
     arg0_->size = 8;
-    if (arg0_->drefSize != 0) {
-        func_0005EAAC((struct O5EAAC *)((u8 *)arg0_ + 8));
-        arg0_->size = (s32) (arg0_->size + arg0_->drefSize);
+    if (arg0_->dref.size != 0) {
+        func_0005EAAC(&arg0_->dref);
+        arg0_->size = (s32) (arg0_->size + arg0_->dref.size);
     }
 }
 
-struct E5EAAC { s32 w0; u8 p4[0x10]; };
-struct O5EAAC { s32 w0; u8 p4[8]; u32 n; s32 w10; E5EAAC *arr; };
-extern "C" void func_0005EB40(s32 *a0);
-
-extern "C" void func_0005EAAC(O5EAAC *o) {
+extern "C" void func_0005EAAC(Mp4DrefBox *dref) {
     u16 i;
-    o->w0 = 0x10;
-    for (i = 0; i < o->n; i++) {
-        if (o->arr[i].w0 != 0) {
-            func_0005EB40((s32 *) &o->arr[i]);
-            o->w0 += o->arr[i].w0;
+    dref->size = 0x10;
+    for (i = 0; i < dref->count; i++) {
+        if (dref->entries[i].size != 0) {
+            func_0005EB40(&dref->entries[i]);
+            dref->size += dref->entries[i].size;
         }
     }
 }
 
-extern "C" void func_0005EB40(s32 *a0);
-
-void func_0005EB40(s32 *a0) {
-    if (*(u8 *)((s32)a0 + 0xB) == 0 && a0[1] == 0x75726C20) {
-        a0[0] = 0xC;
-        if (a0[3] != 0) {
-            a0[0] += sce_paf_private_strlen((const char *)a0[3]) + 1;
+void func_0005EB40(Mp4UrlBox *url) {
+    if (url->flags[2] == 0 && url->type == 0x75726C20) {
+        url->size = 0xC;
+        if (url->location != 0) {
+            url->size += sce_paf_private_strlen(url->location) + 1;
         }
     } else {
-        a0[0] = 0xC;
+        url->size = 0xC;
     }
 }
 

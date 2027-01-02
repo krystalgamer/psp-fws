@@ -528,12 +528,6 @@ public:
     static void *private_malloc(u32);
 };
 /* one entry of the OSW task table */
-typedef struct OswTask {
-    u8 pad0[0x30];
-    s32 task;
-    s32 threadId;
-    u8 running;
-} OswTask;
 struct PlayerIf;
 struct PlayerIfVt {
     u8 pad0[0xAC];
@@ -5857,7 +5851,7 @@ s32 func_00025E54(s32 *arg0);
 void *func_00025E5C(s32 **arg0, s32 arg1);
 void **func_00025EAC(void *arg0, s32 arg1);
 extern "C" void **func_00025EFC(u8 *l, s32 i);
-s32 func_00025F44(s32 arg0, s32 arg1);
+PsLN *func_00025F44(PsLL *list, s32 index);
 void func_00025F8C(VecHeader *arg0);
 void func_00025FC8(VecHeader *arg0);
 s32 func_00026004(s32 *);
@@ -6127,7 +6121,7 @@ void func_0002AF20(s32 **arg0);
 s32 func_0002AF30(s32 arg0);
 void func_0002AF48(void *arg0);
 extern "C" void **func_0002AFE4(u8 *l, s32 i);
-s32 func_0002B02C(s32 arg0, s32 arg1);
+PsLN *func_0002B02C(PsLL *list, s32 index);
 void func_0002B074(s32 **arg0);
 void func_0002B09C(s32 **arg0);
 void func_0002B0C4(s32 **arg0);
@@ -6226,15 +6220,15 @@ s32 func_0002D1E4(s32, s32);
 void func_0002D260(void);
 void func_0002D280(void);
 #if FW_VERSION < 201
-s32 *func_0002D2A0(void *, s32);
+MutexParam *func_0002D2A0(PsLL *list, s32 index);
 #else
 s32 func_0002D2A0(void);
 #endif
-s32 func_0002D444(s32 arg0, s32 arg1);
+PsLN *func_0002D444(PsLL *list, s32 index);
 void func_0002D48C(void *arg0);
 void func_0002D4A4(s32 **arg0);
 void func_0002D4B4(s32 **arg0);
-s32 func_0002D4DC(s32, s32);
+taskManagementItem *func_0002D4DC(s32 task, s32 *index);
 void func_0002D768(void);
 s32 func_0002DA3C(void);
 s32 func_0002DAF4(s32 arg0);
@@ -6249,11 +6243,11 @@ s32 func_0002DC64(VideoStateObj *arg0, s32 arg1);
 void func_0002DCD8(void);
 void func_0002DCF8(void);
 #if FW_VERSION < 201
-OswTask *func_0002DD18(void *, s32);
+taskManagementItem *func_0002DD18(PsLL *list, s32 index);
 #else
 s32 func_0002DD18(void);
 #endif
-s32 func_0002DEBC(s32 arg0, s32 arg1);
+PsLN *func_0002DEBC(PsLL *list, s32 index);
 void func_0002DF04(void *arg0);
 void func_0002DF1C(s32 **arg0);
 void func_0002DF2C(s32 **arg0);

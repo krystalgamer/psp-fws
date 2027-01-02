@@ -222,7 +222,7 @@ struct Obj42AF8 {
     Sub84_42AF8 *f84;
 };
 
-extern "C" s32 func_00042C0C(s32, u32, u32 = 0);
+extern "C" s32 func_00042C0C(Mp4TrakBox *, u32, u32 = 0);
 
 extern "C" s32 func_00042AF8(struct Obj42AF8 *obj, u32 tag, s32 idx) {
     if (obj == 0) {
@@ -260,43 +260,43 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0002BAAC);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00042CD8(s32, u32);
+extern "C" s32 func_00042CD8(Mp4MdiaBox *, u32);
 #endif
 
 #if FW_VERSION < 152
-extern "C" s32 func_00042C0C(s32 a0, u32 a1, u32 a2) {
+extern "C" s32 func_00042C0C(Mp4TrakBox *trak, u32 a1, u32 a2) {
     s32 v;
     s32 r;
     switch (a1) {
     case 0x65647473:
-        v = *(s32 *)(a0 + 0x7C);
+        v = trak->edts.size;
     blk:
         r = 0;
         if (v == 0) r = 0x5001;
         break;
     case 0x656C7374:
-        v = *(s32 *)(a0 + 0x84);
+        v = trak->edts.elstSize;
         goto blk;
     case 0x6D646961:
-        v = *(s32 *)(a0 + 0x98);
+        v = trak->mdia.size;
         goto blk;
     case 0x746B6864:
-        v = *(s32 *)(a0 + 0xC);
+        v = trak->tkhdSize;
         goto blk;
     case 0x74726566:
-        v = *(s32 *)(a0 + 0x28C);
+        v = (s32) trak->tref;
         goto blk;
     case 0x73796E63:
-        a0 = *(s32 *)(a0 + 0x28C);
-        if (a0 == 0) {
+        trak = (Mp4TrakBox *) trak->tref;   /* the parameter is used again for the 'tref' box */
+        if (trak == 0) {
             r = 0x5001;
             break;
         }
-        v = *(s32 *)(a0 + 8);
+        v = (s32) ((Mp4TrefBox *) trak)->ref;
         goto blk;
     default:
         r = 0;
-        v = func_00042CD8(a0 + 0x98, a1);
+        v = func_00042CD8(&trak->mdia, a1);
         if (v != 0) r = 0x5001;
         break;
     }
@@ -309,42 +309,42 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042C0C);
 #endif
 
 #if FW_VERSION < 280
-extern "C" s32 func_00042D58(struct Obj42D58 *a0, s32);
+extern "C" s32 func_00042D58(Mp4MinfBox *minf, s32);
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00042C0C(s32 a0, u32 a1, u32 a2) {
+extern "C" s32 func_00042C0C(Mp4TrakBox *trak, u32 a1, u32 a2) {
     s32 v;
     s32 r;
     switch (a1) {
     case 0x65647473:
-        v = *(s32 *)(a0 + 0x7C);
+        v = trak->edts.size;
     blk:
         r = 0;
         if (v == 0) goto err;
         break;
     case 0x656C7374:
-        v = *(s32 *)(a0 + 0x84);
+        v = trak->edts.elstSize;
         goto blk;
     case 0x6D646961:
-        v = *(s32 *)(a0 + 0x98);
+        v = trak->mdia.size;
         goto blk;
     case 0x746B6864:
-        v = *(s32 *)(a0 + 0xC);
+        v = trak->tkhdSize;
         goto blk;
     case 0x74726566:
-        v = *(s32 *)(a0 + 0x28C);
+        v = (s32) trak->tref;
         goto blk;
     case 0x73796E63:
-        a0 = *(s32 *)(a0 + 0x28C);
-        if (a0 == 0) {
+        trak = (Mp4TrakBox *) trak->tref;   /* the parameter is used again for the 'tref' box */
+        if (trak == 0) {
             r = 0x5001;
             break;
         }
-        v = *(s32 *)(a0 + 8);
+        v = (s32) ((Mp4TrefBox *) trak)->ref;
         goto blk;
     default:
-        v = func_00042CD8(a0 + 0x98, a1);
+        v = func_00042CD8(&trak->mdia, a1);
         r = 0;
         if (v == 0) break;
     err:
@@ -356,26 +356,26 @@ extern "C" s32 func_00042C0C(s32 a0, u32 a1, u32 a2) {
 #endif
 
 #if FW_VERSION < 280
-extern "C" s32 func_00042CD8(s32 a0, u32 a1) {
+extern "C" s32 func_00042CD8(Mp4MdiaBox *mdia, u32 a1) {
     s32 v;
     s32 r;
     switch (a1) {
     case 0x68646C72:
-        v = *(s32 *)(a0 + 0x30);
+        v = mdia->hdlrSize;
     blk:
         r = 0;
         if (v == 0) r = 0x5001;
         break;
     default:
         r = 0;
-        v = func_00042D58(a0 + 0x94, a1);
+        v = func_00042D58(&mdia->minf, a1);
         if (v != 0) r = 0x5001;
         break;
     case 0x6D696E66:
-        v = *(s32 *)(a0 + 0x94);
+        v = mdia->minf.size;
         goto blk;
     case 0x6D646864:
-        v = *(s32 *)(a0 + 8);
+        v = mdia->mdhdSize;
         goto blk;
     }
     return r;
@@ -385,47 +385,35 @@ extern "C" s32 func_00042CD8(s32 a0, u32 a1) {
 #if FW_VERSION < 201
 extern "C" s32 func_000350F8(struct Obj350F8 *obj, u32, u32);
 
-struct Obj42D58 {
-    u8 pad0[8];
-    s32 vmhd;
-    u8 padC[0x10];
-    s32 smhd;
-    u8 pad20[0xC];
-    s32 dinf;
-    s32 unk30;
-    s32 dref;
-    u8 pad38[0x14];
-    s32 stbl;
-};
 #endif
 
 #if FW_VERSION < 152
-extern "C" s32 func_00042D58(struct Obj42D58 *a0, s32 a1_) {
+extern "C" s32 func_00042D58(Mp4MinfBox *minf, s32 a1_) {
     u32 a1 = (u32)a1_;
     s32 v;
     s32 r;
     switch (a1) {
     case 0x64696E66:
-        v = a0->dinf;
+        v = minf->dinf.size;
     blk:
         r = 0;
         if (v == 0) r = 0x5001;
         break;
     case 0x64726566:
-        v = a0->dref;
+        v = minf->dinf.dref.size;
         goto blk;
     case 0x7374626C:
-        v = a0->stbl;
+        v = minf->stbl.size;
         goto blk;
     case 0x766D6864:
-        v = a0->vmhd;
+        v = minf->vmhdSize;
         goto blk;
     case 0x736D6864:
-        v = a0->smhd;
+        v = minf->smhdSize;
         goto blk;
     default:
         r = 0;
-        v = ((s32 (*)(s32, u32))func_000350F8)((s32)&a0->stbl, a1);
+        v = ((s32 (*)(s32, u32))func_000350F8)((s32)&minf->stbl, a1);
         if (v != 0) r = 0x5001;
         break;
     }
@@ -463,31 +451,31 @@ struct Obj350F8 {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00042D58(struct Obj42D58 *a0, s32 a1_) {
+extern "C" s32 func_00042D58(Mp4MinfBox *minf, s32 a1_) {
     u32 a1 = (u32)a1_;
     s32 v;
     s32 r;
     switch (a1) {
     case 0x64696E66:
-        v = a0->dinf;
+        v = minf->dinf.size;
     blk:
         r = 0;
         if (v == 0) goto err;
         break;
     case 0x64726566:
-        v = a0->dref;
+        v = minf->dinf.dref.size;
         goto blk;
     case 0x7374626C:
-        v = a0->stbl;
+        v = minf->stbl.size;
         goto blk;
     case 0x766D6864:
-        v = a0->vmhd;
+        v = minf->vmhdSize;
         goto blk;
     case 0x736D6864:
-        v = a0->smhd;
+        v = minf->smhdSize;
         goto blk;
     default:
-        v = ((s32 (*)(s32, u32))func_000350F8)((s32)&a0->stbl, a1);
+        v = ((s32 (*)(s32, u32))func_000350F8)((s32)&minf->stbl, a1);
         r = 0;
         if (v == 0) break;
     err:
@@ -683,66 +671,12 @@ struct Trak42FEC {
     u8 pad88[0x8];
     u32 elstCount;
 };
-#endif
 
-#if FW_VERSION < 152
-s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
-    Moov42FEC *self = this;
-    if (func_0004351C(a1, a2, startTs, 1) != 0) {
-        return 0x5001;
-    }
-    for (u32 i = 0; i < self->numTracks; i++) {
-        if (func_00042278((s32)self, i) != 0) {
-            if (func_00042AF8((s32)self, 0x656C7374, i) == 0x5001 ||
-                (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001 &&
-                 func_00042278((s32)self, i)->elstCount == 0)) {
-                if (startTs < func_00042278((s32)self, i)->duration &&
-                    func_00042278((s32)self, i)->duration <= endTs) {
-                    if (func_0004351C(a1, a2, func_00042278((s32)self, i)->duration, 1) != 0) {
-                        return 0x5001;
-                    }
-                }
-            }
-            if (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001) {
-                u32 acc = 0;
-                if (func_00042278((s32)self, i)->elstCount != 0) {
-                    for (u32 j = 0; j < func_00042278((s32)self, i)->elstCount; j++) {
-                        u32 mediaTime, segDur;
-                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 1, (s32)&mediaTime);
-                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 0, (s32)&segDur);
-                        if ((s32)mediaTime != -1) {
-                            if (startTs < acc && acc < endTs) {
-                                if (func_0004351C(a1, a2, acc, 1) != 0) {
-                                    return 0x5001;
-                                }
-                            }
-                            if (startTs < acc + segDur && acc + segDur <= endTs) {
-                                if (func_0004351C(a1, a2, acc + segDur, 1) != 0) {
-                                    return 0x5001;
-                                }
-                            }
-                        }
-                        acc += segDur;
-                    }
-                }
-            }
-        }
-    }
-    if (func_0004351C(a1, a2, endTs, 1) != 0) {
-        return 0x5001;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
 struct Entry4351C {
     u32 key;
     s32 val;
 };
-#endif
 
-#if FW_VERSION == 152
 s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
     Moov42FEC *self = this;
     if (func_0004351C(a1, a2, startTs, 1) != 0) {
@@ -765,8 +699,8 @@ s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
                 if (func_00042278((s32)self, i)->elstCount != 0) {
                     for (u32 j = 0; j < func_00042278((s32)self, i)->elstCount; j++) {
                         u32 mediaTime, segDur;
-                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 1, (s32)&mediaTime);
-                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 0, (s32)&segDur);
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->edts.elstSize, j, 1, (s32)&mediaTime);
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->edts.elstSize, j, 0, (s32)&segDur);
                         if ((s32)mediaTime != -1) {
                             if (startTs < acc && acc < endTs) {
                                 if (func_0004351C(a1, a2, acc, 1) != 0) {
@@ -920,7 +854,7 @@ s32 func_00035B14(VideoStateObj *obj) {
     if (obj->unk98 == 0) {
         var_v0 = obj->unk00;
     } else {
-        func_0005EBB0((struct S5EBB0 *)((u8 *)obj + 0x98));
+        func_0005EBB0((struct S5EBB0 *)&obj->unk98);
         var_v0 = obj->unk00;
     }
     if (var_v0 == 0) {
@@ -1385,36 +1319,6 @@ s32 func_00036458(u32 *arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_0003648C(s32 arg0) {
-    s32 var_s1;
-    s32 var_s4;
-    u16 temp_a0;
-    u32 var_s2;
-    MsvSubEntry34 *temp_a2;
-    void *temp_a2_2;
-    VideoStateObj *temp_s0;
-
-    var_s4 = 0;
-    temp_s0 = (VideoStateObj *)(arg0 + 0x178);
-    var_s2 = 0;
-    if ((u32)temp_s0->unk14 != 0) {
-        var_s1 = 0;
-        do {
-            var_s2 += 1;
-            temp_a2 = (MsvSubEntry34 *)(var_s1 + temp_s0->unk1C);
-            temp_a0 = temp_a2->unk0E;
-            temp_a2_2 = (u8 *)temp_a2 + 0x14;
-            var_s1 += 0x34;
-            if (func_00044204(temp_a0, arg0 + 0x160, temp_a2_2) != 0) {
-                var_s4 = 1;
-            }
-        } while (var_s2 < (u32) temp_s0->unk14);
-    }
-    return var_s4 == 1 ? 0x5001 : 0;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 280
 s32 func_00044274(u32 *arg0, u32 arg1) {
     s32 var_a2;
@@ -1452,39 +1356,22 @@ struct List44358 {
     Entry44358 *entries;
     s32 Method_44358(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6);
 };
-#endif
 
-#if FW_VERSION == 152
-s32 func_0003648C(s32 arg0) {
-    s32 var_s1;
-    s32 var_s4;
-    u16 temp_a0;
-    u32 var_s2;
-    MsvSubEntry34 *temp_a2;
-    void *temp_a2_2;
-    VideoStateObj *temp_s0;
+/* looks up the data reference of every sample description */
+s32 func_0003648C(Mp4TrakBox *trak) {
+    s32 missing = 0;
+    u32 i;
+    Mp4StblBox *stbl = &trak->mdia.minf.stbl;
 
-    var_s4 = 0;
-    temp_s0 = (VideoStateObj *)(arg0 + 0x178);
-    var_s2 = 0;
-    if ((u32)temp_s0->unk14 != 0) {
-        var_s1 = 0;
-        do {
-            var_s2 += 1;
-            temp_a2 = (MsvSubEntry34 *)(var_s1 + temp_s0->unk1C);
-            temp_a0 = temp_a2->unk0E;
-            temp_a2_2 = (u8 *)temp_a2 + 0x14;
-            var_s1 += 0x34;
-            if (func_00044204(temp_a0, arg0 + 0x160, temp_a2_2) != 0) {
-                var_s4 = 1;
-            }
-        } while (var_s2 < (u32) temp_s0->unk14);
+    for (i = 0; i < stbl->stsd.count; i++) {
+        Mp4SampleDesc *desc = (Mp4SampleDesc *)(i * sizeof(Mp4SampleDesc) + (u32) stbl->stsd.entries);
+        if (func_00044204(desc->drefIndex, &trak->mdia.minf.dinf.dref, (Mp4UrlBox **) &desc->dref) != 0) {
+            missing = 1;
+        }
     }
-    return var_s4 == 1 ? 0x5001 : 0;
+    return missing == 1 ? 0x5001 : 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 List44358::Method_44358(u16 a1, u32 a2, u16 a3, u16 a4, u32 idx, void *a6) {
     List44358 *self = this;
     if (self->entries == NULL) {
@@ -1964,7 +1851,7 @@ s32 Moov44CFC::Method_44CFC(u32 rem, Stream44CFC *st) {
             t->size = boxSize;
             t->type = boxType;
             s32 r = func_000454B8((Trak454B8 *)t, boxSize - 8, (Stream454B8 *)st);
-            if (func_0003648C((s32)t) != 0) {
+            if (func_0003648C((Mp4TrakBox *) t) != 0) {
                 func_0004912C(0x7472616B, 0x20, (VideoStateObj *)((void *)st));
             }
             if (t->m178 != 0) {
@@ -3455,29 +3342,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000471C4);
 #endif
 
 #if FW_VERSION < 201
-struct TblBox396AC {
-    u32 size;
-    u32 type;
-    u8 version;
-    u8 flags[3];
-    u32 sampleSize;
-    u32 count;
-    u32 tbl;
-};
-struct Stbl396AC {
-    u32 m00;
-    u32 m04;
-    u32 stsdSize;
-    u32 stsdType;
-    u8 stsdVer;
-    u8 stsdFlags[3];
-    u32 stsdCount;
-    u16 stsdCap;
-    u16 pad1A;
-    void *stsdEntries;
-    Stbl396AC *stsdParent;
-    u8 pad24[0xDC];
-    void *m100;
+struct Stbl396AC : public Mp4StblBox {
     s32 ParseStbl(u32 rem, Stream46C88 *st, u32 handler);
 };
 extern "C" s32 func_00039CD8(struct Stsd39CD8 *, u32, Stream46C88 *, u32);
@@ -3486,7 +3351,7 @@ extern "C" s32 func_00039CD8(struct Stsd39CD8 *, u32, Stream46C88 *, u32);
 #if FW_VERSION < 152
 s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
     Stbl396AC *self = this;
-    TblBox396AC *tbl = NULL;
+    TableCursor *tbl = NULL;
     u8 ver;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
@@ -3511,33 +3376,33 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                     func_0003A1CC(st->fd, nextPos);
                 } else if (boxSize < 16) {
                     func_0004912C(0x73747364, 0x20000000, (VideoStateObj *)((void *)st));
-                } else if (self->stsdSize != 0) {
+                } else if (self->stsd.size != 0) {
                     func_0004912C(0x73747364, 8, (VideoStateObj *)((void *)st));
                     func_0003A1CC(st->fd, nextPos);
                 } else {
-                    self->stsdSize = boxSize;
-                    self->stsdType = boxType;
-                    self->stsdVer = ver;
-                    func_00059210((s32 *)self->stsdFlags, 3, (s32)st);
-                    self->stsdCount = func_000590D0((s32)st);
-                    u32 maxCnt = (self->stsdSize - 16) >> 4;
-                    if (self->stsdCount > maxCnt) {
-                        self->stsdCount = maxCnt;
+                    self->stsd.size = boxSize;
+                    self->stsd.type = boxType;
+                    self->stsd.version = ver;
+                    func_00059210((s32 *)self->stsd.flags, 3, (s32)st);
+                    self->stsd.count = func_000590D0((s32)st);
+                    u32 maxCnt = (self->stsd.size - 16) >> 4;
+                    if (self->stsd.count > maxCnt) {
+                        self->stsd.count = maxCnt;
                         func_0004912C(0x73747364, 2, (VideoStateObj *)((void *)st));
                     }
-                    self->stsdEntries = (void *)func_00041908(self->stsdCount * 0x34);
-                    if (self->stsdEntries == NULL) {
+                    self->stsd.entries = (Mp4SampleDesc *)func_00041908(self->stsd.count * sizeof(Mp4SampleDesc));
+                    if (self->stsd.entries == NULL) {
                         func_0004912C(0x73747364, 0x40000000, (VideoStateObj *)((void *)st));
-                        self->stsdCount = 0;
+                        self->stsd.count = 0;
                     } else {
-                        self->stsdCap = self->stsdCount;
-                        if (self->stsdCount != 0) {
-                            if (func_00039CD8((Stsd39CD8 *)&self->stsdSize, boxSize - 16, st, handler) == 0x5001) {
+                        self->stsd.capacity = self->stsd.count;
+                        if (self->stsd.count != 0) {
+                            if (func_00039CD8((Stsd39CD8 *)&self->stsd.size, boxSize - 16, st, handler) == 0x5001) {
                                 return 0x5001;
                             }
-                            self->m100 = self->stsdEntries;
+                            self->entries = self->stsd.entries;
                         }
-                        self->stsdParent = self;
+                        self->stsd.parent = self;
                     }
                 }
             }
@@ -3559,21 +3424,21 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                     u32 hdrSize = 16;
                     if (boxType == 0x7374737A) {
                         hdrSize = 20;
-                        tbl = (TblBox396AC *)((u8 *)self + 0x90);
+                        tbl = &self->stsz;
                     }
                     if (boxSize < hdrSize) {
                         func_0004912C(boxType, 0x20000000, (VideoStateObj *)((void *)st));
                     } else {
                         if (boxType == 0x73747473) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x24);
+                            tbl = &self->stts;
                         } else if (boxType == 0x73747363) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x6C);
+                            tbl = &self->stsc;
                         } else if (boxType == 0x7374636F) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0xB4);
+                            tbl = &self->stco;
                         } else if (boxType == 0x73747373) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x48);
+                            tbl = &self->stss;
                         } else if (boxType == 0x63747473) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0xD8);
+                            tbl = &self->ctts;
                         }
                         u32 entrySize = 4;
                         if (boxType == 0x73747473 || boxType == 0x63747473) {
@@ -3600,7 +3465,7 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                                     tbl->count = (boxSize - hdrSize) / entrySize;
                                 }
                                 if (tbl->sampleSize == 0 && tbl->count != 0) {
-                                    if (func_00047A1C(&tbl->tbl, tbl->count, entrySize >> 2, (Stream45AF0 *)st) == 0x5001) {
+                                    if (func_00047A1C(&tbl->rows, tbl->count, entrySize >> 2, (Stream45AF0 *)st) == 0x5001) {
                                         return 0x5001;
                                     }
                                 }
@@ -3676,7 +3541,7 @@ extern "C" s32 func_00047A1C(void *pp_, u32 rem, u32 stride, Stream45AF0 *st) {
         u32 n = rem > c->cap ? 0x3E8 : rem;
         rem -= n;
         func_0003A9E8((u32 *)c->buf, (n * c->stride) << 2, (s32 *)st);
-        if (*(u32 *)((u8 *)st + 4) & 0xE0000000) {
+        if (st->err & 0xE0000000) {
             return 0x5001;
         }
         c->count = n;
@@ -3719,7 +3584,7 @@ extern "C" s32 func_0003A040(Entry3A040 *, u32, u32, Stream3A040 *);
 #if FW_VERSION == 152
 s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
     Stbl396AC *self = this;
-    TblBox396AC *tbl = NULL;
+    TableCursor *tbl = NULL;
     u8 ver;
     while (rem >= 8) {
         u32 boxSize = func_000590D0((s32)st);
@@ -3744,33 +3609,33 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                     func_0003A1CC(st->fd, nextPos);
                 } else if (boxSize < 16) {
                     func_0004912C(0x73747364, 0x20000000, (VideoStateObj *)((void *)st));
-                } else if (self->stsdSize != 0) {
+                } else if (self->stsd.size != 0) {
                     func_0004912C(0x73747364, 8, (VideoStateObj *)((void *)st));
                     func_0003A1CC(st->fd, nextPos);
                 } else {
-                    self->stsdSize = boxSize;
-                    self->stsdType = boxType;
-                    self->stsdVer = ver;
-                    func_00059210((s32 *)self->stsdFlags, 3, (s32)st);
-                    self->stsdCount = func_000590D0((s32)st);
-                    u32 maxCnt = (self->stsdSize - 16) >> 4;
-                    if (self->stsdCount > maxCnt) {
-                        self->stsdCount = maxCnt;
+                    self->stsd.size = boxSize;
+                    self->stsd.type = boxType;
+                    self->stsd.version = ver;
+                    func_00059210((s32 *)self->stsd.flags, 3, (s32)st);
+                    self->stsd.count = func_000590D0((s32)st);
+                    u32 maxCnt = (self->stsd.size - 16) >> 4;
+                    if (self->stsd.count > maxCnt) {
+                        self->stsd.count = maxCnt;
                         func_0004912C(0x73747364, 2, (VideoStateObj *)((void *)st));
                     }
-                    self->stsdEntries = (void *)func_00041908(self->stsdCount * 0x34);
-                    if (self->stsdEntries == NULL) {
+                    self->stsd.entries = (Mp4SampleDesc *)func_00041908(self->stsd.count * sizeof(Mp4SampleDesc));
+                    if (self->stsd.entries == NULL) {
                         func_0004912C(0x73747364, 0x40000000, (VideoStateObj *)((void *)st));
-                        self->stsdCount = 0;
+                        self->stsd.count = 0;
                     } else {
-                        self->stsdCap = self->stsdCount;
-                        if (self->stsdCount != 0) {
-                            if (func_00039CD8((Stsd39CD8 *)&self->stsdSize, boxSize - 16, st, handler) == 0x5001) {
+                        self->stsd.capacity = self->stsd.count;
+                        if (self->stsd.count != 0) {
+                            if (func_00039CD8((Stsd39CD8 *)&self->stsd.size, boxSize - 16, st, handler) == 0x5001) {
                                 return 0x5001;
                             }
-                            self->m100 = self->stsdEntries;
+                            self->entries = self->stsd.entries;
                         }
-                        self->stsdParent = self;
+                        self->stsd.parent = self;
                     }
                 }
             }
@@ -3792,21 +3657,21 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                     u32 hdrSize = 16;
                     if (boxType == 0x7374737A) {
                         hdrSize = 20;
-                        tbl = (TblBox396AC *)((u8 *)self + 0x90);
+                        tbl = &self->stsz;
                     }
                     if (boxSize < hdrSize) {
                         func_0004912C(boxType, 0x20000000, (VideoStateObj *)((void *)st));
                     } else {
                         if (boxType == 0x73747473) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x24);
+                            tbl = &self->stts;
                         } else if (boxType == 0x73747363) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x6C);
+                            tbl = &self->stsc;
                         } else if (boxType == 0x7374636F) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0xB4);
+                            tbl = &self->stco;
                         } else if (boxType == 0x73747373) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0x48);
+                            tbl = &self->stss;
                         } else if (boxType == 0x63747473) {
-                            tbl = (TblBox396AC *)((u8 *)self + 0xD8);
+                            tbl = &self->ctts;
                         }
                         u32 entrySize = 4;
                         if (boxType == 0x73747473 || boxType == 0x63747473) {
@@ -3833,7 +3698,7 @@ s32 Stbl396AC::ParseStbl(u32 rem, Stream46C88 *st, u32 handler) {
                                     tbl->count = (boxSize - hdrSize) / entrySize;
                                 }
                                 if (tbl->sampleSize == 0 && tbl->count != 0) {
-                                    if (func_00047A1C(&tbl->tbl, tbl->count, entrySize >> 2, (Stream45AF0 *)st) == 0x5001) {
+                                    if (func_00047A1C(&tbl->rows, tbl->count, entrySize >> 2, (Stream45AF0 *)st) == 0x5001) {
                                         return 0x5001;
                                     }
                                 }
@@ -3890,7 +3755,7 @@ extern "C" s32 func_00047A1C(void *pp_, u32 rem, u32 stride, Stream45AF0 *st) {
         c->cap = 0x3E8;
         u32 n = rem > c->cap ? 0x3E8 : rem;
         func_0003A9E8((u32 *)c->buf, (n * c->stride) << 2, (s32 *)st);
-        if (*(u32 *)((u8 *)st + 4) & 0xE0000000) {
+        if (st->err & 0xE0000000) {
             return 0x5001;
         }
         c->count = n;
@@ -4459,7 +4324,7 @@ void func_00048BB0(struct Unk_func_00048BB0_0 *arg0, s32 arg1) {
     arg0->unk18 = func_00059120(arg1);
     arg0->unk1C = func_000590D0(arg1);
     arg0->unk20 = func_00059170(arg1);
-    func_00059210((s32) ((u8 *)arg0 + 0x22), 0x20, arg1);
+    func_00059210((s32) arg0->pad22, 0x20, arg1);
     arg0->unk42 = func_000591C0(arg1);
     arg0->unk44 = func_00059170(arg1);
 }
@@ -4950,18 +4815,18 @@ extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32 count_in, s32 dur_in, s3
             obj->stssSize = 0x10;
             obj->stssType = 0x73747373;
             for (sum = obj->f108->f0; sum < obj->f108->f0 + obj->fA0; sum++) {
-                if (func_0003D034(&obj->stssSize, obj->stssCnt, sum + 1) != 0) {
+                if (func_0003D034((TableCursor *) &obj->stssSize, obj->stssCnt, sum + 1) != 0) {
                     return 1;
                 }
             }
         }
-        if (func_0003D034(&obj->stssSize, obj->stssCnt, obj->f108->f0 + obj->fA0 + 1) != 0) {
+        if (func_0003D034((TableCursor *) &obj->stssSize, obj->stssCnt, obj->f108->f0 + obj->fA0 + 1) != 0) {
             return 1;
         }
     } else if ((syncFlag == 2 && count == 1) || syncFlag == 0) {
         if (obj->stssSize != 0) {
             for (sum = 0; sum < count; sum++) {
-                if (func_0003D034(&obj->stssSize, obj->stssCnt, obj->fA0 + obj->f108->f0 + sum + 1) != 0) {
+                if (func_0003D034((TableCursor *) &obj->stssSize, obj->stssCnt, obj->fA0 + obj->f108->f0 + sum + 1) != 0) {
                     return 1;
                 }
             }
@@ -4971,7 +4836,7 @@ extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32 count_in, s32 dur_in, s3
             obj->stssSize = 0x10;
             obj->stssType = 0x73747373;
             for (sum = obj->f108->f0; sum < obj->f108->f0 + obj->fA0; sum++) {
-                if (func_0003D034(&obj->stssSize, obj->stssCnt, sum + 1) != 0) {
+                if (func_0003D034((TableCursor *) &obj->stssSize, obj->stssCnt, sum + 1) != 0) {
                     return 1;
                 }
             }
@@ -4979,7 +4844,7 @@ extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32 count_in, s32 dur_in, s3
     }
 
     if (obj->bFC == 1) {
-        if (func_0003CF0C(obj->stco, obj->stcoCnt, off) != 0) {
+        if (func_0003CF0C((TableCursor *) obj->stco, obj->stcoCnt, off) != 0) {
             return 1;
         }
     }
@@ -5015,7 +4880,7 @@ extern "C" s32 func_000498A4(struct Stbl498A4 *obj, s32 count_in, s32 dur_in, s3
             return 1;
         }
     } else {
-        u32 prev = func_0004B538((s32)obj->stsc, obj->stscCnt - 1, 1);
+        u32 prev = func_0004B538((TableCursor *) obj->stsc, obj->stscCnt - 1, 1);
         if (func_0004B7F4((O4B7F4 *)obj->stsc, obj->stscCnt - 1, 1, (s32)(prev + count)) != 0) {
             return 1;
         }
@@ -5102,17 +4967,17 @@ s32 Obj49F08::Method_49F08(s32 flag) {
         return 0x100D;
     }
     if (self->stscCount >= 2) {
-        u32 a = func_0004B538((s32)&self->stsc, self->stscCount - 2, 1);
-        u32 b = func_0004B538((s32)&self->stsc, self->stscCount - 1, 1);
+        u32 a = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 2, 1);
+        u32 b = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 1, 1);
         if (a == b) {
-            u32 c = func_0004B538((s32)&self->stsc, self->stscCount - 2, 2);
-            u32 d = func_0004B538((s32)&self->stsc, self->stscCount - 1, 2);
+            u32 c = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 2, 2);
+            u32 d = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 1, 2);
             if (c == d) {
                 if (self->m108->m10 == 0) {
                     if (self->stscCurIdx == self->stscCount - 1) {
-                        u32 prevFirst = func_0004B538((s32)&self->stsc, self->stscCount - 2, 0);
-                        u32 prevSpc = func_0004B538((s32)&self->stsc, self->stscCount - 2, 1);
-                        u32 curFirst = func_0004B538((s32)&self->stsc, self->stscCount - 1, 0);
+                        u32 prevFirst = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 2, 0);
+                        u32 prevSpc = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 2, 1);
+                        u32 curFirst = func_0004B538((TableCursor *) &self->stsc, self->stscCount - 1, 0);
                         self->stscCurIdx--;
                         self->stscCurSample -= (curFirst - prevFirst) * prevSpc;
                     }
@@ -5334,121 +5199,6 @@ extern "C" s32 func_00040B3C(void *, u32, u32 *);
 extern "C" s32 func_00040898(void *, void *, u32, SampleInfo3BB74 *, u32 *);
 #endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
-    SampleInfo3BB74 fragSample;
-    u32 endChunkVal[4];
-    SampleInfo3BB74 moovSample;
-    Track3BB74 *srcTrack;
-    u32 sampleCount;
-    void *moof;
-    void *nextFrag;
-    u32 trackId;
-    void *traf;
-    void *stream;
-    u32 sampleOff;
-    u32 idx;
-
-    if (obj == 0 || obj->base108 == 0) {
-        return 7;
-    }
-    Base3BB74 *base = obj->base108;
-    if (base->cfg30->enabled10 == 0) {
-        return 0x5010;
-    }
-    if (base->curFrag18 == 0) {
-        func_00035204((MsvAtom21C *)obj->parent104, (s32 *)&srcTrack);
-        if (srcTrack == 0 || srcTrack->stts24 == 0 || srcTrack->stsc6C == 0 || srcTrack->stsz90 == 0 || srcTrack->stcoB4 == 0) {
-            return 0x2003;
-        }
-        if (func_0003E654(srcTrack, &sampleCount, 0) != 0) {
-            return 0x2003;
-        }
-        idx = 0;
-        while (idx < sampleCount) {
-            if (func_0003DF58((Obj3DF58 *)srcTrack, idx, 1, (Out3DF58 *)&moovSample, 0) != 0) {
-                return 0x2003;
-            }
-            u32 runLen = moovSample.w1C;
-            for (u32 k = 0; k < runLen; k++) {
-                u32 curIdx = idx++;
-                if (k != 0) {
-                    if (func_0003DF58((Obj3DF58 *)srcTrack, curIdx, 0, (Out3DF58 *)&moovSample, 0) != 0) {
-                        return 0x2003;
-                    }
-                }
-                s32 flag; if (moovSample.wC == 1) flag = 0; else flag = 1;
-                s32 r = func_000498A4((s32)obj, 1, moovSample.w8, moovSample.w4, moovSample.w0, flag, moovSample.w10, moovSample.w20);
-                if (r != 0) {
-                    return r;
-                }
-            }
-            ((Obj49F08 *)obj)->Method_49F08(0);
-        }
-        obj->base108->curFrag18 = obj->parent104->sub294->firstFrag88;
-    } else {
-        s32 r;
-        r = func_00040B88((s32)obj->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
-        if (r == 0x2002) {
-            r = func_000311A4(obj->parent104->sub294->fragList8C, obj->base108->cfg30, obj->base108->curFrag18, &moof, &nextFrag);
-            if (r != 0) {
-                if (r == 0x5010) {
-                    Base3BB74 *b = obj->base108;
-                    b->endSample28 = b->startSample0 + obj->totalSamplesA0;
-                    b->endTime2C = b->startTime8 + b->totalTimeC;
-                    b->eof24 = 1;
-                }
-                if (r == 0x5010 || r == 1) {
-                    return r;
-                }
-                return 2;
-            }
-        }
-        if (obj->base108->count20 == obj->base108->cfg30->maxChunksC) {
-            func_0004A75C((Track4A75C *)obj, 1);
-        }
-        func_00034724((VideoStateObj *)(obj->parent104), (s32 *)&trackId);
-        if (func_00030BF0(moof, trackId, &traf) != 0) {
-            obj->base108->curFrag18 = nextFrag;
-            return 0;
-        }
-        func_000422D4(obj->parent104, &stream);
-        func_00033CE8((VideoStateObj *)(traf), (s32)(obj->base108->startSample0 + obj->totalSamplesA0));
-        u32 runIdx = 0;
-        idx = 0;
-        while (func_00040B3C(traf, runIdx, &sampleCount) == 0) {
-            for (u32 k = 0; k < sampleCount; k++) {
-                r = func_00040898(traf, stream, idx, &fragSample, &sampleOff);
-                idx++;
-                if (r != 0) {
-                    func_0003AF68((Obj3AF68 *)obj);
-                    if (r == 8) return 0x1018;
-                    else if (r != 0x100D) return 0x2003;
-                    return r;
-                }
-                s32 flag; if (fragSample.wC == 1) flag = 0; else flag = 1;
-                r = func_000498A4((s32)obj, 1, fragSample.w8, fragSample.w4, fragSample.w0, flag, fragSample.w10, sampleOff);
-                if (r != 0) {
-                    func_0003AF68((Obj3AF68 *)obj);
-                    return r;
-                }
-            }
-            ((Obj49F08 *)obj)->Method_49F08(0);
-            runIdx++;
-        }
-        obj->base108->curFrag18 = nextFrag;
-    }
-
-    Base3BB74 *b = obj->base108;
-    b->ready10 = 1;
-    obj->flagFC = 1;
-    b->count20++;
-    endChunkVal[0] = obj->chunkCountC4 + b->startChunk4 - 1;
-    func_0005CD48((s32)&b->tbl1C, 1, (s32)endChunkVal, 2);
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 280
 void func_0004A274(void) {
     func_0004A290();
@@ -5518,7 +5268,9 @@ extern "C" s32 func_0004AC04(struct Stbl498A4 *, u32, s32 *, s32 *, s32 *);
 
 #if FW_VERSION == 152
 extern "C" s32 func_00035204(MsvAtom21C *arg0, s32 *arg1);
+#endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
     SampleInfo3BB74 fragSample;
     u32 endChunkVal[4];
@@ -5572,7 +5324,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
         obj->base108->curFrag18 = obj->parent104->sub294->firstFrag88;
     } else {
         s32 r;
-        r = func_00040B88((s32)obj->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
+        r = func_00040B88((MoofList *)obj->parent104->sub294->fragList8C, (u32)base->curFrag18, (Moof3DAF0 **)&moof, (u32 *)&nextFrag);
         if (r == 0x2002) {
             r = func_000311A4(obj->parent104->sub294->fragList8C, obj->base108->cfg30, obj->base108->curFrag18, &moof, &nextFrag);
             if (r != 0) {
@@ -5631,9 +5383,7 @@ extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
     func_0005CD48((s32)&b->tbl1C, 1, (s32)endChunkVal, 2);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 Track4A75C::AdvanceChunks(s32 count_raw) {
     Track4A75C *self = this;
     u32 count = (u32)count_raw;
@@ -5786,7 +5536,7 @@ s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *ou
     }
     u32 first;
     u32 nextFirst;
-    u32 curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    u32 curFirst = func_0004B538((TableCursor *) self->stsc, self->stscIdx, 0) - 1;
     if (chunk < curFirst) {
         if (chunk - self->f108->f4 < curFirst - chunk) {
             self->stscIdx = 0;
@@ -5797,13 +5547,13 @@ s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *ou
             if ((self->f108->f4 + self->stcoCnt) - chunk < chunk - curFirst) {
                 self->stscIdx = self->stscCnt - 1;
                 nextFirst = self->f108->f4 + self->stcoCnt + 1;
-                first = func_0004B538((s32)self->stsc, self->stscIdx, 0);
-                u32 lastSpc = func_0004B538((s32)self->stsc, self->stscCnt - 1, 1);
+                first = func_0004B538((TableCursor *) self->stsc, self->stscIdx, 0);
+                u32 lastSpc = func_0004B538((TableCursor *) self->stsc, self->stscCnt - 1, 1);
                 self->stscSample = (self->f108->f0 + self->fA0) - (nextFirst - first) * lastSpc;
             }
         }
     }
-    curFirst = func_0004B538((s32)self->stsc, self->stscIdx, 0) - 1;
+    curFirst = func_0004B538((TableCursor *) self->stsc, self->stscIdx, 0) - 1;
     u32 sample;
     u32 i;
     if (chunk >= curFirst) {
@@ -5814,13 +5564,13 @@ s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *ou
             if (i == self->stscCnt - 1) {
                 nextFirst = self->f108->f4 + self->stcoCnt;
             } else {
-                nextFirst = func_0004B538((s32)self->stsc, i + 1, 0) - 1;
+                nextFirst = func_0004B538((TableCursor *) self->stsc, i + 1, 0) - 1;
             }
-            u32 spc = func_0004B538((s32)self->stsc, i, 1);
+            u32 spc = func_0004B538((TableCursor *) self->stsc, i, 1);
             if (chunk < nextFirst) {
                 *outSample = sample + (chunk - first) * spc;
                 *outCount = spc;
-                *outDesc = func_0004B538((s32)self->stsc, i, 2);
+                *outDesc = func_0004B538((TableCursor *) self->stsc, i, 2);
                 self->stscIdx = i;
                 self->stscSample = sample;
                 return 0;
@@ -5834,14 +5584,14 @@ s32 Stbl498A4::GetChunkSamples(u32 chunk, s32 *outSample, s32 *outCount, s32 *ou
         sample = self->stscSample;
         for (i = 0; i < self->stscIdx; i++) {
             u32 idx = (self->stscIdx - i) - 1;
-            nextFirst = func_0004B538((s32)self->stsc, idx, 0) - 1;
-            u32 spc = func_0004B538((s32)self->stsc, idx, 1);
+            nextFirst = func_0004B538((TableCursor *) self->stsc, idx, 0) - 1;
+            u32 spc = func_0004B538((TableCursor *) self->stsc, idx, 1);
             sample -= (first - nextFirst) * spc;
             first = nextFirst;
             if (chunk >= nextFirst) {
                 *outSample = sample + (chunk - nextFirst) * spc;
                 *outCount = spc;
-                *outDesc = func_0004B538((s32)self->stsc, idx, 2);
+                *outDesc = func_0004B538((TableCursor *) self->stsc, idx, 2);
                 self->stscIdx = idx;
                 self->stscSample = sample;
                 return 0;
@@ -5922,8 +5672,8 @@ s32 Stbl498A4::Method_4B068(u32 sample, u32 *outChunk, u32 *outFirst) {
         if (stscIdx != stscCnt - 1) {
             stscIdx = stscCnt - 1;
             next = f108->f4 + stcoCnt + 1;
-            cur = func_0004B538((s32) stsc, stscIdx, 0);
-            n = func_0004B538((s32) stsc, stscCnt - 1, 1);
+            cur = func_0004B538((TableCursor *) stsc, stscIdx, 0);
+            n = func_0004B538((TableCursor *) stsc, stscCnt - 1, 1);
             stscSample = f108->f0 + fA0 - (next - cur) * n;
         }
     }
@@ -5931,15 +5681,15 @@ s32 Stbl498A4::Method_4B068(u32 sample, u32 *outChunk, u32 *outFirst) {
         found = false;
         idx = stscIdx;
         start = stscSample;
-        cur = func_0004B538((s32) stsc, idx, 0);
+        cur = func_0004B538((TableCursor *) stsc, idx, 0);
         for (i = idx; i < stscCnt; i++) {
             if (i == stscCnt - 1) {
                 func_0003E788((MsvAtom21C *) this, (s32 *) &next);
                 next++;
             } else {
-                next = func_0004B538((s32) stsc, i + 1, 0);
+                next = func_0004B538((TableCursor *) stsc, i + 1, 0);
             }
-            n = func_0004B538((s32) stsc, i, 1);
+            n = func_0004B538((TableCursor *) stsc, i, 1);
             span = (next - cur) * n;
             end = start + span;
             if (sample < end) {
@@ -5960,10 +5710,10 @@ s32 Stbl498A4::Method_4B068(u32 sample, u32 *outChunk, u32 *outFirst) {
         found = false;
         idx = stscIdx - 1;
         start = stscSample;
-        cur = func_0004B538((s32) stsc, stscIdx, 0);
+        cur = func_0004B538((TableCursor *) stsc, stscIdx, 0);
         for (i = 0; i <= idx; i++) {
-            next = func_0004B538((s32) stsc, idx - i, 0);
-            n = func_0004B538((s32) stsc, idx - i, 1);
+            next = func_0004B538((TableCursor *) stsc, idx - i, 0);
+            n = func_0004B538((TableCursor *) stsc, idx - i, 1);
             span = (cur - next) * n;
             start -= span;
             if (sample >= start) {
@@ -5995,14 +5745,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B3D8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004B4B0(u8 *a0, s32 a1) {
-    s32 sp;
-    if (a0 == 0) return -1;
-    s32 v = *(s32 *)(a0 + 0xC);
-    if (v != 0) return v;
-    s32 t = func_0005CFDC(*(s32 *)(a0 + 0x14), a1, 0, (s32)&sp);
-    if (t != 0) return -1;
-    return sp;
+/* the size of a sample */
+s32 func_0004B4B0(TableCursor *stsz, u32 row) {
+    u32 size;
+    if (stsz == 0) return -1;
+    s32 fixedSize = stsz->sampleSize;
+    if (fixedSize != 0) return fixedSize;
+    s32 r = func_0005CFDC(stsz->rows, row, 0, &size);
+    if (r != 0) return -1;
+    return size;
 }
 #endif
 
@@ -6011,12 +5762,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B4B0);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004B4FC(s32 a0, s32 a1) {
-    s32 v;
-    if (a0 == 0) return -1;
-    s32 t = func_0005CFDC(*(s32 *)(a0 + 0x14), a1, 0, (s32) &v);
-    if (t != 0) return -1;
-    return v;
+/* the file offset of a chunk */
+s32 func_0004B4FC(TableCursor *stco, u32 row) {
+    u32 offset;
+    if (stco == 0) return -1;
+    s32 r = func_0005CFDC(stco->rows, row, 0, &offset);
+    if (r != 0) return -1;
+    return offset;
 }
 #endif
 
@@ -6025,12 +5777,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B4FC);
 #endif
 
 #if FW_VERSION < 280
-s32 func_0004B538(s32 arg0, s32 arg1, s32 arg2) {
-    s32 x;
-    if (arg0 == 0) {
+s32 func_0004B538(TableCursor *stsc, u32 row, u32 col) {
+    u32 x;
+    if (stsc == NULL) {
         return -1;
     }
-    if (func_0005CFDC(*(s32 *) (arg0 + 0x14), arg1, arg2, (s32) &x) != 0) {
+    if (func_0005CFDC(stsc->rows, row, col, &x) != 0) {
         return -1;
     }
     return x;
@@ -6049,24 +5801,20 @@ s32 func_0004B570(TableCursor *stts, u32 row, u32 col) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004B5A8(u8 *, s32, s32);
-
-s32 func_0004B5A8(u8 *a0, s32 a1, s32 a2) {
-    s32 sp;
-    if (a0 == 0 || *(s32 *)(a0 + 0x24) == 0) return -1;
-    s32 t = func_0005CFDC(*(s32 *)(a0 + 0x38), a1, a2, (s32)&sp);
-    if (t != 0) return -1;
-    return sp;
+s32 func_0004B5A8(Mp4StblBox *stbl, u32 row, u32 col) {
+    u32 x;
+    if (stbl == 0 || stbl->stts.size == 0) return -1;
+    s32 r = func_0005CFDC(stbl->stts.rows, row, col, &x);
+    if (r != 0) return -1;
+    return x;
 }
 
-extern "C" s32 func_0004B5EC(s32 a0, s32 a1);
-
-extern "C" s32 func_0004B5EC(s32 a0, s32 a1) {
-    s32 v;
-    if (a0 == 0) return -1;
-    s32 t = func_0005CFDC(*(s32 *)(a0 + 0x14), a1, 0, (s32) &v);
-    if (t != 0) return -1;
-    return v;
+s32 func_0004B5EC(TableCursor *stss, u32 row) {
+    u32 sample;
+    if (stss == 0) return -1;
+    s32 r = func_0005CFDC(stss->rows, row, 0, &sample);
+    if (r != 0) return -1;
+    return sample;
 }
 
 extern "C" s32 func_0004B628(VideoStateObj *obj, s32 a1);
@@ -6156,34 +5904,34 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B6EC);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003CF0C(void *arg0, u32 arg1, s32 arg2) {
-    s32 var_v0;
+s32 func_0003CF0C(TableCursor *stco, u32 row, s32 offset) {
+    s32 r;
 
-    var_v0 = 0x500F;
-    if (arg0 != NULL) {
-        if (arg1 >= (u32) ((VideoStateObj *)arg0)->unk10) {
-            var_v0 = func_0005E090((s32) arg0, arg2);
+    r = 0x500F;
+    if (stco != NULL) {
+        if (row >= stco->count) {
+            r = func_0005E090((s32 *) stco, offset);
         } else {
-            var_v0 = func_0005CF38((s32) ((u8 *)arg0 + 0x14), (s32) arg1, 1, 0, arg2);
+            r = func_0005CF38(&stco->rows, row, 1, 0, offset);
         }
     }
-    return var_v0;
+    return r;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
-s32 func_0004B7A0(struct Unk_func_0004B7A0_0 *arg0, u32 arg1, s32 arg2) {
-    s32 var_v0;
+s32 func_0004B7A0(TableCursor *table, u32 row, s32 value) {
+    s32 r;
 
-    var_v0 = 0x500F;
-    if (arg0 != NULL) {
-        if (arg1 >= (u32) arg0->unk10) {
-            var_v0 = func_0005E090((s32) arg0, arg2);
+    r = 0x500F;
+    if (table != NULL) {
+        if (row >= table->count) {
+            r = func_0005E090((s32 *) table, value);
         } else {
-            var_v0 = func_0005CF38((s32) ((u8 *)arg0 + 0x14), (s32) arg1, 1, 0, arg2);
+            r = func_0005CF38(&table->rows, row, 1, 0, value);
         }
     }
-    return var_v0;
+    return r;
 }
 #endif
 
@@ -6236,34 +5984,34 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B860);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003D034(void *arg0, u32 arg1, s32 arg2) {
-    s32 var_v0;
+s32 func_0003D034(TableCursor *table, u32 row, s32 value) {
+    s32 r;
 
-    var_v0 = 0x500F;
-    if (arg0 != NULL) {
-        if (arg1 >= (u32) ((VideoStateObj *)arg0)->unk10) {
-            var_v0 = func_0005E1D4((s32) arg0, arg2);
+    r = 0x500F;
+    if (table != NULL) {
+        if (row >= table->count) {
+            r = func_0005E1D4((s32 *) table, value);
         } else {
-            var_v0 = func_0005CF38((s32) ((u8 *)arg0 + 0x14), (s32) arg1, 1, 0, arg2);
+            r = func_0005CF38(&table->rows, row, 1, 0, value);
         }
     }
-    return var_v0;
+    return r;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
-s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2) {
-    s32 var_v0;
+s32 func_0004B8C8(TableCursor *table, u32 row, s32 value) {
+    s32 r;
 
-    var_v0 = 0x500F;
-    if (arg0 != NULL) {
-        if (arg1 >= (u32) arg0->unk10) {
-            var_v0 = func_0005E1D4((s32) arg0, arg2);
+    r = 0x500F;
+    if (table != NULL) {
+        if (row >= table->count) {
+            r = func_0005E1D4((s32 *) table, value);
         } else {
-            var_v0 = func_0005CF38((s32) ((u8 *)arg0 + 0x14), (s32) arg1, 1, 0, arg2);
+            r = func_0005CF38(&table->rows, row, 1, 0, value);
         }
     }
-    return var_v0;
+    return r;
 }
 #endif
 
@@ -6287,19 +6035,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B91C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004B988(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 func_0004B988(Mp4StblBox *stbl, u32 sample, u32 *duration, s32 advance) {
     s32 r;
-    if (*(s32 *) (arg0 + 0x108) == 0) {
+    if (stbl->chunk == 0) {
         return 7;
     }
-    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x34)) {
+    if (sample < stbl->chunk->minSample) {
         return 0x2009;
     }
-    r = func_0004BE54(arg0, arg1, arg3);
+    r = func_0004BE54((s32) stbl, sample, advance);
     if (r != 0) {
         return r;
     }
-    return ((s32 (*)(s32, s32, s32)) func_0004BA0C)(arg0, arg1, arg2);
+    return ((s32 (*)(Mp4StblBox *, u32, u32 *)) func_0004BA0C)(stbl, sample, duration);
 }
 #endif
 
@@ -6308,7 +6056,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B988);
 #endif
 
 #if FW_VERSION < 280
-void func_0004BA0C(s32 a, s32 b, s32 c) { s32 x[4]; func_0004C088(a, b, x, c); }
+void func_0004BA0C(Mp4StblBox *stbl, u32 sample, u32 *duration) {
+    u32 time[4];
+    func_0004C088(stbl, sample, time, duration);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6326,8 +6077,6 @@ struct Obj4BA2C {
 };
 
 extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
-extern "C" s32 func_0004B4FC(s32, s32);
-
 extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32 idx, u32 *out, u32 *p) {
     if (idx >= obj->f108->f00 + obj->fA0 || idx < obj->f108->f00) {
         return 0x2009;
@@ -6340,9 +6089,9 @@ extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32 idx, u32 *out, u32 *p) {
         if (func_0004BF54((s32)obj, sp0, idx - 1, &sp4) != 0) {
             return 0x2003;
         }
-        *out = (u32)func_0004B4FC((s32)&obj->fB4, (s32)(*p - obj->f108->f04)) + sp4;
+        *out = (u32)func_0004B4FC((TableCursor *) &obj->fB4, (s32)(*p - obj->f108->f04)) + sp4;
     } else {
-        *out = (u32)func_0004B4FC((s32)&obj->fB4, (s32)(*p - obj->f108->f04));
+        *out = (u32)func_0004B4FC((TableCursor *) &obj->fB4, (s32)(*p - obj->f108->f04));
     }
     return 0;
 }
@@ -6353,19 +6102,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BA2C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004BB24(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 func_0004BB24(Mp4StblBox *stbl, u32 chunk, u32 *out, s32 advance) {
     s32 r;
-    if (*(s32 *) (arg0 + 0x108) == 0) {
+    if (stbl->chunk == 0) {
         return 7;
     }
-    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x3C)) {
+    if (chunk < stbl->chunk->minChunk) {
         return 0x2009;
     }
-    r = func_0004BD80(arg0, arg1, arg3);
+    r = func_0004BD80((s32) stbl, chunk, advance);
     if (r != 0) {
         return r;
     }
-    return func_0004BBA8(arg0, arg1, arg2);
+    return func_0004BBA8((struct Obj4BBA8 *) stbl, chunk, out);
 }
 #endif
 
@@ -6383,8 +6132,6 @@ struct Obj4BBA8 {
     u8 padC8[0x40];
     Node4BBA8 *p108;
 };
-extern "C" s32 func_0004B4B0(u8 *, s32);
-
 extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32 idx_, u32 *out) {
     u32 idx = (u32)idx_;
     u32 base = obj->p108->w4;
@@ -6395,7 +6142,7 @@ extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32 idx_, u32 *out) {
     if (r != 0) return r;
     a -= obj->p108->w0;
     for (u32 i = a; i < a + b; i++) {
-        *out += (u32) func_0004B4B0((u8 *) &obj->sub90, (s32) i);
+        *out += (u32) func_0004B4B0((TableCursor *) &obj->sub90, (s32) i);
     }
     return 0;
 }
@@ -6631,9 +6378,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BFF4);
 
 #if FW_VERSION < 201
 /* sample number -> decode time and duration (stts) */
-extern "C" s32 func_0004C088(MediaStbl *stbl, u32 sample, u32 *outDts, u32 *outDur) {
+extern "C" s32 func_0004C088(Mp4StblBox *stbl, u32 sample, u32 *outDts, u32 *outDur) {
     u32 foundIdx = 0;
-    u32 totalSamples = stbl->sampleCount;
+    u32 totalSamples = stbl->stsz.count;
     if (sample >= stbl->chunk->firstSample + totalSamples || sample < stbl->chunk->firstSample) {
         return 0x2009;
     }
@@ -6714,12 +6461,12 @@ extern "C" s32 func_0004C088(MediaStbl *stbl, u32 sample, u32 *outDts, u32 *outD
 }
 
 /* decode time -> sample number and rest (stts) */
-extern "C" s32 func_0004C3B4(MediaStbl *stbl, u32 time, u32 *outSample, u32 *outRem) {
+extern "C" s32 func_0004C3B4(Mp4StblBox *stbl, u32 time, u32 *outSample, u32 *outRem) {
     u32 v; /* several unrelated values: reproduces the original source */
     u32 newSample;
     u32 n;
     u32 foundIdx = 0;
-    if (stbl->stts.type == 0) {
+    if (stbl->stts.size == 0) {
         return 0x2003;
     }
     if (time > stbl->chunk->startTime + stbl->chunk->duration || time < stbl->chunk->startTime) {
@@ -6742,7 +6489,7 @@ extern "C" s32 func_0004C3B4(MediaStbl *stbl, u32 time, u32 *outSample, u32 *out
             stbl->chunk->startTime + stbl->chunk->duration - time < time - tbl->curTime) {
             tbl->curIdx = tbl->count - 1;
             tbl->curSample =
-                stbl->chunk->firstSample + stbl->sampleCount - func_0004B570(tbl, tbl->curIdx, 0);
+                stbl->chunk->firstSample + stbl->stsz.count - func_0004B570(tbl, tbl->curIdx, 0);
             tbl->curTime = stbl->chunk->startTime + stbl->chunk->duration -
                            func_0004B570(tbl, tbl->count - 1, 0) * func_0004B570(tbl, tbl->count - 1, 1);
         }
@@ -6825,34 +6572,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C3B4);
 #if FW_VERSION < 201
 struct P108_3DE90 { u8 pad0[0x38]; u32 w38; };
 struct S_3DE90 { u8 pad0[0x108]; P108_3DE90 *p108; s32 Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5); };
-#endif
 
-#if FW_VERSION < 152
-s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
-    S_3DE90 *self = this;
-    if (self->p108 == 0) {
-        return 7;
-    }
-    if (a1 < self->p108->w38) {
-        return 0x2005;
-    }
-    s32 r = func_0004BC84((Track3BB74 *)self, a1, a5);
-    if (r != 0) {
-        return r;
-    }
-    r = func_0004C3B4((s32) self, a1, (s32) a2, a4);
-    if (r != 0) {
-        return r;
-    }
-    r = func_0004CB20((s32) self, *a2, a3);
-    if (r == 0x100D) {
-        return 0x2003;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION < 201
 struct Sub3DF58 {
     u32 m00;
     u8 pad04[0x10];
@@ -6884,9 +6604,7 @@ struct Out3DF58 {
 };
 extern "C" s32 func_0004BA2C(struct Obj4BA2C *obj, u32, u32 *, u32 *);
 extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
-#endif
 
-#if FW_VERSION == 152
 s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     S_3DE90 *self = this;
     if (self->p108 == 0) {
@@ -6909,9 +6627,7 @@ s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 Obj3DF58::Method_3DF58(u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
     Obj3DF58 *self = this;
     if (self->m108 == NULL) {
@@ -6928,7 +6644,7 @@ s32 Obj3DF58::Method_3DF58(u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
     if (func_0004BA2C((s32)self, sample, &out->m04, &sp0) != 0) {
         return 0x2003;
     }
-    out->m00 = (u32) func_0004B4B0((u8 *) &self->m90, (s32) (sample - self->m108->m00));
+    out->m00 = (u32) func_0004B4B0((TableCursor *) &self->m90, (s32) (sample - self->m108->m00));
     if (func_0004C088((s32)self, sample, (s32 *)&sp4, (s32)&out->m08) != 0) {
         return 0x2003;
     }
@@ -6960,7 +6676,7 @@ s32 Obj3DF58::Method_3DF58(u32 sample, s32 mode, Out3DF58 *out, s32 advance) {
         }
         out->m18 = 0;
         for (sp4 = sample; sp4 <= last; sp4++) {
-            if (((s32 (*)(s32, u32, u32 *))func_0004BA0C)((s32)self, sp4, &sp10) != 0) {
+            if (((s32 (*)(Mp4StblBox *, u32, u32 *))func_0004BA0C)((Mp4StblBox *)self, sp4, &sp10) != 0) {
                 return 0x2003;
             }
             out->m18 += sp10;
@@ -6979,19 +6695,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004C83C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004CA9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 func_0004CA9C(Mp4StblBox *stbl, u32 sample, u32 *sync, s32 advance) {
     s32 r;
-    if (*(s32 *) (arg0 + 0x108) == 0) {
+    if (stbl->chunk == 0) {
         return 7;
     }
-    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x34)) {
+    if (sample < stbl->chunk->minSample) {
         return 0x2009;
     }
-    r = func_0004BE54(arg0, arg1, arg3);
+    r = func_0004BE54((s32) stbl, sample, advance);
     if (r != 0) {
         return r;
     }
-    return func_0004CB20(arg0, arg1, arg2);
+    return func_0004CB20((struct Stbl4CB20 *) stbl, sample, sync);
 }
 #endif
 
@@ -7035,18 +6751,18 @@ extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32 sample_in, u32 *out) {
         return 0;
     }
     if (tbl->curIdx == 0) {
-        tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+        tbl->curSample = func_0004B5EC((TableCursor *) tbl, 0) - 1;
     }
     if (sample < tbl->curSample && tbl->curIdx != 0) {
         if (sample - obj->f108->f0 < tbl->curSample - sample) {
             tbl->curIdx = 0;
-            tbl->curSample = func_0004B5EC((s32)tbl, 0) - 1;
+            tbl->curSample = func_0004B5EC((TableCursor *) tbl, 0) - 1;
         }
     } else if (tbl->curSample < sample) {
         if (tbl->curIdx != tbl->count - 1) {
             if ((obj->f108->f0 + obj->fA0) - sample < sample - tbl->curSample) {
                 tbl->curIdx = tbl->count - 1;
-                tbl->curSample = func_0004B5EC((s32)tbl, tbl->curIdx) - 1;
+                tbl->curSample = func_0004B5EC((TableCursor *) tbl, tbl->curIdx) - 1;
             }
         }
     }
@@ -7060,7 +6776,7 @@ extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32 sample_in, u32 *out) {
             u32 startIdx = tbl->curIdx - 1;
             for (; i <= startIdx; i++) {
                 u32 idx = startIdx - i;
-                val = func_0004B5EC((s32)tbl, idx) - 1;
+                val = func_0004B5EC((TableCursor *) tbl, idx) - 1;
                 if (val == sample) {
                     *out = 1;
                     tbl->curIdx = idx;
@@ -7083,7 +6799,7 @@ extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32 sample_in, u32 *out) {
         return 0;
     } else {
         for (i = tbl->curIdx + 1; i < tbl->count; i++) {
-            val = func_0004B5EC((s32)tbl, i) - 1;
+            val = func_0004B5EC((TableCursor *) tbl, i) - 1;
             if (val == sample) {
                 *out = 1;
                 tbl->curIdx = i;
@@ -7147,7 +6863,7 @@ s32 Obj4CD8C::Method_4CD8C(u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u
     if (dir == 0) {
         for (i = 0; i < sample; i++) {
             u32 idx = sample - 1 - i;
-            r = func_0004CA9C((s32) self, idx, (s32) &isSync, (s32) a5);
+            r = func_0004CA9C((Mp4StblBox *) self, idx, (u32 *) &isSync, (s32) a5);
             if (r != 0) {
                 return r;
             }
@@ -7164,7 +6880,7 @@ s32 Obj4CD8C::Method_4CD8C(u32 sample, s32 dir, u32 *outSample, u32 *outDelta, u
         return 0x2008;
     } else {
         for (i = sample + 1; ; i++) {
-            r = func_0004CA9C((s32) self, i, (s32) &isSync, (s32) a5);
+            r = func_0004CA9C((Mp4StblBox *) self, i, (u32 *) &isSync, (s32) a5);
             if (r != 0) {
                 if (r == 0x2009) {
                     return 0x2008;
@@ -7275,13 +6991,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D1B4);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004D224(s32 arg0, s32 *arg1, s32 *arg2) {
-    if (*(s32 *) (arg0 + 0x24) == 0) {
-        *arg1 = 0;
+s32 func_0004D224(Mp4StblBox *stbl, s32 *present, s32 *count) {
+    if (stbl->stts.size == 0) {
+        *present = 0;
     } else {
-        *arg1 = 1;
+        *present = 1;
     }
-    *arg2 = *(s32 *) (arg0 + 0x34);
+    *count = stbl->stts.count;
     return 0;
 }
 #endif
@@ -7291,14 +7007,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D224);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004D24C(s32 arg0, s32 *arg1, s32 *arg2) {
-    if (*(s32 *) (arg0 + 0x48) != 0) {
-        s32 t = *(s32 *) (arg0 + 0x58);
-        *arg1 = 1;
-        *arg2 = t;
+s32 func_0004D24C(Mp4StblBox *stbl, s32 *present, s32 *count) {
+    if (stbl->stss.size != 0) {
+        s32 n = stbl->stss.count;
+        *present = 1;
+        *count = n;
     } else {
-        *arg1 = 0;
-        *arg2 = 0;
+        *present = 0;
+        *count = 0;
     }
     return 0;
 }
@@ -7309,14 +7025,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D24C);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004D278(s32 arg0, s32 *arg1, s32 *arg2) {
-    if (*(s32 *) (arg0 + 0xD8) != 0) {
-        s32 t = *(s32 *) (arg0 + 0xE8);
-        *arg1 = 1;
-        *arg2 = t;
+s32 func_0004D278(Mp4StblBox *stbl, s32 *present, s32 *count) {
+    if (stbl->ctts.size != 0) {
+        s32 n = stbl->ctts.count;
+        *present = 1;
+        *count = n;
     } else {
-        *arg1 = 1;
-        *arg2 = 0;
+        *present = 1;
+        *count = 0;
     }
     return 0;
 }
@@ -7327,14 +7043,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D278);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004D2A4(char *a0, u32 a1, s32 *a2) {
+s32 func_0004D2A4(Mp4StblBox *stbl, u32 sample, u32 *size) {
     s32 r = 7;
-    char *o = *(char **)(a0 + 0x108);
-    if (o) {
-        u32 t = *(u32 *)o;
+    MediaChunk *loaded = stbl->chunk;
+    if (loaded) {
+        u32 first = loaded->firstSample;
         r = 0x2002;
-        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xA0)) {
-            *a2 = func_0004B4B0((u8 *)(a0 + 0x90), (s32)(a1 - t));
+        if (sample >= first && sample < first + stbl->stsz.count) {
+            *size = func_0004B4B0(&stbl->stsz, sample - first);
             r = 0;
         }
     }
@@ -7347,14 +7063,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D2A4);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004D318(char *a0, u32 a1, s32 *a2) {
+s32 func_0004D318(Mp4StblBox *stbl, u32 chunk, u32 *offset) {
     s32 r = 7;
-    char *o = *(char **)(a0 + 0x108);
-    if (o) {
-        u32 t = *(u32 *)(o + 4);
+    MediaChunk *loaded = stbl->chunk;
+    if (loaded) {
+        u32 first = loaded->firstChunk;
         r = 0x2002;
-        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xC4)) {
-            *a2 = func_0004B4FC((s32)(a0 + 0xB4), (s32)(a1 - t));
+        if (chunk >= first && chunk < first + stbl->stco.count) {
+            *offset = func_0004B4FC(&stbl->stco, chunk - first);
             r = 0;
         }
     }
@@ -7367,14 +7083,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D318);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0004D38C(char *a0, u32 a1, s32 offset) {
+s32 func_0004D38C(Mp4StblBox *stbl, u32 chunk, s32 offset) {
     s32 r = 7;
-    char *o = *(char **)(a0 + 0x108);
-    if (o) {
-        u32 t = *(u32 *)(o + 4);
+    MediaChunk *loaded = stbl->chunk;
+    if (loaded) {
+        u32 first = loaded->firstChunk;
         r = 0x2002;
-        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xC4)) {
-            func_0003CF0C(a0 + 0xB4, a1 - t, offset);
+        if (chunk >= first && chunk < first + stbl->stco.count) {
+            func_0003CF0C(&stbl->stco, chunk - first, offset);
             r = 0;
         }
     }
@@ -7387,14 +7103,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D38C);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0003E96C(char *a0, u32 a1) {
+extern "C" s32 func_0003E96C(Mp4StblBox *stbl, u32 sample) {
     s32 r = 7; s32 junk;
-    char *o = *(char **)(a0 + 0x108);
-    if (o) {
-        u32 t = *(u32 *)(o + 0);
+    MediaChunk *loaded = stbl->chunk;
+    if (loaded) {
+        u32 first = loaded->firstSample;
         r = 0x2002;
-        if (a1 >= t && a1 < t + *(u32 *)(a0 + 0xA0)) {
-            func_0004B6EC((struct S4B6EC *)(a0 + 0x90), a1 - t, junk);
+        if (sample >= first && sample < first + stbl->stsz.count) {
+            func_0004B6EC((struct S4B6EC *) &stbl->stsz, sample - first, junk);
             r = 0;
         }
     }
@@ -7545,20 +7261,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D618);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0004D784(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 func_0004D784(Mp4StblBox *stbl, u32 chunk, u32 *descIndex, s32 advance) {
     s32 r;
     s32 v0, v1;
-    if (*(s32 *) (arg0 + 0x108) == 0) {
+    if (stbl->chunk == 0) {
         return 7;
     }
-    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x3C)) {
+    if (chunk < stbl->chunk->minChunk) {
         return 0x2009;
     }
-    r = func_0004BD80(arg0, arg1, arg3);
+    r = func_0004BD80((s32) stbl, chunk, advance);
     if (r != 0) {
         return r;
     }
-    r = func_0004AC04((Stbl498A4 *)arg0, arg1, &v0, &v1, arg2);
+    r = func_0004AC04((Stbl498A4 *) stbl, chunk, &v0, &v1, descIndex);
     if (r != 0) {
         return r;
     }
@@ -7571,25 +7287,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D784);
 #endif
 
 #if FW_VERSION < 201
-s32 func_0003ED44(s32 a, s32 *b) {
+s32 func_0003ED44(Mp4StblBox *stbl, s32 *count) {
     s32 r = 0x500F;
-    if (a) { *b = *(s32 *)(a + 0xA0); r = 0; }
+    if (stbl) { *count = stbl->stsz.count; r = 0; }
     return r;
 }
 
-s32 func_0004D830(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+s32 func_0004D830(Mp4StblBox *stbl, u32 sample, u32 *offset, s32 advance) {
     s32 r;
-    if (*(s32 *) (arg0 + 0x108) == 0) {
+    if (stbl->chunk == 0) {
         return 7;
     }
-    if (arg1 < *(u32 *) (*(s32 *) (arg0 + 0x108) + 0x34)) {
+    if (sample < stbl->chunk->minSample) {
         return 0x2009;
     }
-    r = func_0004BE54(arg0, arg1, arg3);
+    r = func_0004BE54((s32) stbl, sample, advance);
     if (r != 0) {
         return r;
     }
-    return func_0004D8B4(arg0, arg1, arg2);
+    return func_0004D8B4(stbl, sample, offset);
 }
 #endif
 
@@ -7599,13 +7315,13 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004D830);
 
 #if FW_VERSION < 201
 /* composition time offset of a sample (ctts) */
-extern "C" s32 func_0004D8B4(MediaStbl *stbl, u32 sample, u32 *outVal) {
+extern "C" s32 func_0004D8B4(Mp4StblBox *stbl, u32 sample, u32 *outVal) {
     u32 foundIdx;
     u32 curSample;
-    if (sample >= stbl->chunk->firstSample + stbl->sampleCount || sample < stbl->chunk->firstSample)
+    if (sample >= stbl->chunk->firstSample + stbl->stsz.count || sample < stbl->chunk->firstSample)
         return 0x2009;
     TableCursor *tbl = &stbl->ctts;
-    if (tbl->type == 0) {
+    if (tbl->size == 0) {
         *outVal = 0;
         return 0;
     }
@@ -7701,7 +7417,11 @@ s32 S_3EF80::Method_3EF80(u32 a1) {
     return 0;
 }
 
-s32 func_0003F05C(s32 a0, s32 a1) { if (*(s32*)(a0 + 0x108) == 0) return 7; func_0004B860(a0 + 0x24, 0, 0, a1); return 0; }
+s32 func_0003F05C(Mp4StblBox *stbl, s32 count) {
+    if (stbl->chunk == 0) return 7;
+    func_0004B860((struct Obj4B860 *) &stbl->stts, 0, 0, count);
+    return 0;
+}
 
 extern "C" void func_0003F09C(u8 *fmt, s32 base, s32 c) {
     s32 off = 0;

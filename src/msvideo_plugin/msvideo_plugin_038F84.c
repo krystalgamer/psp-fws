@@ -442,14 +442,14 @@ s32 func_0002C754(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003B5BC(arg0, arg1);
+    return func_0003B5BC((Mp4SampleDesc *) arg0, (struct VideoTrackDesc *) arg1);
 }
 
 s32 func_0002C780(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003B68C(arg0, arg1);
+    return func_0003B68C((Mp4SampleDesc *) arg0, (struct AudioTrackDesc *) arg1);
 }
 
 s32 func_0002C7AC(s32 arg0) {
@@ -465,7 +465,7 @@ s32 func_0002C7D8(u8 *arg0, void *arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0002E820(arg0, arg1);
+    return func_0002E820((Mp4SampleDesc *) arg0, (void *) arg1);
 }
 #endif
 
@@ -474,7 +474,7 @@ s32 func_0002C7D8(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0002E820((u8 *)arg0, (void *)arg1);
+    return func_0002E820((Mp4SampleDesc *) arg0, (void *) arg1);
 }
 #endif
 
@@ -483,17 +483,17 @@ s32 func_0002C804(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0002E878((VideoStateObj *)(arg0), arg1);
+    return func_0002E878((Mp4UrlBox *) arg0, (s32 *) arg1);
 }
 
 s32 func_0002C830(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003BA98(arg0, arg1);
+    return func_0003BA98((Mp4UrlBox *) arg0, (char *) arg1);
 }
 
-s32 func_0002C85C(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
+s32 func_0002C85C(struct Mp4TrakBox *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
     }
@@ -583,14 +583,14 @@ s32 func_000397D0(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003B5BC(arg0, arg1);
+    return func_0003B5BC((Mp4SampleDesc *) arg0, (struct VideoTrackDesc *) arg1);
 }
 
 s32 func_000397FC(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003B68C(arg0, arg1);
+    return func_0003B68C((Mp4SampleDesc *) arg0, (struct AudioTrackDesc *) arg1);
 }
 
 s32 func_00039828(s32 arg0) {
@@ -653,10 +653,10 @@ s32 func_00039998(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003BA98(arg0, arg1);
+    return func_0003BA98((Mp4UrlBox *) arg0, (char *) arg1);
 }
 
-s32 func_000399C4(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
+s32 func_000399C4(struct Mp4TrakBox *arg0, u32 *arg1, u32 *arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
     }
@@ -794,14 +794,14 @@ s32 func_0002CB04(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003C1EC((struct O3C1EC *)arg0, (struct R3C1EC *)arg1);
+    return func_0003C1EC((Mp4SampleDesc *) arg0, (struct R3C1EC *) arg1);
 }
 
 s32 func_0002CB30(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003C284(arg0, arg1);
+    return func_0003C284((Mp4SampleDesc *) arg0, (void *) arg1);
 }
 #endif
 
@@ -872,14 +872,14 @@ s32 func_00039C6C(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003C1EC((struct O3C1EC *)arg0, (struct R3C1EC *)arg1);
+    return func_0003C1EC((Mp4SampleDesc *) arg0, (struct R3C1EC *) arg1);
 }
 
 s32 func_00039C98(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003C284(arg0, arg1);
+    return func_0003C284((Mp4SampleDesc *) arg0, (void *) arg1);
 }
 #endif
 

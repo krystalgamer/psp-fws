@@ -1671,14 +1671,14 @@ extern "C" s32 func_0002AF60(PsLL *l, s32 v) {
 
 extern "C" void **func_0002AFE4(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[1]; return n; } return 0; }
 
-s32 func_0002B02C(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002B02C(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }

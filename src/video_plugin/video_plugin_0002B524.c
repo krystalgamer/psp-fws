@@ -863,61 +863,61 @@ void func_0002CC74(void) {
 
 }
 
-extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
-    s32 *r = 0;
+extern "C" MutexParam *func_0002CC7C(s32 id, s32 *index) {
+    MutexParam *r = 0;
     s32 n = D_00045B9C.count;
     s32 i;
     for (i = 0; i < n; i++) {
         r = func_0002D2A0(&D_00045B9C, i);
-        if (*r == obj) break;
+        if (r->sema == id) break;
         r = 0;
     }
-    *out = i;
-    return (s32)r;
+    *index = i;
+    return r;
 }
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 extern "C" s32 func_0002D2F0(PsLL *, s32);
 
 extern "C" s32 func_0002CD0C(s32 *out) {
-    s32 *o = (s32 *) operator new(12);
+    MutexParam *o = new MutexParam;
     s32 s, e;
     if (o == 0) return -5;
     s = sceKernelCreateSema((void *) "OsWrapMtx", 0, 1, 1, 0);
     if (s > 0) {
-        o[0] = s;
+        o->sema = s;
         e = sceKernelCreateEventFlag((void *) "OsWrapMtx", 0x200, 0, 0);
         if (e > 0) {
-            o[1] = e;
-            o[2] = -1;
-            *out = o[0];
+            o->evf = e;
+            o->owner = -1;
+            *out = o->sema;
             func_0002D2F0(&D_00045B9C, (s32) o);
             return 0;
         }
     }
-    delete (char *) o;
+    delete o;
     return -5;
 }
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 
 extern "C" s32 func_0002CDCC(s32 *out, void *name) {
-    s32 *o = (s32 *) operator new(12);
+    MutexParam *o = new MutexParam;
     s32 s, e;
     if (o == 0) return -5;
     s = sceKernelCreateSema(name, 0, 1, 1, 0);
     if (s > 0) {
-        o[0] = s;
+        o->sema = s;
         e = sceKernelCreateEventFlag(name, 0x200, 0, 0);
         if (e > 0) {
-            o[1] = e;
-            o[2] = -1;
-            *out = o[0];
+            o->evf = e;
+            o->owner = -1;
+            *out = o->sema;
             func_0002D2F0(&D_00045B9C, (s32) o);
             return 0;
         }
     }
-    delete (char *) o;
+    delete o;
     return -5;
 }
 
@@ -927,20 +927,16 @@ extern "C" s32 func_0002D374(PsLL *, s32);
 extern "C" s32 func_0002CE88(s32);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0002CC7C(s32 obj, s32 *out);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_0002CE88(s32 arg0) {
     s32 x;
-    s32 *obj = (s32 *) func_0002CC7C(arg0, &x);
+    MutexParam *obj = func_0002CC7C(arg0, &x);
     if (obj != 0) {
-        if (sceKernelDeleteSema(obj[0]) != 0) return -5;
-        if (sceKernelDeleteEventFlag(obj[1]) != 0) return -5;
+        if (sceKernelDeleteSema(obj->sema) != 0) return -5;
+        if (sceKernelDeleteEventFlag(obj->evf) != 0) return -5;
         __asm__ volatile("" ::: "memory"); /* stand-in */
         func_0002D374(&D_00045B9C, x);
-        delete (char *) obj;
+        delete obj;
         return 0;
     }
     func_0002C76C((s32 *) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32 *) "VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32 *) "pItem != NULL");
@@ -949,13 +945,12 @@ extern "C" s32 func_0002CE88(s32 arg0) {
 
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
-struct Mtx_2CF20 { s32 sema; s32 evf; s32 owner; };
 
 extern "C" s32 func_0002CF20(s32 id) {
     u32 tmp;
     u32 out;
     s32 ret = 0;
-    Mtx_2CF20 *m = (Mtx_2CF20 *)func_0002CC7C(id, (s32 *)&tmp);
+    MutexParam *m = func_0002CC7C(id, (s32 *)&tmp);
     if (m == 0) return -5;
     while (ret == 0) {
         s32 r = sceKernelWaitSema(m->sema, 1, 0);
@@ -985,13 +980,13 @@ extern "C" s32 sceKernelGetThreadId(void);
 extern "C" s32 func_0002D010(s32 arg0) {
     s32 x;
     s32 r = 0;
-    s32 *o = (s32 *) func_0002CC7C(arg0, &x);
+    MutexParam *o = func_0002CC7C(arg0, &x);
     if (o == 0) return -5;
-    if (sceKernelWaitSema(o[0], 1, 0) == 0) {
-        if (o[2] == -1) {
-            o[2] = sceKernelGetThreadId();
-            sceKernelClearEventFlag(o[1], 1);
-            sceKernelSignalSema(o[0], 1);
+    if (sceKernelWaitSema(o->sema, 1, 0) == 0) {
+        if (o->owner == -1) {
+            o->owner = sceKernelGetThreadId();
+            sceKernelClearEventFlag(o->evf, 1);
+            sceKernelSignalSema(o->sema, 1);
             sce_paf_private_printf("#Unlock ThreadID:0x%08x\n", sceKernelGetThreadId());
         } else {
             r = -0x32;
@@ -1008,18 +1003,18 @@ extern "C" s32 sceKernelGetThreadId(void);
 extern "C" s32 func_0002D0C0(s32 a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = (s32 *) func_0002CC7C(a, sp);
+    MutexParam *o = func_0002CC7C(a, sp);
     if (o == 0) return -5;
-    if (sceKernelWaitSema(o[0], 1, 0) != 0) {
+    if (sceKernelWaitSema(o->sema, 1, 0) != 0) {
         r = -5;
     } else {
-        if (o[2] == sceKernelGetThreadId()) {
-            o[2] = -1;
-            sceKernelSetEventFlag(o[1], 1);
+        if (o->owner == sceKernelGetThreadId()) {
+            o->owner = -1;
+            sceKernelSetEventFlag(o->evf, 1);
         } else {
             r = -5;
         }
-        sceKernelSignalSema(o[0], 1);
+        sceKernelSignalSema(o->sema, 1);
     }
     return r;
 }
@@ -1029,12 +1024,12 @@ extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 func_0002D160(void *a) {
     s32 sp[4];
     s32 r = 0;
-    s32 *o = (s32 *) func_0002CC7C((s32) a, sp);
+    MutexParam *o = func_0002CC7C((s32) a, sp);
     if (o == 0) return -5;
-    if (sceKernelWaitSema(o[0], 1, 0) == 0) {
-        o[2] = 0;
-        sceKernelSetEventFlag(o[1], 1);
-        sceKernelSignalSema(o[0], 1);
+    if (sceKernelWaitSema(o->sema, 1, 0) == 0) {
+        o->owner = 0;
+        sceKernelSetEventFlag(o->evf, 1);
+        sceKernelSignalSema(o->sema, 1);
     } else {
         r = -5;
     }
@@ -1058,18 +1053,18 @@ void func_0002D280(void) {
     func_0002D1E4(0, 0xFFFF);
 }
 
-s32 *func_0002D2A0(void *arg0, s32 arg1) {
-    s32 *temp_v0;
-    s32 var_v0;
+MutexParam *func_0002D2A0(PsLL *list, s32 index) {
+    PsLN *node;
+    s32 v;
 
-    temp_v0 = (s32 *) func_0002D444((s32) arg0, arg1);
-    if (temp_v0 != NULL) {
-        var_v0 = *temp_v0;
+    node = func_0002D444(list, index);
+    if (node != NULL) {
+        v = node->v;
     } else {
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = MutexParam*]", &D_00044288, 0x7E, &D_000442AC);
-        var_v0 = 0;
+        v = 0;
     }
-    return (s32 *) var_v0;
+    return (MutexParam *) v;
 }
 
 extern "C" s32 func_0002D2F0(PsLL *l, s32 v) {
@@ -1125,14 +1120,14 @@ extern "C" s32 func_0002D374(PsLL *l, s32 i) {
     return r;
 }
 
-s32 func_0002D444(s32 arg0, s32 arg1) {
-    s32 p;
-    if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
-        p = *(s32 *) (arg0 + 8);
-        while (arg1-- > 0) {
-            p = *(s32 *) (p + 4);
+PsLN *func_0002D444(PsLL *list, s32 index) {
+    PsLN *node;
+    if (index >= 0 && index < list->count) {
+        node = list->head;
+        while (index-- > 0) {
+            node = node->next;
         }
-        return p;
+        return node;
     }
     return 0;
 }
@@ -1143,17 +1138,17 @@ Class_000442F0::Class_000442F0() : unk4(0), unk8(0) {
 Class_000442F0::~Class_000442F0() {
 }
 
-extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
-    OswTask *r = 0;
+extern "C" taskManagementItem *func_0002D4DC(s32 task, s32 *index) {
+    taskManagementItem *r = 0;
     s32 n = D_00045BA8.count;
     s32 i;
     for (i = 0; i < n; i++) {
         r = func_0002DD18(&D_00045BA8, i);
-        if (r->task == obj) break;
+        if (r->task == task) break;
         r = 0;
     }
-    *(s32 *)outp = i;
-    return (s32)r;
+    *index = i;
+    return r;
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442F0);
@@ -1169,24 +1164,13 @@ extern "C" s32 func_0002D56C(s32 arg0, s32 **arg1) {
     return ((s32 (*)(s32))(*arg1)[9])(**arg1) , 0;
 }
 
-struct OswTaskObj {
-    s32 f0;
-    char name[0x20];
-    void *entry;
-    s32 prio;
-    s32 stack;
-    s32 handle;
-    s32 thid;
-    bool running;
-};
-
 struct OswTaskParam {
     s32 arg;
     const char *name;
     void *entry;
     s32 prio;
     s32 stack;
-    void **out;
+    s32 **out;
 };
 
 extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, s32 **), s32, s32, s32, void *);
@@ -1194,26 +1178,26 @@ extern "C" char *sce_paf_private_strcpy(char *, const char *);
 extern "C" s32 func_0002DD68(void *, void *);
 
 extern "C" s32 func_0002D5D0(OswTaskParam *p) {
-    OswTaskObj *obj = new OswTaskObj;
+    taskManagementItem *obj = new taskManagementItem;
     obj->running = 0;
-    obj->f0 = p->arg;
-    obj->prio = p->prio;
+    obj->arg = p->arg;
+    obj->priority = p->prio;
     obj->entry = p->entry;
-    obj->stack = p->stack;
-    obj->handle = 0;
+    obj->stackSize = p->stack;
+    obj->task = 0;
     if ((u32) sce_paf_private_strlen((s32) p->name) < 0x20) {
         sce_paf_private_strcpy(obj->name, p->name);
     } else {
         sce_paf_private_strncpy((s32) obj->name, (s32) p->name, 0x20);
         obj->name[0x1F] = 0;
     }
-    obj->thid = sceKernelCreateThread(obj->name, func_0002D56C, obj->prio, obj->stack, 0, NULL);
-    if (obj->thid <= 0) {
+    obj->threadId = sceKernelCreateThread(obj->name, func_0002D56C, obj->priority, obj->stackSize, 0, NULL);
+    if (obj->threadId <= 0) {
         delete obj;
         return -5;
     }
     *p->out = new s32;
-    obj->handle = (s32) *p->out;
+    obj->task = (s32) *p->out;
     func_0002DD68(&D_00045BA8, obj);
     return 0;
 }
@@ -1227,22 +1211,18 @@ extern s32 D_0004432C[];
 extern s32 D_00044388[];
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0002D4DC(s32 obj, s32 outp);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_0002D6D8(s32 arg0) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     if (obj != 0) {
-        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
-        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        sceKernelWaitThreadEnd(obj->threadId, 0);
+        if (sceKernelDeleteThread(obj->threadId) != 0) return -5;
         func_0002DDEC((s32) &D_00045BA8, x);
 #if FW_VERSION >= 103
-        delete *(char **) (obj + 0x30);
+        delete (s32 *) obj->task;
 #endif
-        delete (char *) obj;
+        delete obj;
         return 0;
     }
 #if FW_VERSION < 103
@@ -1262,7 +1242,7 @@ extern "C" void func_0002D768(void) {
     s32 i = 0;
     s32 tid = sceKernelGetThreadId();
     s32 n = D_00045BA8.count;
-    OswTask *e = 0;
+    taskManagementItem *e = 0;
     if (n > 0) {
         do {
             e = func_0002DD18(&D_00045BA8, i);
@@ -1294,11 +1274,11 @@ extern s32 D_00044388[];
 
 extern "C" s32 func_0002D828(s32 arg0) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     if (obj != 0) {
-        if (sceKernelTerminateDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        if (sceKernelTerminateDeleteThread(obj->threadId) != 0) return -5;
         func_0002DDEC((s32) &D_00045BA8, x);
-        delete (char *) obj;
+        delete obj;
         return 0;
     }
 #if FW_VERSION >= 103
@@ -1315,10 +1295,10 @@ extern s32 D_00044388[];
 
 extern "C" s32 func_0002D8B0(s32 arg0) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     s32 r;
     if (obj != 0) {
-        s32 t = sceKernelSuspendThread(*(s32 *) (obj + 0x34));
+        s32 t = sceKernelSuspendThread(obj->threadId);
         r = -5;
         if (t == 0) {
             r = 0;
@@ -1340,18 +1320,18 @@ extern "C" s32 func_0002D914(s32);
 
 extern "C" s32 func_0002D914(s32 arg0) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     s32 r;
     if (obj != 0) {
-                if (*(u8 *) (obj + 0x38) != 0) {
-            s32 t = sceKernelResumeThread(*(s32 *) (obj + 0x34));
+                if (obj->running != 0) {
+            s32 t = sceKernelResumeThread(obj->threadId);
             r = -5;
             if (t != 0) goto done;
         } else {
-            s32 t = sceKernelStartThread(*(s32 *) (obj + 0x34), 4, &obj);
+            s32 t = sceKernelStartThread(obj->threadId, 4, (s32 *) &obj);
             r = -5;
             if (t != 0) goto done;
-            *(u8 *) (obj + 0x38) = 1;
+            obj->running = 1;
         }
         r = 0;
             } else {
@@ -1372,12 +1352,12 @@ extern "C" s32 sceKernelWakeupThread(s32);
 
 extern "C" s32 func_0002F06C(s32 arg0) {
     s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    taskManagementItem *obj = func_0002D4DC(arg0, &x);
     s32 r;
     if (obj != 0) {
-        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
-        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
-        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
+        if (obj->running == 0) { r = -5; goto done; }
+        if (sceKernelResumeThread(obj->threadId) != 0) { r = -5; goto done; }
+        s32 err = sceKernelWakeupThread(obj->threadId);
         r = -5;
         if (err != 0) goto done;
         r = 0;

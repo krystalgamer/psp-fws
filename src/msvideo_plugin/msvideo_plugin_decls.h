@@ -34,9 +34,6 @@ struct Ev_C06C;
 struct Item2B610;
 struct LList_400FC;
 struct List_25BF4;
-struct SampleTable;
-struct TableCursor;
-struct MediaStbl;
 struct O19370;
 struct O3AE64;
 struct Obj114E8;
@@ -54,7 +51,6 @@ struct Obj3A47C;
 struct Obj3A540;
 struct Obj4105C;
 struct Obj42AF8;
-struct Obj42D58;
 struct Obj464C;
 struct Obj4B860;
 struct Obj4BA2C;
@@ -366,12 +362,6 @@ namespace vsh {
 #endif
 
 /* one entry of the OSW task table */
-typedef struct OswTask {
-    u8 pad0[0x30];
-    s32 task;
-    s32 threadId;
-    u8 running;
-} OswTask;
 typedef struct CMsg {
     long type;
     long arg0;
@@ -3106,12 +3096,6 @@ typedef struct MsvAtom21C {
     s32 unk284;
 } MsvAtom21C;
 
-typedef struct MsvSubEntry34 {
-    u8 pad0[0xE];
-    u16 unk0E;
-    u8 pad10[0x24];
-} MsvSubEntry34;
-
 typedef struct MsvOsdPanel {
     s32 w0;
 #ifdef __cplusplus
@@ -4917,16 +4901,6 @@ struct Unk_func_000495E8_0 {
     s32 unk4;
 };
 
-struct Unk_func_0004B7A0_0 {
-    u8 pad0[0x10];
-    u32 unk10;
-};
-
-struct Unk_func_0004B8C8_0 {
-    u8 pad0[0x10];
-    u32 unk10;
-};
-
 struct Unk_func_0004F654_0 {
     s32 unk0;
     s32 unk4;
@@ -5882,7 +5856,7 @@ extern "C" s32 func_00011748_v100(struct Obj134E8 *o, u8 unused);
 extern "C" void func_00020180(s32);
 extern "C" void func_00032F9C(s32, s32, s32, s32);
 extern "C" s32 func_00050864(u32, s32 *);
-extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
+extern "C" s32 func_0004C088(struct Mp4StblBox *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" void func_00008828(s32 *, s32, s32);
 extern "C" void func_0001C1FC(s32 *, s32, s32);
@@ -5903,7 +5877,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
+extern "C" s32 func_0004C088(struct Mp4StblBox *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5924,7 +5898,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
+extern "C" s32 func_0004C088(struct Mp4StblBox *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5933,7 +5907,7 @@ extern "C" s32 func_00025458(s32, s32 *);
 struct Atom4008C;
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
+extern "C" s32 func_0004C088(struct Mp4StblBox *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 #ifdef __cplusplus
 extern "C" {
@@ -5943,7 +5917,7 @@ extern "C" {
 #endif
 
 extern "C" void func_00020180(s32);
-extern "C" s32 func_0004C088(struct MediaStbl *stbl, u32 sample, u32 *outTime, u32 *outDur);
+extern "C" s32 func_0004C088(struct Mp4StblBox *stbl, u32 sample, u32 *outTime, u32 *outDur);
 
 extern "C" s32 func_00025458(s32, s32 *);
 
@@ -5953,7 +5927,7 @@ extern "C" s32 func_0004008C(struct Atom4008C *, struct Writer503E4 *);
 
 extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32, s32);
 extern "C" s32 func_0004CB20(struct Stbl4CB20 *obj, s32, u32 *out);
-extern "C" s32 func_0004D8B4(struct MediaStbl *stbl, u32 sample, u32 *outOffset);
+extern "C" s32 func_0004D8B4(struct Mp4StblBox *stbl, u32 sample, u32 *outOffset);
 extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32, s32);
 extern "C" s32 func_0004BBA8(struct Obj4BBA8 *obj, s32, u32 *out);
 
@@ -8747,15 +8721,15 @@ M2C_UNK func_00025A64(M2C_UNK, M2C_UNK);
 void func_00025AE0(void);
 void func_00025B00(void);
 #if FW_VERSION < 201
-s32 func_00025B20(s32, s32);
+MutexParam *func_00025B20(PsLL *list, s32 index);
 #else
 s32 func_00025B20(void);
 #endif
-s32 func_00025CC4(s32 arg0, s32 arg1);
+PsLN *func_00025CC4(PsLL *list, s32 index);
 void func_00025D0C(struct Unk_func_00025D0C_0 *arg0);
 void func_00025D24(s32 **arg0);
 void func_00025D34(s32 **arg0);
-s32 func_00025D5C(s32, s32);
+taskManagementItem *func_00025D5C(s32 task, s32 *index);
 void func_00025DA4(s32 arg0);
 void func_00025DC0(s32 arg0);
 #if FW_VERSION < 201
@@ -8778,7 +8752,7 @@ M2C_UNK func_000264EC(M2C_UNK, M2C_UNK);
 void func_00026568(void);
 void func_00026588(void);
 #if FW_VERSION < 201
-s32 func_000265A8(s32, s32);
+taskManagementItem *func_000265A8(PsLL *list, s32 index);
 #else
 s32 func_000265A8(void);
 #endif
@@ -8789,7 +8763,7 @@ s32 func_000266EC(void *arg0, void *arg1);
 #else
 s32 func_000266EC(void *arg0);
 #endif
-s32 func_0002674C(s32 arg0, s32 arg1);
+PsLN *func_0002674C(PsLL *list, s32 index);
 void func_00026794(struct Unk_func_00026794_0 *arg0);
 void func_000267AC(s32 **arg0);
 void func_000267BC(s32 **arg0);
@@ -9056,7 +9030,7 @@ s32 func_0002C7D8(s32 arg0);
 s32 func_0002C804(s32 arg0, s32 arg1);
 s32 func_0002C830(s32 arg0, s32 arg1);
 void func_0002C850(s32 arg0);
-s32 func_0002C85C(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3);
+s32 func_0002C85C(struct Mp4TrakBox *arg0, u32 *arg1, u32 *arg2, s32 arg3);
 void func_0002C86C(s32 arg0);
 void func_0002C888(s32 arg0);
 s32 func_0002C8E0(s32 arg0);
@@ -9157,7 +9131,7 @@ s32 func_0002E4EC(u8 *a0, s32 a1);
 s32 func_0002E4EC(s32);
 #endif
 M2C_UNK func_0002E508(s32);
-s32 func_0002E540(s32, s32, s32);
+s32 func_0002E540(struct Mp4TrakBox *track, s32 sample, s32 *size);
 s32 func_0002E5BC(s32 arg0, s32 *arg1);
 #if FW_VERSION < 201
 s32 func_0002E5DC(struct SampleSizes2E5DC *, u32, s32 *);
@@ -9166,19 +9140,19 @@ s32 func_0002E5DC(s32);
 #endif
 void func_0002E62C(VideoStateObj *arg0);
 #if FW_VERSION < 201
-s32 func_0002E820(u8 *, void *);
+s32 func_0002E820(Mp4SampleDesc *media, void *out);
 #else
 s32 func_0002E820(s32);
 #endif
-s32 func_0002E878(VideoStateObj *arg0, s32 arg1);
+s32 func_0002E878(Mp4UrlBox *url, s32 *size);
 #if FW_VERSION < 201
-s32 func_0002EAE4(u16 *a0, s32 a1);
+s32 func_0002EAE4(struct Mp4MetaItem *item, void *out);
 #else
 s32 func_0002EAE4(s32);
 #endif
 M2C_UNK func_0002EE78(s32);
 #if FW_VERSION < 201
-s32 func_0002EF90(s32 *a0, s32 *a1);
+s32 func_0002EF90(struct Movie3BBF8 **handle, s32 *out);
 #else
 s32 func_0002EF90(s32);
 #endif
@@ -9334,7 +9308,7 @@ s32 func_00035FA4(MsvSampleHdr *arg0);
 s32 func_00035FAC(s32);
 M2C_UNK func_00036148(s32 *);
 s32 func_00036458(u32 *arg0, u32 arg1);
-s32 func_0003648C(s32 arg0);
+s32 func_0003648C(Mp4TrakBox *trak);
 void func_00036BB4(struct Unk_func_00036BB4_0 *arg0);
 #if FW_VERSION < 201
 s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4);
@@ -9406,7 +9380,7 @@ s32 func_0003990C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0003993C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_0003996C(struct Unk_func_0003996C_0 *arg0, s32 *arg1);
 s32 func_00039998(s32 arg0, s32 arg1);
-s32 func_000399C4(struct MsvFile3BAD0 *arg0, u32 *arg1, u32 *arg2, s32 arg3);
+s32 func_000399C4(struct Mp4TrakBox *arg0, u32 *arg1, u32 *arg2, s32 arg3);
 s32 func_00039A48(struct Unk_func_00039A48_0 *arg0, s32 arg1);
 s32 func_00039BC4(s32 *arg0);
 s32 func_00039BFC(s32 *arg0);
@@ -9475,9 +9449,9 @@ s32 func_0003B3E8(s32 arg0, s32 arg1);
 s32 func_0003B438(s32, s32);
 s32 func_0003B4AC(struct Unk_func_00039778_0 *arg0, s32 *arg1);
 s32 func_0003B4CC(s32);
-s32 func_0003B5BC(void *a0, u8 *a1);
-s32 func_0003B68C(void *a0, u8 *a1);
-s32 func_0003B6DC(s32 arg0, s32 *arg1);
+s32 func_0003B5BC(Mp4SampleDesc *media, struct VideoTrackDesc *out);
+s32 func_0003B68C(Mp4SampleDesc *media, struct AudioTrackDesc *out);
+s32 func_0003B6DC(Mp4SampleDesc *media, s32 *size);
 s32 func_0003B708(struct Unk_func_00039854_0 *arg0, s32 arg1);
 s32 func_0003B760(s32);
 s32 func_0003B7D0(s32, s32, s32);
@@ -9485,34 +9459,33 @@ s32 func_0003B864(s32, s32, s32);
 s32 func_0003B8F8(s32, s32, s32);
 s32 func_0003B9A4(s32, s32, s32);
 s32 func_0003BA50(struct Unk_func_0003996C_0 *arg0, s32 *arg1);
-s32 func_0003BA98(s32 a, s32 b);
-s32 func_0003BAD0(struct MsvFile3BAD0 *file, u32 *out0, u32 *out1, s32 kind);
+s32 func_0003BA98(Mp4UrlBox *url, char *out);
+s32 func_0003BAD0(struct Mp4TrakBox *file, u32 *out0, u32 *out1, s32 kind);
 void func_0003BB58(s32 arg0);
 s32 func_0003BB74(struct Track3BB74 *obj);
 s32 func_0003BCD8(struct Unk_func_00039A48_0 *arg0, s32 arg1);
 #if FW_VERSION < 201
-s32 func_0003C088(s32 *a0, u32 a1, s32 *out);
+s32 func_0003C088(struct Movie3BBF8 **handle, u32 index, struct AudioProfileInfo *out);
 #else
 s32 func_0003C088(s32);
 #endif
 #if FW_VERSION < 201
-s32 func_0003C118(s32 *a0, u32 a1, s32 *out);
+s32 func_0003C118(struct Movie3BBF8 **handle, u32 index, struct VideoProfileInfo *out);
 #else
 s32 func_0003C118(s32);
 #endif
 s32 func_0003C1B8(void **arg0, s32 *arg1);
-struct O3C1EC;
 struct R3C1EC;
-s32 func_0003C1EC(struct O3C1EC *, struct R3C1EC *);
-s32 func_0003C284(s32, s32);
-s32 func_0003CF0C(void *arg0, u32 arg1, s32 arg2);
-s32 func_0003D034(void *arg0, u32 arg1, s32 arg2);
+s32 func_0003C1EC(Mp4SampleDesc *media, struct R3C1EC *out);
+s32 func_0003C284(Mp4SampleDesc *media, void *out);
+s32 func_0003CF0C(struct TableCursor *stco, u32 row, s32 offset);
+s32 func_0003D034(struct TableCursor *table, u32 row, s32 value);
 s32 func_0003E62C(MsvAtom21C *arg0, s32 *arg1, s32 *arg2);
 s32 func_0003E788(MsvAtom21C *arg0, s32 *arg1);
 s32 func_0003EB78(s32 arg0);
 struct Ob3EB88;
 s32 func_0003EB88(struct Ob3EB88 *);
-s32 func_0003ED44(s32 a, s32 *b);
+s32 func_0003ED44(struct Mp4StblBox *stbl, s32 *count);
 void func_0003F09C(u8 *fmt, s32, s32);
 void func_0003F1A8(struct Unk_func_0003F1A8_0 *arg0, M2C_UNK arg1);
 void func_0003F1F0(struct Unk_func_0003F1F0_0 *arg0, s32 arg1);
@@ -9544,7 +9517,9 @@ void func_0003FDAC(struct Ob3FDAC *);
 s32 func_0003FE84(struct Unk_func_0003FE84_0 *arg0, s32 arg1);
 Mp4TrunBox *func_00040020(void *, u32);
 #if FW_VERSION < 201
-s32 func_00040B88(s32, s32, s32 *, s32 *);
+struct MoofList;
+struct Moof3DAF0;
+s32 func_00040B88(struct MoofList *list, u32 offset, struct Moof3DAF0 **out, u32 *nextOffset);
 #endif
 s32 func_00040CD8(MsvTrackList *arg0, u32 arg1, s32 *arg2);
 s32 func_00040D10(MsvTrackList *arg0, u32 arg1, s32 *arg2);
@@ -9609,19 +9584,20 @@ M2C_UNK func_00042FEC(...);
 s32 func_00043180(VideoStateObj *arg0, s32 * arg1);
 s32 func_00043614(u8 arg0, s32 arg1);
 void func_0004362C(u8 *arg0, s32 arg1, s32 arg2);
-void func_00043734(s32 arg0);
+void func_00043680(VideoStateObj *obj);
+void func_00043734(Mp4EdtsBox *edts);
 s32 func_00043750(VideoStateObj *arg0);
-void func_00043808(s32 arg0);
-void func_00043888(s32 arg0);
+void func_00043808(Mp4MdiaBox *mdia);
+void func_00043888(Mp4DinfBox *dinf);
 #if FW_VERSION < 201
-void func_000438A4(struct S438A4 *obj);
+void func_000438A4(Mp4DrefBox *dref);
 #else
-s32 func_000438A4(struct S438A4 *obj);
+s32 func_000438A4(Mp4DrefBox *dref);
 #endif
 M2C_UNK func_0004392C(s32);
 void func_00043948(VideoStateObj *arg0);
 void func_0004396C(struct Unk_func_0004396C_0 *arg0);
-void func_00043978(s32 arg0);
+void func_00043978(Mp4StblBox *stbl);
 s32 func_000439BC(struct Unk_func_000439BC_0 *arg0, s32 *arg1, s32 arg2);
 struct Ctx43A14;
 s32 func_00043A14(struct Ctx43A14 *, u32 *, s32);
@@ -9636,7 +9612,7 @@ s32 func_00043E10(s32, s32, s32, u32 *qHi, u32 *qLo, u32 *rem);
 #if FW_VERSION < 201
 s32 func_0004405C(u32, u32, u32 *, u32 *);
 #endif
-s32 func_00044204(s32 a, s32 b, s32 *out);
+s32 func_00044204(s32 id, Mp4DrefBox *dref, Mp4UrlBox **out);
 s32 func_00044274(u32 *arg0, u32 arg1);
 void func_00044448(Mp4TrefBox *arg0);
 void func_0004447C(Mp4EdtsBox *arg0);
@@ -9646,8 +9622,7 @@ s32 func_0004461C(s32 arg0, s32 *arg1, s32 arg2);
 #else
 s32 func_0004461C(...);
 #endif
-struct Stsd446AC;
-void func_000446AC(struct Stsd446AC *);
+void func_000446AC(Mp4StsdBox *stsd);
 M2C_UNK func_00044B78(...);
 s32 func_00045054(s32, s32);
 void func_000450A8(void);
@@ -9681,26 +9656,33 @@ struct Obj4A140;
 s32 func_0004A140(struct Obj4A140 *);
 void func_0004A274(void);
 M2C_UNK func_0004A290(...);
-s32 func_0004B538(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0004B538(struct TableCursor *stsc, u32 row, u32 col);
 s32 func_0004B570(struct TableCursor *stts, u32 row, u32 col);
 s32 func_0004B670(struct TableCursor *ctts, u32 row, u32 col);
-s32 func_0004B7A0(struct Unk_func_0004B7A0_0 *arg0, u32 arg1, s32 arg2);
-s32 func_0004B8C8(struct Unk_func_0004B8C8_0 *arg0, u32 arg1, s32 arg2);
-s32 func_0004B988(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
-void func_0004BA0C(s32 a, s32 b, s32 c);
-s32 func_0004BB24(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
+s32 func_0004B7A0(struct TableCursor *table, u32 row, s32 value);
+s32 func_0004B8C8(struct TableCursor *table, u32 row, s32 value);
+s32 func_0004B988(struct Mp4StblBox *stbl, u32 sample, u32 *duration, s32 advance);
+s32 func_0004B4B0(struct TableCursor *stsz, u32 row);
+s32 func_0004B4FC(struct TableCursor *stco, u32 row);
+s32 func_0004B5A8(struct Mp4StblBox *stbl, u32 row, u32 col);
+s32 func_0004B5EC(struct TableCursor *stss, u32 row);
+s32 func_0004D2A4(struct Mp4StblBox *stbl, u32 sample, u32 *size);
+s32 func_0004D318(struct Mp4StblBox *stbl, u32 chunk, u32 *offset);
+s32 func_0004D38C(struct Mp4StblBox *stbl, u32 chunk, s32 offset);
+void func_0004BA0C(struct Mp4StblBox *stbl, u32 sample, u32 *duration);
+s32 func_0004BB24(struct Mp4StblBox *stbl, u32 chunk, u32 *out, s32 advance);
 struct MsvObj4BFF4;
 s32 func_0004BFF4(struct MsvObj4BFF4 *obj, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
-s32 func_0004D784(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
-s32 func_0004CA9C(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
+s32 func_0004D784(struct Mp4StblBox *stbl, u32 chunk, u32 *descIndex, s32 advance);
+s32 func_0004CA9C(struct Mp4StblBox *stbl, u32 sample, u32 *sync, s32 advance);
 s32 func_0004CFA0(s32);
 s32 func_0004D028(s32, s32, s32);
 s32 func_0004D0F4(s32, s32, s32);
-s32 func_0004D224(s32 arg0, s32 *arg1, s32 *arg2);
-s32 func_0004D24C(s32 arg0, s32 *arg1, s32 *arg2);
-s32 func_0004D278(s32 arg0, s32 *arg1, s32 *arg2);
+s32 func_0004D224(struct Mp4StblBox *stbl, s32 *present, s32 *count);
+s32 func_0004D24C(struct Mp4StblBox *stbl, s32 *present, s32 *count);
+s32 func_0004D278(struct Mp4StblBox *stbl, s32 *present, s32 *count);
 s32 func_0004D60C(s32 arg0);
-s32 func_0004D830(s32 arg0, u32 arg1, s32 arg2, s32 arg3);
+s32 func_0004D830(struct Mp4StblBox *stbl, u32 sample, u32 *offset, s32 advance);
 s32 func_0004EEB4(struct Obj4EEB4 *obj, struct Out4EEB4 *out);
 void func_0004EFEC(s32 arg0, s32 arg1);
 void func_0004F654(struct Unk_func_0004F654_0 *arg0, s32 arg1);
@@ -9828,42 +9810,6 @@ void func_0005C170(void);
 s32 func_0005C178(struct Unk_func_0005C178_0 *arg0);
 M2C_UNK func_0005C1B0(s32 *p, u8 arg1);
 s32 func_0005CAA0(struct Unk_func_0005CAA0_0 *arg0, s32 arg1);
-/* one chunk of an MP4 sample table (stts, stsc, stsz, stco...): count rows of cols words */
-struct SampleTable {
-    u32 count;
-    u32 cap;
-    u32 cols;
-    SampleTable *next;
-    u32 *data;
-};
-/* one box of the sample table with the position of the last lookup */
-struct TableCursor {
-    u32 type;
-    u32 f04;
-    u32 f08;
-    u32 f0C;
-    u32 count;
-    SampleTable *rows;
-    u32 curIdx;
-    u32 curSample; /* first sample of row curIdx */
-    u32 curTime;   /* start time of row curIdx */
-};
-struct MediaChunk {
-    u32 firstSample;
-    u32 f04;
-    u32 startTime;
-    u32 duration;
-};
-struct MediaStbl {
-    u8 pad00[0x24];
-    TableCursor stts;
-    u8 pad48[0x58];
-    u32 sampleCount;
-    u8 padA4[0x34];
-    TableCursor ctts;
-    u8 padFC[0xC];
-    MediaChunk *chunk;
-};
 s32 func_0005CD48(struct SampleTable **head, s32 ncols, u32 *vals, s32 cap);
 s32 func_0005CF38(struct SampleTable **head, u32 row, u32 cols, u32 col, u32 val);
 s32 func_0005CFDC(struct SampleTable *table, u32 row, u32 col, u32 *out);
@@ -9878,7 +9824,7 @@ void func_0005D748(struct Unk_func_0005D748_0 *arg0);
 void func_0005D78C(VideoStateObj *arg0);
 void func_0005D7D0(s32 arg0);
 #if FW_VERSION < 201
-void func_0005D7EC(s32);
+void func_0005D7EC(Mp4MinfBox *minf);
 #else
 M2C_UNK func_0005D7EC(s32);
 #endif
@@ -9886,8 +9832,8 @@ void func_0005D86C(s32 arg0);
 M2C_UNK func_0005D888(s32);
 void func_0005D904(s32 arg0);
 #if FW_VERSION < 201
-struct O5D964;
-void func_0005D964(struct O5D964 *);
+void func_0005D964(Mp4StblBox *stbl);
+void func_0005D68C(Mp4TrakBox *trak);
 #endif
 s32 func_0005D9BC(VideoStateObj *arg0);
 s32 func_0005D9EC(VideoStateObj *arg0);
@@ -9918,11 +9864,11 @@ void func_0005E520(Mp4MdiaBox *arg0);
 void func_0005E5BC(Mp4MinfBox *);
 void func_0005E698(Mp4StblBox *arg0);
 void func_0005E964(Mp4UdtaBox *arg0);
-void func_0005E9DC(u8 *);
-void func_0005EA1C(u8 *);
+void func_0005E9DC(Mp4TitleBox *box);
+void func_0005EA1C(Mp4MetaBox *box);
 void func_0005EA5C(Mp4DinfBox *arg0);
-struct O5EAAC;
-void func_0005EAAC(struct O5EAAC *);
+void func_0005EAAC(Mp4DrefBox *dref);
+void func_0005EB40(Mp4UrlBox *url);
 struct S5EBB0;
 void func_0005EBB0(struct S5EBB0 *);
 s32 func_0005ECC4(struct Unk_func_0005ECC4_0 *arg0);
@@ -10022,7 +9968,7 @@ extern "C" s32 func_0002534C(s32, s32, s32, s32 *);
 extern "C" s32 func_00041F48(Class_000493E0 *ev, s32 bits, s32 mode, s32 timeout);
 
 extern "C" s32 func_0004B860(struct Obj4B860 *a0, s32, s32, s32);
-extern "C" s32 func_0003F05C(s32 a0, s32 a1);
+extern "C" s32 func_0003F05C(struct Mp4StblBox *stbl, s32 count);
 
 extern "C" void func_0001870C(s32 a0, s32 *a1);
 
