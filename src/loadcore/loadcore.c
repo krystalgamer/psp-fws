@@ -20,7 +20,9 @@ extern char D_00006A6C[];
 #define LC_ASSERT_FMT D_00006A40
 #define LC_FILE D_00006A60
 #define LC_INIT "LoadCoreInit"
-#else
+#endif
+
+#if FW_VERSION < 152 || FW_VERSION >= 201
 #define LC_ASSERT_FMT D_000065E4
 extern char D_000068A0[];
 extern char D_000068AC[];
@@ -57,11 +59,13 @@ s32 func_00000000(void) {
     g_FreeLibEnt = &g_LoadCoreLibEntries[29];
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/loadcore", func_00000000);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 SceResidentLibrary *func_00000048(void) {
     SceResidentLibrary *lib;
 
@@ -91,21 +95,6 @@ SceResidentLibrary *func_00000048(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-SceResidentLibrary *func_00000048(void) {
-    SceResidentLibrary *lib;
-
-    if (g_FreeLibEnt != NULL) {
-        lib = g_FreeLibEnt;
-        g_FreeLibEnt = lib->next;
-        lib->next = NULL;
-    } else {
-        lib = sceKernelAllocHeapMemory(func_00000C08(), sizeof(SceResidentLibrary));
-    }
-    return lib;
-}
-#endif
-
 #if FW_VERSION == 152
 SceResidentLibrary *func_00000048(void) {
     SceResidentLibrary *lib;
@@ -125,7 +114,7 @@ SceResidentLibrary *func_00000048(void) {
 INCLUDE_ASM("nonmatchings/loadcore", func_00000048);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
     if (lib >= &g_LoadCoreLibEntries[0] && lib < &g_LoadCoreLibEntries[30]) {
         lib->next = g_FreeLibEnt;
@@ -145,18 +134,6 @@ SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
         return lib;
     }
     sceKernelFreeHeapMemory(func_000020A0(), lib);
-    return g_FreeLibEnt;
-}
-#endif
-
-#if FW_VERSION == 150
-SceResidentLibrary *func_00000098(SceResidentLibrary *lib) {
-    if (lib >= &g_LoadCoreLibEntries[0] && lib < &g_LoadCoreLibEntries[30]) {
-        lib->next = g_FreeLibEnt;
-        g_FreeLibEnt = lib;
-        return lib;
-    }
-    sceKernelFreeHeapMemory(func_00000C08(), lib);
     return g_FreeLibEnt;
 }
 #endif
@@ -205,7 +182,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000000A0);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000154);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 SceStubLibrary *func_0000019C(void) {
     SceStubLibrary *stub;
 
@@ -233,20 +210,6 @@ SceStubLibrary *func_0000019C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-SceStubLibrary *func_0000019C(void) {
-    SceStubLibrary *stub;
-
-    if (g_FreeLibStub != NULL) {
-        stub = g_FreeLibStub;
-        g_FreeLibStub = stub->freeNext;
-    } else {
-        stub = sceKernelAllocHeapMemory(func_00000C08(), sizeof(SceStubLibrary));
-    }
-    return stub;
-}
-#endif
-
 #if FW_VERSION == 152
 SceStubLibrary *func_0000019C(void) {
     SceStubLibrary *stub;
@@ -265,7 +228,7 @@ SceStubLibrary *func_0000019C(void) {
 INCLUDE_ASM("nonmatchings/loadcore", func_0000019C);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
     if (stub >= &g_LoadCoreLibStubs[0] && stub < &g_LoadCoreLibStubs[90]) {
         stub->freeNext = g_FreeLibStub;
@@ -275,7 +238,9 @@ SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
     sceKernelFreeHeapMemory(func_00000C08(), stub);
     return g_FreeLibStub;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 func_00000214(void) {
     s32 i;
 
@@ -318,18 +283,6 @@ SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
         return stub;
     }
     sceKernelFreeHeapMemory(func_000020A0(), stub);
-    return g_FreeLibStub;
-}
-#endif
-
-#if FW_VERSION == 150
-SceStubLibrary *func_000001A0(SceStubLibrary *stub) {
-    if (stub >= &g_LoadCoreLibStubs[0] && stub < &g_LoadCoreLibStubs[90]) {
-        stub->freeNext = g_FreeLibStub;
-        g_FreeLibStub = stub;
-        return stub;
-    }
-    sceKernelFreeHeapMemory(func_00000C08(), stub);
     return g_FreeLibStub;
 }
 #endif
@@ -408,73 +361,38 @@ static inline SceSysCallEntryTable *allocSysEnt(void) {
 #define SYSTABLE_HEAP() func_00000C08()
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00000370(u32 seed, SceSyscallTable **syscallTable) {
-    s32 i;
-    s32 status;
-    SceSyscallTable *tbl;
-
-    tbl = sceKernelAllocHeapMemory(SYSTABLE_HEAP(), sizeof(SceSyscallTable));
-    if (tbl == NULL) {
-        Kprintf("systable.c:%s:No Heap Memory\n", "SyscallTableInit");
-        return 0x80020001;
-    }
-    tbl->next = NULL;
-    tbl->seed = seed << 2;
-    tbl->funcTableSize = (seed << 2) + 0x3FFC;
-    tbl->tableSize = sizeof(SceSyscallTable);
-    for (i = 0; i < 4096; i++)
-        tbl->syscalls[i] = (void (*)())func_00000340;
-    g_pSysEntControl = allocSysEnt();
-    g_pSysEntControl->inUse = 0;
-    g_pSysEntControl->numEntries = 0x1000;
-    g_pSysEntControl->startAddr = 0;
-    g_pSysEntControl->next = NULL;
-    status = sceKernelRegisterSystemCallTable(tbl);
-    if (status != 0) {
-        Kprintf("systable.c:%s:sceKernelRegisterSystemCallTable failed: 0x%X\n", "SyscallTableInit", status);
-        sceKernelFreeHeapMemory(SYSTABLE_HEAP(), tbl);
-        return status;
-    }
-    *syscallTable = tbl;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 func_00000370(u32 seed, SceSyscallTable **syscallTable) {
-    s32 i;
-    s32 status;
-    SceSyscallTable *tbl;
-
-    tbl = sceKernelAllocHeapMemory(SYSTABLE_HEAP(), sizeof(SceSyscallTable));
-    if (tbl == NULL) {
-        Kprintf("systable.c:%s:No Heap Memory\n", "SyscallTableInit");
-        return 0x80020001;
-    }
-    tbl->next = NULL;
-    tbl->seed = seed << 2;
-    tbl->funcTableSize = (seed << 2) + 0x3FFC;
-    tbl->tableSize = sizeof(SceSyscallTable);
-    for (i = 0; i < 4096; i++)
-        tbl->syscalls[i] = (void (*)())func_00000340;
-    g_pSysEntControl = allocSysEnt();
-    g_pSysEntControl->inUse = 0;
-    g_pSysEntControl->numEntries = 0x1000;
-    g_pSysEntControl->startAddr = 0;
-    g_pSysEntControl->next = NULL;
-    status = sceKernelRegisterSystemCallTable(tbl);
-    if (status != 0) {
-        Kprintf("systable.c:%s:sceKernelRegisterSystemCallTable failed: 0x%X\n", "SyscallTableInit", status);
-        sceKernelFreeHeapMemory(SYSTABLE_HEAP(), tbl);
-        return status;
-    }
-    *syscallTable = tbl;
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000370(u32 seed, SceSyscallTable **syscallTable) {
+    s32 i;
+    s32 status;
+    SceSyscallTable *tbl;
+
+    tbl = sceKernelAllocHeapMemory(SYSTABLE_HEAP(), sizeof(SceSyscallTable));
+    if (tbl == NULL) {
+        Kprintf("systable.c:%s:No Heap Memory\n", "SyscallTableInit");
+        return 0x80020001;
+    }
+    tbl->next = NULL;
+    tbl->seed = seed << 2;
+    tbl->funcTableSize = (seed << 2) + 0x3FFC;
+    tbl->tableSize = sizeof(SceSyscallTable);
+    for (i = 0; i < 4096; i++)
+        tbl->syscalls[i] = (void (*)())func_00000340;
+    g_pSysEntControl = allocSysEnt();
+    g_pSysEntControl->inUse = 0;
+    g_pSysEntControl->numEntries = 0x1000;
+    g_pSysEntControl->startAddr = 0;
+    g_pSysEntControl->next = NULL;
+    status = sceKernelRegisterSystemCallTable(tbl);
+    if (status != 0) {
+        Kprintf("systable.c:%s:sceKernelRegisterSystemCallTable failed: 0x%X\n", "SyscallTableInit", status);
+        sceKernelFreeHeapMemory(SYSTABLE_HEAP(), tbl);
+        return status;
+    }
+    *syscallTable = tbl;
+    return 0;
+}
+
 s32 func_00000368(s32 numEntries) {
     SceSysCallEntryTable *cur;
     SceSysCallEntryTable *ent;
@@ -689,12 +607,15 @@ static inline s32 isUserAddr(void *p) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 unlink)
-#else
+#endif
+
+#if FW_VERSION == 152
 s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub, s32 unlink, s32 isUserStub)
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 {
     s32 nStub = stub->vStubCount;
     s32 nLib = lib->vStubCount;
@@ -735,7 +656,7 @@ s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *s
 }
 #endif
 
-#if FW_VERSION > 152 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
 #endif
 
@@ -743,8 +664,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000008D0);
 INCLUDE_ASM("nonmatchings/loadcore", func_000009A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* adds (or, for unlink, subtracts) the address of an exported variable at every relocation of its stub */
 void func_000006AC(u32 *relocs, u32 exportAddr, s32 unlink) {
     u32 base = (u32)relocs & 0xF0000000U;
@@ -823,9 +743,10 @@ void func_000006AC(u32 *relocs, u32 exportAddr, s32 unlink) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_000006AC);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/loadcore", func_000006AC);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -866,8 +787,7 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00006A6C);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000DC0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define LOADCORE_INIT_LINE ((FW_VERSION == 152) ? 0x1DD : 0x1A7)
 
 s32 module_bootstart(SceSize argSize, SceLoadCoreBootArg *arg) {
@@ -913,9 +833,10 @@ s32 module_bootstart(SceSize argSize, SceLoadCoreBootArg *arg) {
     func_00002284(bootInfo, threadConfig);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 #endif
 
 #if FW_VERSION == 151
@@ -930,18 +851,17 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00006604);
 INCLUDE_RODATA("nonmatchings/loadcore", D_000068AC);
 
 INCLUDE_RODATA("nonmatchings/loadcore", D_000065E4);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION >= 150 && FW_VERSION <= 152
-#if FW_VERSION < 152
 #define LC_STUB_NAME(stub) ((stub)->libName)
 #define LC_REG_NAME(lib) ((lib)->libName)
-#else
+#endif
+
+#if FW_VERSION == 152
 #define LC_STUB_NAME(stub) ((stub)->nameCopy)
 #define LC_REG_NAME(lib) ((lib)->nameCopy)
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline s32 residentNameCmp(SceResidentLibrary *a, SceResidentLibrary *b) {
     return func_00005338(LC_REG_NAME(a), LC_REG_NAME(b));
 }
@@ -961,8 +881,9 @@ static inline s32 isSameLibrary(SceResidentLibrary *a, SceResidentLibrary *b) {
 static inline s32 stubNameCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return func_00005338(LC_STUB_NAME(stub), LC_REG_NAME(lib));
 }
+#endif
 
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 static inline void setResidentLibrary(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent) {
     const char *libName;
     u32 *entryTable;
@@ -987,6 +908,7 @@ static inline void setResidentLibrary(SceResidentLibrary *lib, SceResidentLibrar
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline void setNotYetSyscall(void) {
     s32 ret;
 
@@ -1117,10 +1039,13 @@ s32 func_000014F8(SceResidentLibraryEntryTable *libEntryTable, s32 isUserLib) {
     sceKernelDcacheWBinvAll();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_000014F8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 sceKernelRegisterLibrary(SceResidentLibraryEntryTable *ent) {
     return func_000014F8(ent, 0);
 }
@@ -1134,14 +1059,15 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000014A0);
 INCLUDE_ASM("nonmatchings/loadcore", func_0000145C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION >= 150 && FW_VERSION <= 152
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 #define UNLINK_STUB_VARS(lib, stub) func_00000690(lib, stub)
-#else
+#endif
+
+#if FW_VERSION == 152
 #define UNLINK_STUB_VARS(lib, stub) func_00000784(lib, stub)
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* unlinked stubs trap into the undefined-syscall handler (syscall 0x15) */
 static inline void breakStubs(SceStubLibrary *stub) {
     s32 i;
@@ -1214,9 +1140,10 @@ s32 func_000010D4(SceResidentLibrary *lib, SceResidentLibrary *prev) {
     sceKernelDcacheWBinvAll();
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_000010D4);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", func_000010D4);
 #endif
 
 #if FW_VERSION < 150
@@ -1314,9 +1241,7 @@ SceSysCallEntryTable *func_00000570(u32 addr) {
     func_000002CC(next);
     return cur;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00000674(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub) {
     func_000008D0(lib, stub, 0);
 }
@@ -1324,9 +1249,7 @@ void func_00000674(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *
 void func_00000690(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *stub) {
     func_000008D0(lib, stub, 1);
 }
-#endif
 
-#if FW_VERSION < 150
 void func_000006AC(u32 *relocs, u32 exportAddr, s32 unlink) {
     u32 base = (u32)relocs & 0xF0000000U;
     s32 i;
@@ -1427,9 +1350,7 @@ s32 func_000008D0(SceResidentLibraryEntryTable *lib, SceStubLibraryEntryTable *s
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00000A3C(void) {
     u32 f;
     s32 ret;
@@ -1442,9 +1363,7 @@ s32 func_00000A3C(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00000A7C(u32 *src, u32 *dst, s32 n) {
     s32 i;
 
@@ -1583,13 +1502,9 @@ void func_00000CC0(SceStubLibrary *stub) {
         } while (i != 0);
     }
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/loadcore", D_000065E4);
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/loadcore", D_00006604);
 
 INCLUDE_RODATA("nonmatchings/loadcore", D_00006610);
@@ -1932,15 +1847,13 @@ s32 func_000014F8(SceResidentLibraryEntryTable *libEntryTable, s32 isUserLib) {
     sceKernelDcacheWBinvAll();
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 sceKernelRegisterLibrary(SceResidentLibraryEntryTable *ent) {
     return func_000014F8(ent, 0);
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline SceResidentLibrary *findLibPrev(void *ent) {
     SceResidentLibrary *prev = (SceResidentLibrary *)&g_loadCore;
 
@@ -1989,7 +1902,9 @@ s32 sceKernelCanReleaseLibrary(SceResidentLibraryEntryTable *ent) {
     func_00006688(intr);
     return 0;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCanReleaseLibrary);
 #endif
 
@@ -1997,14 +1912,15 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelCanReleaseLibrary);
 INCLUDE_ASM("nonmatchings/loadcore", func_00001830);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
-#if FW_VERSION >= 150 && FW_VERSION <= 152
-#if FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 152
 #define LC_IMPORT_NAME(stub) ((stub)->libName)
-#else
+#endif
+
+#if FW_VERSION == 152
 #define LC_IMPORT_NAME(stub) ((stub)->nameCopy)
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline s32 findStub(SceStubLibrary *list, SceStubLibrary *stub) {
     for (; list != NULL; list = list->next) {
         if (list->unk20 == stub->unk20)
@@ -2086,9 +2002,10 @@ s32 func_00001B6C(SceStubLibraryEntryTable *ent, s32 size, s32 isUserStub) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_00001B6C);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/loadcore", func_00001B6C);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -2516,9 +2433,7 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
         }
         Kprintf("loadcore.c:%s:Does not reach here!!!\n", "SysBoot");
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelSetBootCallbackLevel(s32 (*bootCBFunc)(void *, s32, void *), u32 flag, s32 *status) {
     u32 *cb = g_loadCore.bootCallBacks;
     SceModule *mod;
@@ -2694,7 +2609,7 @@ s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
     s32 intr;
     SceResidentLibrary *prev;
@@ -2721,7 +2636,9 @@ s32 sceKernelReleaseLibrary(SceResidentLibraryEntryTable *ent) {
     func_00006688(intr);
     return ret;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseLibrary);
 #endif
 
@@ -2937,7 +2854,6 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002DD8);
 INCLUDE_ASM("nonmatchings/loadcore", func_00002B28);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
 #if FW_VERSION == 152
 s32 func_00002350(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent, s32 isUserLib) {
     SceSize size;
@@ -2983,12 +2899,12 @@ s32 func_00002350(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent, s3
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_00002350);
-#endif
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/loadcore", func_00002350);
+#endif
+
 #if FW_VERSION == 152
 s32 func_0000245C(SceStubLibrary *stub, SceStubLibraryEntryTable *ent, s32 isUserStub) {
     SceSize size;
@@ -3037,9 +2953,10 @@ s32 func_0000245C(SceStubLibrary *stub, SceStubLibraryEntryTable *ent, s32 isUse
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_0000245C);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
+INCLUDE_ASM("nonmatchings/loadcore", func_0000245C);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -3142,42 +3059,7 @@ extern char D_00006604[];
 #define LC_LINK_NAMES(lib, stub) func_00000674(&(lib)->libName, &(stub)->libName)
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00001138(SceStubLibrary *stub, SceResidentLibrary *lib) {
-    s32 i;
-    s32 j;
-    u32 nid;
-    u32 *ent;
-
-    for (i = 0; i < stub->stubCount; i++) {
-        nid = stub->nidTable[i];
-        for (j = 0; j < lib->stubCount; j++) {
-            if (nid == lib->entryTable[j])
-                break;
-        }
-        if (j == lib->stubCount) {
-                        Kprintf("Cannot link function 0x%08x in [%s]\n", nid, LC_LIB_NAME(lib));
-            Kprintf("continue\n");
-            continue;
-        }
-        ent = &stub->stubTable[i * 2];
-        if (lib->attribute & 0x4000) {
-            ((volatile u32 *)ent)[1] = (((lib->unk1C + j) << 6) & 0x3FFFFC0) | 0xC;
-            ((volatile u32 *)ent)[0] = 0x03E00008;
-        } else {
-            s32 ok = ent[1] == 0;
-            ent[0] = 0x08000000 | __builtin_allegrex_ext(lib->entryTable[lib->stubCount + lib->vStubCount + j], 2, 26);
-            loadcoreAssert(ok, LC_SRCFILE, "aLinkClient", LC_LINK_LINE);
-        }
-    }
-    if ((lib->attribute & 0x4000) == 0)
-        LC_LINK_NAMES(lib, stub);
-    stub->status = (stub->status & ~4) | 2;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00001138(SceStubLibrary *stub, SceResidentLibrary *lib) {
     s32 i;
     s32 j;
@@ -3216,25 +3098,15 @@ s32 func_00001138(SceStubLibrary *stub, SceResidentLibrary *lib) {
 static inline s32 libNameCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return func_00005338(stub->libName, lib->libName);
 }
-
-static inline s32 libVersionCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
-    return lib->version - stub->version;
-}
-
-static inline s32 stubListHas(SceStubLibrary *list, SceStubLibrary *stub) {
-    for (; list != NULL; list = list->next) {
-        if (list->unk20 == stub->unk20)
-            return 1;
-    }
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 152
 static inline s32 libNameCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return func_00005338(stub->nameCopy, lib->nameCopy);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static inline s32 libVersionCmp(SceResidentLibrary *lib, SceStubLibrary *stub) {
     return lib->version - stub->version;
 }
@@ -3246,42 +3118,7 @@ static inline s32 stubListHas(SceStubLibrary *list, SceStubLibrary *stub) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00002410(SceStubLibrary *stub) {
-    SceResidentLibrary *lib;
-
-    for (lib = g_loadCore.registeredLibs; lib != NULL; lib = lib->next) {
-        if (lib->attribute & 1)
-            continue;
-        if (libNameCmp(lib, stub) != 0)
-            continue;
-        if (libVersionCmp(lib, stub) < 0)
-            continue;
-        if (lib->unk20 != 0) {
-            if (stub->unk28 == 0)
-                continue;
-        } else if (stub->unk28 != 0) {
-            if ((lib->attribute & 0x4000) == 0)
-                continue;
-        }
-        if (stubListHas(lib->stubs, stub)) {
-            Kprintf("loadcore.c:%s:Warning: add libstub 0x%p twice\n", "aLinkLibEntries", stub);
-            return 0;
-        }
-        func_00001138(stub, lib);
-        stub->next = lib->stubs;
-        lib->stubs = stub;
-        sceKernelIcacheClearAll();
-        sceKernelDcacheWBinvAll();
-        return 0;
-    }
-    return 0x80020001;
-}
-#endif
-
-#if FW_VERSION == 150
 s32 func_00002410(SceStubLibrary *stub) {
     SceResidentLibrary *lib;
 
@@ -3488,9 +3325,7 @@ static inline void lcAssert2284(const char *file, const char *func, s32 line) {
     Kprintf(D_000065E4, file, func, line);
     sceKernelAssert(0, 0);
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig) {
     SceLoadCoreExecFileInfo execInfo;
     u32 pad[4]; /* pad execInfo from 0xAC to 0xC0 */
@@ -3975,7 +3810,9 @@ s32 sceKernelCheckPspConfig(void *buf, s32 size) {
     }
     return outSize;
 }
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 s32 sceKernelCheckPspConfig(void *buf, s32 size) {
     s32 outSize = -1;
     s32 ret;
@@ -3998,7 +3835,9 @@ s32 sceKernelCheckPspConfig(void *buf, s32 size) {
     }
     return outSize;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckPspConfig);
 #endif
 
@@ -4043,7 +3882,9 @@ void func_00002C10(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
     execInfo->importsInfo = modInfo->stubTop;
     execInfo->importsSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00002C10);
 #endif
 
@@ -4185,9 +4026,7 @@ void func_00002AA0(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
 u32 func_00002AB8(SceModule *mod) {
     return mod->attribute & 0x1E00;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00002AC4(u8 *file, SceLoadCoreExecFileInfo *execInfo, u32 *buf) {
     s32 ret;
 
@@ -4592,9 +4431,7 @@ s32 func_0000305C(u8 *file, SceLoadCoreExecFileInfo *execInfo)
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 150
 /* the size in a "~SCE" header, 0 without one */
 s32 func_0000326C(SceSceHeader *hdr) {
     s32 size = 0;
@@ -5077,8 +4914,9 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#else
-#if FW_VERSION >= 150 && FW_VERSION <= 151
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     s32 ret;
     u32 cpuid;
@@ -5189,7 +5027,9 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 /* the privilege bits of the module info must agree with the ones of the ~PSP header (name inferred) */
 static inline s32 checkPrivLevel(SceLoadCoreExecFileInfo *info, SceModuleInfo *mi) {
     if (info->isDecrypted != 0) {
@@ -5363,12 +5203,13 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
-#endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* copies backwards when the destination lies above the source */
 static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
     unsigned long *p;
@@ -5537,11 +5378,12 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         return -1;
     }
 }
-#elif FW_VERSION > 152
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
 #if FW_VERSION == 152
 s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Ehdr *ehdr;
@@ -5623,9 +5465,10 @@ s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     execInfo->moduleInfo = (SceModuleInfo *)(phdr->p_vaddr - (u32)(buf + phdr->p_offset) + (u32)(buf + execInfo->moduleInfoOffset));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -6672,7 +6515,7 @@ s32 func_00004630(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo, u32 *newSiz
         break;
     case 0x122:
         if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0) {
-            if (likely(hdr->decryptMode == 0)) /* likely(): only matching form, it decides the branch sense here */
+            if (likely(hdr->decryptMode == 0)) /* (): only matching form, it decides the branch sense here */
                 goto decrypt;
             if (hdr->decryptMode == 9)
                 goto decrypt;
@@ -6836,49 +6679,26 @@ done:
 }
 #endif
 
-#if FW_VERSION == 150
-s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getSceHeaderSize(buf) != 0)
-        buf += 0x40;
-    switch (execInfo->elfType) {
-    case 3:
-        func_00003AA4(buf, execInfo);
-        return 0;
-    case 1:
-    case 2:
-        func_00003E78(buf, execInfo);
-        return 0;
-    case 0:
-    case -1:
-    default:
-        Kprintf("loadelf.c:%s:Unsupported type\n", "sceKernelLoadExecutableObject");
-        return -1;
-    }
-}
-#endif
-
-#if FW_VERSION == 151
-s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getSceHeaderSize(buf) != 0)
-        buf += 0x40;
-    switch (execInfo->elfType) {
-    case 3:
-        func_00003AA4(buf, execInfo);
-        return 0;
-    case 1:
-    case 2:
-        func_00003E78(buf, execInfo);
-        return 0;
-    case 0:
-    case -1:
-    default:
-        Kprintf("loadelf.c:%s:Unsupported type\n", "sceKernelLoadExecutableObject");
-        return -1;
-    }
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    if (getSceHeaderSize(buf) != 0)
+        buf += 0x40;
+    switch (execInfo->elfType) {
+    case 3:
+        func_00003AA4(buf, execInfo);
+        return 0;
+    case 1:
+    case 2:
+        func_00003E78(buf, execInfo);
+        return 0;
+    case 0:
+    case -1:
+    default:
+        Kprintf("loadelf.c:%s:Unsupported type\n", "sceKernelLoadExecutableObject");
+        return -1;
+    }
+}
+
 s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Ehdr *ehdr;
     Elf32_Phdr *phdr = NULL;
@@ -6956,9 +6776,7 @@ s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Ehdr hdrCopy;
     s32 bssSize = 0;
@@ -7034,9 +6852,7 @@ s32 func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
 /* the address range that the segments of a ~PSP file span */
 static inline void calcCodeSize(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
     u32 end;
@@ -7113,9 +6929,7 @@ s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 sceUtilsGetLoadModuleCLength();
 s32 sceUtilsGetLoadModuleDLength();
 s32 sceUtilsGetLoadModuleILength();
@@ -7462,6 +7276,7 @@ static inline void renameModuleBlock(SceModule *mod) {
     if (mod->moduleBlockId > 0)
         sceKernelRenameUID(mod->moduleBlockId, mod->modName);
 }
+#endif
 
 #if FW_VERSION == 152
 s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
@@ -7509,7 +7324,9 @@ s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     renameModuleBlock(mod);
     return 0;
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 static inline s32 isKernelModuleInfo(SceModuleInfo *modInfo) {
     if (modInfo == NULL)
         return 0;
@@ -7562,9 +7379,10 @@ s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
     renameModuleBlock(mod);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/loadcore", sceKernelAssignModule);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/loadcore", sceKernelAssignModule);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -7795,7 +7613,7 @@ s32 sceKernelReleaseModule(SceModule *mod) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
@@ -8481,7 +8299,9 @@ char *func_0000646C(char *dst, const char *src, s32 n) {
     }
     return dst;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/loadcore", func_0000646C);
 #endif
 
@@ -8510,7 +8330,9 @@ char *func_000064E8(char *s1, const char *s2, int n)
 {
     return strncat_inl(s1, s2, n);
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/loadcore", func_000064E8);
 #endif
 
@@ -8544,7 +8366,9 @@ void *func_00006584(void *dst, const void *src, s32 n) {
     }
     return dst;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/loadcore", func_00006584);
 #endif
 
@@ -8567,7 +8391,9 @@ void *func_000065EC(void *p, s32 c, s32 n) {
     }
     return p;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/loadcore", func_000065EC);
 #endif
 
@@ -8575,7 +8401,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000065EC);
 INCLUDE_ASM("nonmatchings/loadcore", func_00007040);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     u32 trailer[2];
     void *next;
@@ -8607,30 +8433,6 @@ s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
     s32 ret;
 
     data = func_00005858(src);
-    if (data == 0)
-        return 0x80020001;
-    if (src[2] != 8)
-        return 0x80000004;
-    ret = func_000059B0(dst, dstSize, data, &next);
-    if (ret < 0)
-        return ret;
-    func_00006584(trailer, next, 8);
-    if (ret != trailer[1])
-        return 0x80000108;
-    if (outCrc != NULL)
-        *outCrc = trailer[0];
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 func_000055E0(void *dst, s32 dstSize, u8 *src, u32 *outCrc) {
-    u32 trailer[2];
-    void *next;
-    s32 data;
-    s32 ret;
-
-    data = func_000058D0(src);
     if (data == 0)
         return 0x80020001;
     if (src[2] != 8)
@@ -8826,7 +8628,9 @@ INCLUDE_ASM("nonmatchings/loadcore", func_000066B0);
 s32 func_00005998(s32 value) {
     return value == 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 282
 s32 func_000066E8(s32 arg0) {
     return arg0 == 0;
 }
