@@ -690,7 +690,7 @@ s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *nam
     return 0;
 }
 
-s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, SceSysmemUidCB **outUid) {
+s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, void **outUid) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *uid;
     char *nameBuf;
@@ -927,7 +927,7 @@ s32 _sceKernelCreateUID_sub(SceSysmemUidCB *type, SceSysmemUidCB *uid, char *nam
     return 0;
 }
 
-s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, SceSysmemUidCB **outUid) {
+s32 sceKernelCreateUID(SceSysmemUidCB *type, const char *name, s32 attr, void **outUid) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *uid;
     char *nameBuf;

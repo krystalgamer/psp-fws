@@ -234,12 +234,6 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB40);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION == 150
-#define LOWHEAP_ALLOC func_00004588
-#else
-#define LOWHEAP_ALLOC func_00004554
-#endif
-
 /* _CreateHeap() inlined into _AllocHeapMemory() */
 static inline s32 createHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out) {
     SceSysmemHeapBlock *blk;
@@ -270,7 +264,7 @@ void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
     }
     blk = heap->firstBlock->next;
     for (;;) {
-        ret = LOWHEAP_ALLOC((SceSysmemLowheap *)(blk + 1), size, align);
+        ret = func_00004554((SceSysmemLowheap *)(blk + 1), size, align);
         if (ret != NULL) {
             return ret;
         }
@@ -311,7 +305,7 @@ void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
             headNext->prev = blk;
             blk->prev->next = blk;
         }
-        ret = LOWHEAP_ALLOC((SceSysmemLowheap *)(blk + 1), size, align);
+        ret = func_00004554((SceSysmemLowheap *)(blk + 1), size, align);
     }
     return ret;
 }
