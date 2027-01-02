@@ -95,9 +95,7 @@ s32 func_00002150(u32 size)
 void func_000021C4(void *arg0) {
     sceKernelFreeVpl(D_00003D90, arg0);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf)
 {
     u16 l;
@@ -110,24 +108,7 @@ u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf)
     func_00001E14(p, data, len);
     return end;
 }
-#endif
 
-#if FW_VERSION < 150
-u8 *func_00001CC8_v100(u8 tag, u8 *data, int len, u8 *buf)
-{
-    u16 l;
-    u8 *p = buf + 3;
-    u8 *end = p + len;
-
-    l = ntohs16(len);
-    buf[0] = tag;
-    __builtin_memcpy(buf + 1, &l, 2);
-    func_00001E14(p, data, len);
-    return end;
-}
-#endif
-
-#if FW_VERSION < 201
 s32 module_start(void) {
     return 0;
 }
@@ -183,9 +164,7 @@ void *func_00001D60(void *dst, const void *src, s32 n) {
     }
     return dst;
 }
-#endif
 
-#if FW_VERSION < 201
 int func_00001DD4(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
     const unsigned char *b = s2;
@@ -199,9 +178,7 @@ int func_00001DD4(const void *s1, const void *s2, int n) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 u8 *func_00001E14(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_a2;
     u8 *var_a1;
@@ -242,9 +219,7 @@ void *func_00001E48(void *s, int c, int n) {
     }
     return s;
 }
-#endif
 
-#if FW_VERSION < 201
 int func_00001E74(const void *s1, const void *s2, int n) {
     const unsigned char *a = s1;
     const unsigned char *b = s2;
