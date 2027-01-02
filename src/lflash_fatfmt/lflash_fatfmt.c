@@ -194,12 +194,12 @@ s32 func_00000204(s32 fd) {
         }
         bpb->hidd.hiddSec16 = D_00001B08;
         bpb->totSec32 = D_00001AE0;
-        ext = (FatExtBPB *)((u8 *)D_00001B1C + 0x24);
+        ext = (FatExtBPB *)((FatBPB *)D_00001B1C + 1);
         bcopy("FAT12   ", ext->filSysType, 8);
     } else if (fat_type == 0xFFFF) {
         bpb->hidd.hiddSec32 = D_00001B08;
         bpb->totSec32 = D_00001AE0;
-        ext = (FatExtBPB *)((u8 *)D_00001B1C + 0x24);
+        ext = (FatExtBPB *)((FatBPB *)D_00001B1C + 1);
         bcopy("FAT16   ", ext->filSysType, 8);
     } else {
         Kprintf("-> FAT32 is not yet supported\n");
