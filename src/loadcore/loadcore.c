@@ -6852,11 +6852,8 @@ static inline SceModule *findModuleByName(const char *name) {
     SceModule *mod;
     SceModule *found = NULL;
     SceUID maxId = 0;
-    SceUID prev;
 
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
+    maxId = 0; /* initialised twice in the original as well: the binary copies found's zero register */
     for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
         if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
             maxId = mod->modId;
@@ -7349,11 +7346,8 @@ SceModule *func_00004BD4(const char *name) {
     SceModule *mod;
     SceModule *found = NULL;
     SceUID maxId = 0;
-    SceUID prev;
 
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
+    maxId = 0; /* initialised twice in the original as well: the binary copies found's zero register */
     for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
         if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
             maxId = mod->modId;
