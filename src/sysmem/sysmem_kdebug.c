@@ -1,6 +1,7 @@
 /* 1.5x object: dipsw, printf and debug I/O; boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -79,7 +80,6 @@ s32 func_0000AAD8(u32 bit, s32 set) {
     return ret;
 }
 
-#if FW_VERSION >= 151
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define isdigit(c) ((u8)((c) - '0') < 10)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
@@ -411,9 +411,6 @@ done:
     putc(work, 0x201);
     return count;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_kdebug", func_0000AB74);
-#endif
 
 s32 sceKernelPrintf(const char *fmt, ...) {
     __builtin_va_list ap;

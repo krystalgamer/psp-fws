@@ -1,6 +1,7 @@
 /* 1.5x object: partition.c (name from its __FILE__ literal); boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -414,9 +415,6 @@ s32 sceKernelFillFreeBlock(s32 mpid, u32 c) {
     return 0;
 }
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_partition", func_00001A68);
-#else
 s32 func_00001A68(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryPartition *part;
     s32 ret;
@@ -432,7 +430,6 @@ s32 func_00001A68(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     part->unk18 = 0;
     return ret;
 }
-#endif
 
 s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = _DeleteMemoryPartition(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
@@ -485,7 +482,6 @@ s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) {
     u32 p_membase = g_MemInfo_memAddr.memAddr & 0x1FFFFFFF;
     u32 p_topaddr = addr & 0x1FFFFFFF;
@@ -519,7 +515,4 @@ s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) 
     part->firstCtlBlk = (SceSysmemCtlBlk *)sceKernelGetBlockHeadAddr(sceKernelAllocPartitionMemory(1, "Memory Managing Block", 0, 0x100, 0));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_partition", func_00001BCC);
-#endif
 

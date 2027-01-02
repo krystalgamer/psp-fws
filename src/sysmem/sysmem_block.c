@@ -1,6 +1,7 @@
 /* 1.5x object: block.c (name from its __FILE__ literal); boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -103,7 +104,6 @@ INCLUDE_RODATA("nonmatchings/sysmem_block", D_0000B19C);
 
 INCLUDE_RODATA("nonmatchings/sysmem_block", D_0000E098);
 
-#if FW_VERSION >= 151
 s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryBlock *memBlock;
@@ -267,9 +267,6 @@ s32 sceKernelResizeMemoryBlock(SceUID id, s32 leftShift, s32 rightShift) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_block", sceKernelResizeMemoryBlock);
-#endif
 
 static inline u32 blockAddr(SceUID id) {
     SceSysmemUidCB *uid;
@@ -419,7 +416,6 @@ s32 SysMemForKernel_2F3B7611(SceUID blockId) {
     return 0;
 }
 
-#if FW_VERSION >= 151
 void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
     SceSysmemSeg seg; /* piece split off; goes in front of cur */
     SceSysmemSeg tmp;
@@ -597,9 +593,6 @@ insert:
     }
     return (void *)(part->addr + offset);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_block", func_00002D28);
-#endif
 
 void func_000032A0(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
@@ -879,11 +872,6 @@ void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr) {
     findSeg(part, addr)->isProtected = 1;
 }
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_block", func_00003D28);
-#endif
-
-#if FW_VERSION >= 151
 s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr) {
     char name[32];
     s32 offset;
@@ -973,7 +961,6 @@ s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr) {
     }
     return 0;
 }
-#endif
 
 s32 func_00004350(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryBlock *blk;
