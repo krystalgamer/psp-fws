@@ -281,7 +281,6 @@ void func_000004B0(SceModLoadCtx *arg0, SceModParam *arg1);
 
 extern char D_00004C90[];
 extern char D_00004CF0[];
-extern char D_00004D48[];
 extern char D_00005018[];
 extern char D_0000504C[];
 extern char D_0000505C[];
@@ -480,5 +479,53 @@ s32 sceKernelWaitSema(s32, s32, void *);
 s32 sceKernelWaitThreadEnd(SceUID thid, u32 *timeout);
 s32 start_exe_thread(SceModuleMgrParam *modParams);
 void *wmemset(void *s, s32 c, SceSize n);
+
+#if FW_VERSION < 152
+/*
+ * User-mode reboot-before thread (helper names inferred). The split into inlined
+ * helpers and their unused results are what the compiled loop needs: written out
+ * in the loop body, the thread constants get hoisted out of it.
+ */
+static inline s32 GetRebootBeforePriority(SceModule *mod) {
+    return (mod->moduleRebootBeforeThreadPriority == -1) ? 0x20 : mod->moduleRebootBeforeThreadPriority;
+}
+
+static inline SceSize GetRebootBeforeStackSize(SceModule *mod) {
+    return (mod->moduleRebootBeforeThreadStacksize == (SceSize)-1) ? 0x1000 : mod->moduleRebootBeforeThreadStacksize;
+}
+
+static inline u32 GetRebootBeforeAttr(SceModule *mod) {
+    return (mod->moduleRebootBeforeThreadAttr == (u32)-1) ? 0x80000000 : (mod->moduleRebootBeforeThreadAttr | 0x80000000);
+}
+
+static inline s32 CreateRebootBeforeThread(SceModule *mod, u32 gp) {
+    SceKernelThreadOptParam opt;
+    s32 prio;
+    SceSize stack;
+    u32 attr;
+
+    prio = GetRebootBeforePriority(mod);
+    stack = GetRebootBeforeStackSize(mod);
+    attr = GetRebootBeforeAttr(mod);
+    opt.size = sizeof(SceKernelThreadOptParam);
+    opt.stackMpid = mod->mpIdData;
+    __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+    mod->userModThid = sceKernelCreateThread("SceKernelModmgrUserRebootBefore", mod->moduleRebootBefore, prio, stack, attr, &opt);
+    __asm__ volatile("move $28, %0" : : "r"(gp));
+    return 0;
+}
+
+static inline s32 RunRebootBeforeThread(SceModule *mod, SceSize argSize, void *argp, u32 gp) {
+    s32 ret = 0;
+
+    ret = CreateRebootBeforeThread(mod, gp);
+    if (sceKernelStartThread(mod->userModThid, argSize, argp) == 0) {
+        ret = sceKernelWaitThreadEnd(mod->userModThid, NULL);
+    }
+    ret = sceKernelDeleteThread(mod->userModThid);
+    mod->userModThid = -1;
+    return ret;
+}
+#endif
 
 #endif

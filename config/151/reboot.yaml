@@ -55,8 +55,7 @@ segments:
     subsegments:
       - [0x80, c, reboot]
       - [0x1D34, c, reboot_001CB4]
-      - [0x2AA8, c, reboot_002A28]
-      - [0x2ACC, c, reboot_002A4C]
+      - [0x2CAC, c, reboot_002A4C]
       - [0x2D8C, c, reboot_002D0C]
       - [0x32FC, c, reboot_prnt]
       - [0x3B3C, c, reboot_nand]

@@ -7602,24 +7602,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C754);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C76C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C780);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060930);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060950);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060970);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060990_v152);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
 #endif
 
 #if FW_VERSION == 150
@@ -7690,24 +7672,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C754);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C76C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C780);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060F98);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060FB8_v150);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060FD8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060FF8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
 #endif
 
 #if FW_VERSION == 103
@@ -7778,8 +7742,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C780);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
 #endif
 
 #if FW_VERSION == 100
@@ -7850,8 +7812,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C780);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7BC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -8893,11 +8853,10 @@ extern "C" void func_0000BB6C(void) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" paf::PhWidget *D_000661CC;
 
 extern "C" void func_0000BB6C(void) {
     const float t = 200.0f;
-    D_000661CC->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    D_00061E40->SetAnim(0x1000003, t, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
     D_00061E04->fnA8(3);
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
 }
@@ -10425,8 +10384,6 @@ extern "C" void func_0000FFD0(ItemECC8 *item, paf::PhWidget *widget, s32 idx, pa
         break;
     }
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000105E0);
 #endif
 
 #if FW_VERSION == 150
@@ -10878,8 +10835,76 @@ extern "C" void func_000100AC(ItemECC8 *item, paf::PhWidget *widget, s32 idx, pa
         break;
     }
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000106BC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* shows the position in a track and its length; the hours only for a track of an hour or more */
+#if FW_VERSION == 150
+extern "C" void func_000106BC(s32 item, s32 time) {
+#else
+extern "C" void func_000105E0(s32 item, s32 time) {
+#endif
+    Info10C84 *info = (Info10C84 *) func_00015A00(D_00061E34, item, 1, 0xD, 0);
+    if (info != 0) {
+        s32 total = (s32) info->Get();
+        D_00061E28 = total;
+        float frac = 0.0f;
+        if (total != 0) {
+            frac = ((float) time / 1000.0f) / (float) total;
+        }
+        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild("music_prog_play", 0));
+        paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
+        if (D_000613D8 == 2 && time == -1) {
+            prog->SetValue(1.0f);
+            spin->SetSelected(D_00061E28);
+        } else {
+            prog->SetValue(frac);
+            spin->SetSelected(time / 1000);
+        }
+        paf::PhNumSpin *timeSpin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C10C, 0));
+        timeSpin->SetSelected(D_00061E28);
+        paf::PhWidget *slash = D_00061E48->FindChild("music_text_play_counter_slash", 0);
+        paf::PhWidget *colon0 = D_00061E48->FindChild("music_text_play_counter_colon_0", 0);
+        paf::PhWidget *colon1 = D_00061E48->FindChild("music_text_play_counter_colon_1", 0);
+        paf::PhWidget *timeColon1 = D_00061E48->FindChild("music_text_play_time_colon_1", 0);
+        if (D_00061E28 < 3600) {
+            spin->SetPos(vec4(166.0f, -118.0f, 0.0f, 1.0f));
+            spin->SetVisibleDigit(4);
+            timeSpin->SetVisibleDigit(4);
+            slash->SetPos(vec4(180.0f, -118.0f, 0.0f, 1.0f));
+            colon0->SetPos(vec4(145.0f, -118.0f, 0.0f, 1.0f));
+            colon1->unk1FE = 0;
+            colon1->unk1FF = 0;
+            colon1->UpdateCameras();
+            timeColon1->unk1FE = 0;
+            timeColon1->unk1FF = 0;
+            timeColon1->UpdateCameras();
+        } else {
+            spin->SetPos(vec4(141.0f, -118.0f, 0.0f, 1.0f));
+            spin->SetVisibleDigit(6);
+            timeSpin->SetVisibleDigit(6);
+            slash->SetPos(vec4(155.0f, -118.0f, 0.0f, 1.0f));
+            colon0->SetPos(vec4(120.0f, -118.0f, 0.0f, 1.0f));
+            colon1->unk1FE = 1;
+            colon1->unk1FF = 1;
+            colon1->UpdateCameras();
+            timeColon1->unk1FE = 1;
+            timeColon1->unk1FF = 1;
+            timeColon1->UpdateCameras();
+        }
+        if (info != 0) {
+            info->v4();
+        }
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C798);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C7A8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0C4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C0DC);
 #endif
 
 #if FW_VERSION == 103
@@ -12269,7 +12294,6 @@ extern "C" void func_00013598(Arr_00013558 *, const s32 *);
 extern s32 D_00061E20;
 extern s32 D_00061E24;
 extern s32 D_00061E28;
-extern M2C_UNK D_0005C7BC;
 extern const char D_0005C0F4[];
 extern const char D_0005C10C[];
 void func_0001BD04(MusicPlayerObj *);
@@ -12352,7 +12376,7 @@ extern "C" s32 func_00010C84(void) {
             if (total != 0) {
                 frac = ((float) p.f4 / 1000.0f) / (float) total;
             }
-            paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild("music_prog_play", 0));
             paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
             prog->SetValue(frac);
             spin->SetSelected(p.f4 / 1000);
@@ -12450,7 +12474,7 @@ extern "C" s32 func_00010C84(void) {
             if (total != 0) {
                 frac = ((float) p.f4 / 1000.0f) / (float) total;
             }
-            paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+            paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild("music_prog_play", 0));
             paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
             prog->SetValue(frac);
             spin->SetSelected(p.f4 / 1000);
@@ -12847,7 +12871,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
         if (total != 0) {
             frac = ((float) p.f4 / 1000.0f) / (float) total;
         }
-        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild("music_prog_play", 0));
         paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == -1) {
             prog->SetValue(1.0f);
@@ -12931,7 +12955,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
         if (total != 0) {
             frac = ((float) p.f4 / 1000.0f) / (float) total;
         }
-        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild((const char *) &D_0005C7BC, 0));
+        paf::PhProgress *prog = WIDGET_CAST_2840(paf::PhProgress, D_00061E48->FindChild("music_prog_play", 0));
         paf::PhNumSpin *spin = WIDGET_CAST_2840(paf::PhNumSpin, D_00061E48->FindChild(D_0005C0F4, 0));
         if (D_000613D8 == 2 && p.f4 == 0) {
             prog->SetValue(1.0f);
@@ -12952,7 +12976,6 @@ extern "C" s32 func_00011558(Param10C84 p) {
 
 #if FW_VERSION < 201
 extern s32 D_000613D8;
-extern M2C_UNK D_0005C7BC;
 extern M2C_UNK D_0005C8AC;
 extern M2C_UNK D_0005C8C0;
 extern M2C_UNK D_0005C8DC;
@@ -12989,7 +13012,7 @@ extern "C" s32 func_00011A74(s32 arg0) {
     case 3: {
         a = (const char *) &D_0005C968;
         b = (const char *) &D_0005C94C;
-        const char *nm = (const char *) &D_0005C7BC;
+        const char *nm = "music_prog_play";
         paf::PhWidget *p;
         if (D_00061E48->FindChild(nm, 0) != 0 && (w = D_00061E48->FindChild(nm, 0))->vIsInherit(paf::PhProgress::WidgetType())) {
             p = D_00061E48->FindChild(nm, 0);
@@ -13106,7 +13129,7 @@ extern "C" s32 func_00011D40(s32 arg0) {
         default:
             return 0;
     }
-    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, (const char *) &D_0005C7BC);
+    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, "music_prog_play");
     paf::PhNumSpin *spin = FIND_WIDGET_11D40(paf::PhNumSpin, D_00061E48, D_0005C0F4);
     prog->ChangeValue(val, dur, 0);
     spin->SetSelected(arg0 / 1000);
@@ -13162,7 +13185,7 @@ extern "C" s32 func_00011D40(s32 arg0) {
         default:
             return 0;
     }
-    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, (const char *) &D_0005C7BC);
+    paf::PhProgress *prog = FIND_WIDGET_11D40(paf::PhProgress, D_00061E48, "music_prog_play");
     paf::PhNumSpin *spin = FIND_WIDGET_11D40(paf::PhNumSpin, D_00061E48, D_0005C0F4);
     prog->ChangeValue(val, dur, 0);
     spin->SetSelected(arg0 / 1000);
@@ -13214,21 +13237,9 @@ extern "C" s32 func_00011FE4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
-
-void func_00001250(void) {
-    func_000011C4(1, 0xFFFF);
-}
-
-void func_00001270(void) {
-    func_000011C4(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
-/* this TU's globals (.bss 0x61D20-0x61FA8, in definition order); the list positions, the lists and the
-   surfaces are constructed and destroyed by its static initialization (func_000011C4 = 0x12194,
+#if FW_VERSION < 201
+/* this TU's globals (.bss 0x61D20-0x61FA8 at 1.00, in definition order); the list positions, the lists and the
+   surfaces are constructed and destroyed by its static initialization (func_000011C4 = 0x12194 at 1.00,
    called by _GLOBAL__I/_D func_00001250/func_00001270 from .ctors/.dtors) */
 PosEntryB3CC D_00061D20[2] = {
     {
@@ -13255,6 +13266,10 @@ IconJobList D_00061DD8;
 
 s32 D_00061DE4;
 
+#if FW_VERSION >= 103
+s32 D_00061DF8;
+#endif
+
 s32 D_00061DE8;
 
 s32 D_00061DEC;
@@ -13263,7 +13278,9 @@ s32 D_00061DF0;
 
 s32 D_00061DF4;
 
+#if FW_VERSION == 100
 s32 D_00061DF8;
+#endif
 
 paf::View *D_00061DFC;
 
@@ -13275,11 +13292,25 @@ Ops61E08 *D_00061E08;
 
 s32 D_00061E0C;
 
+#if FW_VERSION >= 150
+paf::SurfacePool *D_00066810;
+#endif
+
 s32 D_00061E10;
 
 s32 D_00061E14;
 
 s32 D_00061E18;
+
+#if FW_VERSION >= 103
+u8 D_00064B1C;
+
+#if FW_VERSION == 103
+bool D_00064B1D;
+#endif
+
+u8 D_00061E30;
+#endif
 
 MusicPlayerObj *D_00061E1C;
 
@@ -13291,13 +13322,21 @@ s32 D_00061E28;
 
 u8 D_00061E2C;
 
+#if FW_VERSION >= 103
+u8 D_00064B31;
+#endif
+
 u8 D_00061E2D;
 
+#if FW_VERSION == 100
 u8 D_00061E2E;
 
 bool D_00061E2F;
 
 u8 D_00061E30;
+#else
+u8 D_00064B33;
+#endif
 
 u8 D_00061E31;
 
@@ -13306,6 +13345,10 @@ bool D_00061E32;
 u8 D_00061E33;
 
 MusicDbRef D_00061E34;
+
+#if FW_VERSION >= 103
+s32 D_00064B3C;
+#endif
 
 vsh::MessageDialog *D_00061E38;
 
@@ -13339,11 +13382,19 @@ paf::SurfaceRCPtr<paf::Surface> D_00061F50;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F54;
 
+#if FW_VERSION >= 103
+paf::SurfaceRCPtr<paf::Surface> D_00064C60;
+#endif
+
 paf::SurfaceRCPtr<paf::Surface> D_00061F58;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F5C;
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F60;
+
+#if FW_VERSION >= 150
+paf::SurfaceRCPtr<paf::Surface> D_00066974;
+#endif
 
 paf::SurfaceRCPtr<paf::Surface> D_00061F64;
 
