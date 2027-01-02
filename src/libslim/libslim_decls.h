@@ -59,6 +59,8 @@ struct Unk_Unk_func_00006CF0_1_8 {
 struct Unk_func_00000308_temp_a1 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_00003E00_0 {
@@ -246,21 +248,29 @@ struct Unk_func_00009884_temp_v1 {
 struct Unk_func_00009B04_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_00009B28_temp_s0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_00009B74_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_00009BA4_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_0000AFF8_1 {
@@ -339,7 +349,8 @@ struct Unk_func_000137FC_0 {
 };
 
 struct Unk_func_00013808_0 {
-    u8 pad0[0x6C];
+    u8 pad0[0x4];
+    u8 unk4[0x68];
     s32 unk6C;
 };
 

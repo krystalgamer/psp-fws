@@ -65,7 +65,8 @@ typedef struct SslConn {
     s32 unk18;
     s32 unk1C;
     s32 unk20;
-    u8 pad24[0x1C];
+    u8 pad24[0x10];
+    u8 unk34[0xC];
     s32 unk40;
     SslBufMem *init_buf;
     s32 init_num;
@@ -125,6 +126,8 @@ struct Unk_func_0000AED0_0 {
     s32 unk8;
     s32 unkC;
     s32 unk10;
+    u8 unk14[0x40];
+    u8 unk54[4];
 };
 
 struct Unk_func_0000CD44_0 {
@@ -277,7 +280,9 @@ struct Unk_func_000184E8_0 {
 };
 
 struct Unk_func_0001D3A0_temp_v0 {
-    u8 pad0[0x98];
+    u8 pad0[0x28];
+    u8 unk28[0x24];
+    u8 unk4C[0x4C];
     s32 unk98;
     u8 pad9C[0x8];
     s32 unkA4;
