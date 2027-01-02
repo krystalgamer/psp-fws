@@ -887,292 +887,7 @@ bad:
 extern u32 D_0000B67C;
 #endif
 
-#if FW_VERSION < 151
-s32 func_00007C84(s32 fd, s32 blk, s32 *blocks, u8 *buf) {
-    u8 extra[16];
-    s32 tmpBlk;
-    s32 pages = D_0000B00C;
-    s32 retry = 3;
-    s32 ret;
-    s32 i;
-
-retry_loop:
-    tmpBlk = -1;
-    if (blk < 0) {
-        ret = 0x80505003;
-        goto cleanup;
-    }
-    ret = func_00006B3C(fd);
-    if (ret < 0) {
-        goto cleanup;
-    }
-    tmpBlk = ret;
-    for (i = 0; i < pages; i++) {
-        if (i != 2) {
-            ret = func_00006C40(fd, blk, i, (s32)buf, extra);
-            if (ret < 0) {
-                if (ret != (s32)0x80505003) {
-                    goto cleanup;
-                }
-                if (i == 0) {
-                    goto err_5003;
-                }
-                continue;
-            }
-            if (i == 0 && (s8)extra[0] >= 0) {
-                goto err_5003;
-            }
-            if ((s8)extra[0] < 0 && (extra[0] & 0x40)) {
-                ret = func_00006EAC(fd, tmpBlk, i, (s32)buf, extra);
-                if (ret < 0) {
-                    if (ret != (s32)0x80505003) {
-                        goto cleanup;
-                    }
-                    if (retry-- <= 0) {
-                        ret = 0x80504003;
-                        goto cleanup;
-                    }
-                    goto retry_loop;
-                }
-            }
-        }
-    }
-    ret = func_00006A20(fd, blk, 0);
-    if (ret < 0) {
-        goto err_check;
-    }
-    for (i = 0; i < pages; i++) {
-        if (i == 2) {
-            *(u32 *)extra = D_0000B67C;
-            memset(buf, 0, 0x200);
-            buf[0] = blocks[0] >> 8;
-            buf[1] = blocks[0];
-            buf[2] = blocks[1] >> 8;
-            buf[3] = blocks[1];
-        } else {
-            ret = func_00006C40(fd, tmpBlk, i, (s32)buf, extra);
-            if (ret < 0) {
-                if (ret == (s32)0x80505003) {
-                    continue;
-                }
-                goto cleanup;
-            }
-            extra[0] = 0xFF;
-        }
-        ret = func_00006EAC(fd, blk, i, (s32)buf, extra);
-        if (ret < 0) {
-err_check:
-            if (ret == (s32)0x80505003) {
-                goto err_5003;
-            }
-            goto cleanup;
-        }
-    }
-cleanup:
-    if (blk >= 0) {
-        goto free_tmp;
-    }
-err_5003:
-    ret = 0x80505003;
-free_tmp:
-    if (tmpBlk > 0) {
-        func_00006A20(fd, tmpBlk, 0);
-    }
-    return ret;
-}
-
-s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
-    u8 tmp[0x10];
-    s32 idx;
-    s32 ret;
-    s32 sec;
-    s32 tries = 6;
-
-    ret = pos;
-    if (valid == 0 || (sec = func_00008EB0(&idx, ret)) < 0) {
-        idx = 1;
-        buf = 0;
-    } else if (blks[idx] < 0) {
-        buf = 0;
-    } else {
-        ret = func_00006C40(fd, blks[idx], sec, buf, tmp);
-        if (ret < 0) {
-            if (ret != (s32)0x80505003) {
-                return ret;
-            }
-            buf = 0;
-            blks[idx] = -1;
-        } else if ((tmp[0] & 0x40) == 0) {
-            buf = 0;
-            blks[idx] = -1;
-        } else {
-            blks[idx] = -1;
-        }
-    }
-    if (blks[idx ^ 1] < 0) {
-        ret = func_00006B3C(fd);
-        if (ret < 0) {
-            return ret;
-        }
-        blks[idx ^ 1] = ret;
-    }
-    if (blks[idx] < 0) {
-        s32 id;
-        for (;;) {
-            ret = func_00006B3C(fd);
-            if (ret < 0) {
-                return ret;
-            }
-            id = ret;
-            ret = 0;
-            if (buf != 0) {
-                ret = func_00006EAC(fd, id, 0, buf, tmp);
-                if (ret < 0) {
-                    if (ret == (s32)0x80505003) {
-                        if (tries-- <= 0) {
-                            return 0x80504003;
-                        }
-                        continue;
-                    }
-                }
-            }
-            break;
-        }
-        blks[idx] = id;
-        return ret;
-    }
-    return 0;
-}
-
-s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
-    u8 extra[16];
-    s32 maxBlk = g_mgrMsCtrl.info.unk4;
-    s32 ret;
-    s32 i;
-    u8 *p;
-    s32 *dst;
-
-    ret = func_00006D70(fd, arg2, 0, extra);
-    if (ret < 0) {
-        goto out_ret;
-    }
-    if ((s8)extra[0] >= 0) {
-        ret = 0x80505003;
-        goto out_ret;
-    }
-    ret = func_00006C40(fd, arg2, 2, (s32)buf, extra);
-    if (ret < 0) {
-        goto out_ret;
-    }
-    if (!(extra[0] & 0x40)) {
-        ret = 0x80505003;
-        goto out_ret;
-    }
-    p = buf;
-    dst = out;
-    ret = 0;
-    for (i = 1; i >= 0; i--) {
-        s32 val = (p[0] << 8) | p[1];
-        *dst = val;
-        if (val >= 2) {
-            if (val <= maxBlk) {
-                goto next;
-            }
-        }
-        *dst = -1;
-        ret = 0x80504003;
-next:
-        p += 2;
-        dst++;
-    }
-out_ret:
-    return ret;
-}
-
-s32 func_00008204(s32 fd, s32 a1) {
-    s32 saved[2];
-    s32 ret;
-    s32 flag;
-    u8 *buf = (u8 *)&D_0000B050;
-    s32 *blocks = (s32 *)(buf - 0x34);
-    s32 *p30 = (s32 *)(buf - 0x20);
-    s32 *p34 = (s32 *)(buf - 0x1C);
-    s32 *p38 = (s32 *)(buf - 0x18);
-
-    if (a1 < 0) {
-        return 0x80504003;
-    }
-    ret = func_000080F8(fd, blocks, a1, buf);
-    if (ret < 0) {
-        if (ret != (s32)0x80504003) {
-            return ret;
-        }
-    }
-    do {
-        saved[0] = blocks[0];
-        saved[1] = blocks[1];
-        flag = 0;
-        ret = func_00008B04(fd, blocks, p30, p34, p38);
-        if (ret < 0) {
-            if (ret == (s32)0x80505003) {
-                flag = 1;
-            } else if (ret != (s32)0x80504003) {
-                break;
-            }
-        }
-        ret = func_00007F24(fd, blocks, *p30 >= 0 ? *p30 : *p34, flag, buf);
-        if (ret < 0) {
-            break;
-        }
-        if (saved[0] == blocks[0] && saved[1] == blocks[1]) {
-            break;
-        }
-        ret = func_00007C84(fd, a1, blocks, buf);
-    } while (ret >= 0);
-    return ret;
-}
-
-s32 func_00008374(s32 fd, s32 blk, s32 page, s32 count) {
-    u8 extra[16];
-    s32 i;
-    s32 ret;
-
-    for (i = 0; i < count; i++) {
-        ret = func_00006D70(fd, blk, page, extra);
-        if (ret < 0) {
-            return ret;
-        }
-        if (page == 0 && count == 1) {
-            extra[0] |= 0x80;
-        }
-        if (((extra[0] << 24) | (extra[1] << 16) | (extra[2] << 8) | extra[3]) != 0xF8FFFFFF) {
-            return 0x80504003;
-        }
-        page++;
-    }
-    return 0;
-}
-
-s32 func_00008460(s32 arg0, s32 arg1, s32 start, s32 step) {
-    s32 n = D_0000B00C;
-    s32 i;
-    s32 ret;
-
-    for (i = start; i < n; i += step) {
-        ret = func_00008374(arg0, arg1, i, step);
-        if (ret >= 0) {
-            return i;
-        }
-        if (ret != 0x80504003) {
-            return ret;
-        }
-    }
-    return 0x80504003;
-}
-#endif
-
 #if FW_VERSION == 151 || FW_VERSION == 152
-
 s32 func_00006300(s32 arg0) {
     u8 buf[2];
     s32 ret = func_00006134(arg0, 1, buf, 2);
@@ -1183,7 +898,6 @@ s32 func_00006300(s32 arg0) {
     return (buf[0] << 8) | buf[1];
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006340(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     s32 ret;
     s32 rem = size;
@@ -1208,10 +922,7 @@ s32 func_00006340(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     }
     return 0;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006408(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     s32 ret;
     s32 rem = size;
@@ -1239,10 +950,7 @@ s32 func_00006408(s32 fd, u8 *buf, s32 size, s32 count, u8 *tmp) {
     }
     return 0;
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_000064EC(s32 arg0, s32 arg1) {
     s32 ret = sceMScmWriteMSReg(arg0, 0x11, 6, arg1, 1, -1);
 
@@ -1251,9 +959,7 @@ s32 func_000064EC(s32 arg0, s32 arg1) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006528(s32 arg0, s32 cmd) {
     u8 status;
     u8 reg[1];
@@ -1276,10 +982,7 @@ s32 func_00006528(s32 arg0, s32 cmd) {
         return (s32)0x80505001;
     return func_000057CC(ret);
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_000065FC(s32 arg0, u8 *buf, s32 count) {
     s32 i;
     s32 ret;
@@ -1356,9 +1059,7 @@ s32 func_0000684C(s32 fd) {
 
     return sceIoIoctl(fd, 0x0211D019, &arg, 4, NULL, 0);
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006884(s32 fd, s32 flags) {
     s32 tmp;
     s32 state;
@@ -1413,7 +1114,6 @@ fixup:
 }
 #endif
 
-
 #if FW_VERSION == 151
 s32 func_00005194(s32 arg0, s32 arg1) {
     s32 ret;
@@ -1427,7 +1127,7 @@ s32 func_00005194(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 340
+#if FW_VERSION == 152
 s32 func_00005194(s32 arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_v1;
@@ -1441,8 +1141,7 @@ s32 func_00005194(s32 arg0, s32 arg1) {
 }
 #endif
 
-
-#if FW_VERSION >= 151
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00006A20(s32 fd, s32 blk, u8 *cmd) {
     s32 args[8];
     s32 i;
@@ -1471,9 +1170,7 @@ s32 func_00006A20(s32 fd, s32 blk, u8 *cmd) {
 end:
     return func_00005834(ret);
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00006B3C(s32 fd) {
     s32 out[8];
     u8 buf[0x10];
@@ -1504,14 +1201,11 @@ retry_loop:
 }
 #endif
 
-
 #if FW_VERSION == 152
 s32 func_00005324(s32 fd, u8 *buf, s32 mode) {
     s32 ret = sceIoIoctl(fd, mode == 0 ? 0x2125803 : 0x213D020, &mode, 4, mode == 0 ? buf + 0x1A0 : buf, 0x200);
     return func_00005834(ret);
 }
-#elif FW_VERSION > 152 && FW_VERSION < 340
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00005324);
 #endif
 
 #if FW_VERSION == 151
@@ -1520,8 +1214,7 @@ s32 func_000053B0(s32 fd, u8 *buf, s32 mode) {
 }
 #endif
 
-
-#if FW_VERSION >= 151
+#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00006C40(s32 fd, s32 arg1, s32 arg2, s32 arg3, u8 *buf) {
     s32 args[8];
     u8 tmp[16];
@@ -1651,8 +1344,6 @@ s32 func_000056C4(s32 fd, s32 a1, s32 a2, s32 mask) {
     }
     return 0;
 }
-#elif FW_VERSION > 152 && FW_VERSION < 340
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_000056C4);
 #endif
 
 #if FW_VERSION == 151
@@ -1679,7 +1370,6 @@ s32 func_00005768(s32 fd, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 #endif
-
 
 #if FW_VERSION == 151 || FW_VERSION == 152
 s32 sceMgrMSMount(void) {
@@ -1744,13 +1434,7 @@ fail:
     func_0000608C();
     return ret;
 }
-#endif
 
-#if FW_VERSION > 152
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", sceMgrMSMount);
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION == 152
 s32 sceMgrMSAuth(s32 arg0) {
     union {
         u64 q[2];
@@ -1847,10 +1531,7 @@ fail:
     func_0000608C();
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00007364(s32 arg0, u64 *id, s32 arg2) {
     s32 fd;
     u64 v8;
@@ -1902,10 +1583,7 @@ fail:
     }
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgr_driver_D3A061BE(s32 arg0, s32 arg1)
 {
     u64 leaf[2];
@@ -1941,29 +1619,7 @@ s32 sceMgr_driver_D3A061BE(s32 arg0, s32 arg1)
         ret = 0x80503002;
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 250 && FW_VERSION < 340
-s32 sceMgrMSDeauth(s32 arg0) {
-    s32 temp_v0;
-    s32 var_s1;
-
-    temp_v0 = func_00006030();
-    var_s1 = temp_v0;
-    if (temp_v0 >= 0) {
-        var_s1 = func_00007644(arg0);
-        if (var_s1 >= 0) {
-            var_s1 = 0;
-            g_mgrMsCtrl.info.status &= ~0x208;
-        }
-        func_0000608C();
-    }
-    return var_s1;
-}
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrMSDeauth(s32 arg0) {
     s32 temp_v0;
     s32 var_s1;
@@ -1980,10 +1636,7 @@ s32 sceMgrMSDeauth(s32 arg0) {
     }
     return var_s1;
 }
-#endif
 
-
-#if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00007644(s32 arg0) {
     s32 fd;
     s32 val = 100000;
@@ -2007,10 +1660,7 @@ s32 func_00007644(s32 arg0) {
     func_000067CC(arg0, 0);
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 250
 s32 sceMgrMSGetMediaID(s32 arg0, u64 *id) {
     s32 ret = func_00006030();
 
@@ -2029,10 +1679,7 @@ s32 sceMgrMSGetMediaID(s32 arg0, u64 *id) {
     func_0000608C();
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_000077A0(s32 fd, u64 *a, u64 *b) {
     u64 buf[3];
     s32 ret = func_000065FC(fd, (u8 *)D_0000AFBC, 4);
@@ -2080,11 +1727,6 @@ s32 func_00007844(s32 fd, u64 *a, u64 *b, u64 *c, s32 flag) {
     }
     return 0x80505003;
 }
-#endif
-
-
-#if FW_VERSION >= 151
-
 
 INCLUDE_RODATA("nonmatchings/mgr_seed_6300", D_0000AFBC);
 
@@ -2105,16 +1747,11 @@ s32 func_000078F8(s32 fd, u64 *a, u64 *b) {
     *a = buf[1];
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 340
 s32 func_00006100(s32 fd) {
     return func_000065FC(fd, (u8 *)&D_0000AFCC, 4);
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000079B0(s32 fd) {
     u8 *page = g_mgrMsCtrl.page;
     s32 *p40 = (s32 *)(page - 0x40);
@@ -2159,7 +1796,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 151
 s32 func_00007AD8(s32 fd) {
     u8 *pg = g_mgrMsCtrl.page;
@@ -2194,7 +1830,7 @@ s32 func_00007AD8(s32 fd) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 340
+#if FW_VERSION == 152
 s32 func_00007AD8(s32 fd) {
     u8 *pg = g_mgrMsCtrl.page;
     MgrMsCtrl *ms = &g_mgrMsCtrl;
@@ -2227,7 +1863,6 @@ s32 func_00007AD8(s32 fd) {
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 151 || FW_VERSION == 152
 s32 func_00007BAC(s32 fd, s32 *blks, u8 *buf) {
@@ -2275,8 +1910,7 @@ end:
 }
 #endif
 
-
-#if FW_VERSION == 151 || FW_VERSION == 152
+#if FW_VERSION < 201
 s32 func_00007C84(s32 fd, s32 blk, s32 *blocks, u8 *buf) {
     u8 extra[16];
     s32 tmpBlk;
@@ -2369,11 +2003,7 @@ free_tmp:
     }
     return ret;
 }
-#elif FW_VERSION > 152
-INCLUDE_ASM("nonmatchings/mgr_seed_6300", func_00007C84);
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
     u8 tmp[0x10];
     s32 idx;
@@ -2436,10 +2066,7 @@ s32 func_00007F24(s32 fd, s32 *blks, s32 pos, s32 valid, u8 *buf) {
     }
     return 0;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_000080F8(s32 fd, s32 *out, s32 arg2, u8 *buf) {
     u8 extra[16];
     s32 maxBlk = g_mgrMsCtrl.info.unk4;
@@ -2484,10 +2111,7 @@ next:
 out_ret:
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 s32 func_00008204(s32 fd, s32 a1) {
     s32 saved[2];
     s32 ret;
@@ -2530,10 +2154,7 @@ s32 func_00008204(s32 fd, s32 a1) {
     } while (ret >= 0);
     return ret;
 }
-#endif
 
-
-#if FW_VERSION >= 151
 s32 func_00008374(s32 fd, s32 blk, s32 page, s32 count) {
     u8 extra[16];
     s32 i;
@@ -2571,5 +2192,4 @@ s32 func_00008460(s32 arg0, s32 arg1, s32 start, s32 step) {
     }
     return 0x80504003;
 }
-#endif
 #endif
