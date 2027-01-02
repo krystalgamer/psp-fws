@@ -44,6 +44,7 @@ s32 func_00003AC8(SceRebootDecrypt handler) {
     g_rebootDecrypt = handler;
     return 0;
 }
+#endif
 
 s32 func_00004B70(u32 *hdr, s32 size) {
     s32 ret = 0;
@@ -63,6 +64,7 @@ s32 func_00004B70(u32 *hdr, s32 size) {
     return res;
 }
 
+#if FW_VERSION == 100
 void func_00003B50(SceLoadCoreExecFileInfo *execInfo, s32 ret) {
     if (ret == 0) {
         execInfo->isDecrypted = 1;
@@ -147,12 +149,14 @@ s32 func_00003DD8(SceHeader *hdr) {
     }
     return size;
 }
+#endif
 
 extern const char D_00014FF4[];
 extern const char D_00015000[];
 extern const char D_0001500C[];
 extern const char D_00015050[];
 
+#if FW_VERSION == 100
 void func_00003DFC(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Ehdr *ehdr = (Elf32_Ehdr *)buf;
     Elf32_Shdr *shdr;
@@ -786,31 +790,6 @@ void func_00005290(u32 *p, s32 n) {
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 151
-s32 func_00004B70(u32 *hdr, s32 size) {
-    s32 ret = 0;
-    s32 res;
-
-    if (*hdr != 0x5053507E) {
-        if (getCop0Reg22() == 0)
-            Kprintf("Cannot handle plain psp configuration file.\n");
-        res = -1;
-        ret = res;
-    } else if (g_rebootDecrypt == NULL) {
-        res = 0x8002013A;
-    } else {
-        g_rebootDecrypt(hdr, size, &ret);
-        res = ret;
-    }
-    return res;
-}
-#endif
-
-#if FW_VERSION >= 150
-extern const char D_00014FF4[];
-extern const char D_00015000[];
-extern const char D_0001500C[];
-extern const char D_00015050[];
-
 void func_00004BE8(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Shdr *shdr;
     u32 shoff;
@@ -1407,16 +1386,12 @@ s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel,
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150
 s32 func_00003AC8(SceRebootDecrypt handler) {
     g_rebootDecrypt = handler;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150
 extern s32 g_useNewLoader; /* name inferred, as in loadcore */
 s32 loadrelelf(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 

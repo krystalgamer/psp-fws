@@ -11,7 +11,6 @@
 #include "common.h"
 #include "reboot_decls.h"
 
-#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ABC);
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B3C);
@@ -42,6 +41,7 @@ INCLUDE_ASM("nonmatchings/reboot_nand", func_00004090);
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_000040C4);
 
+#if FW_VERSION == 100
 void func_000030F0(s32 mode) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     s32 v;
@@ -179,74 +179,9 @@ void func_000043B8(void) {
 void func_0000348C(s8 no) {
     func_000032F8(no);
 }
+#endif
 
-s32 func_000043FC(s32 unused, s32 a1, s32 a2) {
-    return func_00004298(a1, a2);
-}
-
-s32 func_0000441C(s32 unused, s32 a1, s32 a2) {
-    return func_0000436C(a1, a2);
-}
-
-s32 func_0000443C(void) {
-    return 0;
-}
-
-s32 func_00004444(void) {
-    return 0;
-}
-
-void func_000044D0(void *p, s32 c)
-{
-    struct { s16 fd; s16 cnt; u8 data[0x100]; } *b = p;
-
-    if (c == 0x200) {
-        b->cnt = 0;
-        return;
-    }
-    if (c == 0x201) {
-        if (b->cnt > 0)
-            func_000043FC(b->fd, (s32)b->data, b->cnt);
-        return;
-    }
-    b->cnt++;
-    b->data[b->cnt - 1] = c;
-    if (b->cnt == 0xFF) {
-        b->cnt = 0;
-        func_000043FC(b->fd, (s32)b->data, 0xFF);
-    }
-}
-#else
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ABC);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B3C);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B48);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003B78);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003BC4);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003CA8);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003D8C);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003E7C);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003ED8);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F0C);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F18);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00003F58);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00004034);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_00004090);
-
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000040C4);
-
+#if FW_VERSION >= 150
 static inline s32 uart_set_baud(s32 bps) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     u32 div = 96000000 / bps;
@@ -375,6 +310,7 @@ void func_000043B8(void) {
 s32 func_000043D4(s8 c) {
     return uart_putc_wait(c);
 }
+#endif
 
 s32 func_000043FC(s32 unused, s32 a1, s32 a2) {
     return func_00004298(a1, a2);
@@ -392,6 +328,7 @@ s32 func_00004444(void) {
     return 0;
 }
 
+#if FW_VERSION >= 150
 void func_0000444C(s32 mode) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     s32 v;
@@ -421,6 +358,7 @@ void func_0000444C(s32 mode) {
     }
     hw[13] = v;
 }
+#endif
 
 void func_000044D0(void *p, s32 c)
 {
@@ -442,4 +380,3 @@ void func_000044D0(void *p, s32 c)
         func_000043FC(b->fd, (s32)b->data, 0xFF);
     }
 }
-#endif
