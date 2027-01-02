@@ -3817,7 +3817,7 @@ void func_0001DA7C(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 func_00010A64(PfDirCursor *cur) {
     char lfnBuf[0x10];
     char shortName[0x10];
@@ -3845,13 +3845,18 @@ s32 func_00010A64(PfDirCursor *cur) {
     s8 c;
     s32 t;
 
+#if FW_VERSION < 150
+    skip = -1;
+#endif
     PF_FIND_BUF[0] = '\0';
     perSec = D_0002790C.bytesPerSector >> 5;
     perClus = D_0002790C.sectorsPerCluster * perSec;
     idx = PF_FIND_REC->unk108;
     secInClus = idx / perSec;
     wrapped = 0;
+#if FW_VERSION >= 150
     skip = -1;
+#endif
     state = 0;
     count = 0;
     lfnState = 0;
@@ -3957,20 +3962,19 @@ s32 func_00010A64(PfDirCursor *cur) {
                                 if (!(c & 0x40)) {
                                     skip = c & ~0x40;
                                     skip++;
-                                    if ((u32)skip < numEnt) {
-                                        ent += skip;
-                                        c = ent->name[0];
-                                        count += skip;
-                                        j += skip;
-                                        idx += skip;
-                                        PF_FIND_REC->unk104 += skip;
-                                    } else {
-skip = -1;
-j = numEnt;
-count += numEnt;
-idx += numEnt;
+                                    if ((u32)skip >= numEnt) {
+                                        skip = -1;
+                                        j = numEnt;
+                                        count += numEnt;
+                                        idx += numEnt;
                                         break;
                                     }
+                                    ent += skip;
+                                    c = ent->name[0];
+                                    count += skip;
+                                    j += skip;
+                                    idx += skip;
+                                    PF_FIND_REC->unk104 += skip;
                                 } else {
                                     skip = 0;
                                 }
@@ -4074,12 +4078,6 @@ idx += numEnt;
                 secIdx = 0;
                 if (wrapped == 1) {
                     wrapped = 4;
-                    /* Redundant: secIdx is 0 here. The compiler drops this test only after register allocation, and the registers
-                       after it show that a test of a stack variable without visible effect stood here (1.00 to 1.50). Which
-                       variable it tested is inferred. */
-                    if (secIdx >= numSectors) {
-                        secIdx = 0;
-                    }
                 } else if (wrapped == 4) {
                     return -1;
                 }
@@ -4099,9 +4097,16 @@ idx += numEnt;
                 j = numEnt;
             }
         }
+#if FW_VERSION >= 150 /* the exit test is laid out the other way round */
+        if (j == numEnt) {
+            continue;
+        }
+        break;
+#else
         if (j != numEnt) {
             break;
         }
+#endif
     }
     func_00007718(cur, ent, 0x20);
     sector = (u32)ent - D_00027DD4;
@@ -4117,7 +4122,7 @@ idx += numEnt;
     PF_FIND_REC->unk10C = D_0001BCE8.unk4;
     return 0;
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 271
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010A64);
 #endif
 
@@ -4662,7 +4667,7 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011910);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION <= 150
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     u32 clus = 0;
     u32 max;
@@ -4917,8 +4922,11 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
             }
         }
         if (next != 0) {
-            if (startClus == 0) {
-                startClus = clus;
+            while (1) { /* once-run loop, inferred: 1.51+ do not schedule across it */
+                if (startClus == 0) {
+                    startClus = clus;
+                }
+                break;
             }
             ret = func_00008EFC(startClus, next - 1, &clus);
             if (D_000276E4->flags & 0x1000) {
@@ -5003,7 +5011,7 @@ u32 func_00011AB4(u8 *buf, u32 size, u32 count, PfFile *fp) {
     func_0000B5CC();
     return total / size;
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 271
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00011AB4);
 #endif
 

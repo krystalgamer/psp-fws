@@ -473,7 +473,8 @@ s32 func_0000482C(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     if (ehdr->e_shoff != 0) {
         shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
     }
-    topAddr = (u32)*(void **)&execInfo->topAddr; /* PUN-EXCEPTION: user-approved; the original loads topAddr again below, and gcse keeps both loads only if this read has another type */
+    topAddr = execInfo->topAddr;
+    execInfo->topAddr = topAddr; /* written back, as in loadcore; the optimiser drops the store */
     if (execInfo->entryAddr != 0xFFFFFFFF) {
         execInfo->entryAddr += topAddr;
     }
