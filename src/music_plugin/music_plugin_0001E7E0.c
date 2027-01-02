@@ -84,9 +84,9 @@ struct Obj1CCB0 : MusicPlayerObj {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0001CE3C(s32 *, s32 *);
-extern "C" s32 func_0001CEF0(s32 *, s32 *);
-extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out);
+extern "C" s32 func_0001CE3C(MusicPlayer *, Class_0005CF20 *);
+extern "C" s32 func_0001CEF0(MusicPlayer *, Class_0005CF20 *);
+extern "C" s32 func_0001D5F8(MusicPlayer *player, s32 group, s32 *out);
 extern "C" s32 func_00017BC4(MusicDbRef arg0, s32 arg1, s32 arg2);
 extern "C" s32 func_00017C30(MusicDbRef arg0, s32 arg1, s32 arg2);
 #if FW_VERSION >= 150
@@ -219,9 +219,9 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode, s32 *result) {
         if ((cur->f58 ^ 0x80) == 0) ret = 1;
         else ret = flag;
         flag = ret;
-        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
+        cur = (Node1CCB0 *) func_0001CE3C(self, (Class_0005CF20 *) cur);
         if (cur == *pnode) { cur = NULL; break; }
-        s32 r = func_0001D5F8((s32 *)self, (s32) cur, &track);
+        s32 r = func_0001D5F8(self, (s32) cur, &track);
         *result = r != 0x80040A03 ? r : *result;
         if (func_000154B8(*result) == 3) break;
         if (*result == 0) break;
@@ -240,14 +240,14 @@ extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode, s32 *result) {
     s32 track = 0;
     Node1CCB0 *p = *pnode;
     do {
-        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        p = (Node1CCB0 *) func_0001CEF0(player, (Class_0005CF20 *) p);
         if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
         if (p == *pnode) {
             p = 0;
             break;
         }
-        s32 res = func_0001D5F8((s32 *) player, (s32) p, &track);
+        s32 res = func_0001D5F8(player, (s32) p, &track);
         *result = res != 0x80040A03 ? res : *result;
         if (func_000154B8(*result) == 3) break;
     } while (*result != 0);
@@ -363,9 +363,9 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
         if ((cur->f58 ^ 0x80) == 0) ret = 1;
         else ret = flag;
         flag = ret;
-        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
+        cur = (Node1CCB0 *) func_0001CE3C(self, (Class_0005CF20 *) cur);
         if (cur == *pnode) { cur = NULL; break; }
-        if (func_0001D5F8((s32 *)self, (s32) cur, &track) == 0) break;
+        if (func_0001D5F8(self, (s32) cur, &track) == 0) break;
     }
     s32 start = (s32) *pnode;
     func_00017C30(self->database, start, 2);
@@ -375,8 +375,8 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001CE3C(s32 *, s32 *);
-extern "C" s32 func_0001D5F8(s32 *, s32 *);
+extern "C" s32 func_0001CE3C(MusicPlayer *, Class_0005CF20 *);
+extern "C" s32 func_0001D5F8(MusicPlayer *, s32);
 
 s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
     Obj1CCB0 *self = this;
@@ -389,9 +389,9 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
         if ((cur->f58 ^ 0x80) == 0) ret = 1;
         else ret = flag;
         flag = ret;
-        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
+        cur = (Node1CCB0 *) func_0001CE3C(self, (Class_0005CF20 *) cur);
         if (cur == *pnode) { cur = NULL; break; }
-        if (func_0001D5F8((s32 *)self, (s32 *)cur) >= 0) break;
+        if (func_0001D5F8(self, (s32) cur) >= 0) break;
     }
     func_00017DA4(self->database, (s32) *pnode);
     *pnode = cur;
@@ -402,7 +402,7 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
 #if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-extern "C" s32 func_0001CEF0(s32 *, s32 *);
+extern "C" s32 func_0001CEF0(MusicPlayer *, Class_0005CF20 *);
 #endif
 
 #if FW_VERSION == 103
@@ -413,14 +413,14 @@ extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
     s32 track = 0;
     Node1CCB0 *p = *pnode;
     do {
-        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        p = (Node1CCB0 *) func_0001CEF0(player, (Class_0005CF20 *) p);
         if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
         if (p == *pnode) {
             p = 0;
             break;
         }
-    } while (func_0001D5F8((s32 *) player, (s32) p, &track) != 0);
+    } while (func_0001D5F8(player, (s32) p, &track) != 0);
     s32 start = (s32) *pnode;
     func_00017C30(player->database, start, 2);
     *pnode = p;
@@ -436,14 +436,14 @@ extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
     func_00017D88(player->database, (s32)*pnode);
     p = *pnode;
     do {
-        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        p = (Node1CCB0 *) func_0001CEF0(player, (Class_0005CF20 *) p);
         if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
         if (p == *pnode) {
             p = 0;
             break;
         }
-    } while (func_0001D5F8((s32 *) player, (s32 *) p) < 0);
+    } while (func_0001D5F8(player, (s32) p) < 0);
     func_00017DA4(player->database, (s32)*pnode);
     *pnode = p;
     return b;
@@ -455,56 +455,42 @@ extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
 
 extern "C" s32 func_0001CFA0(MusicPlayerObj *, s32);
 extern "C" s32 func_00016660(MusicDbRef, s32);
-extern "C" s32 func_0001D07C(s32 *, s32);
-#define F1D038 ((s32 (*)(s32 *, s32 *, s32))func_0001D038)
+extern "C" s32 func_0001D07C(MusicPlayer *, s32);
 
-extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
-    s32 x;
-    s32 y;
-    s32 z;
-#if FW_VERSION >= 150
-    if ((arg1[0x5C / 4] ^ 0x80) == 0) {
-#else
-    if ((arg1[0x58 / 4] ^ 0x80) == 0) {
-#endif
-        arg1 = (s32 *)func_0001D07C(arg0, (s32)arg1);
+/* the group after NODE: the first one in it, or the next one in its parent */
+extern "C" s32 func_0001CE3C(MusicPlayer *player, Class_0005CF20 *node) {
+    if (IsStorage(node)) {
+        node = (Class_0005CF20 *) func_0001D07C(player, (s32) node);
     } else {
-        x = ((s32 (*)(s32 *))func_0001CFA0)(arg0);
-        y = func_0001689C(arg0[1], (s32)arg1);
-        z = func_00016660(arg0[1], y);
-        if (x >= 0 && ++x < z) {
-            arg1 = (s32 *)func_0001D07C(arg0, F1D038(arg0, arg1, x));
+        s32 pos = func_0001CFA0(player, (s32) node);
+        s32 parent = func_0001689C(player->database, (s32) node);
+        s32 count = func_00016660(player->database, parent);
+        if (pos >= 0 && ++pos < count) {
+            node = (Class_0005CF20 *) func_0001D07C(player, func_0001D038(player, (s32) node, pos));
         } else {
-            arg1 = (s32 *)y;
+            node = (Class_0005CF20 *) parent;
         }
     }
-    return (s32)arg1;
+    return (s32) node;
 }
 
-extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
-    s32 n = func_00016660(arg0[1], (s32)arg1);
-    s32 i;
-    if (n > 0) {
-        arg1 = (s32 *)func_00016728(arg0[1], (s32)arg1, n - 1);
-#if FW_VERSION >= 150
-    } else if ((arg1[0x5C / 4] ^ 0x80) != 0) {
-#else
-    } else if ((arg1[0x58 / 4] ^ 0x80) != 0) {
-#endif
+/* the group before NODE */
+extern "C" s32 func_0001CEF0(MusicPlayer *player, Class_0005CF20 *node) {
+    s32 count = func_00016660(player->database, (s32) node);
+    s32 pos;
+    if (count > 0) {
+        node = (Class_0005CF20 *) func_00016728(player->database, (s32) node, count - 1);
+    } else if (!IsStorage(node)) {
         do {
-            i = func_0001CFA0((MusicPlayerObj *) arg0, (s32)arg1);
-            if (--i >= 0) {
-                arg1 = (s32 *)F1D038(arg0, arg1, i);
+            pos = func_0001CFA0(player, (s32) node);
+            if (--pos >= 0) {
+                node = (Class_0005CF20 *) func_0001D038(player, (s32) node, pos);
                 break;
             }
-            arg1 = (s32 *)func_0001689C(arg0[1], (s32)arg1);
-#if FW_VERSION >= 150
-        } while ((arg1[0x5C / 4] ^ 0x80) != 0);
-#else
-        } while ((arg1[0x58 / 4] ^ 0x80) != 0);
-#endif
+            node = (Class_0005CF20 *) func_0001689C(player->database, (s32) node);
+        } while (!IsStorage(node));
     }
-    return (s32)arg1;
+    return (s32) node;
 }
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
@@ -548,47 +534,48 @@ extern "C" s32 func_0001CFA0(MusicPlayerObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-void func_0001D038(MusicPlayerObj *arg0, s32 arg1, s32 arg2) {
-    func_00016728(arg0->database, func_0001689C(arg0->database, arg1), arg2);
+extern "C" s32 func_0001D038(MusicPlayer *player, s32 node, s32 pos) {
+    return func_00016728(player->database, func_0001689C(player->database, node), pos);
 }
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 extern "C" s32 func_00016660(MusicDbRef, s32);
 
-extern "C" s32 func_0001D07C(s32 *arg0, s32 arg1) {
-    while (func_00016660(arg0[1], arg1) > 0) {
-        arg1 = func_00016728(arg0[1], arg1, 0);
+extern "C" s32 func_0001D07C(MusicPlayer *player, s32 node) {
+    while (func_00016660(player->database, node) > 0) {
+        node = func_00016728(player->database, node, 0);
     }
-    return arg1;
+    return node;
 }
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 extern "C" s32 func_000165FC(MusicDbRef, s32);
 
-extern "C" s32 func_0001D0D4(s32 *arg0, s32 arg1, s32 arg2) {
-    s32 n = func_000165FC(arg0[1], arg0[2]);
+extern "C" s32 func_0001D0D4(MusicPlayer *player, s32 track, s32 time) {
+    s32 n = func_000165FC(player->database, player->unk08);
     s32 r = 0x80070057;
-    if ((arg1 < n) & (arg1 >= 0)) {
-        r = func_0001F02C(arg1, arg2);
+    if ((track < n) & (track >= 0)) {
+        r = func_0001F02C(track, time);
     }
     return r;
 }
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-extern "C" s32 func_0001D07C(s32 *, s32);
+extern "C" s32 func_0001D07C(MusicPlayer *, s32);
 extern "C" s32 func_000165FC(MusicDbRef, s32);
-extern "C" s32 func_0001CE3C(s32 *, s32 *);
+extern "C" s32 func_0001CE3C(MusicPlayer *, Class_0005CF20 *);
 
-extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
-    s32 r = func_0001D07C(arg0, arg1);
-    while (r != arg1) {
-        if (func_000165FC(arg0[1], r) > 0) {
+/* the first group from NODE on that has tracks */
+extern "C" s32 func_0001D144(MusicPlayer *player, s32 node) {
+    s32 r = func_0001D07C(player, node);
+    while (r != node) {
+        if (func_000165FC(player->database, r) > 0) {
             break;
         }
-        r = func_0001CE3C(arg0, (s32 *)r);
+        r = func_0001CE3C(player, (Class_0005CF20 *) r);
     }
     return r;
 }
@@ -707,7 +694,7 @@ extern "C" {
 extern s32 D_00062000;
 s32 func_000165FC(MusicDbRef, s32);
 s32 func_00016774(MusicDbRef, s32, s32);
-s32 func_0001D0D4(s32 *, s32, s32);
+s32 func_0001D0D4(MusicPlayer *, s32, s32);
 s32 func_0001CBE0(Obj1D378 *, s32);
 #if FW_VERSION < 150
 s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
@@ -799,7 +786,7 @@ s32 Obj1D378::Method_1D378() {
         s32 id = ((Ent1D378 *)self->unk0C)[next].f08;
         s32 item = func_00016774(self->database, self->unk08, id);
         if (item != 0) {
-            func_0001D0D4((s32 *)self, next, 0);
+            func_0001D0D4(self, next, 0);
             D_00066A74.Set(0, (TrackNode1EBEC *) item);
             func_0001C410(self);
             return 0;
@@ -926,7 +913,7 @@ do_body:
 check_next:
     s32 id = ((Ent1D378 *)this->unk0C)[next].f08;
     if (func_00016774(this->database, this->unk08, id) == 0) goto do_body;
-    func_0001D0D4((s32 *)this, next, 0);
+    func_0001D0D4(this, next, 0);
     func_0001C410(this);
     return 0;
 }
@@ -971,12 +958,12 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0001C3A4(s32 *, s32, s32 *);
+extern "C" s32 func_0001C3A4(MusicPlayer *, s32, s32);
 extern "C" s32 func_000154B8(s32);
 /* the position of the group's first track that has no error (0: found); stops at a memory stick that is gone */
-extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out) {
-    s32 db = arg0[1];
-    s32 n = func_000165FC(db, arg1);
+extern "C" s32 func_0001D5F8(MusicPlayer *player, s32 group, s32 *out) {
+    MusicDbRef db = player->database;
+    s32 n = func_000165FC(db, group);
 #if FW_VERSION >= 150
     /* Obj1C1A0::Method_0001C1A0 has the same annotated check; no plain form gives this register order */
     if (unlikely(n == 0)) {
@@ -984,9 +971,9 @@ extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out) {
     }
 #endif
     for (s32 i = 0; i < n; i++) {
-        s32 r = func_00017BA8(arg0[1], func_0001C3A4(arg0, i, (s32 *) arg1));
+        s32 r = func_00017BA8(player->database, func_0001C3A4(player, i, group));
         if (r == 0) {
-            *out = func_0001680C(arg0[1], arg1, i);
+            *out = func_0001680C(player->database, group, i);
             return 0;
         }
         if (func_000154B8(r) == 3) {
@@ -1039,20 +1026,20 @@ extern "C" s32 func_00017BA8(MusicDbRef, s32);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0001C3A4(s32 *, s32, s32 *);
+extern "C" s32 func_0001C3A4(MusicPlayer *, s32, s32);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001D5F8(s32 *arg0, s32 *arg1) {
+extern "C" s32 func_0001D5F8(MusicPlayer *player, s32 group) {
     s32 i = 0;
-    s32 n = func_000165FC(arg0[1], (s32)arg1);
+    s32 n = func_000165FC(player->database, group);
     for (; i < n; i++) {
-        if (func_00017BA8(arg0[1], func_0001C3A4(arg0, i, arg1)) == 0) {
+        if (func_00017BA8(player->database, func_0001C3A4(player, i, group)) == 0) {
             break;
         }
     }
     if (i < n) {
-        return func_0001680C(arg0[1], arg0[2], i);
+        return func_0001680C(player->database, player->unk08, i);
     }
     return -1;
 }

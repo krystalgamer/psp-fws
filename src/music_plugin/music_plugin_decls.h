@@ -407,6 +407,12 @@ public:
         return unk10 != 0 ? unk10 : buf14;
     }
 };
+#if FW_VERSION < 201
+/* whether a node is a storage device */
+static inline bool IsStorage(const Class_0005CF20 *node) {
+    return node->unk58 == 0x80;
+}
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -5401,7 +5407,6 @@ extern char D_00060938[];
 extern s32 D_00060948;
 extern s32 D_00060B30;
 extern s32 D_00060C38;
-extern char D_00060C48[];
 extern s32 D_00060D20;
 extern s32 D_00060D58;
 extern s32 D_00060D70;
@@ -6221,7 +6226,11 @@ s32 func_00019650(MusicMainObj *arg0);
 void func_00019710(M2C_UNK **arg0);
 void func_0001974C(M2C_UNK **arg0);
 void func_00019788(s32 **arg0);
+#if FW_VERSION < 201
+s32 func_000197C8(Class_0005CE98 *list, s32 index);
+#else
 s32 func_000197C8(s32 *arg0, s32 arg1);
+#endif
 s32 func_00019800(MusicMainObj *arg0);
 void *func_00019878(MusicMainListNode **arg0);
 s32 func_0001992C(void *arg0);
@@ -6259,7 +6268,7 @@ struct Self1AA9C;
 s32 func_0001AA9C(struct Self1AA9C *);
 struct Self1AA9C;
 s32 func_0001AC18(struct Self1AA9C *);
-s32 func_0001AD94(s32 *arg0, s32 arg1);
+s32 func_0001AD94(Class_0005CF48 *folder, s32 index);
 void func_0001ADB4(VecHeader *arg0, void *arg1);
 s32 func_0001ADC4(s32);
 void func_0001AE04(VecHeader *arg0, void *arg1);
@@ -6319,7 +6328,7 @@ s32 func_0001C9C0(s32 arg0, s32 arg1);
 void func_0001C9D0(void);
 s32 func_0001CBC0(MusicVer201 *arg0);
 s32 func_0001CCDC(MusicVer201 *arg0);
-void func_0001D038(MusicPlayerObj *arg0, s32 arg1, s32 arg2);
+s32 func_0001D038(MusicPlayerObj *player, s32 node, s32 pos);
 s32 func_0001D114(s32, s32);
 s32 func_0001D1B0(MusicPlayerObj *player);
 s32 func_0001D230(MusicPlayerObj *player, s32 index);
@@ -7415,13 +7424,11 @@ extern u8 D_00061E2D;
 extern u8 D_00061E2D;
 #endif
 void func_00026E30(s32 *arg0);
-void func_00051580(s32 *arg0);
 #if FW_VERSION == 100
 void func_00050708(char *arg0, s32 arg1);
 #else
 void func_00050708(void *arg0);
 #endif
-void func_000515B8(s32 *arg0);
 #if FW_VERSION > 152
 s32 func_0002DAEC(s32 *arg0, const char *arg1);
 s32 func_0002DB38(s32 *arg0, const char *arg1);
@@ -7553,7 +7560,7 @@ void func_0004F67C(s32 arg0, s32 arg1);
 void func_0004F698(s32 arg0, s32 arg1);
 void func_0004F6B4(s32 arg0, s32 arg1);
 void func_0004F6D0(s32 arg0, s32 arg1);
-void func_0004FBB8(MusicMainObj *arg0, s32 arg1);
+void func_0004FBB8(Class_00060B08 *node, s32 arg1);
 s32 func_0004FED0(MusicMainObj *arg0);
 void func_0004FEE0(s32 **arg0);
 void func_0004FEF0(s32 **arg0);
@@ -7591,8 +7598,6 @@ void func_00050D44(s32 **arg0);
 void func_00050D54(s32 **arg0);
 void func_00050D64(s32 **arg0);
 s32 func_00051400(s32, s32);
-void func_00051510(s32 *arg0);
-void func_00051548(s32 *arg0);
 s32 func_00051620(s32);
 s32 func_00051650(s32);
 void func_00051690(s32 arg0);

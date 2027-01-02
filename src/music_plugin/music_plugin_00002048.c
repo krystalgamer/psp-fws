@@ -2291,11 +2291,6 @@ extern "C" void func_00004408(paf::PhWidget *arg0) {
     D_00061E40 = arg0->vIsInherit(paf::PhPlane::WidgetType()) ? arg0 : 0;
 }
 
-extern "C" s32 func_00004478(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *)(arg0 + 1) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 1, (void *)arg1, 0);
-    return 0;
-}
-
 namespace paf {
 class Image {
 public:
@@ -2320,6 +2315,11 @@ struct JobArg44DC {
     void *item;
     V16_64B4 v16;
 };
+
+extern "C" s32 func_00004478(JobArg44DC *arg, s32 job) {
+    *(V16_15C1C *) &arg->v16 = func_00015C1C((Self15C1C *) D_00061E34, (Item15C1C *) arg->item, 1, (void *) job, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3548,7 +3548,7 @@ void func_000064B4(s32, struct JobArg64B4 *);
 extern s32 D_000613D0;
 extern const u16 *D_00061F94;
 s32 Job_Start(s32, void *, void *, s32, s32, void *);
-s32 func_00006450(s32 *, s32);
+s32 func_00006450(struct JobArg64B4 *, s32);
 
 }
 
@@ -3784,8 +3784,8 @@ extern "C" void func_000063C4(void) {
     func_00013174((MusicMainList *)(&D_00061DC0));
 }
 
-extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 4) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 0, (void *)arg1, arg0[3]);
+extern "C" s32 func_00006450(JobArg64B4 *arg, s32 job) {
+    *(V16_15C1C *) &arg->v16 = func_00015C1C((Self15C1C *) D_00061E34, (Item15C1C *) arg->item, 0, (void *) job, arg->fC);
     return 0;
 }
 
@@ -6749,11 +6749,6 @@ extern "C" void func_00009BA8(paf::PhWidget *w, s32 arg1, s32 arg2, paf::PhXmLis
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 2) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 0, (void *)arg1, 0x40);
-    return 0;
-}
-
 /* argument of the list icon jobs */
 struct IconJobArg {
     void *item;
@@ -6766,6 +6761,11 @@ struct IconJobArg {
         v16.fC = 0;
     }
 };
+
+extern "C" s32 func_00009C78(IconJobArg *arg, s32 job) {
+    *(V16_15C1C *) &arg->v16 = func_00015C1C((Self15C1C *) D_00061E34, (Item15C1C *) arg->item, 0, (void *) job, 0x40);
+    return 0;
+}
 struct LNode_A24C { LNode_A24C *prev; LNode_A24C *next; IconJobArg *data; };
 struct IconJobList {
     LNode_A24C *head;

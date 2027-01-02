@@ -662,12 +662,13 @@ Class_0005CE98::~Class_0005CE98() {
     func_0001992C(this);
 }
 
-s32 func_000197C8(s32 *arg0, s32 arg1) {
+s32 func_000197C8(Class_0005CE98 *list, s32 index) {
     s32 r;
-    if (arg1 >= arg0[515] || arg1 < 0) {
+    if (index >= list->unk808.count || index < 0) {
         r = 0;
     } else {
-        r = *(s32 *) ((s32) arg0[514] + (arg1 << 2));
+        s32 *p = (s32 *) list->unk808.data + index;
+        r = *p;
     }
     return r;
 }
@@ -1643,9 +1644,10 @@ extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_0001AD94(s32 *arg0, s32 arg1) {
-    s32 *base = (s32 *) arg0[31];
-    return base ? base[arg1] : arg1;
+/* place of the entry shown at INDEX */
+s32 func_0001AD94(Class_0005CF48 *folder, s32 index) {
+    s32 *order = (s32 *) folder->unk7C;
+    return order ? order[index] : index;
 }
 #endif
 
@@ -1934,9 +1936,10 @@ extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
     return r;
 }
 
-s32 func_0001AD94(s32 *arg0, s32 arg1) {
-    s32 *base = (s32 *) arg0[32];
-    return base ? base[arg1] : arg1;
+/* place of the entry shown at INDEX */
+s32 func_0001AD94(Class_0005CF48 *folder, s32 index) {
+    s32 *order = (s32 *) folder->unk7C;
+    return order ? order[index] : index;
 }
 #endif
 

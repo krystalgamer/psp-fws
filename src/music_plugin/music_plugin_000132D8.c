@@ -313,23 +313,19 @@ s32 func_00013BB0(s32, s32);
 s32 func_00013D08(s32, s32);
 }
 
-extern "C" s32 func_00013A50(u8 *arg0) {
+extern "C" s32 func_00013A50(Class_0005CF20 *track) {
     s32 r = 0x14;
-    if (arg0 == 0) {
+    if (track == 0) {
         return 0x14;
     }
-#if FW_VERSION >= 150
-    switch (*(s32 *) (arg0 + 0x5C)) {
-#else
-    switch (*(s32 *) (arg0 + 0x58)) {
-#endif
+    switch (track->unk58) {
     case 1:
         r = 0x13;
         break;
     case 2: {
-        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 5, 0);
+        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) track, 1, 5, 0);
         if (a != 0) {
-            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 10, 0);
+            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) track, 1, 10, 0);
             if (b != 0) {
                 s64 va = a->Get();
                 s64 vb = b->Get();
@@ -341,9 +337,9 @@ extern "C" s32 func_00013A50(u8 *arg0) {
         break;
     }
     case 4: {
-        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 5, 0);
+        Val13A50 *a = (Val13A50 *) func_00015A00(D_00061FB4, (s32) track, 1, 5, 0);
         if (a != 0) {
-            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) arg0, 1, 10, 0);
+            Val13A50 *b = (Val13A50 *) func_00015A00(D_00061FB4, (s32) track, 1, 10, 0);
             if (b != 0) {
                 s64 va = a->Get();
                 s64 vb = b->Get();

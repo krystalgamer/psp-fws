@@ -51,18 +51,26 @@ extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     return r;
 }
 
-extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+/* a request as the handlers get it */
+struct MusicRpcRequest {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[0xC];
+    s32 unk20;
+};
+
+extern "C" s32 func_000372AC(MusicRpcRequest *request, s32 arg1, s32 *arg2, s32 arg3) {
     s32 v = 0;
     *arg2 = 0;
-    if (arg0[8] != 0) {
+    if (request->unk20 != 0) {
         *arg2 = 1;
-        v = arg0[8];
-        D_00063070.unk8 = arg0[4];
+        v = request->unk20;
+        D_00063070.unk8 = request->unk10;
     } else {
         s32 g = D_00063070.unk18;
         v = func_000394F8(g, g > 0 ? 1 : 2, 1, arg2, 1, 2, (MusicRpcRes *) arg3);
         if (v != 0) {
-            D_00063070.unk8 = arg0[4];
+            D_00063070.unk8 = request->unk10;
         }
     }
     func_00038F5C((MusicRpcInfo *)(arg3), v);
@@ -1199,11 +1207,11 @@ s32 func_00038A3C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
     return 0;
 }
 
-extern "C" s32 func_00038A64(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
+extern "C" s32 func_00038A64(MusicRpcRequest *request, s32 arg1, s32 *arg2, s32 arg3) {
     s32 ret = 0;
     u32 v;
     *arg2 = 0;
-    v = (u32) arg0[8];
+    v = (u32) request->unk20;
     if (v >= 3) {
         ret = 0x5001;
     } else {
