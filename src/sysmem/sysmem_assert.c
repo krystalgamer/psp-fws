@@ -1,6 +1,7 @@
 /* 1.5x object: assert handler and access checks; boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -10,7 +11,6 @@ void sceKernelRegisterAssertHandler(s32 arg0) {
     g_assertHandler = (SceKernelAssertHandler)arg0;
 }
 
-#if FW_VERSION >= 151
 void sceKernelAssert(s32 test, s32 lvl) {
     s32 dipLvl = sceKernelDipswAll();
 
@@ -30,9 +30,6 @@ void sceKernelAssert(s32 test, s32 lvl) {
     }
     Kprintf("assertion ignore (level %d >= %d)\n", lvl, dipLvl);
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_assert", sceKernelAssert);
-#endif
 
 static inline s32 checkAccessBits(s32 access, u32 readBit, u32 writeBit, volatile u32 *reg) {
     if ((access & 1) != 0 && (*reg & readBit) != 0) {
@@ -44,7 +41,6 @@ static inline s32 checkAccessBits(s32 access, u32 readBit, u32 writeBit, volatil
     return 0;
 }
 
-#if FW_VERSION >= 151
 s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access) {
     u32 phys = __builtin_allegrex_ext(addr, 0, 29);
     u32 memSize = 0;
@@ -180,9 +176,6 @@ s32 sceKernelSysmemIsValidAccess(u32 addr, s32 size, s32 mode, s32 access) {
     }
     return -1;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_assert", sceKernelSysmemIsValidAccess);
-#endif
 
 s32 sceKernelIsValidUserAccess(s32 arg0, s32 arg1, s32 arg2) {
     return sceKernelSysmemIsValidAccess(arg0, arg1, 2, arg2) == 0;

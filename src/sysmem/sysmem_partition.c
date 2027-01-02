@@ -1,6 +1,7 @@
 /* 1.5x object: partition.c (name from its __FILE__ literal); boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -88,9 +89,9 @@ void PartitionServiceInit(void) {
 
 extern char D_0000DE5C[];
 extern char D_0000DE6C[];
-s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 arg1, u32 arg2, u32 arg3);
+s32 _CreateMemoryPartition(SceSysmemMemoryPartition *part, u32 arg1, u32 arg2, u32 arg3);
 
-/* PartitionInit (func_00001630), also inlined into func_00001244 */
+/* PartitionInit (PartitionInit), also inlined into sceKernelCreateMemoryPartition */
 static inline __attribute__((always_inline)) void partitionInit(SceSysmemMemoryPartition *part) {
     SceSysmemCtlBlk *ctl;
     s32 i;
@@ -122,7 +123,7 @@ static inline __attribute__((always_inline)) void partitionInit(SceSysmemMemoryP
     part->ctlBlkCount = 1;
 }
 
-SceUID func_00001244(const char *name, u32 arg1, u32 arg2, u32 arg3) {
+SceUID sceKernelCreateMemoryPartition(const char *name, u32 arg1, u32 arg2, u32 arg3) {
     SceSysmemUidCB *uid;
     SceSysmemMemoryPartition *part;
     s32 oldIntr;
@@ -135,7 +136,7 @@ SceUID func_00001244(const char *name, u32 arg1, u32 arg2, u32 arg3) {
         return ret;
     }
     part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
-    if (func_00001BCC(part, arg1, arg2, arg3) != 0) {
+    if (_CreateMemoryPartition(part, arg1, arg2, arg3) != 0) {
         Kprintf(D_0000DE6C, "sceKernelCreateMemoryPartition");
         sceKernelDeleteUID(uid->uid);
         resumeIntr(oldIntr);
@@ -177,7 +178,7 @@ s32 _DeleteMemoryPartition(SceSysmemMemoryPartition *part) {
     return 0;
 }
 
-s32 func_000014A8(s32 arg0) {
+s32 sceKernelDeleteMemoryPartition(s32 arg0) {
     s32 temp_s1;
     s32 temp_v0;
     s32 var_v0;
@@ -234,7 +235,7 @@ s32 sceKernelQueryMemoryPartitionInfo(SceUID mpid, SceSysmemPartitionInfo *info)
     return 0;
 }
 
-void func_00001630(SceSysmemMemoryPartition *part) {
+void PartitionInit(SceSysmemMemoryPartition *part) {
     partitionInit(part);
 }
 
@@ -414,10 +415,7 @@ s32 sceKernelFillFreeBlock(s32 mpid, u32 c) {
     return 0;
 }
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_partition", func_00001A68);
-#else
-s32 func_00001A68(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 partition_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemMemoryPartition *part;
     s32 ret;
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
@@ -432,9 +430,8 @@ s32 func_00001A68(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     part->unk18 = 0;
     return ret;
 }
-#endif
 
-s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 partition_do_delete(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     s32 ret = _DeleteMemoryPartition(UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition));
     if (ret != 0) {
         return ret;
@@ -443,16 +440,16 @@ s32 func_00001AE4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 
-s32 func_00001B6C(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 partition_do_resize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
-s32 func_00001B74(SceSysmemObj *arg0) {
-    return arg0->unkC;
+s32 partition_do_querypartinfo(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+    return uid->uid;
 }
 
 #if FW_VERSION == 150
-s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 partition_do_maxfreememsize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     u32 *out = __builtin_va_arg(ap, u32 *);
     SceSysmemMemoryPartition *part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
     SceSysmemSeg *seg;
@@ -469,7 +466,7 @@ s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return uid->uid;
 }
 #else
-s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 partition_do_maxfreememsize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     u32 *out = __builtin_va_arg(ap, u32 *);
     SceSysmemMemoryPartition *part = UID_CB_TO_DATA(uid, g_PartType, SceSysmemMemoryPartition);
     SceSysmemSeg *seg;
@@ -485,8 +482,7 @@ s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) {
+s32 _CreateMemoryPartition(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) {
     u32 p_membase = g_MemInfo_memAddr.memAddr & 0x1FFFFFFF;
     u32 p_topaddr = addr & 0x1FFFFFFF;
     SceSysmemMemoryPartition *cur;
@@ -519,7 +515,4 @@ s32 func_00001BCC(SceSysmemMemoryPartition *part, u32 attr, u32 addr, u32 size) 
     part->firstCtlBlk = (SceSysmemCtlBlk *)sceKernelGetBlockHeadAddr(sceKernelAllocPartitionMemory(1, "Memory Managing Block", 0, 0x100, 0));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_partition", func_00001BCC);
-#endif
 

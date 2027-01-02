@@ -38,6 +38,8 @@ struct PhSTextStyle_Ctor150 : FontBase_79878 {
     PhSTextStyle_Ctor150(float size);
 };
 
+extern "C" void func_000D3388(void *elem);
+
 struct PafDequeElem_150 {
     u8 pad[0x50];
     ~PafDequeElem_150() { ((void (*)(void *)) func_000D3388)(this); }

@@ -20,14 +20,13 @@
 #include "pafmini_decls.h"
 
 extern "C" {
-void func_000881D4(char *);
-void func_00088280(void *, s32);
+void func_000881D4(struct PafFontCache *);
+void func_00088280(struct PafFontCache *, s32);
 void func_00088354(struct PafFontCache *arg0);
 }
 
 extern "C" vec4 &func_0008A5F8(vec4 &, const vec4 &);
 
-typedef void (*F_000881D4)(void *);
 
 struct PhPrimV8 {
     virtual void v0();
@@ -106,10 +105,9 @@ s32 func_00088AF8(S_88A00 *, N_88AF8 *, s32);
 s32 func_00088B74(S_88A00 *, N_88B74 *, s32);
 }
 
-struct Appear_88178 { s32 Method(s32 flag); };
+struct Appear_88178 : PafFontCache { s32 Method(s32 flag); };
 
-struct Appear_88218 {
-    s32 w[0x14];
+struct Appear_88218 : PafFontCache {
     void Method();
 };
 
@@ -290,46 +288,49 @@ extern "C" s32 func_0009E02C(s32 a0) {
 }
 
 s32 Appear_88178::Method(s32 flag) {
-    s32 *self = (s32 *) ((s32)this);
     if (flag == 0) {
-        if (self[0x12] != 0) return -1;
-        self[0x12] = 1;
+        if (unk48 != 0) return -1;
+        unk48 = 1;
     }
-    func_00088354((struct PafFontCache *) self);
-    if (flag == 0) self[0x12] = 0;
+    func_00088354(this);
+    if (flag == 0) unk48 = 0;
     return 0;
 }
 
-extern "C" void func_000881D4(char *o) {
-    if (o) { func_00088354((struct PafFontCache *) o); (*(F_000881D4 *)(o + 0x38))(*(void **)(o + 0x4C)); (*(F_000881D4 *)(o + 0x38))(o); }
+extern "C" void func_000881D4(struct PafFontCache *cache) {
+    if (cache) {
+        func_00088354(cache);
+        cache->free_fn(cache->unk4C);
+        cache->free_fn((s32) cache);
+    }
 }
 
 void Appear_88218::Method() {
     if (this != 0) {
-        if (w[0x13] != 0) {
-            for (s32 i = 0; i < w[0x11]; i++) func_00088280(this, i);
+        if (unk4C != 0) {
+            for (s32 i = 0; i < unk44; i++) func_00088280(this, i);
         }
     }
 }
 
-extern "C" void func_00088280(void *arg0, s32 arg1) {
+extern "C" void func_00088280(struct PafFontCache *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        u8 *t = *(u8 **) ((u8 *) arg0 + 0x4C);
+        struct PafFontEntry *t = (struct PafFontEntry *) arg0->unk4C;
         if (t != 0) {
-            u8 *v = t + arg1 * 0x34;
-            *(s32 *) (v + 0) = 0;
-            *(s32 *) (v + 0x14) = 0;
-            *(s32 *) (v + 0x18) = 0;
-            *(s32 *) (v + 0x1C) = 0;
-            *(s32 *) (v + 0x20) = 0;
-            *(s32 *) (v + 0x24) = 0;
-            *(s32 *) (v + 0x28) = 0;
-            *(s32 *) (v + 0x2C) = 0;
-            *(s32 *) (v + 0x30) = 0;
-            *(s32 *) (v + 4) = 0;
-            *(s32 *) (v + 8) = 0;
-            *(s32 *) (v + 0xC) = 0;
-            *(s32 *) (v + 0x10) = 0;
+            struct PafFontEntry *v = &t[arg1];
+            v->unk0 = 0;
+            v->unk14 = 0;
+            v->unk18 = 0;
+            v->unk1C = 0;
+            v->unk20 = 0;
+            v->unk24 = 0;
+            v->unk28 = 0;
+            v->unk2C = 0;
+            v->unk30 = 0;
+            v->unk4[0] = 0;
+            v->unk4[1] = 0;
+            v->unk4[2] = 0;
+            v->unk4[3] = 0;
         }
     }
 }

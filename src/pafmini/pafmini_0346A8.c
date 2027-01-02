@@ -4493,7 +4493,7 @@ void func_0005913C(void) {
     sceFontDoneLib(D_000E1EBC);
     D_000E1EBC = 0;
     if (D_000E1F00 != 0) {
-        func_000881D4(D_000E1F00);
+        func_000881D4((struct PafFontCache *) D_000E1F00);
         D_000E1F00 = 0;
     }
     if (D_000E1F08 != 0) {
@@ -4512,7 +4512,7 @@ void func_0005913C(void) {
     func_0009ED0C(D_000E1EBC);
     D_000E1EBC = 0;
     if (D_000E1F00 != 0) {
-        func_000881D4(D_000E1F00);
+        func_000881D4((struct PafFontCache *) D_000E1F00);
         D_000E1F00 = 0;
     }
     if (D_000E1F08 != 0) {
@@ -4764,7 +4764,7 @@ void func_00040FEC(void) {
     sceFontDoneLib(D_000E1EBC);
     D_000E1EBC = 0;
     if (D_000E1F00 != 0) {
-        func_000881D4(D_000E1F00);
+        func_000881D4((struct PafFontCache *) D_000E1F00);
         D_000E1F00 = 0;
     }
     if (D_000E1F08 != 0) {

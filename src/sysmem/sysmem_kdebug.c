@@ -1,6 +1,7 @@
 /* 1.5x object: dipsw, printf and debug I/O; boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -21,11 +22,11 @@ s32 sceKernelDipswAll(void) {
 }
 
 s32 sceKernelDipswSet(u32 arg0) {
-    return func_0000AAD8(arg0, 1);
+    return DipswSet(arg0, 1);
 }
 
 s32 sceKernelDipswClear(u32 arg0) {
-    return func_0000AAD8(arg0, 0);
+    return DipswSet(arg0, 0);
 }
 
 s32 sceKernelDipswCpTime(void) {
@@ -54,7 +55,7 @@ s32 sceKernelSm1ReferOperations(void) {
     return D_0000FB8C;
 }
 
-s32 func_0000AAD8(u32 bit, s32 set) {
+s32 DipswSet(u32 bit, s32 set) {
     u32 oldK1 = shiftK1();
     s32 ret;
 
@@ -79,7 +80,6 @@ s32 func_0000AAD8(u32 bit, s32 set) {
     return ret;
 }
 
-#if FW_VERSION >= 151
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define isdigit(c) ((u8)((c) - '0') < 10)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
@@ -90,7 +90,7 @@ static inline s32 isUserAddr(const void *p) {
 }
 
 /* the formatter behind Kprintf; USER: called for a user program, which may not print kernel strings */
-s32 func_0000AB74(s16 *work, const char *fmt_arg, __builtin_va_list ap, s32 user) {
+s32 kprnt(s16 *work, const char *fmt_arg, __builtin_va_list ap, s32 user) {
     char numbuf[21];
     s32 count;
     u32 uval = 0;
@@ -411,9 +411,6 @@ done:
     putc(work, 0x201);
     return count;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_kdebug", func_0000AB74);
-#endif
 
 s32 sceKernelPrintf(const char *fmt, ...) {
     __builtin_va_list ap;

@@ -18,8 +18,8 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
     }
 }
 
-s32 func_0000435C(SceSysmemObj *arg0) {
-    return ((((u32) (arg0->unk4 - 0x10) >> 3) - arg0->unk8) * 8) - 8;
+s32 htotalfreesize(SceSysmemLowheap *lowh) {
+    return (((lowh->size - 0x10) >> 3) - lowh->busyBlocks) * 8 - 8;
 }
 
 void func_0000437C(void) {
@@ -47,7 +47,7 @@ void func_000043DC(void) {
     *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
 }
 
-void func_00004498(void) {
+void MemoryProtectInit(void) {
     u32 cpuId;
 
     if (sceKernelDipsw(10) == 1)
@@ -96,7 +96,7 @@ static inline void uidmemAssert(s32 cond, const char *file, const char *func, s3
     }
 }
 
-void func_000046D0(void) {
+void InitUid(void) {
     SceSysmemUidCB *cb[4];
     char *name[4];
     SceSysmemHeapBlock *heapBlk = NULL;
@@ -108,7 +108,7 @@ void func_000046D0(void) {
     SYSMEM_DBG_LED(0x01010012);
     _CreateHeap(MpidToCB(1), 0x2000, 1, &heapBlk);
     SYSMEM_DBG_LED(0x01010013);
-    func_00002EC4((s32)MpidToCB(1), (s32)heapBlk);
+    sceKernelProtectMemoryBlock(MpidToCB(1), (u32)heapBlk);
     EHeap4UID.size = 0x2000;
     EHeap4UID.partId = 1;
     EHeap4UID.firstBlock = heapBlk;
@@ -1354,7 +1354,7 @@ s32 sceKernelReleaseUID(SceUID id0, SceUID id1) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 obj_do_delete2(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead *head = *(SceSysmemHoldHead **)((u8 *)uid + (g_uidTypeList.basic->size << 2));
 
     if (head != NULL) {
@@ -1384,7 +1384,7 @@ s32 func_00007CF4(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
     return sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
 }
 
-s32 func_00007F4C(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
+s32 obj_do_initialize(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, __builtin_va_list ap) {
     SceSysmemHoldHead **head;
     sceKernelCallUIDObjCommonFunction(uid, uidWithFunc, funcId, ap);
     head = UID_CB_TO_DATA(uid, g_uidTypeList.basic, SceSysmemHoldHead *);
@@ -1413,7 +1413,7 @@ void func_000065F8(u8 *arg0, u8 *arg1) {
     *var_a0 = 0;
 }
 
-s32 func_00006620(void) {
+s32 sceKernelSysEventInit(void) {
     g_sysEventHandlers = NULL;
     return 0;
 }
@@ -1545,7 +1545,7 @@ void func_000065F8(u8 *arg0, u8 *arg1) {
     *var_a0 = 0;
 }
 
-s32 func_00006620(void) {
+s32 sceKernelSysEventInit(void) {
     g_sysEventHandlers = NULL;
     return 0;
 }
@@ -1646,7 +1646,7 @@ SceSysEventHandler *sceKernelReferSysEventHandlers(void) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_00008284(void) {
+s32 sceKernelSuspendInit(void) {
     s32 i;
     s32 j;
     for (i = 0; i < 32; i++) {
@@ -1675,7 +1675,7 @@ s32 sceKernelPowerLock(s32 arg0) {
     return var_v0;
 }
 
-s32 func_0000832C(void) {
+s32 sceKernelPowerLockForUser(void) {
     s32 var_v0;
 
     var_v0 = 0;
@@ -1699,7 +1699,7 @@ s32 sceKernelPowerUnlock(s32 arg0) {
     return var_v0;
 }
 
-s32 func_000083B8(void) {
+s32 sceKernelPowerUnlockForUser(void) {
     s32 var_v0;
 
     var_v0 = 0;

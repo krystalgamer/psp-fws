@@ -16,7 +16,7 @@ static inline void protectionAssert(s32 ok, const char *file, const char *func, 
 }
 
 #if FW_VERSION == 150
-s32 func_00005710(SceSysmemMemoryPartition *part) {
+s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
     s32 i;
     u32 start;
     s32 count;
@@ -36,7 +36,7 @@ s32 func_00005710(SceSysmemMemoryPartition *part) {
     return 0;
 }
 #else
-s32 func_000056CC(SceSysmemMemoryPartition *part) {
+s32 PartitionProtectInit(SceSysmemMemoryPartition *part) {
     s32 i;
     u32 start;
     s32 count;
@@ -86,7 +86,7 @@ static inline void protectRegsMe(void) {
     *(volatile u32 *)0xBC00002C = 0xFFFFFFFF;
 }
 
-void func_000058A8(void) {
+void MemoryProtectInit(void) {
     u32 cpuId;
 
     if (sceKernelDipsw(10) == 1)

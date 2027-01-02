@@ -1,6 +1,7 @@
 /* 1.5x object: sysmem.c (name from its __FILE__ literal): boot and init; boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
+/* compiler[150]: 1.5.1-nocmov */ /* 1.50 has compiler-made ext/ins (-mext) here but branches where 1.51 has movz/movn; the whole 1.50 module
+   has 32 ins and no movz/movn */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
 #include "common.h"
 #include "k1.h"
 #include "sysmem_decls.h"
@@ -22,27 +23,18 @@ extern SceSysmemMemoryBlock g_BlockManagingBlock;
 
 s32 func_0000C778(void);
 s32 func_0000C834(void);
-s32 func_0000BFA8(void);
-s32 func_00009B8C(void);
-SceUID func_00001244(const char *name, u32 attr, u32 addr, u32 size);
-void func_00001630(SceSysmemMemoryPartition *part);
-void func_000033E4(void);
-void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr);
-void func_000046D0(void);
-s32 func_000058A8(void);
-
-#if FW_VERSION >= 151
-#define SYSMEM_C_NAME "sysmem.c"
-#define ASSERT_FMT "Assertion failed at %s:%s:%04d\n"
-#else
-/* the literals still come with the 1.50 sceKernelSysMemInit */
-#define SYSMEM_C_NAME D_0000BF10
-#define ASSERT_FMT D_0000BF1C
-#endif
+s32 SysMemPostInit(void);
+s32 SysMemReInit(void);
+SceUID sceKernelCreateMemoryPartition(const char *name, u32 attr, u32 addr, u32 size);
+void PartitionInit(SceSysmemMemoryPartition *part);
+void MemoryBlockServiceInit(void);
+void sceKernelProtectMemoryBlock(SceSysmemMemoryPartition *part, u32 addr);
+void InitUid(void);
+s32 MemoryProtectInit(void);
 
 static inline void sysmemAssert(s32 cond, const char *file, const char *func, s32 line) {
     if (!cond) {
-        Kprintf(ASSERT_FMT, file, func, line);
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
         sceKernelAssert(cond, 0);
     }
 }
@@ -55,16 +47,16 @@ s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
     if (argSize != 4) {
         Kprintf("sysmem.c:%s:argument size is invalid (%d)\n", "SysMemInit", argSize);
     }
-    func_0000AA28(config->dipsLo, config->dipsHi);
+    DipswInit(config->dipsLo, config->dipsHi);
     sceKernelSysMemInit(
         config->sysmemArgs[0], config->sysmemArgs[1], config->sysmemArgs[2], config->sysmemArgs[3],
         config->sysmemArgs[4], config->sysmemArgs[5], config->sysmemArgs[6], config->sysmemArgs[7],
         config->sysmemArgs[8], config->sysmemArgs[9], config->sysmemArgs[10], config->sysmemArgs[11],
         config->sysmemArgs[12], config->sysmemArgs[13]);
-    func_000046D0();
-    func_0000BFA8();
-    func_00008284();
-    func_00006620();
+    InitUid();
+    SysMemPostInit();
+    sceKernelSuspendInit();
+    sceKernelSysEventInit();
     for (i = 0; i < config->nBlocks; i++) {
         SceSysmemProtectBlock100 *blk = &config->memBlocks[i];
         if ((blk->attr & 0xFFFF) == 0x200) {
@@ -94,7 +86,6 @@ s32 module_bootstart(SceSize argSize, SceSysmemBootConfig100 *config) {
     return 0;
 }
 
-#if FW_VERSION >= 151
 s32 sceKernelSysMemInit(
     u32 memAddr, u32 memSize,
     u32 kernelAddr, u32 kernelSize,
@@ -109,23 +100,23 @@ s32 sceKernelSysMemInit(
         Kprintf("sysmem.c:%s:memsize is MAX_MEM_SIZE 0x%x\n", "sceKernelSysMemInit", 0xFFFFFF00U);
         memSize = 0xFFFFFF00U;
     }
-    sysmemAssert(kernelPartMode == 3 || kernelPartMode == 4, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1C3));
-    sysmemAssert(userPartMode == 6 || userPartMode == 7, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1C5));
+    sysmemAssert(kernelPartMode == 3 || kernelPartMode == 4, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1C3));
+    sysmemAssert(userPartMode == 6 || userPartMode == 7, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1C5));
     g_partMode[0] = kernelPartMode;
     g_partMode[1] = userPartMode;
-    sysmemAssert((kernelSize & 0x3FFFF) == 0, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CB));
-    sysmemAssert((otherKernelSize & 0x3FFFF) == 0, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CC));
-    sysmemAssert((vshellSize & 0x3FFFF) == 0, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CD));
-    sysmemAssert((userSize & 0x3FFFF) == 0, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CE));
-    sysmemAssert((meUserSize & 0x3FFFF) == 0, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CF));
+    sysmemAssert((kernelSize & 0x3FFFF) == 0, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CB));
+    sysmemAssert((otherKernelSize & 0x3FFFF) == 0, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CC));
+    sysmemAssert((vshellSize & 0x3FFFF) == 0, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CD));
+    sysmemAssert((userSize & 0x3FFFF) == 0, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CE));
+    sysmemAssert((meUserSize & 0x3FFFF) == 0, "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1CF));
     if ((userAddr & 0x3FFFF) != 0) {
         Kprintf("sysmem.c:%s:my_user_base = 0x%08x\n", "sceKernelSysMemInit", userAddr);
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x1D3));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x1D3));
         sceKernelAssert(0, 0);
     }
     ctlBlk = (SceSysmemCtlBlk *)(PRX_ZERO + 0xADC);
     ctlBlk = (SceSysmemCtlBlk *)(((u32)ctlBlk + 0xFF) & 0xFFFFFF00U);
-    func_000058A8();
+    MemoryProtectInit();
     g_MemInfo_memAddr.memAddr = memAddr;
     g_MemInfo_memAddr.memSize = memSize;
     g_MemInfo_memAddr.unk40 = 0;
@@ -136,9 +127,9 @@ s32 sceKernelSysMemInit(
     g_MemInfo_memAddr.main = &g_MyKernelPartitionCB;
     if (((kernelAddr + kernelSize) & 0x1FFFFFFF) < (((u32)ctlBlk + 0xF400) & 0x1FFFFFFF)) {
         Kprintf("Pannic ! first segment can not alloc\n");
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x204));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x204));
         sceKernelAssert(0, 0);
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "sceKernelSysMemInit", SYSMEM_C_LINE(0x205));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "sceKernelSysMemInit", SYSMEM_C_LINE(0x205));
         sceKernelAssert(0, 0);
         g_MyKernelPartitionCB.firstCtlBlk = NULL;
         return 0;
@@ -155,41 +146,28 @@ s32 sceKernelSysMemInit(
     g_MeUserPartitionCB.addr = meUserAddr;
     g_MeUserPartitionCB.size = meUserSize;
     g_MeUserPartitionCB.attr = 0xF;
-    return func_00009B8C();
+    return SysMemReInit();
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_main", sceKernelSysMemInit);
-
-INCLUDE_RODATA("nonmatchings/sysmem_main", D_0000BF10);
-
-INCLUDE_RODATA("nonmatchings/sysmem_main", D_0000BF1C);
-
-INCLUDE_RODATA("nonmatchings/sysmem_main", D_0000BF3C);
-
-INCLUDE_RODATA("nonmatchings/sysmem_main", D_0000BF60);
-
-INCLUDE_RODATA("nonmatchings/sysmem_main", D_0000BF88);
-#endif
 
 static inline u32 AddrToSize(SceSysmemMemoryPartition *part, void *addr) {
     u32 phys = (u32)addr & 0x1FFFFFFF;
-    sysmemAssert(part != NULL, SYSMEM_C_NAME, "AddrToSize", SYSMEM_C_LINE(0xC8));
+    sysmemAssert(part != NULL, "sysmem.c", "AddrToSize", SYSMEM_C_LINE(0xC8));
     return phys - (part->addr & 0x1FFFFFFF);
 }
 
-s32 func_00009B8C(void) {
+s32 SysMemReInit(void) {
     s32 oldIntr = suspendIntr();
     if (g_MyKernelPartitionCB.firstCtlBlk != NULL) {
         u32 size;
         void *addr;
         g_MemInfo_partList = &g_MyKernelPartitionCB;
         g_MyKernelPartitionCB.next = NULL;
-        func_00001630(&g_MyKernelPartitionCB);
+        PartitionInit(&g_MyKernelPartitionCB);
         size = AddrToSize(&g_MyKernelPartitionCB, g_MyKernelPartitionCB.firstCtlBlk);
-        addr = func_00001EAC(&g_MyKernelPartitionCB, 0, size, g_MyKernelPartitionCB.addr);
+        addr = _AllocPartitionMemory(&g_MyKernelPartitionCB, 0, size, g_MyKernelPartitionCB.addr);
         if (addr == NULL) {
             Kprintf("sysmem.c:%s:%04d:Pannic ! first segment can not alloc\n", "SysMemReInit", SYSMEM_C_LINE(0x23F));
-            Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "SysMemReInit", SYSMEM_C_LINE(0x240));
+            Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "SysMemReInit", SYSMEM_C_LINE(0x240));
             sceKernelAssert(0, 0);
             g_MyKernelPartitionCB.firstCtlBlk = NULL;
             resumeIntr(oldIntr);
@@ -197,7 +175,7 @@ s32 func_00009B8C(void) {
         }
         g_SysMemManagerBlock.addr = addr;
         g_SysMemManagerBlock.size = ((size + 0xFF) >> 8) << 8;
-        addr = func_00001EAC(&g_MyKernelPartitionCB, 2, 0xF4, (u32)g_MyKernelPartitionCB.firstCtlBlk);
+        addr = _AllocPartitionMemory(&g_MyKernelPartitionCB, 2, 0xF4, (u32)g_MyKernelPartitionCB.firstCtlBlk);
         if (addr == NULL) {
             resumeIntr(oldIntr);
             return 0x80020001;
@@ -206,7 +184,7 @@ s32 func_00009B8C(void) {
             Kprintf("sysmem.c:%s:memory management block = 0x%08x\n", "SysMemReInit", addr);
             Kprintf("sysmem.c:%s:MyKernelPartitionCB.SmemCB = 0x%08x\n", "SysMemReInit", g_MyKernelPartitionCB.firstCtlBlk);
             Kprintf("Pannic ! seconde segment can not alloc\n");
-            Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "SysMemReInit", SYSMEM_C_LINE(0x257));
+            Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "SysMemReInit", SYSMEM_C_LINE(0x257));
             sceKernelAssert(0, 0);
             g_MyKernelPartitionCB.firstCtlBlk = NULL;
             resumeIntr(oldIntr);
@@ -229,13 +207,16 @@ s32 func_00009B8C(void) {
     return 0;
 }
 
-/* attribute given to the UIDs of a user mode caller */
+/* attribute given to the UIDs of a user mode caller (inferred helper; the value is not narrowed at 1.50) */
+#if FW_VERSION == 150
+static inline s32 callerUidAttr(void) {
+#else
 static inline u8 callerUidAttr(void) {
+#endif
     return k1IsUserMode() ? 0xFF : 0;
 }
 
-#if FW_VERSION >= 151
-s32 func_0000BFA8(void) {
+s32 SysMemPostInit(void) {
     SceSysmemUidCB *uidKernel;
     SceSysmemUidCB *uidBlk;
     SceSysmemUidCB *uidOther;
@@ -249,7 +230,7 @@ s32 func_0000BFA8(void) {
 
     PartitionServiceInit();
     ret = sceKernelCreateUID(g_PartType, "My Kernel Partition", callerUidAttr(), &uidKernel);
-    sysmemAssert(ret == 0, SYSMEM_C_NAME, "SysMemPostInit", SYSMEM_C_LINE(648));
+    sysmemAssert(ret == 0, "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(648));
     kernelPart = UID_CB_TO_DATA(uidKernel, g_PartType, SceSysmemMemoryPartition);
     kernelPart->next = NULL;
     kernelPart->addr = g_MyKernelPartitionCB.addr;
@@ -262,22 +243,22 @@ s32 func_0000BFA8(void) {
     g_MemInfo_memAddr.kernel = kernelPart;
     g_MemInfo_memAddr.main = kernelPart;
 
-    func_000033E4();
+    MemoryBlockServiceInit();
     ret = sceKernelCreateUID(g_MemBlockType, "System Memory Manager", callerUidAttr(), &uidBlk);
-    sysmemAssert(ret == 0, SYSMEM_C_NAME, "SysMemPostInit", SYSMEM_C_LINE(668));
+    sysmemAssert(ret == 0, "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(668));
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     g_SysMemManagerBlock.part = kernelPart;
     *blk = g_SysMemManagerBlock;
-    func_00003CA0(blk->part, (u32)blk->addr);
+    sceKernelProtectMemoryBlock(blk->part, (u32)blk->addr);
 
     ret = sceKernelCreateUID(g_MemBlockType, "Block Managing Structure", callerUidAttr(), &uidBlk);
-    sysmemAssert(ret == 0, SYSMEM_C_NAME, "SysMemPostInit", SYSMEM_C_LINE(678));
+    sysmemAssert(ret == 0, "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(678));
     blk = UID_CB_TO_DATA(uidBlk, g_MemBlockType, SceSysmemMemoryBlock);
     g_BlockManagingBlock.part = kernelPart;
     *blk = g_BlockManagingBlock;
-    func_00003CA0(blk->part, (u32)blk->addr);
+    sceKernelProtectMemoryBlock(blk->part, (u32)blk->addr);
 
-    sceKernelGetUIDcontrolBlockWithType(func_00001244("OtherKernelPartition", g_OtherKernelPartitionCB.attr, g_OtherKernelPartitionCB.addr, g_OtherKernelPartitionCB.size), g_PartType, &uidOther);
+    sceKernelGetUIDcontrolBlockWithType(sceKernelCreateMemoryPartition("OtherKernelPartition", g_OtherKernelPartitionCB.attr, g_OtherKernelPartitionCB.addr, g_OtherKernelPartitionCB.size), g_PartType, &uidOther);
     part = UID_CB_TO_DATA(uidOther, g_PartType, SceSysmemMemoryPartition);
     g_MemInfo_memAddr.otherKernel = part;
     switch (g_partMode[0]) {
@@ -290,15 +271,15 @@ s32 func_0000BFA8(void) {
         g_MemInfo_memAddr.part4 = g_MemInfo_memAddr.kernel;
         break;
     default:
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "SysMemPostInit", SYSMEM_C_LINE(710));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(710));
         sceKernelAssert(0, 0);
         break;
     }
 
-    sceKernelGetUIDcontrolBlockWithType(func_00001244("Vshell Partition", g_VshellPartitionCB.attr, g_VshellPartitionCB.addr, g_VshellPartitionCB.size), g_PartType, &uidVsh);
+    sceKernelGetUIDcontrolBlockWithType(sceKernelCreateMemoryPartition("Vshell Partition", g_VshellPartitionCB.attr, g_VshellPartitionCB.addr, g_VshellPartitionCB.size), g_PartType, &uidVsh);
     g_MemInfo_memAddr.vshell = UID_CB_TO_DATA(uidVsh, g_PartType, SceSysmemMemoryPartition);
 
-    sceKernelGetUIDcontrolBlockWithType(func_00001244("My User Partition", g_UserPartitionCB.attr, g_UserPartitionCB.addr, g_UserPartitionCB.size), g_PartType, &uidUser);
+    sceKernelGetUIDcontrolBlockWithType(sceKernelCreateMemoryPartition("My User Partition", g_UserPartitionCB.attr, g_UserPartitionCB.addr, g_UserPartitionCB.size), g_PartType, &uidUser);
     part = UID_CB_TO_DATA(uidUser, g_PartType, SceSysmemMemoryPartition);
     g_MemInfo_memAddr.user = part;
     g_MemInfo_memAddr.userMain = part;
@@ -312,7 +293,7 @@ s32 func_0000BFA8(void) {
         g_MemInfo_memAddr.part6 = g_MemInfo_memAddr.unk18;
         break;
     default:
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "SysMemPostInit", SYSMEM_C_LINE(751));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "SysMemPostInit", SYSMEM_C_LINE(751));
         sceKernelAssert(0, 0);
         break;
     }
@@ -320,9 +301,6 @@ s32 func_0000BFA8(void) {
     resumeIntr(oldIntr);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/sysmem_main", func_0000BFA8);
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) {
@@ -373,7 +351,7 @@ void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) 
 INCLUDE_ASM("nonmatchings/sysmem_main", sceKernelGetSysMemoryInfo);
 #endif
 
-s32 func_0000C524(SceSysmemPtrPair *arg0) {
+s32 sceKernelGetSysmemIdList(SceSysmemPtrPair *arg0) {
     arg0->first = &D_0000D484;
     arg0->second = &D_0000D4D4;
     return 2;
@@ -382,7 +360,7 @@ s32 func_0000C524(SceSysmemPtrPair *arg0) {
 u32 sceKernelSysMemMemSize(void) {
     if (MpidToCB(1)->firstCtlBlk == NULL) {
         Kprintf("sysmem.c:%s:%04d:no contol data\n", "sceKernelSysMemMemSize", SYSMEM_C_LINE(764));
-        Kprintf(ASSERT_FMT, SYSMEM_C_NAME, "sceKernelSysMemMemSize", SYSMEM_C_LINE(765));
+        Kprintf("Assertion failed at %s:%s:%04d\n", "sysmem.c", "sceKernelSysMemMemSize", SYSMEM_C_LINE(765));
         sceKernelAssert(0, 0);
         return 0;
     }

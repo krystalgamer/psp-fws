@@ -7,9 +7,9 @@
 #include "sysmem_link.h"
 
 extern SceSysmemUidCB *g_HeapUidCB;
-void func_000007B0(void);
-void func_00007C98(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName);
-void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr);
+void HeapInit(void);
+void InitUidBasic(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName, SceSysmemUidCB *basic, char *basicName, SceSysmemUidCB *metaBasic, char *metaBasicName);
+void sceKernelProtectMemoryBlock(SceSysmemMemoryPartition *part, u32 addr);
 
 static inline void uidmemAssert(s32 cond, const char *file, const char *func, s32 line) {
     if (!cond) {
@@ -18,7 +18,7 @@ static inline void uidmemAssert(s32 cond, const char *file, const char *func, s3
     }
 }
 
-void func_000046D0(void) {
+void InitUid(void) {
     SceSysmemUidCB *cb[4];
     char *name[4];
     SceSysmemHeapBlock *heapBlk = NULL;
@@ -27,7 +27,7 @@ void func_000046D0(void) {
     g_HeapUidCB = NULL;
     HeapCBUid = 0;
     _CreateHeap(MpidToCB(1), 0x2000, 1, &heapBlk);
-    func_00003CA0(MpidToCB(1), (u32)heapBlk);
+    sceKernelProtectMemoryBlock(MpidToCB(1), (u32)heapBlk);
     EHeap4UID.size = 0x2000;
     EHeap4UID.partId = 1;
     EHeap4UID.firstBlock = heapBlk;
@@ -60,8 +60,8 @@ void func_000046D0(void) {
     name[3] = _AllocHeapMemory(&EHeap4UID, 10, 0);
     uidmemAssert(name[3] != NULL, "uidmemory.c", "InitUid", 0x7C);
 
-    func_00007C98(cb[0], name[0], cb[1], name[1], cb[2], name[2], cb[3], name[3]);
-    func_000007B0();
+    InitUidBasic(cb[0], name[0], cb[1], name[1], cb[2], name[2], cb[3], name[3]);
+    HeapInit();
     if (sceKernelCreateUID(g_HeapType, "Heap for UID management", 0, &g_HeapUidCB) != 0) {
         Kprintf("Assertion failed at %s:%s:%04d\n", "uidmemory.c", "InitUid", 0x8C);
         sceKernelAssert(0, 0);
