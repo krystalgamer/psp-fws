@@ -193,7 +193,11 @@ static inline __attribute__((always_inline)) s32 wait_int_9fa8(SceWlanMac *mac, 
     if (!(status & 0x2000)) {
         ret = sceKernelWaitEventFlag(bus->evf, 0x11, 1, &outBits, timeout != 0 ? &timeout : NULL);
         sceKernelClearEventFlag(bus->evf, ~1);
+#if FW_VERSION >= 150
+        if (outBits & 0x10)
+#else
         if (__builtin_expect(outBits & 0x10, 0))
+#endif
             return 6;
         if (ret == (s32)0x800201A8)
             goto fail;
@@ -608,7 +612,7 @@ s32 func_0000A294(SceWlanMac *mac, s32 addr, u16 len, void *buf)
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000A294(SceWlanMac *mac, s32 addr, u16 len, void *buf) {
     u8 cmd[8];
     u8 st1;
@@ -693,8 +697,6 @@ end:
     sceKernelSignalSema(mac->bus.sema, 1);
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A294);
 #endif
 
 #if FW_VERSION == 100
