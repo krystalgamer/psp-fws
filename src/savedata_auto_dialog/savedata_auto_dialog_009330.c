@@ -443,7 +443,7 @@ s32 func_00013954(SuRdr *o, char *buf, s32 size) {
 
 s32 func_000139D0(SuRdr *p, const char *dir) {
     char path[0x100];
-    u8 de[0x160];
+    SceIoDirent de;
     s32 fd;
     s32 r;
     s32 n;
@@ -452,22 +452,22 @@ s32 func_000139D0(SuRdr *p, const char *dir) {
 
     n = 0;
     blocks = 0;
-    sce_paf_private_memset((s32) de, 0, 0x160);
+    sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
         return fd;
     }
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        func_000094B4(dir, (const char *) (de + 0x58), path);
-        if ((*(s32 *) de & 0x2000) == 0) {
+        func_000094B4(dir, de.d_name, path);
+        if ((de.d_stat.st_mode & 0x2000) == 0) {
             continue;
         }
         n++;
-        size = *(s32 *) (de + 8);
+        size = (s32) de.d_stat.st_size;
         if (size <= 0) {
             continue;
         }
@@ -486,31 +486,31 @@ s32 func_000139D0(SuRdr *p, const char *dir) {
 
 s32 func_00013AD8(SuRdr *p, const char *dir) {
     char path[0x100];
-    u8 de[0x160];
+    SceIoDirent de;
     s32 fd;
     s32 r;
     s32 n;
 
     n = 0;
-    sce_paf_private_memset((s32) de, 0, 0x160);
+    sce_paf_private_memset((s32) &de, 0, sizeof(de));
     fd = sceIoDopen(dir);
     if (fd < 0) {
         return fd;
     }
-    while ((r = sceIoDread(fd, de)) != 0) {
+    while ((r = sceIoDread(fd, &de)) != 0) {
         if (r < 0) {
             sceIoDclose(fd);
             return r;
         }
-        func_000094B4(dir, (const char *) (de + 0x58), path);
-        if ((*(s32 *) de & 0x2000) == 0) {
+        func_000094B4(dir, de.d_name, path);
+        if ((de.d_stat.st_mode & 0x2000) == 0) {
             continue;
         }
         if (n < p->unk120) {
             n++;
             continue;
         }
-        sce_paf_private_sprintf(p->file, D_0001AF10, de + 0x58);
+        sce_paf_private_sprintf(p->file, D_0001AF10, de.d_name);
         break;
     }
     r = sceIoDclose(fd);

@@ -32,7 +32,8 @@ typedef struct SdSaveParam {
     s32 unk10;
     u8 pad14[8];
     s32 result;
-    u8 pad20[0x10];
+    u8 pad20[4];
+    u8 unk24[0xC];
     s32 mode;
     s32 unk34;
     u32 overwrite;

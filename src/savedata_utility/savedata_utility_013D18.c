@@ -1592,13 +1592,13 @@ extern const u32 D_0001FB88[2] = {0, 0};
 Arr_00015310::Arr_00015310(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-M2C_UNK func_00015320(Arr_00015310 *arg0) {
-    if (arg0->data != 0) {
-        for (s32 i = arg0->count - 1; i >= 0; i--) {
-            arg0->data[i].str.~SuMem_00000464();
+Arr_00015310::~Arr_00015310() {
+    if (data != 0) {
+        for (s32 i = count - 1; i >= 0; i--) {
+            data[i].str.~SuMem_00000464();
         }
         {
-            SuStrEntry *old = arg0->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
     }

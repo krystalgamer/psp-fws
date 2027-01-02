@@ -1279,21 +1279,17 @@ Arr_0000E254::Arr_0000E254(const VAlloc &) : data(NULL), count(0), capacity(0) {
 #endif
 
 #if FW_VERSION < 150
-M2C_UNK func_0000E264(SuArrS *arg0) {
-    if (arg0->data != 0) {
-        for (s32 i = arg0->count - 1; i >= 0; i--) {
-            arg0->data[i].str.~Str_0000053C();
+Arr_0000E254::~Arr_0000E254() {
+    if (data != 0) {
+        for (s32 i = count - 1; i >= 0; i--) {
+            data[i].str.~Str_0000053C();
         }
         {
-            SuStrEntry *old = arg0->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
     }
 }
-#endif
-
-#if FW_VERSION < 201
-// symbol: func_0000E2CC
 #endif
 
 #if FW_VERSION < 150

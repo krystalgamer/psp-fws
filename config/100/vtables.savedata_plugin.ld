@@ -38,7 +38,6 @@ _ZN14Class_00021DA84InitEv = func_00004048;
 _ZN14Class_000213407ReleaseEv = func_00011C78;
 _ZN14Class_000226D04InitEv = func_00011834;
 _ZN14Class_000224884InitEv = func_0000ABBC;
-func_000111F8 = _ZN12Arr_000111805ClearEv;
 func_0001130C = _ZN4VStr6AssignEPKc;
 func_00000890 = _ZN4VStr6AssignEPKci;
 func_000190E0 = _ZN9VStrArray7ReserveEi;

@@ -1184,6 +1184,7 @@ typedef struct SuRdr {
 typedef struct SuSysIf {
     void *unk0[6];
     void (*unk18)(s32 event);
+    void (*unk1C)(s32 event);   /* 1.50+ */
 } SuSysIf;
 
 /* the system_plugin's interface 1 (page attach hooks) */
@@ -1741,10 +1742,11 @@ struct Unk_vt_func_00010664_arg1 {
 /* an array of VArrElem (template instance; real class unknown) */
 class Arr_00011180 {
 public:
-    VArrElem *data;
+    struct SuStrEntry *data;
     s32 count;
     s32 capacity;
     Arr_00011180(const VAlloc &a = VAlloc());
+    ~Arr_00011180();
     void Clear();
 };
 #endif
@@ -3120,10 +3122,8 @@ s32 func_00011024(void);
 void func_00011110(Class_00022B58 *arg0);
 s32 func_00011150(s32);
 void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2);
-M2C_UNK func_00011190(SuArrS *arg0);
 void func_000111A4(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_000111EC(s32 arg0);
-M2C_UNK func_000111F8(void *);
 void func_00011208(s32 arg0);
 void func_00011224(SuOptionMenu *arg0, s32 arg1, s32 arg2, s32 arg3);
 u8 func_0001125C(SuOptionMenu *arg0);

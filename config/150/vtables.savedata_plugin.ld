@@ -41,7 +41,6 @@ _ZN9VStrArray14ReserveAtLeastEi = func_0001717C;
 _ZN5VList5eraseENS_8iteratorE = func_00010E54;
 func_000131FC = _ZN5VList6spliceENS_8iteratorERS_S0_S0_i;
 func_00000890 = _ZN4VStr6AssignEPKci;
-func_000111F8 = _ZN12Arr_000111805ClearEv;
 func_000190E0 = _ZN9VStrArray7ReserveEi;
 func_0000F7A0 = _ZN15SdPreviewLoader9ClearSlotEi;
 func_000126DC = _ZN8SuJobCtx10ClearItemsEi;

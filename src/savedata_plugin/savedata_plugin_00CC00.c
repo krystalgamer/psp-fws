@@ -173,11 +173,7 @@ Class_000226B8::Class_000226B8() {
 }
 
 Class_000226B8::~Class_000226B8() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_000111F8(temp_s0);
-    func_00011190((SuArrS *)(temp_s0));
+    unk4.Clear();
 }
 
 s32 Sd_FA70::Add(s32 id, const char *str) {

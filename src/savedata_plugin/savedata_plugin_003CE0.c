@@ -786,12 +786,10 @@ struct Obj4670 {
     u8 pad3C[0x14];
     u8 b50;
 };
-struct PhXmListV4670 : public paf::PhXmList {
-    void SetTexA8(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
-        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32)) (*(void ***) this)[0xA8 / 4])(this, t, a);
-    }
-};
-
+/* inline (inferred): the list is read before the temporary is constructed */
+static inline void SetListIcon(paf::PhXmList *list, const paf::SurfaceRCPtr<paf::Surface> &tex) {
+    list->SetTexture(tex, 10);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -821,7 +819,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
             if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
                 if (mode == 0) {
                     xl->SetLabelAlpha(1.0f, time, 0.0f);
-                    ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+                    SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
                     void *c = o->p20->p58->p1C;
                     if (c != NULL) {
                         sceVshCommonGui_4016357A(c, time, 0.0f);
@@ -845,13 +843,13 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         o->xl->SetLabelAlpha(1.0f, time, 0.0f);
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
-            ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
+            SetListIcon(o->xl, tex);
         }
         return;
     } else {
         func_000049E4(w, (Ctx49E4 *)o, 0);
         o->xl->SetLabelAlpha(0.0f, time, 0.0f);
-        ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+        SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
     }
 }
 #endif
@@ -972,7 +970,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
             if (mode == 0) {
                 xl->SetLabelAlpha(1.0f, time, 0.0f);
-                ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+                SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
                 void *c = o->p20->p58->p1C;
                 if (c != NULL) {
                     sceVshCommonGui_4016357A(c, time, 0.0f);
@@ -995,13 +993,13 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         o->xl->SetLabelAlpha(1.0f, time, 0.0f);
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
-            ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
+            SetListIcon(o->xl, tex);
         }
         return;
     } else {
         func_000049E4(w, (Ctx49E4 *)o, 0);
         o->xl->SetLabelAlpha(0.0f, time, 0.0f);
-        ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+        SetListIcon(o->xl, paf::SurfaceRCPtr<paf::Surface>(NULL));
     }
 }
 #endif
@@ -1040,12 +1038,6 @@ struct VWStr49E4 {
         s.Assign(src);
     }
     operator const VWStr &() const { return s; }
-};
-
-struct PhTextV49E4 : public paf::PhText {
-    void SetTextV(const VWStr &s, s32 a) {
-        ((void (*)(void *, const VWStr &, s32)) (*(void ***) this)[0xB0 / 4])(this, s, a);
-    }
 };
 
 struct Ctx49E4_1C {
@@ -1108,16 +1100,16 @@ void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
                 float vis = ((paf::PhText *) w)->GetVisibleLines();
                 float cnt = (float) (u32) ((paf::PhText *) w)->GetLineCount();
                 if (vis < cnt) {
-                    PhTextV49E4 *w4 = (PhTextV49E4 *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
                     if (w4 != NULL) {
                         VWStr49E4 s(D_00020A5C);
-                        w4->SetTextV(s, 0);
+                        w4->vfuncB0(&s, 0);
                     }
                 } else {
-                    PhTextV49E4 *w4 = (PhTextV49E4 *) page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
+                    paf::PhWidget *w4 = page->FindChild((const char *) func_0000FB1C(ctx->id30, 4), 0);
                     if (w4 != NULL) {
                         VWStr49E4 s((const u16 *) 0);
-                        w4->SetTextV(s, 0);
+                        w4->vfuncB0(&s, 0);
                     }
                 }
             }

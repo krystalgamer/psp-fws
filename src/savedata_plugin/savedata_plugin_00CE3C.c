@@ -242,13 +242,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CB48);
 
 #if FW_VERSION == 271
 s32 func_0000A5F0(SdSaveParam *arg0) {
-    return func_0001849C((s32) (((u8 *)arg0) + 0x24), 0, 0);
+    return func_0001849C((s32) arg0->unk24, 0, 0);
 }
 #endif
 
 #if FW_VERSION == 260
 s32 func_0000A5F0(SdSaveParam *arg0) {
-    return func_000142E8((s32) (((u8 *)arg0) + 0x24));
+    return func_000142E8((s32) arg0->unk24);
 }
 #endif
 
@@ -1124,7 +1124,7 @@ s32 func_0000A168(SuStateObj *arg0, s32 idx, s32 n) {
         n = arg0->unk08;
     }
 #if FW_VERSION >= 150
-    func_0000C898(*(u8 **)((u8 *)arg0 + 0x14) + idx * 0x34, n, 0x34, func_0000D588);
+    func_0000C898((u8 *) arg0->unk14 + idx * 0x34, n, 0x34, func_0000D588);
 #else
     func_0000C898(((SdNewData *)(arg0))->title + idx * 0x34, n, 0x34, func_0000D588);
 #endif
@@ -3453,11 +3453,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F88C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F968);
 
 Class_000226B8::~Class_000226B8() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_000111F8(temp_s0);
-    func_00011190((SuArrS *)(temp_s0));
+    unk4.Clear();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FA70);
@@ -3824,9 +3820,9 @@ Str_00011150::~Str_00011150() {
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011190);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN12Arr_00011180D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000111F8);
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN12Arr_000111805ClearEv);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00011274);
 #endif

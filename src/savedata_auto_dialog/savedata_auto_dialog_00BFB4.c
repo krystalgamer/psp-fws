@@ -180,11 +180,7 @@ Class_0001FFD8::Class_0001FFD8() {
 }
 
 Class_0001FFD8::~Class_0001FFD8() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_0000E2CC(temp_s0);
-    func_0000E264((SuArrS *)(temp_s0));
+    unk4.Clear();
 }
 #endif
 

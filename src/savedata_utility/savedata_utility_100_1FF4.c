@@ -518,7 +518,7 @@ s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret) {
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
 #if FW_VERSION >= 150
-    s32 top = *(s32 *)((u8 *)o->unk20 + 4);
+    s32 top = ((SuListPage *)o->unk20)->unk04;
     if (top > 0) {
         ((paf::PhXmList *)o->unk38)->Redraw(top);
     }
@@ -661,7 +661,7 @@ s32 func_00002910(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->FocusIn(0.0f);
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
 #if FW_VERSION >= 150
-    s32 top = *(s32 *)((u8 *)o->unk20 + 4);
+    s32 top = ((SuListPage *)o->unk20)->unk04;
     if (top > 0) {
         ((paf::PhXmList *)o->unk38)->Redraw(top);
     }

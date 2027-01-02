@@ -891,10 +891,11 @@ struct Unk_func_00018204_0 {
 /* a {data, count, capacity} array of VArrElem (vector-like), real name unknown */
 class Arr_0000E254 {
 public:
-    VArrElem *data;
+    struct SuStrEntry *data;
     s32 count;
     s32 capacity;
     Arr_0000E254(const VAlloc &a = VAlloc());
+    ~Arr_0000E254();
     void Clear();
 };
 #endif
@@ -1677,7 +1678,7 @@ extern s32 D_0007AA98;
 extern M2C_UNK D_00082BA0;
 extern s32 D_00082CAC;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-void func_00000474(s32 arg0, struct SuStateObj *obj, s32 arg2, s32 err);
+void func_00000474(s32 arg0, SdSaveParam *param, s32 arg2, s32 err);
 extern M2C_UNK func_000005D0;
 extern M2C_UNK func_000005E8;
 extern M2C_UNK func_000007FC;
@@ -1784,7 +1785,7 @@ void func_00000680(void);
 void func_000008FC(void);
 void func_00000A1C(char *buf, s32 len, u32 bytes);
 void func_00000A78(char *buf, s32 len, u32 kb);
-s32 func_00000AF4(void *ctx);
+s32 func_00000AF4(SdSaveParam *param);
 s32 func_00002290(void);
 s32 func_00002298(void);
 s32 func_00002D00(const char *name, void *out);
@@ -2278,8 +2279,6 @@ void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out);
 void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000DC6C(paf::View *arg0, paf::PhWidget *arg1, s32 arg2);
 void func_0000E254(SuVec *arg0);
-M2C_UNK func_0000E264(SuArrS *arg0);
-M2C_UNK func_0000E2CC(void *);
 void func_0000E3E0(s32 *arg0, s32 arg1);
 s32 func_0000E65C(s32);
 s32 func_0000E6EC(s32 arg0);

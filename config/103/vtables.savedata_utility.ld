@@ -50,7 +50,6 @@ func_0000D108 = _ZN5VList6spliceENS_8iteratorERS_S0_S0_i;
 func_00012AF0 = _ZN14SuMem_000129805ClearEv;
 func_00010A8C = _ZN14Class_0001FD007ReleaseEv;
 func_00011FAC = _ZN14SuMem_00011F6C5ClearEv;
-func_00015388 = _ZN12Arr_000153105ClearEv;
 func_000160CC = _ZN9VStrArray7ReserveEi;
 func_00009288 = _ZN12SuEntryTable15LoadSingleEntryEiii;
 func_00012A9C = _ZN14SuMem_00012A5C5ClearEv;

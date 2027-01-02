@@ -40,7 +40,6 @@ _ZN14Class_000250E05ClearEv = func_00008E40;
 func_0000966C = _ZN14Class_000250E03GetEi;
 _ZN14Class_000252B84InitEv = func_000157FC;
 _ZN14Class_000252B85ClearEv = func_0000E454;
-func_00015388 = _ZN12Arr_000153105ClearEv;
 func_000160CC = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_00015F90;
 func_000086FC = _ZN6Su86FC3RunEv;

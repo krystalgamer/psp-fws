@@ -3174,7 +3174,7 @@ s32 func_0000E0F8(SuUtilFlags *arg0) {
         if (arg0 != NULL) {
             var_v1 = 0;
             if (arg0->unk64 != 0) {
-                var_v1 = func_0000DEEC((s32) ((u8 *)arg0 + 0x64));
+                var_v1 = func_0000DEEC((s32) &arg0->unk64);
             }
         }
     }

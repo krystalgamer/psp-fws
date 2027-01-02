@@ -1328,11 +1328,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013A4C);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013B28);
 
 Class_000252A0::~Class_000252A0() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_00015388(temp_s0);
-    func_00015320((Arr_00015310 *)(temp_s0));
+    unk4.Clear();
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013C30);
@@ -1578,9 +1574,9 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00014FA8);
 Arr_00015310::Arr_00015310(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015320);
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN12Arr_00015310D1Ev);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015388);
+INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", _ZN12Arr_000153105ClearEv);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00015404);
 

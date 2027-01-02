@@ -170,11 +170,7 @@ Class_000252A0::Class_000252A0() {
 }
 
 Class_000252A0::~Class_000252A0() {
-    void *temp_s0;
-
-    temp_s0 = ((char *)this + 4);
-    func_00015388(temp_s0);
-    func_00015320((Arr_00015310 *)(temp_s0));
+    unk4.Clear();
 }
 
 struct Ent16_13C30 {

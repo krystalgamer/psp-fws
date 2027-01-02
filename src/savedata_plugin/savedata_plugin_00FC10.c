@@ -1605,19 +1605,18 @@ extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
-M2C_UNK func_00011190(SuArrS *arg0) {
-    if (arg0->data != 0) {
-        for (s32 i = arg0->count - 1; i >= 0; i--) {
-            arg0->data[i].str.~Str_00011150();
+Arr_00011180::~Arr_00011180() {
+    if (data != 0) {
+        for (s32 i = count - 1; i >= 0; i--) {
+            data[i].str.~Str_00011150();
         }
         {
-            SuStrEntry *old = arg0->data;
+            SuStrEntry *old = data;
             sce_paf_private_free2(old);
         }
     }
 }
 
-// symbol: func_000111F8
 void Arr_00011180::Clear() {
     void *p = data;
     if (p != 0) {

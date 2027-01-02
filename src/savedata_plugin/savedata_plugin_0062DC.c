@@ -2746,7 +2746,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
 #if FW_VERSION == 102
 extern "C" const float D_000215FC;
 
-extern "C" s32 func_00008C80(u8 *ctx, s32 job);
+extern "C" s32 func_00008C80(SuPageCtx *ctx, s32 job);
 
 extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result);
 
@@ -2779,11 +2779,9 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         vec4 scale(D_00020FAC, D_00020FAC, D_00020FB0, D_00020FB0);
         float t = D_000215FC;
         l->ItemScale(idx, scale, t, 0.0f);
-        void *obj = ctx->host;
-        paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        paf::View *v = ctx->host->GetView24();
         paf::PhWidget *root = v->PageRoot(D_000223D8);
-        obj = ctx->host;
-        v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        v = ctx->host->GetView24();
         const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000223E8, -1);
         Str_000020C4 str;
         s32 pad[4];

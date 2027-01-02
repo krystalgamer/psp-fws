@@ -31,9 +31,9 @@ void func_00001E10(u8 ok) {
             }
 #else
             if (ok) {
-                (*(void (**)(s32))((u8 *)i + 0x1C))(0xC);
+                i->unk1C(0xC);
             } else {
-                (*(void (**)(s32))((u8 *)i + 0x1C))(0xD);
+                i->unk1C(0xD);
             }
 #endif
         }

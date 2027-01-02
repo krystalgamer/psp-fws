@@ -171,7 +171,7 @@ Class_000212C0_2::Class_000212C0_2(s32 arg1, s32 arg2) : Class_00022578(arg1), t
 void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0((s32) arg0, arg1);
     arg0->unk00 = (s32) &D_000212C0;
-    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    new ((void *)&arg0->unk24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     arg0->unk28 = arg2;
     arg0->unk1C = 0;
     func_00011ED4((s32) arg0);
@@ -180,7 +180,7 @@ void func_0000F86C(SuStateObj *arg0, s32 arg1, s32 arg2) {
 void func_0000F8C4(SuStateObj *arg0, s32 arg1, s32 arg2) {
     func_0000F1A0((s32) arg0, arg1);
     arg0->unk00 = (s32) &D_000212C0;
-    new ((void *)((u8 *)arg0 + 0x24)) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+    new ((void *)&arg0->unk24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
     arg0->unk28 = arg2;
     arg0->unk1C = 0;
     func_00011ED4((s32) arg0);

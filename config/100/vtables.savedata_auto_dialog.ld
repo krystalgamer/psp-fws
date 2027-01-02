@@ -35,7 +35,6 @@ _ZN14Class_0001FDF85ClearEv = func_00009220;
 func_0000EE7C = _ZN16Class_000200B8_211LoadTextureEv;
 _ZN14Class_000200104InitEv = func_0000E7A4;
 _ZN14Class_000201387ReleaseEv = func_00011710;
-func_0000E2CC = _ZN12Arr_0000E2545ClearEv;
 func_00011308 = _ZN9VStrArray7ReserveEi;
 _ZN9VStrArray14ReserveAtLeastEi = func_000111CC;
 

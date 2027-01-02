@@ -1093,7 +1093,8 @@ typedef struct SuUtilFlags {
     void **unk04;
     s8 unk08;
     s8 unk09;
-    u8 pad0A[6];
+    u8 pad0A[2];
+    s32 unk0C;
     s8 unk10;
     u8 pad11[0xB];
     s8 unk1C;
@@ -1388,6 +1389,7 @@ public:
     s32 count;
     s32 capacity;
     Arr_00015310(const VAlloc &a = VAlloc());
+    ~Arr_00015310();
     void Clear();
 };
 #endif
@@ -1577,7 +1579,8 @@ struct Unk_func_00002D04_0 {
     s32 unk4;
     s8 unk8;
     s8 unk9;
-    u8 padA[0x12];
+    u8 padA[2];
+    s32 unkC[4];
     s8 unk1C;
 };
 
@@ -1586,7 +1589,8 @@ struct Unk_func_00002D50_0 {
     s32 unk4;
     s8 unk8;
     s8 unk9;
-    u8 padA[0x12];
+    u8 padA[2];
+    s32 unkC[4];
     s8 unk1C;
 };
 
@@ -1891,7 +1895,8 @@ struct Unk_func_00015F1C_0 {
 struct Unk_func_00016678_0 {
     u8 pad0[0x8];
     s32 unk8;
-    u8 padC[0xC];
+    SuPageList list;
+    u8 pad14[4];
     s32 unk18;
     s32 unk1C;
 };
@@ -3572,9 +3577,7 @@ s32 func_00014710(void *sfo);
 void func_00014824(paf::View *view, paf::PhWidget *widget, s32 idx);
 s32 func_0001486C(const char *s, char *out, s32 size);
 s32 func_0001492C(void *arg0);
-M2C_UNK func_00015320(Arr_00015310 *arg0);
 void func_00015374(s32 arg0, s8 arg1);
-M2C_UNK func_00015388(void *);
 s32 func_0001538C(void);
 void func_00015404(Arr_00015310 *a, SuNamedStr *s);
 void func_0001549C(s32 *arg0, s32 arg1);
