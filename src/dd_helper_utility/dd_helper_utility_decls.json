@@ -128,8 +128,8 @@
     "Class_000049F8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_000049F8 is data (vptr = label - 8 + 8) */\nclass Class_000049F8 : public Class_00006CE8 {\npublic:\n    virtual ~Class_000049F8();\n};\n#endif",
     "Class_000049F8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_000049F8_2 is data (vptr = label - 8 + 8) */\nclass Class_000049F8_2 : public Class_000047C8 {\npublic:\n    virtual ~Class_000049F8_2();\n};\n#endif",
     "Class_00004AC8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004AC8 is data (vptr = label - 8 + 8) */\nclass Class_00004AC8 {\npublic:\n    virtual ~Class_00004AC8();\n};\n#endif",
-    "Class_00004AC8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00004AC8_2 is data (vptr = label - 8 + 8) */\nclass Class_00004AC8_2 {\npublic:\n    virtual ~Class_00004AC8_2();\n};\n#endif",
-    "Class_00004AF0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004AF0 is data (vptr = label - 8 + 8) */\nclass Class_00004AF0 {\npublic:\n    virtual ~Class_00004AF0();\n};\n#endif",
+    "Class_00004AC8_2": "#ifdef __cplusplus\n/* vtable _ZTV16Class_00004AC8_2 is data (vptr = label - 8 + 8) */\nclass Class_00004AC8_2 {\npublic:\n    u8 pad04[0x4];\n    u8 unk08[4];\n    virtual ~Class_00004AC8_2();\n};\n#endif",
+    "Class_00004AF0": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00004AF0 is data (vptr = label - 8 + 8) */\nclass Class_00004AF0 {\npublic:\n    u8 unk04[0xC];\n    u8 unk10[4];\n    virtual ~Class_00004AF0();\n};\n#endif",
     "Class_00006420": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00006420 is data (vptr = label - 8 + 8) */\nclass Class_00006420 {\npublic:\n    virtual ~Class_00006420();\n};\n#endif",
     "Class_00006CE8": "#ifdef __cplusplus\n/* vtable _ZTV14Class_00006CE8 is data (vptr = label - 8 + 8) */\nclass Class_00006CE8 {\npublic:\n    virtual ~Class_00006CE8();\n};\n#endif",
     "Unk_func_000005A4_0": "struct Unk_func_000005A4_0 {\n    M2C_UNK * unk0;\n    s32 unk4;\n    s32 unk8;\n};",
@@ -138,7 +138,7 @@
     "Unk_func_00000674_0": "struct Unk_func_00000674_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n};",
     "Unk_func_000006AC_0": "struct Unk_func_000006AC_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
     "Unk_func_000008C4_1": "struct Unk_func_000008C4_1 {\n    s32 unk0;\n    s32 unk4;\n};",
-    "Unk_func_00001120_0": "struct Unk_func_00001120_0 {\n    u8 pad0[0x24];\n    s32 unk24;\n};"
+    "Unk_func_00001120_0": "struct Unk_func_00001120_0 {\n    u8 pad0[0xC];\n    u8 unkC[0x18];\n    s32 unk24;\n};"
   },
   "vars": {
     "D_00004770": "extern M2C_UNK D_00004770;",

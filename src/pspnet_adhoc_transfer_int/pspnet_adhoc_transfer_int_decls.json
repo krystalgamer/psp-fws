@@ -15,7 +15,7 @@
  },
  "types": {
   "Unk_func_00000D58_0": "struct Unk_func_00000D58_0 {\n    u8 pad0[0x20];\n    s32 unk20;\n};",
-  "Unk_func_00001984_0": "struct Unk_func_00001984_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n};"
+  "Unk_func_00001984_0": "struct Unk_func_00001984_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n    u8 unkC[6]; /* MAC address */\n};"
  },
  "vars": {
   "D_00002410": "extern s32 D_00002410;",

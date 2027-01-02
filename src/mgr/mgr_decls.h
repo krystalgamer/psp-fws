@@ -35,6 +35,19 @@ typedef struct {
     u32 w[4];
 } MgrId16;
 
+/* the head of an EKB (enabling key block), as far as the driver copies it */
+typedef struct {
+    u32 unk0[2];
+    MgrId16 unk8; /* 0x08 */
+    u32 mac[2];   /* 0x18 */
+} MgrEkbHead;
+/* what follows the key entries in sceMgr_driver_B434A376's output */
+typedef struct {
+    u32 unk0;
+    u32 unk4[3];
+    u32 mac[2];   /* 0x10 */
+} MgrEkbTail;
+
 typedef struct {
     MgrId16 key;
     u64 a;

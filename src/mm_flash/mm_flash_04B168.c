@@ -289,7 +289,7 @@ void *func_00052214(struct Unk_func_00052214_0 *arg0) {
     temp_a3 = arg0->unk10;
     temp_a1 = temp_a3->unkB;
     if (temp_a1 != 9) {
-        if ((((temp_a1 == 6) | (temp_a1 == 0x62)) != 0) || (var_v1 = (u8 *)temp_a3 + 0x14, (temp_a1 == 0x61))) {
+        if ((((temp_a1 == 6) | (temp_a1 == 0x62)) != 0) || (var_v1 = temp_a3->unk14, (temp_a1 == 0x61))) {
             temp_v0 = arg0->unkAC;
             var_v1 = temp_v0 + 0xC;
             if (temp_v0 == 0) {
@@ -605,7 +605,7 @@ void func_000589E4(struct Unk_func_000589E4_0 *arg0) {
     if (temp_v0 != NULL) {
         temp_v0->unkB = 9;
         temp_v0->unkC = (u8) arg0->unk18;
-        func_00053EBC((s32) arg0, (u8 *)temp_v0 + 0x14);
+        func_00053EBC((s32) arg0, temp_v0->unk14);
         temp_a0 = arg0->unk4;
         temp_v0->unk10 = (s32) (arg0->unk0 + temp_a0);
         arg0->unk4 = (s32) (temp_a0 + 2);

@@ -1,8 +1,8 @@
 /* compiler[270,271]: 1.9.2 */
-/* cflags[270,271]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "rtc_decls.h"
@@ -766,7 +766,7 @@ s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
         setK1(oldK1);
         return -1;
     }
-    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | __builtin_allegrex_ext(date->seconds, 1, 5);
+    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | ((date->seconds >> 1) & 0x1F);
     if (dosTime != NULL)
         *dosTime = (dosDate << 16) | dosClock;
     setK1(oldK1);
@@ -799,7 +799,7 @@ s32 sceRtcGetDosTime(const pspTime *date, u32 *dosTime) {
         setK1(oldK1);
         return -1;
     }
-    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | __builtin_allegrex_ext(date->seconds, 1, 5);
+    dosClock = ((date->hour & 0x1F) << 11) | ((date->minutes & 0x3F) << 5) | ((date->seconds >> 1) & 0x1F);
     if (dosTime != NULL)
         *dosTime = (dosDate << 16) | dosClock;
     setK1(oldK1);
@@ -1083,10 +1083,10 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
     date = dosTime >> 16;
     time = dosTime & 0xFFFF;
     sec = (time << 1) & 0x3E;
-    min = __builtin_allegrex_ext(time, 5, 6);
+    min = (time >> 5) & 0x3F;
     hr = time >> 11;
     day = date & 0x1F;
-    mon = __builtin_allegrex_ext(date, 5, 4);
+    mon = (date >> 5) & 0xF;
     yr = (date >> 9) + 1980;
     t->year = yr;
     t->seconds = sec;
@@ -1113,10 +1113,10 @@ s32 sceRtcSetDosTime(pspTime *t, u32 dosTime) {
     date = dosTime >> 16;
     time = dosTime & 0xFFFF;
     sec = (time << 1) & 0x3E;
-    min = __builtin_allegrex_ext(time, 5, 6);
+    min = (time >> 5) & 0x3F;
     hr = time >> 11;
     day = date & 0x1F;
-    mon = __builtin_allegrex_ext(date, 5, 4);
+    mon = (date >> 5) & 0xF;
     yr = (date >> 9) + 1980;
     t->year = yr;
     t->seconds = sec;

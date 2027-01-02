@@ -101,6 +101,18 @@ struct Unk_func_00006864_temp_v1 {
 struct Unk_func_000071B4_0 {
     u8 pad0[0x30];
     s32 unk30;
+    u8 unk34[4];
+    u8 unk38[4];
+    u8 unk3C[4];
+    u8 unk40[4];
+    u8 unk44[4];
+    u8 unk48[4];
+    u8 unk4C[4];
+    u8 unk50[4];
+    u8 unk54[4];
+    u8 unk58[4];
+    u8 unk5C[4];
+    u8 unk60[4];
 };
 
 struct Unk_func_000072A0_0 {

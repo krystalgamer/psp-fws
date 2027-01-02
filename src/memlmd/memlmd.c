@@ -164,12 +164,12 @@ s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
     } else if (__builtin_allegrex_ext((u32)buf, 27, 2) != 1 || ((0x35 >> __builtin_allegrex_ext((u32)buf, 29, 3)) & 1) == 0) {
         ret = -204;
     } else {
-        MEMLMD_MEMCMP(ret, D_00001F44, (const char *)(buf + 0xD0), 4);
+        MEMLMD_MEMCMP(ret, D_00001F44, (const char *)&buf[0xD0], 4);
         if (ret == 0) {
             key = D_000012B4;
             scramble = 0x42;
         } else {
-            MEMLMD_MEMCMP(ret, D_00002134, (const char *)(buf + 0xD0), 4);
+            MEMLMD_MEMCMP(ret, D_00002134, (const char *)&buf[0xD0], 4);
             if (ret == 0) {
                 key = D_00002004;
                 scramble = 0x43;
@@ -232,7 +232,7 @@ s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
                 break;
             }
 
-            MEMLMD_MEMCMP(ret, (const char *)buf, (const char *)(D_00001444 + 0xD4), 0x14);
+            MEMLMD_MEMCMP(ret, (const char *)buf, (const char *)&D_00001444[0xD4], 0x14);
             if (ret != 0) {
                 ret = -302;
                 goto restore;
@@ -346,7 +346,7 @@ s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
     for (i = 0; i < 0x150; i++)
         D_00001704[i] = buf[i];
 
-    MEMLMD_MEMCMP(ret, D_00001F44, (const char *)(D_00001704 + 0xD0), 4);
+    MEMLMD_MEMCMP(ret, D_00001F44, (const char *)&D_00001704[0xD0], 4);
     if (ret == 0) {
         if (func_0000006C_v152((const s8 *)D_00001704, D_0000159C, 0x100) == 1) {
             ret = -305;
@@ -355,7 +355,7 @@ s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
         key = D_000012B4;
         scramble = 0x42;
     } else {
-        MEMLMD_MEMCMP(ret, D_00002134, (const char *)(D_00001704 + 0xD0), 4);
+        MEMLMD_MEMCMP(ret, D_00002134, (const char *)&D_00001704[0xD0], 4);
         if (ret == 0) {
             key = D_00002004;
             scramble = 0x43;
@@ -414,7 +414,7 @@ s32 func_0000006C(u8 *buf, u32 size, u32 *newsize, s32 poll) {
                 break;
             }
 
-            MEMLMD_MEMCMP(ret, (const char *)D_00001900, (const char *)(D_00001704 + 0xD4), 0x14);
+            MEMLMD_MEMCMP(ret, (const char *)D_00001900, (const char *)&D_00001704[0xD4], 0x14);
             if (ret != 0) {
                 ret = -302;
                 goto restore;

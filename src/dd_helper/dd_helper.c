@@ -484,7 +484,7 @@ void func_00001138(struct Unk_func_00001138_0 *arg0) {
 
 #if FW_VERSION < 271 || FW_VERSION == 282
 void func_00001138(struct Unk_func_00001138_0 *arg0) {
-    func_00003830((DdTaskObj *)((u8 *)arg0 + 0xC));
+    func_00003830((DdTaskObj *)arg0->unkC);
     sceKernelSetEventFlag(arg0->unkC0, 1);
 }
 #endif
@@ -841,7 +841,7 @@ void func_000014E0(struct Unk_func_000014E0_0 *arg0) {
 
 #if FW_VERSION < 300
 void func_000014E0(struct Unk_func_000014E0_0 *arg0) {
-    func_00002B2C((DdObj *)((u8 *)arg0 + 0xC), arg0->unk6C);
+    func_00002B2C((DdObj *)arg0->unkC, arg0->unk6C);
 }
 #endif
 
@@ -1319,7 +1319,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_000027CC);
 s32 func_00002B2C(DdObj *arg0, s32 arg1) {
     s32 var_v0;
 
-    var_v0 = func_000085A4((s32) ((u8 *)arg0 + 8), arg1, 0x4000);
+    var_v0 = func_000085A4((s32) &arg0->unk08, arg1, 0x4000);
     arg0->unk04 = 0;
     if (var_v0 != 0) {
 
@@ -1755,7 +1755,7 @@ s32 func_00005908(struct Unk_func_00005908_0 *arg0, struct Unk_func_00005908_1 *
     arg0->unk20 = temp_v0;
     var_v1 = 0x80108B01;
     if (temp_v0 != 0) {
-        sce_paf_private_memcpy(temp_v0, (u8 *)arg1 + 0x22, arg0->unk24);
+        sce_paf_private_memcpy(temp_v0, arg1->unk22, arg0->unk24);
         var_v1 = 0;
     }
     return var_v1;
@@ -2195,7 +2195,7 @@ Class_0000B3F0::~Class_0000B3F0() {
         sceIoRemove(temp_v1);
     }
     func_000024A8((s32) this, 0);
-    ((Class_0000B4C0 *) ((s32) ((u8 *) this + 0x7C)))->Class_0000B4C0::~Class_0000B4C0();
+    ((Class_0000B4C0 *) ((s32) this->unk7C))->Class_0000B4C0::~Class_0000B4C0();
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_000066CC);
@@ -2323,7 +2323,7 @@ INCLUDE_ASM("nonmatchings/dd_helper", func_0000CF6C);
 
 #if FW_VERSION == 282
 void func_0000694C(struct Unk_func_0000694C_0 *arg0) {
-    func_00007668((u8 *)arg0 + 0xC, arg0->unk24);
+    func_00007668(arg0->unkC, arg0->unk24);
 }
 #endif
 
@@ -2573,11 +2573,11 @@ Class_0002B698::~Class_0002B698() {
         sceIoRemove(temp_v1);
     }
     func_000024A8((s32) this, 0);
-    func_000007FC((s32) ((u8 *) this + 0xD4));
-    func_000007FC((s32) ((u8 *) this + 0xC8));
-    func_000007FC((s32) ((u8 *) this + 0xBC));
-    func_000007FC((s32) ((u8 *) this + 0xB0));
-    func_00011D6C((s32) ((u8 *) this + 0x7C));
+    func_000007FC((s32) this->unkD4);
+    func_000007FC((s32) this->unkC8);
+    func_000007FC((s32) this->unkBC);
+    func_000007FC((s32) this->unkB0);
+    func_00011D6C((s32) this->unk7C);
 }
 
 INCLUDE_ASM("nonmatchings/dd_helper", func_0000EE30);
@@ -2910,7 +2910,7 @@ void func_00013400(DdTaskObj *arg0) {
     arg0->unk58 = 0;
     func_0001E2E4((s32) arg0);
     arg0->unk28 = 1;
-    temp_v0 = func_0001CE54((s32)arg0->view04, scePaf_43B151A2((s32)arg0->view04, (s32)arg0->page0C), arg0->unk28, (s32) (((u8 *)arg0) + 0x3C), (s32) (((u8 *)arg0) + 0x24));
+    temp_v0 = func_0001CE54((s32)arg0->view04, scePaf_43B151A2((s32)arg0->view04, (s32)arg0->page0C), arg0->unk28, (s32) &arg0->unk3C, (s32) &arg0->unk24);
     if (temp_v0 == 0) {
 
     } else {
@@ -2929,7 +2929,7 @@ void func_00013400(DdTaskObj *arg0) {
     arg0->unk58 = 0;
     func_0001E2E4((s32) arg0);
     arg0->unk28 = 1;
-    temp_v0 = func_0001CE54((s32)arg0->view04, ((s32) arg0->view04->paf::View::GetWidget(arg0->page0C)), arg0->unk28, (s32) (((u8 *)arg0) + 0x3C), (s32) (((u8 *)arg0) + 0x24));
+    temp_v0 = func_0001CE54((s32)arg0->view04, ((s32) arg0->view04->paf::View::GetWidget(arg0->page0C)), arg0->unk28, (s32) &arg0->unk3C, (s32) &arg0->unk24);
     if (temp_v0 == 0) {
 
     } else {
@@ -2958,7 +2958,7 @@ void func_000135B8(DdTaskObj *arg0) {
 }
 
 void func_000135E4(DdTaskObj *arg0) {
-    ((M2C_UNK (*)(void *))arg0->unk54)(((u8 *)arg0) + 0x2C);
+    ((M2C_UNK (*)(void *))arg0->unk54)(arg0->unk2C);
     arg0->unk08 = 0;
     arg0->view04->paf::View::PageClose(arg0->page0C);
     func_0001B46C(0, 0);
@@ -3888,7 +3888,7 @@ void func_00018A7C(DdTaskObj *arg0) {
 
     func_0001E2E4((s32) arg0);
     temp_s0 = scePaf_43B151A2((s32)arg0->view04, (s32)arg0->page0C);
-    temp_v0 = func_0001CF08((s32)arg0->view04, temp_s0, 0, func_000150E4(arg0->unk28), (s32) (((u8 *)arg0) + 0x24));
+    temp_v0 = func_0001CF08((s32)arg0->view04, temp_s0, 0, func_000150E4(arg0->unk28), (s32) &arg0->unk24);
     if (temp_v0 == 0) {
 
     } else {
@@ -3908,7 +3908,7 @@ void func_00018A7C(DdTaskObj *arg0) {
     arg0->unk34 = 0;
     func_0001E2E4((s32) arg0);
     temp_s0 = ((s32) arg0->view04->paf::View::GetWidget(arg0->page0C));
-    temp_v0 = func_0001CF08((s32)arg0->view04, temp_s0, 0, func_000150E4(arg0->unk28), (s32) (((u8 *)arg0) + 0x24));
+    temp_v0 = func_0001CF08((s32)arg0->view04, temp_s0, 0, func_000150E4(arg0->unk28), (s32) &arg0->unk24);
     if (temp_v0 == 0) {
 
     } else {
@@ -4103,7 +4103,7 @@ Class_0002BE40::~Class_0002BE40() {
     if (temp_v1 >= 0) {
         sceHttpDeleteTemplate(temp_v1);
     }
-    func_000007FC((s32) ((u8 *) this + 4));
+    func_000007FC((s32) this->unk04);
 }
 
 INCLUDE_RODATA("nonmatchings/dd_helper", D_0002BDE0);
@@ -4473,7 +4473,7 @@ void func_0001C950(DdObj *arg0) {
 void func_0001C998(DdObj *arg0) {
     s32 temp_v0;
 
-    func_0001E120(((u8 *)arg0) + 4);
+    func_0001E120(&arg0->unk04);
     temp_v0 = func_0001F308(arg0->unk08);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
@@ -4482,7 +4482,7 @@ void func_0001C998(DdObj *arg0) {
 void func_0001C9DC(DdObj *arg0) {
     s32 temp_v0;
 
-    func_0001E120(((u8 *)arg0) + 4);
+    func_0001E120(&arg0->unk04);
     temp_v0 = func_000164FC(arg0->unk08, func_0001661C(arg0->unk18), arg0->unk18, arg0->unk1C);
     func_0001E0C0(temp_v0);
     func_0001E198(temp_v0);
@@ -4574,7 +4574,7 @@ void func_0001D3E0(DdObj *arg0) {
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
     }
-    func_0000082C((s32) (((u8 *)arg0) + 0x84));
+    func_0000082C((s32) arg0->unk84);
 }
 #endif
 
@@ -4590,7 +4590,7 @@ void func_0001D424(DdObj *arg0) {
     if (temp_v0 != 0) {
         operator delete[]((void *) (temp_v0));
     }
-    func_0000082C((s32) (((u8 *)arg0) + 0x84));
+    func_0000082C((s32) arg0->unk84);
 }
 #endif
 

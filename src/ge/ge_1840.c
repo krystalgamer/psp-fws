@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mext */
 /* asflags[100,102,103]: -g */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -46,7 +48,7 @@ s32 sceGeListDeQueue(SceGeDisplayList *dl) {
 #if FW_VERSION >= 150
         {
             u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
-            sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[off >> 10], 1 << __builtin_allegrex_ext(off, 5, 5));
+            sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[off >> 10], 1 << ((off >> 5) & 0x1F));
         }
 #endif
     }
@@ -119,7 +121,7 @@ s32 sceGeListSync(SceGeDisplayList *dl, s32 mode) {
 #if FW_VERSION >= 150
         u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
         u32 id = off >> 10;
-        sceKernelWaitEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5), 0, NULL, NULL);
+        sceKernelWaitEventFlag(g_AwQueue.listEvFlagIds[id], 1 << ((off >> 5) & 0x1F), 0, NULL, NULL);
 #else
         if (dl->state != SCE_GE_DL_STATE_NONE) {
             while (dl->state != SCE_GE_DL_STATE_COMPLETED) {
@@ -521,7 +523,7 @@ s32 _sceGeListEnQueue(void *list, void *stall, s32 cbid, SceGeListArgs *arg, s32
 #if FW_VERSION >= 150
     {
         u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
-        sceKernelClearEventFlag(g_AwQueue.listEvFlagIds[off >> 10], ~(1 << __builtin_allegrex_ext(off, 5, 5)));
+        sceKernelClearEventFlag(g_AwQueue.listEvFlagIds[off >> 10], ~(1 << ((off >> 5) & 0x1F)));
     }
 #endif
     sceKernelCpuResumeIntr(oldIntr);

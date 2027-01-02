@@ -1774,199 +1774,51 @@ void func_00003970(AuthCtx *ctx, Peer *peer, char *pkt)
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003970);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 303
-s32 func_000034C0(void **arg0) {
-    s32 temp_a3;
-    AuthAlarmCtx *var_v1;
-
-    var_v1 = (AuthAlarmCtx *) *arg0;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 2)) {
-        var_v1->flags = (s32) (temp_a3 | 2);
-        sceKernelSendMbx(var_v1->mbx, (u8 *)var_v1 + 0xCC);
-        var_v1 = (AuthAlarmCtx *) *arg0;
+#if FW_VERSION >= 102 && FW_VERSION < 340
+/* alarm handlers: queue the timer's message unless it is still queued */
+s32 func_000034C0(struct alarmarg *arg) {
+    if (!(arg->ctx->flags & 2)) {
+        arg->ctx->flags |= 2;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->ctx->arg.msg);
     }
-    var_v1->alarm = 0;
+    arg->ctx->alarm = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 303
-s32 func_00003514(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x10)) {
-        var_v1->flags = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x4A0);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
+s32 func_00003514(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x10)) {
+        arg->peer->flags |= 0x10;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_RETRY].msg);
     }
-    var_v1->alarm0 = 0;
+    arg->peer->alarm[PEER_TIMER_RETRY] = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_00003514(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x10)) {
-        var_v1->flags = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x494);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
+s32 func_000035C4(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x40)) {
+        arg->peer->flags |= 0x40;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_TIMEOUT].msg);
     }
-    var_v1->alarm0 = 0;
+    arg->peer->alarm[PEER_TIMER_TIMEOUT] = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 303
-s32 func_000035C4(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x40)) {
-        var_v1->flags = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x4D0);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
+s32 func_0000361C(struct alarmarg *arg) {
+    if (!(arg->peer->flags & 0x80)) {
+        arg->peer->flags |= 0x80;
+        sceKernelSendMbx(arg->ctx->mbx, &arg->peer->arg[PEER_TIMER_KEEPALIVE].msg);
     }
-    var_v1->alarm2 = 0;
+    arg->peer->alarm[PEER_TIMER_KEEPALIVE] = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_000035C4(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x40)) {
-        var_v1->flags = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x4C4);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
-    }
-    var_v1->alarm2 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 303
-s32 func_0000361C(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x80)) {
-        var_v1->flags = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x4B8);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
-    }
-    var_v1->alarm1 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_0000361C(AuthAlarmArg *arg0) {
-    s32 temp_a3;
-    AuthAlarmPeer *var_v1;
-
-    var_v1 = (AuthAlarmPeer *) arg0->peer;
-    temp_a3 = var_v1->flags;
-    if (!(temp_a3 & 0x80)) {
-        var_v1->flags = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(arg0->ctx->mbx, (u8 *)var_v1 + 0x4AC);
-        var_v1 = (AuthAlarmPeer *) arg0->peer;
-    }
-    var_v1->alarm1 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 340
+#elif FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003A54);
-#endif
 
-#if FW_VERSION == 303
-s32 func_00003A54(void **arg0) {
-    s32 temp_a3;
-    struct Unk_func_00003A54_var_v1 *var_v1;
-
-    var_v1 = *arg0;
-    temp_a3 = var_v1->unkC;
-    if (!(temp_a3 & 2)) {
-        var_v1->unkC = (s32) (temp_a3 | 2);
-        sceKernelSendMbx(var_v1->unk4, (u8 *)var_v1 + 0xCC);
-        var_v1 = *arg0;
-    }
-    var_v1->unkC0 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 340
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003AAC);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003B0C);
 
 INCLUDE_ASM("nonmatchings/pspnet_adhoc_auth", func_00003B6C);
-#endif
-
-#if FW_VERSION == 303
-s32 func_00003AA8(struct Unk_func_00003AA8_0 *arg0) {
-    s32 temp_a3;
-    struct Unk_func_00003AA8_var_v1 *var_v1;
-
-    var_v1 = arg0->unk4;
-    temp_a3 = var_v1->unk4F0;
-    if (!(temp_a3 & 0x10)) {
-        var_v1->unk4F0 = (s32) (temp_a3 | 0x10);
-        sceKernelSendMbx(arg0->unk0->unk4, (u8 *)var_v1 + 0x4A0);
-        var_v1 = arg0->unk4;
-    }
-    var_v1->unk4E0 = 0;
-    return 0;
-}
-
-s32 func_00003B00(struct Unk_func_00003B00_0 *arg0) {
-    s32 temp_a3;
-    struct Unk_func_00003B00_var_v1 *var_v1;
-
-    var_v1 = arg0->unk4;
-    temp_a3 = var_v1->unk4F0;
-    if (!(temp_a3 & 0x40)) {
-        var_v1->unk4F0 = (s32) (temp_a3 | 0x40);
-        sceKernelSendMbx(arg0->unk0->unk4, (u8 *)var_v1 + 0x4D0);
-        var_v1 = arg0->unk4;
-    }
-    var_v1->unk4E8 = 0;
-    return 0;
-}
-
-s32 func_00003B58(struct Unk_func_00003B58_0 *arg0) {
-    s32 temp_a3;
-    struct Unk_func_00003B58_var_v1 *var_v1;
-
-    var_v1 = arg0->unk4;
-    temp_a3 = var_v1->unk4F0;
-    if (!(temp_a3 & 0x80)) {
-        var_v1->unk4F0 = (s32) (temp_a3 | 0x80);
-        sceKernelSendMbx(arg0->unk0->unk4, (u8 *)var_v1 + 0x4B8);
-        var_v1 = arg0->unk4;
-    }
-    var_v1->unk4E4 = 0;
-    return 0;
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

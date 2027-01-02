@@ -453,7 +453,7 @@ s32 sceMgrMSMount(void) {
             goto fail;
         }
         if (*info & 0x10) {
-            ret = func_0000A070(ret, (u64 *)((u8 *)info + 0x3C));
+            ret = func_0000A070(ret, (u64 *)((MgrMsInfo *)info)->mediaId);
             if (ret < 0) {
                 goto fail;
             }
@@ -1714,7 +1714,7 @@ s32 sceMgrMSMount(void) {
             goto fail;
         }
         if (*info & 0x10) {
-            ret = func_0000A070(ret, (u64 *)((u8 *)info + 0x3C));
+            ret = func_0000A070(ret, (u64 *)((MgrMsInfo *)info)->mediaId);
             if (ret < 0) {
                 goto fail;
             }
@@ -1728,7 +1728,7 @@ s32 sceMgrMSMount(void) {
         }
         g_mgrMsCtrl.fd = ret;
         if (*info & 0x10) {
-            ret = func_0000A070(ret, (u64 *)((u8 *)info + 0x3C));
+            ret = func_0000A070(ret, (u64 *)((MgrMsInfo *)info)->mediaId);
             if (ret < 0) {
                 goto fail;
             }

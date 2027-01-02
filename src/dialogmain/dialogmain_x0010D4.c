@@ -667,14 +667,14 @@ INCLUDE_RODATA("nonmatchings/dialogmain_x0010D4", D_00009134);
 
 #if FW_VERSION >= 102 && FW_VERSION < 200
 static inline void dmShowWidgetEarly(paf::PhWidget *w) {
-    *((u8 *) w + 0x1FE) = 1;
-    *((u8 *) w + 0x1FF) = 1;
+    w->unk1FE = 1;
+    w->unk1FF = 1;
     w->UpdateCameras();
 }
 
 static inline void dmHideWidgetEarly(paf::PhWidget *w) {
-    *((u8 *) w + 0x1FE) = 0;
-    *((u8 *) w + 0x1FF) = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
 }
 
@@ -1046,7 +1046,7 @@ void func_00002170(void) {
         return;
     }
     paf::SurfaceRCPtr<Rc_00005B74> surf(0);
-    paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+    paf::ImageAttr *attr = &img->attr;
     paf::ImageExtent sz;
     paf::ImageExtent ext = attr->size;
     sz = ext;
@@ -1128,7 +1128,7 @@ extern "C" void func_000026A4(s32 arg0, DmJob *job, s32 arg2, s32 err) {
     float w, h;
 
     if (err == 0) {
-        paf::ImageAttr *attr = (paf::ImageAttr *) ((u8 *) img + 0x2C);
+        paf::ImageAttr *attr = &img->attr;
         paf::ImageExtent sz;
         paf::ImageExtent ext = attr->size;
         sz = ext;
@@ -2090,14 +2090,14 @@ INCLUDE_ASM("nonmatchings/dialogmain_x0010D4", func_00004CE4);
 #endif
 
 static inline void dmShowWidget(paf::PhWidget *w) {
-    *((u8 *) w + 0x1FE) = 1;
-    *((u8 *) w + 0x1FF) = 1;
+    w->unk1FE = 1;
+    w->unk1FF = 1;
     w->UpdateCameras();
 }
 
 static inline void dmHideWidget(paf::PhWidget *w) {
-    *((u8 *) w + 0x1FE) = 0;
-    *((u8 *) w + 0x1FF) = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
 }
 #endif
@@ -2323,8 +2323,8 @@ extern u8 D_00008960_v100;
 #endif
 
 static inline void setWidgetCameraFlags(paf::PhWidget *w, bool flag1FE, bool flag1FF) {
-    *((u8 *) w + 0x1FE) = flag1FE ? 1 : 0;
-    *((u8 *) w + 0x1FF) = flag1FF ? 1 : 0;
+    w->unk1FE = flag1FE ? 1 : 0;
+    w->unk1FF = flag1FF ? 1 : 0;
     w->UpdateCameras();
 }
 
@@ -2445,11 +2445,7 @@ void func_000049C4(paf::View *view) {
         param.unk20 = func_00004650;
         func_000011EC(&param.rco, D_000078E8);
         param.unk34 = 0xFD;
-#if FW_VERSION >= 103
-        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B8);
-#else
-        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B4);
-#endif
+        param.unk3C = DM_MAIN_VIEW->unk1B4;
         param.unk4C = 0xC;
         paf::View::Load(param, 0);
     } else {
@@ -2468,11 +2464,7 @@ void func_000049C4(paf::View *view) {
         param.unk20 = func_000049BC;
         func_000011EC(&param.rco, D_00009108);
         param.unk34 = 2;
-#if FW_VERSION >= 103
-        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B8);
-#else
-        param.unk3C = *(void **) ((u8 *) DM_MAIN_VIEW + 0x1B4);
-#endif
+        param.unk3C = DM_MAIN_VIEW->unk1B4;
         if (D_0000894C == 0) {
             param.unk4C = 0xC;
         } else {

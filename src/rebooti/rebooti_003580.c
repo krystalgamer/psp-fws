@@ -76,7 +76,7 @@ s32 func_000036F4(u8 *buf, u32 size, u32 *newsize) {
         goto cleanup;
     }
     {
-        REBOOTI_MEMCMP(ret, D_00012FE8, (const char *)(buf + 0xD0), 4);
+        REBOOTI_MEMCMP(ret, D_00012FE8, (const char *)&buf[0xD0], 4);
         if (ret != 0) {
             ret = -3;
             goto cleanup;
@@ -112,7 +112,7 @@ s32 func_000036F4(u8 *buf, u32 size, u32 *newsize) {
                 break;
             }
 
-            REBOOTI_MEMCMP(ret, (const char *)buf, (const char *)(D_00015284 + 0xD4), 0x14);
+            REBOOTI_MEMCMP(ret, (const char *)buf, (const char *)&D_00015284[0xD4], 0x14);
             if (ret != 0) {
                 ret = -3;
                 goto restore;

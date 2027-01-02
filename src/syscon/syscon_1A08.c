@@ -1,5 +1,7 @@
-/* cflags: -O2 -frename-registers -mulsw */
-/* cflags[100,102,103,150,151,152]: -O2 -frename-registers -mulsw -fno-math-errno */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags[201,250,260]: -O2 -frename-registers -mulsw -mext */
+/* cflags: -O2 -frename-registers -mulsw -fno-math-errno -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -315,7 +317,7 @@ s32 sceSysconCtrlPower(u32 dev, u32 on) {
     u32 val;
     s32 ret;
 
-    val = ((on & 1) << 23) | __builtin_allegrex_ext(dev, 0, 22);
+    val = ((on & 1) << 23) | (dev & 0x3FFFFF);
     ret = func_0000193C(val, 0x45, 5);
     if (ret >= 0) {
         if (val & 0x200)
@@ -778,7 +780,7 @@ INCLUDE_ASM("nonmatchings/syscon_1A08", sceSyscon_driver_9C4E3CA9);
 s32 func_00002CE4(void) {
     s32 ver = _sceSysconGetBaryonVersion();
     if (__builtin_allegrex_ext(ver, 16, 8) < 0x10) {
-        return __builtin_allegrex_ext(ver, 8, 8) != 1;
+        return ((ver >> 8) & 0xFF) != 1;
     }
     return 2;
 }
@@ -787,7 +789,7 @@ s32 func_00003078(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+    if ((((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 1) || (((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 0x11)) {
         var_s0 = 1;
     }
     return var_s0;
@@ -799,14 +801,14 @@ s32 func_00002CE4(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+    if ((((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 1) || (((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 0x11)) {
         var_s0 = 1;
     }
     return var_s0;
 }
 
 s32 func_00002D34(void) {
-    return __builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) != 1;
+    return ((_sceSysconGetBaryonVersion() >> 8) & 0xFF) != 1;
 }
 #endif
 

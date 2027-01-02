@@ -618,18 +618,18 @@ INCLUDE_ASM("nonmatchings/license_plugin", func_00006C5C);
 INCLUDE_ASM("nonmatchings/license_plugin", func_00006D28);
 
 void func_000071B4(struct Unk_func_000071B4_0 *arg0) {
-    func_00007680((u8 *)arg0 + 0x34, 0);
-    func_00007680((u8 *)arg0 + 0x38, 0);
-    func_00007680((u8 *)arg0 + 0x3C, 0);
-    func_00007680((u8 *)arg0 + 0x40, 0);
-    func_00007680((u8 *)arg0 + 0x44, 0);
-    func_00007680((u8 *)arg0 + 0x48, 0);
-    func_00007680((u8 *)arg0 + 0x4C, 0);
-    func_00007680((u8 *)arg0 + 0x50, 0);
-    func_00007680((u8 *)arg0 + 0x54, 0);
-    func_00007680((u8 *)arg0 + 0x58, 0);
-    func_00007680((u8 *)arg0 + 0x5C, 0);
-    func_00007680((u8 *)arg0 + 0x60, 0);
+    func_00007680(arg0->unk34, 0);
+    func_00007680(arg0->unk38, 0);
+    func_00007680(arg0->unk3C, 0);
+    func_00007680(arg0->unk40, 0);
+    func_00007680(arg0->unk44, 0);
+    func_00007680(arg0->unk48, 0);
+    func_00007680(arg0->unk4C, 0);
+    func_00007680(arg0->unk50, 0);
+    func_00007680(arg0->unk54, 0);
+    func_00007680(arg0->unk58, 0);
+    func_00007680(arg0->unk5C, 0);
+    func_00007680(arg0->unk60, 0);
     arg0->unk30 = -1;
     ((PageManager *) (arg0))->PageManager::Exit();
 }

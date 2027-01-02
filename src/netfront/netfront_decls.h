@@ -646,6 +646,7 @@ struct Unk_func_00014D4C_0 {
     u8 pad0[0x40];
     s32 unk40;
     s32 unk44;
+    u8 unk48[4];
 };
 
 struct Unk_func_000154C8_0 {
@@ -661,6 +662,10 @@ struct Unk_func_000154C8_temp_a0 {
 struct Unk_func_000157BC_1 {
     s32 unk0;
     s8 unk4;
+    u8 pad5[0x23];
+    u8 unk28[4];
+    u8 pad2C[0x20];
+    u8 unk4C[4];
 };
 
 struct Unk_func_000158D8_0 {
@@ -941,7 +946,8 @@ struct Unk_func_0002D43C_0 {
 };
 
 struct Unk_func_0002EE38_temp_v0_2 {
-    u8 pad0[0x3C];
+    u8 pad0[0x14];
+    u8 unk14[0x28];
     s32 unk3C;
 };
 
@@ -1345,6 +1351,9 @@ struct Unk_func_00049AD0_1 {
     M2C_UNK *unk1C;
     M2C_UNK *unk20;
     s32 unk24;
+    u8 unk28[4];
+    u8 pad2C[0x18];
+    u8 unk44[4];
 };
 
 struct Unk_func_00049B6C_0 {
@@ -1357,6 +1366,8 @@ struct Unk_func_0004A8A4_0 {
     s32 unk24;
     s32 unk28;
     s32 unk2C;
+    u8 pad30[0x14];
+    u8 unk44[4];
 };
 
 struct Unk_func_0004BA78_0 {
@@ -1380,6 +1391,8 @@ struct Unk_func_0004BC5C_0 {
 struct Unk_func_0004D2F4_temp_a1 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_0004D814_0 {
@@ -1440,12 +1453,14 @@ struct Unk_func_00052384_0 {
 };
 
 struct Unk_func_00053CCC_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_00053EB8_0 {
-    u8 pad0[0x1820];
+    u8 pad0[0x1808];
+    u8 unk1808[0x18];
     s32 unk1820;
     s32 unk1824;
 };
@@ -1461,22 +1476,26 @@ struct Unk_func_00054024_0 {
 };
 
 struct Unk_func_00055A08_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_00055D80_temp_s0_2 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_00055ECC_temp_s0_2 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_00056018_temp_s0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
@@ -1598,12 +1617,14 @@ struct Unk_func_0005C40C_1 {
 struct Unk_func_0005C4D0_0 {
     u8 pad0[0xC];
     s32 unkC;
+    u8 unk10[4];
 };
 
 struct Unk_func_0005C510_0 {
     u8 pad0[0x8];
     s32 unk8;
     s32 unkC;
+    u8 unk10[4];
 };
 
 struct Unk_func_0005C614_0 {
@@ -1640,22 +1661,26 @@ struct Unk_func_0005C6CC_0 {
 };
 
 struct Unk_func_0005D0EC_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_0005D21C_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_0005D290_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_0005D2C4_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
@@ -1665,7 +1690,8 @@ struct Unk_func_0005D2C4_temp_v0 {
 };
 
 struct Unk_func_0005D3A4_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
@@ -1706,17 +1732,20 @@ struct Unk_func_0005DE50_0 {
 };
 
 struct Unk_func_0005E4D0_temp_s0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_0005E68C_temp_s0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_func_0005E77C_temp_s0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
@@ -1859,7 +1888,7 @@ struct Unk_func_00069388_temp_s0 {
 struct Unk_func_00069388_temp_s1 {
     u8 pad0[0x17EC];
     s32 unk17EC;
-    u8 pad17F0[0x10];
+    u8 unk17F0[0x10];
     s32 unk1800;
 };
 
@@ -1873,7 +1902,7 @@ struct Unk_func_000693F0_temp_s0 {
 struct Unk_func_000693F0_temp_v1 {
     u8 pad0[0x17EC];
     s32 unk17EC;
-    u8 pad17F0[0x10];
+    u8 unk17F0[0x10];
     s32 unk1800;
 };
 
@@ -1894,11 +1923,14 @@ struct Unk_func_00069D78_0 {
 };
 
 struct Unk_func_0006A3FC_1 {
-    u8 pad0[0x4C];
+    u8 pad0[0x8];
+    u8 unk8[0x44];
     s32 unk4C;
     s32 unk50;
     s32 unk54;
     s32 unk58;
+    u8 pad5C[0x2C];
+    u8 unk88[4];
 };
 
 struct Unk_func_0006A5F4_temp_s4 {
@@ -2110,6 +2142,8 @@ struct Unk_func_0008156C_1 {
 struct Unk_func_000819B8_temp_a1 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_000867F4_0 {
@@ -2240,13 +2274,16 @@ struct Unk_func_00096D70_0 {
 };
 
 struct Unk_func_00097564_0 {
-    u8 pad0[0x14];
+    u8 pad0[0x10];
+    u8 unk10[0x4];
     s32 unk14;
 };
 
 struct Unk_func_000975D8_0 {
     u8 pad0[0xC];
     s32 unkC;
+    u8 pad10[0x20];
+    u8 unk30[4];
 };
 
 struct Unk_func_00097650_0 {
@@ -2260,7 +2297,8 @@ struct Unk_func_00097698_0 {
 };
 
 struct Unk_func_000978D4_0 {
-    u8 pad0[0x8];
+    u8 pad0[0x4];
+    u8 unk4[0x4];
     s32 unk8;
 };
 
@@ -2270,17 +2308,21 @@ struct Unk_func_0009790C_0 {
 };
 
 struct Unk_func_00097964_0 {
-    u8 pad0[0x4C];
+    u8 pad0[0x48];
+    u8 unk48[0x4];
     s32 unk4C;
 };
 
 struct Unk_func_000997DC_0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 unk8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_func_0009982C_0 {
-    u8 pad0[0x10];
+    u8 pad0[0xC];
+    u8 unkC[0x4];
     s32 unk10;
 };
 
@@ -2356,6 +2398,7 @@ struct Unk_func_0009B3E4_0 {
     s32 unk1C;
     s32 unk20;
     s32 unk24;
+    u8 unk28[4];
 };
 
 struct Unk_func_0009B454_0 {
@@ -2369,7 +2412,8 @@ struct Unk_func_0009B460_0 {
 };
 
 struct Unk_func_0009B46C_0 {
-    u8 pad0[0x8];
+    u8 pad0[0x4];
+    u8 unk4[0x4];
     s32 unk8;
     s32 unkC;
     s32 unk10;
@@ -2377,7 +2421,7 @@ struct Unk_func_0009B46C_0 {
 
 struct Unk_func_0009CFA0_0 {
     s32 unk0;
-    u8 pad4[0x58];
+    u8 unk4[0x58];
     s32 unk5C;
 };
 
@@ -2411,7 +2455,7 @@ struct Unk_func_0009DC84_0 {
     void *unk0;
     u8 pad4[0x40];
     s32 unk44;
-    u8 pad48[0xC];
+    u8 unk48[0xC];
     s32 unk54;
 };
 
@@ -2475,7 +2519,8 @@ struct Unk_func_000A2B28_0 {
 };
 
 struct Unk_func_000A2B34_0 {
-    u8 pad0[0x6C];
+    u8 pad0[0x4];
+    u8 unk4[0x68];
     s32 unk6C;
 };
 
@@ -2641,7 +2686,8 @@ struct Unk_func_000BE6D4_0 {
 };
 
 struct Unk_func_000BEAE4_0 {
-    u8 pad0[0x42C];
+    u8 pad0[0x410];
+    u8 unk410[0x1C];
     s32 unk42C;
 };
 
@@ -2663,15 +2709,16 @@ struct Unk_func_000BEEE0_0 {
 struct Unk_func_000BF224_1 {
     s32 unk0;
     s32 unk4;
-    u8 pad8[0x4];
+    u8 unk8[0x4];
     void ****unkC;
 };
 
 struct Unk_func_000BF3D0_0 {
     s32 unk0;
-    u8 pad4[0x10];
+    u8 unk4[0x10];
     s32 unk14;
-    u8 pad18[0x480];
+    u8 pad18[0x64];
+    u8 unk7C[0x41C];
     s32 unk498;
     s32 unk49C;
     s32 unk4A0;
@@ -2882,7 +2929,8 @@ struct Unk_func_000D4718_1 {
 };
 
 struct Unk_func_000D5418_0 {
-    u8 pad0[0x40];
+    u8 pad0[0x30];
+    u8 unk30[0x10];
     s32 unk40;
 };
 
@@ -3557,6 +3605,8 @@ struct Unk_sceHVNetfront_Module_092E2C73_temp_v1 {
 struct Unk_sceHVNetfront_Module_0ABF34A9_temp_s1 {
     u8 pad0[0x4C];
     s32 unk4C;
+    u8 pad50[0x50];
+    u8 unkA0[4];
 };
 
 struct Unk_sceHVNetfront_Module_0EF6CBAE_0 {
@@ -3618,6 +3668,8 @@ struct Unk_sceHVNetfront_Module_2B314C92_temp_v1 {
 struct Unk_sceHVNetfront_Module_2B3ECF44_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_sceHVNetfront_Module_2BB00E05_temp_v0 {
@@ -3685,6 +3737,8 @@ struct Unk_sceHVNetfront_Module_4B122153_0 {
 struct Unk_sceHVNetfront_Module_4B5CEB81_temp_a1 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_sceHVNetfront_Module_4C96FA60_0 {
@@ -3750,6 +3804,8 @@ struct Unk_sceHVNetfront_Module_5E44B688_temp_v0 {
 struct Unk_sceHVNetfront_Module_692B427C_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_sceHVNetfront_Module_6A6AB360_0 {
@@ -3831,7 +3887,8 @@ struct Unk_sceHVNetfront_Module_7C5BAB1D_temp_s0 {
 };
 
 struct Unk_sceHVNetfront_Module_7D655E00_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
@@ -3916,13 +3973,16 @@ struct Unk_sceHVNetfront_Module_9FDE9873_0 {
 };
 
 struct Unk_sceHVNetfront_Module_A03FCFFE_0 {
-    u8 pad0[0x10];
+    u8 pad0[0x4];
+    u8 unk4[0xC];
     s16 unk10;
 };
 
 struct Unk_sceHVNetfront_Module_A86CAFDE_temp_a0 {
     u8 pad0[0x4];
     s32 unk4;
+    u8 pad8[0x4];
+    u8 unkC[4];
 };
 
 struct Unk_sceHVNetfront_Module_B23D7F7F_temp_v0 {
@@ -4034,6 +4094,8 @@ struct Unk_sceHVNetfront_Module_D42BFA17_0 {
     void (*unkC)(void *, s32);
     M2C_UNK *unk10;
     void (*unk14)();
+    u8 pad18[0xC];
+    u8 unk24[4];
 };
 
 struct Unk_sceHVNetfront_Module_D5F20A4D_1 {
@@ -4051,7 +4113,9 @@ struct Unk_sceHVNetfront_Module_E31B0CF8_temp_v1 {
 };
 
 struct Unk_sceHVNetfront_Module_E330BB9F_0 {
-    u8 pad0[0x4E0];
+    u8 pad0[0x40];
+    u8 unk40[0x46C];
+    u8 unk4AC[0x34];
     s32 **unk4E0;
 };
 

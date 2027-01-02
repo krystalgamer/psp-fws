@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[102,103]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -mext */
 #include "common.h"
 #include "syscon_legacy_decls.h"
 
@@ -74,7 +76,7 @@ s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysco
         D_00004600.queue[0][prio] = packet;
         D_00004600.queue[1][prio] = packet;
     } else if (flags & 1) {
-        if (__builtin_allegrex_ext(head->status, 17, 2) == 0) {
+        if (((head->status >> 17) & 3) == 0) {
             packet->next = head;
             D_00004600.queue[0][prio] = packet;
         } else {

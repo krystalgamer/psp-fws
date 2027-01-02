@@ -1,4 +1,5 @@
-/* cflags[103,150,151,152]: -O2 -frename-registers */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[103,150]: 1.5.1-nocmov */
 /* cflags: -O2 -frename-registers -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
@@ -165,7 +166,7 @@ void _sceGeFinishInterrupt(u32 attr, u32 unk1, s32 arg2) {
     {
         u32 off = (u32)dl - (u32)&g_AwQueue.lists[0];
         u32 id = off >> 10;
-        sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[id], 1 << __builtin_allegrex_ext(off, 5, 5));
+        sceKernelSetEventFlag(g_AwQueue.listEvFlagIds[id], 1 << ((off >> 5) & 0x1F));
     }
 #endif
     if (next != NULL) {
@@ -244,7 +245,7 @@ void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
         endCmd = *(volatile u32 *)0xBD400108;
         endCmd = ((u32 *)(endCmd + 0x40000000))[-1];
 #if FW_VERSION < 150
-        switch (__builtin_allegrex_ext(sigCmd, 16, 8)) {
+        switch ((sigCmd >> 16) & 0xFF) {
 #else
         switch ((sigCmd >> 16) & 0xFF) {
 #endif
@@ -344,8 +345,8 @@ void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
             u32 *cmdPtr = (u32 *)*(volatile u32 *)0xBD400108 - 2;
             u32 addr = (u32)cmdPtr + ((sigCmd << 16) | (endCmd & 0xFFFF));
             u32 id = (sigCmd >> 16) & 0xFF;
-            u32 bufWidth = __builtin_allegrex_ext(endCmd, 16, 8);
-            u32 op0 = ((id + 0xA0) << 24) | __builtin_allegrex_ext(addr, 0, 24);
+            u32 bufWidth = (endCmd >> 16) & 0xFF;
+            u32 op0 = ((id + 0xA0) << 24) | (addr & 0xFFFFFF);
             u32 op1 = ((id + 0xA1) << 24) | ((addr >> 24) << 16) | bufWidth;
             _sceGeRunCmdPair(cmdPtr, op0, op1);
             break;
@@ -354,8 +355,8 @@ void _sceGeListInterrupt(u32 attr, u32 unk1, s32 arg2) {
             /* same for CBP/CBW */
             u32 *cmdPtr = (u32 *)*(volatile u32 *)0xBD400108 - 2;
             u32 addr = (u32)cmdPtr + ((sigCmd << 16) | (endCmd & 0xFFFF));
-            u32 op0 = 0xB0000000 | __builtin_allegrex_ext(addr, 0, 24);
-            u32 op1 = 0xB1000000 | ((addr >> 24) << 16) | __builtin_allegrex_ext(endCmd, 16, 8);
+            u32 op0 = 0xB0000000 | (addr & 0xFFFFFF);
+            u32 op1 = 0xB1000000 | ((addr >> 24) << 16) | ((endCmd >> 16) & 0xFF);
             _sceGeRunCmdPair(cmdPtr, op0, op1);
             break;
         }

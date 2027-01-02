@@ -1018,7 +1018,7 @@
     "Unk_func_00000314_1": "struct Unk_func_00000314_1 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n};",
     "Unk_func_0000035C_0": "struct Unk_func_0000035C_0 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n};",
     "Unk_func_00000784_1": "struct Unk_func_00000784_1 {\n    u8 pad0[0x4];\n    s32 unk4;\n    s32 unk8;\n};",
-    "Unk_func_00000EE0_0": "struct Unk_func_00000EE0_0 {\n    u8 pad0[0x8];\n    s32 unk8;\n};",
+    "Unk_func_00000EE0_0": "struct Unk_func_00000EE0_0 {\n    u8 pad0[0x4];\n    u8 unk4[0x4];\n    s32 unk8;\n};",
     "Unk_func_00001C68_0": "struct Unk_func_00001C68_0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
     "Unk_func_00001C68_temp_a0": "struct Unk_func_00001C68_temp_a0 {\n    s32 unk0;\n    s32 unk4;\n    s32 unk8;\n};",
     "Unk_func_00006898_0": "struct Unk_func_00006898_0 {\n    u8 pad0[0x1D0];\n    s32 unk1D0;\n};",

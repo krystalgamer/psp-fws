@@ -1,8 +1,6 @@
 /* compiler[270,271]: 1.9.2 */
-/* cflags[270,271]: -O2 -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "usbcam_decls.h"
@@ -457,7 +455,7 @@ INCLUDE_ASM("nonmatchings/usbcam", sceUsbCamSetResolution);
 INCLUDE_ASM("nonmatchings/usbcam", sceUsbCamAutoImageReverseSW);
 
 s32 sceUsbCamGetAutoImageReverseState(void) {
-    return __builtin_allegrex_ext(D_0000BC1C, 0xC, 1);
+    return (D_0000BC1C >> 12) & 1;
 }
 
 INCLUDE_ASM("nonmatchings/usbcam", sceUsbCamUnregisterLensRotationCallback);

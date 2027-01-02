@@ -506,11 +506,11 @@ class Image {
 public:
     ~Image();
     u8 unk0[0x2C];
-    ImageExtent size; /* 0x2C */
+    ImageAttr attr; /* 0x2C */
     static Image *Open(const char *path, void *buf, ImageFormat fmt, unsigned int a, unsigned int b);
     int SetExtent(const ImageExtent &ext, OpResizeType type);
     ImageBuffer ToBuffer(bool);
-    ImageExtent GetSize() const { return size; }
+    ImageExtent GetSize() const { return attr.size; }
 };
 }
 }

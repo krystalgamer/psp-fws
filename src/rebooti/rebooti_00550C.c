@@ -4711,7 +4711,7 @@ s32 func_0000E748(SceIoIob *iob, u8 *buf, u32 len) {
         return ret;
     }
     if (len & (dev->pageSize - 1)) {
-        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, *(u32 *)((u8 *)dev + 0x1A0) - 1);
+        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, dev->blockSize - 1);
         return 0x80010016;
     }
     nPages = len / dev->pageSize;

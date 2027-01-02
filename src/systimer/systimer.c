@@ -1,9 +1,9 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
-/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[150]: 1.5.1-nocmov */
 /* cflags[100,102,103]: -O2 */
-/* cflags: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -mext */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
 #include "systimer_decls.h"
 
@@ -34,7 +34,7 @@ s32 sceSTimerAlloc(void) {
         SceSTimerInfo *timer = &g_timerCB.SYSTMR[i];
         if (g_timerCB.SYSTMR[i].timid == -1) {
             _initTimer(timer);
-            id = __builtin_allegrex_ext((g_timerCB.nextid << 2) | i, 0, 31);
+            id = ((g_timerCB.nextid << 2) | i) & 0x7FFFFFFF;
             g_timerCB.nextid += 7;
             timer->timid = id;
             ret = id;
@@ -58,7 +58,7 @@ s32 systimerhandler(s32 arg0, SceSTimerInfo *timer, s32 arg2) {
         return -1;
     }
     data = timer->regadr->timerData;
-    cycle = __builtin_allegrex_ext(data, 0, 22);
+    cycle = data & 0x3FFFFF;
     intrCount = data >> 24;
     if (timer->prev_tmcy != 0) {
         intrCount--;

@@ -144,7 +144,7 @@ Class_0001EF10::~Class_0001EF10() {
     func_00005D08((s32) this);
     func_0000640C((s32) this);
     this->unkAF = 0;
-    ((Class_0001EF20 *) ((u8 *) this + 0x90))->Class_0001EF20::~Class_0001EF20();
+    ((Class_0001EF20 *) this->unk90)->Class_0001EF20::~Class_0001EF20();
 }
 
 INCLUDE_ASM("nonmatchings/music_common_0043C0", func_000055C8);

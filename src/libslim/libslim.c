@@ -58,7 +58,7 @@ void func_00000308(s32 arg0, void **arg1) {
     struct Unk_func_00000308_temp_a1 *temp_a1;
 
     temp_a1 = *arg1;
-    func_00000228(arg0, (s32) ((u8 *)temp_a1 + 0xC), temp_a1->unk4);
+    func_00000228(arg0, (s32) temp_a1->unkC, temp_a1->unk4);
 }
 
 INCLUDE_ASM("nonmatchings/libslim", func_0000032C);
@@ -1497,28 +1497,28 @@ void func_00009B04(void **arg0) {
     struct Unk_func_00009B04_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
-    func_00002B90((u8 *)temp_a0 + 0xC, temp_a0->unk4);
+    func_00002B90(temp_a0->unkC, temp_a0->unk4);
 }
 
 void func_00009B28(void **arg0, s32 *arg1) {
     struct Unk_func_00009B28_temp_s0 *temp_s0;
 
     temp_s0 = *arg0;
-    func_00002DE4((s32) ((u8 *)temp_s0 + 0xC), temp_s0->unk4, *arg1, sceHVSlim_Library_3EDA77E7(arg1));
+    func_00002DE4((s32) temp_s0->unkC, temp_s0->unk4, *arg1, sceHVSlim_Library_3EDA77E7(arg1));
 }
 
 void func_00009B74(void **arg0, s32 arg1, s32 arg2) {
     struct Unk_func_00009B74_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
-    func_00002DE4((s32) ((u8 *)temp_a0 + 0xC), temp_a0->unk4, arg1, arg2);
+    func_00002DE4((s32) temp_a0->unkC, temp_a0->unk4, arg1, arg2);
 }
 
 void func_00009BA4(void **arg0, s32 arg1, s32 arg2) {
     struct Unk_func_00009BA4_temp_a0 *temp_a0;
 
     temp_a0 = *arg0;
-    func_00002E7C((s32) ((u8 *)temp_a0 + 0xC), temp_a0->unk4, arg1, arg2);
+    func_00002E7C((s32) temp_a0->unkC, temp_a0->unk4, arg1, arg2);
 }
 
 INCLUDE_ASM("nonmatchings/libslim", func_00009BD4);
@@ -2192,7 +2192,7 @@ void func_000137FC(struct Unk_func_000137FC_0 *arg0) {
 }
 
 void func_00013808(struct Unk_func_00013808_0 *arg0) {
-    func_000124AC((s32) ((u8 *)arg0 + 4), arg0->unk6C, 0);
+    func_000124AC((s32) arg0->unk4, arg0->unk6C, 0);
 }
 
 void func_0001382C(struct Unk_func_000137FC_0 *arg0) {

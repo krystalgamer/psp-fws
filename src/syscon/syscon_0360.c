@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw -mext -fno-if-conversion */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -mext */
 #include "common.h"
 #include "syscon_decls.h"
 
@@ -62,7 +64,7 @@ s32 func_00000360(s32 ev, void *argp) {
             callSysconCallback(1, (st >> 4) & 1);
         }
         if (tmp & 0x08) {
-            callSysconCallback(2, ((st ^ 8) >> 3) & 1);
+            callSysconCallback(2, !(st & 8));
         }
         if (tmp & 0x01) {
             callSysconCallback(3, st & 1);
@@ -88,7 +90,7 @@ s32 func_00000360(s32 ev, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(4, on);
             }
-            on = ((pkt->rx[4] ^ 0x40) >> 6) & 1;
+            on = !(pkt->rx[4] & 0x40);
             if (((D_00004600.baryonVersion >> 8) & 0xFF) == 1 || ((D_00004600.baryonVersion >> 8) & 0xFF) == 0x11) {
                 on = 1;
             }
@@ -97,7 +99,7 @@ s32 func_00000360(s32 ev, void *argp) {
             if (old == -1 || old != on) {
                 callSysconCallback(5, on);
             }
-            on = ((pkt->rx[4] ^ 0x20) >> 5) & 1;
+            on = !(pkt->rx[4] & 0x20);
             old = (s8)D_00004600.unk3A;
             D_00004600.unk3A = on;
             if (old == -1 || old != on) {

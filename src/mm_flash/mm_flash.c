@@ -47,7 +47,7 @@ void func_00000520(struct Unk_func_00000520_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk0 = 0;
     arg0->unk8 = 0;
-    func_0000050C((u8 *)arg0 + 0xC);
+    func_0000050C(arg0->unkC);
     arg0->unk1C = 0;
 }
 
@@ -55,7 +55,7 @@ void func_00000558(struct Unk_func_00000558_0 *arg0) {
     arg0->unk4 = 0;
     arg0->unk0 = 0;
     arg0->unk8 = 0;
-    func_0000050C((u8 *)arg0 + 0xC);
+    func_0000050C(arg0->unkC);
     arg0->unk1C = 0;
 }
 
@@ -303,7 +303,7 @@ void func_00008FBC(struct Unk_func_00008FBC_0 *arg0) {
     if (arg0->unk38 != 0) {
 
     } else {
-        func_0006235C((u8 *)arg0 + 0x18, 0);
+        func_0006235C(arg0->unk18, 0);
     }
 }
 

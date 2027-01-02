@@ -59,13 +59,13 @@ s32 sceSysconInit(void) {
     }
     if (func_00002D34()) {
         sceSysconGetPowerStatus(&powerStatus);
-        D_00004600.unk44 = __builtin_allegrex_ext(powerStatus, 9, 1);
-        D_00004600.unk45 = __builtin_allegrex_ext(powerStatus, 12, 1);
-        D_00004600.unk46 = __builtin_allegrex_ext(powerStatus, 20, 1);
-        D_00004600.unk47 = __builtin_allegrex_ext(powerStatus, 1, 1);
-        D_00004600.unk48 = __builtin_allegrex_ext(powerStatus, 2, 1);
-        D_00004600.unk49 = __builtin_allegrex_ext(powerStatus, 3, 1);
-        D_00004600.unk4A = __builtin_allegrex_ext(powerStatus, 19, 1);
+        D_00004600.unk44 = (powerStatus >> 9) & 1;
+        D_00004600.unk45 = (powerStatus >> 12) & 1;
+        D_00004600.unk46 = (powerStatus >> 20) & 1;
+        D_00004600.unk47 = (powerStatus >> 1) & 1;
+        D_00004600.unk48 = (powerStatus >> 2) & 1;
+        D_00004600.unk49 = (powerStatus >> 3) & 1;
+        D_00004600.unk4A = (powerStatus >> 19) & 1;
         D_00004600.unk4B = (D_00004600.unk4E >> 2) & 1;
     } else {
         D_00004600.unk44 = 0;
@@ -102,16 +102,16 @@ s32 sceSysconResume(s32 *arg0)
     D_00004600.msWait = 0;
     D_00004600.msWaitStart = sceKernelGetSystemTimeLow();
     D_00004600.unk44 = 0;
-    D_00004600.unk45 = __builtin_allegrex_ext(arg0[8], 21, 1);
-    D_00004600.unk46 = __builtin_allegrex_ext(arg0[6], 1, 1);
+    D_00004600.unk45 = (arg0[8] >> 21) & 1;
+    D_00004600.unk46 = (arg0[6] >> 1) & 1;
     D_00004600.unk47 = 1;
     D_00004600.unk48 = 1;
     D_00004600.unk49 = 1;
     D_00004600.unk4A = 1;
-    D_00004600.unk4B = __builtin_allegrex_ext(arg0[6], 2, 1);
-    D_00004600.unk40 = __builtin_allegrex_ext(arg0[8], 15, 1);
-    D_00004600.unk41 = __builtin_allegrex_ext(~arg0[8], 14, 1);
-    D_00004600.unk42 = __builtin_allegrex_ext(~arg0[8], 13, 1);
-    D_00004600.unk43 = __builtin_allegrex_ext(arg0[8], 20, 1);
+    D_00004600.unk4B = (arg0[6] >> 2) & 1;
+    D_00004600.unk40 = (arg0[8] >> 15) & 1;
+    D_00004600.unk41 = (~arg0[8] >> 14) & 1;
+    D_00004600.unk42 = (~arg0[8] >> 13) & 1;
+    D_00004600.unk43 = (arg0[8] >> 20) & 1;
     return 0;
 }

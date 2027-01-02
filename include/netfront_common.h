@@ -92,10 +92,13 @@ typedef struct NfBrowserCtx {
     void *unk3C;
     u8 pad40[0x2C];
     s32 unk6C;
-    u8 pad70[0x30];
+    u8 pad70[0x20];
+    u8 unk90[0x10];
     s16 pool90Offset;
     s16 unkA2;
-    u8 padA4[0xAA8];
+    u8 padA4[0x89C];
+    u8 unk940[0x148];
+    u8 unkA88[0xC4];
     NfPeerHost *peerHost;
     s32 unkB50;
     s32 unkB54;
@@ -318,7 +321,8 @@ typedef struct NfWwwObj {
     s32 unkD8;
     u8 padDC[0xC0];
     s32 unk19C;
-    u8 pad1A0[0x48];
+    u8 pad1A0[0x34];
+    u8 unk1D4[0x14];
     s32 unk1E8;
     s32 unk1EC;
     u8 pad1F0[0x1C];
@@ -340,7 +344,8 @@ typedef struct NfWwwObj {
     s32 unk270;
     u8 pad274[0x4];
     void *unk278;
-    u8 pad27C[0xC];
+    u8 pad27C[0x4];
+    u8 unk280[0x8];
     s16 unk288;
     u8 pad28A[0x246];
     void *unk4D0;
@@ -348,7 +353,8 @@ typedef struct NfWwwObj {
     void *unk54C;
     u8 pad550[0xF0];
     s32 unk640;
-    u8 pad644[0x4E4];
+    u8 pad644[0x44C];
+    u8 unkA90[0x98];
     s32 unkB28;
     s32 unkB2C;
     s32 unkB30;
@@ -415,7 +421,8 @@ typedef struct NfNetObj {
     void *unk24;
     u8 pad28[0x10];
     s32 unk38;
-    u8 pad3C[0x14];
+    u8 pad3C[0x4];
+    u8 unk40[0x10];
     s32 unk50;
     u8 pad54[0xC];
     s32 unk60;

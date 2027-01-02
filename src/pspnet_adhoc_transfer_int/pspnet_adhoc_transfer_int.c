@@ -135,7 +135,7 @@ s32 func_00001984(struct Unk_func_00001984_0 *arg0, M2C_UNK arg1, s32 arg2, M2C_
     if ((arg2 == 0) || (temp_v0 = func_000004E4(arg2), arg0->unk8 = temp_v0, var_v1 = -1, (temp_v0 != 0))) {
         arg0->unk4 = arg2;
         sceNetMemcpy(arg0->unk8, arg3, arg2);
-        sceNetMemcpy((s32) ((u8 *)arg0 + 0xC), arg1, 6);
+        sceNetMemcpy((s32) arg0->unkC, arg1, 6);
         var_v1 = 0;
     }
     return var_v1;

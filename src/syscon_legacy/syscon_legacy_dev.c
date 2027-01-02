@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw -fno-math-errno */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[102,103]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -fno-math-errno -mext */
 #include "common.h"
 #include "syscon_legacy_decls.h"
 
@@ -394,7 +396,7 @@ s32 sceSysconCtrlPower(u32 dev, u32 on) {
     u32 val;
     s32 ret;
 
-    val = ((on & 1) << 23) | __builtin_allegrex_ext(dev, 0, 22);
+    val = ((on & 1) << 23) | (dev & 0x3FFFFF);
     ret = func_0000193C(val, 0x45, 5);
     if (ret >= 0) {
         if (val & 0x200)
@@ -854,14 +856,14 @@ s32 func_00002CE4(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    if ((__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 1) || (__builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) == 0x11)) {
+    if ((((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 1) || (((_sceSysconGetBaryonVersion() >> 8) & 0xFF) == 0x11)) {
         var_s0 = 1;
     }
     return var_s0;
 }
 
 s32 func_00002D34(void) {
-    return __builtin_allegrex_ext(_sceSysconGetBaryonVersion(), 8, 8) != 1;
+    return ((_sceSysconGetBaryonVersion() >> 8) & 0xFF) != 1;
 }
 
 s32 sceSysconGetDigitalKey(s8 *key) {

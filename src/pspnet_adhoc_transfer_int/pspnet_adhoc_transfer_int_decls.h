@@ -13,6 +13,7 @@ struct Unk_func_00001984_0 {
     u8 pad0[0x4];
     s32 unk4;
     s32 unk8;
+    u8 unkC[6]; /* MAC address */
 };
 
 extern s32 D_00002410;

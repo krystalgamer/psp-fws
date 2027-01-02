@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -79,7 +81,7 @@ s32 sceSysconCmdExecAsync(SceSysconPacket *packet, u32 flags, s32 (*cb)(SceSysco
         D_00004600.queue[0][prio] = packet;
         D_00004600.queue[1][prio] = packet;
     } else if (flags & 1) {
-        if (__builtin_allegrex_ext(head->status, 17, 2) == 0) {
+        if (((head->status >> 17) & 3) == 0) {
             packet->next = head;
             D_00004600.queue[0][prio] = packet;
         } else {
@@ -316,17 +318,17 @@ s32 sceSysconResume(s32 *arg0)
 #endif
     D_00004600.unk28 = sceKernelGetSystemTimeLow();
     D_00004600.unk3C = 0;
-    D_00004600.unk3D = __builtin_allegrex_ext(arg0[8], 21, 1);
-    D_00004600.unk3E = __builtin_allegrex_ext(arg0[6], 1, 1);
+    D_00004600.unk3D = (arg0[8] >> 21) & 1;
+    D_00004600.unk3E = (arg0[6] >> 1) & 1;
     D_00004600.unk3F = 1;
     D_00004600.unk40 = 1;
     D_00004600.unk41 = 1;
     D_00004600.unk42 = 1;
-    D_00004600.unk43 = __builtin_allegrex_ext(arg0[6], 2, 1);
-    D_00004600.unk38 = __builtin_allegrex_ext(arg0[8], 15, 1);
-    D_00004600.unk39 = __builtin_allegrex_ext(~arg0[8], 14, 1);
-    D_00004600.unk3A = __builtin_allegrex_ext(~arg0[8], 13, 1);
-    D_00004600.unk3B = __builtin_allegrex_ext(arg0[8], 20, 1);
+    D_00004600.unk43 = (arg0[6] >> 2) & 1;
+    D_00004600.unk38 = (arg0[8] >> 15) & 1;
+    D_00004600.unk39 = (~arg0[8] >> 14) & 1;
+    D_00004600.unk3A = (~arg0[8] >> 13) & 1;
+    D_00004600.unk3B = (arg0[8] >> 20) & 1;
     return 0;
 }
 

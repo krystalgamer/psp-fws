@@ -426,7 +426,7 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000011F0);
 
 #if FW_VERSION == 282
 void func_00001120(struct Unk_func_00001120_0 *arg0) {
-    func_000021C8((u8 *)arg0 + 0xC, arg0->unk24);
+    func_000021C8(arg0->unkC, arg0->unk24);
 }
 #endif
 
@@ -577,7 +577,7 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_000020C4);
 INCLUDE_ASM("nonmatchings/dd_helper_utility", _ZN14Class_00006420D1Ev);
 #else
 Class_00004AC8_2::~Class_00004AC8_2() {
-    func_00002A68((s32) ((u8 *) (u8 *) this + 8));
+    func_00002A68((s32) this->unk08);
 }
 #endif
 
@@ -889,13 +889,13 @@ INCLUDE_ASM("nonmatchings/dd_helper_utility", func_00003E00);
 
 #if FW_VERSION >= 300
 Class_00004AF0::~Class_00004AF0() {
-    func_00000790((s32) ((u8 *) this + 0x10));
-    func_00000790((s32) ((u8 *) this + 4));
+    func_00000790((s32) this->unk10);
+    func_00000790((s32) this->unk04);
 }
 #else
 Class_00004AF0::~Class_00004AF0() {
-    func_00000790((s32) ((u8 *) (u8 *) this + 0x10));
-    func_00000790((s32) ((u8 *) (u8 *) this + 4));
+    func_00000790((s32) this->unk10);
+    func_00000790((s32) this->unk04);
 }
 #endif
 

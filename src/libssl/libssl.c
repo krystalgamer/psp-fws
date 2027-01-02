@@ -421,9 +421,9 @@ s32 func_000054B4(SslConn *arg0) {
 
     arg0->unk0 = 0;
     arg0->unk8 = 0;
-    func_00003440((s32) (((u8 *)arg0) + 0xC));
-    func_00003440((s32) (((u8 *)arg0) + 0x20));
-    temp_v0 = func_00003440((s32) (((u8 *)arg0) + 0x34));
+    func_00003440((s32) &arg0->unkC);
+    func_00003440((s32) &arg0->unk20);
+    temp_v0 = func_00003440((s32) arg0->unk34);
     arg0->init_off = 0;
     return temp_v0;
 }
@@ -582,8 +582,8 @@ M2C_UNK *func_0000AEC4(void) {
 
 void func_0000AED0(struct Unk_func_0000AED0_0 *arg0) {
     arg0->unk0 = 0;
-    func_00029D1C((s32) ((u8 *)arg0 + 0x54), 0, 0x40);
-    func_00029D1C((s32) ((u8 *)arg0 + 0x14), 0, 0x40);
+    func_00029D1C((s32) arg0->unk54, 0, 0x40);
+    func_00029D1C((s32) arg0->unk14, 0, 0x40);
     arg0->unk4 = 0;
     arg0->unk8 = 0;
     arg0->unkC = 0;
@@ -615,7 +615,7 @@ void func_0000B298(SslMd5Ctx *arg0) {
     arg0->Nl = 0;
     arg0->Nh = 0;
     arg0->num = 0;
-    func_00029D1C((s32) (((u8 *)arg0) + 0x18), 0, 0x40);
+    func_00029D1C((s32) arg0->data, 0, 0x40);
 }
 #endif
 
@@ -2942,8 +2942,8 @@ void *func_0001D3A0(void) {
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         func_00029D1C((s32) temp_v0, 0, 0xAC);
-        func_00001210((u8 *)temp_v0 + 0x4C, 0, 0, 0);
-        func_00001210((u8 *)temp_v0 + 0x28, 0, 0, 0);
+        func_00001210(temp_v0->unk4C, 0, 0, 0);
+        func_00001210(temp_v0->unk28, 0, 0, 0);
         temp_v0->unk98 = 0;
         temp_v0->unkA4 = 0;
         temp_v0->unkA8 = 1;

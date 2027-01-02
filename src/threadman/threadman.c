@@ -4,7 +4,10 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -g -fno-builtin */
-/* cflags[150]: -O2 -g -frename-registers -fno-builtin */
+/* 1.50: compiler-generated ext (func_00007750, 0x7D98) but no movz/movn in the whole module, where the normal
+   1.5.1 with -mext emits them: the 1.5.1 without conditional moves */
+/* compiler[150]: 1.5.1-nocmov */
+/* cflags[150]: -O2 -g -frename-registers -fno-builtin -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "threadman_decls.h"
@@ -6700,7 +6703,7 @@ SceUID sceKernelCreateMsgPipe(const char *name, s32 part, u32 attr, s32 size, vo
     }
     memid = 0;
     if (size != 0) {
-        memid = sceKernelAllocPartitionMemory(part, "threadman mpipe", __builtin_allegrex_ext(attr, 14, 1), size, NULL);
+        memid = sceKernelAllocPartitionMemory(part, "threadman mpipe", ((attr >> 14) & 1), size, NULL);
         if (memid <= 0) {
             sceKernelCpuResumeIntr(intr);
             setK1(oldK1);
@@ -7119,7 +7122,7 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipe);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipeCB);
 #endif
 
-#if FW_VERSION == 151 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 func_00007750(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *resultSize, s32 *timeout) {
     SceKernelSysClock clock;
     SceSysmemUidCB *uid;
@@ -7273,10 +7276,6 @@ s32 func_00007750(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *
     setK1(oldK1);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_00007750);
 #endif
 
 #if FW_VERSION < 150
@@ -7835,12 +7834,12 @@ s32 func_00008878(SceSysmemUidCB *cb) {
         SceThread *th = wq->waitQueue.next;
         while (th != (SceThread *)&wq->waitQueue) {
             u32 avail = mp->bufSize - mp->usedSize;
-            u32 req = *(u32 *)((u8 *)th + 0x28);
+            u32 req = th->wait.mpp.size;
             u32 n = req;
             u32 mode;
             if (avail < req)
                 n = avail;
-            mode = *(u32 *)((u8 *)th + 0x34);
+            mode = th->wait.mpp.mode;
             if (mode == 1 && n > 0)
                 goto do_copy;
             if (mode != 0)
@@ -7850,13 +7849,13 @@ s32 func_00008878(SceSysmemUidCB *cb) {
         do_copy:
             {
                 u32 rem;
-                u32 *outLen;
-                func_0000860C(mp, *(u8 **)((u8 *)th + 0x24), n);
-                rem = *(u32 *)((u8 *)th + 0x28) - n;
-                *(u32 *)((u8 *)th + 0x28) = rem;
-                outLen = *(u32 **)((u8 *)th + 0x30);
+                s32 *outLen;
+                func_0000860C(mp, th->wait.mpp.buf, n);
+                rem = th->wait.mpp.size - n;
+                th->wait.mpp.size = rem;
+                outLen = th->wait.mpp.resultSize;
                 if (outLen != NULL) {
-                    *outLen = *(u32 *)((u8 *)th + 0x2C) - rem;
+                    *outLen = th->wait.mpp.total - rem;
                 }
                 woke += func_00000268(th);
             }
@@ -7992,7 +7991,7 @@ SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, vo
 #if FW_VERSION < 150
     heapId = sceKernelCreateHeap(part, size, (attr >> 13) & 2, name);
 #else
-    heapId = sceKernelCreateHeap(part, size, __builtin_allegrex_ext(attr, 14, 1) << 1, name);
+    heapId = sceKernelCreateHeap(part, size, ((attr >> 14) & 1) << 1, name);
 #endif
     vpl->heapId = heapId;
     if (heapId <= 0) {
@@ -8699,7 +8698,7 @@ SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s3
 #if FW_VERSION < 150
     memId = sceKernelAllocPartitionMemory(part, name, (attr >> 14) & 1, stride * blocks, NULL);
 #else
-    memId = sceKernelAllocPartitionMemory(part, name, __builtin_allegrex_ext(attr, 14, 1), stride * blocks, NULL);
+    memId = sceKernelAllocPartitionMemory(part, name, ((attr >> 14) & 1), stride * blocks, NULL);
 #endif
     if (memId <= 0) {
         sceKernelFreeHeapMemory(g_threadmanInfo.heapId, info);
@@ -14578,7 +14577,7 @@ SceUID sceKernelCreateThread(const char *name, void *entry, s32 initPriority, u3
     }
 
     if (k1IsUserMode()) {
-        attr = __builtin_allegrex_ext(attr, 0, 27);
+        attr = (attr & 0x7FFFFFF);
         attr |= g_threadmanInfo.currentThread->attr & 0xF0000000;
     }
 

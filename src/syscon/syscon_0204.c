@@ -1,4 +1,6 @@
-/* cflags: -O2 -frename-registers -mulsw */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[100,102,103,150]: 1.5.1-nocmov */
+/* cflags: -O2 -frename-registers -mulsw -mext */
 /* compiler[271]: 1.9.2 */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 #include "common.h"
@@ -40,17 +42,17 @@ s32 func_00000204(s32 ev, char *name, void *param) {
 #endif
         D_00004600.unk28 = sceKernelGetSystemTimeLow();
         D_00004600.unk3C = 0;
-        D_00004600.unk3D = __builtin_allegrex_ext(p[8], 21, 1);
-        D_00004600.unk3E = __builtin_allegrex_ext(p[6], 1, 1);
+        D_00004600.unk3D = (p[8] >> 21) & 1;
+        D_00004600.unk3E = (p[6] >> 1) & 1;
         D_00004600.unk3F = 1;
         D_00004600.unk40 = 1;
         D_00004600.unk41 = 1;
         D_00004600.unk42 = 1;
-        D_00004600.unk43 = __builtin_allegrex_ext(p[6], 2, 1);
-        D_00004600.unk38 = __builtin_allegrex_ext(p[8], 15, 1);
-        D_00004600.unk39 = __builtin_allegrex_ext(~p[8], 14, 1);
-        D_00004600.unk3A = __builtin_allegrex_ext(~p[8], 13, 1);
-        D_00004600.unk3B = __builtin_allegrex_ext(p[8], 20, 1);
+        D_00004600.unk43 = (p[6] >> 2) & 1;
+        D_00004600.unk38 = (p[8] >> 15) & 1;
+        D_00004600.unk39 = (~p[8] >> 14) & 1;
+        D_00004600.unk3A = (~p[8] >> 13) & 1;
+        D_00004600.unk3B = (p[8] >> 20) & 1;
         break;
 #if FW_VERSION >= 103
     case 0x1000F:

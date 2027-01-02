@@ -1972,15 +1972,15 @@ s32 func_00001438(SceIoIob *iob, s32 cmd, void *indata, SceSize inlen, void *out
             if (ret <= 0) {
                 return ret;
             }
-            if (func_00001DCC(priv, *(SceIoDirent **)indata) < 0) {
+            if (func_00001DCC(priv, ((FatmsDreadArg *)indata)->dirent) < 0) {
                 return 0x80010016;
             }
             if (priv->info.longNameW[0] != 0) {
-                memcpy((u8 *)indata + 4, priv->info.longNameW, 0x200);
-            } else if (*(s32 *)((u8 *)indata + 0x204) == 1) {
-                func_0000D3B8(priv->info.shortName, (u8 *)indata + 4, 0x200, drv->unk0);
+                memcpy(((FatmsDreadArg *)indata)->longNameW, priv->info.longNameW, 0x200);
+            } else if (((FatmsDreadArg *)indata)->shortAsLong == 1) {
+                func_0000D3B8(priv->info.shortName, ((FatmsDreadArg *)indata)->longNameW, 0x200, drv->unk0);
             } else {
-                *(u16 *)((u8 *)indata + 4) = 0;
+                ((FatmsDreadArg *)indata)->longNameW[0] = 0;
             }
             return 1;
         case 0x0242D016: {
