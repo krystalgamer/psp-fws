@@ -5689,13 +5689,15 @@ struct PhXmList840C : public PhXmList {
     void ArrowMove(const vec4 &, f32, f32);
     void SetArrowAlpha(f32, f32, f32);
 };
+/* (returns a reference, like ColAt) */
+static inline PhXmList840C *&ColPtr(PhXmList840C **c, s32 i) { return c[i]; }
 struct PhXmBar840C {
     u8 pad0[0x338];
     s32 curList;
     u8 pad33C[0x360 - 0x33C];
     PhXmList840C **lists;
     inline PhXmList840C *CurList() {
-        return *(PhXmList840C **)((char *)lists + (curList << 2));
+        return ColPtr(lists, curList);
     }
 };
 }

@@ -492,13 +492,13 @@ void func_00015950(Unk_D_0003089C *m) {
 #if FW_VERSION < 150
 s32 func_00015A70(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
-    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    VListIter it = m->ListAt(col).begin();
+    for (s32 i = 0; it != m->ListAt(col).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->labels != 0;
@@ -506,28 +506,28 @@ s32 func_00015A70(Unk_D_0003089C *m) {
 
 s32 func_00015B4C(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
-    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    VListIter it = m->ListAt(col).begin();
+    for (s32 i = 0; it != m->ListAt(col).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->unk19;
 }
 
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
-    if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
     s32 i = 0;
-    VListIter it = (*(VList *) ((char *) m->lists + ((col * 3) << 2))).begin();
-    for (; it != (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end() && i < n; i++) {
+    VListIter it = m->ListAt(col).begin();
+    for (; it != m->ListAt(col).end() && i < n; i++) {
         it++;
     }
-    if (it == (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->unk19;
@@ -546,10 +546,10 @@ static inline void advance_it(VListIter &it, s32 n) {
 extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (col < 0 || col >= m->xmbar->numColumns) return 0;
     if (idx < 0 || idx >= NumItems(m->xmbar, m->xmbar->curList)) return 0;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    if (m->ListAt(col).count == 0) return 0;
+    VListIter it = m->ListAt(col).begin();
     advance_it(it, idx);
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) return 0;
+    if (it == m->ListAt(col).end()) return 0;
     return (*it)->unk18;
 }
 #endif
@@ -752,7 +752,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
         return -1;
     }
     s32 i = 0;
-    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < NumItems(m->xmbar, col); it++, i++) {
+    for (VListIter it = m->ListAt(col).begin(); it != m->ListAt(col).end() && i < NumItems(m->xmbar, col); it++, i++) {
         if (((s32 *)(*it))[0] == key) {
             ret = i;
             break;
@@ -1065,13 +1065,13 @@ void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00015A70(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
-    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    VListIter it = m->ListAt(col).begin();
+    for (s32 i = 0; it != m->ListAt(col).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->labels != 0;
@@ -1079,28 +1079,28 @@ s32 func_00015A70(Unk_D_0003089C *m) {
 
 s32 func_00015B4C(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
-    for (s32 i = 0; it != (*(VList *)((char *)m->lists + ((col * 3) << 2))).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
+    VListIter it = m->ListAt(col).begin();
+    for (s32 i = 0; it != m->ListAt(col).end() && i < m->xmbar->GetFocusedItemIndex(-1); i++, it++) {
     }
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->unk19;
 }
 
 s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
-    if ((*(VList *) ((char *) m->lists + ((col * 3) << 2))).count == 0) {
+    if (m->ListAt(col).count == 0) {
         return 0;
     }
     s32 i = 0;
-    VListIter it = (*(VList *) ((char *) m->lists + ((col * 3) << 2))).begin();
-    for (; it != (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end() && i < n; i++) {
+    VListIter it = m->ListAt(col).begin();
+    for (; it != m->ListAt(col).end() && i < n; i++) {
         it++;
     }
-    if (it == (*(VList *) ((char *) m->lists + ((col * 3) << 2))).end()) {
+    if (it == m->ListAt(col).end()) {
         return 0;
     }
     return (*it)->unk19;
@@ -1109,10 +1109,10 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (col < 0 || col >= m->xmbar->numColumns) return 0;
     if (idx < 0 || idx >= NumItems(m->xmbar, m->xmbar->curList)) return 0;
-    if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
-    VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+    if (m->ListAt(col).count == 0) return 0;
+    VListIter it = m->ListAt(col).begin();
     advance_it(it, idx);
-    if (it == (*(VList *)((char *)m->lists + ((col * 3) << 2))).end()) return 0;
+    if (it == m->ListAt(col).end()) return 0;
     return (*it)->unk18;
 }
 
@@ -1281,7 +1281,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
         return -1;
     }
     s32 i = 0;
-    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < NumItems(m->xmbar, col); it++, i++) {
+    for (VListIter it = m->ListAt(col).begin(); it != m->ListAt(col).end() && i < NumItems(m->xmbar, col); it++, i++) {
         if (((s32 *)(*it))[0] == key) {
             ret = i;
             break;
@@ -1644,13 +1644,13 @@ void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
     if (idx < 0) {
         return;
     }
-    VListIter it = m->lists[col].begin();
+    VListIter it = m->ListAt(col).begin();
     s32 i = 0;
-    while (it != m->lists[col].end() && i < idx) {
+    while (it != m->ListAt(col).end() && i < idx) {
         i++;
         it++;
     }
-    m->lists[col].Insert(it, item);
+    m->ListAt(col).Insert(it, item);
     m->xmbar->InsertItem(col, i);
 }
 #endif
@@ -2633,7 +2633,7 @@ void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
     if (m->view == 0) return;
     VmBarItem *item = item_;
     if (item_ == 0) {
-        VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
+        VListIter it = m->ListAt(col).begin();
         advance_it(it, idx);
         item = *it;
     }
@@ -4633,35 +4633,23 @@ void func_0000DCC0(Unk_D_0003089C *m) {
 extern "C" s32 func_00014958(void *, s32 *);
 extern "C" s32 func_000149B0(void *, s32 *);
 
-extern "C" s32 func_00011028(u8 *m) {
+extern "C" s32 func_00011028(Unk_D_0003089C *m) {
     s32 out = 0;
-#if FW_VERSION == 152
-    if ((*(s32 (**)(void))(*(u8 **)(m + 0x32C) + 0x5C))() == 2) {
-        func_00014958(m + 0xB8, &out);
+
+    if (m->unkB8->unk5C() == 2) {
+        func_00014958(&m->dims, &out);
         return out;
     }
-#else
-    if ((*(s32 (**)(void))(*(u8 **)(m + 0x328) + 0x5C))() == 2) {
-        func_00014958(m + 0xB4, &out);
-        return out;
-    }
-#endif
     return 0;
 }
 
-extern "C" s32 func_00011084(u8 *m) {
+extern "C" s32 func_00011084(Unk_D_0003089C *m) {
     s32 out = 0;
-#if FW_VERSION == 152
-    if ((*(s32 (**)(void))(*(u8 **)(m + 0x32C) + 0x5C))() == 2) {
-        func_000149B0(m + 0xB8, &out);
+
+    if (m->unkB8->unk5C() == 2) {
+        func_000149B0(&m->dims, &out);
         return out;
     }
-#else
-    if ((*(s32 (**)(void))(*(u8 **)(m + 0x328) + 0x5C))() == 2) {
-        func_000149B0(m + 0xB4, &out);
-        return out;
-    }
-#endif
     return 0;
 }
 
