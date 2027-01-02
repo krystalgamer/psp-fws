@@ -62,9 +62,6 @@ extern "C" void func_00006AD4(paf::PhWidget *w) {
     D_0003089C->unk24 |= 1;
     D_0003089C->xmbar->SetInterval(0x77, 16.66f, func_00006B9C, D_0003089C->xmbar);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" const char D_0001D650[]; /* "mscmhc0:" */
 /* whether a memory stick is inserted, < 0 on an error */
@@ -135,6 +132,7 @@ extern "C" void func_00006B9C(paf::PhWidget *w, paf::PhTimer *, int, void *) {
         }
     }
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 extern "C" void func_0000A71C(s32);
@@ -207,7 +205,9 @@ extern "C" void func_00006E54(void) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void func_0000A71C(s32);
 extern "C" void func_00009D4C(paf::PhWidget *, paf::PhTimer *, int, void *);
 /* fill the bar after the start: the position of the last session, a game or video of the disc */
@@ -323,7 +323,9 @@ extern "C" void func_0000717C(void) {
         func_0000A71C(12);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void func_0000A71C(s32);
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 id, s32 column);
 extern "C" const char D_0001D65C[];
@@ -368,6 +370,7 @@ extern "C" void func_0000717C(void) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D650);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D65C);
@@ -545,7 +548,6 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 103
 extern "C" void func_0000DF1C(void *, Unk_D_0003089C *);
 extern "C" void func_000067B8(void);
@@ -591,7 +593,9 @@ extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *, int, void *) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
 extern "C" void func_0000DF1C(void *, Unk_D_0003089C *);
 extern "C" void func_000067B8(void);
 extern "C" void func_0000698C(void);
@@ -673,7 +677,9 @@ extern "C" void func_000067B8(void) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
 extern const char D_0001A6B0[]; /* "SetStartFocusPos" */
 extern const char D_0001A6C4[]; /* "%s %d\n" */
 extern "C" void func_00007AE4(paf::PhWidget *, paf::PhTimer *, int, void *);
@@ -713,6 +719,7 @@ extern "C" void func_000067B8(void) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000840C(s32);
 /* back in the bar */
 extern "C" void func_0000698C(void) {
@@ -735,9 +742,6 @@ extern "C" void func_0000698C(void) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C98);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C9C);
@@ -1008,7 +1012,7 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 150
+#if FW_VERSION == 103
 extern "C" void func_00008FE4(paf::PhEvent *ev);
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     switch (ev->type & 0xFFFF) {
@@ -1087,7 +1091,6 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000FEB8(Unk_D_0003089C *, s32);
 extern "C" void func_0000A71C(s32);
@@ -1130,7 +1133,8 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         func_0000A1AC(2);
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 103
 extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
 extern "C" void func_0000840C(s32);
@@ -1169,7 +1173,9 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         func_00009778(2);
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
 extern const char D_0001A6C4[]; /* "%s %d\n" */
 extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
 extern "C" void func_0000840C(s32);
@@ -1211,11 +1217,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         func_00009778(2);
     }
 }
-#endif
-#endif
-#endif
 
-#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A808);
 #endif
 
@@ -1253,7 +1255,6 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001D770[];
 /* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
@@ -1287,7 +1288,8 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         break;
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 102
 extern "C" void func_0000726C_v102(u32 mode);
 extern "C" void func_000074D0(s32 kind, s32 item);
@@ -1321,7 +1323,9 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         break;
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_0000730C(u32 mode);
 extern "C" void func_000074D0(s32 kind, s32 item);
 extern "C" const char D_0001A808[];
@@ -1356,11 +1360,7 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         break;
     }
 }
-#endif
-#endif
-#endif
 
-#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7B4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A808);
@@ -1601,9 +1601,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029DC0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D770);
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* run the command of the bar column `column` */
 void func_00007BC8(s32 column) {
     s32 item;
@@ -1630,9 +1627,7 @@ void func_00007BC8(s32 column) {
     }
     func_00007CF0(column, item);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001D770[];
 /* the bar's focused item was decided */
 extern "C" void func_00007C5C(void *a, VmEv7C5C *ev) {
@@ -1685,7 +1680,6 @@ void func_00007CF0(s32 kind, s32 item) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
 void func_00007E44(s32 arg0) {
     s32 view = func_000120FC(arg0);
     if (view != 0) {
@@ -1709,10 +1703,7 @@ void func_00007E94(void) {
     D_0003089C->unk4C = 1;
     func_00006654(D_0003089C->unk120, D_0003089C->unk124);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 152
 extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00009248(void);
 extern "C" void func_00010C90(Unk_D_0003089C *);
@@ -1758,7 +1749,9 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
     }
     D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_00008100, 0);
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00009248(void);
 extern "C" void func_00010C90(Unk_D_0003089C *);
@@ -1804,8 +1797,6 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
     }
     D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_00008100, 0);
 }
-#endif
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1942,10 +1933,7 @@ extern "C" void func_00007664(void) {
     D_0003089C->unk4C = 1;
     func_000076A0(D_0003089C->unk120, D_0003089C->unk124);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-#if FW_VERSION == 102
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_000089F4(void);
 extern "C" void func_0000EC78(Unk_D_0003089C *);
@@ -1983,7 +1971,9 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
     }
     D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_000078CC, 0);
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00008A98(void);
 extern "C" void func_0000EE64(Unk_D_0003089C *);
@@ -2022,8 +2012,6 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
     func_0000FC50(D_0003089C, 1);
     D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_000078CC, 0);
 }
-#endif
-
 #endif
 
 #if FW_VERSION == 102
@@ -2522,7 +2510,6 @@ extern "C" void func_00008A98(void) {
     }
     D_0003089C->unk2C |= 0x20;
 }
-
 #endif
 
 #if FW_VERSION == 102
@@ -2612,7 +2599,6 @@ void func_00006654(s32 mode, s32 arg) {
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029DC0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E20);
-
 #endif
 
 #if FW_VERSION < 201
@@ -3327,9 +3313,6 @@ extern "C" void func_000092A8(s32 a, s32 b, s32 c, s32 result) {
     }
     func_0000E204(D_0003089C, 0);
     func_00013170(0);
-#if FW_VERSION == 102
-    sce_paf_private_printf("JobEnd TM_JOB_DECODE_RESOURCE\n");
-#endif
 }
 
 extern "C" void func_000093E8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
@@ -3484,9 +3467,7 @@ extern "C" void func_000092A8(s32 a, s32 b, s32 c, s32 result) {
     }
     func_0000E204(D_0003089C, 0);
     func_00013170(0);
-#if FW_VERSION == 102
     sce_paf_private_printf("JobEnd TM_JOB_DECODE_RESOURCE\n");
-#endif
 }
 #endif
 
@@ -3818,7 +3799,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 103
 extern "C" void func_0000F9D0(Unk_D_0003089C *);
 extern const char D_0001A7B4[]; /* "page_topmenu" */
@@ -3947,7 +3927,9 @@ extern "C" s32 func_00009778(s32 kind) {
     D_0001A9C0->PageActivate("page_info");
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 102
 extern const char D_0001A7B4[]; /* "page_topmenu" */
 /* run the selected entry; the kinds from 7 on open the information page */
 extern "C" s32 func_00009778(s32 kind) {
@@ -4069,6 +4051,7 @@ extern "C" s32 func_00009778(s32 kind) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00009B78(void) {
     Unk_D_0003089C *m = D_0003089C;
     m->unk24 |= 6;
@@ -4183,9 +4166,6 @@ void func_000090AC(void) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00009248(void);
 /* the player plugin of the disc was loaded: start it (1: resume) */
 extern "C" void func_00009114(paf::View *view) {
@@ -4217,9 +4197,7 @@ extern "C" void func_00009114(paf::View *view) {
     }
     func_00009248();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000EB60(Unk_D_0003089C *m);
 extern "C" void func_0000DE90(Unk_D_0003089C *m);
 extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind);
@@ -4242,13 +4220,7 @@ extern "C" void func_00009248(void) {
     }
     D_0003089C->unk2C |= 0x20;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00009450(paf::View *view);
 /* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
 void func_0000726C(s32 arg) {
@@ -4275,9 +4247,6 @@ void func_0000726C(s32 arg) {
     paf::View::Load(param, func_00009450);
 }
 
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00009530(s32 result);
 /* the parental lock plugin was loaded: open its dialog */
 extern "C" void func_00009450(paf::View *view) {
@@ -4309,9 +4278,7 @@ extern "C" void func_00009450(paf::View *view) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" s32 func_00011A58(Unk_D_0003089C *m);
 extern "C" void func_00011AD0(Unk_D_0003089C *m, s32 kind);
 /* the parental lock dialog was closed: 0 = unlocked, 1 and 2 = refused */
@@ -4329,9 +4296,6 @@ extern "C" void func_00009530(s32 result) {
     }
     D_0003089C->unk55 = 0;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 
 void func_00007554(s32 arg0, VshMainObj *arg1) {
     if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
@@ -4501,9 +4465,6 @@ extern "C" void func_00009810(paf::PhEvent *ev) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00011C84(Unk_D_0003089C *m);
 extern "C" s32 func_00011DFC(Unk_D_0003089C *m, s32 slot, s32 maxSize);
 extern "C" s32 func_00012244(Unk_D_0003089C *m, s32 slot);
@@ -4556,9 +4517,7 @@ extern "C" s32 func_00007880(s32 arg0, s32 job) {
     Job_isCanceled(job);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_0000FF5C(Unk_D_0003089C *m);
 extern "C" void func_00013170(s32);
 extern "C" void func_00009CC8(s32 a, s32 b, s32 c, s32 result) {
@@ -4575,9 +4534,6 @@ extern "C" void func_00009CC8(s32 a, s32 b, s32 c, s32 result) {
     func_0000E204(D_0003089C, 0);
     func_00013170(0);
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 
 void func_00009D4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     if (func_00015B4C(D_0003089C) == 0) {
@@ -4588,7 +4544,9 @@ void func_00009D4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 }
 
 extern "C" void func_000110E0(s32, s32);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
     if (Job_isCanceled(job) == 0) {
         s32 p = (s32) D_0003089C;
@@ -4609,9 +4567,6 @@ s32 func_00007BE0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_0000D9B8(Unk_D_0003089C *m);
 extern "C" void func_0000D4C8(Unk_D_0003089C *m, s32);
 extern "C" void func_00009E44(s32 a, s32 b, s32 c, s32 result) {
@@ -4624,9 +4579,6 @@ extern "C" void func_00009E44(s32 a, s32 b, s32 c, s32 result) {
     func_0000E204(D_0003089C, 0);
     func_00013170(1);
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
 
 void func_00012C4C(s32 result, s32 b, s32 c, void *arg) {
     if (result == 0) {
@@ -4725,6 +4677,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3D0);
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
+#endif
 
 #if FW_VERSION == 151
 extern "C" s32 func_00004378(void);
@@ -4847,7 +4800,9 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     D_00020E80->PageActivate("page_info");
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" s32 func_00004378(void);
 extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
@@ -4971,8 +4926,6 @@ extern "C" s32 func_0000A1AC(s32 kind) {
 }
 #endif
 
-#endif
-
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_0000A4E4(void) {
     D_0003089C->unk24 |= 0xC;
@@ -4982,346 +4935,6 @@ extern "C" void func_0000A4E4(void) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_00009450(paf::View *view);
-/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
-void func_0000726C(s32 arg) {
-    func_0001228C(D_0003089C, 1);
-    D_0003089C->unk55 = true;
-    D_0003089C->unk38 = arg;
-    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
-    if (view != 0) {
-        view->PageActivate(view->unk1C8);
-        return;
-    }
-    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
-    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
-    paf::View::InitParam param;
-
-    param.name = "auth_plugin";
-    param.module = "topmenu_plugin";
-    param.callbacks.unk0 = iface->unk0;
-    param.callbacks.unk4 = iface->unk4;
-    param.callbacks.unk8 = iface->unkC;
-    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
-    param.unk34 = 0x30;
-    param.unk4C = 0xC;
-    paf::View::Load(param, func_00009450);
-}
-
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_00009530(s32 result);
-/* the parental lock plugin was loaded: open its dialog */
-extern "C" void func_00009450(paf::View *view) {
-    while (func_0001228C(D_0003089C, 0) > 0) {
-    }
-    if (view != 0) {
-        VmLockIface *iface = (VmLockIface *) view->GetInterface(1);
-        if (iface != 0) {
-            s32 kind;
-            switch (D_0003089C->unk38) {
-            case 1:
-                kind = 1;
-                break;
-            case 2:
-                kind = 2;
-                break;
-            case 3:
-                kind = 3;
-                break;
-            default:
-                kind = 0;
-                break;
-            }
-            D_0003089C->unk2C |= 4;
-            iface->open(kind, func_00009530, D_0003089C->unk38);
-        }
-        if (D_0003089C->unkB8->unk58() == 0) {
-            func_0000FC8C(D_0003089C);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00011A58(Unk_D_0003089C *m);
-extern "C" void func_00011AD0(Unk_D_0003089C *m, s32 kind);
-/* the parental lock dialog was closed: 0 = unlocked, 1 and 2 = refused */
-extern "C" void func_00009530(s32 result) {
-    switch (result) {
-    case 0:
-        func_00011AD0(D_0003089C, func_00011A58(D_0003089C));
-        D_0003089C->unk2C |= 0x30;
-        func_00007CF0(D_0003089C->unk3C, D_0003089C->unk40);
-        break;
-    case 1:
-    case 2:
-        func_0000FDE0(0, D_0003089C);
-        break;
-    }
-    D_0003089C->unk55 = 0;
-}
-#endif
-
-#if FW_VERSION == 150
-
-void func_00007554(s32 arg0, VshMainObj *arg1) {
-    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
-        if (D_0003089C->unk58 <= 0 && arg1->unk10 >= 0) {
-            if (func_00015A70(D_0003089C) != 0) {
-                func_00007CF0(1, 4);
-            }
-        }
-    }
-}
-
-extern "C" void func_00010C90(Unk_D_0003089C *m);
-/* the bar's focus moved to another column or item */
-extern "C" void func_0000961C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
-    func_00013080(0);
-    w->KillTimerCB(0x6F);
-    if (ev->unk14 == ev->unkC && ev->unk14 == 4 && ev->unk18 == 1) {
-        D_0003089C->unk150_88[4] = 0;
-    }
-    if (func_0000D5F4(D_0003089C) != 0) {
-        func_00010C90(D_0003089C);
-        D_0003089C->xmbar->CloseOff(ev->unk14, ev->unk18, 80.0f, 0.0f);
-    }
-    /* `while`, not `if`: the loop is left after one pass; an `if` loads D_0003089C's address twice */
-    while (D_0003089C->unk54 != 0 && func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
-        w->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
-        break;
-    }
-}
-
-s32 func_000120FC(s32 mode) {
-    s32 view = 0;
-
-    if (mode != 1 && D_0003089C->unk4C != mode) {
-        switch (D_0003089C->unk4C) {
-        case 2:
-            view = paf::View::Find("sysconf_plugin");
-            break;
-        case 3:
-            view = paf::View::Find("netconf_plugin");
-            break;
-        case 4:
-            view = paf::View::Find("update_plugin");
-            break;
-        case 5:
-            view = paf::View::Find("photo_plugin");
-            break;
-        case 6:
-            view = paf::View::Find("music_plugin");
-            break;
-        case 7:
-        case 8:
-            view = paf::View::Find("video_plugin");
-            break;
-        case 9:
-            view = paf::View::Find("msvideo_plugin");
-            break;
-        case 10:
-            view = paf::View::Find("savedata_plugin");
-            break;
-        case 11:
-            view = paf::View::Find("netplay_client_plugin");
-            break;
-        case 14:
-            view = paf::View::Find("game_plugin");
-            break;
-        }
-    }
-    return view;
-}
-
-extern "C" void func_0000D908(Unk_D_0003089C *);
-extern "C" void func_0000EB60(Unk_D_0003089C *);
-extern "C" void func_0000DE90(Unk_D_0003089C *);
-extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
-/* media events of the disc drive (0x400) and the memory stick (0x401): old and new content type */
-extern "C" void func_00009810(paf::PhEvent *ev) {
-    if (D_0003089C->unk150_9C) {
-        return;
-    }
-    if (*(u16 *) &ev->type == 0x400) {
-        if (ev->unkC == ev->unk10) {
-            return;
-        }
-        switch (ev->unkC) {
-        case 0:
-            if (!(D_0003089C->unk24 & 1)) {
-                if (sceUmdCheckMedium() <= 0) {
-                    D_0003089C->unk150_70 = true;
-                    D_0003089C->unk24 |= 0x20;
-                    D_0003089C->unk2C |= 1;
-                    func_0000D908(D_0003089C);
-                    D_0003089C->unk150_9D = false;
-                } else if (D_0003089C->unk150_9D) {
-                    D_0003089C->unk150_9D = false;
-                } else {
-                    func_0000D908(D_0003089C);
-                    D_0003089C->unk150_9D = true;
-                }
-                func_00013080(1);
-                func_0000DE90(D_0003089C);
-            }
-            break;
-        case 1:
-            break;
-        case 2:
-        case 4:
-            func_0000FA78(D_0003089C, 4, 0);
-            break;
-        case 3:
-        case 5:
-        case 6:
-        case 7:
-        default: {
-            Unk_D_0003089C *m = D_0003089C;
-            /* a loop that runs once: only this form keeps the second load of D_0003089C below */
-            for (s32 i = 0; i < 1; i++) {
-                if (!(m->unk24 & 1)) {
-                    m->unk24 |= 0x10;
-                }
-            }
-            m->unk2C |= 0x100;
-            m->disc.unk102_8 = ev->unkC;
-            D_0003089C->unk44 = D_0003089C->unkB8->unk60();
-            func_00007CDC(1);
-            break;
-        }
-        case 8:
-            func_0000FA78(D_0003089C, 6, 0);
-            break;
-        }
-        D_0003089C->unk24 |= 0x100;
-        D_0003089C->unk24 &= ~1;
-    } else if (*(u16 *) &ev->type == 0x401) {
-        if (ev->unkC == ev->unk10) {
-            return;
-        }
-        switch (ev->unkC) {
-        case 0:
-            func_00013080(2);
-            func_00013080(3);
-            if (IsMsInserted() > 0) {
-                D_0003089C->unk150_71 = true;
-                if (D_0003089C->unk150_9D) {
-                    D_0003089C->unk150_9D = false;
-                } else {
-                    func_0000D908(D_0003089C);
-                    D_0003089C->unk150_9D = true;
-                }
-            } else {
-                D_0003089C->unk150_71 = false;
-                D_0003089C->unk2C |= 2;
-                func_0000D908(D_0003089C);
-                D_0003089C->unk150_9D = false;
-            }
-            func_0000EB60(D_0003089C);
-            break;
-        case 1:
-            break;
-        case 2:
-            func_00007CDC(2);
-            break;
-        case 3:
-            func_0000FA78(D_0003089C, 0xC, 0);
-            break;
-        }
-    }
-}
-
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_00011C84(Unk_D_0003089C *m);
-extern "C" s32 func_00011DFC(Unk_D_0003089C *m, s32 slot, s32 maxSize);
-extern "C" s32 func_00012244(Unk_D_0003089C *m, s32 slot);
-extern "C" s32 func_00007880(s32 arg0, s32 job) {
-    if (Job_isCanceled(job)) {
-        return 0;
-    }
-    s32 rem = 0x7D000;
-    func_00011C84(D_0003089C);
-    if (!func_0000C9CC(D_0003089C, 4)) {
-        if (func_00011DFC(D_0003089C, 4, rem)) {
-            func_0000DFEC(D_0003089C, 4);
-        }
-    }
-    if (Job_isCanceled(job)) {
-        return 0;
-    }
-    rem -= func_00012244(D_0003089C, 4);
-    if (!func_0000C9CC(D_0003089C, 5)) {
-        if (func_00011DFC(D_0003089C, 5, rem)) {
-            func_0000DFEC(D_0003089C, 5);
-        }
-    }
-    if (Job_isCanceled(job)) {
-        return 0;
-    }
-    if (!func_0000C9CC(D_0003089C, 2)) {
-        if (D_0003089C->unkC0->unk24.ptr != 0) {
-            func_0000DFEC(D_0003089C, 2);
-        } else if (func_00011DFC(D_0003089C, 2, 0xFA000)) {
-            func_0000DFEC(D_0003089C, 2);
-        }
-    }
-    if (Job_isCanceled(job)) {
-        return 0;
-    }
-    if (!func_0000C9CC(D_0003089C, 1)) {
-        if (func_00011DFC(D_0003089C, 1, 0xFA000)) {
-            func_0000DFEC(D_0003089C, 1);
-        }
-    }
-    if (Job_isCanceled(job)) {
-        return 0;
-    }
-    if (!func_0000C9CC(D_0003089C, 0)) {
-        if (func_00011DFC(D_0003089C, 0, 0xFA000)) {
-            func_0000DFEC(D_0003089C, 0);
-        }
-    }
-    Job_isCanceled(job);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0000FF5C(Unk_D_0003089C *m);
-extern "C" void func_00013170(s32);
-extern "C" void func_00009CC8(s32 a, s32 b, s32 c, s32 result) {
-    if (a == 0) {
-      if (result == 0) {
-        if (func_00015B4C(D_0003089C) != 0) {
-            Unk_D_0003089C *m = D_0003089C;
-            if (m->unk54 != 0 && m->unk55 == 0 && m->unk150_9C == 0) {
-                func_0000FF5C(m);
-            }
-        }
-    }
-    }
-    func_0000E204(D_0003089C, 0);
-    func_00013170(0);
-}
-#endif
-
-#if FW_VERSION == 150
-
-void func_00009D4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    if (func_00015B4C(D_0003089C) == 0) {
-
-    } else if (((VshMainVt *)((VshMainVer152 *)D_0003089C)->unk328)->fn58() != 0) {
-        func_00007CDC(0);
-    }
-}
-
-extern "C" void func_000110E0(s32, s32);
-
 extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
     if (Job_isCanceled(job) == 0) {
         s32 p = (s32) D_0003089C;
@@ -5338,9 +4951,6 @@ s32 func_00007BE0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#endif
-
-#if FW_VERSION == 150
 extern "C" void func_0000D9B8(Unk_D_0003089C *m);
 extern "C" void func_0000D4C8(Unk_D_0003089C *m, s32);
 extern "C" void func_00009E44(s32 a, s32 b, s32 c, s32 result) {
@@ -5353,9 +4963,6 @@ extern "C" void func_00009E44(s32 a, s32 b, s32 c, s32 result) {
     func_0000E204(D_0003089C, 0);
     func_00013170(1);
 }
-#endif
-
-#if FW_VERSION == 150
 
 void func_00012C4C(s32 result, s32 b, s32 c, void *arg) {
     if (result == 0) {
@@ -5576,9 +5183,6 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     return 0;
 }
 
-#endif
-
-#if FW_VERSION == 150
 extern "C" void func_0000A548_v150(void) {
     D_0003089C->unk24 |= 0xC;
     D_0003089C->xmbar->SetFocus(0, 0);
@@ -6127,9 +5731,7 @@ vec4 func_00014154(s32 kind) {
     }
     return pos;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* the title of the focused column's disc content */
 extern "C" Str_0000F020 func_0000B0F0(void) {
     s32 kind;
@@ -6147,9 +5749,6 @@ extern "C" Str_0000F020 func_0000B0F0(void) {
     }
     return func_00011B04(D_0003089C, kind);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 /* the title of the disc item of a bar column (the parameter becomes the kind of the item) */
 extern "C" Str_0000F020 func_0000B158(s32 column) {
@@ -6278,7 +5877,6 @@ void func_00014348(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 extern "C" paf::View *D_0001DEEC;
 extern "C" const paf::EventFunctionEntry D_0001C6EC[];
@@ -6301,7 +5899,9 @@ void func_00014348(paf::View *view) {
     D_0001A9C0->SetEventHandler(D_0001C6EC);
     D_0001A9C0->SetInterface(1, D_0001C794);
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" paf::View *D_0001E198;
 extern "C" const paf::EventFunctionEntry D_0001C99C[];
 extern "C" u8 D_0001CA44[];
@@ -6325,7 +5925,6 @@ void func_00014348(paf::View *view) {
     D_0001A9C0->SetEventHandler(D_0001C99C);
     D_0001A9C0->SetInterface(1, D_0001CA44);
 }
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6354,9 +5953,7 @@ void func_00014348(paf::View *view) {
 #endif
     D_00020E80->SetInterface(1, D_0001F718);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern paf::View *D_00020E80;
 extern const char D_0001D65C[]; /* "page_content_info_fg" */
 extern "C" void func_0000B2F0(void) {

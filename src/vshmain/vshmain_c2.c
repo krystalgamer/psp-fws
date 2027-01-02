@@ -380,7 +380,6 @@ Unk_D_0003089C::~Unk_D_0003089C() {
 }
 #endif
 
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern char colTexTable[];
 /* fill the bar: its fixed items, the textures and labels of the columns, the initial focus */
@@ -737,13 +736,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
-#endif
 
-#if FW_VERSION == 103
-
-#endif
-
-#if FW_VERSION < 150
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
     if (col < 0) {
@@ -950,8 +943,6 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000EE78(Unk_D_0003089C *m);
 
-
-
 /* focus the bar item of the inserted game disc */
 extern "C" void func_0000C7D4(Unk_D_0003089C *m) {
     s32 column = -1;
@@ -1110,6 +1101,7 @@ extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (it == m->ListAt(col).end()) return 0;
     return (*it)->unk18;
 }
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 /* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
@@ -1171,7 +1163,9 @@ s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
 none:
     return -1;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 /* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
 s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
     switch (mode) {
@@ -1236,9 +1230,7 @@ s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
 none:
     return -1;
 }
-#endif
 
-#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E18C);
 #endif
 
@@ -1266,7 +1258,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-#endif
 
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
@@ -1598,7 +1589,6 @@ extern "C" void func_0000D5E0(paf::PhXmBar *bar, paf::PhTimer *t, int n, Unk_D_0
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-
 void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
     if (a < 0 || b < 0) {
         return;
@@ -1651,7 +1641,6 @@ void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0000D828(Unk_D_0003089C *m, s32 column) {
     if (column == m->xmbar->curList) {
         if (m->unk54 && !(m->unk2C & 0x200) && !m->unk57) {
@@ -1667,7 +1656,6 @@ extern "C" s32 func_0000D828(Unk_D_0003089C *m, s32 column) {
     }
     return false;
 }
-#endif
 
 /* may the focused item of `column` start by itself (1.50+: the auto start flag of the column is 2)? */
 extern "C" s32 func_0000D898(Unk_D_0003089C *m, s32 column) {
@@ -1800,8 +1788,6 @@ extern "C" void func_000117CC(Unk_D_0003089C *m, VmDiscInfo *info);
 static inline void ShrinkIcon(Unk_D_0003089C *m, s32 id, s32 column) {
     m->xmbar->IconSize(column, func_00016208(m, id, column), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
 }
-
-
 
 /* the disc was removed: close its panels and remove its items */
 extern "C" void func_0000DE90(Unk_D_0003089C *m) {
@@ -2179,8 +2165,6 @@ extern "C" void func_0000CE2C(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_00
 extern VmBarItem D_0001D710[];
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);
 
-
-
 /* a memory stick was inserted: add its item */
 extern "C" void func_0000CF60(Unk_D_0003089C *m) {
     if (m->unk11E && m->unk74) {
@@ -2196,8 +2180,6 @@ extern "C" void func_0000CF60(Unk_D_0003089C *m) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000D60C(Unk_D_0003089C *m);
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
-
-
 
 /* the memory stick was removed: close its panels and remove its items */
 extern "C" void func_0000CFF0(Unk_D_0003089C *m) {
@@ -2521,6 +2503,7 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
     }
     func_0000FCC8(m, 0);
 }
+#endif
 
 #if FW_VERSION == 103
 extern const char D_0002A6A4[];
@@ -2567,7 +2550,9 @@ extern "C" void func_0000D448(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *it
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102
 extern const char D_0002A6A4[];
 extern const u16 D_0002A6B8[];
 extern "C" extern char D_0002A688[];
@@ -2612,7 +2597,6 @@ extern "C" void func_0000D448(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *it
         }
     }
 }
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2696,8 +2680,6 @@ static inline paf::PhXmBar *Column(paf::PhXmBar *bar, s32 i) {
 static inline s32 ItemNum(paf::PhXmBar *bar, s32 column) {
     return column >= 0 && column < bar->numColumns ? Column(bar, column)->unk330 : -1;
 }
-
-
 
 /* append the memory stick items to the bar and scroll the columns to their end */
 void func_000184DC(Unk_D_0003089C *m) {
@@ -2940,9 +2922,7 @@ extern "C" s32 func_0000F7B4(Unk_D_0003089C *m) {
     }
     return m->unk150_60;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
@@ -2968,9 +2948,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E144);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" s32 func_0000F7B4(Unk_D_0003089C *m);
 extern "C" s32 func_00011938(Unk_D_0003089C *m, s32 kind);
@@ -3023,8 +3000,6 @@ extern "C" s32 func_0000F8FC(Unk_D_0003089C *m, s32 kind, s32 state) {
 
 extern "C" const char D_000182A8[], D_000182EC[], D_0001E100[], D_0001E12C[], D_0001E144[], D_0001E18C[], D_0002A5D4[], D_0002A66C[], D_0002A6F0[], D_0002A718[], D_0002A728[], D_0002A738[], D_0002A754[], D_0002A77C[], D_0002A848[], D_0002A864[];
 
-
-
 /* report the disc error `err` in a dialog above the bar */
 extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32) {
     if (m->unk55 != 0 || m->unk54 == 0) {
@@ -3070,9 +3045,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000FC8C(Unk_D_0003089C *m) {
     if (func_0000FCC8(m) == 0) {
         func_0000FD24(m);
@@ -3132,8 +3105,6 @@ extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
 extern "C" void func_0000DC50(Unk_D_0003089C *m, s32 err, s32);
 /* remember what to open after the password dialog `dialog` */
 
-
-
 /* whether opening the disc application `kind` in `state` must wait for the password dialog */
 extern "C" s32 func_0000DB3C(Unk_D_0003089C *m, s32 kind, s32 state) {
     if (kind == 6 && (state == 2 || state == 3)) {
@@ -3159,8 +3130,6 @@ extern "C" s32 func_0000DB3C(Unk_D_0003089C *m, s32 kind, s32 state) {
 
 extern "C" const char D_000182A8[], D_000182EC[], D_0002A5D4[], D_0002A66C[], D_0002A6F0[], D_0002A718[], D_0002A728[], D_0002A738[], D_0002A754[], D_0002A77C[], D_0002A848[], D_0002A864[];
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
-
-
 
 /* report the disc error `err` in a dialog above the bar */
 extern "C" void func_0000DC50(Unk_D_0003089C *m, s32 err, s32) {
@@ -3214,7 +3183,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
-
 #endif
 
 #if FW_VERSION == 103
@@ -3224,8 +3192,6 @@ struct VmDialogIface {
     void (*unk0)(void);
     void (*close)(void);
 };
-
-
 
 /* close the error dialog, or the error view when there is none */
 extern "C" void func_0000DE40(Unk_D_0003089C *m) {
@@ -3247,8 +3213,6 @@ extern "C" void func_0000DE40(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
-
-
 
 /* close the dialog of error 9 */
 extern "C" void func_0000DEC8(Unk_D_0003089C *m) {
@@ -3447,8 +3411,6 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
-
-
 
 /* open the information panel of the disc's content `kind` */
 extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind) {
@@ -3673,8 +3635,6 @@ extern char D_0002A694[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
 
-
-
 /* open the information panel of the disc's content `kind` */
 extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind) {
     if (m->unk70 != 0) {
@@ -3783,58 +3743,33 @@ extern "C" void func_0000FF5C(Unk_D_0003089C *m) {
     }
     m->unk11C = 1;
 }
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
-#endif
-
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_0000D354(Unk_D_0003089C *m) {
@@ -3900,9 +3835,7 @@ void func_0001AC5C(Unk_D_0003089C *m) {
     m->unk11C = 0;
     func_0000DD94(m);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000D560(Unk_D_0003089C *m) {
     if (m->unk70 != 0 && m->unk11C != 0 && m->slots[0].unk0 == 0) {
         sceVshCommonGui_1BCCB74A(m->unk70, 200.0f, 0.0f);
@@ -3910,8 +3843,6 @@ void func_0000D560(Unk_D_0003089C *m) {
 }
 
 extern "C" void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
-
-
 
 /* clear the information panel's pictures and slide it away */
 extern "C" void func_00010C90(Unk_D_0003089C *m) {
@@ -4426,8 +4357,6 @@ extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *info) {
 
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *level);
 
-
-
 /* whether the parental level lets the disc's content `kind` play */
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind) {
     s32 cur;
@@ -4499,8 +4428,6 @@ extern "C" void func_0000F4C0(Unk_D_0003089C *m, s32 kind) {
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
-
-
 
 /* the title of the disc's content `kind`, or the text of a locked one */
 extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind) {
@@ -4848,8 +4775,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 extern "C" s32 func_0000F7B4(Unk_D_0003089C *m);
 static inline s32 IsOlder(s32 version, s32 need) { return version < need; }
 
-
-
 /* whether the system software is new enough for the disc's content `kind` (100 by default) */
 extern "C" s32 func_00011938(Unk_D_0003089C *m, s32 kind) {
     s32 need;
@@ -4881,9 +4806,6 @@ extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind) {
     s32 cur;
     s32 max;
     switch (kind) {
-#if FW_VERSION >= 152
-    case VM_UMD_KIND4:
-#endif
     case VM_UMD_VIDEO:
         cur = m->disc.unk102_48;
         max = m->disc.unk102_4C;
@@ -4893,10 +4815,6 @@ extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind) {
         cur = m->disc.unk102_30;
         max = m->disc.unk102_34;
         break;
-#if FW_VERSION >= 152
-    case VM_UMD_NONE:
-    case VM_UMD_GAME:
-#endif
     default:
         cur = m->disc.unk14;
         max = m->disc.unk18;
@@ -4940,21 +4858,12 @@ extern "C" s32 func_00011A58(Unk_D_0003089C *m) {
 /* lift the parental lock of the disc's content `kind` */
 extern "C" void func_00011AD0(Unk_D_0003089C *m, s32 kind) {
     switch (kind) {
-#if FW_VERSION >= 152
-    case VM_UMD_KIND4:
-#endif
     case VM_UMD_VIDEO:
         m->disc.unk102_4C = 0;
         break;
     case VM_UMD_MUSIC:
-#if FW_VERSION >= 152
-    case VM_UMD_KIND3:
-#endif
         m->disc.unk102_34 = 0;
         break;
-#if FW_VERSION >= 152
-    case VM_UMD_NONE:
-#endif
     case VM_UMD_GAME:
     default:
         m->disc.unk18 = 0;
@@ -4969,9 +4878,7 @@ extern "C" s32 func_00011BFC(Unk_D_0003089C *m, s32 kind) {
     s32 cur;
     s32 max;
     switch (kind) {
-#if FW_VERSION >= 152
     case VM_UMD_KIND4:
-#endif
     case VM_UMD_VIDEO:
         cur = m->disc.unk102_48;
         max = m->disc.unk102_4C;
@@ -4981,10 +4888,8 @@ extern "C" s32 func_00011BFC(Unk_D_0003089C *m, s32 kind) {
         cur = m->disc.unk102_30;
         max = m->disc.unk102_34;
         break;
-#if FW_VERSION >= 152
     case VM_UMD_NONE:
     case VM_UMD_GAME:
-#endif
     default:
         cur = m->disc.unk14;
         max = m->disc.unk18;
@@ -5028,21 +4933,15 @@ extern "C" s32 func_00011A58(Unk_D_0003089C *m) {
 /* lift the parental lock of the disc's content `kind` */
 extern "C" void func_00011D10(Unk_D_0003089C *m, s32 kind) {
     switch (kind) {
-#if FW_VERSION >= 152
     case VM_UMD_KIND4:
-#endif
     case VM_UMD_VIDEO:
         m->disc.unk102_4C = 0;
         break;
     case VM_UMD_MUSIC:
-#if FW_VERSION >= 152
     case VM_UMD_KIND3:
-#endif
         m->disc.unk102_34 = 0;
         break;
-#if FW_VERSION >= 152
     case VM_UMD_NONE:
-#endif
     case VM_UMD_GAME:
     default:
         m->disc.unk18 = 0;
@@ -5053,8 +4952,6 @@ extern "C" void func_00011D10(Unk_D_0003089C *m, s32 kind) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
-
-
 
 /* the title of the disc's content `kind`; the locked text if the parental level hides it */
 extern "C" Str_0000F020 func_00011B04(Unk_D_0003089C *m, s32 kind) {
@@ -5112,8 +5009,6 @@ extern "C" s32 func_00011C28(Unk_D_0003089C *m) {
 }
 
 extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
-
-
 
 /* create or reset the texture set for the focused bar item and choose what to load for it */
 extern "C" void func_00011C84(Unk_D_0003089C *m) {
@@ -5286,8 +5181,6 @@ struct VmDialogIface {
     void (*close)(void);
 };
 
-
-
 /* close the error dialog, or the error view when there is none */
 extern "C" void func_0000DE40(Unk_D_0003089C *m) {
     if (m->unk55 != 0) {
@@ -5308,8 +5201,6 @@ extern "C" void func_0000DE40(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
-
-
 
 /* close the dialog of error 9 */
 extern "C" void func_0000DEC8(Unk_D_0003089C *m) {
@@ -5345,8 +5236,6 @@ s32 func_0000C9CC(void *arg0, s32 arg1) {
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
-
-
 
 /* open the information panel of the disc's content `kind` */
 extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind) {
@@ -5693,8 +5582,6 @@ extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *info) {
 
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *level);
 
-
-
 /* whether the parental level lets the disc's content `kind` play */
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind) {
     s32 cur;
@@ -5751,8 +5638,6 @@ extern "C" s32 func_0000F448(Unk_D_0003089C *m) {
 
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *level);
 
-
-
 /* drop the parental level of the disc's content `kind` */
 extern "C" void func_0000F4C0(Unk_D_0003089C *m, s32 kind) {
     s32 level;
@@ -5772,8 +5657,6 @@ extern "C" void func_0000F4C0(Unk_D_0003089C *m, s32 kind) {
 }
 
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
-
-
 
 /* the title of the disc's content `kind`, or the text of a locked one */
 extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind) {

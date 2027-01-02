@@ -27,9 +27,7 @@ extern const char D_0002AC54[];
 }
 static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
 static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
-#endif
 
-#if FW_VERSION < 201
 template <> paf::MiconRCPtr<paf::MusicResource> &paf::MiconRCPtr<paf::MusicResource>::operator=(paf::MusicResource *p);
 #endif
 
@@ -51,16 +49,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-VList::VList(const VAlloc &) : count(0) {
-    VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
-
-    this->head = node;
-    node->prev = node;
-    this->head->next = this->head;
-}
-#endif
-
 #if FW_VERSION == 100
 void func_0000EFE0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
@@ -77,7 +65,9 @@ Str_0000F020::~Str_0000F020() {
         sce_paf_private_free2(this->buf);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
@@ -85,9 +75,7 @@ VList::VList(const VAlloc &) : count(0) {
     node->prev = node;
     this->head->next = this->head;
 }
-#endif
 
-#if FW_VERSION < 201
 VList::~VList() {
     VListNode *h = this->head;
     VListNode *n = h->next;
@@ -647,9 +635,7 @@ extern "C" void func_00014228(paf::PhInfoList *list) {
 extern "C" extern char D_0002AC2C[];
 extern "C" s32 func_00016AC4(void *);
 extern "C" s32 func_0001692C(void *);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
 extern "C" void func_00014228(paf::PhInfoList *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
@@ -673,7 +659,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC20);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC2C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 152
 extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
 /* title and parental level of the focused title */
@@ -722,7 +707,9 @@ extern "C" void func_0001437C(paf::PhWidget *list) {
         list->vfuncB0(&s, 0x100C9);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 /* title and parental level of the focused title */
 extern "C" void func_0001437C(paf::PhWidget *list) {
     Str_0000F020 title;
@@ -763,7 +750,6 @@ extern "C" void func_0001437C(paf::PhWidget *list) {
         list->vfuncB0(&s, 0x100C9);
     }
 }
-#endif
 #endif
 
 #if FW_VERSION < 103
@@ -1163,9 +1149,6 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     func_0001EA7C((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
     func_0000FC50(D_0003089C, 0);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

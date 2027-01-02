@@ -44,9 +44,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
-#endif
 
-#if FW_VERSION < 201
 void func_0001ECA8(void) {
     D_000308BC->paf::View::PageClose((char const*) (&D_0002AD58));
 }
@@ -235,9 +233,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002ADD4);
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002ADF4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AE04);
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_00018840);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_00018848);
@@ -365,9 +361,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B4C0);
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B4D0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B4F8);
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B528);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_00018E7C);
@@ -421,18 +415,13 @@ void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         D_0001AA08 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000151CC(float x) {
     if (D_00020F10->unk1FE) {
         D_00020F10->SetPos(vec4(x, 124.0f, 0.0f, 1.0f));
         D_00020F14->SetPos(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f));
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 /* place the first digit pair at `x` if it is shown, then the second one */
 void func_000152A0(float x) {
@@ -445,9 +434,6 @@ void func_000152A0(float x) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00015380(float x) {
     paf::PhWidget *w = D_00020F04;
     w->SetPos(vec4(x, 123.0f, 0.0f, 1.0f));
@@ -455,9 +441,7 @@ extern "C" void func_00015380(float x) {
     D_00020F04->vfunc94(0x12, width.x);
     func_000152A0(x - width.x - 5.0f);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001542C(void) {
     if (D_00020EFC->unk1FE) {
         func_00015380(203.0f);
@@ -465,9 +449,6 @@ extern "C" void func_0001542C(void) {
         func_00015380(235.0f);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_0001546C(void) {
     func_0001542C();
@@ -548,18 +529,13 @@ void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         D_0001AA08 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0001270C(float x) {
     if (D_0001DF70->unk1FE) {
         D_0001DF70->SetPos(vec4(x, 124.0f, 0.0f, 1.0f));
         D_0001DF74->SetPos(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f));
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 
 /* place the first digit pair at `x` if it is shown, then the second one */
 void func_000127E0(float x) {
@@ -572,9 +548,6 @@ void func_000127E0(float x) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_000128C0(float x) {
     paf::PhWidget *w = D_0001DF64;
     w->SetPos(vec4(x, 123.0f, 0.0f, 1.0f));
@@ -582,9 +555,7 @@ extern "C" void func_000128C0(float x) {
     D_0001DF64->vfunc94(0x12, width.x);
     func_000127E0(x - width.x - 5.0f);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0001296C(void) {
     if (D_0001DF5C->unk1FE) {
         func_000128C0(203.0f);
@@ -592,19 +563,13 @@ extern "C" void func_0001296C(void) {
         func_000128C0(235.0f);
     }
 }
-#endif
 
-#if FW_VERSION == 103
 extern "C" void func_000129AC(void) {
     func_0001296C();
 }
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_000129AC(void) {
-    func_0001296C();
-}
-
 extern "C" s32 scePowerIsBatteryExist(void);
 extern bool D_0001DF40, D_0001DF41;
 /* show the state of the battery: no battery, charging, and its level */
@@ -710,7 +675,6 @@ extern "C" void func_00012C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
         }
     }
 }
-
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -946,9 +910,6 @@ extern "C" void func_00015488(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
     }
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AE14);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AE2C);
@@ -1048,9 +1009,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B338);
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B34C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B360);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* follow the hold switch */
 extern "C" void func_0001571C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     VmCtrlData pad;
@@ -1191,9 +1150,7 @@ void func_000109A8(s32, s32) {
     pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
     delete img;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00010CE8(VshJob *job, s32) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_0002AEE8, 0, (paf::ImageFormat) 0, 0, 0);
@@ -1244,9 +1201,7 @@ s32 func_00010CE8(VshJob *job, s32) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     paf::Image *img = (paf::Image *) job->a;
     VmSurfPtr surf(0);
@@ -1642,13 +1597,9 @@ extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         text->KillTimerCB(0x1000004);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
     paf::PhWidget *icon, *text1, *text2;
 
@@ -1712,9 +1663,7 @@ extern "C" void func_00016D5C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         SetCameraFlags(text, true);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00016D5C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
     paf::PhWidget *icon, *text1, *text2;
@@ -1748,9 +1697,7 @@ void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, co
     }
     D_0001AA00 = 1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001EB04[], D_0002B2B0[], D_0002B274[];
 /* slide the info bar in or out */
 extern "C" void func_00017058(bool on) {
@@ -1846,9 +1793,7 @@ extern "C" void func_00017238(void) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_00020ECC;
 /* leave the busy display when its last user is gone */
 extern "C" void func_000172F8(void) {
@@ -2277,7 +2222,6 @@ void func_00021F24(u32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00021F24(u32 n) {
     if (D_000308B8 == 0) {
         return;
@@ -2305,35 +2249,6 @@ void func_00021F24(u32 n) {
     D_000308B8->PlayAnimSequence(target, anim);
     camera->SetInterval(100, 33.3333f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00021ED8, target);
 }
-#else
-void func_00021F24(u32 n) {
-    if (D_000308B8 == 0) {
-        return;
-    }
-    paf::PhScene *scene = D_000308B8->PageRoot(D_0002AE48);
-    paf::PhWidget *camera;
-    paf::PhWidget *target;
-    char anim[0x40];
-
-    if (scene == 0) {
-        return;
-    }
-    camera = scene->GetCamera(0);
-    target = D_000308B8->FindWidget(D_0002B448);
-    if (n == 0) {
-        camera->KillTimerCB(100);
-        return;
-    }
-    if (n >= 100) {
-        return;
-    }
-    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B458, n);
-    D_000308B8->PlayAnimSequence(camera, anim);
-    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B46C, n);
-    D_000308B8->PlayAnimSequence(target, anim);
-    camera->SetInterval(100, 33.3333f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00021ED8, target);
-}
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2350,9 +2265,6 @@ extern "C" void func_00017ED8(u8 on) {
     }
     func_0001542C();
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00017F64(s32 arg0) {
     if (D_00020F00 != NULL) {
@@ -2574,6 +2486,7 @@ extern "C" void func_00015544(void *a, paf::PhEvent *ev) {
         }
     }
 }
+#endif
 
 #if FW_VERSION == 102
 extern const char D_0001BE3C[], D_0001BE44[], D_0001BE5C[], D_0001BE64[], D_0001BE70[], D_0001BE78[], D_0001BDEC[], D_0001BDF8[];
@@ -2627,7 +2540,9 @@ extern "C" void func_000155B8(void) {
     func_00015364(9);
     func_00020E2C(0, 0.0f);
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern const char D_0001BE3C[], D_0001BE44[], D_0001BE5C[], D_0001BE64[], D_0001BE70[], D_0001BE78[], D_0001BDEC[], D_0001BDF8[];
 extern paf::PhWidget *D_0001DF5C, *D_0001DF60, *D_0001DF64, *D_0001DF68, *D_0001DF6C, *D_0001DF70, *D_0001DF74, *D_0001DF78, *D_0001DF7C, *D_0001DF80, *D_0001DF84, *D_0001DF88;
 extern "C" s32 D_0001DF30;
@@ -2680,7 +2595,6 @@ extern "C" void func_000155B8(void) {
     func_00020E2C(0, 0.0f);
 }
 #endif
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" u8 D_00020EF8;
@@ -2707,9 +2621,6 @@ extern "C" void func_00018158(void *a, VmEv18158 *ev) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern const char D_0001ED54[], D_0001ED5C[], D_0001ED74[], D_0001ED7C[], D_0001ED88[], D_0001ED90[], D_0001ED04[], D_0001ED10[];
 extern paf::PhWidget *D_00020EFC, *D_00020F00, *D_00020F04, *D_00020F08, *D_00020F0C, *D_00020F10, *D_00020F14, *D_00020F18, *D_00020F1C, *D_00020F20, *D_00020F24, *D_00020F28;
@@ -2835,16 +2746,18 @@ void func_000131FC(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
 extern s32 D_0001E1E4, D_0001E1EC, D_0001E1F0;
 extern "C" void func_000155B8(void);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00020ED4, D_00020ED8;
 extern "C" void func_000180C8(void);
 extern "C" void func_000181D8(void);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_000131FC(paf::View *view) {
     D_000308B4 = view;
     view->SetEventHandler(D_0001AA38);

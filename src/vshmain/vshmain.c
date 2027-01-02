@@ -72,7 +72,9 @@ void func_00000024(void)
         __deregister_frame_info(D_00027844);
     D_000302E0 = 1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00000024);
 #endif
 
@@ -86,11 +88,12 @@ void func_000000AC(void)
             _Jv_RegisterClasses(D_00027840);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000000AC);
 #endif
 
-#if FW_VERSION >= 102
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" const char D_000285F0[], D_00028640[];
 #if FW_VERSION >= 150
@@ -129,9 +132,10 @@ void func_0000010C(s32 arg) {
         D_0001D988 |= 4;
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/vshmain", func_0000010C);
 #endif
 
 #if FW_VERSION >= 350
@@ -533,9 +537,7 @@ void func_00000374(void) {
         D_0003032C.PushBack(VCallback(func_00000374));
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_0001D97C;
 extern "C" s32 D_0001D980;
 
@@ -681,9 +683,6 @@ extern "C" void func_00000494(void) {
         D_000208EC.PushBack(VCallback(func_00000494));
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_00000524(void) {
     if (D_0001A810 != 0) {
@@ -704,7 +703,9 @@ void func_000005BC(Arr_00004098 *calls) {
     }
     calls->Clear();
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002785C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002786C);
@@ -1973,15 +1974,7 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_000287DC);
 INCLUDE_RODATA("nonmatchings/vshmain", D_000287EC);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
-INCLUDE_RODATA("nonmatchings/vshmain", D_00028814);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
-#elif FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" {
 void sceVshCommonUtil_2ACAD845(void *reg, const char *path);
 s32 sceVshCommonUtil_63FFE887(void *reg, const char *key, s32 *out);
@@ -2051,6 +2044,7 @@ extern "C" s32 func_000007EC(s32, s32) {
     sceVshCommonUtil_98E57F6D(reg);
     return 0;
 }
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain", D_000198CC);
@@ -2064,7 +2058,9 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019910);
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019920);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019948);
+#endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028814);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
@@ -2072,7 +2068,9 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain", D_000199B8);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_000199E0);
@@ -2084,7 +2082,6 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019A18);
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019A3C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019A48);
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2119,10 +2116,6 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001C750);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0001C774);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0001C780);
-
-#endif
-#else
-INCLUDE_ASM("nonmatchings/vshmain", func_000007EC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2147,9 +2140,6 @@ void func_000009C4(void) {
 
 }
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000B38(s32 arg0);
 extern const char D_000198CC[]; /* "system_plugin" */
 extern const char D_000198DC[]; /* "flash0:/vsh/resource/system_plugin.rco" */
@@ -2176,15 +2166,11 @@ extern "C" void func_000009CC(void) {
     paf::View::Load(param, func_00000B38);
     D_0001D988 |= 8;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000B88(void);
 extern "C" extern s32 D_0001D938;
 extern "C" extern s32 D_0001D930;
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000B38(s32 arg0) {
     D_0001D930 = arg0;
     func_000005BC(&D_0003033C);
@@ -2193,9 +2179,6 @@ extern "C" void func_00000B38(s32 arg0) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000D7C(paf::View *view);
 extern "C" void func_0000A800(void);
 extern "C" void func_00000B88(void) {
@@ -2218,10 +2201,6 @@ extern "C" void func_00000B88(void) {
         D_0001D988 |= 0x10;
     }
 }
-
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -2252,6 +2231,7 @@ extern "C" void func_00000D7C(paf::View *view) {
         }
     }
 }
+#endif
 
 #if FW_VERSION == 102
 extern "C" void func_0000117C(paf::View *view);
@@ -2281,7 +2261,9 @@ extern "C" void func_00000DFC(void) {
     paf::View::Load(param, func_0000117C);
     D_0001D988 |= 0x20;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_0000117C(paf::View *view);
 extern "C" const char D_00028814[], D_0002881C[], D_0002882C[], D_00028854[];
 /* load the top menu plugin (start mode 1) */
@@ -2339,7 +2321,9 @@ extern "C" void func_00000FBC(void) {
     paf::View::Load(param, func_0000117C);
     D_0001D988 |= 0x20;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_0000117C(paf::View *view);
 extern "C" const char D_00028814[], D_0002881C[], D_0002882C[], D_00028854[];
 /* load the top menu plugin (start mode 2) */
@@ -2367,14 +2351,11 @@ extern "C" void func_00000FBC(void) {
     paf::View::Load(param, func_0000117C);
     D_0001D988 |= 0x20;
 }
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_000011B8(void);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000117C(paf::View *arg0) {
     VshMainVt *iface = (VshMainVt *)(((void *) arg0->paf::View::GetInterface(1)));
     if (iface != NULL) {
@@ -2382,6 +2363,7 @@ extern "C" void func_0000117C(paf::View *arg0) {
     }
     func_000011B8();
 }
+#endif
 
 #if FW_VERSION == 102
 extern "C" const char D_000199B8[], D_000199E0[], D_000199F0[];
@@ -2406,7 +2388,9 @@ extern "C" void func_000011B8(void) {
     paf::View::Load(param, 0);
     D_0001D988 |= 0x40;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" const char D_000199B8[], D_000199E0[], D_000199F0[];
 /* load the impose plugin */
 extern "C" void func_000011B8(void) {
@@ -2429,8 +2413,6 @@ extern "C" void func_000011B8(void) {
     paf::View::Load(param, 0);
     D_0001D988 |= 0x40;
 }
-#endif
-
 #endif
 
 #if FW_VERSION == 102
@@ -2512,9 +2494,6 @@ extern "C" void func_000009CC(void) {
     func_000005BC(&D_000208FC);
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000B68(s32 arg0);
 extern const char D_0001C604[]; /* "system_plugin" */
 extern const char D_0001C614[]; /* "flash0:/vsh/resource/system_plugin.rco" */
@@ -2541,9 +2520,6 @@ extern "C" void func_000009FC(void) {
     paf::View::Load(param, func_00000B68);
     D_0001D988 |= 8;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_00000BB8(void);
 extern s32 D_000208B0;
@@ -2557,9 +2533,6 @@ extern "C" void func_00000B68(s32 arg0) {
     }
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000DAC(paf::View *view);
 extern "C" void func_0000B2F0(void);
 extern "C" void func_00000BB8(void) {
@@ -2582,10 +2555,6 @@ extern "C" void func_00000BB8(void) {
         D_0001D988 |= 0x10;
     }
 }
-
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -2691,9 +2660,6 @@ void func_000011FC(paf::View *arg0) {
     func_00001238();
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001C6F0[], D_0001C718[], D_0001C728[];
 /* load the impose plugin */
 extern "C" void func_00001238(void) {
@@ -2716,9 +2682,7 @@ extern "C" void func_00001238(void) {
     paf::View::Load(param, 0);
     D_0001D988 |= 0x40;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001C750[], D_0001C774[], D_0001C780[];
 extern "C" void func_000014E0(paf::View *view);
 /* load the auth plugin */
@@ -2958,9 +2922,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 extern "C" void func_00000BB8(void);
 extern "C" void func_00000494(void);
 extern "C" void func_00000524(void);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000328C(s32 arg0) {
     if (arg0 == 0 && D_0001A868 == func_00014D78() && (func_00014D54() & 0x100)) {
         D_0001D988 &= ~4;
@@ -3161,9 +3123,7 @@ void func_000017C4(s32 mode) {
     Job_Start(0, (VmJobFunc) func_000009A4, 0, -1, -1, (VmJobDoneFunc) func_000009C4);
     func_000009CC();
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001560(s32 a, s32 b, s32 c, s32 result);
 extern "C" s32 D_0001D98C;
 extern "C" void func_00000D1C(s32 arg);
@@ -3476,7 +3436,9 @@ void func_00001AD4(void) {
 void func_00001AF4(void) {
     func_00003D18(0, 0xFFFF);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_00003DFC(void) {
     func_00003D18(1, 0xFFFF);
 }
