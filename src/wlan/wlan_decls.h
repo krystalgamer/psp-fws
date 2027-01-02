@@ -1032,16 +1032,6 @@ struct Unk_func_00008470_1 {
     void * unk108;
 };
 
-struct Unk_func_000090E8_0 {
-    u8 pad0[0xC];
-    u32 unkC;
-};
-
-struct Unk_func_00009160_0 {
-    u8 pad0[0xC];
-    u32 unkC;
-};
-
 struct Unk_func_0000AC90_0 {
     u8 pad0[0x8];
     s32 unk8;
@@ -1437,7 +1427,7 @@ void func_000022A0(SceWlanSoftc250 *arg0);
 void func_000022C0(SceWlanSoftc250 *arg0);
 void func_000022E4(SceWlanSoftc250 *arg0);
 #if FW_VERSION < 201
-void func_00002350(SceWlanSoftc *obj, s32 arg1);
+void func_00002350(SceWlanSoftc *sc, void *buf);
 #else
 void func_00002350(SceWlanSoftc250 *obj, s32 arg1);
 #endif
@@ -1470,7 +1460,11 @@ s32 func_00006338(SceWlanSoftc *sc, s32 arg0, void *buf, u32 size, s32 *out);
 s32 func_00006338(SceWlanSoftc250 *obj, s32 arg1, s32 arg2, u32 arg3, s32 arg4);
 #endif
 s32 func_00006458(SceWlanSoftc250 *arg0, SceWlanGPInfo *arg1);
+#if FW_VERSION < 201
+s32 func_00006574(SceWlanSoftc *sc, SceWlanEtherAddr16 *addr);
+#else
 s32 func_00006574(SceWlanSoftc250 *arg0, SceWlanEtherAddr16 *arg1);
+#endif
 s32 func_000065D4(SceWlanQueue *q);
 void func_000065E4(SceWlanQueue *q);
 s32 func_000066FC(s32 *arg0);
@@ -1505,21 +1499,21 @@ void func_00008854(s32 arg0, s32 arg1);
 #if FW_VERSION < 201
 s32 func_00008914(SceWlanMac *obj, s32 arg1, u16 *arg2);
 #else
-s32 func_00008914(SceWlanMac250 *obj, s32 arg1, u16 *arg2);
+s32 func_00008914(SceWlanMac250 *mac, s32 reg, u16 *val);
 #endif
 #if FW_VERSION < 201
 s32 func_00008A10(SceWlanMac *obj, s32 arg1, s32 *arg2);
 #else
-s32 func_00008A10(SceWlanMac250 *obj, s32 arg1, s32 *arg2);
+s32 func_00008A10(SceWlanMac250 *mac, s32 reg, s32 *val);
 #endif
 #if FW_VERSION < 201
 s32 func_00008A84(SceWlanMac *obj, s32 arg1, s32 *arg2);
 #else
-s32 func_00008A84(SceWlanMac250 *obj, s32 arg1, s32 *arg2);
+s32 func_00008A84(SceWlanMac250 *mac, s32 reg, s32 *val);
 #endif
 s32 func_00008FB4(void);
-s32 func_000090E8(struct Unk_func_000090E8_0 *arg0, s32 arg1, s8 *arg2);
-s32 func_00009160(struct Unk_func_00009160_0 *arg0, s32 arg1, u8 *arg2);
+s32 func_000090E8(SceWlanMac *mac, s32 reg, s8 *val);
+s32 func_00009160(SceWlanMac *mac, s32 reg, u8 *val);
 s32 func_000091D4(SceWlanBus *bus, u8 *st);
 s32 func_00009500(SceWlanBus *bus, s32 ms);
 s32 func_00009810(void);
@@ -1543,7 +1537,7 @@ s32 func_0000B3CC(s32 arg0, struct Unk_func_0000B3CC_1 *arg1, M2C_UNK arg2);
 typedef union WlanCmd2AParam WlanCmd2AParam;
 s32 func_0000BC54(SceWlanMac *mac, s32 op, WlanCmd2AParam *param);
 s32 func_0000BD90(SceWlanBus *bus, u32 cmd, s32 len, void *out);
-s32 func_0000BE8C(s32, s32, s32, s32);
+s32 func_0000BE8C(SceWlanBus *bus, s32 reg, s32 val, s32 len);
 s32 func_0000BF70(void);
 #if FW_VERSION >= 201
 s32 func_0000C5E4(SceWlanMac250 *arg0);

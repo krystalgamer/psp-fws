@@ -1,9 +1,9 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -fno-builtin -mext -fno-gcse */
+/* cflags[271]: -O2 -frename-registers -fno-builtin -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext -fno-gcse */
-/* cflags: -O2 -frename-registers -fno-builtin -fno-gcse */
-/* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin -fno-gcse */
+/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -fno-builtin -mext */
+/* cflags: -O2 -frename-registers -fno-builtin */
+/* cflags[100,102,103,150,152]: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
 #include "wlan_decls.h"
@@ -123,6 +123,7 @@ s32 func_00015C9C(SceWlanMac *mac) {
     u32 bits;
     SceWlanMlmeSync *sync;
     s32 i = 0;
+    s32 timeoutMs = 100;
     s32 ret;
 
     v = 0xFF;
@@ -132,7 +133,7 @@ s32 func_00015C9C(SceWlanMac *mac) {
     sync = mac->sync;
     bits = 0;
     while (!(sync->flags & 1)) {
-        timeout = 100000;
+        timeout = timeoutMs * 1000;
         ret = sceKernelWaitEventFlag(sync->evf34, 0x80, 1, &bits, (timeout != 0) ? &timeout : NULL);
         if (ret == 0)
             break;
@@ -165,10 +166,10 @@ s32 func_00015E14(SceWlanMac *mac, s32 timeoutMs)
     u8 b;
     u32 timeout = timeoutMs * 1000;
     u32 bits;
-    u8 *priv = (u8 *)mac->sync;
+    SceWlanMlmeSync *sync = mac->sync;
     s32 ret;
 
-    ret = sceKernelWaitEventFlag(*(s32 *)(priv + 0x34), 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
+    ret = sceKernelWaitEventFlag(sync->evf34, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
     if (ret != 0) {
         func_000090E8(mac, 0x54, &b);
         while (!(b & 4)) {
@@ -182,7 +183,7 @@ s32 func_00015E14(SceWlanMac *mac, s32 timeoutMs)
         b = 0xFB;
         func_00009160(mac, 0x54, &b);
     }
-    sceKernelClearEventFlag(*(s32 *)(priv + 0x34), ~4);
+    sceKernelClearEventFlag(sync->evf34, ~4);
     return 0;
 }
 #endif
@@ -192,7 +193,7 @@ INCLUDE_ASM("nonmatchings/wlan_00011160", func_00015E14);
 #endif
 
 #if FW_VERSION < 150
-s32 func_000115E0(void *dev, s32 arg)
+s32 func_000115E0(SceWlanMac *dev, s32 arg)
 {
     u8 st;
 
@@ -210,7 +211,7 @@ s32 func_000115E0(void *dev, s32 arg)
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-s32 func_00011650(void *dev, s32 arg)
+s32 func_00011650(SceWlanMac *dev, s32 arg)
 {
     u8 st;
 
@@ -228,15 +229,15 @@ s32 func_00011650(void *dev, s32 arg)
 #endif
 
 #if FW_VERSION < 150
-s32 func_000116A8(void *dev, s32 ms)
+s32 func_000116A8(SceWlanMac *dev, s32 ms)
 {
     u32 timeout = ms * 1000;
     u32 outBits;
-    s32 *w = *(s32 **)((u8 *)dev + 0x7C);
+    SceWlanMlmeSync *sync = dev->sync;
 
-    if (sceKernelWaitEventFlag(w[0x34 / 4], 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
+    if (sceKernelWaitEventFlag(sync->evf34, 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
         return -1;
-    sceKernelClearEventFlag(w[0x34 / 4], ~1);
+    sceKernelClearEventFlag(sync->evf34, ~1);
     return 0;
 }
 #endif
@@ -255,7 +256,7 @@ s32 func_00011718_h(SceWlanMac *m, s32 ms) {
 #endif
 
 #if FW_VERSION == 150
-s32 func_00011A3C(void *dev, s32 arg)
+s32 func_00011A3C(SceWlanMac *dev, s32 arg)
 {
     u8 st;
 
@@ -271,15 +272,15 @@ s32 func_00011A3C(void *dev, s32 arg)
     return 0;
 }
 
-s32 func_00011B04(void *dev, s32 ms)
+s32 func_00011B04(SceWlanMac *dev, s32 ms)
 {
     u32 timeout = ms * 1000;
     u32 outBits;
-    s32 *w = *(s32 **)((u8 *)dev + 0xB8);
+    SceWlanMlmeSync *sync = dev->sync;
 
-    if (sceKernelWaitEventFlag(w[0x34 / 4], 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
+    if (sceKernelWaitEventFlag(sync->evf34, 1, 1, &outBits, timeout != 0 ? &timeout : NULL) < 0)
         return -1;
-    sceKernelClearEventFlag(w[0x34 / 4], ~1);
+    sceKernelClearEventFlag(sync->evf34, ~1);
     return 0;
 }
 #endif

@@ -845,11 +845,11 @@ s32 func_00011F5C(SceWlanMac *mac) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00012630(SceWlanMac *mac, SceWlanMlmeMsg *msg, void *data);
 s32 func_00017048(SceWlanMac *mac, s32 mode, u32 *arg);
 
-s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
+s32 func_000122B8(SceWlanMac *mac, s32 type, void *data) {
     void *rawMsg;
     u32 timeout;
     SceWlanMlmeMsg *msg;
@@ -860,7 +860,8 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
         timeout = 5000000;
         msg = NULL;
         if (type == 2) {
-            u32 mask = data[0x30 / 4];
+            WlanScanParam06 *scan = data;
+            u32 mask = scan->chanMask;
             s32 i = 0;
             s32 n = 0;
             for (; i < 14; i++) {
@@ -868,7 +869,7 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
                     n++;
                 }
             }
-            timeout += (data[0x2C / 4] + data[0x38 / 4] + data[0x34 / 4]) * n * 1000;
+            timeout += (scan->probeDelay + scan->maxChanTime + scan->minChanTime) * n * 1000;
         }
         sceKernelReceiveMbx(mac->mbx, &rawMsg, &timeout);
         if (timeout != 0) {
@@ -880,62 +881,11 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
                 msg->cmd = type;
                 ret = func_00012630(mac, msg, data);
                 cont = 0;
-            } else {
-                if (msg->cmd == 2 && msg->buf != NULL) {
-                    func_000067B8(mac->sc, msg->buf);
-                }
-                if (msg->cmd == 0x101 || msg->cmd == 0x102) {
-                    func_000067B8(mac->sc, msg->buf18);
-                }
-                cont = 1;
-            }
-        } else {
-            ret = func_00017048(mac, type, data);
-            cont = 0;
-        }
-        if (msg != NULL) {
-            func_000067B8(mac->sc, msg);
-        }
-    } while (cont != 0);
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
-    void *rawMsg;
-    u32 timeout;
-    SceWlanMlmeMsg *msg;
-    s32 cont;
-    s32 ret = 0;
-
-    do {
-        timeout = 5000000;
-        msg = NULL;
-        if (type == 2) {
-            u32 mask = data[0x30 / 4];
-            s32 i = 0;
-            s32 n = 0;
-            for (; i < 14; i++) {
-                if (mask & (1 << i)) {
-                    n++;
-                }
-            }
-            timeout += (data[0x2C / 4] + data[0x38 / 4] + data[0x34 / 4]) * n * 1000;
-        }
-        sceKernelReceiveMbx(mac->mbx, &rawMsg, &timeout);
-        if (timeout != 0) {
-            msg = rawMsg;
-            if (type == msg->cmd) {
-                ret = func_00012630(mac, msg, data);
-                cont = 0;
-            } else if ((type == 8 || type == 0xB) && msg->cmd == 0x202) {
-                msg->cmd = type;
-                ret = func_00012630(mac, msg, data);
-                cont = 0;
+#if FW_VERSION >= 150
             } else if (msg->cmd == 0x80000001) {
                 ret = func_00017048(mac, type, data);
                 cont = 0;
+#endif
             } else {
                 if (msg->cmd == 2 && msg->buf != NULL) {
                     func_000067B8(mac->sc, msg->buf);
