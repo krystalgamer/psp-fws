@@ -2682,9 +2682,8 @@ s32 Self28D8C::Method_28BEC(Info28D8C *info) {
     p += 0x370;                 /* MsHeadPage::tracks */
     s32 nBlocks = 0;
     while (i < count && done != 0) {
-        MsHeadTrack *track = (MsHeadTrack *) p;
-        u16 raw0 = track->blocks;
-        u16 raw2 = *(u16 *) &track->first;     /* both bytes */
+        u16 raw0 = ((MsHeadTrack *) p)->blocks;
+        u16 raw2 = *(u16 *) &((MsHeadTrack *) p)->first;     /* both bytes */
         nBlocks = (s16) (((raw0 & 0xFF) << 8) | (raw0 >> 8));
         u16 be2 = (u16) (((raw2 & 0xFF) << 8) | (raw2 >> 8));
         s32 skip = be2 >> 8;
