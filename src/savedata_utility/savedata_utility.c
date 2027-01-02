@@ -1027,7 +1027,7 @@ void func_00001478(SuWidget * arg0, SuEventArg *arg1_) {
     if (temp_s0 != 0) {
         if (arg1_->code != -1) {
             func_00013DD0(temp_s0->widgetMap, arg0->unk1CC);
-            func_00013F4C((Obj13F4C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+            func_00013F4C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
             temp_a0 = temp_s0->pageMgr;
             ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
             func_000084B0((s32) temp_s0->pageMgr, (s32) arg0);
@@ -1996,7 +1996,7 @@ void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 
     if (temp_s0 != 0) {
         if (arg1->unkC != -1) {
             func_00013DD0((s32)((SuPageCtx *)temp_s0)->host, arg0->unk1CC);
-            func_00013F4C((Obj13F4C *)((SuPageCtx *)temp_s0)->host, arg0->unk1CC, arg1->unkC);
+            func_00013F4C((SuAskDialog *)((SuPageCtx *)temp_s0)->host, arg0->unk1CC, arg1->unkC);
             temp_a0 = (struct Unk_vt_func_00001290_temp_a0 **)((SuStateObj *)temp_s0)->unk10;
             (*temp_a0)->unkC(temp_a0, arg0);
             func_0000CD18(((SuStateObj *)temp_s0)->unk10, (s32) arg0);

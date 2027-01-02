@@ -29,90 +29,68 @@ struct WStr3AAC {
         s.Assign(t);
     }
 };
-struct WgtC82C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26();
-    virtual s32 v6C(u32, bool);
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 vB0(const WStr3AAC &, u32);
-};
-struct SubC82C {
-    u8 pad0[0x30];
-    SuKeyTable *unk30;
-    s32 unk34;
-    WgtC82C *unk38;
-};
-struct ObjC82C {
-    s32 unk0;
-    SubC82C *unk4;
-};
 #endif
 
 #if FW_VERSION < 150
-void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
+/* set the label text of a widget */
+static inline s32 SetText(paf::PhWidget *w, const WStr3AAC &text, s32 a) { return w->vfuncB0(&text, a); }
+
+void func_0000C6BC(SuAskDialog *arg0, paf::PhWidget *arg1) {
     if (arg1 == 0) return;
     const char *n;
-    WgtC82C *w;
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 5);
+    paf::PhWidget *w;
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 5);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 7);
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 7);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 6);
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 6);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
 }
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1);
+extern "C" s32 func_0000C904(SuAskDialog *arg0, paf::PhWidget *arg1);
 #endif
 
 #if FW_VERSION < 150
-s32 func_0000C82C(ObjC82C *arg0, s32 a1, s32 arg2) {
+s32 func_0000C82C(SuAskDialog *arg0, s32 a1, s32 arg2) {
     {
-        WgtC82C *w = arg0->unk4->unk38;
-        w->vB0(WStr3AAC(0), (arg2 << 16) | 4);
+        paf::PhWidget *w = arg0->owner->list;
+        SetText(w, WStr3AAC(0), (arg2 << 16) | 4);
     }
     {
-        WgtC82C *w = arg0->unk4->unk38;
-        w->vB0(WStr3AAC(0), (arg2 << 16) | 5);
+        paf::PhWidget *w = arg0->owner->list;
+        SetText(w, WStr3AAC(0), (arg2 << 16) | 5);
     }
     return func_0000C904(arg0, (paf::PhWidget *)a1);
 }
 
-extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1) {
+extern "C" s32 func_0000C904(SuAskDialog *arg0, paf::PhWidget *arg1) {
     const char *n;
-    WgtC82C *w;
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 2);
+    paf::PhWidget *w;
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 2);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 3);
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 3);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
-    n = (const char *)func_0000C5D0(arg0->unk4->unk30, 4);
+    n = (const char *)func_0000C5D0(arg0->owner->keyTable, 4);
     if (n != 0) {
-        w = (WgtC82C *)arg1->FindChild(n, 0);
-        if (w != 0) w->vB0(WStr3AAC(0), 0);
+        w = arg1->FindChild(n, 0);
+        if (w != 0) SetText(w, WStr3AAC(0), 0);
     }
 }
 
@@ -362,7 +340,7 @@ extern "C" s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_0000CFE4(paf::PhWidget *, struct SdCFE4Obj *);
+extern "C" void func_0000CFE4(paf::PhWidget *, SuPageCtx *);
 #endif
 
 #if FW_VERSION == 103
@@ -465,18 +443,18 @@ extern "C" s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
 #if FW_VERSION < 150
 extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     s32 idx;
-    Class_00020098Ex *l;
+    SuListPage *l;
     void *r;
 
     idx = -1;
-    l = (Class_00020098Ex *)o->pageMgr;
+    l = o->pageMgr;
     if (o->list->itemCount != 0) {
         idx = o->list->curIndex;
     }
     r = func_0000FC80(l, idx);
     if (r != 0 && func_0000BDF0((SuStateObj *)(r)) != 0
         && func_0000BDF0((SuStateObj *)(o->pageMgr->unk50)) != 0) {
-        func_0000CFE4(w, (SdCFE4Obj *)o);
+        func_0000CFE4(w, (SuPageCtx *)o);
         w->KillTimerCB(0xCA);
     }
 }
@@ -489,58 +467,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FEA0);
 #endif
 
 #if FW_VERSION < 201
-struct SdCFE4Host {
-    void **vt;
-    paf::View *GetView() { return ((paf::View *(*)(SdCFE4Host *))vt[0x24 / 4])(this); }
-};
-
-struct SdCFE4Info {
-    u8 pad0[0x10];
-    s32 unk10;
-#if FW_VERSION == 102
-    paf::DateTime date14;
-#endif
-    u8 pad14[0x908];
-    u16 buf91C[0x80];
-    s32 unkA1C;
-    u8 padA20[0x10];
-    u8 unkA30;
-};
-
-struct SdCFE4Item {
-    u8 pad0[0x10];
-    s32 id;
-    u8 pad14[4];
-    u32 size18;
-    SdCFE4Info *info;
-};
-
-struct SdCFE4W20 {
-    u8 pad0[0x50];
-    SdCFE4Item *unk50;
-};
-
-struct SdCFE4List {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[8];
-    s32 unk33C;
-};
-
-struct SdCFE4Obj {
-    u8 pad0[0x1C];
-    SdCFE4Host *unk1C;
-    SdCFE4W20 *unk20;
-    u8 pad24[4];
-    void *unk28;
-    u8 pad2C[4];
-    void *unk30;
-    u8 pad34[4];
-    SdCFE4List *unk38;
-    u8 pad3C[0x14];
-    u8 unk50;
-};
-
 struct WStrCFE4 {
     Str_00003AAC s;
     s32 unk8;
@@ -549,13 +475,6 @@ struct WStrCFE4 {
         s.buf = (u16 *)&PRX_ZERO;
         s.len = 0;
         s.Assign(t);
-    }
-};
-
-struct PhTextCFE4 {
-    void **vt;
-    void SetText(const WStrCFE4 &s, s32 a = 0) {
-        ((void (*)(PhTextCFE4 *, const WStrCFE4 &, s32))vt[0xB0 / 4])(this, s, a);
     }
 };
 
@@ -571,83 +490,83 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
-extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
-    Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
+extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
+    SuListPage *l = o->pageMgr;
     s32 idx = -1;
-    if (o->unk38->unk330 != 0) {
-        idx = o->unk38->unk33C;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
     }
-    SdCFE4Item *item = (SdCFE4Item *)func_0000FC80(l, idx);
-    SdCFE4Info *info = item->info;
+    SuListItem *item = func_0000FC80(l, idx);
+    SdSaveEntry *info = item->entry;
     if (info == NULL) {
         return;
     }
-    PhTextCFE4 *c;
-    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
-        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+    paf::PhWidget *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->state == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_0000C5D0(o->keyTable, 5);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(txt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
         WStrCFE4 dateStr;
-        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-        if (info->unk10 != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)(o->unk28), item->id);
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->state != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)o->table, item->id);
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
             }
         }
-        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        name = (const char *)func_0000C5D0(o->keyTable, 7);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(dateTxt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
     } else {
-        if (info->unk10 == 1 && info->unkA1C > 0) {
-            txt = info->buf91C;
+        if (info->state == 1 && info->subTitleLen > 0) {
+            txt = info->subTitle;
         }
-        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        const char *name = (const char *)func_0000C5D0(o->keyTable, 5);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(txt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
         WStrCFE4 dateStr;
-        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-        if (info->unk10 != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)(o->unk28), item->id);
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->state != 2) {
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8((SuStateObj *)o->table, item->id);
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
             }
         }
-        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        name = (const char *)func_0000C5D0(o->keyTable, 7);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(dateTxt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
     }
     u16 sizeBuf[0x100];
-    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
-    const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 6);
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->pageMgr->unk50->unk18);
+    const char *name = (const char *)func_0000C5D0(o->keyTable, 6);
     if (name != NULL) {
-        c = (PhTextCFE4 *)w->FindChild(name, 0);
+        c = w->FindChild(name, 0);
         if (c != NULL) {
             WStrCFE4 ws(sizeBuf);
-            c->SetText(ws, 0);
+            c->vfuncB0(&ws, 0);
         }
     }
     w->KillTimerCB(0xC9);
@@ -657,91 +576,91 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
-    Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
+extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
+    SuListPage *l = o->pageMgr;
     s32 idx = -1;
-    if (o->unk38->unk330 != 0) {
-        idx = o->unk38->unk33C;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
     }
-    SdCFE4Item *item = (SdCFE4Item *)func_0000FC80(l, idx);
-    SdCFE4Info *info = item->info;
+    SuListItem *item = func_0000FC80(l, idx);
+    SdSaveEntry *info = item->entry;
     if (info == NULL) {
         return;
     }
-    PhTextCFE4 *c;
-    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
-        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+    paf::PhWidget *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->state == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_0000C5D0(o->keyTable, 5);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(txt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
         WStrCFE4 dateStr;
-        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-        if (info->unk10 != 2) {
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->state != 2) {
 #if FW_VERSION == 102
-            const paf::DateTime *entry = &info->date14;
+            const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18((SuEntryTable *)o->table, item->id);
 #endif
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
             }
         }
-        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        name = (const char *)func_0000C5D0(o->keyTable, 7);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(dateTxt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
     } else {
-        if (info->unk10 == 1 && info->unkA1C > 0) {
-            txt = info->buf91C;
+        if (info->state == 1 && info->subTitleLen > 0) {
+            txt = info->subTitle;
         }
-        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        const char *name = (const char *)func_0000C5D0(o->keyTable, 5);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(txt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
         WStrCFE4 dateStr;
-        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
-        if (info->unk10 != 2) {
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->state != 2) {
 #if FW_VERSION == 102
-            const paf::DateTime *entry = &info->date14;
+            const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18((SuEntryTable *)o->table, item->id);
 #endif
             if (entry != NULL) {
-                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
             }
         }
-        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        name = (const char *)func_0000C5D0(o->keyTable, 7);
         if (name != NULL) {
-            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            c = w->FindChild(name, 0);
             if (c != NULL) {
                 WStrCFE4 ws(dateTxt);
-                c->SetText(ws, 0);
+                c->vfuncB0(&ws, 0);
             }
         }
     }
     u16 sizeBuf[0x100];
-    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
-    const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 6);
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->pageMgr->unk50->unk18);
+    const char *name = (const char *)func_0000C5D0(o->keyTable, 6);
     if (name != NULL) {
-        c = (PhTextCFE4 *)w->FindChild(name, 0);
+        c = w->FindChild(name, 0);
         if (c != NULL) {
             WStrCFE4 ws(sizeBuf);
-            c->SetText(ws, 0);
+            c->vfuncB0(&ws, 0);
         }
     }
     w->KillTimerCB(0xC9);
@@ -864,71 +783,31 @@ void func_0000D694(const paf::DateTime *t, s32 unused, VWStr *out) {
 #endif
 
 #if FW_VERSION < 201
-struct XmList_D718 {
-    u8 pad[0x330];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Data_D718 {
-    u8 pad0[0x10];
-    s32 f10;
-#if FW_VERSION == 102
-    paf::DateTime date14;
-#endif
-    u8 pad14[0xA1C];
-    u8 bA30;
-};
-struct Elem_D718 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[4];
-    s32 f18;
-    Data_D718 *f1C;
-};
-struct Mgr_D718 {
-    u8 pad[0x50];
-    Elem_D718 *f50;
-};
-struct Ctx_D718 {
-    u8 pad0[0x18];
-    void *f18;
-    u8 pad1C[4];
-    Mgr_D718 *f20;
-    u8 pad24[0x14];
-    XmList_D718 *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-    u8 b51;
-};
-
-struct Ctx_D86C;
-extern "C" void func_0000D86C(s32, Ctx_D86C *, s32);
+extern "C" void func_0000D86C(s32, SuPageCtx *, s32);
 #endif
 
 #if FW_VERSION < 150
-void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) {
-    Class_00020098Ex *mgr = (Class_00020098Ex *)ctx->f20;
-    s32 idx = ctx->f38->getIdx();
-    Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
+void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
+    SuListPage *mgr = ctx->pageMgr;
+    s32 idx = ctx->list->GetFocus();
+    SuListItem *e = func_0000FC80(mgr, idx);
     if (e == 0) return;
-    Data_D718 *d = e->f1C;
+    SdSaveEntry *d = e->entry;
     if (d == 0) return;
-    if (func_0000AFB8((SuJobMgr *)(ctx->f18)) != 0) goto kill;
-    if (ctx->b51 != 0) goto kill;
+    if (func_0000AFB8(ctx->jobMgr) != 0) goto kill;
+    if (ctx->unk51 != 0) goto kill;
     {
-        s32 cur = ctx->f20->f50->f10;
-        if (cur != ctx->f38->getIdx()) goto kill;
+        s32 cur = ctx->pageMgr->unk50->curIndex;
+        if (cur != ctx->list->GetFocus()) goto kill;
     }
-    if (func_0000BDF0((SuStateObj *)(ctx->f20->f50)) == 0) return;
+    if (func_0000BDF0((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
     if (func_0000BDF0((SuStateObj *)(e)) == 0) return;
-    if (d->f10 != 1) goto kill;
-    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto kill;
+    if (d->state != 1) goto kill;
+    if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto kill;
     {
-        s32 cur2 = ctx->f20->f50->f10;
-        if (cur2 == ctx->f38->getIdx() && w != 0) {
-            func_0000D86C((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
+        s32 cur2 = ctx->pageMgr->unk50->curIndex;
+        if (cur2 == ctx->list->GetFocus() && w != 0) {
+            func_0000D86C((s32)w, ctx, ctx->pageMgr->unk50->unk18);
         }
     }
 kill:
@@ -959,55 +838,21 @@ static inline WStr_D86C operator+(const u16 *lhs, const WStr_D86C &rhs) {
     WStr_D86C t(lhs);
     return t += rhs;
 }
-struct VObj_D86C {
-    void **vt;
-    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
-};
-struct XmList_D86C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 setText(const WStr_D86C &, s32);
-    u8 pad[0x32C];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Ctx_D86C {
-    u8 pad0[0x1C];
-    VObj_D86C *f1C;
-    Class_00020098Ex *f20;
-    u8 pad24[4];
-    void *f28;
-    u8 pad2C[0xC];
-    XmList_D86C *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-};
 extern "C" M2C_UNK D_0001AD3C[];
 extern "C" u16 D_0001FEDC[];
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000D86C(s32, Ctx_D86C *ctx, s32 size) {
-    Class_00020098Ex *mgr = ctx->f20;
-    s32 idx = ctx->f38->getIdx();
-    Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
-    Data_D718 *d = e->f1C;
-    if (d->f10 != 1) return;
-    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
-    s32 v = ctx->f1C->v24();
+extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
+    SuListPage *mgr = ctx->pageMgr;
+    s32 idx = ctx->list->GetFocus();
+    SuListItem *e = func_0000FC80(mgr, idx);
+    SdSaveEntry *d = e->entry;
+    if (d->state != 1) return;
+    if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
+    s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str;
-    s32 info = func_000092F8((SuStateObj *)(ctx->f28), e->f10);
+    s32 info = func_000092F8((SuStateObj *)ctx->table, e->id);
     s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
     func_0000D694((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
@@ -1015,7 +860,7 @@ extern "C" void func_0000D86C(s32, Ctx_D86C *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->f38->setText(str, (e->f10 << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
 }
 
 void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
@@ -1111,43 +956,20 @@ extern "C" void func_0000DE84(paf::View *view, paf::PhWidget *widget, s32 idx, p
 #if FW_VERSION < 201
 extern const char D_0001FF7C[];
 extern const char D_0001FF94[];
-struct VwE0B4 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual M2C_UNK *v24();
-};
-struct ObjE0B4 {
-    u8 pad0[0x1C];
-    VwE0B4 *unk1C;
-    u8 pad20[0x18];
-    WgtC82C *unk38;
-    u8 pad3C[0x14];
-    u8 unk50;
-};
-struct ParamE0B4 {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[0xA1C];
-#if FW_VERSION == 102
-    u8 padA30_102[0x10];
-#endif
-    u8 unkA30;
-};
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_0000E428(s32, Ctx_D86C *ctx, s32 size) {
-    Class_00020098Ex *mgr = ctx->f20;
-    s32 idx = ctx->f38->getIdx();
-    Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
+extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
+    SuListPage *mgr = ctx->pageMgr;
+    s32 idx = ctx->list->GetFocus();
+    SuListItem *e = func_0000FC80(mgr, idx);
     if (e == 0) return;
-    Data_D718 *d = e->f1C;
+    SdSaveEntry *d = e->entry;
     if (d == 0) return;
-    if (d->f10 != 1) return;
-    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
-    const paf::DateTime *date = &d->date14;
-    s32 v = ctx->f1C->v24();
+    if (d->state != 1) return;
+    if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
+    const paf::DateTime *date = (const paf::DateTime *)d->date14;
+    s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str;
     s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
     func_0000D694(date, lbl, (VWStr *)&str);
@@ -1156,25 +978,25 @@ extern "C" void func_0000E428(s32, Ctx_D86C *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->f38->setText(str, (e->f10 << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
 }
 #endif
 
 #if FW_VERSION == 103
 extern "C" const u16 D_00020E64[];
 
-extern "C" void func_0000E428(s32, Ctx_D86C *ctx, s32 size) {
-    Class_00020098Ex *mgr = ctx->f20;
-    s32 idx = ctx->f38->getIdx();
-    Elem_D718 *e = (Elem_D718 *)func_0000FC80(mgr, idx);
+extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
+    SuListPage *mgr = ctx->pageMgr;
+    s32 idx = ctx->list->GetFocus();
+    SuListItem *e = func_0000FC80(mgr, idx);
     if (e == 0) return;
-    Data_D718 *d = e->f1C;
+    SdSaveEntry *d = e->entry;
     if (d == 0) return;
-    if (d->f10 != 1) return;
-    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
-    s32 v = ctx->f1C->v24();
+    if (d->state != 1) return;
+    if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
+    s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str(D_00020E64);
-    const paf::DateTime *info = (const paf::DateTime *) func_000092F8(ctx->f28, e->f10);
+    const paf::DateTime *info = (const paf::DateTime *) func_000092F8((SuStateObj *)ctx->table, e->id);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
         func_0000D694(info, lbl, (VWStr *)&str);
@@ -1184,7 +1006,7 @@ extern "C" void func_0000E428(s32, Ctx_D86C *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->f38->setText(str, (e->f10 << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
 }
 #endif
 
@@ -1232,21 +1054,21 @@ void Class_0001FFC8::SetBusy(bool on) {
 #endif
 
 #if FW_VERSION < 150
-extern "C" s32 func_0000E0B4(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
-    if (arg1->unk10 != 2) return 0;
-    arg0->unk38->v6C((arg2 << 16) | 0x30, true);
-    WgtC82C *w = arg0->unk38;
-    const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FF7C, -1);
-    w->vB0(WStr3AAC(t), (arg2 << 16) | 4);
+extern "C" s32 func_0000E0B4(SuPageCtx *arg0, SdSaveEntry *arg1, s32 arg2) {
+    if (arg1->state != 2) return 0;
+    arg0->list->vfunc6C((arg2 << 16) | 0x30, true);
+    paf::PhWidget *w = arg0->list;
+    const u16 *t = (const u16 *)scePaf_BB3CBD19((s32)arg0->host->GetView24(), (s32)D_0001FF7C, -1);
+    SetText(w, WStr3AAC(t), (arg2 << 16) | 4);
     return 1;
 }
 
-extern "C" s32 func_0000E180(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
+extern "C" s32 func_0000E180(SuPageCtx *arg0, SdSaveEntry *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
-        arg0->unk38->v6C((arg2 << 16) | 0x30, true);
-        WgtC82C *w = arg0->unk38;
-        const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_0001FF94, -1);
-        w->vB0(WStr3AAC(t), (arg2 << 16) | 4);
+        arg0->list->vfunc6C((arg2 << 16) | 0x30, true);
+        paf::PhWidget *w = arg0->list;
+        const u16 *t = (const u16 *)scePaf_BB3CBD19((s32)arg0->host->GetView24(), (s32)D_0001FF94, -1);
+        SetText(w, WStr3AAC(t), (arg2 << 16) | 4);
         return 1;
     }
     return 0;
@@ -2084,23 +1906,26 @@ void func_0000FA7C(s32 arg0, s32 arg1) {
     }
 }
 
-s32 func_0000FAB0(Class_00020098Ex *o, s32 idx) {
-    s32 ret = func_0000FBC8(o, idx);
+/* the page's list with the module's own list class */
+static inline VList &PageList(SuListPage *page) { return *(VList *)&page->list; }
+
+s32 func_0000FAB0(SuListPage *page, s32 idx) {
+    s32 ret = func_0000FBC8(page, idx);
     if (ret < 0) {
         return ret;
     }
-    VList::iterator it = o->list.begin();
-    for (; it != o->list.end(); it++) {
+    VList::iterator it = PageList(page).begin();
+    for (; it != PageList(page).end(); it++) {
         SuStateObj *item = (SuStateObj *) *it;
         if (item->unk10 == idx) {
             if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
-            it = o->list.erase(it);
+            it = PageList(page).erase(it);
             break;
         }
     }
-    for (it = o->list.begin(); it != o->list.end(); it++) {
+    for (it = PageList(page).begin(); it != PageList(page).end(); it++) {
         SuStateObj *item = (SuStateObj *) *it;
         ret = item->unk10;
         if (ret > idx) {
@@ -2112,9 +1937,9 @@ s32 func_0000FAB0(Class_00020098Ex *o, s32 idx) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
+s32 func_0000FBC8(SuListPage *page, s32 idx)
 {
-    VList *l = &o->list;
+    VList *l = &PageList(page);
     VList::iterator it = l->begin();
     s32 n = idx - (*it)->curIndex;
     if (n > l->count) {
@@ -2153,8 +1978,8 @@ extern "C" s32 func_0000F600(SuStateObj *o);
 
 
 /* drop the idx-th page of the list once it is idle */
-s32 func_0000FBC8(Class_00020098Ex *o, s32 idx) {
-    VList *l = &o->list;
+s32 func_0000FBC8(SuListPage *page, s32 idx) {
+    VList *l = &PageList(page);
     VList::iterator it = l->begin();
     s32 n = idx - (*it)->curIndex;
     if (n > l->count) {
@@ -2172,14 +1997,14 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx) {
 #endif
 
 #if FW_VERSION < 150
-SuListItem *func_0000FC80(Class_00020098Ex *o, s32 idx)
+SuListItem *func_0000FC80(SuListPage *page, s32 idx)
 {
     SuListItem *r = 0;
 
-    if (o->list.count != 0) {
-        VList::iterator it = o->list.begin();
+    if (PageList(page).count != 0) {
+        VList::iterator it = PageList(page).begin();
         s32 n = idx - (*it)->curIndex;
-        if (!(o->list.count < n)) {
+        if (!(PageList(page).count < n)) {
             it.advance(n);
             r = (SuListItem *)*it;
         }

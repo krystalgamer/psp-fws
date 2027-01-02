@@ -21,7 +21,6 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 #pragma interface
 struct Ctx_11CB0;
 struct Ctx_D338;
-struct Obj13F4C;
 struct SaveDirEntry;
 struct Sd2248;
 struct Sd2738;
@@ -2055,8 +2054,7 @@ public:
 
 typedef float f32;
 
-struct SuCC04Obj;
-extern "C" void func_0000CC04(paf::PhWidget *w, struct SuCC04Obj *o);
+extern "C" void func_0000CC04(paf::PhWidget *w, SuPageCtx *o);
 
 extern "C" s32 func_0001B948(s32, SuStateObj *, s32);
 
@@ -2778,14 +2776,12 @@ s32 func_00000D74(SuUtil1C_271 *arg0);
 void func_00000D7C(void);
 s32 func_00000E3C(SuPageCtx *arg0, s32 arg1);
 #if FW_VERSION < 201
-struct Su0EA4;
-void func_00000EA4(s32, struct Su0EA4 *, s32, s32);
+void func_00000EA4(s32, SuPageCtx *, s32, s32);
 #else
 void func_00000EA4(void);
 #endif
 void func_00000EA8(void);
-struct SdObj_0F90;
-s32 func_00000F90(struct SdObj_0F90 *, s32);
+s32 func_00000F90(SuPageCtx *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(SuPageCtx *arg0, u32 err);
@@ -2815,9 +2811,8 @@ void func_00001668(SuStateObj *arg0, s32 arg1);
 void func_00001674(void);
 s32 func_00001680(s32);
 void func_000016F0(s32 arg0);
-struct Obj1700;
 #if FW_VERSION < 102
-void func_00001700(struct Obj1700 *obj, s32 *arg1);
+void func_00001700(SuPageCtx *obj, s32 *arg1);
 #else
 void func_00001700(struct SuPageCtx *obj, s32 *ev);
 #endif
@@ -2866,15 +2861,14 @@ s32 func_00002B10(SuStateObj *arg0, s32 arg1);
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00002C84(SuPageCtx *arg0, s32 arg1);
 #if FW_VERSION < 201
-struct Su2CD0;
-void func_00002CD0(s32 a, struct Su2CD0 *o, s32 job, s32 result);
+void func_00002CD0(s32 a, SuPageCtx *o, s32 job, s32 result);
 #else
 void func_00002CD0(SuPageWrap *arg0, s32 arg1);
 #endif
 void func_00002D04(struct Unk_func_00002D04_0 *arg0, s32 arg1, s8 arg2);
 void func_00002D50(struct Unk_func_00002D50_0 *arg0, s32 arg1, s8 arg2);
 void func_00002DA8(SuPageCtx *arg0);
-void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, struct Obj3498 *obj);
+void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 void func_00002E54(SuUtilFlags *arg0, s32 arg1, s8 arg2);
 void func_00002EA0(SuUtilFlags *arg0, s32 arg1, s8 arg2);
 void func_00002F68(void);
@@ -2919,8 +2913,7 @@ void func_00004498(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
 void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
 s32 func_00004528(paf::PhWidget *w, SuPageCtx *o);
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
-struct Obj4E20;
-void func_00004E20(paf::PhWidget *w, struct Obj4E20 *o);
+void func_00004E20(paf::PhWidget *w, SuPageCtx *o);
 extern "C" void func_00004974(paf::PhWidget *w, SuPageCtx *o, bool show);
 void func_00004A10(s32 arg0, s32 arg1);
 #if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
@@ -3050,7 +3043,7 @@ void func_00008134(s32 **arg0);
 s32 func_0000819C(SuListPage *arg0, paf::PhWidget *arg1);
 void func_00008210(SuListPage *o);
 void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-void func_0000D338(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_D338 *ctx);
+void func_0000D338(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx);
 extern const float D_0001F924;
 s32 func_000082A4(s32 arg0);
 s32 func_000082C4(SuUtilBitset *arg0, s32 arg1);
@@ -3314,7 +3307,7 @@ void func_0000F38C(void *arg0, s32 arg1);
 u32 func_0000F420(struct Unk_func_0000F420_0 *arg0, u32 arg1);
 s32 func_0000F480(void);
 void func_0000F5E0(Class_00025348 *o);
-s32 func_0000F7E8(Class_00025348 *o, s32 idx);
+s32 func_0000F7E8(SuListPage *page, s32 idx);
 s32 func_0000F968(SuStateObj *arg0);
 void func_0000F970(Class_00025348 *o);
 u32 func_0000F9CC(SuStateObj *arg0, u32 arg1);
@@ -3523,12 +3516,11 @@ s32 func_00013D7C(void);
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
 #if FW_VERSION < 201
-void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
+void func_00013DD0(SuAskDialog *arg0, paf::PhWidget *arg1);
 #else
-s32 func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
+s32 func_00013DD0(SuAskDialog *arg0, paf::PhWidget *arg1);
 #endif
-struct Obj13F4C;
-s32 func_00013F4C(struct Obj13F4C *, s32, s32);
+s32 func_00013F4C(SuAskDialog *, s32, s32);
 s32 func_00013F5C(const char *name, u16 mode);
 struct SfoCtx14188;
 s32 func_00014188(struct SfoCtx14188 *sfo);
@@ -3593,9 +3585,9 @@ s32 func_00016828(void);
 void func_000169EC(s32 arg0, paf::PhWidget *arg1);
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n);
 void func_00016A44(s32 arg0, s32 arg1);
-s32 func_00016A78(Class_00025348 *o, s32 id);
+s32 func_00016A78(SuListPage *page, s32 id);
 s32 func_00016AD8(s32 fd, SfFile **out);
-SuListItem *func_00016C7C(Class_00025348 *o, s32 idx);
+SuListItem *func_00016C7C(SuListPage *page, s32 idx);
 void *func_00016CE0(Class_00024FA8 *o);
 s32 func_00016D54(struct Unk_func_00016D54_0 *arg0);
 void func_00016D5C(paf::PhWidget *w, paf::PhTimer *t, int a, Class_00024FA8 *o);

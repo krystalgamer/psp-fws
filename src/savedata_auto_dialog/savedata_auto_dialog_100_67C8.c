@@ -15,13 +15,8 @@ extern "C" s32 func_0000927C(s32);
 
 #if FW_VERSION < 201
 extern "C" void func_00005F78(void);
-extern "C" void func_000060A0(s32 err, struct SdAuto60A0 *o, s32 job, s32 res);
+extern "C" void func_000060A0(s32 err, SuPageCtx *o, s32 job, s32 res);
 
-struct SdView642C {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -144,7 +139,7 @@ extern const float D_0001FC14;
 
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o);
 
-struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
+struct Sd6A1C { u8 pad0[0x1C]; SuHost *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
 
 
 
@@ -165,14 +160,14 @@ s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
         o->unk38->ShowFade(t, 1, 0);
     }
     paf::PhXmList *l = o->unk38;
-    Class_00020098Ex *t = (Class_00020098Ex *) o->unk20;
+    SuListPage *t = (SuListPage *) o->unk20;
     func_00002888((SuPageCtx *)o, (SdPreviewLoader *)func_0000FC80(t, l->itemCount != 0 ? l->curIndex : -1));
-    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView24()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);
         page->SetInterval(0xCA, D_0001FC14, func_0000372C, o);
     }
-    const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) "msgsavedata_cmn_load_ask", -1);
+    const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_load_ask", -1);
     struct { Str_00003AAC s; s32 pad[6]; } sp;
     sp.s.buf = (u16 *) &PRX_ZERO;
     sp.s.len = 0;
@@ -265,7 +260,7 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
         o->unk38->ShowFade(t, 1, 0);
     }
     func_00005148(o->unk20, b == 1);
-    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView24()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);
         page->SetInterval(0xCA, D_0001FC1C, func_0000372C, o);
@@ -275,9 +270,9 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     sp.s.len = 0;
     sp.s.Assign(D_0001FBD0);
     if (b == 1) {
-        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) "msgsavedata_cmn_overwrite_ask", -1));
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_overwrite_ask", -1));
     } else if (b == 2) {
-        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) "msgsavedata_cmn_save_ask", -1));
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_save_ask", -1));
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
@@ -307,7 +302,7 @@ extern "C" s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
         o->unk38->ShowFade(t, 1, 0);
     }
     func_00005148(o->unk20, b == 1);
-    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView()->PageRoot((const char *) &D_0001ACB8);
+    paf::PhWidget *page = (paf::PhWidget *) o->unk1C->GetView24()->PageRoot((const char *) &D_0001ACB8);
     if (page != 0) {
         page->KillTimerCB(0xCA);
         page->SetInterval(0xCA, D_0001FC1C, func_0000372C, o);
@@ -319,9 +314,9 @@ extern "C" s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     sp.s.Assign(D_0001FBD0);
     if (b == 1) {
         isNew = 1;
-        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) "msgsavedata_cmn_overwrite_ask", -1));
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_overwrite_ask", -1));
     } else if (b == 2) {
-        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView(), (M2C_UNK *) "msgsavedata_cmn_save_ask", -1));
+        sp.s.Assign((const u16 *) scePaf_BB3CBD19((s32) o->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_save_ask", -1));
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
@@ -587,8 +582,8 @@ extern "C" s32 func_000072E4(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION < 201
 extern const float D_0001FC2C;
-struct Sd74A4;
-extern "C" void func_000074A4(s32 arg0, struct Sd74A4 *o, s32 arg2, s32 arg3);
+struct SuPageCtx;
+extern "C" void func_000074A4(s32 arg0, SuPageCtx *o, s32 arg2, s32 arg3);
 #endif
 
 #if FW_VERSION == 102
@@ -722,35 +717,10 @@ has_root:
 }
 #endif
 
-#if FW_VERSION < 201
-struct Sd74A4Host {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
-struct Sd74A4 {
-    u8 pad0[0x18];
-    void *unk18;
-    Sd74A4Host *unk1C;
-    SuListPage *unk20;
-    u8 pad24[0x2D];
-    u8 unk51;
-    u8 pad52[6];
-    s32 unk58;
-};
-#endif
-
 #if FW_VERSION == 100
-extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
+extern "C" void func_000074A4(s32 arg0, SuPageCtx *o, s32 arg2, s32 arg3) {
     void *root;
-    void *j = o->unk18;
+    void *j = o->jobMgr;
     func_0000B084((struct SuJobMgr *)j, (void *) arg2, 3);
     if (o->unk51 != 0) {
         return;
@@ -762,7 +732,7 @@ extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
         o->unk58 = 7;
     } else {
         func_0000CAE4(3, 1);
-        root = o->unk1C->GetView()->PageRoot((const char *)&D_0001ACB8);
+        root = o->host->GetView24()->PageRoot((const char *)&D_0001ACB8);
         if (root != NULL) {
             goto has_root;
         }
@@ -770,8 +740,8 @@ extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
     o->unk58 = 4;
     return;
 has_root:
-    o->unk20->v10(root);
-    func_000059E4(o->unk20);
+    o->pageMgr->v10(root);
+    func_000059E4(o->pageMgr);
     o->unk58 = 4;
 }
 #endif

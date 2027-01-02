@@ -211,7 +211,7 @@ extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00025348 *l = (Class_00025348 *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_00016C7C(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -346,7 +346,7 @@ extern "C" void func_0000421C(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00025348 *l = (Class_00025348 *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_00016C7C(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -535,7 +535,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
     if (obj == 0) return;
     idx = obj->list->itemCount != 0 ? obj->list->curIndex : -1;
     if (idx < 0) return;
-    r = (SuListItem *)func_00016C7C(((Class_00025348 *)obj->pageMgr), idx);
+    r = func_00016C7C(obj->pageMgr, idx);
     if (r == 0) return;
     x = r->entry;
     if (x == 0) return;
@@ -546,7 +546,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
 #if FW_VERSION >= 102
             func_0000A290(pg);
 #endif
-            func_00004E20(pg, (Obj4E20 *)obj);
+            func_00004E20(pg, (SuPageCtx *)obj);
         } else {
             pg->KillTimerCB(0xCA);
             float t = D_0001F650;
@@ -700,7 +700,7 @@ s32 func_00003FF8(SuPageCtx *arg0) {
     }
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00025348 *l = (Class_00025348 *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
@@ -716,7 +716,7 @@ s32 func_00003FF8(SuPageCtx *arg0) {
 #else
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00025348 *l = (Class_00025348 *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     SuListItem *r;
 
     if (q->itemCount != 0) {

@@ -659,8 +659,9 @@ struct SuListPage {
     s32 unk54;
     SuStateObj *unk58;
     SuStateObj *unk5C;
-    u8 pad60[0xC];
-    void *unk6C;
+    u8 pad60[8];
+    s32 unk68;                  /* clusters a new entry needs (inferred) */
+    SdPreviewLoader *unk6C;
     void AddTimerWidget(paf::PhWidget *w, s32 a3);
     s32 InitNewEntry();
 };

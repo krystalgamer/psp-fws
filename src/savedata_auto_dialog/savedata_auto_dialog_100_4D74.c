@@ -207,7 +207,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
 s32 func_00005148(SuListPage *o, u8 flag) {
     SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
-    Class_00020098Ex *c = (Class_00020098Ex *)q->pageMgr;
+    SuListPage *c = q->pageMgr;
     s32 idx;
     SuListItem *obj;
     s32 job;
@@ -233,7 +233,7 @@ extern "C" s32 func_00008ADC(struct Sd8ADC *, s32);
 extern "C" s32 func_00005208(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00020098Ex *l = (Class_00020098Ex *)q->pageMgr;
+    SuListPage *l = q->pageMgr;
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
@@ -262,7 +262,7 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
-    SuListItem *r = (SuListItem *)(func_0000FC80((Class_00020098Ex *)q->pageMgr, idx));
+    SuListItem *r = (SuListItem *)(func_0000FC80(q->pageMgr, idx));
     if (r == 0) {
         return -1;
     }
@@ -316,7 +316,7 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     if (xm->itemCount != 0) {
         idx = xm->curIndex;
     }
-    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
+    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((SuListPage *)w20, idx);
     if (item == NULL) {
         return -1;
     }
@@ -358,7 +358,7 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     if (xm->itemCount != 0) {
         idx = xm->curIndex;
     }
-    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
+    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((SuListPage *)w20, idx);
     if (item == NULL) {
         return -1;
     }
@@ -455,7 +455,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     paf::PhXmList *p;
     s32 idx;
     void *obj;
-    Class_00020098Ex *c;
+    SuListPage *c;
     func_0000B084(self->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
@@ -464,7 +464,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     if (a != 0) {
         return;
     }
-    c = (Class_00020098Ex *)q->pageMgr;
+    c = q->pageMgr;
     p = (paf::PhXmList *)(q->list);
     idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_0000FC80(c, idx);

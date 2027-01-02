@@ -241,7 +241,7 @@ s32 func_00000E3C(SuPageCtx *arg0, s32 arg1) {
 
     var_v1 = 0;
     if (Job_isCanceled(arg1) == 0) {
-        temp_v0 = func_00000F90((struct SdObj_0F90 *)arg0, func_000008C0(arg0));
+        temp_v0 = func_00000F90((SuPageCtx *)arg0, func_000008C0(arg0));
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
 #if FW_VERSION >= 102
@@ -339,21 +339,9 @@ extern "C" void func_00000F7C(s32 err, SuPageCtx *o, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION < 250
-struct Su0EA4 {
-    u8 pad0[0x14];
-    void *unk14;
-    void *unk18;
-    u8 pad1C[0x35];
-    u8 unk51;
-    u8 pad52[6];
-    s32 unk58;
-};
-#endif
-
 #if FW_VERSION == 100
-extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
-    void *j = o->unk18;
+extern "C" void func_00000EA4(s32 err, SuPageCtx *o, s32 job, s32 res) {
+    void *j = o->jobMgr;
     func_00012714((struct SuJobMgr *)j, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
@@ -383,29 +371,13 @@ extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION < 250
-struct SdInner_0F90 {
-    u8 pad[4];
-    u8 unk04;
-    u8 pad2[0x17];
-    u8 unk1C;
-};
-
-struct SdObj_0F90 {
-    u8 pad[0x14];
-    s32 unk14;
-    u8 pad2[0xC];
-    SdInner_0F90 *unk24;
-};
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
 #endif
 
 #if FW_VERSION < 250
-s32 func_00000F90(SdObj_0F90 *obj, s32 mode) {
-    SdInner_0F90 *p = obj->unk24;
+s32 func_00000F90(SuPageCtx *obj, s32 mode) {
+    SuDialogFlag *p = obj->unk24;
     s32 r;
 
     if (!p->unk04) {
@@ -447,12 +419,7 @@ s32 func_00000F90(SdObj_0F90 *obj, s32 mode) {
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_0001F304);
 
-struct SdView1040 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
-struct Sd1040 { u8 pad0[0x1C]; SdView1040 *unk1C; };
+struct Sd1040 { u8 pad0[0x1C]; SuHost *unk1C; };
 
 extern "C" u16 D_0001F304[];
 
@@ -508,12 +475,7 @@ extern "C" void func_00000F88(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION < 250
-struct SdView1230 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual paf::View *GetView();
-};
-struct Sd1230 { u8 pad0[0x1C]; SdView1230 *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
+struct Sd1230 { u8 pad0[0x1C]; SuHost *unk1C; void *unk20; u8 pad24[4]; void *unk28; u8 pad2C[0xC]; paf::PhWidget *unk38; };
 struct SdItem1230 { u8 pad0[0xC]; s32 id; };
 extern "C" s32 func_00016830(void *list, s32 id, void *tbl);
 
@@ -564,7 +526,7 @@ void func_00001478(SuWidget * arg0, SuEventArg *arg1_) {
         if (arg1_->code != -1) {
             if (temp_s0->state >= 3) {
                 func_00013DD0(temp_s0->widgetMap, arg0->unk1CC);
-                func_00013F4C((Obj13F4C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+                func_00013F4C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
                 temp_a0 = temp_s0->pageMgr;
                 ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
                 func_0000819C((s32) temp_s0->pageMgr, (s32) arg0);
@@ -583,7 +545,7 @@ void func_00001478(SuWidget * arg0, SuEventArg *arg1_) {
     if (temp_s0 != 0) {
         if (arg1_->code != -1) {
             func_00013DD0(temp_s0->widgetMap, arg0->unk1CC);
-            func_00013F4C((Obj13F4C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+            func_00013F4C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
             temp_a0 = temp_s0->pageMgr;
             ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
             func_000084B0((SuListPage *) temp_s0->pageMgr, (SuWidget *) arg0);
@@ -627,7 +589,7 @@ void func_00001478(SuWidget * arg0, SuEventArg *arg1_) {
     if (temp_s0 != 0) {
         if (arg1_->code != -1) {
             func_00013DD0(temp_s0->widgetMap, arg0->unk1CC);
-            func_00013F4C((Obj13F4C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+            func_00013F4C((SuAskDialog *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
             temp_a0 = temp_s0->pageMgr;
             ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
             func_0000819C((s32) temp_s0->pageMgr, (s32) arg0);
@@ -667,7 +629,7 @@ void func_00001518(s32 a)
     SuPageCtx *g = D_000205B0;
     s32 idx;
     void *j;
-    Class_00025348 *l;
+    SuListPage *l;
 
     if ((s32)g->unk58 >= 3) {
         goto go;
@@ -675,7 +637,7 @@ void func_00001518(s32 a)
     return;
 go:
     if (func_000008C0(g) == 4) {
-        l = ((Class_00025348 *)g->pageMgr);
+        l = g->pageMgr;
         idx = -1;
         if (g->list->itemCount != 0) {
             idx = g->list->curIndex;

@@ -11,25 +11,8 @@
 
 #if FW_VERSION < 201
 /* the page as a class with its virtual functions (SuPageCtx has the same object as a struct) */
-struct Sub1C_1700;
+struct SuHost;
 struct Sub54_1700;
-struct Obj1700 {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    u8 pad4[0x10];
-    void *m14;
-    void *m18;
-    Sub1C_1700 *m1C;
-    u8 pad20[0xC];
-    s32 m2C;
-    u8 pad30[8];
-    paf::PhXmList *list38;
-    u8 pad3C[0x18];
-    Sub54_1700 *m54;
-    s32 state58;
-};
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -89,7 +72,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                         func_00004974(root, obj, false);
                         func_0000A940(root, obj, (u8) 0);
                     }
-                    ((Obj1700 *) obj)->v0C();
+                    ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                     func_0000BE0C(obj->unk14, 0x80101003, (s32) func_00001D20);
                     if (obj->unk58 != 5) {
                         obj->unk58 = 1;
@@ -143,7 +126,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                     }
                 }
                 func_0000C824(obj->unk2C);
-                ((Obj1700 *) obj)->v0C();
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000D40();
             } else if (obj->unk58 == 1) {
                 obj->unk58 = 0;
@@ -154,7 +137,7 @@ extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
                     }
                 }
                 func_0000C824(obj->unk2C);
-                ((Obj1700 *) obj)->v0C();
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000D40();
             }
             break;
@@ -253,19 +236,6 @@ int Infobar_Close();
 }
 extern "C" void func_00000D7C(void);
 
-struct Sub1C_1700 {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *v24();
-};
-
 struct Sub54_1700 {
     u8 pad0[0x1C];
     s32 err1C;
@@ -274,7 +244,7 @@ struct Sub54_1700 {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
+extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
     static const char kPageListData[] = "page_listdata";
     if (obj == 0) {
         return;
@@ -282,9 +252,9 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
     switch (*ev) {
         case (s32)0x80101001:
         case (s32)0x80101003:
-            switch (obj->state58) {
+            switch (obj->unk58) {
                 case 0:
-                    func_0000A190(obj->m14, 0x80101001, (s32)func_00001438);
+                    func_0000A190(obj->unk14, 0x80101001, (s32)func_00001438);
                     break;
                 case 1:
                     break;
@@ -293,20 +263,20 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                 case 4:
                 case 5: {
                     func_000142C4(3, false);
-                    func_0000C824(obj->m2C);
-                    paf::PhXmList *list = obj->list38;
+                    func_0000C824(obj->unk2C);
+                    paf::PhXmList *list = obj->list;
                     ((u8 *)list)[0x1FE] = 0;
                     ((u8 *)list)[0x1FF] = 0;
                     list->UpdateCameras();
-                    paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
+                    paf::PhWidget *root = (paf::PhWidget *)obj->host->GetView24()->PageRoot(kPageListData);
                     if (root != 0) {
                         func_00004974(root, (SuPageCtx *)obj, false);
                         func_0000A940(root, (SuPageCtx *)obj, (u8)0);
                     }
-                    obj->v0C();
-                    func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
-                    if (obj->state58 != 5) {
-                        obj->state58 = 1;
+                    ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
+                    func_0000A190(obj->unk14, 0x80101003, (s32)func_00001438);
+                    if (obj->unk58 != 5) {
+                        obj->unk58 = 1;
                     }
                     break;
                 }
@@ -316,47 +286,47 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                         if (m < 6) {
                             func_000142C4(2, false);
                             vsh::Infobar_Close();
-                            paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
+                            paf::PhWidget *root = (paf::PhWidget *)obj->host->GetView24()->PageRoot(kPageListData);
                             if (root != 0) {
                                 func_00004974(root, (SuPageCtx *)obj, false);
                                 func_0000A940(root, (SuPageCtx *)obj, (u8)0);
                             }
                             s32 err = func_00001CA4(0, func_000008C0(obj));
-                            obj->m54->err1C = err;
+                            obj->unk54->result = err;
                             ((void (*)(void *, s32))func_000015C0)(obj, 0);
                         } else if (m < 8) {
-                            func_0000C824(obj->m2C);
-                            func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
-                            obj->state58 = 1;
+                            func_0000C824(obj->unk2C);
+                            func_0000A190(obj->unk14, 0x80101003, (s32)func_00001438);
+                            obj->unk58 = 1;
                         }
                     }
                     break;
                 }
                 case 7: {
-                    func_0000C824(obj->m2C);
-                    obj->list38->HideItems(0.0f, 0.0f);
-                    paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
+                    func_0000C824(obj->unk2C);
+                    obj->list->HideItems(0.0f, 0.0f);
+                    paf::PhWidget *root = (paf::PhWidget *)obj->host->GetView24()->PageRoot(kPageListData);
                     if (root != 0) {
                         func_0000A290((paf::PhHandler *)((s32)root));
                         func_00004974(root, (SuPageCtx *)obj, false);
                         func_0000A940(root, (SuPageCtx *)obj, (u8)0);
                     }
-                    func_0000A190(obj->m14, 0x80101003, (s32)func_00001438);
-                    obj->state58 = 1;
+                    func_0000A190(obj->unk14, 0x80101003, (s32)func_00001438);
+                    obj->unk58 = 1;
                     break;
                 }
             }
             break;
         case (s32)0x80101004:
-            if (obj->state58 == 0) {
-                func_0000C824(obj->m2C);
-                obj->state58 = 0;
-                obj->v0C();
+            if (obj->unk58 == 0) {
+                func_0000C824(obj->unk2C);
+                obj->unk58 = 0;
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000D7C();
-            } else if (obj->state58 == 1) {
-                func_0000C824(obj->m2C);
-                obj->state58 = 0;
-                obj->v0C();
+            } else if (obj->unk58 == 1) {
+                func_0000C824(obj->unk2C);
+                obj->unk58 = 0;
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000D7C();
             }
             break;
@@ -410,7 +380,7 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
                         func_00004974(root, obj, false);
                         func_0000A940(root, obj, (u8) 0);
                     }
-                    ((Obj1700 *) obj)->v0C();
+                    ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                     func_0000A190(obj->unk14, 0x80101003, (s32) func_00001438);
                     if (obj->unk58 != 5) {
                         obj->unk58 = 1;
@@ -459,12 +429,12 @@ extern "C" void func_00001700(SuPageCtx *obj, s32 *ev) {
             if (obj->unk58 == 0) {
                 func_0000C824(obj->unk2C);
                 obj->unk58 = 0;
-                ((Obj1700 *) obj)->v0C();
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000DC4();
             } else if (obj->unk58 == 1) {
                 func_0000C824(obj->unk2C);
                 obj->unk58 = 0;
-                ((Obj1700 *) obj)->v0C();
+                ((void (*)(SuPageCtx *)) obj->vptr->fn0C)(obj);
                 func_00000DC4();
             }
             break;

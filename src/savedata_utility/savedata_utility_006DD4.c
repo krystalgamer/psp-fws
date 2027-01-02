@@ -349,34 +349,6 @@ struct WStr573C {
     Str_000015CC s;
 };
 
-struct Sub24_573C {
-    u8 pad0[0xC];
-    u32 secSizeC;
-    u8 pad10[8];
-    u32 secPerClust18;
-};
-
-struct Sub20_573C {
-    u8 pad0[0x68];
-    u32 needClust68;
-};
-
-struct Obj573C {
-    u8 pad0[0x1C];
-    SuHost *m1C;
-    Sub20_573C *m20;
-    Sub24_573C *m24;
-    u8 pad28[0x30];
-#if FW_VERSION >= 102
-    s32 unk102_58;
-#endif
-    s32 state58;
-};
-
-struct Wrap573C {
-    u8 pad0[0x38];
-    Obj573C *o38;
-};
 
 namespace paf {
 WStr573C FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
@@ -384,8 +356,8 @@ WStr573C FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const w
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr *out) {
-    Obj573C *o = wrap->o38;
+extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWStr *out) {
+    SuPageCtx *o = wrap->ctx;
     if (o == 0) {
         return;
     }
@@ -397,9 +369,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_load_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -421,17 +393,17 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_save_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
                 break;
             case 0x80101002: {
                 u16 sizeBuf[0x20];
-                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->m20->needClust68 * (o->m24->secPerClust18 * o->m24->secSizeC));
-                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->m1C->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
+                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->pageMgr->unk68 * (o->unk24->unk18 * o->unk24->unk0C));
+                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
                 { WStr573C tmp = paf::FormatString((const wchar_t *)fmt, (const wchar_t *)sizeBuf, 0, 0, 0, 0, 0, 0, 0, 0); *out = *(VWStr *)&tmp; }
                 return;
             }
@@ -458,9 +430,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_error_del_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -495,8 +467,8 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000573C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr *out) {
-    Obj573C *o = wrap->o38;
+extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWStr *out) {
+    SuPageCtx *o = wrap->ctx;
     if (o == 0) {
         return;
     }
@@ -508,9 +480,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_load_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -547,17 +519,17 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_save_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
                 break;
             case 0x80101002: {
                 u16 sizeBuf[0x20];
-                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->m20->needClust68 * (o->m24->secPerClust18 * o->m24->secSizeC));
-                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->m1C->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
+                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->pageMgr->unk68 * (o->unk24->unk18 * o->unk24->unk0C));
+                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
                 { WStr573C tmp = paf::FormatString((const wchar_t *)fmt, (const wchar_t *)sizeBuf, 0, 0, 0, 0, 0, 0, 0, 0); *out = *(VWStr *)&tmp; }
                 return;
             }
@@ -595,9 +567,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_error_del_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -637,8 +609,8 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr *out) {
-    Obj573C *o = wrap->o38;
+extern "C" void func_0000573C(struct SuListPage *wrap, void *view, u32 err, VWStr *out) {
+    SuPageCtx *o = wrap->ctx;
     if (o == 0) {
         return;
     }
@@ -650,9 +622,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_load_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -684,17 +656,17 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_sd_error_save_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
                 break;
             case 0x80101002: {
                 u16 sizeBuf[0x20];
-                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->m20->needClust68 * (o->m24->secPerClust18 * o->m24->secSizeC));
-                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->m1C->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
+                vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x20, o->pageMgr->unk68 * (o->unk24->unk18 * o->unk24->unk0C));
+                const u16 *fmt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_sd_error_save_ms_full", -1);
                 { WStr573C tmp = paf::FormatString((const wchar_t *)fmt, (const wchar_t *)sizeBuf, 0, 0, 0, 0, 0, 0, 0, 0); *out = *(VWStr *)&tmp; }
                 return;
             }
@@ -729,9 +701,9 @@ extern "C" void func_0000573C(struct Wrap573C *wrap, void *view, u32 err, VWStr 
         switch (err) {
             case 0x80101001:
             case 0x80101003:
-                if (wrap->o38->state58 == 5) {
+                if (wrap->ctx->unk58 == 5) {
                     msg = "msgshare_error_del_ms_removed";
-                    o->state58 = 1;
+                    o->unk58 = 1;
                 } else {
                     msg = "msgshare_error_insert_ms";
                 }
@@ -2365,7 +2337,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C268);
 s32 func_0000C370(SuListPage *o, u8 flag) {
     SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
-    Class_00025348 *c = ((Class_00025348 *)q->pageMgr);
+    SuListPage *c = q->pageMgr;
     s32 idx;
     SuListItem *obj;
     s32 job;
@@ -2396,7 +2368,7 @@ extern "C" void func_000086FC(s32, s32);
 extern "C" s32 func_00007A34(SuListPage *a0) {
     SuPageCtx *q = (SuPageCtx *)(a0->ctx);
     s32 idx = -1;
-    Class_00025348 *l = ((Class_00025348 *)q->pageMgr);
+    SuListPage *l = q->pageMgr;
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
@@ -2425,7 +2397,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
-    SuListItem *r = (SuListItem *)(func_00016C7C((Class_00025348 *)q->pageMgr, idx));
+    SuListItem *r = (SuListItem *)(func_00016C7C(q->pageMgr, idx));
     if (r == 0) {
         return -1;
     }
@@ -2484,7 +2456,7 @@ extern "C" s32 func_00007A34(SuListPage *a0) {
     if (q->list->itemCount != 0) {
         idx = q->list->curIndex;
     }
-    SuListItem *r = (SuListItem *)(func_00016C7C((Class_00025348 *)q->pageMgr, idx));
+    SuListItem *r = (SuListItem *)(func_00016C7C(q->pageMgr, idx));
     if (r == 0) {
         return -1;
     }
@@ -2516,7 +2488,7 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
     if (xm->itemCount != 0) {
         idx = xm->curIndex;
     }
-    Su7B20Item *item = (Su7B20Item *)func_00016C7C((Class_00025348 *)w20, idx);
+    Su7B20Item *item = (Su7B20Item *)func_00016C7C((SuListPage *)w20, idx);
     if (item == NULL) {
         return -1;
     }
@@ -2638,7 +2610,7 @@ void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
     paf::PhXmList *p;
     s32 idx;
     void *obj;
-    Class_00025348 *c;
+    SuListPage *c;
     func_00012714(page->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(page->ctx);
     if (q->unk51 != 0) {
@@ -2647,7 +2619,7 @@ void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
     if (a != 0) {
         return;
     }
-    c = ((Class_00025348 *)q->pageMgr);
+    c = q->pageMgr;
     p = (paf::PhXmList *)(q->list);
     idx = p->itemCount != 0 ? p->curIndex : -1;
     obj = func_00016C7C(c, idx);
@@ -2677,7 +2649,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
         return;
     }
     q = self->ctx;
-    Class_00025348 *c = (Class_00025348 *) q->pageMgr;
+    SuListPage *c = q->pageMgr;
     paf::PhXmList *p = q->list;
     s32 idx = p->itemCount != 0 ? p->curIndex : -1;
     void *obj = func_00016C7C(c, idx);

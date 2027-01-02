@@ -225,7 +225,7 @@ extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00020098Ex *l = (Class_00020098Ex *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_0000FC80(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -456,7 +456,7 @@ void SuPageCtx::UpdateSelection() {
     if (this == 0) return;
     idx = this->list->itemCount != 0 ? this->list->curIndex : -1;
     if (idx < 0) return;
-    r = (SuListItem *)func_0000FC80((Class_00020098Ex *)this->pageMgr, idx);
+    r = func_0000FC80(this->pageMgr, idx);
     if (r == 0) return;
     x = r->entry;
     if (x == 0) return;
@@ -587,7 +587,7 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 func_000087CC(SuPageCtx *arg0) {
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     SuListItem *r;
 
     if (q->itemCount != 0) {
@@ -605,7 +605,7 @@ extern "C" s32 func_000087CC(SuPageCtx *arg0) {
     }
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
