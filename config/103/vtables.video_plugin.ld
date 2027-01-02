@@ -636,3 +636,5 @@ _ZN14Class_000441405StartEPKci = func_0002C234;
 func_00030BD8 = _ZN9VidScreen10DrawStripsEh;
 func_00036D2C = _ZN8Obj349AC11ShowCaptureEh;
 func_00000CEC = _ZN7Obj_CEC10Method_CECEv;
+_ZN3paf12SurfaceRCPtrINS_11SurfaceCLUTEEC1EPS1_ = func_00004F3C;
+_ZN3paf12SurfaceRCPtrINS_11SurfaceCLUTEEaSEPS1_ = func_00004F5C;

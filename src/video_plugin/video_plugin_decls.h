@@ -488,6 +488,8 @@ namespace paf {
 class Framework {
 public:
     static Framework *Instance();
+    u8 pad0[0x24];
+    SurfacePool *surfacePool;
 };
 }
 class PSJSExec {

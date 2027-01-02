@@ -1440,7 +1440,7 @@ public:
 #endif
     paf::SurfaceRCPtr<paf::Surface> texA;
     paf::SurfaceRCPtr<paf::Surface> texB;
-    paf::SurfaceRCPtr<Rc_00005294> data;
+    paf::SurfaceRCPtr<paf::SurfaceCLUT> clut;
     paf::PhSPrim primB0;        /* 0x7B0 */
     paf::PhSPrim primB1;
     paf::PhSPrim primB2;
@@ -1492,6 +1492,7 @@ public:
     void OnDrawn();
     void DrawStrips(u8 field);
     void DrawStrip(s32 idx, u8 field, bool odd);
+    void DrawSubpicture(struct Sub_3057C *sub);
     void ClearLastLine();
     int CreateSurfaces();
     VidScreen(paf::PhWidget *w);
@@ -1672,7 +1673,7 @@ skip:
 #if FW_VERSION >= 103 && FW_VERSION < 201
 VidScreen::VidScreen(paf::PhWidget *w)
     : paf::PhSAppear(w), color(1.0f, 1.0f, 1.0f, 1.0f), prim30(render), quads(render), tex4B0(0), prim4C0(render),
-      picture(render), texA(0), texB(0), data(0), primB0(render), primB1(render),
+      picture(render), texA(0), texB(0), clut(0), primB0(render), primB1(render),
       primB2(render), primB3(render), primB4(render), primB5(render),
       width(0), height(0), ar(0), iC3C(-1), bC40(false), bC41(false), bC42(false), bC43(false), bC44(true), fw(0), fh(0),
       texC50(0), texC54(0), texC58(0), bC5C(false), iD60(0) {
@@ -1824,9 +1825,25 @@ int VidScreen::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int idx) {
 }
 
 struct Frame_3057C;
+/* a subtitle picture with 16 colours, for a 704 x 480 screen */
+struct Subpicture {
+    s32 id[2];
+    u8 pad8[4];
+    struct Pos { s16 x, y; } pos;       /* 0x0C */
+    struct Image {
+        u32 w;                  /* 0x10 */
+        u32 h;
+        u32 flags;              /* inferred: 2: has an aspect ratio, 1: it is wide */
+        u8 clut[0x40];          /* 0x1C */
+        u8 *pixels;             /* 0x5C */
+    } img;
+    u8 pad60[0x5C];
+    s32 version;                /* 0xBC */
+};
+
 struct Sub_3057C {
     Frame_3057C *frame;
-    s32 unk04;
+    Subpicture *subpicture;
     s32 idx;
     u32 state;
 };
@@ -1849,13 +1866,6 @@ extern const char *D_000453A8;  /* name of the video widget class */
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelChangeThreadPriority(s32, s32);
 void func_0003057C(VidScreen *, Sub_3057C *);
-#if FW_VERSION >= 150
-void func_00035050(VidScreen *, Sub_3057C *);
-#define DRAW_FRAME func_00035050
-#else
-void func_00031828(VidScreen *, Sub_3057C *);
-#define DRAW_FRAME func_00031828
-#endif
 }
 
 void VidScreen::Draw() {
@@ -1889,7 +1899,7 @@ void VidScreen::Draw() {
         Sub_3057C *sub = &((Widget_3057C *) w)->picture;
         if (sub != 0 && sub->state != 2) {
             func_0003057C(this, sub);
-            DRAW_FRAME(this, sub);
+            DrawSubpicture(sub);
         } else {
             DrawPicture();
         }
@@ -2303,8 +2313,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00049500);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00047488);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_0004748C);
 
 struct Obj_3057C {
@@ -2846,12 +2854,151 @@ void func_00031804(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00035050);
-#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the subtitle picture drawn last */
+extern "C" s32 D_00075610, D_00075614, D_00075618;
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00031828);
+static inline paf::SurfacePool *DefaultPool() { return paf::Framework::Instance()->surfacePool; }
+
+/* name inferred */
+void VidScreen::DrawSubpicture(Sub_3057C *sub) {
+    s32 changed = 0;
+    s32 split = 0;
+    vec4 pos;
+    vec4 size;
+    Subpicture *pic = sub->subpicture;
+    if (pic == 0) {
+        return;
+    }
+    Subpicture::Pos *xy = &pic->pos;
+    Subpicture::Image *img = &pic->img;
+#if FW_VERSION >= 150
+    if (img->w == 0 || img->w > 704) {
+        return;
+    }
+    if (img->h == 0 || img->h > 480) {
+        return;
+    }
+#else
+    if (xy == 0) {
+        return;
+    }
+    if (img == 0) {
+        return;
+    }
+    if (img->w > 704) {
+        return;
+    }
+    if (img->h > 480) {
+        return;
+    }
+#endif
+    u32 h = img->h;
+    s32 texW = (img->w & 31) ? img->w / 32 * 32 + 32 : img->w;
+    s32 w = img->w;
+#if FW_VERSION < 150
+    s32 w2 = 0;
+#endif
+    if (w > 512) {
+        /* two textures, side by side */
+#if FW_VERSION < 150
+        w2 = w - 352;
+#endif
+        texW = 352;
+        w = 352;
+        split = 1;
+    }
+    if (D_00075610 != pic->id[0] || D_00075614 != pic->id[1] || D_00075618 != pic->version) {
+        D_00075610 = pic->id[0];
+        D_00075614 = pic->id[1];
+        D_00075618 = pic->version;
+        changed = 1;
+    }
+    if (texA.ptr == 0 || clut.ptr == 0 || (split && texB.ptr == 0)) {
+        changed = 1;
+    }
+    if (changed) {
+        s32 texH = (h & 7) ? h / 8 * 8 + 8 : h;
+        paf::SurfaceRCPtr<paf::Surface> &left = texA;
+        left = ::new paf::Surface(texW, img->h, (ImageMode) 4, (ImageOrder) 2, false, 1, img->pixels, 0);
+        if (split) {
+            paf::SurfaceRCPtr<paf::Surface> &right = texB;
+            right = ::new paf::Surface(texW, texH, (ImageMode) 4, (ImageOrder) 2, false, 1, img->pixels + texH * 176, 0);
+        }
+        if (texA.ptr == 0) {
+            return;
+        }
+        paf::SurfaceRCPtr<paf::SurfaceCLUT> &pal = clut;
+        pal = ::new paf::SurfaceCLUT(DefaultPool(), (ImageMode) 3, 16);
+        if (clut.ptr != 0) {
+            clut.ptr->Copy(img->clut);
+            texA.ptr->AttachCLUT(pal);
+        }
+        if (split) {
+            if (texB.ptr == 0) {
+                return;
+            }
+            if (clut.ptr != 0) {
+                clut.ptr->Copy(img->clut);
+                texB.ptr->AttachCLUT(pal);
+            }
+        }
+    }
+    picture.render->SetStyle(7, 0);
+#if FW_VERSION >= 150
+f32 sx = color.x / 480.0f;
+    f32 sy = color.y * 270.0f / (480.0f * 272.0f);
+    sx *= ((img->flags & 2) && !(img->flags & 1)) ? 360.0f / 704.0f : 480.0f / 704.0f;
+    size.x = (f32) img->w * sx;
+    size.y = (f32) img->h * sy;
+    size.z = 0.0f;
+    picture.SetStyle(0x12, size);
+    if (split) {
+        pos.x = (f32) (u32) ((f32) (xy->x + w - 352) * sx + 0.5f) - (f32) w * sx + (f32) img->w * 0.5f * sx;
+    } else {
+        pos.x = (f32) (xy->x + (s32) img->w / 2 - 352) * sx;
+    }
+    s32 halfHeight = (s32) img->h / 2;
+    pos.y = (f32) (240 - xy->y - halfHeight) * sy;
+    pos.z = 0.0f;
+    picture.SetStyle(0x10, pos);
+    if (changed) {
+        picture.SetPicture(texA, split ? texB : paf::SurfaceRCPtr<paf::Surface>(0), img->w, img->h);
+    }
+    picture.Render(owner, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+#else
+f32 sx = color.x / 480.0f;
+    f32 sy = color.y / 272.0f;
+    s32 num = 480;
+    if ((img->flags & 2) && !(img->flags & 1)) {
+        num = 360;
+    }
+    size.x = (f32) w * (f32) num / 704.0f;
+    size.y = (f32) img->h * 270.0f / 480.0f;
+    size.x *= sx;
+    size.y *= sy;
+    size.z = 0.0f;
+    picture.SetStyle(0x12, size);
+    pos.x = (f32) ((xy->x + w / 2 - 352) * num / 704);
+    pos.y = (f32) (((-xy->y - (s32) img->h / 2) * 270 + 64800) / 480);
+    pos.x *= sx;
+    pos.y *= sy;
+    pos.z = 0.0f;
+    picture.SetStyle(0x10, pos);
+    picture.tex = texA.ptr;
+    SetUV(picture.uv, picture.tex.ptr, 0, 0, w, img->h);
+    picture.Render(owner, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    if (split) {
+        size.x = (f32) w2 * (f32) num / 704.0f * sx;
+        picture.SetStyle(0x12, size);
+        pos.x = ((f32) ((xy->x + w2 / 2) * num / 704) + 0.5f) * sx;
+        picture.SetStyle(0x10, pos);
+        picture.tex = texB.ptr;
+        SetUV(picture.uv, picture.tex.ptr, 0, 0, w2, img->h);
+        picture.Render(owner, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+#endif
+}
 #endif
 
 #if FW_VERSION == 152
