@@ -2470,61 +2470,61 @@ INCLUDE_ASM("nonmatchings/common_util", _ZN3vsh22SetDateTimeDisplayTypeEii);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00002368(SysFile100 *arg0, const char *path) {
+void func_00002368(SysFileReader *reader, const char *path) {
     SceIoStat st;
     s32 r;
     s32 fd;
 
-    arg0->fd = -1;
-    arg0->ok = 0;
-    arg0->index = 0;
-    arg0->unkC = 0;
+    reader->fd = -1;
+    reader->ok = 0;
+    reader->file = NULL;
+    reader->handle = NULL;
     r = sceIoGetstat(path, &st);
     if (r != 0) {
         return;
     }
     fd = sceIoOpen(path, 1, 0x1FF);
-    arg0->fd = fd;
+    reader->fd = fd;
     if (fd < 0) {
         return;
     }
-    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    r = sceSystemFileLoadIndex(fd, &reader->file);
     if (r != 0) {
-        sceIoClose(arg0->fd);
+        sceIoClose(reader->fd);
         return;
     }
-    arg0->ok = 1;
+    reader->ok = 1;
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00001974(SysFile100 *arg0, const char *path) {
+void func_00001974(SysFileReader *reader, const char *path) {
     SceIoStat st;
     s32 r;
     s32 fd;
 
-    arg0->fd = -1;
-    arg0->ok = 0;
-    arg0->index = 0;
-    arg0->unkC = 0;
+    reader->fd = -1;
+    reader->ok = 0;
+    reader->file = NULL;
+    reader->handle = NULL;
     r = sceIoGetstat(path, &st);
     if (r != 0) {
         sce_paf_private_printf(D_0000AD90);
         return;
     }
     fd = sceIoOpen(path, 1, 0x1FF);
-    arg0->fd = fd;
+    reader->fd = fd;
     if (fd < 0) {
         sce_paf_private_printf(D_0000ADA0, fd);
         return;
     }
-    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    r = sceSystemFileLoadIndex(fd, &reader->file);
     if (r != 0) {
         sce_paf_private_printf(D_0000ADB4, r);
-        sceIoClose(arg0->fd);
+        sceIoClose(reader->fd);
         return;
     }
-    arg0->ok = 1;
+    reader->ok = 1;
 }
 #endif
 
@@ -2649,122 +2649,106 @@ INCLUDE_ASM("nonmatchings/common_util", func_000012C0);
 #endif
 
 #if FW_VERSION == 100
-void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
+void sceVshCommonUtil_9E7D761E(SysFileReader *reader, const char *path) {
     SceIoStat st;
     s32 r;
     s32 fd;
 
-    arg0->fd = -1;
-    arg0->ok = 0;
-    arg0->index = 0;
-    arg0->unkC = 0;
+    reader->fd = -1;
+    reader->ok = 0;
+    reader->file = NULL;
+    reader->handle = NULL;
     r = sceIoGetstat(path, &st);
     if (r != 0) {
         sce_paf_private_printf(D_0000AD90);
         return;
     }
     fd = sceIoOpen(path, 1, 0x1FF);
-    arg0->fd = fd;
+    reader->fd = fd;
     if (fd < 0) {
         sce_paf_private_printf(D_0000ADA0, fd);
         return;
     }
-    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    r = sceSystemFileLoadIndex(fd, &reader->file);
     if (r != 0) {
         sce_paf_private_printf(D_0000ADB4, r);
-        sceIoClose(arg0->fd);
+        sceIoClose(reader->fd);
         return;
     }
-    arg0->ok = 1;
+    reader->ok = 1;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void sceVshCommonUtil_9E7D761E(SysFile100 *arg0, const char *path) {
+void sceVshCommonUtil_9E7D761E(SysFileReader *reader, const char *path) {
     SceIoStat st;
     s32 r;
     s32 fd;
 
-    arg0->fd = -1;
-    arg0->ok = 0;
-    arg0->index = 0;
-    arg0->unkC = 0;
+    reader->fd = -1;
+    reader->ok = 0;
+    reader->file = NULL;
+    reader->handle = NULL;
     r = sceIoGetstat(path, &st);
     if (r != 0) {
         return;
     }
     fd = sceIoOpen(path, 1, 0x1FF);
-    arg0->fd = fd;
+    reader->fd = fd;
     if (fd < 0) {
         return;
     }
-    r = sceSystemFileLoadIndex(fd, &arg0->index);
+    r = sceSystemFileLoadIndex(fd, &reader->file);
     if (r != 0) {
-        sceIoClose(arg0->fd);
+        sceIoClose(reader->fd);
         return;
     }
-    arg0->ok = 1;
+    reader->ok = 1;
 }
 
-void func_000024A0(CuRegHandle *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->catHandle;
-    if (temp_v0 == 0) {
-
-    } else {
-        sceSystemFileFree(temp_v0);
+void func_000024A0(SysFileReader *reader) {
+    if (reader->file != NULL) {
+        sceSystemFileFree(reader->file);
     }
-    if (arg0->regOrFd >= 0) {
-        sceIoClose(arg0->regOrFd);
+    if (reader->fd >= 0) {
+        sceIoClose(reader->fd);
     }
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00001B24(CuRegHandle *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->catHandle;
-    if (temp_v0 == 0) {
-
-    } else if (sceSystemFileFree(temp_v0) != 0) {
-        sce_paf_private_printf(D_0000ADD8);
+void func_00001B24(SysFileReader *reader) {
+    if (reader->file != NULL) {
+        if (sceSystemFileFree(reader->file) != 0) {
+            sce_paf_private_printf(D_0000ADD8);
+        }
     }
-    if (arg0->regOrFd >= 0) {
-        sceIoClose(arg0->regOrFd);
+    if (reader->fd >= 0) {
+        sceIoClose(reader->fd);
     }
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void sceVshCommonUtil_0F553311(CuRegHandle *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->catHandle;
-    if (temp_v0 == 0) {
-
-    } else {
-        sceSystemFileFree(temp_v0);
+void sceVshCommonUtil_0F553311(SysFileReader *reader) {
+    if (reader->file != NULL) {
+        sceSystemFileFree(reader->file);
     }
-    if (arg0->regOrFd >= 0) {
-        sceIoClose(arg0->regOrFd);
+    if (reader->fd >= 0) {
+        sceIoClose(reader->fd);
     }
 }
 #endif
 
 #if FW_VERSION == 100
-void sceVshCommonUtil_0F553311(CuRegHandle *arg0) {
-    s32 temp_v0;
-
-    temp_v0 = arg0->catHandle;
-    if (temp_v0 == 0) {
-
-    } else if (sceSystemFileFree(temp_v0) != 0) {
-        sce_paf_private_printf(D_0000ADD8);
+void sceVshCommonUtil_0F553311(SysFileReader *reader) {
+    if (reader->file != NULL) {
+        if (sceSystemFileFree(reader->file) != 0) {
+            sce_paf_private_printf(D_0000ADD8);
+        }
     }
-    if (arg0->regOrFd >= 0) {
-        sceIoClose(arg0->regOrFd);
+    if (reader->fd >= 0) {
+        sceIoClose(reader->fd);
     }
 }
 #endif
@@ -2966,33 +2950,33 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000ADF8);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AE1C);
 
-s32 sceVshCommonUtil_EE5869D8(SysFile100 *arg0, s32 key, void *buf, u32 bufsize) {
-    s32 vsize;
-    s32 varea;
+s32 sceVshCommonUtil_EE5869D8(SysFileReader *reader, const char *key, void *buf, u32 bufsize) {
+    u32 vsize;
+    u32 varea;
     s32 r;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         sce_paf_private_printf(D_0000AEB8);
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         sce_paf_private_printf(D_0000ADF8, r);
         return -0x41B;
     }
     vsize = 0;
     varea = 0;
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE1C, r);
         return -0x41A;
     }
-    if (bufsize < (u32) vsize) {
+    if (bufsize < vsize) {
         sce_paf_private_printf(D_0000AE90, bufsize, vsize);
         return -0x3F3;
     }
     sce_paf_private_printf("Value_Size = %d   Value_Area_Size = %d\n", vsize, varea);
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, buf);
+    r = sceSystemFileGetValue(reader->file, reader->handle, buf);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE6C, r);
         return -0x41B;
@@ -3000,29 +2984,29 @@ s32 sceVshCommonUtil_EE5869D8(SysFile100 *arg0, s32 key, void *buf, u32 bufsize)
     return 0;
 }
 
-s32 func_00001D00(SysFile100 *arg0, s32 key, u32 *out) {
-    s32 vsize;
-    s32 varea;
+s32 func_00001D00(SysFileReader *reader, const char *key, u32 *out) {
+    u32 vsize;
+    u32 varea;
     s32 r;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         sce_paf_private_printf(D_0000AEB8);
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         sce_paf_private_printf(D_0000ADF8, r);
         return -0x41B;
     }
     vsize = 0;
     varea = 0;
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE1C, r);
         return -0x41A;
     }
     sce_paf_private_printf("Value_Size = %d   Value_Area_Size = %d\n", vsize, varea);
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, out);
+    r = sceSystemFileGetValue(reader->file, reader->handle, out);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE6C, r);
         return -0x41B;
@@ -3033,28 +3017,28 @@ s32 func_00001D00(SysFile100 *arg0, s32 key, u32 *out) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 sceVshCommonUtil_EE5869D8(SysFile100 *arg0, s32 key, void *buf, u32 bufsize) {
-    s32 vsize;
-    s32 varea;
+s32 sceVshCommonUtil_EE5869D8(SysFileReader *reader, const char *key, void *buf, u32 bufsize) {
+    u32 vsize;
+    u32 varea;
     s32 r;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         return -0x41B;
     }
     vsize = 0;
     varea = 0;
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         return -0x41A;
     }
-    if (bufsize < (u32) vsize) {
+    if (bufsize < vsize) {
         return -0x3F3;
     }
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, buf);
+    r = sceSystemFileGetValue(reader->file, reader->handle, buf);
     if (r != 0) {
         return -0x41B;
     }
@@ -3063,25 +3047,25 @@ s32 sceVshCommonUtil_EE5869D8(SysFile100 *arg0, s32 key, void *buf, u32 bufsize)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_00002600(SysFile100 *arg0, s32 key, u32 *out) {
-    s32 vsize;
-    s32 varea;
+s32 func_00002600(SysFileReader *reader, const char *key, u32 *out) {
+    u32 vsize;
+    u32 varea;
     s32 r;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         return -0x41B;
     }
     vsize = 0;
     varea = 0;
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         return -0x41A;
     }
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, out);
+    r = sceSystemFileGetValue(reader->file, reader->handle, out);
     if (r != 0) {
         return -0x41B;
     }
@@ -3098,28 +3082,28 @@ INCLUDE_RODATA("nonmatchings/common_util", D_0000AEB8);
 
 INCLUDE_RODATA("nonmatchings/common_util", D_0000AED4);
 
-s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) {
-    s32 vsize;
-    s32 varea;
+s32 sceVshCommonUtil_3088B748(SysFileReader *reader, const char *key, u16 *out, u32 outsize) {
+    u32 vsize;
+    u32 varea;
     s32 r;
     char *tmp;
     s32 len;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         sce_paf_private_printf(D_0000AEB8);
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         sce_paf_private_printf(D_0000ADF8, r);
         return -0x41B;
     }
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE1C, r);
         return -0x41A;
     }
-    if (outsize < (u32) vsize) {
+    if (outsize < vsize) {
         sce_paf_private_printf(D_0000AE90, outsize, vsize);
         return -0x3F3;
     }
@@ -3128,7 +3112,7 @@ s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) 
         sce_paf_private_printf("%d size memory alloc failed\n", vsize);
         return -0x3E9;
     }
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, tmp);
+    r = sceSystemFileGetValue(reader->file, reader->handle, tmp);
     if (r != 0) {
         sce_paf_private_printf(D_0000AE6C, r);
         delete[] tmp;
@@ -3152,32 +3136,32 @@ s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) 
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-s32 sceVshCommonUtil_3088B748(SysFile100 *arg0, s32 key, u16 *out, u32 outsize) {
-    s32 vsize;
-    s32 varea;
+s32 sceVshCommonUtil_3088B748(SysFileReader *reader, const char *key, u16 *out, u32 outsize) {
+    u32 vsize;
+    u32 varea;
     s32 r;
     char *tmp;
     s32 len;
 
-    if (arg0->index == 0) {
+    if (reader->file == NULL) {
         return -0x3F2;
     }
-    r = sceSystemFileGetIndex(arg0->index, key, &arg0->unkC);
+    r = sceSystemFileGetIndex(reader->file, key, &reader->handle);
     if (r != 0) {
         return -0x41B;
     }
-    r = sceSystemFileGetIndexInfo((void *) arg0->index, (void *) arg0->unkC, &key, &vsize, &varea);
+    r = sceSystemFileGetIndexInfo(reader->file, reader->handle, &key, &vsize, &varea);
     if (r != 0) {
         return -0x41A;
     }
-    if (outsize < (u32) vsize) {
+    if (outsize < vsize) {
         return -0x3F3;
     }
     tmp = new char[vsize];
     if (tmp == NULL) {
         return -0x3E9;
     }
-    r = sceSystemFileGetValue(arg0->index, arg0->unkC, tmp);
+    r = sceSystemFileGetValue(reader->file, reader->handle, tmp);
     if (r != 0) {
         delete[] tmp;
         return -0x41B;
@@ -3210,45 +3194,45 @@ s32 sceVshCommonUtil_81B52E61(const char *str) {
 #endif
 
 #if FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/common_util", D_00008B40);
+INCLUDE_RODATA("nonmatchings/common_util", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/common_util", D_00008B48);
+INCLUDE_RODATA("nonmatchings/common_util", sysFileDefaultMagic);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007234);
+INCLUDE_ASM("nonmatchings/common_util", sysFileTypeToString);
 
-INCLUDE_ASM("nonmatchings/common_util", func_000074EC);
+INCLUDE_ASM("nonmatchings/common_util", sysFileParseNumber);
 
-INCLUDE_ASM("nonmatchings/common_util", func_000075BC);
+INCLUDE_ASM("nonmatchings/common_util", sysFileParseBits);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007698);
+INCLUDE_ASM("nonmatchings/common_util", sysFileStringToType);
 
 INCLUDE_ASM("nonmatchings/common_util", func_000078A0);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007914);
+INCLUDE_ASM("nonmatchings/common_util", sysFileCreateVpl);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007968);
+INCLUDE_ASM("nonmatchings/common_util", sysFileDeleteVpl);
 
-INCLUDE_ASM("nonmatchings/common_util", func_000079A4);
+INCLUDE_ASM("nonmatchings/common_util", sysFileMalloc);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007A60);
+INCLUDE_ASM("nonmatchings/common_util", sysFileMfree);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007AF4);
+INCLUDE_ASM("nonmatchings/common_util", sysFileMemcpy);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007B88);
+INCLUDE_ASM("nonmatchings/common_util", sysFileMemset);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007C00);
+INCLUDE_ASM("nonmatchings/common_util", sysFileMemcmp);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007CD0);
+INCLUDE_ASM("nonmatchings/common_util", sysFileStrcpy);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007D44);
+INCLUDE_ASM("nonmatchings/common_util", sysFileStrlen);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007DA4);
+INCLUDE_ASM("nonmatchings/common_util", sysFileStrcmp);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007E40);
+INCLUDE_ASM("nonmatchings/common_util", sysFileBsearch);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00007F30);
+INCLUDE_ASM("nonmatchings/common_util", sysFileSwap);
 
-INCLUDE_ASM("nonmatchings/common_util", func_00008034);
+INCLUDE_ASM("nonmatchings/common_util", sysFileShellSort);
 
-INCLUDE_ASM("nonmatchings/common_util", func_000081A4);
+INCLUDE_ASM("nonmatchings/common_util", sysFileQuickSort);
 #endif

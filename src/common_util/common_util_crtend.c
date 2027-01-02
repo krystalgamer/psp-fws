@@ -19,4 +19,4 @@ INCLUDE_ASM("nonmatchings/common_util_crtend", func_000083D0);
 INCLUDE_RODATA("nonmatchings/common_util_crtend", D_00008030);
 #endif
 
-INCLUDE_RODATA("nonmatchings/common_util_crtend", D_00008B70);
+INCLUDE_RODATA("nonmatchings/common_util_crtend", sysFileBlockMagic);

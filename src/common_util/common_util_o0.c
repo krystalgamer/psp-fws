@@ -1,1340 +1,919 @@
-/* lang: c++ */
 /* compiler[152]: 1.5.1 */
-/* cflags[100,102,103,150,152]: -O0 */
+/* cflags: -O0 */
 #include "common.h"
-#include "common_util_decls.h"
+#include "libsysfile.h"
+
+s32 sceIoRead(s32 fd, void *data, u32 size);
+s32 sceIoWrite(s32 fd, const void *data, u32 size);
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+s32 sceKernelCreateVpl(const char *name, s32 partition, s32 attr, u32 size, void *option);
+s32 sceKernelDeleteVpl(s32 uid);
+s32 sceKernelTryAllocateVpl(s32 uid, u32 size, void **data);
+s32 sceKernelFreeVpl(s32 uid, void *data);
 
 #if FW_VERSION < 201
-s32 func_00001FB8(s32 arg0) {
-    s32 sp4;
-    if (arg0 != 0x101) {
-        sp4 = -1;
-    } else {
-        sp4 = 0;
+s32 sysFileCheckVersion(s32 version) {
+    if (version != 0x101) {
+        return -1;
     }
-    return sp4;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FB8);
-#endif
+SysFile *sysFileNew(s32 inMemory, s32 maxEntries) {
+    SysFile *f;
+    u32 total;
+    u32 entriesSize;
+    u32 indexSize;
+    u32 keysSize;
 
-#if FW_VERSION < 201
-void *func_00001FFC(s32 arg0, u32 arg1) {
-    void *sp8;
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    void *sp1C;
-    u32 sp20;
-    void *temp_a2_2;
-    void *temp_a2_3;
-    if (arg0 != 0) {
-        spC = 0x14;
+    if (inMemory != 0) {
+        total = 0x14;           /* up to dataTable */
     } else {
-        spC = 0x3C;
-        sp10 = arg1 * 0x10;
-        sp14 = arg1 * 0x10;
-        sp18 = arg1 << 5;
-        spC += sp10 + sp14 + sp18;
+        total = sizeof(SysFile);
+        entriesSize = maxEntries * sizeof(SysFileEntry);
+        indexSize = maxEntries * sizeof(SysFileIndex);
+        keysSize = maxEntries * SYSFILE_KEY_SIZE;
+        total += entriesSize + indexSize + keysSize;
     }
 #if FW_VERSION >= 150
-    sp8 = ((void *(*)(s32))D_0000E774)(spC);
+    f = g_sysFileMalloc(total);
 #else
-    sp8 = func_000079A4(spC);
+    f = sysFileMalloc(total);
 #endif
-    if (sp8 != NULL) {
-        func_00007B88(sp8, 0, spC);
-        if (arg0 != 0) {
-            LE32(sp8, 0x0) |= 2;
+    if (f != NULL) {
+        sysFileMemset(f, 0, total);
+        if (inMemory != 0) {
+            f->flags |= SYSFILE_IN_MEMORY;
         } else {
-            sp1C = sp8;
-            LE32(sp8, 0x4) = sp8 + 0x20;
-            LE32(sp1C, 0x10) = arg1;
-            LE32(sp1C, 0x34) = sp8 + 0x3C;
-            LE32(sp8, 0x8) = (LE32(sp1C, 0x34)) + sp10;
-            for (sp20 = 0; sp20 < arg1; sp20 += 1) {
-                LE16(LE32(sp8, 0x8) + sp20 * 0x10, 0x0) = 0xFFFF;
+            SysFile *file = f;
+            u32 i;
+
+            f->header = &f->ownHeader;
+            file->maxEntries = maxEntries;
+            file->entries = (SysFileEntry *) (f + 1);
+            f->index = (SysFileIndex *) ((u32) file->entries + entriesSize);
+            for (i = 0; i < (u32) maxEntries; i++) {
+                f->index[i].keyOffset = 0xFFFF;
             }
-            LE32(sp1C, 0x38) = (LE32(sp8, 0x8)) + sp14;
+            file->keys = (char *) f->index + indexSize;
         }
     }
-    return sp8;
+    return f;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001FFC);
-#endif
-
-#if FW_VERSION < 201
-void func_000024F8(void *arg0) {
-    u32 sp4;
-    u32 sp8;
-    void *spC;
-    u32 sp10;
-    for (sp4 = 0; sp4 < (u32) LE32(LE32(arg0, 0x4), 0x10); sp4 += 1) {
-        sp8 = (LE32(arg0, 0x8)) + (sp4 * 0x10);
-        if (!((LE32(arg0, 0x0)) & 2)) {
-            spC = arg0;
-            sp10 = (LE32(spC, 0x34)) + (sp4 * 0x10);
-            LE32(sp10, 0x4) = (LE32(spC, 0x38)) + (sp4 << 5);
-            LE32(sp10, 0x0) = sp8;
-        }
-    }
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000024F8);
-#endif
-
-#if FW_VERSION < 201
-void func_00002790(s32 arg0, s32 arg1, s32 arg2) {
-    s32 spC;
-    s32 sp10;
-    spC = arg2 - 1;
-    while (spC > 0) {
-        sp10 = ((struct PackedU16 *) ((spC * 0x10) + arg1))->v;
-        func_00007CD0((char *) ((spC << 5) + arg0), (char *) (arg0 + sp10));
-        spC -= 1;
-    }
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00002790);
-
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001848);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001A00);
-
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001B88);
-
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001CF8);
-
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00001F74);
-#endif
-
-#if FW_VERSION < 201
-s32 sceSystemFileLoadIndex(s32 arg0, s32 *arg1) {
-    void *sp8;
-    u32 spC;
-    s32 sp10;
-    u32 sp20[5];
-    u8 sp40[4];
-    s32 sp50;
-    sp8 = NULL;
-    sp10 = 0;
-    if (arg1 == NULL) {
-        sp50 = 0x80120000;
-        sp50 |= 0x3;
-    } else {
-        *arg1 = 0;
-        spC = 0x14;
-        if ((u32) sceIoRead(arg0, sp20, spC) < spC) {
-            sp10 = 0x80120002;
-            goto fail;
-        }
-        if (func_00007C00((s8 *) sp20, (s8 *) D_00008B40, 4) != 0) {
-            sp10 = 0x80120004;
-            goto fail;
-        }
-        if ((spC &= 3) != 0) {
-            spC = 4 - spC;
-            if ((u32) sceIoRead(arg0, sp40, spC) < spC) {
-                sp10 = 0x80120002;
-                goto fail;
-            }
-        }
-        if (func_00001FB8(sp20[1]) != 0) {
-            sp10 = 0x80120007;
-            goto fail;
-        }
-        sp8 = func_00001FFC(0, sp20[4]);
-        if (sp8 == NULL) {
-            sp50 = 0x80120000;
-            sp50 |= 0x1;
-        } else {
-            if ((u32) (LE32(LE32(sp8, 0x4), 0xC)) < (u32) (LE32(LE32(sp8, 0x4), 0x8))) {
-                goto fail;
-            }
-            func_00007AF4((u8 *) LE32(sp8, 0x4), (u8 *) sp20, 0x14);
-            LE32(sp8, 0x14) = LE32(LE32(sp8, 0x4), 0x10);
-            LE32(sp8, 0x18) = LE32(sp8, 0x14);
-            LE32(sp8, 0x1C) = LE32(sp8, 0x14);
-            spC = (LE32(LE32(sp8, 0x4), 0x10)) * 0x10;
-            if ((u32) sceIoRead(arg0, (void *) (LE32(sp8, 0x8)), spC) < spC) {
-                sp10 = 0x80120002;
-                goto fail;
-            }
-            spC = (LE32(LE32(sp8, 0x4), 0xC)) - (LE32(LE32(sp8, 0x4), 0x8));
-            if ((u32) sceIoRead(arg0, (void *) (LE32(sp8, 0x38)), spC) < spC) {
-                sp10 = 0x80120002;
-                goto fail;
-            }
-            func_00002790(LE32(sp8, 0x38), LE32(sp8, 0x8), LE32(LE32(sp8, 0x4), 0x10));
-            func_000024F8(sp8);
-            LE32(sp8, 0xC) = arg0;
-            LE32(sp8, 0x0) |= 1;
-            LE32(sp8, 0x0) |= 4;
-            *arg1 = (s32) sp8;
-            sp50 = 0;
-            goto end;
-fail:
-            sceSystemFileFree((s32) sp8);
-            sp50 = sp10;
-        }
-    }
-end:
-    return sp50;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadIndex);
-#endif
-
-#if FW_VERSION < 201
-s32 sceSystemFileGetValue(void *arg0, void *arg1, void *out) {
-    void *sf;
-    void *mem;
-    void *key;
-    void *p;
-    register u32 ret;
-    register s64 pos;
-    sf = arg0;
-    if (arg0 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (arg1 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        if ((LE32(sf, 0x0) & 2) != 0) {
-            mem = sf;
-            key = arg1;
-            p = (void *) (LE32(mem, 0x10) + LE32(key, 0xC));
-            func_00007AF4(out, p, LE32(key, 0x4));
-            goto ok;
-        }
-        p = sf;
-        key = arg1;
-        if (LE32(key, 0x0) == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else {
-            if (LE32(key, 0x8) != 0) {
-                func_00007AF4(out, (void *) LE32(key, 0x8), LE32(LE32(key, 0x0), 0x4));
-                goto ok;
-            }
-            if ((s32) LE32(p, 0xC) >= 0) {
-                pos = sceIoLseek(LE32(p, 0xC), LE32(LE32(p, 0x4), 0xC) + LE32(LE32(key, 0x0), 0xC), 0);
-                if (pos == -1) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                } else if ((u32) sceIoRead(LE32(p, 0xC), out, LE32(LE32(key, 0x0), 0x4)) < LE32(LE32(key, 0x0), 0x4)) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                } else {
-                    goto ok;
-                }
-            } else {
-                ret = 0x80120000;
-                ret |= 3;
-            }
-        }
-    }
-    goto end;
-ok:
-    ret = 0;
-end:
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValue);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000030C8);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00003694(void *arg0, void *arg1, void *data, u32 size) {
-    void *sf;
-    void *ent;
-    register u32 ret;
-    register s64 pos;
-    sf = arg0;
-    ent = arg1;
-    if (arg0 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (arg1 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((LE32(sf, 0x0) & 1) == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((u32) LE32(LE32(ent, 0x0), 0x8) < size) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((s32) LE32(sf, 0xC) < 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        pos = sceIoLseek(LE32(sf, 0xC), LE32(LE32(sf, 0x4), 0xC) + LE32(LE32(ent, 0x0), 0xC), 0);
-        if (pos == -1) {
-            ret = 0x80120000;
-            ret |= 2;
-        } else if ((u32) sceIoWrite(LE32(sf, 0xC), data, size) < size) {
-            ret = 0x80120000;
-            ret |= 2;
-        } else {
-            LE32(LE32(ent, 0x0), 0x4) = size;
-            LE32(ent, 0xC) |= 1;
-            ret = 0;
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00003694);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000026A0);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00003B3C(void *arg0) {
+/* connect the entries of a file with their index entries and keys */
+void sysFileLinkEntries(SysFile *f) {
     u32 i;
-    void *sf;
-    void *ent;
-    register u32 ret;
-    register s64 pos;
-    sf = arg0;
-    if (arg0 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((LE32(sf, 0x0)) & 0x40) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (((LE32(sf, 0x0)) & 1) == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        for (i = 0; i < (u32) (LE32(LE32(sf, 0x4), 0x10)); i += 1) {
-            ent = (void *) ((LE32(sf, 0x34)) + (i * 0x10));
-            if (LE32(ent, 0xC) % 2) {
-                pos = sceIoLseek(LE32(sf, 0xC), (i * 0x10) + 0x18, 0);
-                if (pos == -1) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-                if ((u32) sceIoWrite(LE32(sf, 0xC), (void *) ((LE32(ent, 0x0)) + 4), 4) < 4U) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-                LE32(ent, 0xC) ^= 1;
-            }
+
+    for (i = 0; i < f->header->count; i++) {
+        SysFileIndex *index = f->index + i;
+
+        if (!(f->flags & SYSFILE_IN_MEMORY)) {
+            SysFile *file = f;
+            SysFileEntry *entry = file->entries + i;
+
+            entry->key = file->keys + i * SYSFILE_KEY_SIZE;
+            entry->index = index;
         }
-        ret = 0;
     }
-end:
-    return ret;
 }
-#endif
 
+/* move the keys of a key table to slots of SYSFILE_KEY_SIZE bytes */
+void sysFileSpreadKeys(char *keys, SysFileIndex *index, s32 count) {
+    s32 i;
 
-#if FW_VERSION < 201
-s32 sceSystemFileLoadAll(u32 arg0, void **arg1) {
-    void *sp8;
-    u32 spC;
-    u32 sp10;
-    u32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    sp8 = NULL;
-    if (arg1 == NULL) {
-        sp1C = 0x80120000;
-        sp1C |= 0x3;
-    } else {
-        *arg1 = NULL;
-        sp8 = func_00001FFC(1, 0);
-        if (sp8 == NULL) {
-            sp1C = 0x80120000;
-            sp1C |= 0x1;
-        } else {
-            LE32(sp8, 0x0) |= 4;
-            LE32(sp8, 0x4) = arg0;
-            if (func_00007C00((s8 *) LE32(sp8, 0x4), (s8 *) D_00008B40, 4) != 0) {
-                sp18 = 0x80120004;
-                goto fail;
-            }
-            if (func_00001FB8(LE32(LE32(sp8, 0x4), 0x4)) != 0) {
-                sp18 = 0x80120007;
-                goto fail;
-            }
-            if ((u32) (LE32(LE32(sp8, 0x4), 0xC)) < (u32) (LE32(LE32(sp8, 0x4), 0x8))) {
-                goto fail;
-            }
-            spC = arg0 + 0x14;
-            sp10 = (LE32(LE32(sp8, 0x4), 0x10)) * 0x10;
-            sp14 = sp10;
-            sp14 += spC;
-            LE32(sp8, 0xC) = sp14;
-            LE32(sp8, 0x10) = (LE32(sp8, 0x4)) + (LE32(LE32(sp8, 0x4), 0xC));
-            LE32(sp8, 0x8) = spC;
-            func_000024F8(sp8);
-            *arg1 = sp8;
-            sp1C = 0;
-            goto end;
+    for (i = count - 1; i > 0; i--) {
+        s32 offset = index[i].keyOffset;
+
+        sysFileStrcpy(keys + i * SYSFILE_KEY_SIZE, keys + offset);
+    }
+}
+
+s32 sceSystemFileLoadIndex(s32 fd, SysFile **out) {
+    SysFile *f = NULL;
+    u32 size;
+    s32 err = 0;
+    SysFileHeader header;
+    u8 pad[4];
+
+    if (out == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    *out = NULL;
+    size = sizeof(header);
+    if ((u32) sceIoRead(fd, &header, size) < size) {
+        err = SYSFILE_ERROR_IO;
+        goto fail;
+    }
+    if (sysFileMemcmp(header.magic, sysFileMagic, 4) != 0) {
+        err = SYSFILE_ERROR_BAD_MAGIC;
+        goto fail;
+    }
+    if ((size &= 3) != 0) {
+        size = 4 - size;
+        if ((u32) sceIoRead(fd, pad, size) < size) {
+            err = SYSFILE_ERROR_IO;
+            goto fail;
+        }
+    }
+    if (sysFileCheckVersion(header.version) != 0) {
+        err = SYSFILE_ERROR_BAD_VERSION;
+        goto fail;
+    }
+    f = sysFileNew(0, header.count);
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    if (f->header->dataTable < f->header->keyTable) {
+        goto fail;
+    }
+    sysFileMemcpy(f->header, &header, sizeof(header));
+    f->numEntries = f->header->count;
+    f->numIndex = f->numEntries;
+    f->numKeys = f->numEntries;
+    size = f->header->count * sizeof(SysFileIndex);
+    if ((u32) sceIoRead(fd, f->index, size) < size) {
+        err = SYSFILE_ERROR_IO;
+        goto fail;
+    }
+    size = f->header->dataTable - f->header->keyTable;
+    if ((u32) sceIoRead(fd, f->keys, size) < size) {
+        err = SYSFILE_ERROR_IO;
+        goto fail;
+    }
+    sysFileSpreadKeys(f->keys, f->index, f->header->count);
+    sysFileLinkEntries(f);
+    f->fd = fd;
+    f->flags |= SYSFILE_FROM_FD;
+    f->flags |= SYSFILE_SORTED;
+    *out = f;
+    return 0;
+
 fail:
-            sceSystemFileFree((s32) sp8);
-            sp1C = sp18;
-        }
-    }
-end:
-    return sp1C;
+    sceSystemFileFree(f);
+    return err;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll);
-#endif
+s32 sceSystemFileGetValue(SysFile *f, void *handle, void *out) {
+    SysFile *file = f;
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll2);
-#endif
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        SysFile *mem = file;
+        SysFileIndex *index = handle;
+        u8 *value = mem->dataTable + index->dataOffset;
 
-#if FW_VERSION < 201
-s32 func_00004514(void *arg0, void *arg1, s32 arg2, u32 arg3) {
-    void *sp10;
-    void *sp14;
-    void *sp18;
-    void *sp1C;
-    s32 sp20;
-    sp10 = arg0;
-    if (arg0 == NULL) {
-        sp20 = 0x80120000;
-        sp20 |= 0x3;
-    } else if (arg1 == NULL) {
-        sp20 = 0x80120000;
-        sp20 |= 0x3;
-    } else if (!((LE32(sp10, 0x0) & 1) == 0)) {
-        sp20 = 0x80120000;
-        sp20 |= 0x3;
+        sysFileMemcpy(out, value, index->size);
     } else {
-        if ((LE32(sp10, 0x0)) & 2) {
-            sp14 = sp10;
-            sp18 = arg1;
-            if ((u32) (LE32(sp18, 0x8)) < arg3) {
-                sp20 = 0x80120000;
-                sp20 |= 0x3;
-                goto end;
+        SysFile *open = file;
+        SysFileEntry *entry = handle;
+
+        if (entry->index == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        if (entry->value != NULL) {
+            sysFileMemcpy(out, entry->value, entry->index->size);
+        } else if (open->fd >= 0) {
+            if (sceIoLseek(open->fd, open->header->dataTable + entry->index->dataOffset, 0) == -1) {
+                return SYSFILE_ERROR_IO;
             }
-            sp1C = (void *) ((LE32(sp14, 0x10)) + (LE32(sp18, 0xC)));
-            func_00007AF4((u8 *) sp1C, (u8 *) arg2, arg3);
-            LE32(sp18, 0x4) = arg3;
+            if ((u32) sceIoRead(open->fd, out, entry->index->size) < entry->index->size) {
+                return SYSFILE_ERROR_IO;
+            }
         } else {
-            sp1C = arg1;
-            if ((u32) (LE32(LE32(sp1C, 0x0), 0x8)) < arg3) {
-                sp20 = 0x80120000;
-                sp20 |= 0x3;
-                goto end;
-            }
-            func_00007AF4((u8 *) (LE32(sp1C, 0x8)), (u8 *) arg2, arg3);
-            LE32(LE32(sp1C, 0x0), 0x4) = arg3;
-            LE32(sp1C, 0xC) |= 1;
+            return SYSFILE_ERROR_INVALID_ARG;
         }
-        sp20 = 0;
     }
-end:
-    return sp20;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00004514);
-#endif
+/* write a value to its place in the open file */
+s32 sysFileWriteValue(SysFile *f, void *handle, void *value, u32 size) {
+    SysFile *file = f;
+    SysFileEntry *entry = handle;
 
-#if FW_VERSION < 201
-s32 sceSystemFileFree(s32 arg0) {
-    s32 sp4;
-    s32 sp8;
-    u32 spC;
-    s32 sp10;
-    sp4 = arg0;
-    if (arg0 == 0) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else {
-        if (!((LE32(sp4, 0x0)) & 2)) {
-            sp8 = arg0;
-            spC = 0;
-            while (spC < (u32) (LE32(sp8, 0x10))) {
-                func_00008218(sp8, (LE32(sp8, 0x34)) + (spC * 0x10));
-                spC += 1;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (!(file->flags & SYSFILE_FROM_FD)) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (entry->index->maxSize < size) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->fd < 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (sceIoLseek(file->fd, file->header->dataTable + entry->index->dataOffset, 0) == -1) {
+        return SYSFILE_ERROR_IO;
+    }
+    if ((u32) sceIoWrite(file->fd, value, size) < size) {
+        return SYSFILE_ERROR_IO;
+    }
+    entry->index->size = size;
+    entry->flags |= SYSFILE_ENTRY_DIRTY;
+    return 0;
+}
+
+/* write the sizes of the changed values to the index in the open file */
+s32 sysFileWriteIndex(SysFile *f) {
+    u32 i;
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_CHANGED) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (!(file->flags & SYSFILE_FROM_FD)) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+
+        if (entry->flags % 2) {
+            if (sceIoLseek(file->fd, i * sizeof(SysFileIndex) + sizeof(SysFileHeader) + 4, 0) == -1) {
+                return SYSFILE_ERROR_IO;
             }
+            if ((u32) sceIoWrite(file->fd, &entry->index->size, sizeof(u32)) < sizeof(u32)) {
+                return SYSFILE_ERROR_IO;
+            }
+            entry->flags ^= SYSFILE_ENTRY_DIRTY;
         }
+    }
+    return 0;
+}
+
+s32 sceSystemFileLoadAll(void *buf, SysFile **out) {
+    SysFile *f = NULL;
+    u32 indexStart;
+    u32 indexSize;
+    u32 keyTable;
+    s32 err;
+
+    if (out == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    *out = NULL;
+    f = sysFileNew(1, 0);
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    f->flags |= SYSFILE_SORTED;
+    f->header = buf;
+    if (sysFileMemcmp(f->header->magic, sysFileMagic, 4) != 0) {
+        err = SYSFILE_ERROR_BAD_MAGIC;
+        goto fail;
+    }
+    if (sysFileCheckVersion(f->header->version) != 0) {
+        err = SYSFILE_ERROR_BAD_VERSION;
+        goto fail;
+    }
+    if (f->header->dataTable < f->header->keyTable) {
+        goto fail;
+    }
+    indexStart = (u32) ((SysFileHeader *) buf + 1);
+    indexSize = f->header->count * sizeof(SysFileIndex);
+    keyTable = indexSize;
+    keyTable += indexStart;
+    f->keyTable = (const char *) keyTable;
+    f->dataTable = (u8 *) f->header + f->header->dataTable;
+    f->index = (SysFileIndex *) indexStart;
+    sysFileLinkEntries(f);
+    *out = f;
+    return 0;
+
+fail:
+    sceSystemFileFree(f);
+    return err;
+}
+
+/* change a value in memory */
+s32 sysFileSetValue(SysFile *f, void *handle, const void *value, u32 size) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_FROM_FD) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        SysFile *mem = file;
+        SysFileIndex *index = handle;
+        u8 *dst;
+
+        if (index->maxSize < size) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        dst = mem->dataTable + index->dataOffset;
+        sysFileMemcpy(dst, value, size);
+        index->size = size;
+    } else {
+        SysFileEntry *entry = handle;
+
+        if (entry->index->maxSize < size) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        sysFileMemcpy(entry->value, value, size);
+        entry->index->size = size;
+        entry->flags |= SYSFILE_ENTRY_DIRTY;
+    }
+    return 0;
+}
+
+s32 sceSystemFileFree(SysFile *f) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (!(file->flags & SYSFILE_IN_MEMORY)) {
+        SysFile *open = f;
+        u32 i;
+
+        for (i = 0; i < open->maxEntries; i++) {
+            sysFileRemoveEntry(open, open->entries + i);
+        }
+    }
 #if FW_VERSION >= 150
-        ((void (*)(s32))D_0000E778)(sp4);
+    g_sysFileFree(file);
 #else
-        func_00007A60(sp4);
+    sysFileMfree(file);
 #endif
-        sp10 = 0;
-    }
-    return sp10;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileFree);
-#endif
+s32 sceSystemFileInitFormatW(SysFile **out) {
+    SysFile *f = NULL;
 
-#if FW_VERSION < 201
-s32 sceSystemFileInitFormatW(void **arg0) {
-    void *sp4;
-    s32 sp8;
-    sp4 = NULL;
-    if (arg0 == NULL) {
-        sp8 = 0x80120000;
-        sp8 |= 0x3;
-    } else {
-        sp4 = func_00001FFC(0, 0x200);
-        if (sp4 == NULL) {
-            sp8 = 0x80120000;
-            sp8 |= 0x1;
+    if (out == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    f = sysFileNew(0, 0x200);
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    f->fd = -1;
+    f->flags |= SYSFILE_CHANGED;
+    sysFileSetFormatW(f, NULL, 1, 1);
+    *out = f;
+    return 0;
+}
+
+/* give every key and value its place in the written file */
+void sysFileLayout(SysFile *f, u32 *keySize) {
+    u32 i;
+    u32 dataOffset = 0;
+    u32 keyOffset = 0;
+
+    sysFileSortEntries(f);
+    for (i = 0; i < f->header->count; i++) {
+        SysFileEntry *entry = f->entries + i;
+
+        entry->index->keyOffset = keyOffset;
+        entry->index->dataOffset = dataOffset;
+        entry->index->maxSize = (entry->index->maxSize + 3) / 4 * 4;
+        dataOffset += entry->index->maxSize;
+        if (i + 1 < f->header->count) {
+            dataOffset = (dataOffset + ((f->entries + i + 1)->index->type & 0xFF) - 1)
+                / ((f->entries + i + 1)->index->type & 0xFF)
+                * ((f->entries + i + 1)->index->type & 0xFF);
         } else {
-            LE32(sp4, 0xC) = -1;
-            LE32(sp4, 0x0) |= 0x40;
-            func_00008BE0(sp4, 0, 1, 1);
-            *arg0 = sp4;
-            sp8 = 0;
+            dataOffset = (dataOffset + 3) / 4 * 4;
+        }
+        keyOffset += sysFileStrlen(entry->key) + 1;
+    }
+    *keySize = keyOffset;
+}
+
+s32 sysFileFdWrite(void *ctx, void *data, u32 size) {
+    return sceIoWrite(*(u16 *) ctx, data, size);
+}
+
+s32 sysFileMemWrite(void *ctx, void *data, u32 size) {
+    SysFileMemBuf *buf = ctx;
+    u32 n;
+
+    if (buf->left == 0) {
+        return -1;
+    }
+    if (buf->left < size) {
+        n = buf->left;
+    } else {
+        n = size;
+    }
+    sysFileMemcpy(buf->base + buf->pos, data, n);
+    buf->left -= n;
+    buf->pos += n;
+    return n;
+}
+
+s32 sysFileWriteZeros(SysFileWriter *w, s32 total, void *buf, s32 bufSize) {
+    s32 n;
+
+    if (total <= 0) {
+        return 0;
+    }
+    sysFileMemset(buf, 0, bufSize);
+    n = total / bufSize;
+    while (n-- != 0) {
+        if (w->write(w->ctx, buf, bufSize) < bufSize) {
+            return SYSFILE_ERROR_IO;
         }
     }
-    return sp8;
+    n = total % bufSize;
+    if (n != 0) {
+        if (w->write(w->ctx, buf, n) < n) {
+            return SYSFILE_ERROR_IO;
+        }
+    }
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileInitFormatW);
-#endif
+s32 sysFileSave(SysFileWriter *w, SysFile *f) {
+    SysFile *file = f;
+    s32 headerSize = sizeof(SysFileHeader);
+    u32 keySize;
+    u32 i;
+    u32 pos;
+    u8 zeros[0x20];
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000038BC);
-#endif
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    sysFileLayout(file, &keySize);
+    sysFileMemset(zeros, 0, sizeof(zeros));
+    file->header->keyTable = (file->header->count * 4 + (headerSize + 3) / 4) * 4;
+    file->header->dataTable = file->header->keyTable + (keySize + 3) / 4 * 4;
+    if (w->write(w->ctx, file->header, headerSize) < headerSize) {
+        return SYSFILE_ERROR_IO;
+    }
+    if (sysFileWriteZeros(w, (headerSize + 3) / 4 * 4 - headerSize, zeros, sizeof(zeros)) < 0) {
+        return SYSFILE_ERROR_IO;
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
 
-#if FW_VERSION < 201
-void func_00004C88(void *arg0, s32 *arg1) {
-    u32 sp8;
-    u32 spC;
-    s32 sp10;
-    void *sp14;
-    spC = 0;
-    sp10 = 0;
-    func_00006520(arg0);
-    for (sp8 = 0; sp8 < (u32) LE32(LE32(arg0, 0x4), 0x10); sp8 += 1) {
-        sp14 = (void *) (LE32(arg0, 0x34) + sp8 * 0x10);
-        LE16(LE32(sp14, 0x0), 0x0) = sp10;
-        LE32(LE32(sp14, 0x0), 0xC) = spC;
-        LE32(LE32(sp14, 0x0), 0x8) = ((u32) (LE32(LE32(sp14, 0x0), 0x8) + 3) >> 2) * 4;
-        spC += LE32(LE32(sp14, 0x0), 0x8);
-        if (sp8 + 1 < (u32) LE32(LE32(arg0, 0x4), 0x10)) {
-            spC = ((LE16(LE32((SysIndexEntry *) LE32(arg0, 0x34) + sp8 + 1, 0x0), 0x2) & 0xFF) + spC - 1) / (LE16(LE32((SysIndexEntry *) LE32(arg0, 0x34) + sp8 + 1, 0x0), 0x2) & 0xFF) * (LE16(LE32((SysIndexEntry *) LE32(arg0, 0x34) + sp8 + 1, 0x0), 0x2) & 0xFF);
+        if (w->write(w->ctx, entry->index, sizeof(SysFileIndex)) < sizeof(SysFileIndex)) {
+            return SYSFILE_ERROR_IO;
+        }
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+        u32 size = sysFileStrlen(entry->key) + 1;
+
+        if (w->write(w->ctx, entry->key, size) < size) {
+            return SYSFILE_ERROR_IO;
+        }
+    }
+    if (sysFileWriteZeros(w, (keySize + 3) / 4 * 4 - keySize, zeros, sizeof(zeros)) < 0) {
+        return SYSFILE_ERROR_IO;
+    }
+    pos = 0;
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+        u32 size;
+
+        if (pos < entry->index->dataOffset) {
+            if (sysFileWriteZeros(w, entry->index->dataOffset - pos, zeros, sizeof(zeros)) < 0) {
+                return SYSFILE_ERROR_IO;
+            }
+            pos = entry->index->dataOffset;
+        }
+        size = entry->index->size;
+        if (entry->value != NULL) {
+            if (w->write(w->ctx, entry->value, size) < size) {
+                return SYSFILE_ERROR_IO;
+            }
         } else {
-            spC = ((spC + 3) >> 2) << 2;
+            size = 0;
         }
-        sp10 += func_00007D44((char *) LE32(sp14, 0x4)) + 1;
+        pos += size;
     }
-    *arg1 = sp10;
-}
-#endif
+    if (file->header->count != 0) {
+        SysFileEntry *last = file->entries + file->header->count - 1;
+        u32 end;
 
-
-#if FW_VERSION < 201
-void func_00005278(u16 *arg0, s32 arg1, s32 arg2) {
-    sceIoWrite(*arg0, (void *) arg1, arg2);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00005278);
-#endif
-
-#if FW_VERSION < 201
-u32 func_000052C0(void *arg0, s32 arg1, u32 arg2) {
-    void *spC;
-    u32 sp10;
-    u32 sp14;
-    spC = arg0;
-    if (M2C_AT(spC, s32, 0x8) == 0) {
-        sp14 = -1U;
-    } else {
-        if ((u32) M2C_AT(spC, u32, 0x8) < arg2) {
-            sp10 = M2C_AT(spC, u32, 0x8);
-        } else {
-            sp10 = arg2;
+        end = last->index->dataOffset + last->index->maxSize;
+        end = (end + 3) / 4 * 4;
+        if (pos < end) {
+            if (sysFileWriteZeros(w, end - pos, zeros, sizeof(zeros)) < 0) {
+                return SYSFILE_ERROR_IO;
+            }
         }
-        func_00007AF4(M2C_AT(spC, s32, 0x0) + M2C_AT(spC, s32, 0x4), arg1, sp10);
-        M2C_AT(spC, u32, 0x8) = (u32) (M2C_AT(spC, u32, 0x8) - sp10);
-        M2C_AT(spC, s32, 0x4) = (s32) (M2C_AT(spC, s32, 0x4) + sp10);
-        sp14 = sp10;
     }
-    return sp14;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000052C0);
-#endif
+s32 sceSystemFileSaveToMemW(void *buf, u32 size, SysFile *f) {
+    SysFileWriter w;
+    SysFileMemBuf mem;
 
-#if FW_VERSION < 201
-s32 func_000053A4(SysWriter *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 sp10;
-    s32 sp14;
-    if (arg1 <= 0) {
-        sp14 = 0;
-    } else {
-        func_00007B88((u8 *) arg2, 0, arg3);
-        sp10 = arg1 / arg3;
-        while (--sp10 != -1) {
-            if (arg0->fn(arg0->ctx, arg2, arg3) < arg3) {
-                sp14 = 0x80120000;
-                sp14 |= 0x2;
-                goto end;
-            }
-        }
-        sp10 = arg1 % arg3;
-        if (sp10 != 0) {
-            if (arg0->fn(arg0->ctx, arg2, sp10) < sp10) {
-                sp14 = 0x80120000;
-                sp14 |= 0x2;
-                goto end;
-            }
-        }
-        sp14 = 0;
+    mem.base = buf;
+    mem.left = size;
+    mem.pos = 0;
+    w.write = sysFileMemWrite;
+    w.ctx = &mem;
+    return sysFileSave(&w, f);
+}
+
+s32 sysFileSaveToFileW(s32 fd, SysFile *f) {
+    SysFileWriter w;
+    u16 ctx = fd;
+
+    w.write = sysFileFdWrite;
+    w.ctx = &ctx;
+    return sysFileSave(&w, f);
+}
+
+s32 sceSystemFileCalcSizeW(SysFile *f, u32 *size) {
+    SysFile *file = f;
+    u32 total;
+    u32 keySize;
+    u32 dataSize;
+    SysFileEntry *last;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-end:
-    return sp14;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000053A4);
-#endif
-
-#if FW_VERSION < 201
-s32 func_000054FC(SysWriter *arg0, void *arg1) {
-    void *sp8;
-    s32 spC;
-    u32 sp10;
-    u32 sp14;
-    u32 sp18;
-    u8 sp20[0x20];
-    u32 sp40;
-    u32 sp44;
-    s32 sp48;
-    sp8 = arg1;
-    spC = 0x14;
-    if (arg1 == NULL) {
-        sp48 = 0x80120000;
-        sp48 |= 0x3;
-    } else if ((LE32(sp8, 0x0)) & 2) {
-        sp48 = 0x80120000;
-        sp48 |= 0x3;
-    } else {
-        func_00004C88(sp8, (s32 *) &sp10);
-        func_00007B88(sp20, 0, 0x20);
-        LE32(LE32(sp8, 0x4), 0x8) = (LE32(LE32(sp8, 0x4), 0x10) * 4 + (spC + 3) / 4) * 4;
-        LE32(LE32(sp8, 0x4), 0xC) = LE32(LE32(sp8, 0x4), 0x8) + ((sp10 + 3) >> 2) * 4;
-        if (arg0->fn(arg0->ctx, LE32(sp8, 0x4), spC) < spC) {
-            sp48 = 0x80120000;
-            sp48 |= 0x2;
-            goto end;
-        }
-        if (func_000053A4(arg0, (spC + 3) / 4 * 4 - spC, (s32) sp20, 0x20) < 0) {
-            sp48 = 0x80120000;
-            sp48 |= 0x2;
-            goto end;
-        }
-        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
-            sp40 = LE32(sp8, 0x34) + sp14 * 0x10;
-            if ((u32) arg0->fn(arg0->ctx, LE32(sp40, 0x0), 0x10) < 0x10) {
-                sp48 = 0x80120000;
-                sp48 |= 0x2;
-                goto end;
-            }
-        }
-        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
-            sp40 = LE32(sp8, 0x34) + sp14 * 0x10;
-            sp44 = func_00007D44((char *) LE32(sp40, 0x4)) + 1;
-            if ((u32) arg0->fn(arg0->ctx, LE32(sp40, 0x4), sp44) < sp44) {
-                sp48 = 0x80120000;
-                sp48 |= 0x2;
-                goto end;
-            }
-        }
-        if (func_000053A4(arg0, ((sp10 + 3) >> 2) * 4 - sp10, (s32) sp20, 0x20) < 0) {
-            sp48 = 0x80120000;
-            sp48 |= 0x2;
-            goto end;
-        }
-        sp18 = 0;
-        for (sp14 = 0; sp14 < (u32) LE32(LE32(sp8, 0x4), 0x10); sp14 += 1) {
-            sp44 = LE32(sp8, 0x34) + sp14 * 0x10;
-            if (sp18 < (u32) LE32(LE32(sp44, 0x0), 0xC)) {
-                if (func_000053A4(arg0, LE32(LE32(sp44, 0x0), 0xC) - sp18, (s32) sp20, 0x20) < 0) {
-                    sp48 = 0x80120000;
-                    sp48 |= 0x2;
-                    goto end;
-                }
-                sp18 = LE32(LE32(sp44, 0x0), 0xC);
-            }
-            sp40 = LE32(LE32(sp44, 0x0), 0x4);
-            if (LE32(sp44, 0x8) != 0) {
-                if ((u32) arg0->fn(arg0->ctx, LE32(sp44, 0x8), sp40) < sp40) {
-                    sp48 = 0x80120000;
-                    sp48 |= 0x2;
-                    goto end;
-                }
-            } else {
-                sp40 = 0;
-            }
-            sp18 += sp40;
-        }
-        if (LE32(LE32(sp8, 0x4), 0x10) != 0) {
-            sp44 = LE32(sp8, 0x34) + LE32(LE32(sp8, 0x4), 0x10) * 0x10 - 0x10;
-            sp40 = LE32(LE32(sp44, 0x0), 0xC) + LE32(LE32(sp44, 0x0), 0x8);
-            sp40 = ((sp40 + 3) >> 2) * 4;
-            if (sp18 < sp40) {
-                if (func_000053A4(arg0, sp40 - sp18, (s32) sp20, 0x20) < 0) {
-                    sp48 = 0x80120000;
-                    sp48 |= 0x2;
-                    goto end;
-                }
-            }
-        }
-        sp48 = 0;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-end:
-    return sp48;
+    sysFileLayout(file, &keySize);
+    total = sizeof(SysFileHeader);
+    total += file->header->count * sizeof(SysFileIndex);
+    total += (keySize + 3) / 4 * 4;
+    last = file->entries + file->header->count - 1;
+    dataSize = last->index->dataOffset + last->index->maxSize;
+    total += (dataSize + 3) / 4 * 4;
+    *size = total;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000054FC);
-#endif
+/* order of the entries: by key, unused ones at the end */
+s32 sysFileCompareEntries(const void *a, const void *b) {
+    const char *keyA = ((const SysFileEntry *) a)->key;
+    const char *keyB = ((const SysFileEntry *) b)->key;
 
-#if FW_VERSION < 201
-void sceSystemFileSaveToMemW(s32 arg0, s32 arg1, s32 arg2) {
-    void *sp10[2];
-    s32 sp20[3];
-    sp20[0] = arg0;
-    sp20[2] = arg1;
-    sp20[1] = 0;
-    sp10[0] = (void *) &func_000052C0;
-    sp10[1] = sp20;
-    func_000054FC((SysWriter *) sp10, (void *) arg2);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileSaveToMemW);
-#endif
-
-#if FW_VERSION < 201
-void func_00006148(s32 arg0, s32 arg1) {
-    void *sp10[2];
-    u16 sp20;
-    sp20 = (u16) arg0;
-    sp10[0] = (void *) &func_00005278;
-    sp10[1] = &sp20;
-    func_000054FC((SysWriter *) sp10, (void *) arg1);
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00006148);
-#endif
-
-#if FW_VERSION < 201
-s32 sceSystemFileCalcSizeW(void *arg0, s32 *arg1) {
-    void *sp8;
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 sp1C;
-    sp8 = arg0;
-    if (arg0 == NULL) {
-        sp1C = 0x80120000;
-        sp1C |= 0x3;
-    } else if ((LE32(sp8, 0x0)) & 2) {
-        sp1C = 0x80120000;
-        sp1C |= 0x3;
-    } else {
-        func_00004C88(sp8, &sp10);
-        spC = 0x14;
-        spC += LE32(LE32(sp8, 0x4), 0x10) * 0x10;
-        spC = spC + (((u32) (sp10 + 3) >> 2) * 4);
-        sp18 = ((LE32(sp8, 0x34)) + ((LE32(LE32(sp8, 0x4), 0x10)) * 0x10)) - 0x10;
-        sp14 = (LE32(LE32(sp18, 0x0), 0xC)) + (LE32(LE32(sp18, 0x0), 0x8));
-        spC = spC + (((u32) (sp14 + 3) >> 2) * 4);
-        *arg1 = spC;
-        sp1C = 0;
+    if (keyA == NULL) {
+        return 1;
     }
-    return sp1C;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileCalcSizeW);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00006450(void *arg0, void *arg1) {
-    s32 sp8;
-    s32 spC;
-    s32 sp10;
-    sp8 = LE32(arg0, 0x4);
-    spC = LE32(arg1, 0x4);
-    if (sp8 == 0) {
-        sp10 = 1;
-    } else if (spC == 0) {
-        sp10 = -1;
-    } else {
-        sp10 = func_00007DA4(sp8, spC);
+    if (keyB == NULL) {
+        return -1;
     }
-    return sp10;
+    return sysFileStrcmp(keyA, keyB);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00006450);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_0000493C);
-#endif
-
-#if FW_VERSION < 201
-void func_00006520(void *arg0) {
-    if ((LE32(arg0, 0x0)) & 4) {
+void sysFileSortEntries(SysFile *f) {
+    if (f->flags & SYSFILE_SORTED) {
         return;
     }
-    if ((LE32(arg0, 0x0)) & 2) {
+    if (f->flags & SYSFILE_IN_MEMORY) {
         return;
     }
-    func_00008034(LE32(arg0, 0x34), LE32(arg0, 0x14), 0x10, (s32 (*)(s32, s32)) &func_00006450);
-    LE32(arg0, 0x0) |= 4;
-    LE32(arg0, 0x14) = LE32(LE32(arg0, 0x4), 0x10);
+    sysFileShellSort(f->entries, f->numEntries, sizeof(SysFileEntry), sysFileCompareEntries);
+    f->flags |= SYSFILE_SORTED;
+    f->numEntries = f->header->count;
 }
-#endif
 
+s32 sysFileCompareEntryKey(const void *key, const void *elem) {
+    const char *name = key;
+    const SysFileEntry *entry = elem;
 
-#if FW_VERSION < 201
-void func_000067B4(s32 arg0, void *arg1) {
-    s32 sp8;
-    void *spC;
-    sp8 = arg0;
-    spC = arg1;
-    func_00007DA4((u8 *) sp8, (u8 *) ((struct PackedU32At4 *) spC)->v);
+    return sysFileStrcmp(name, entry->key);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000067B4);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00004B5C);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00006828(void *arg0, s32 arg1) {
-    func_00006520(arg0);
-    return func_00007E40(arg1, LE32(arg0, 0x34), LE32(LE32(arg0, 0x4), 0x10), 0x10, (s32 (*)(s32, s32)) &func_000067B4);
+SysFileEntry *sysFileFindEntry(SysFile *f, const char *key) {
+    sysFileSortEntries(f);
+    return sysFileBsearch(key, f->entries, f->header->count, sizeof(SysFileEntry), sysFileCompareEntryKey);
 }
-#endif
 
+s32 sysFileCompareIndexKey(const void *key, const void *elem) {
+    const SysFileKeyContext *ctx = key;
+    const SysFileIndex *index = elem;
 
-#if FW_VERSION < 201
-void func_000068F4(void *arg0, void *arg1) {
-    struct Unk68F4 *sp8;
-    void *spC;
-    sp8 = (struct Unk68F4 *) arg0;
-    spC = arg1;
-    func_00007DA4(sp8->a, (u8 *) (sp8->b + ((struct PackedU16 *) spC)->v));
+    return sysFileStrcmp(ctx->key, ctx->keyTable + index->keyOffset);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000068F4);
+SysFileIndex *sysFileFindIndex(SysFile *f, const char *key) {
+    SysFileKeyContext ctx;
 
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00004C44);
-
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00004CD0);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00006964(void *arg0, s32 arg1) {
-    s32 sp10[2];
-    sp10[0] = arg1;
-    sp10[1] = LE32(arg0, 0xC);
-    return func_00007E40((s32) sp10, LE32(arg0, 0x8), LE32(LE32(arg0, 0x4), 0x10), 0x10, (s32 (*)(s32, s32)) &func_000068F4);
+    ctx.key = key;
+    ctx.keyTable = f->keyTable;
+    return sysFileBsearch(&ctx, f->index, f->header->count, sizeof(SysFileIndex), sysFileCompareIndexKey);
 }
-#endif
 
+SysFileEntry *sysFileNewEntry(SysFile *f) {
+    if (f->numEntries >= f->maxEntries) {
+        u32 i;
+        SysFileEntry *entry;
 
-#if FW_VERSION < 201
-s32 func_00006A68(void *arg0) {
-    u32 sp4;
-    s32 sp8;
-    if ((u32) LE32(arg0, 0x14) >= (u32) LE32(arg0, 0x10)) {
-        sp8 = LE32(arg0, 0x34);
-        for (sp4 = 0; (u32) LE32(arg0, 0x10) > sp4; sp4 += 1, sp8 += 0x10) {
-            if (LE32(sp8, 0x0) == 0) {
-                return sp8;
+        for (entry = f->entries, i = 0; i < f->maxEntries; i++, entry++) {
+            if (entry->index == NULL) {
+                return entry;
             }
         }
-        return 0;
-    }
-    return LE32(arg0, 0x34) + LE32(arg0, 0x14)++ * 16;
-}
-#endif
-
-
-#if FW_VERSION < 201
-s32 func_00006CE0(void *arg0) {
-    u32 sp4;
-    s32 sp8;
-    if ((u32) LE32(arg0, 0x18) >= (u32) LE32(arg0, 0x10)) {
-        sp8 = LE32(arg0, 0x8);
-        for (sp4 = 0; (u32) LE32(arg0, 0x10) > sp4; sp4 += 1, sp8 += 0x10) {
-            if (LE16(sp8, 0x0) == 0xFFFF) {
-                return sp8;
-            }
-        }
-        return 0;
-    }
-    return LE32(arg0, 0x8) + LE32(arg0, 0x18)++ * 16;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00006CE0);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00004FEC);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00006F48(void *arg0) {
-    u32 sp4;
-    s32 sp8;
-    if ((u32) LE32(arg0, 0x1C) >= (u32) LE32(arg0, 0x10)) {
-        sp8 = LE32(arg0, 0x38);
-        for (sp4 = 0; (u32) LE32(arg0, 0x10) > sp4; sp4 += 1, sp8 += 0x20) {
-            if (*(s8 *) sp8 == 0) {
-                return sp8;
-            }
-        }
-        return 0;
-    }
-    return LE32(arg0, 0x38) + LE32(arg0, 0x1C)++ * 32;
-}
-#endif
-
-
-#if FW_VERSION < 201
-s32 func_0000719C(void *arg0, void *arg1, u32 arg2) {
-    void *spC;
-    s32 sp10;
-    if (arg0 == NULL) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else if (arg1 == NULL) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else {
-        if ((LE32(arg0, 0x0)) & 2) {
-            spC = arg1;
-            LE32(spC, 0x4) = arg2;
-        } else {
-            spC = arg1;
-            if ((LE32(spC, 0x0)) == 0) {
-                sp10 = 0x80120000;
-                sp10 |= 0x3;
-                goto end;
-            }
-            LE32(LE32(spC, 0x0), 0x4) = arg2;
-        }
-        sp10 = 0;
-    }
-end:
-    return sp10;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_0000719C);
-#endif
-
-#if FW_VERSION < 201
-s32 sceSystemFileGetValuePtr(void *arg0, void *arg1, s32 *arg2) {
-    void *spC;
-    s32 sp10;
-    if (arg0 == NULL) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else if (arg1 == NULL) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else {
-        *arg2 = 0;
-        if ((LE32(arg0, 0x0)) & 2) {
-            *arg2 = (LE32(arg0, 0x10)) + (LE32(arg1, 0xC));
-        } else {
-            spC = arg1;
-            if ((LE32(spC, 0x8)) == 0) {
-                sp10 = 0x80120000;
-                sp10 |= 0x3;
-                goto end;
-            }
-            *arg2 = LE32(spC, 0x8);
-        }
-        sp10 = 0;
-    }
-end:
-    return sp10;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValuePtr);
-#endif
-
-#if FW_VERSION < 201
-s32 sceSystemFileGetIndex(s32 arg0, s32 arg1, s32 *arg2) {
-    s32 spC;
-    s32 sp10;
-    s32 sp14;
-    *arg2 = 0;
-    if (arg0 == 0) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else {
-        if ((LE32(arg0, 0x0)) & 2) {
-            spC = arg0;
-            sp10 = func_00006964((void *) spC, arg1);
-            if (sp10 == 0) {
-                sp14 = 0x80120000;
-                sp14 |= 0x5;
-                goto end;
-            }
-            *arg2 = sp10;
-        } else {
-            sp10 = arg0;
-            spC = func_00006828((void *) sp10, arg1);
-            if (spC == 0) {
-                sp14 = 0x80120000;
-                sp14 |= 0x5;
-                goto end;
-            }
-            *arg2 = spC;
-        }
-        sp14 = 0;
-    }
-end:
-    return sp14;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndex);
-#endif
-
-#if FW_VERSION < 201
-void *func_000076C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    void *sp14;
-    void *sp18;
-    s8 *sp1C;
-    if ((u32) (LE32(LE32(arg0, 0x4), 0x10) + arg3) > (u32) LE32(arg0, 0x10)) {
         return NULL;
     }
-    sp14 = (void *) func_00006A68(arg0);
-    sp1C = (s8 *) func_00006F48(arg0);
-    if (sp1C == NULL) {
+    return f->entries + f->numEntries++;
+}
+
+SysFileIndex *sysFileNewIndex(SysFile *f) {
+    if (f->numIndex >= f->maxEntries) {
+        u32 i;
+        SysFileIndex *index;
+
+        for (index = f->index, i = 0; i < f->maxEntries; i++, index++) {
+            if (index->keyOffset == 0xFFFF) {
+                return index;
+            }
+        }
         return NULL;
     }
-    sp18 = (void *) func_00006CE0(arg0);
-    if (sp18 == NULL) {
-        *sp1C = 0;
+    return f->index + f->numIndex++;
+}
+
+char *sysFileNewKey(SysFile *f) {
+    if (f->numKeys >= f->maxEntries) {
+        u32 i;
+        char *key;
+
+        for (key = f->keys, i = 0; i < f->maxEntries; i++, key += SYSFILE_KEY_SIZE) {
+            if (*key == '\0') {
+                return key;
+            }
+        }
         return NULL;
     }
-    func_00007AF4((u8 *) sp1C, (u8 *) arg1, func_00007D44((char *) arg1));
-    func_00007B88((u8 *) sp18, 0, 0x10);
-    LE32(sp14, 0x0) = (u32) sp18;
-    LE32(sp14, 0x4) = (u32) sp1C;
-    LE32(sp14, 0xC) = 2;
-    LE32(sp14, 0xC) |= arg2;
-    if ((LE32(arg0, 0x0)) & 4) {
-        LE32(arg0, 0x0) ^= 4;
-    }
-    LE32(LE32(arg0, 0x4), 0x10) = (LE32(LE32(arg0, 0x4), 0x10)) + 1;
-    LE32(arg0, 0x0) |= 0x40;
-    return sp14;
+    return f->keys + f->numKeys++ * SYSFILE_KEY_SIZE;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000076C4);
-#endif
+s32 sysFileSetValueSize(SysFile *f, void *handle, u32 size) {
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        SysFileIndex *index = handle;
 
-#if FW_VERSION < 201
-s32 sceSystemFileAddIndexW(void *arg0, s32 arg1, u32 arg2, u16 arg3, u32 arg4, s32 arg5) {
-    void *sp18;
-    void *sp1C;
-    u32 sp20;
-    s32 sp24;
-    sp18 = arg0;
-    if (arg0 == NULL) {
-        sp24 = 0x80120000;
-        sp24 |= 0x3;
-    } else if ((LE32(sp18, 0x0)) & 2) {
-        sp24 = 0x80120000;
-        sp24 |= 0x3;
+        index->size = size;
     } else {
-        sp20 = func_00007D44((char *) arg1);
-        if ((sp20 >= 0x20U) || (sp20 == 0)) {
-            sp24 = 0x80120000;
-            sp24 |= 0x3;
-        } else {
-            sp1C = func_00006828(sp18, arg1);
-            if (sp1C != NULL) {
-                sp24 = 0x80120000;
-                sp24 |= 0x6;
-            } else {
-                sp1C = func_000076C4(sp18, arg1, 1, 1, 0x100);
-                if (sp1C == NULL) {
-                    sp24 = 0x80120000;
-                    sp24 |= 0x1;
-                } else {
-                    LE16(LE32(sp1C, 0x0), 0x0) = 0;
-                    LE16(LE32(sp1C, 0x0), 0x2) = arg3;
-                    LE32(LE32(sp1C, 0x0), 0x4) = arg4;
-                    LE32(LE32(sp1C, 0x0), 0x8) = ((u32) (arg5 + 3) >> 2) * 4;
-                    LE32(LE32(sp1C, 0x0), 0xC) = 0;
-                    LE32(sp1C, 0x8) = arg2;
-                    sp24 = 0;
-                }
-            }
+        SysFileEntry *entry = handle;
+
+        if (entry->index == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
         }
+        entry->index->size = size;
     }
-    return sp24;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileAddIndexW);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00008128(void *arg0, s32 arg1) {
-    void *sp8;
-    s32 spC;
-    s32 sp10;
-    sp8 = arg0;
-    if (arg0 == NULL) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
-    } else if ((LE32(sp8, 0x0)) & 2) {
-        sp10 = 0x80120000;
-        sp10 |= 0x3;
+s32 sceSystemFileGetValuePtr(SysFile *f, void *handle, void **out) {
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    *out = NULL;
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        *out = f->dataTable + ((SysFileIndex *) handle)->dataOffset;
     } else {
-        spC = func_00006828(sp8, arg1);
-        if (spC == 0) {
-            sp10 = 0x80120000;
-            sp10 |= 0x5;
-        } else {
-            func_00008218(sp8, spC);
-            sp10 = 0;
+        SysFileEntry *entry = handle;
+
+        if (entry->value == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
         }
+        *out = entry->value;
     }
-    return sp10;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00008128);
-#endif
-
-#if FW_VERSION < 201
-void func_00008218(s32 arg0, s32 arg1) {
-    if (arg0 != 0) {
-        if (arg1 == 0) {
-            return;
-        }
-        if ((LE32(arg0, 0x0)) & 2) {
-            return;
-        }
-        if (((LE32(arg1, 0x0)) != 0) && ((LE32(arg1, 0xC)) & 2)) {
-            if ((LE32(arg1, 0x4)) != 0) {
-                *(s8 *) LE32(arg1, 0x4) = 0;
-                LE32(arg1, 0x4) = 0;
-            }
-            LE16(LE32(arg1, 0x0), 0x0) = 0xFFFF;
-            LE32(arg1, 0x0) = 0;
-        }
-        LE32(arg1, 0x8) = 0;
-        LE32(arg1, 0xC) = 0;
-        LE32(LE32(arg0, 0x4), 0x10) = (LE32(LE32(arg0, 0x4), 0x10)) - 1;
-        if ((LE32(arg0, 0x0)) & 4) {
-            LE32(arg0, 0x0) ^= 4;
-        }
-        LE32(arg0, 0x0) |= 0x40;
+s32 sceSystemFileGetIndex(SysFile *f, const char *key, void **handle) {
+    *handle = NULL;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-}
-#endif
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        SysFile *mem = f;
+        SysFileIndex *index = sysFileFindIndex(mem, key);
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00008218);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00006290);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00008714(void *arg0) {
-    void *sp4;
-    s32 sp8;
-    sp4 = arg0;
-    if (arg0 == NULL) {
-        sp8 = 0x80120000;
-        sp8 |= 0x3;
-    } else if ((LE32(sp4, 0x0)) & 2) {
-        sp8 = 0x80120000;
-        sp8 |= 0x3;
-    } else if ((s32) LE32(sp4, 0xC) < 0) {
-        sp8 = 0x80120000;
-        sp8 |= 0x3;
+        if (index == NULL) {
+            return SYSFILE_ERROR_NOT_FOUND;
+        }
+        *handle = index;
     } else {
-        sp8 = LE32(sp4, 0xC);
-    }
-    return sp8;
-}
-#endif
+        SysFile *file = f;
+        SysFileEntry *entry = sysFileFindEntry(file, key);
 
-
-#if FW_VERSION < 201
-s32 sceSystemFileGetIndexInfo(void *arg0, void *arg1, s32 *arg2, s32 *arg3, s32 *arg4) {
-    void *sp14;
-    void *sp18;                                     /* compiler-managed */
-    s32 sp1C;
-    sp14 = arg0;
-    if (arg0 == NULL) {
-        sp1C = 0x80120000;
-        sp1C |= 0x3;
-    } else if (arg1 == NULL) {
-        sp1C = 0x80120000;
-        sp1C |= 0x3;
-    } else {
-        if ((LE32(sp14, 0x0)) & 2) {
-            sp18 = arg1;
-            *arg2 = (LE32(sp14, 0xC)) + (LE16(sp18, 0x0));
-        } else {
-            if ((sp18 = (void *) LE32(arg1, 0x0)) == 0) {
-                sp1C = 0x80120000;
-                sp1C |= 0x3;
-                goto end;
-            }
-            *arg2 = LE32(arg1, 0x4);
+        if (entry == NULL) {
+            return SYSFILE_ERROR_NOT_FOUND;
         }
-        *arg3 = LE32(sp18, 0x4);
-        *arg4 = LE32(sp18, 0x8);
-        sp1C = 0;
+        *handle = entry;
     }
-end:
-    return sp1C;
+    return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndexInfo);
-#endif
+SysFileEntry *sysFileAddEntry(SysFile *f, const char *key, u32 flags, u32 count, s32 unused) {
+    SysFileEntry *entry;
+    SysFileIndex *index;
+    char *name;
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000064B0);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00008A34(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
-    void *sp10;
-    s32 sp14;
-    sp10 = arg0;
-    if (arg0 == NULL) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else if ((LE32(sp10, 0x4)) == 0) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else {
-        *arg1 = LE32(sp10, 0x4);
-        *arg2 = ((s32) (LE32(LE32(sp10, 0x4), 0x4)) >> 8) & 0xFFFFFF;
-        *arg3 = (LE32(LE32(sp10, 0x4), 0x4)) & 0xFF;
-        sp14 = 0;
+    if (f->header->count + count > f->maxEntries) {
+        return NULL;
     }
-    return sp14;
+    entry = sysFileNewEntry(f);
+    name = sysFileNewKey(f);
+    if (name == NULL) {
+        return NULL;
+    }
+    index = sysFileNewIndex(f);
+    if (index == NULL) {
+        *name = '\0';
+        return NULL;
+    }
+    sysFileMemcpy(name, key, sysFileStrlen(key));
+    sysFileMemset(index, 0, sizeof(*index));
+    entry->index = index;
+    entry->key = name;
+    entry->flags = SYSFILE_ENTRY_OWNED;
+    entry->flags |= flags;
+    if (f->flags & SYSFILE_SORTED) {
+        f->flags ^= SYSFILE_SORTED;
+    }
+    f->header->count++;
+    f->flags |= SYSFILE_CHANGED;
+    return entry;
 }
-#endif
 
+s32 sceSystemFileAddIndexW(SysFile *f, const char *key, void *value, u16 type, u32 size, u32 maxSize) {
+    SysFile *file = f;
+    SysFileEntry *entry;
+    u32 len;
 
-#if FW_VERSION < 201
-s32 func_00008BE0(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    void *sp10;
-    s32 sp14;
-    sp10 = arg0;
-    if (arg0 == NULL) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else if ((LE32(sp10, 0x4)) == 0) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else if ((LE32(sp10, 0x0)) & 2) {
-        sp14 = 0x80120000;
-        sp14 |= 0x3;
-    } else {
-        if (arg1 == NULL) {
-            func_00007AF4((u8 *) LE32(sp10, 0x4), D_00008B48, 4);
-        } else {
-            func_00007AF4((u8 *) LE32(sp10, 0x4), arg1, 4);
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    len = sysFileStrlen(key);
+    if (len >= SYSFILE_KEY_SIZE || len == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    entry = sysFileFindEntry(file, key);
+    if (entry != NULL) {
+        return SYSFILE_ERROR_EXISTS;
+    }
+    entry = sysFileAddEntry(file, key, SYSFILE_ENTRY_DIRTY, 1, 0x100);
+    if (entry == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    entry->index->keyOffset = 0;
+    entry->index->type = type;
+    entry->index->size = size;
+    entry->index->maxSize = (maxSize + 3) / 4 * 4;
+    entry->index->dataOffset = 0;
+    entry->value = value;
+    return 0;
+}
+
+s32 sysFileRemoveIndexW(SysFile *f, const char *key) {
+    SysFile *file = f;
+    SysFileEntry *entry;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    entry = sysFileFindEntry(file, key);
+    if (entry == NULL) {
+        return SYSFILE_ERROR_NOT_FOUND;
+    }
+    sysFileRemoveEntry(file, entry);
+    return 0;
+}
+
+void sysFileRemoveEntry(SysFile *f, SysFileEntry *entry) {
+    if (f == NULL || entry == NULL) {
+        return;
+    }
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        return;
+    }
+    if (entry->index != NULL && (entry->flags & SYSFILE_ENTRY_OWNED)) {
+        if (entry->key != NULL) {
+            *entry->key = '\0';
+            entry->key = NULL;
         }
-        LE32(LE32(sp10, 0x4), 0x4) = ((arg2 & 0xFFFFFF) << 8) | (arg3 & 0xFF);
-        sp14 = 0;
+        entry->index->keyOffset = 0xFFFF;
+        entry->index = NULL;
     }
-    return sp14;
+    entry->value = NULL;
+    entry->flags = 0;
+    f->header->count--;
+    if (f->flags & SYSFILE_SORTED) {
+        f->flags ^= SYSFILE_SORTED;
+    }
+    f->flags |= SYSFILE_CHANGED;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00008BE0);
-#endif
+s32 sysFileGetFd(SysFile *f) {
+    SysFile *file = f;
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->fd < 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    return file->fd;
+}
+
+s32 sceSystemFileGetIndexInfo(SysFile *f, void *handle, const char **key, u32 *size, u32 *maxSize) {
+    SysFile *file = f;
+    SysFileIndex *index;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        index = (SysFileIndex *) handle;
+        *key = file->keyTable + index->keyOffset;
+    } else {
+        if ((index = ((SysFileEntry *) handle)->index) == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        *key = ((SysFileEntry *) handle)->key;
+    }
+    *size = index->size;
+    *maxSize = index->maxSize;
+    return 0;
+}
+
+s32 sysFileGetFormat(SysFile *f, SysFileHeader **header, s32 *major, s32 *minor) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->header == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    *header = file->header;
+    *major = (file->header->version >> 8) & 0xFFFFFF;
+    *minor = file->header->version & 0xFF;
+    return 0;
+}
+
+s32 sysFileSetFormatW(SysFile *f, const void *magic, s32 major, s32 minor) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->header == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (magic == NULL) {
+        sysFileMemcpy(file->header, sysFileDefaultMagic, 4);
+    } else {
+        sysFileMemcpy(file->header, magic, 4);
+    }
+    file->header->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    return 0;
+}
+
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA3C);
 
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA40);
@@ -1350,507 +929,523 @@ INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA7C);
 INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA90);
 #endif
 
-#if FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_00008B40);
+INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/common_util_o0", D_00008B48);
-#endif
+INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileDefaultMagic);
 
-#if FW_VERSION < 201
-char *func_00007234(char *arg0, s32 arg1) {
-    switch (arg1) {
+/* "Vs", "Vi", "Vf", or 'F'/'R' and the number of bits */
+char *sysFileTypeToString(char *buf, s32 type) {
+    switch (type) {
     case 0x204:
     case 0x304:
     case 0x404:
     case 0x504:
-        *arg0 = 'V';
-        *(arg0 + 2) = 0;
-        switch (arg1) {
+        buf[0] = 'V';
+        buf[2] = '\0';
+        switch (type) {
         case 0x204:
         case 0x304:
-            *(arg0 + 1) = 's';
-            return arg0;
+            buf[1] = 's';
+            return buf;
         case 0x404:
-            *(arg0 + 1) = 'i';
-            return arg0;
+            buf[1] = 'i';
+            return buf;
         case 0x504:
-            *(arg0 + 1) = 'f';
-            return arg0;
+            buf[1] = 'f';
+            return buf;
         }
         break;
     }
-    if ((arg1 & 0xFF00) == 0x100) {
-        *arg0 = 'F';
-    } else if ((arg1 & 0xFF00) == 0) {
-        *arg0 = 'R';
+    if ((type & 0xFF00) == 0x100) {
+        buf[0] = 'F';
+    } else if ((type & 0xFF00) == 0) {
+        buf[0] = 'R';
     } else {
         return NULL;
     }
-    switch (arg1 & 0xFF) {
+    switch (type & 0xFF) {
     case 4:
-        func_00007CD0(arg0 + 1, (char *) "4");
-        return arg0;
+        sysFileStrcpy(buf + 1, "4");
+        return buf;
     case 8:
-        func_00007CD0(arg0 + 1, (char *) "8");
-        return arg0;
-    case 16:
-        func_00007CD0(arg0 + 1, (char *) "16");
-        return arg0;
-    case 32:
-        func_00007CD0(arg0 + 1, (char *) "32");
-        return arg0;
-    }
-    return NULL;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007234);
-#endif
-
-#if FW_VERSION < 201
-char *func_000074EC(char *arg0, s32 *arg1) {
-    char *sp8;
-    s32 spC;
-
-    sp8 = arg0;
-    spC = 0;
-    while (*sp8 >= '0' && *sp8 <= '9') {
-        spC = spC * 10;
-        spC = *sp8 + spC - '0';
-        sp8 += 1;
-    }
-    if (arg0 == sp8) {
+        sysFileStrcpy(buf + 1, "8");
+        return buf;
+    case 0x10:
+        sysFileStrcpy(buf + 1, "16");
+        return buf;
+    case 0x20:
+        sysFileStrcpy(buf + 1, "32");
+        return buf;
+    default:
         return NULL;
     }
-    *arg1 = spC;
-    return sp8;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000074EC);
-#endif
+const char *sysFileParseNumber(const char *str, s32 *out) {
+    const char *p = str;
+    s32 value = 0;
 
-#if FW_VERSION < 201
-s32 func_000075BC(char *arg0, s32 *arg1) {
-    s32 sp8;
-    s32 spC;
+    while (*p >= '0' && *p <= '9') {
+        value *= 10;
+        value = *p + value - '0';
+        p++;
+    }
+    if (str == p) {
+        return NULL;
+    }
+    *out = value;
+    return p;
+}
 
-    sp8 = (s32) func_000074EC(arg0, &spC);
-    if (sp8 == 0) {
-        *arg1 = 0;
+const char *sysFileParseBits(const char *str, s32 *out) {
+    const char *end;
+    s32 bits;
+
+    end = sysFileParseNumber(str, &bits);
+    if (end == NULL) {
+        *out = 0;
     } else {
-        switch (spC) {
+        switch (bits) {
         case 4:
         case 8:
         case 0x10:
         case 0x20:
-            *arg1 = spC;
+            *out = bits;
             break;
         default:
-            *arg1 = 0;
+            *out = 0;
             break;
         }
     }
-    return sp8;
+    return end;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000075BC);
-#endif
-
-#if FW_VERSION < 201
-extern "C" s32 func_00007698(const char *arg0) {
+s32 sysFileStringToType(const char *str) {
     char c;
-    s32 val;
-    register u32 ret;
+    s32 bits;
 
-    if (arg0 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (arg0[0] == '\0') {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        c = arg0[0];
-        if (c == 'V') {
-            if (arg0[2] != '\0') {
-                ret = 0x80120000;
-                ret |= 3;
-            } else {
-                switch (arg0[1]) {
-                case 's':
-                    ret = 0x204;
-                    break;
-                case 'i':
-                    ret = 0x404;
-                    break;
-                case 'f':
-                    ret = 0x504;
-                    break;
-                default:
-                    ret = 0x80120000;
-                    ret |= 3;
-                    break;
-                }
-            }
-        } else if (func_000075BC((void *) (arg0 + 1), &val) == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else if (val == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else if (c == 'F') {
-            ret = val | 0x100;
-        } else if (c == 'R') {
-            register u32 tmp = val;
-            ret = tmp;
-        } else {
-            ret = 0x80120000;
-            ret |= 3;
+    if (str == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (str[0] == '\0') {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    c = str[0];
+    if (c == 'V') {
+        if (str[2] != '\0') {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        switch (str[1]) {
+        case 's':
+            return 0x204;
+        case 'i':
+            return 0x404;
+        case 'f':
+            return 0x504;
+        default:
+            return SYSFILE_ERROR_INVALID_ARG;
         }
     }
-    return ret;
+    if (sysFileParseBits(str + 1, &bits) == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (bits == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (c == 'F') {
+        return bits | 0x100;
+    }
+    if (c == 'R') {
+        return bits;
+    }
+    return SYSFILE_ERROR_INVALID_ARG;
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007698);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sysFileSetAllocator(void *(*allocate)(s32 size), void (*release)(void *p)) {
+    if (allocate == NULL || release == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    g_sysFileMalloc = allocate;
+    g_sysFileFree = release;
+    return 0;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION <= 152
-s32 func_00009D78(s32 arg0, s32 arg1) {
+#if FW_VERSION < 201
+s32 sysFileCreateVpl(s32 size) {
+    s32 uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
+
+    return uid;
+}
+
+void sysFileDeleteVpl(s32 vpl) {
+    if (vpl > 0) {
+        sceKernelDeleteVpl(vpl);
+    }
+}
+
+/* a block in a pool of its own */
+void *sysFileMalloc(s32 size) {
+    s32 vpl;
     s32 ret;
-    if (arg0 == 0 || arg1 == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        D_0000E774 = arg0;
-        D_0000E778 = arg1;
-        ret = 0;
+    s32 total = size + sizeof(SysFileBlock);
+    void *p;
+
+    vpl = sysFileCreateVpl(total);
+    if (vpl < 0) {
+        return NULL;
     }
+    ret = sceKernelTryAllocateVpl(vpl, total, &p);
+    if (ret < 0) {
+        p = NULL;
+    } else {
+        SysFileBlock *block = p;
+
+        sysFileStrcpy(block->magic, sysFileBlockMagic);
+        block->vpl = vpl;
+        p = (char *) p + sizeof(SysFileBlock);
+    }
+    return p;
+}
+
+s32 sysFileMfree(void *p) {
+    s32 vpl;
+    s32 ret;
+    SysFileBlock *block = (SysFileBlock *) ((char *) p - sizeof(SysFileBlock));
+
+    if (sysFileStrcmp(block->magic, sysFileBlockMagic) != 0) {
+        return -1;
+    }
+    vpl = block->vpl;
+    p = (char *) p - sizeof(SysFileBlock);
+    ret = sceKernelFreeVpl(vpl, p);
+    sysFileDeleteVpl(vpl);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00009D78);
-#endif
+void *sysFileMemcpy(void *dst, const void *src, u32 size) {
+    u8 *d = dst;
+    const u8 *s = src;
 
-#if FW_VERSION < 201
-s32 func_00007914(s32 arg0) {
-    s32 sp4;
-    sp4 = sceKernelCreateVpl("sceLibSysfile", 2, 0, arg0 + 0x100, 0);
-    return sp4;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007914);
-#endif
-
-#if FW_VERSION < 201
-void func_00007968(s32 arg0) {
-    if (arg0 > 0) {
-        sceKernelDeleteVpl(arg0);
+    while (size-- != 0) {
+        *d++ = *s++;
     }
+    return dst;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007968);
-#endif
+void *sysFileMemset(void *dst, s32 c, u32 size) {
+    u8 *d = dst;
 
-#if FW_VERSION < 201
-void *func_000079A4(s32 arg0) {
-    s32 sp4;
-    s32 sp8;
-    s32 spC;
-    void *sp10;
-    void *sp14;
-    void *sp18;
-    spC = arg0 + 0x20;
-    sp4 = func_00007914(spC);
-    if (sp4 < 0) {
-        sp18 = NULL;
-    } else {
-        sp8 = sceKernelTryAllocateVpl(sp4, spC, &sp10);
-        if (sp8 < 0) {
-            sp10 = NULL;
-        } else {
-            sp14 = sp10;
-            func_00007CD0((char *) sp14, (char *) &D_00008B70);
-            M2C_AT(sp14, s32, 0x4) = sp4;
-            sp10 += 0x20;
-        }
-        sp18 = sp10;
+    while (size-- != 0) {
+        *d++ = c;
     }
-    return sp18;
+    return dst;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000079A4);
-#endif
+s32 sysFileMemcmp(const char *a, const char *b, u32 size) {
+    const char *p = a;
+    const char *q = b;
 
-#if FW_VERSION < 201
-s32 func_00007A60(s32 arg0) {
-    s32 sp4;
-    s32 sp8;
-    void *spC;
-    s32 sp10;
-    spC = (void *) (arg0 - 0x20);
-    if (func_00007DA4((u8 *) spC, (u8 *) &D_00008B70) != 0) {
-        sp10 = -1;
-    } else {
-        sp4 = M2C_AT(spC, s32, 0x4);
-        arg0 -= 0x20;
-        sp8 = sceKernelFreeVpl(sp4, arg0);
-        func_00007968(sp4);
-        sp10 = sp8;
-    }
-    return sp10;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007A60);
-#endif
-
-#if FW_VERSION < 201
-u8 *func_00007AF4(u8 *arg0, u8 *arg1, s32 arg2) {
-    u8 *spC;
-    u8 *sp10;
-
-    spC = arg0;
-    sp10 = arg1;
-    while (--arg2 != -1) {
-        *spC++ = *sp10++;
-    }
-    return arg0;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007AF4);
-#endif
-
-#if FW_VERSION < 201
-u8 *func_00007B88(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *spC;
-
-    spC = arg0;
-    while (--arg2 != -1) {
-        *spC++ = arg1;
-    }
-    return arg0;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007B88);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00007C00(s8 *arg0, s8 *arg1, s32 arg2) {
-    s8 *spC;
-    s8 *sp10;
-
-    spC = arg0;
-    sp10 = arg1;
-    while (--arg2 != -1) {
-        if (*spC > *sp10) {
+    while (size-- != 0) {
+        if (*p > *q) {
             return 1;
         }
-        if (*spC < *sp10) {
+        if (*p < *q) {
             return -1;
         }
-        spC += 1;
-        sp10 += 1;
+        p++;
+        q++;
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007C00);
-#endif
+char *sysFileStrcpy(char *dst, const char *src) {
+    char *d = dst;
 
-#if FW_VERSION < 201
-char *func_00007CD0(char *arg0, char *arg1) {
-    char *sp8;
-
-    sp8 = arg0;
-    while ((*sp8++ = *arg1++) != 0) {
+    while ((*d++ = *src++) != '\0') {
     }
-    return arg0;
+    return dst;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007CD0);
-#endif
+s32 sysFileStrlen(const char *str) {
+    s32 len = 0;
 
-#if FW_VERSION < 201
-s32 func_00007D44(char *arg0) {
-    s32 sp4;
-
-    sp4 = 0;
-    while (*arg0++ != 0) {
-        sp4 += 1;
+    while (*str++ != '\0') {
+        len++;
     }
-    return sp4;
+    return len;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007D44);
-#endif
+s32 sysFileStrcmp(const char *a, const char *b) {
+    const u8 *p = a;
+    const u8 *q = b;
 
-#if FW_VERSION < 201
-s32 func_00007DA4(u8 *arg0, u8 *arg1) {
-    u8 *sp8;
-    u8 *spC;
-    s32 sp10;
-    s32 sp14;
-    sp8 = arg0;
-    spC = arg1;
-loop_1:
-    sp10 = *sp8 - *spC;
-    if (sp10 != 0) {
-        sp14 = sp10;
-    } else if (*sp8 == 0) {
-        sp14 = 0;
-    } else {
-        sp8 += 1;
-        spC += 1;
-        goto loop_1;
+    for (;;) {
+        s32 diff = *p - *q;
+
+        if (diff != 0) {
+            return diff;
+        }
+        if (*p == 0) {
+            return 0;
+        }
+        p++;
+        q++;
     }
-    return sp14;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007DA4);
-#endif
-
-#if FW_VERSION < 201
-s32 func_00007E40(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 (*arg4)(s32, s32)) {
-    s32 base;
-    s32 lim;
+void *sysFileBsearch(const void *key, const void *base, s32 count, s32 size, SysFileCompare compare) {
+    const char *first;
+    {
+        const void *start = base;
+        first = start;
+    }
+    s32 left;
     s32 cmp;
-    s32 p;
+    const char *middle;
 
-    lim = arg1;
-    base = lim;
-    for (lim = arg2; lim != 0; lim >>= 1) {
-        p = base + (lim >> 1) * arg3;
-        cmp = arg4(arg0, p);
+    for (left = count; left != 0; left >>= 1) {
+        middle = first + (left >> 1) * size;
+        cmp = compare(key, middle);
         if (cmp == 0) {
-            return p;
+            return (void *) middle;
         }
         if (cmp > 0) {
-            base = p + arg3;
-            lim--;
+            first = middle + size;
+            left--;
         }
     }
-    return 0;
+    return NULL;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007E40);
-#endif
+void sysFileSwap(void *a, void *b, u32 size) {
+    u8 *p = a;
+    u8 *q = b;
+    u32 i;
 
-#if FW_VERSION < 201
-void func_00007F30(s32 arg0, s32 arg1, u32 arg2) {
-    u8 *spC;
-    u8 *sp10;
-    u32 sp14;
-
-    spC = (u8 *) arg0;
-    sp10 = (u8 *) arg1;
-    for (sp14 = 0; sp14 < arg2; sp14 += 1) {
-        spC[sp14] ^= sp10[sp14];
-        sp10[sp14] ^= spC[sp14];
-        spC[sp14] ^= sp10[sp14];
+    for (i = 0; i < size; i++) {
+        p[i] = p[i] ^ q[i];
+        q[i] = q[i] ^ p[i];
+        p[i] = p[i] ^ q[i];
     }
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00007F30);
-#endif
+void sysFileShellSort(void *base, u32 count, s32 size, SysFileCompare compare) {
+    u32 i;
+    s32 j;
+    s32 k;
+    u32 gap;
+    char *array = base;
 
-#if FW_VERSION < 201
-void func_00008034(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
-    u32 sp10;
-    s32 sp14;
-    s32 sp18;
-    u32 sp1C;
-    s32 sp20;
-
-    sp20 = arg0;
-    for (sp1C = arg1 >> 1; sp1C != 0; sp1C = sp1C >> 1) {
-        for (sp10 = sp1C; sp10 < arg1; sp10 += 1) {
-            for (sp14 = sp10 - sp1C; sp14 >= 0; sp14 -= sp1C) {
-                sp18 = sp14 + sp1C;
-                if (arg3((sp14 * arg2) + sp20, (sp18 * arg2) + sp20) <= 0) {
+    for (gap = count >> 1; gap != 0; gap >>= 1) {
+        for (i = gap; i < count; i++) {
+            for (j = i - gap; j >= 0; j -= gap) {
+                k = j + gap;
+                if (compare(array + j * size, array + k * size) <= 0) {
                     break;
                 }
-                func_00007F30((sp14 * arg2) + sp20, (sp18 * arg2) + sp20, arg2);
+                sysFileSwap(array + j * size, array + k * size, size);
             }
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_00008034);
-#endif
+void sysFileQuickSort(void *base, u32 count, s32 size, SysFileCompare compare) {
+    char *pivot = base;
+    char *last;
+    char *elem = pivot + size;
+    u32 i;
+    u32 smaller = 0;
 
-#if FW_VERSION < 201
-void func_000081A4(s32 arg0, u32 arg1, s32 arg2, s32 (*arg3)(s32, s32)) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    u32 sp1C;
-    u32 sp20;
-
-    sp10 = arg0;
-    sp18 = sp10 + arg2;
-    sp20 = 0;
-    if (arg1 < 2U) {
+    if (count < 2) {
         return;
     }
-    if (arg1 == 2) {
-        if (arg3(sp10, sp18) > 0) {
-            func_00007F30(sp10, sp18, arg2);
+    if (count == 2) {
+        if (compare(pivot, elem) > 0) {
+            sysFileSwap(pivot, elem, size);
         }
-    } else {
-        func_00007F30(sp10, ((arg1 >> 1) * arg2) + sp10, arg2);
-        sp14 = sp10;
-        for (sp1C = 1; sp1C < arg1; sp1C += 1) {
-            if (arg3(sp18, sp10) < 0) {
-                sp20 += 1;
-                sp14 = sp14 + arg2;
-                if (sp18 != sp14) {
-                    func_00007F30(sp18, sp14, arg2);
-                }
-            }
-            sp18 += arg2;
-        }
-        if (sp14 != sp10) {
-            func_00007F30(sp10, sp14, arg2);
-        }
-        func_000081A4(sp10, sp20, arg2, arg3);
-        func_000081A4(sp14 + arg2, (arg1 - sp20) - 1, arg2, arg3);
+        return;
     }
+    sysFileSwap(pivot, pivot + (count >> 1) * size, size);
+    last = pivot;
+    for (i = 1; i < count; i++) {
+        if (compare(elem, pivot) < 0) {
+            smaller++;
+            last += size;
+            if (elem != last) {
+                sysFileSwap(elem, last, size);
+            }
+        }
+        elem += size;
+    }
+    if (last != pivot) {
+        sysFileSwap(pivot, last, size);
+    }
+    sysFileQuickSort(pivot, smaller, size, compare);
+    sysFileQuickSort(last + size, count - smaller - 1, size, compare);
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/common_util_o0", func_000081A4);
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA3C);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA40);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA54);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA60);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA70);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA7C);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", D_0000BA90);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileMagic);
+
+INCLUDE_RODATA("nonmatchings/common_util_o0", sysFileDefaultMagic);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileCheckVersion);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileNew);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileLinkEntries);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSpreadKeys);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001848);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001A00);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001B88);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001CF8);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00001F74);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadIndex);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValue);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", func_000030C8);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileWriteValue);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_000026A0);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileLoadAll2);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSetValue);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileFree);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileInitFormatW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_000038BC);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileFdWrite);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMemWrite);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileWriteZeros);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSave);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileSaveToMemW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSaveToFileW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileCalcSizeW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileCompareEntries);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_0000493C);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileCompareEntryKey);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00004B5C);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileCompareIndexKey);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00004C44);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00004CD0);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileNewIndex);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00004FEC);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSetValueSize);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetValuePtr);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndex);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileAddEntry);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileAddIndexW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileRemoveIndexW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileRemoveEntry);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_00006290);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sceSystemFileGetIndexInfo);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", func_000064B0);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSetFormatW);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileTypeToString);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileParseNumber);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileParseBits);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileStringToType);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSetAllocator);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileCreateVpl);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileDeleteVpl);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMalloc);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMfree);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMemcpy);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMemset);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileMemcmp);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileStrcpy);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileStrlen);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileStrcmp);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileBsearch);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileSwap);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileShellSort);
+
+INCLUDE_ASM("nonmatchings/common_util_o0", sysFileQuickSort);
 #endif
