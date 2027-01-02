@@ -32,15 +32,10 @@ int func_0000BB00(int c) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 *func_0000BB14(void) {
-    return &D_0000DC35;
-}
-#endif
-
-#if FW_VERSION < 150
-M2C_UNK *func_0000BB14(void) {
-    return &D_0000DC35;
+#if FW_VERSION < 201
+/* the character class table */
+u8 *func_0000BB14(void) {
+    return D_0000DC35;
 }
 #endif
 
@@ -80,30 +75,19 @@ int func_0000BB58(const void *s1, const void *s2, int n) {
     return 0;
 }
 
-u8 *func_0000BB98(u8 *arg0, u8 *arg1, s32 arg2) {
-    s32 var_a2;
-    u8 *var_a1;
-    u8 *var_v0;
-    u8 *var_v1;
-    u8 temp_a3;
+void *func_0000BB98(void *dst, const void *src, int n) {
+    unsigned char *d;
+    const unsigned char *s = src;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_v0 = NULL;
-    if (arg0 != NULL) {
-        var_v1 = arg0;
-        if (var_a2 > 0) {
-            do {
-                temp_a3 = *var_a1;
-                var_a2 -= 1;
-                var_a1 += 1;
-                *var_v1 = temp_a3;
-                var_v1 += 1;
-            } while (var_a2 > 0);
-        }
-        var_v0 = arg0;
+    if (dst == NULL) {
+        return NULL;
     }
-    return var_v0;
+    d = dst;
+    while (n > 0) {
+        *d++ = *s++;
+        n--;
+    }
+    return dst;
 }
 
 void *func_0000BBCC(void *s, int c, int n) {
@@ -353,24 +337,14 @@ char *func_0000DD2C(const char *s, s32 c) {
 #endif
 
 #if FW_VERSION < 201
-char *func_0000C0DC(char *arg0, const char *arg1) {
-    u8 *var_a1;
-    u8 *var_a2;
-    u8 *var_v0;
-    u8 temp_a3;
+char *func_0000C0DC(char *dst, const char *src) {
+    char *d = dst;
 
-    var_a1 = (u8 *)arg1;
-    var_v0 = NULL;
-    var_a2 = (u8 *)arg0;
-    if (((arg0 == NULL) | (var_a1 == NULL)) == 0) {
-        do {
-            temp_a3 = *var_a1;
-            var_a1 += 1;
-            *var_a2 = temp_a3;
-            var_a2 += 1;
-        } while (temp_a3 != 0);
-        var_v0 = (u8 *)arg0;
+    if ((dst == NULL) | (src == NULL)) {
+        return NULL;
     }
-    return (char *)var_v0;
+    while ((*d++ = *src++) != '\0')
+        ;
+    return dst;
 }
 #endif
