@@ -1,8 +1,7 @@
 /* compiler[282,303,311,340]: 1.9.2 */
-/* cflags[282,303,311,340]: -Os */
+/* cflags[250]: -Os */
+/* cflags: -Os -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -Os -mext */
-/* cflags: -Os */
 #include "common.h"
 #include "netfront_decls.h"
 
@@ -4415,7 +4414,7 @@ void func_000C9DEC(void **arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000C9E00);
 #else
 s32 func_000C9E00(struct Unk_vt_func_000C9E00_arg0 **arg0) {
-    return __builtin_allegrex_ext((*arg0)->unk48, 2, 1);
+    return ((*arg0)->unk48 >> 2) & 1;
 }
 #endif
 
@@ -4425,7 +4424,7 @@ INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000C9E10);
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000C9E20);
 #else
 s32 func_000C9E20(struct Unk_vt_func_000C9E20_arg0 **arg0) {
-    return __builtin_allegrex_ext((*arg0)->unk48, 1, 1);
+    return ((*arg0)->unk48 >> 1) & 1;
 }
 #endif
 
@@ -4433,7 +4432,7 @@ s32 func_000C9E20(struct Unk_vt_func_000C9E20_arg0 **arg0) {
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000C9E30);
 #else
 s32 func_000C9E30(struct Unk_vt_func_000C9E30_arg0 **arg0) {
-    return __builtin_allegrex_ext((*arg0)->unk48, 3, 1);
+    return ((*arg0)->unk48 >> 3) & 1;
 }
 #endif
 
@@ -4443,7 +4442,7 @@ s32 func_000C9E40(struct Unk_vt_func_000C9E40_arg0 **arg0) {
 }
 #else
 s32 func_000C9E40(struct Unk_vt_func_000C9E40_arg0 **arg0) {
-    return __builtin_allegrex_ext((*arg0)->unk48 ^ 0x10, 4, 1);
+    return (((*arg0)->unk48 ^ 0x10) >> 4) & 1;
 }
 #endif
 
@@ -4451,7 +4450,7 @@ s32 func_000C9E40(struct Unk_vt_func_000C9E40_arg0 **arg0) {
 INCLUDE_ASM("nonmatchings/netfront_08A04C", func_000C9E54);
 #else
 s32 func_000C9E54(struct Unk_vt_func_000C9E54_arg0 **arg0) {
-    return __builtin_allegrex_ext((*arg0)->unk48, 0x19, 1);
+    return ((*arg0)->unk48 >> 25) & 1;
 }
 #endif
 

@@ -1,8 +1,6 @@
 /* compiler[282,303,311,340]: 1.9.2 */
-/* cflags[282,303,311,340]: -Os */
+/* cflags: -Os -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -Os -mext */
-/* cflags: -Os */
 #include "common.h"
 #include "netfront_decls.h"
 
@@ -4176,7 +4174,7 @@ INCLUDE_ASM("nonmatchings/netfront_0097D4", sceHVNetfront_Module_C2595823);
 INCLUDE_ASM("nonmatchings/netfront_0097D4", func_0003C2B8);
 #else
 s32 func_0003C2B8(struct Unk_func_0003C2B8_0 *arg0) {
-    return __builtin_allegrex_ext(arg0->unk10, 4, 1);
+    return (arg0->unk10 >> 4) & 1;
 }
 #endif
 

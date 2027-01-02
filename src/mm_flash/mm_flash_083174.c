@@ -1,7 +1,6 @@
 /* compiler[303,340]: 1.9.2 */
-/* cflags[303,340]: -O2 -mext */
+/* cflags: -O2 -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -mext */
 #include "common.h"
 #include "mm_flash_decls.h"
 
@@ -828,7 +827,7 @@ INCLUDE_ASM("nonmatchings/mm_flash_083174", func_0008D8E4);
 INCLUDE_ASM("nonmatchings/mm_flash_083174", func_0008D950);
 
 s32 func_0008DA40(struct Unk_func_0008DA40_0 *arg0) {
-    return __builtin_allegrex_ext(arg0->unkE4, 8, 1);
+    return (arg0->unkE4 >> 8) & 1;
 }
 
 s32 func_0008DA4C(s32 arg0, s32 arg1, struct Unk_func_0008DA4C_2 *arg2) {

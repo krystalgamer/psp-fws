@@ -1,8 +1,7 @@
 /* compiler[280,282,303,311,340]: 1.9.2 */
-/* cflags[280,282,303,311,340]: -Os */
+/* cflags[201,250,260]: -Os */
+/* cflags: -Os -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -Os */
-/* cflags: -Os */
 #include "common.h"
 #include "htmlviewer_ui_decls.h"
 
@@ -16159,7 +16158,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_0004A768);
 
 #if FW_VERSION >= 271 && FW_VERSION < 352
 s32 func_0004A7A0(struct Unk_func_0004A7A0_0 *arg0) {
-    return __builtin_allegrex_ext(arg0->unk8, 0xC, 1);
+    return (arg0->unk8 >> 12) & 1;
 }
 #endif
 
@@ -16397,7 +16396,7 @@ INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00047C64);
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00047CD0);
 
 s32 func_00047CF4(HvUiWidget *arg0) {
-    return __builtin_allegrex_ext(arg0->unk8, 0xC, 1);
+    return (arg0->unk8 >> 12) & 1;
 }
 
 INCLUDE_ASM("nonmatchings/htmlviewer_ui", func_00047D00);

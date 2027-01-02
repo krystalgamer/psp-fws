@@ -1,8 +1,6 @@
 /* compiler[282,303,311,340]: 1.9.2 */
-/* cflags[282,303,311,340]: -Os */
+/* cflags: -Os -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -Os -mext */
-/* cflags: -Os */
 #include "common.h"
 #include "netfront_decls.h"
 
@@ -1357,7 +1355,7 @@ s32 func_00045978(NfViewObj ****arg0) {
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045994);
 #else
 s32 func_00045994(NfViewObj ****arg0) {
-    return __builtin_allegrex_ext((***arg0)->flags, 2, 1);
+    return ((***arg0)->flags >> 2) & 1;
 }
 #endif
 
@@ -1365,7 +1363,7 @@ s32 func_00045994(NfViewObj ****arg0) {
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_000459AC);
 #else
 s32 func_000459AC(NfViewObj ****arg0) {
-    return __builtin_allegrex_ext((***arg0)->flags, 1, 1);
+    return ((***arg0)->flags >> 1) & 1;
 }
 #endif
 
@@ -1461,7 +1459,7 @@ void func_00045E38(s32 ***arg0) {
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045E58);
 #else
 s32 func_00045E58(NfViewObj ****arg0) {
-    return __builtin_allegrex_ext((***arg0)->flags, 2, 1);
+    return ((***arg0)->flags >> 2) & 1;
 }
 #endif
 
@@ -1469,7 +1467,7 @@ s32 func_00045E58(NfViewObj ****arg0) {
 INCLUDE_ASM("nonmatchings/netfront_03F870", func_00045E70);
 #else
 s32 func_00045E70(NfViewObj ****arg0) {
-    return __builtin_allegrex_ext((***arg0)->flags, 1, 1);
+    return ((***arg0)->flags >> 1) & 1;
 }
 #endif
 
@@ -4329,7 +4327,7 @@ INCLUDE_ASM("nonmatchings/netfront_03F870", func_0005D98C);
 void func_0005D98C(struct Unk_func_0005D98C_0 *arg0, s32 *arg1) {
     s32 temp_v0;
 
-    temp_v0 = __builtin_allegrex_ext(arg0->unkC ^ 4, 2, 1);
+    temp_v0 = ((arg0->unkC ^ 4) >> 2) & 1;
     *arg1 = temp_v0;
     if (temp_v0 != 0) {
         func_0005C4D0(arg0);

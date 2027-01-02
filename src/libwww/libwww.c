@@ -1,8 +1,7 @@
 /* compiler[303,311,340]: 1.9.2 */
-/* cflags[303,311,340]: -Os -mext */
+/* cflags[201,250,260]: -Os */
+/* cflags: -Os -mext */
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -Os -mext */
-/* cflags: -Os */
 #include "common.h"
 #include "libwww_decls.h"
 
@@ -8926,7 +8925,7 @@ s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
 #if FW_VERSION >= 271 && FW_VERSION < 303
 s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
     NfWwwObj *temp_v0;
-    temp_v0 = (NfWwwObj *)((void *)((NfWwwObj *)((__builtin_allegrex_ext(arg1, 8, 8) * 4) + arg0->unk18))->unk30);
+    temp_v0 = (NfWwwObj *)((void *)((NfWwwObj *)((((arg1 >> 8) & 0xFF) * 4) + arg0->unk18))->unk30);
     return temp_v0->unk0C + ((arg1 & 0xFF) * temp_v0->unk10);
 }
 #endif
@@ -8935,7 +8934,7 @@ s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
 s32 func_0004BB8C(struct Unk_func_0004BB8C_0 *arg0, s32 arg1) {
     struct Unk_func_0004BB8C_temp_v0 *temp_v0;
 
-    temp_v0 = (void *)((NfWwwObj *)((__builtin_allegrex_ext(arg1, 8, 8) * 4) + arg0->unk18))->unk30;
+    temp_v0 = (void *)((NfWwwObj *)((((arg1 >> 8) & 0xFF) * 4) + arg0->unk18))->unk30;
     return temp_v0->unkC + ((arg1 & 0xFF) * temp_v0->unk10);
 }
 #endif
