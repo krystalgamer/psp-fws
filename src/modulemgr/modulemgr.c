@@ -6925,8 +6925,6 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_0000632C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_000031D8);
-
 static inline s32 IsKernelOnlyModulePartition(SceUID mpid) {
     SceSysmemPartitionInfo info;
     s32 ret;
@@ -6951,6 +6949,212 @@ static inline s32 IsUserModulePartition(SceUID mpid) {
     if ((info.attr & 3) == 0)
         return 0x800200D1;
     return 0;
+}
+
+static inline u32 CheckMsHeader(PBPHeader *header, SceSize *pSize) {
+    s8 *magic = header->magic;
+
+    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
+        if (pSize != NULL) {
+            *pSize = header->dataPSAROff - header->dataPSPOff;
+        }
+        return header->dataPSPOff;
+    }
+    if (pSize != NULL) {
+        *pSize = 0;
+    }
+    return 0;
+}
+
+static inline s32 GetFileSize(SceUID fd) {
+    s32 size;
+
+    size = sceIoLseek(fd, 0, 2);
+    sceIoLseek(fd, 0, 0);
+    return size;
+}
+
+s32 func_000031D8(SceModuleMgrParam *param) {
+    SceModule *mod = param->pMod;
+    SceLoadCoreExecFileInfo *exec;
+    SceUID fd;
+    SceUID tmpMemId;
+    SceUID memId;
+    void *tmpBuf;
+    void *encBuf = NULL;
+    s32 readBytes;
+    s32 ret;
+    u32 pbpOff;
+    SceSize pbpSize;
+
+    if (mod == NULL) {
+        return 0x80020001;
+    }
+    if ((mod->status & 0xF) != 0) {
+        return 0x80020001;
+    }
+    mod->status = (mod->status & ~0xF) | 1;
+    exec = param->pExecInfo;
+    sceKernelMemset(exec, 0, sizeof(SceLoadCoreExecFileInfo));
+    exec->apiType = param->apiType;
+    exec->unkC = param->unk5C;
+    fd = param->fd;
+
+    tmpMemId = sceKernelAllocPartitionMemory(1, "SceModmgrLoadModuleTmp", 1, 0x200, NULL);
+    if (tmpMemId < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed: 0x%08x\n", "LoadModule", tmpMemId);
+        return tmpMemId;
+    }
+    tmpBuf = sceKernelGetBlockHeadAddr(tmpMemId);
+    readBytes = sceIoRead(fd, tmpBuf, 0x200);
+    if (readBytes <= 0) {
+        sceKernelFreePartitionMemory(tmpMemId);
+        return 0x80020130;
+    }
+    pbpOff = CheckMsHeader(tmpBuf, &pbpSize);
+    if (pbpOff != 0) {
+        Kprintf("modulemgr.c:%s:MS skip 0x%08x\n", "LoadModule", pbpOff);
+        sceIoLseek(fd, pbpOff, 0);
+        readBytes = sceIoRead(fd, tmpBuf, 0x200);
+        if (readBytes <= 0) {
+            sceKernelFreePartitionMemory(tmpMemId);
+            sceIoClose(fd);
+            return 0x80020130;
+        }
+    }
+    sceIoLseek(fd, 0, 0);
+    exec->modeAttribute = 1;
+    sceKernelCheckExecFile(tmpBuf, exec);
+    if (exec->execSize == 0) {
+        exec->execSize = GetFileSize(fd);
+    }
+
+    if (exec->elfType == 0) {
+        ret = 0x80020148;
+        goto fail;
+    }
+    if (exec->execAttribute & 1) {
+        exec->isCompressed = 0;
+    } else {
+        exec->isCompressed = 1;
+    }
+    if (exec->elfType == 3 && exec->modType == 1) {
+        ret = 0x80020148;
+        goto fail;
+    }
+
+    if (exec->modType == 0) {
+        if (param->mpIdText == 0) {
+            exec->partitionId = 2;
+        } else if (IsUserModulePartition(param->mpIdText) >= 0) {
+            exec->partitionId = param->mpIdText;
+        } else {
+            Kprintf("modulemgr.c:%s:pid [0x%08x] is not for user\n", "LoadModule", param->mpIdText);
+            ret = 0x80020132;
+            goto fail;
+        }
+    } else {
+        if (param->mpIdText == 0) {
+            exec->partitionId = 1;
+        } else if (IsKernelOnlyModulePartition(param->mpIdText) == 0) {
+            exec->partitionId = param->mpIdText;
+        } else {
+            ret = 0x80020132;
+            goto fail;
+        }
+    }
+
+    if (exec->execAttribute & 1) {
+        exec->maxAllocSize = (exec->decSize < exec->modCodeSize) ? exec->modCodeSize : exec->decSize;
+    } else {
+        SceSize size = exec->modCodeSize;
+
+        if (exec->execSize >= size) {
+            size = exec->execSize;
+        }
+        exec->maxAllocSize = size;
+    }
+
+    switch (exec->elfType) {
+    case 1:
+        memId = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrLoadModuleFileBufferPRX", 0, exec->maxAllocSize, NULL);
+        exec->decompressionMemId = memId;
+        if (memId < 0) {
+            ret = memId;
+            goto fail;
+        }
+        break;
+    case 3:
+        exec->topAddr = (exec->topAddr >> 8) << 8;
+        memId = sceKernelAllocPartitionMemory(exec->partitionId, "LoadModuleFileBufferELF", 2, exec->maxAllocSize, (void *)exec->topAddr);
+        exec->decompressionMemId = memId;
+        if (memId < 0) {
+            ret = memId;
+            goto fail;
+        }
+        break;
+    case -1:
+        Kprintf("modulemgr.c:%s:OTYPE_NOOBJ\n", "LoadModule");
+    case 0:
+    case 2:
+    default:
+        ret = 0x80020148;
+        goto fail;
+    }
+
+    exec->fileBase = sceKernelGetBlockHeadAddr(exec->decompressionMemId);
+    exec->maxAllocSize = ((exec->maxAllocSize + 0xFF) >> 8) << 8;
+    if (tmpMemId > 0) {
+        sceKernelFreePartitionMemory(tmpMemId);
+    }
+
+    if (exec->execAttribute & 1) {
+        exec->topAddr = (u32)exec->fileBase;
+        tmpMemId = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrGzipBuffer", 1, exec->execSize, NULL);
+        if (tmpMemId < 0) {
+            ret = tmpMemId;
+            goto fail;
+        }
+        encBuf = sceKernelGetBlockHeadAddr(tmpMemId);
+        /* the file is read twice here; only the second result is checked */
+        func_00004708(fd, encBuf, exec->execSize);
+        ret = func_00004708(fd, encBuf, exec->execSize);
+        if (ret < 0) {
+            goto fail;
+        }
+        exec->modeAttribute = 0;
+        sceKernelCheckExecFile(encBuf, exec);
+        exec->isCompressed = 1;
+        if (tmpMemId != 0) {
+            sceKernelFreePartitionMemory(tmpMemId);
+        }
+    } else if (exec->isCompressed == 1) {
+        ret = func_00004708(fd, exec->fileBase, exec->execSize);
+        if (ret < 0) {
+            goto fail;
+        }
+        exec->modeAttribute = 0;
+    } else {
+        Kprintf("modulemgr.c:%s:WARNING try to copy file\n", "LoadModule");
+        exec->isCompressed = 1;
+        sceKernelMemmove(exec->fileBase, encBuf, exec->execSize);
+        sceKernelMemset(encBuf, 0, exec->execSize);
+    }
+
+    mod->status = (mod->status & 0xFFF0) | 2;
+    sceKernelRegisterModule(mod);
+    return 0;
+
+fail:
+    if (tmpMemId > 0) {
+        sceKernelFreePartitionMemory(tmpMemId);
+    }
+    if (exec != NULL) {
+        if (exec->decompressionMemId > 0) {
+            sceKernelFreePartitionMemory(exec->decompressionMemId);
+        }
+    }
+    return ret;
 }
 
 void sceKernelIcacheInvalidateAll(void);
@@ -7080,7 +7284,285 @@ fail:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_000021F0);
+static inline s32 IsKernelOnlyModulePartition(SceUID mpid) {
+    SceSysmemPartitionInfo info;
+    s32 ret;
+
+    info.size = sizeof(info);
+    ret = sceKernelQueryMemoryPartitionInfo(mpid, &info);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:%s failed 0x%08x [pid 0x%08x]\n", "IsKernelOnlyModulePartition", "sceKernelQueryMemoryPartitionInfo", ret, mpid);
+        return ret;
+    }
+    if (info.attr != 0xC) {
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM: 0x%08x for kernel only\n", "IsKernelOnlyModulePartition", mpid);
+        return 0x800200D1;
+    }
+    return 0;
+}
+
+static inline s32 IsUserModulePartition(SceUID mpid) {
+    SceSysmemPartitionInfo info;
+    s32 ret;
+
+    info.size = sizeof(info);
+    ret = sceKernelQueryMemoryPartitionInfo(mpid, &info);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:%s failed 0x%08x [pid 0x%08x]\n", "IsUserModulePartition", "sceKernelQueryMemoryPartitionInfo", ret, mpid);
+        return ret;
+    }
+    if ((info.attr & 3) == 0) {
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_PERM: 0x%08x [for user]\n", "IsUserModulePartition", mpid);
+        return 0x800200D1;
+    }
+    return 0;
+}
+
+static inline u32 CheckMsHeader(PBPHeader *header, SceSize *pSize) {
+    s8 *magic = header->magic;
+
+    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
+        if (pSize != NULL) {
+            *pSize = header->dataPSAROff - header->dataPSPOff;
+        }
+        Kprintf("modulemgr.c:%s:MsHeader detected: 0x%08x - size 0x%08x [%d]\n", "CheckMsHeader", header->dataPSPOff, header->dataPSAROff - header->dataPSPOff,
+                header->dataPSAROff - header->dataPSPOff);
+        return header->dataPSPOff;
+    }
+    if (pSize != NULL) {
+        *pSize = 0;
+    }
+    return 0;
+}
+
+static inline s32 GetFileSize(SceUID fd) {
+    s32 size;
+
+    size = sceIoLseek(fd, 0, 2);
+    sceIoLseek(fd, 0, 0);
+    return size;
+}
+
+s32 func_000021F0(SceModuleMgrParam *param) {
+    SceModule *mod = param->pMod;
+    SceLoadCoreExecFileInfo *exec;
+    SceUID fd;
+    SceUID tmpMemId;
+    SceUID encMemId = 0;
+    SceUID memId;
+    void *tmpBuf;
+    void *encBuf = NULL;
+    s32 readBytes;
+    s32 ret;
+    u32 pbpOff;
+    SceSize pbpSize;
+
+    if (mod == NULL) {
+        return 0x80020001;
+    }
+    if ((mod->status & 0xF) != 0) {
+        return 0x80020001;
+    }
+    mod->status = (mod->status & ~0xF) | 1;
+    exec = param->pExecInfo;
+    sceKernelMemset(exec, 0, sizeof(SceLoadCoreExecFileInfo));
+    exec->apiType = param->apiType;
+    fd = param->fd;
+
+    tmpMemId = sceKernelAllocPartitionMemory(1, "SceModmgrLoadModuleTmp", 1, 0x200, NULL);
+    if (tmpMemId < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed: 0x%08x\n", "LoadModule", tmpMemId);
+        return tmpMemId;
+    }
+    tmpBuf = sceKernelGetBlockHeadAddr(tmpMemId);
+    readBytes = sceIoRead(fd, tmpBuf, 0x200);
+    if (readBytes <= 0) {
+        Kprintf("modulemgr.c:%s:sceIoRead failed: 0x%08x\n", "LoadModule", readBytes);
+        sceKernelFreePartitionMemory(tmpMemId);
+        return 0x80020130;
+    }
+    pbpOff = CheckMsHeader(tmpBuf, &pbpSize);
+    if (pbpOff != 0) {
+        Kprintf("modulemgr.c:%s:MS skip 0x%08x\n", "LoadModule", pbpOff);
+        sceIoLseek(fd, pbpOff, 0);
+        readBytes = sceIoRead(fd, tmpBuf, 0x200);
+        if (readBytes <= 0) {
+            Kprintf("modulemgr.c:%s:sceIoRead failed: 0x%08x\n", "LoadModule", readBytes);
+            sceKernelFreePartitionMemory(tmpMemId);
+            sceIoClose(fd);
+            return 0x80020130;
+        }
+    }
+    sceIoLseek(fd, 0, 0);
+    exec->modeAttribute = 1;
+    sceKernelCheckExecFile(tmpBuf, exec);
+    if (exec->execSize == 0) {
+        exec->execSize = GetFileSize(fd);
+    }
+
+    if (exec->elfType == 0) {
+        Kprintf("modulemgr.c:%s:warning backup code\n", "LoadModule");
+        Kprintf("modulemgr.c:%s:OTYPE_UNKNOWN\n", "LoadModule");
+        encMemId = sceKernelAllocPartitionMemory(1, "SceModmgrLoadModuleFileBufferEnc", 1, exec->execSize, NULL);
+        if (encMemId < 0) {
+            Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "LoadModule", encMemId);
+            ret = encMemId;
+            goto fail;
+        }
+        encBuf = sceKernelGetBlockHeadAddr(encMemId);
+        ret = func_00003E9C(fd, encBuf, exec->execSize);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:ReadFile failed 0x%08x\n", "LoadModule", ret);
+            goto fail;
+        }
+        exec->modeAttribute = 0;
+        sceKernelCheckExecFile(encBuf, exec);
+        exec->isCompressed = 0;
+    } else {
+        if (exec->execAttribute & 1) {
+            exec->isCompressed = 0;
+        } else {
+            exec->isCompressed = 1;
+        }
+    }
+
+    if (exec->modType == 1) {
+        if (param->mpIdText == 0) {
+            exec->partitionId = 2;
+        } else if (IsUserModulePartition(param->mpIdText) >= 0) {
+            exec->partitionId = param->mpIdText;
+        } else {
+            Kprintf("modulemgr.c:%s:pid [0x%08x] is not for user\n", "LoadModule", param->mpIdText);
+            ret = 0x80020132;
+            goto fail;
+        }
+    } else {
+        if (param->mpIdText == 0) {
+            exec->partitionId = 1;
+        } else if (IsKernelOnlyModulePartition(param->mpIdText) == 0) {
+            exec->partitionId = param->mpIdText;
+        } else {
+            Kprintf("modulemgr.c:%s:pid [0x%08x] is not for kernel\n", "LoadModule", param->mpIdText);
+            ret = 0x80020132;
+            goto fail;
+        }
+    }
+
+#if FW_VERSION == 150
+    {
+        SceSize codeSize = exec->modCodeSize;
+        if (exec->execAttribute & 1) {
+            exec->maxAllocSize = (exec->decSize < codeSize) ? codeSize : exec->decSize;
+        } else {
+            if (exec->execSize < codeSize) {
+                exec->maxAllocSize = codeSize;
+            } else {
+                exec->maxAllocSize = exec->execSize;
+            }
+        }
+    }
+#else
+    if (exec->execAttribute & 1) {
+        exec->maxAllocSize = (exec->decSize < exec->modCodeSize) ? exec->modCodeSize : exec->decSize;
+    } else {
+        SceSize size = exec->modCodeSize;
+
+        if (exec->execSize >= size) {
+            size = exec->execSize;
+        }
+        exec->maxAllocSize = size;
+    }
+#endif
+
+    switch (exec->elfType) {
+    case 1:
+        memId = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrLoadModuleFileBufferPRX", 0, exec->maxAllocSize, NULL);
+        exec->decompressionMemId = memId;
+        if (memId < 0) {
+            ret = memId;
+            goto fail;
+        }
+        break;
+    case 3:
+        exec->topAddr = (exec->topAddr >> 8) << 8;
+        memId = sceKernelAllocPartitionMemory(exec->partitionId, "LoadModuleFileBufferELF", 2, exec->maxAllocSize, (void *)exec->topAddr);
+        exec->decompressionMemId = memId;
+        if (memId < 0) {
+            ret = memId;
+            goto fail;
+        }
+        break;
+    case -1:
+        Kprintf("modulemgr.c:%s:OTYPE_NOOBJ\n", "LoadModule");
+    case 0:
+    case 2:
+    default:
+        ret = 0x80020148;
+        goto fail;
+    }
+
+    exec->fileBase = sceKernelGetBlockHeadAddr(exec->decompressionMemId);
+    exec->maxAllocSize = ((exec->maxAllocSize + 0xFF) >> 8) << 8;
+    if (tmpMemId > 0) {
+        sceKernelFreePartitionMemory(tmpMemId);
+    }
+
+    if (exec->execAttribute & 1) {
+        exec->topAddr = (u32)exec->fileBase;
+        tmpMemId = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrGzipBuffer", 1, exec->execSize, NULL);
+        if (tmpMemId < 0) {
+            Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "LoadModule", tmpMemId);
+            ret = tmpMemId;
+            goto fail;
+        }
+        encBuf = sceKernelGetBlockHeadAddr(tmpMemId);
+        /* the file is read twice here; only the second result is checked */
+        func_00003E9C(fd, encBuf, exec->execSize);
+        ret = func_00003E9C(fd, encBuf, exec->execSize);
+        if (ret < 0) {
+            goto fail;
+        }
+        exec->modeAttribute = 0;
+        sceKernelCheckExecFile(encBuf, exec);
+        exec->isCompressed = 1;
+        if (tmpMemId != 0) {
+            sceKernelFreePartitionMemory(tmpMemId);
+        }
+    } else if (exec->isCompressed == 1) {
+        ret = func_00003E9C(fd, exec->fileBase, exec->execSize);
+        if (ret < 0) {
+            goto fail;
+        }
+        exec->modeAttribute = 0;
+    } else {
+        Kprintf("modulemgr.c:%s:WARNING try to copy file\n", "LoadModule");
+        exec->isCompressed = 1;
+        sceKernelMemmove(exec->fileBase, encBuf, exec->execSize);
+        sceKernelMemset(encBuf, 0, exec->execSize);
+    }
+
+    if (encMemId != 0) {
+        sceKernelFreePartitionMemory(encMemId);
+    }
+    mod->status = (mod->status & 0xFFF0) | 2;
+    sceKernelRegisterModule(mod);
+    return 0;
+
+fail:
+    if (tmpMemId > 0) {
+        sceKernelFreePartitionMemory(tmpMemId);
+    }
+    if (encMemId > 0) {
+        sceKernelFreePartitionMemory(encMemId);
+    }
+    if (exec != NULL) {
+        if (exec->decompressionMemId > 0) {
+            sceKernelFreePartitionMemory(exec->decompressionMemId);
+        }
+    }
+    return ret;
+}
+
 #endif
 
 #if FW_VERSION < 150
@@ -7137,7 +7619,7 @@ s32 sceKernelQueryModuleInfo(SceUID modId, SceKernelModuleInfo *info) {
 }
 #endif
 
-#if FW_VERSION < 282 && FW_VERSION != 152
+#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_RODATA("nonmatchings/modulemgr", D_0000602C);
 #endif
 
@@ -7145,7 +7627,7 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_0000602C);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_000065D8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260 && FW_VERSION != 152
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006060);
 #endif
 
@@ -7167,10 +7649,6 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00004BA4);
 INCLUDE_ASM("nonmatchings/modulemgr", func_00005384);
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000053DC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000060A8);
 #endif
 
 #if FW_VERSION == 152
@@ -7590,94 +8068,6 @@ s32 func_0000443C(SceModuleMgrParam *param, SceModule *mod) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000060C8);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00006100);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005770);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000057A0);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000057D0);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000057F4);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000583C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005824);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000583C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005880);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000058A4);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000058C4);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000058E8);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005910);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000593C);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000594C);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000598C);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/modulemgr", D_0000598C_v151);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/modulemgr", D_000059CC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-static inline s32 IsKernelOnlyModulePartition(SceUID mpid) {
-    SceSysmemPartitionInfo info;
-    s32 ret;
-
-    info.size = sizeof(info);
-    ret = sceKernelQueryMemoryPartitionInfo(mpid, &info);
-    if (ret < 0) {
-        Kprintf(D_000057A0, D_00006100, D_000057D0, ret, mpid);
-        return ret;
-    }
-    if (info.attr != 0xC) {
-        Kprintf(D_000060C8, D_00006100, mpid);
-        return 0x800200D1;
-    }
-    return 0;
-}
-
-static inline s32 IsUserModulePartition(SceUID mpid) {
-    SceSysmemPartitionInfo info;
-    s32 ret;
-
-    info.size = sizeof(info);
-    ret = sceKernelQueryMemoryPartitionInfo(mpid, &info);
-    if (ret < 0) {
-        Kprintf(D_000057A0, D_00005824, D_000057D0, ret, mpid);
-        return ret;
-    }
-    if ((info.attr & 3) == 0) {
-        Kprintf(D_0000583C, D_00005824, mpid);
-        return 0x800200D1;
-    }
-    return 0;
-}
-
 void sceKernelIcacheInvalidateAll(void);
 s32 func_000037C8(SceModuleMgrParam *param);
 
@@ -7738,7 +8128,7 @@ s32 func_0000296C(SceModuleMgrParam *param) {
             case 1:
                 blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrModuleBody", (s8)param->position, exec->maxAllocSize, NULL);
                 if (blk < 0) {
-                    Kprintf(D_0000602C, "RelocateModule", blk);
+                    Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "RelocateModule", blk);
                     ret = blk;
                     goto fail;
                 }
@@ -7752,7 +8142,7 @@ s32 func_0000296C(SceModuleMgrParam *param) {
             case 3:
                 blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrElfBody", 2, exec->maxAllocSize, (void *)exec->topAddr);
                 if (blk < 0) {
-                    Kprintf(D_0000602C, "RelocateModule", blk);
+                    Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "RelocateModule", blk);
                     return blk;
                 }
                 exec->topAddr = (u32)sceKernelGetBlockHeadAddr(blk);
@@ -8171,7 +8561,7 @@ s32 func_000037C8(SceModuleMgrParam *param) {
         if (exec->isCompressed != 1 && (s8)param->position != 2) {
             SceUID blk = sceKernelAllocPartitionMemory(exec->partitionId, "SceModmgrModuleBlockAuto", (s8)param->position, exec->modCodeSize, NULL);
             if (blk < 0) {
-                Kprintf(D_0000602C, "allocate_module_block", blk);
+                Kprintf("modulemgr.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "allocate_module_block", blk);
                 return blk;
             }
             exec->topAddr = (u32)sceKernelGetBlockHeadAddr(blk);
@@ -8474,21 +8864,6 @@ end:
     return ret;
 }
 
-static inline u32 CheckMsHeader(PBPHeader *header, SceSize *pSize) {
-    s8 *magic = header->magic;
-
-    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
-        if (pSize != NULL) {
-            *pSize = header->dataPSAROff - header->dataPSPOff;
-        }
-        return header->dataPSPOff;
-    }
-    if (pSize != NULL) {
-        *pSize = 0;
-    }
-    return 0;
-}
-
 s32 func_00004708(SceUID fd, void *buf, SceSize size) {
     SceSize pbpSize;
     u32 pos; /* offset of DATA.PSP in the file, then the bytes read */
@@ -8529,26 +8904,6 @@ s32 func_00004708(SceUID fd, void *buf, SceSize size) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-extern char D_0000593C[]; /* "CheckMsHeader"; both strings are first used in func_000021F0 (still asm) */
-extern char D_0000594C[];
-
-static inline u32 CheckMsHeader(PBPHeader *header, SceSize *pSize) {
-    s8 *magic = header->magic;
-
-    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
-        if (pSize != NULL) {
-            *pSize = header->dataPSAROff - header->dataPSPOff;
-        }
-        Kprintf(D_0000594C, D_0000593C, header->dataPSPOff, header->dataPSAROff - header->dataPSPOff,
-                header->dataPSAROff - header->dataPSPOff);
-        return header->dataPSPOff;
-    }
-    if (pSize != NULL) {
-        *pSize = 0;
-    }
-    return 0;
-}
-
 s32 func_00003E9C(SceUID fd, void *buf, SceSize size) {
     SceSize pbpSize;
     SceSize chunk;
