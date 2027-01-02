@@ -59,22 +59,11 @@ extern "C" char D_00060AD0[];
 extern "C" void func_0004FD3C(void);
 #endif
 
-#if FW_VERSION <= 103
-Class_00060B08::Class_00060B08(s32 arg1)
-    : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
-      m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
-    Class_00060B08 *self = this;
-    func_0002DCD4(D_00060AD0, &this->unk18, (void *)func_0004FD3C, 4, &self, (s32)arg1, 0x10000);
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F7FC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F8BC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN14Class_00089D20D2Ev);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN14Class_00089D20D1Ev);
@@ -87,7 +76,9 @@ Class_00060B08::Class_00060B08()
     : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
       m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
 }
+#endif
 
+#if FW_VERSION < 201
 Class_00060B08::Class_00060B08(s32 arg1)
     : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
       m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
@@ -383,20 +374,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00060AD0);
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00060B08);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00060B30);
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0004FBC0(Class_00060B08 *arg0) {
-    s32 r = 0;
-    if (arg0->unk18 >= 0 && func_0002DC50(&arg0->m10) != 0) {
-        if (func_0002D9C4(&arg0->m08) != 0 && func_0002DC50(&arg0->m28) != 0) {
-            if (func_0002D9C4(&arg0->m20) != 0) {
-                r = 1;
-            }
-        }
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -3311,7 +3288,7 @@ void func_0004FBB8(MusicMainObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004FBC0(Class_00060B08 *arg0) {
     s32 r = 0;
     if (arg0->unk18 >= 0 && func_0002DC50(&arg0->m10) != 0) {
@@ -3323,9 +3300,7 @@ extern "C" s32 func_0004FBC0(Class_00060B08 *arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004FC44(s32 *arg0) {
     s32 *l = arg0 + 4;
     func_0002DC5C((Class_0005E098 *) l);

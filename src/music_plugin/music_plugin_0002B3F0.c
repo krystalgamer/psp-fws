@@ -26,9 +26,7 @@ Class_0005DFA0::Class_0005DFA0() {
 #endif
     this->unk58 = 5;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_0005DFA0::~Class_0005DFA0() {
     if (this->unk94) {
         delete this->unk94;
@@ -55,9 +53,7 @@ Class_0005DFA0::~Class_0005DFA0() {
         this->unk8C = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005E538_b2 **out);
 
 /* the text of an entry, always terminated */
@@ -788,9 +784,7 @@ s32 Self2C38C::Method_2C38C() {
     this->v4C();
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void *func_0002C564(Class_0005DFA0 *, s32);
 extern "C" void *func_0002C5C8(Class_0005DFA0 *, s32);
 extern "C" void *func_0002C62C(Class_0005DFA0 *, s32);
@@ -809,16 +803,12 @@ extern "C" void *func_0002C4D8(Class_0005DFA0 *track, s32 type, u32 which) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_00060C00_v103);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 #endif
 
 #if FW_VERSION < 201
@@ -894,9 +884,7 @@ extern "C" void *func_0002C71C(Class_0005DFA0 *track, s32 type) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0002C7A8(void) {
     return 0x80070005;
 }

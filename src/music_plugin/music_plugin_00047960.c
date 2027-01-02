@@ -73,48 +73,11 @@ s32 func_00048124(Oma47C28 *obj);
 /* the current frame is volatile only where the header check resets it: that store stays ahead of the load after it */
 #define VOLATILE_S32(x) (*(volatile s32 *)&(x))
 
-#if FW_VERSION == 100
-extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
-    s32 r = func_00047C28(obj);
-    *outErr = func_000476D8((s32)obj, r);
-    if (r < 0) {
-        return 0;
-    }
-    if (frameIdx < 0 || frameIdx >= (s32)obj->unk8054) {
-        *outErr = 5;
-        return 0;
-    }
-    u32 off = frameIdx * obj->unk8048 + obj->unk8038 + obj->unk803C;
-    obj->unk8068 = frameIdx;
-    s32 status;
-    u8 *src = func_000564A0(obj->base4, off, obj->unk8048, 0, &status);
-    if (status != 0x1000) {
-        *outErr = func_0004771C(obj, status);
-        return 0;
-    }
-    if (obj->unk8040 == 0x4002900) {
-        u8 *dst = out->buf;
-        for (u32 i = 0; i < obj->unk8048; ) {
-            dst[i] = src[i + 1];
-            i++;
-            dst[i] = src[i - 1];
-            i++;
-        }
-    } else {
-        sce_paf_private_memcpy(out->buf, src, obj->unk8048);
-    }
-    out->size = obj->unk8048;
-    out->sampleRate = obj->unk8044;
-    out->samplesPerFrame = obj->unk8050;
-    out->msPerFrame = obj->unk8060;
-    out->unk14 = 0;
-    return 1;
-}
-#endif
-
 #if FW_VERSION == 103
 extern "C" u8 *func_000564A0(void *, u32, u32, u32, s32 *);
+#endif
 
+#if FW_VERSION < 150
 extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
     s32 r = func_00047C28(obj);
     *outErr = func_000476D8((s32)obj, r);
@@ -477,9 +440,7 @@ struct Parser48124 {
         func_00055148((s32)this);
     }
 };
-#endif
 
-#if FW_VERSION < 201
 /* longest ID3v2 frame that is read */
 #if FW_VERSION < 103
 #define SIZE_MAX_48124 0x7FFF
@@ -619,17 +580,13 @@ s32 func_0004839C(void *, const u8 *buf, s32 maxLen, const char *str, s32 enc) {
     }
     return matched ? pos : -1;
 }
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD70);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FDD0);

@@ -5,12 +5,6 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-/* copy constructor of the pointer array: a second instance in 1.00, one for the whole module since 1.03 */
-#if FW_VERSION < 103
-#define VEC_COPY_1B184 func_0001B184
-#else
-#define VEC_COPY_1B184 func_0001AFE4
-#endif
 #include "music_plugin_playlist.h"
 
 #if FW_VERSION == 100
@@ -363,9 +357,7 @@ void *Obj3D2C8::Method_3D094(s32 mode) {
                         break;
                     }
                 }
-                void *obj = operator new(0x1C);
-                new (obj) Class_0005E548((s32) str, n, 0x90);
-                ret = obj;
+                ret = new Class_0005E548((s32) str, n, 0x90);
             }
         } else {
             ret = func_00048A6C(this, mode);
@@ -575,94 +567,48 @@ s32 Class_0005F6E8::Method_3D5A8(s32 flags) {
 #endif
 
 #if FW_VERSION < 201
-struct Obj3DA10;
-extern "C" void *func_0003D9AC(u8 *, s32);
-extern "C" void *func_0003DA10(Obj3DA10 *, s32);
+extern "C" void *func_0003D9AC(Class_0005F6E8 *, s32);
+extern "C" void *func_0003DA10(Class_0005CF48 *, s32);
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003D960(s32 arg0, s32 arg1, s32 arg2) {
-    switch (arg2) {
+/* returns the attribute object as an integer: with a pointer the cases are laid out differently */
+extern "C" s32 func_0003D960(Class_0005F6E8 *folder, s32 type, s32 which) {
+    switch (which) {
     case 1:
-        return (s32)func_0003D9AC((u8 *)arg0, arg1);
+        return (s32) func_0003D9AC(folder, type);
     case 9:
-        return (s32)func_0003DA10((Obj3DA10 *)arg0, arg1);
+        return (s32) func_0003DA10(folder, type);
     }
     return 0;
 }
 #endif
 
-#if FW_VERSION < 201
-extern "C" void func_000322B4(void *, s32);
-#endif
-
 #if FW_VERSION == 100
-extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
+extern "C" void *func_0003D9AC(Class_0005F6E8 *folder, s32 type) {
     void *r = 0;
-    if (arg1 != 2) return r;
-    if (*(s32 *)(arg0 + 0x80) == 0) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x80));
+    if (type != 2) return r;
+    if (folder->unk80 == 0) return r;
+    r = new Class_0005E548(*folder->unk80);
     return r;
 }
 #endif
 
-#if FW_VERSION < 201
-extern "C" void VEC_COPY_1B184(void *, void *);
-extern "C" void *func_00031E7C(void *, u64);
-struct Stat3DA10 {
-    u8 pad0[8];
-    u64 st_size;
-    u8 pad10[0x50];
-};
-struct Item3DA10 {
-    u8 pad0[0x10];
-    const char *path10;
-    char path14[1];
-};
-struct Iter3DA10 {
-    Item3DA10 **p;
-    s32 pad[2];
-    Iter3DA10(Item3DA10 **q) : p(q) {}
-    Iter3DA10(const Iter3DA10 &o) : p(o.p) {}
-    bool operator!=(const Iter3DA10 &o) const { return p != o.p; }
-    Iter3DA10 operator++(int) { Iter3DA10 t(*this); p++; return t; }
-    Item3DA10 *operator*() const { return *p; }
-};
-struct Vec3DA10 {
-    Item3DA10 **data;
-    s32 count;
-    Iter3DA10 begin() { return Iter3DA10(data); }
-    Iter3DA10 end() { return Iter3DA10(data + count); }
-};
-struct Guard3DA10 {
-    u8 buf[0x10];
-    Guard3DA10(void *p) { VEC_COPY_1B184(this, p); }
-    ~Guard3DA10() { func_0001AE14((s32)this); }
-};
-struct Obj3DA10 {
-    u8 pad0[0x6C];
-    Vec3DA10 vec;
-};
-#endif
-
 #if FW_VERSION == 100
-extern "C" void *func_0003DA10(Obj3DA10 *a0, s32 a1) {
+/* the size of all files of a folder */
+extern "C" void *func_0003DA10(Class_0005CF48 *folder, s32 type) {
     void *res = 0;
-    switch (a1) {
+    switch (type) {
         case 1: {
-            Guard3DA10 g(&a0->vec);
+            MusicNodeListCopy copy(folder->children);
             u64 total = 0;
-            for (Iter3DA10 it = a0->vec.begin(); it != a0->vec.end(); it++) {
-                Item3DA10 *item = *it;
-                const char *p = item->path10 != 0 ? item->path10 : item->path14;
-                Stat3DA10 st;
-                if (sceIoGetstat(p, &st) == 0) {
-                    total += st.st_size;
+            for (MusicNodeIter it = folder->children.begin(); it != folder->children.end(); it++) {
+                SceIoStat st;
+                if (sceIoGetstat((*it)->GetPath(), &st) == 0) {
+                    total += st.size;
                 }
             }
-            res = operator new(0x18);
-            func_00031E7C(res, total);
+            res = new Class_0005E528_b2(total);
         } break;
     }
     return res;
@@ -794,7 +740,7 @@ extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
                 pair.p = found->GetPath();
                 pair.zero = 0;
                 s32 id = func_0003B014(found);
-                s32 err = ((s32 (*)(void *, s32 *, s32)) func_0003DD94)(obj, &id, 1);
+                s32 err = func_0003DD94((Class_0005CF20 *) obj, (const u32 *) &id, 1);
                 if (err < 0) {
                     ret = err;
                 } else {
@@ -822,14 +768,9 @@ extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
     return ret;
 }
 
-void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
-    void *var_a0;
-
-    var_a0 = (void *)arg0->unk10;
-    if (var_a0 == NULL) {
-        var_a0 = ((u8 *)arg0) + 0x14;
-    }
-    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
+/* delete tracks of the folder by their ids */
+extern "C" s32 func_0003DD94(Class_0005CF20 *node, const u32 *ids, s32 count) {
+    return func_00033DB0(node->GetPath(), ids, count);
 }
 #endif
 

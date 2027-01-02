@@ -1266,9 +1266,7 @@ static inline __attribute__((always_inline)) void *make_dur_319AC(u32 sec, s32 a
         u32 m = rem / 60;
         u32 s = rem - m * 60;
         sce_paf_private_sprintf(buf, kDurFmt, h, m, s);
-        void *p = operator new(0x1C);
-        new (p) Class_0005E548((s32) buf, 8, 1);
-        return p;
+        return new Class_0005E548((s32) buf, 8, 1);
     }
     default:
         return 0;
@@ -1956,7 +1954,7 @@ extern const char D_0005E5FC[20] = "/HIFI/GPLIST.MSF";
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
-        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)D_0005E5F8, 1, 1);
+        r = (s32)new Class_0005E548((s32)D_0005E5F8, 1, 1);
     }
     return r;
 }
@@ -1970,7 +1968,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_00061250_v103);
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
-        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)D_00061250_v103, 1, 1);
+        r = (s32)new Class_0005E548((s32)D_00061250_v103, 1, 1);
     }
     return r;
 }
@@ -1984,7 +1982,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_00062F10);
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
-        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)D_00062F10, 1, 1);
+        r = (s32)new Class_0005E548((s32)D_00062F10, 1, 1);
     }
     return r;
 }
@@ -1998,7 +1996,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_000628A8);
 extern "C" s32 func_00032C90(s32 arg0, s32 arg1) {
     s32 r = 0;
     if (arg1 == 2) {
-        r = (s32)new (operator new(0x1C)) Class_0005E548((s32)D_000628A8, 1, 1);
+        r = (s32)new Class_0005E548((s32)D_000628A8, 1, 1);
     }
     return r;
 }
@@ -2129,7 +2127,7 @@ struct Mgr32CF8 {
 #if FW_VERSION == 152
 extern "C" {
 s32 func_00041124(Item32CF8 *);
-s32 func_000402D0(Item32CF8 *);
+s32 func_0003D3B0(Item32CF8 *);
 s32 func_0003695C(const char *);
 }
 
@@ -2264,7 +2262,7 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
             case 4: {
                 child->v14(-1);
                 if (child->f80 == 1 && child->f84 != NULL && *child->f84 != '\0') {
-                    s32 r = func_000402D0(child);
+                    s32 r = func_0003D3B0(child);
                     if (r < 0) return r;
                 }
                 s32 n4 = child->v28();
@@ -2630,7 +2628,7 @@ extern "C" s32 func_00035AE0(PathList35AE0 *list, const char *a, const char *b) 
 
 #if FW_VERSION < 201
 extern "C" {
-void func_0001AFE4(void *, void *);
+void func_0001AFE4(PushArr *, const PushArr *);
 void func_0001AEFC(void *, void *);
 void func_0001B074(void *, void *, void *, void *);
 }
@@ -2671,7 +2669,7 @@ struct Self33488 {
 #if FW_VERSION == 100
 s32 Self33488::Method_33488() {
     Arr33488 tmp;
-    func_0001AFE4(&tmp, &this->arr5C);
+    func_0001AFE4((PushArr *) &tmp, (const PushArr *) &this->arr5C);
     this->arr5C.Clear();
     for (Iter33488 it = tmp.begin(); it != tmp.end(); it++) {
         s32 inserted = 0;

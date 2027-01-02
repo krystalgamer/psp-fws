@@ -388,11 +388,7 @@ s32 List16FB8::Method_16FB8(u8 arg1) {
     s32 ret = 0;
     Iter16FB8 it = this->begin();
     while (it != this->end()) {
-#if FW_VERSION == 100
-        ret = func_000171A8((s32) this, *it, arg1);
-#else
         ret = func_000171A8((s32) this, *it, 0);
-#endif
         if (ret == 0) {
             break;
         }
@@ -469,11 +465,7 @@ s32 List16FB8::Method_16FB8(u8 arg1) {
     s32 ret = 0;
     Iter16FB8 it = this->begin();
     while (it != this->end()) {
-#if FW_VERSION == 100
         ret = func_000171A8((s32) this, *it, arg1);
-#else
-        ret = func_000171A8((s32) this, *it, 0);
-#endif
         if (ret == 0) {
             break;
         }

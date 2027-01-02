@@ -410,11 +410,24 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* iterator over the entries of a folder */
+struct MusicNodeIter {
+    Class_0005CF20 **p;
+    s32 pad[2];
+    MusicNodeIter(Class_0005CF20 **q) : p(q) {}
+    MusicNodeIter(const MusicNodeIter &o) : p(o.p) {}
+    bool operator!=(const MusicNodeIter &o) const { return p != o.p; }
+    MusicNodeIter operator++(int) { MusicNodeIter t(*this); p++; return t; }
+    Class_0005CF20 *operator*() const { return *p; }
+};
+
 struct MusicNodeList {
     s32 *data;
     u32 count;
     s32 unk8;
     s32 unkC;
+    MusicNodeIter begin() { return MusicNodeIter((Class_0005CF20 **) data); }
+    MusicNodeIter end() { return MusicNodeIter((Class_0005CF20 **) data + count); }
     u32 Size() const {
         return count;
     }
@@ -6949,7 +6962,7 @@ struct PathItem_3DB2C;
 s32 func_0003DB2C(struct PathItem_3DB2C *);
 s32 func_0003DBD4(s32);
 s32 func_0003DD78(s32);
-void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2);
+s32 func_0003DD94(Class_0005CF20 *node, const u32 *ids, s32 count);
 s32 func_0003DDF4(s32, s32);
 s32 func_0003DED8(s32, s32);
 void func_0003DF54(void *arg0);
@@ -6957,9 +6970,7 @@ s32 func_0003E1A8(s32, s32);
 s32 func_0003E3C0(s32, s32);
 s32 func_0003E61C(void);
 #if FW_VERSION < 201
-s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
-#else
-void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
+s32 func_0003E844(Class_0005CF20 *node, const u32 *ids, s32 count);
 #endif
 void func_0003E954(void *arg0);
 void func_0003E980(void *arg0);
@@ -7019,13 +7030,10 @@ s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err);
 s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err);
 s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err);
 #if FW_VERSION == 152
-s32 func_00040DEC(PathItem_3DB2C *item);
 #endif
 s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
-void func_00041044(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
 #if FW_VERSION == 150
-s32 func_0004125C(PathItem_3DB2C *item);
 #endif
 void func_00041384(s32 arg0);
 void func_000413A0(s32 arg0);
@@ -7035,7 +7043,6 @@ void func_000413F4(s32 arg0, s32 arg1, s32 arg2);
 void func_00041410(s32 arg0, s32 arg1, s32 arg2);
 void func_0004142C(s32 arg0, s32 arg1, s32 arg2);
 void func_00041448(s32 arg0, s32 arg1, s32 arg2);
-void func_000414C4(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_000415B0(s32 arg0);
 s32 func_000415C0(s32 arg0);
 s32 func_000415D4(s32 arg0);
@@ -7051,7 +7058,6 @@ s32 func_0004178C(u32 arg0);
 #if FW_VERSION <= 152
 s32 func_00041800(s32 arg0);
 #endif
-s32 func_00041948(void);
 void func_00041A1C_h(void *arg0, s32 arg1);
 void func_00041A60(MusicFlagObj *arg0);
 void func_00041A6C(MusicFlagObj *arg0);
@@ -7059,7 +7065,6 @@ void func_00041A78(void);
 void func_00041A80(s32 arg0);
 s32 func_00041AE4(s32 *arg0);
 s32 func_00041B00(s32 *arg0);
-void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00041BDC(s32 arg0);
 s32 func_00041C04(VbriHeader *hdr);
 s32 func_00041C18(VbriHeader *hdr);
@@ -7078,13 +7083,11 @@ void func_00041D8C(VbriHeader *arg0);
 void func_00041DA8(VbriHeader *arg0);
 u32 func_00041DC4(VbriHeader *arg0);
 s32 func_00041DE0(VbriHeader *arg0);
-s32 func_00041DE8(void);
 void func_00041DFC(VbriHeader *arg0);
 void func_00041E18(VbriHeader *arg0);
 s32 func_00041E28(void);
 s32 func_00041E34(VbriHeader *arg0);
 s32 func_00041E64(s32);
-void func_00042010(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00042288(s32 arg0, s32 *arg1);
 void func_000422C8(MusicWorkerLoop *arg0);
 #if FW_VERSION < 150 || FW_VERSION >= 201

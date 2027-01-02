@@ -115,10 +115,7 @@ struct Seek5AB0C {
     void Request(s32 mode, s32 offset, s32 length);
     void *Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outErr);
 };
-#endif
 
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Self56128::Open() {
     Self56128 *self = this;
     Stat56128 st;
@@ -128,11 +125,7 @@ s32 Self56128::Open() {
         return ret;
     }
     self->size = st.size;
-#if FW_VERSION == 100
-    self->f8020 = st.f40;
-#else
     self->f8020 = st.f40 + 1;
-#endif
     self->fd = sceIoOpen(self->path.c_str(), 1, 0x100);
     return self->fd;
 }
@@ -162,9 +155,7 @@ s32 func_000562F8(MusicIoBuf8000 *arg0) {
 s32 func_00056308(s32 arg0) {
     return arg0 + 0x2000C;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* asks the reader thread for a seek */
 void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
     func_0002DC5C(&this->lock);
@@ -343,11 +334,7 @@ void *Seek5AB0C::Method_564A0(s32 offset, s32 len, s32 whence, ReadStatus *outEr
 }
 
 struct UMDFileParser_56900 {
-#if FW_VERSION == 100
-    u8 pad0[0x8018];
-#else
     u8 pad0[0x20018];
-#endif
     volatile s32 fd;
     s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
 };
@@ -374,9 +361,7 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
     *status = 0x1000;
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_000610F0::Class_000610F0() : unk4(-1) {
 }
 
@@ -514,11 +499,7 @@ s32 Self56128::Open() {
         return ret;
     }
     self->size = st.size;
-#if FW_VERSION == 100
     self->f8020 = st.f40;
-#else
-    self->f8020 = st.f40 + 1;
-#endif
     self->fd = sceIoOpen(self->path.c_str(), 1, 0x100);
     return self->fd;
 }
@@ -733,11 +714,7 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
 }
 
 struct UMDFileParser_56900 {
-#if FW_VERSION == 100
     u8 pad0[0x8018];
-#else
-    u8 pad0[0x20018];
-#endif
     volatile s32 fd;
     s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
 };
@@ -884,9 +861,7 @@ s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *o
     *outErr = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00061108::Class_00061108() : unk4(0), unk8(0) {
 }
 
@@ -900,17 +875,6 @@ Class_00061108::~Class_00061108() {
 #endif
 
 #if FW_VERSION == 100
-Class_00061108::Class_00061108() : unk4(0), unk8(0) {
-}
-
-Class_00061108::Class_00061108(s32 arg1, s32 arg2) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-}
-
-Class_00061108::~Class_00061108() {
-}
-
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610F0);

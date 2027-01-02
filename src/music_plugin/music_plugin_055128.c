@@ -286,7 +286,7 @@ s32 Class_00061028::InitCodec() {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Class_00061028::ReleaseCodec() {
     if (usesEdram) {
         if (sceAudiocodecReleaseEDRAM(codec) < 0) {
@@ -299,20 +299,6 @@ s32 Class_00061028::ReleaseCodec() {
 
 #if FW_VERSION == 100
 s32 Class_00061028::ReleaseCodec() {
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Class_00061028::ReleaseCodec() {
-    if (usesEdram) {
-        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
-            return -1;
-        }
-    }
     return 0;
 }
 #endif
@@ -389,7 +375,7 @@ s32 Class_00060FB8::InitCodec() {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Class_00060FB8::ReleaseCodec() {
     if (usesEdram) {
         if (sceAudiocodecReleaseEDRAM(codec) < 0) {
@@ -402,17 +388,6 @@ s32 Class_00060FB8::ReleaseCodec() {
 
 #if FW_VERSION == 100
 s32 Class_00060FB8::ReleaseCodec() {
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Class_00060FB8::ReleaseCodec() {
-    if (usesEdram) {
-        if (sceAudiocodecReleaseEDRAM(codec) < 0) {
-            return -1;
-        }
-    }
     return 0;
 }
 #endif

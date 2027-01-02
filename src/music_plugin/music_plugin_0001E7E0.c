@@ -374,14 +374,10 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 extern "C" s32 func_0001CE3C(s32 *, s32 *);
 extern "C" s32 func_0001D5F8(s32 *, s32 *);
-#endif
-#endif
 
-#if FW_VERSION == 100
 s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
     Obj1CCB0 *self = this;
     s32 flag = 0;
@@ -598,7 +594,7 @@ extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 struct Obj1D1F4 {
     virtual ~Obj1D1F4();
@@ -607,113 +603,9 @@ struct Obj1D1F4 {
 };
 
 struct Evt1D1F4 {
-#if FW_VERSION < 150
-    u8 pad[0x58];
-#else
     u8 pad[0x5C];
-#endif
     s32 type;
 };
-
-struct Self1D1F4 {
-    u32 f00;
-    s32 f04;
-    s32 Method_1D1F4(Evt1D1F4 *evt);
-};
-
-s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
-    s32 ret = -1;
-    switch (evt->type) {
-        case 1:
-            ret = 1;
-            break;
-        case 2:
-            ret = 0;
-            break;
-        case 4: {
-            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(this->f04, (s32)evt, 1, 5, 0);
-            if (o == 0) {
-                ret = -1;
-                break;
-            }
-            switch (o->val) {
-                case 0: ret = 3; break;
-                case 1: ret = 4; break;
-                case 2: ret = 5; break;
-                default: ret = -1; break;
-            }
-            if (o != 0) {
-                delete o;
-            }
-            break;
-        }
-        case 0:
-        case 3:
-        default:
-            ret = -1;
-            break;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-struct Obj1D1F4 {
-    virtual ~Obj1D1F4();
-    u32 pad04[3];
-    s64 val;
-};
-
-struct Evt1D1F4 {
-#if FW_VERSION < 150
-    u8 pad[0x58];
-#else
-    u8 pad[0x5C];
-#endif
-    s32 type;
-};
-
-struct Self1D1F4 {
-    u32 f00;
-    s32 f04;
-    s32 Method_1D1F4(Evt1D1F4 *evt);
-};
-
-s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
-    s32 ret = -1;
-    switch (evt->type) {
-        case 1:
-            ret = 1;
-            break;
-        case 2:
-            ret = 0;
-            break;
-        case 4: {
-            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(this->f04, (s32)evt, 1, 5, 0);
-            if (o == 0) {
-                ret = -1;
-                break;
-            }
-            switch (o->val) {
-                case 0: ret = 3; break;
-                case 1: ret = 4; break;
-                case 2: ret = 5; break;
-                default: ret = -1; break;
-            }
-            if (o != 0) {
-                delete o;
-            }
-            break;
-        }
-        case 0:
-        case 3:
-        default:
-            ret = -1;
-            break;
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION == 100
@@ -738,14 +630,12 @@ struct Obj1D1F4 {
 };
 
 struct Evt1D1F4 {
-#if FW_VERSION < 150
     u8 pad[0x58];
-#else
-    u8 pad[0x5C];
-#endif
     s32 type;
 };
+#endif
 
+#if FW_VERSION < 201
 struct Self1D1F4 {
     u32 f00;
     s32 f04;
@@ -786,9 +676,7 @@ s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
     s32 s = D_00061FE8;
     if (s == 3) {
@@ -801,9 +689,7 @@ extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
     D_00061FDA = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 struct Ent1D378 {
@@ -893,15 +779,17 @@ public:
 extern TrackPos1EBEC D_00066A74;
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION < 152
+#if FW_VERSION == 150
 extern s32 D_00066A14;
 #define TRACK_INDEX_1D378 D_00066A14
-#else
+#endif
+
+#if FW_VERSION == 152
 extern s32 D_00066394;
 #define TRACK_INDEX_1D378 D_00066394
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Obj1D378::Method_1D378() {
     Obj1D378 *self = this;
     s32 mode = func_0001C7B4(self);
@@ -1355,7 +1243,6 @@ struct Item1D94C {
     void *unk10;
     u8 unk14[1];
 };
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2097,12 +1984,11 @@ Class_0005D138_2::~Class_0005D138_2() {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 MusicThreadCtrl *func_0001E318(void) {
     return &D_00062058;
 }
 #endif
-
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D06C);
@@ -2195,13 +2081,8 @@ void func_0001E42C(MusicThreadCtrl *arg0) {
 extern "C" s32 func_0001F774(void *umd, s32 minSpeed, s32 maxSpeed);
 
 extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
-#if FW_VERSION == 103
-    func_0001FCF8(arg0, 0x80, 0x800);
-    func_00056160(arg0);
-#else
     func_0001F774(arg0, 0x80, 0x800);
     func_00056160(arg0);
-#endif
 }
 #endif
 
@@ -2331,7 +2212,7 @@ u8 func_0001E47C(MusicThreadCtrl *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001F99C(MusicThreadCtrl *umd) {
     umd->unk05 = false;
     umd->unk08 = -1;
@@ -2349,7 +2230,9 @@ extern "C" s32 func_0001F9B0(MusicThreadCtrl *umd, s32 fd, s32 lbn, s32 offset, 
     func_00056160(umd);
     return ret;
 }
+#endif
 
+#if FW_VERSION == 103
 extern "C" MusicPluginVt **func_0001FFD4(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk08;
 }
@@ -2357,44 +2240,9 @@ extern "C" MusicPluginVt **func_0001FFD4(MusicMainObj *arg0) {
 extern "C" MusicPluginVt **func_0001FFDC(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk0C;
 }
-
-extern "C" s32 func_0001FA60(void *umd) {
-    s32 op = 8;
-    return vshIoDevctl(&D_000618BC, 0x1E18021, &op, 4, NULL, 0);
-}
-
-extern "C" void func_0001FAA0(MusicThreadCtrl *umd) {
-    if (umd->unk04 && umd->unk05) {
-        s32 pos = func_0001F85C(umd);
-        if (pos >= 0 && pos >= umd->unk0C) {
-            s32 op = 8;
-            if (vshIoDevctl(&D_000618BC, 0x1E18021, &op, 4, NULL, 0) >= 0) {
-                umd->unk05 = false;
-            }
-        }
-    }
-}
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_0001F99C(MusicThreadCtrl *umd) {
-    umd->unk05 = false;
-    umd->unk08 = -1;
-    umd->unk0C = -1;
-}
-
-extern "C" s32 func_0001F9B0(MusicThreadCtrl *umd, s32 fd, s32 lbn, s32 offset, s32 size, void *buf) {
-    s32 sector = lbn + offset / 0x800;
-    s32 last = sector + 0x7FF;
-    umd->unk05 = true;
-    func_00056128(umd);
-    umd->unk08 = sector;
-    umd->unk0C = last;
-    s32 ret = sceIoRead(fd, buf, size);
-    func_00056160(umd);
-    return ret;
-}
-
 extern "C" MusicPluginVt **func_0001FA50(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk08;
 }
@@ -2402,44 +2250,9 @@ extern "C" MusicPluginVt **func_0001FA50(MusicMainObj *arg0) {
 extern "C" MusicPluginVt **func_0001FA58(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk0C;
 }
-
-extern "C" s32 func_0001FA60(void *umd) {
-    s32 op = 8;
-    return vshIoDevctl(&D_000618BC, 0x1E18021, &op, 4, NULL, 0);
-}
-
-extern "C" void func_0001FAA0(MusicThreadCtrl *umd) {
-    if (umd->unk04 && umd->unk05) {
-        s32 pos = func_0001F85C(umd);
-        if (pos >= 0 && pos >= umd->unk0C) {
-            s32 op = 8;
-            if (vshIoDevctl(&D_000618BC, 0x1E18021, &op, 4, NULL, 0) >= 0) {
-                umd->unk05 = false;
-            }
-        }
-    }
-}
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_0001F99C(MusicThreadCtrl *umd) {
-    umd->unk05 = false;
-    umd->unk08 = -1;
-    umd->unk0C = -1;
-}
-
-extern "C" s32 func_0001F9B0(MusicThreadCtrl *umd, s32 fd, s32 lbn, s32 offset, s32 size, void *buf) {
-    s32 sector = lbn + offset / 0x800;
-    s32 last = sector + 0x7FF;
-    umd->unk05 = true;
-    func_00056128(umd);
-    umd->unk08 = sector;
-    umd->unk0C = last;
-    s32 ret = sceIoRead(fd, buf, size);
-    func_00056160(umd);
-    return ret;
-}
-
 s32 func_0001F910(MusicMainObj *arg0) {
     return arg0->unk08;
 }
@@ -2447,7 +2260,9 @@ s32 func_0001F910(MusicMainObj *arg0) {
 s32 func_0001F918(MusicMainObj *arg0) {
     return arg0->unk0C;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001FA60(void *umd) {
     s32 op = 8;
     return vshIoDevctl(&D_000618BC, 0x1E18021, &op, 4, NULL, 0);
@@ -2636,7 +2451,9 @@ extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
 
 #if FW_VERSION == 100
 #define VWM_MAIN_PRIO 0x3F
-#else
+#endif
+
+#if FW_VERSION >= 103
 #define VWM_MAIN_PRIO 0x1F
 #endif
 
@@ -3162,7 +2979,7 @@ s32 func_0001F3EC(MusicRpcMsg *msg) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 201
+#if FW_VERSION == 152
 s32 func_0001F3EC(MusicRpcMsg *msg) {
     s32 err;
     s32 r;

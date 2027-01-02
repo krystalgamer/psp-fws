@@ -7,25 +7,23 @@
 extern "C" s32 sceAudiocodecReleaseEDRAM(AudiocodecCtx *);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00065260);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00065270);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_000658C8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_000658D8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00063BE8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00063BF8);

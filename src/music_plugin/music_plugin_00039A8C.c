@@ -184,7 +184,7 @@ struct Obj39DD0 {
     Class_0005E548 *f6C;
     Class_0005E538_b2 *f70;
     Class_0005F638 *f74;
-    Class_0005E548 *f78;
+    Class_0005E538_b2 *f78;
     s32 f7C;
     s32 f80;
     s32 f84;
@@ -293,9 +293,7 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
             if (titleLen > 0) {
-                void *obj = operator new(0x1C);
-                new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
-                this->f60 = (Class_0005E548 *)obj;
+                this->f60 = new Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
             }
 
             {
@@ -307,9 +305,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f64 = (Class_0005E548 *)obj;
+                                this->f64 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -326,9 +322,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f68 = (Class_0005E548 *)obj;
+                                this->f68 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -345,9 +339,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f6C = (Class_0005E548 *)obj;
+                                this->f6C = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -384,10 +376,7 @@ s32 Obj39DD0::Method_39DD0() {
                                 const char *bp = root->getPath();
                                 Path39DD0 path(bp);
                                 const char *full = path.append((const char *)dirBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                this->f78 = (Class_0005E548 *)obj;
+                                this->f78 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), 0x90, 0, -1);
                             }
                         }
                     }
@@ -425,10 +414,7 @@ s32 Obj39DD0::Method_39DD0() {
                                     path.append((const char *)dirBuf);
                                 }
                                 const char *full = path.append((const char *)coverBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                this->f70 = (Class_0005E538_b2 *)obj;
+                                this->f70 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), 0x90, 0, -1);
                             }
                         }
                     }
@@ -438,17 +424,10 @@ s32 Obj39DD0::Method_39DD0() {
                     Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
                     if (t71 != 0) {
                         s32 size = t71->size;
-#if FW_VERSION == 100
                         if (size >= 0x10 && t71->data[0xA] == 0) {
-#else
-                        if (size >= 0x10 && t71->data[9] == 0) {
-#endif
                             const char *p = this->getPath();
                             if (p != 0) {
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(p);
-                                new (obj) Class_0005E538_b2((s32)p, len, 0x90, off + 0xC, size - 0xC);
-                                this->f70 = (Class_0005E538_b2 *)obj;
+                                this->f70 = new Class_0005E538_b2((s32)p, sce_paf_private_strlen(p), 0x90, off + 0xC, size - 0xC);
                             }
                         }
                         if (t71 != 0) t71->Destroy();
@@ -529,9 +508,7 @@ s32 Obj39DD0::Method_39DD0() {
     IoStat39DD0 st;
     if (sceIoGetstat(this->getPath(), &st) >= 0) {
         this->f7C = st.st_size_lo;
-        void *obj = operator new(0x24);
-        new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
-        this->f74 = (Class_0005F638 *)obj;
+        this->f74 = new Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
     }
     return ret;
 }
@@ -660,9 +637,7 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
             if (titleLen > 0) {
-                void *obj = operator new(0x1C);
-                new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
-                this->f60 = (Class_0005E548 *)obj;
+                this->f60 = new Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
             }
 
             {
@@ -674,9 +649,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f64 = (Class_0005E548 *)obj;
+                                this->f64 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -693,9 +666,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f68 = (Class_0005E548 *)obj;
+                                this->f68 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -712,9 +683,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                this->f6C = (Class_0005E548 *)obj;
+                                this->f6C = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -751,10 +720,7 @@ s32 Obj39DD0::Method_39DD0() {
                                 const char *bp = root->getPath();
                                 Path39DD0 path(bp);
                                 const char *full = path.append((const char *)dirBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                this->f78 = (Class_0005E548 *)obj;
+                                this->f78 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), 0x90, 0, -1);
                             }
                         }
                     }
@@ -792,10 +758,7 @@ s32 Obj39DD0::Method_39DD0() {
                                     path.append((const char *)dirBuf);
                                 }
                                 const char *full = path.append((const char *)coverBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
-                                this->f70 = (Class_0005E538_b2 *)obj;
+                                this->f70 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), 0x90, 0, -1);
                             }
                         }
                     }
@@ -805,17 +768,10 @@ s32 Obj39DD0::Method_39DD0() {
                     Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
                     if (t71 != 0) {
                         s32 size = t71->size;
-#if FW_VERSION == 100
-                        if (size >= 0x10 && t71->data[0xA] == 0) {
-#else
                         if (size >= 0x10 && t71->data[9] == 0) {
-#endif
                             const char *p = this->getPath();
                             if (p != 0) {
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(p);
-                                new (obj) Class_0005E538_b2((s32)p, len, 0x90, off + 0xC, size - 0xC);
-                                this->f70 = (Class_0005E538_b2 *)obj;
+                                this->f70 = new Class_0005E538_b2((s32)p, sce_paf_private_strlen(p), 0x90, off + 0xC, size - 0xC);
                             }
                         }
                         if (t71 != 0) t71->Destroy();
@@ -896,9 +852,7 @@ s32 Obj39DD0::Method_39DD0() {
     IoStat39DD0 st;
     if (sceIoGetstat(this->getPath(), &st) >= 0) {
         this->f7C = st.st_size_lo;
-        void *obj = operator new(0x24);
-        new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
-        this->f74 = (Class_0005F638 *)obj;
+        this->f74 = new Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
     }
     return ret;
 }
@@ -970,9 +924,7 @@ s32 Obj39DD0::Method_39DD0() {
                 }
             }
             if (titleLen > 0) {
-                void *obj = operator new(0x1C);
-                new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
-                f60 = (Class_0005E548 *)obj;
+                f60 = new Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
             }
 
             {
@@ -984,9 +936,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t1->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                f64 = (Class_0005E548 *)obj;
+                                f64 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -1003,9 +953,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t3->data[0xC];
                             if (str != 0) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                f68 = (Class_0005E548 *)obj;
+                                f68 = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -1022,9 +970,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10) {
                             char *str = (char *) &t17->data[0xC];
                             if (str != 0 && (str[0] != 0 || str[1] != 0)) {
-                                void *obj = operator new(0x1C);
-                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
-                                f6C = (Class_0005E548 *)obj;
+                                f6C = new Class_0005E548((s32)str, size - 0xC, enc);
                             }
                         }
                     }
@@ -1057,10 +1003,7 @@ s32 Obj39DD0::Method_39DD0() {
                                 const char *bp = root->getPath();
                                 Path39DD0 path(bp);
                                 const char *full = path.append((const char *)dirBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, 1, 0, -1);
-                                f78 = (Class_0005E548 *)obj;
+                                f78 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), 1, 0, -1);
                             }
                         }
                     }
@@ -1103,10 +1046,7 @@ s32 Obj39DD0::Method_39DD0() {
                                     path.append((const char *)dirBuf);
                                 }
                                 const char *full = path.append((const char *)coverBuf);
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(full);
-                                new (obj) Class_0005E538_b2((s32)full, len, encoding, 0, -1);
-                                f70 = (Class_0005E538_b2 *)obj;
+                                f70 = new Class_0005E538_b2((s32)full, sce_paf_private_strlen(full), encoding, 0, -1);
                             }
                         }
                         }
@@ -1120,10 +1060,7 @@ s32 Obj39DD0::Method_39DD0() {
                         if (size >= 0x10 && t71->data[9] == 0) {
                             const char *p = getPath();
                             if (p != 0) {
-                                void *obj = operator new(0x24);
-                                s32 len = sce_paf_private_strlen(p);
-                                new (obj) Class_0005E538_b2((s32)p, len, 0xF0, off + 0xC, size - 0xC);
-                                f70 = (Class_0005E538_b2 *)obj;
+                                f70 = new Class_0005E538_b2((s32)p, sce_paf_private_strlen(p), 0xF0, off + 0xC, size - 0xC);
                             }
                         }
                         if (t71 != 0) t71->Destroy();
@@ -1204,9 +1141,7 @@ s32 Obj39DD0::Method_39DD0() {
     IoStat39DD0 st;
     if (sceIoGetstat(getPath(), &st) >= 0) {
         f7C = st.st_size_lo;
-        void *obj = operator new(0x24);
-        new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
-        f74 = (Class_0005F638 *)obj;
+        f74 = new Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
     }
     return ret;
 }

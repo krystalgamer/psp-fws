@@ -437,9 +437,7 @@ extern "C" s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32 le
 void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     sceCccUTF16toSJIS(arg2, __builtin_allegrex_min((func_00017DF8(arg0, arg1, arg3) * 2) + 1, arg3), arg0 + 4);
 }
-#endif
 
-#if FW_VERSION < 201
 extern const u16 D_0005CE6C[];
 struct Alloc17F9C { ~Alloc17F9C() {} };
 struct WStr17F9C {
@@ -462,12 +460,8 @@ struct Obj17F9C {
 };
 #endif
 
-#if FW_VERSION == 152
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const u16 D_0005CD2C[];
-#else
-extern const char D_0005FB60[];
-#endif
 
 WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
     s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
@@ -475,11 +469,7 @@ WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
         delete a1;
     }
     if (n == 0) {
-#if FW_VERSION >= 150
         return WStr17F9C(D_0005CD2C); /* L"" */
-#else
-        return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
-#endif
     }
     if (n <= maxLen) {
         this->buf4[n + 1] = 0;
@@ -490,108 +480,11 @@ WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
         this->buf4[maxLen + 2] = 0;
     }
     return WStr17F9C(this->buf4);
-}
-
-struct Text18954 {
-    virtual ~Text18954();
-};
-struct Conv18954 {
-    void *vt;
-    u16 buf[1];
-};
-
-/* convert text and return a copy, cut to max characters with "..."; deletes text */
-extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
-    s32 len = func_00017DF8((struct Self17DF8 *) conv, (struct Tag17DF8 *) text, max);
-    if (text != NULL) {
-        delete text;
-    }
-    if (len == 0) {
-        conv->buf[0] = 0;
-    }
-    if (len <= max) {
-        conv->buf[len + 1] = 0;
-    } else {
-        conv->buf[max - 1] = '.';
-        conv->buf[max] = '.';
-        conv->buf[max + 1] = '.';
-        conv->buf[max + 2] = 0;
-        len = max + 2;
-    }
-    u16 *ret = new u16[len + 1];
-    sce_paf_private_memcpy(ret, conv->buf, (len + 1) * 2);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 150
-#if FW_VERSION >= 150
-extern const u16 D_0005CD2C[];
-#else
-extern const char D_0005FB60[];
-#endif
-
-WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
-    s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
-    if (__builtin_expect(a1 != 0, 1)) {
-        delete a1;
-    }
-    if (n == 0) {
-#if FW_VERSION >= 150
-        return WStr17F9C(D_0005CD2C); /* L"" */
-#else
-        return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
-#endif
-    }
-    if (n <= maxLen) {
-        this->buf4[n + 1] = 0;
-    } else {
-        this->buf4[maxLen - 1] = 0x2E;
-        this->buf4[maxLen] = 0x2E;
-        this->buf4[maxLen + 1] = 0x2E;
-        this->buf4[maxLen + 2] = 0;
-    }
-    return WStr17F9C(this->buf4);
-}
-
-struct Text18954 {
-    virtual ~Text18954();
-};
-struct Conv18954 {
-    void *vt;
-    u16 buf[1];
-};
-
-/* convert text and return a copy, cut to max characters with "..."; deletes text */
-extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
-    s32 len = func_00017DF8((struct Self17DF8 *) conv, (struct Tag17DF8 *) text, max);
-    if (text != NULL) {
-        delete text;
-    }
-    if (len == 0) {
-        conv->buf[0] = 0;
-    }
-    if (len <= max) {
-        conv->buf[len + 1] = 0;
-    } else {
-        conv->buf[max - 1] = '.';
-        conv->buf[max] = '.';
-        conv->buf[max + 1] = '.';
-        conv->buf[max + 2] = 0;
-        len = max + 2;
-    }
-    u16 *ret = new u16[len + 1];
-    sce_paf_private_memcpy(ret, conv->buf, (len + 1) * 2);
-    return ret;
 }
 #endif
 
 #if FW_VERSION == 103
-#if FW_VERSION >= 150
-extern const u16 D_0005CD2C[];
-#else
 extern const char D_0005FB60[];
-#endif
 
 WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
     s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
@@ -599,11 +492,7 @@ WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
         delete a1;
     }
     if (n == 0) {
-#if FW_VERSION >= 150
-        return WStr17F9C(D_0005CD2C); /* L"" */
-#else
         return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
-#endif
     }
     if (n <= maxLen) {
         this->buf4[n + 1] = 0;
@@ -615,7 +504,9 @@ WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
     }
     return WStr17F9C(this->buf4);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Text18954 {
     virtual ~Text18954();
 };
@@ -647,7 +538,6 @@ extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 100
 WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
@@ -777,7 +667,7 @@ void func_00018290(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct VMapVal18C4C {
     u8 f00;
     s32 f04;
@@ -856,7 +746,9 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
     return VMapInsertResult(it, inserted);
 }
+#endif
 
+#if FW_VERSION == 152
 void func_00018DD8(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -1278,85 +1170,6 @@ extern "C" void func_000194B0(RbTree_00018DDC *tree, RbNode_00018DDC *x) {
 #endif
 
 #if FW_VERSION == 150
-struct VMapVal18C4C {
-    u8 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    paf::SurfaceRCPtr<paf::Surface> surf14;
-    paf::SurfaceRCPtr<paf::Surface> surf18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
-        f1C = -1;
-        f20 = 0;
-        f24 = 0;
-        f28 = 0;
-    }
-    inline ~VMapVal18C4C() {
-        surf14 = (paf::Surface *) 0;
-        surf18 = (paf::Surface *) 0;
-    }
-};
-struct VMapPair {
-    s32 key;
-    VMapVal18C4C val;
-};
-struct VMapIterDef {
-    VMapNode *node;
-    inline VMapIterDef() {}
-    inline VMapIterDef(VMapNode *n) : node(n) {}
-    inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
-};
-
-u8 *VMap::FindOrInsert(s32 *key) {
-    VMapIterDef it;
-    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
-    VMapIter end(0);
-    if (it.node == end.node) {
-        VMapPair kv;
-        kv.key = *key;
-        VMapInsertResult res = this->Insert(kv);
-        return (u8 *) res.it.node + 0x10;
-    }
-    return (u8 *) it.node + 0x10;
-}
-
-MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
-    MusicListIter r;
-    MusicListLink *n = (MusicListLink *)arg2.node;
-    void **next = n->prev;
-    *next = n->next;
-    ((MusicListLink *)n->next)->prev = next;
-    sce_paf_private_free2(n);
-    r.node = next;
-    arg1->size = arg1->size - 1;
-    return r;
-}
-
-extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
-    MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
-    s32 *q = &n->value;   /* placement new of the value (checks for NULL) */
-    if (q != 0) {
-        *q = *arg1;
-    }
-    arg0->size++;
-    n->next = arg0->head->next;
-    n->prev = arg0->head;
-    arg0->head->next->prev = n;
-    arg0->head->next = n;
-}
-
-VMapInsertResult VMap::Insert(const VMapPair &kv) {
-    bool inserted;
-    VMapIter it = InsertNode(kv, &inserted);
-
-    return VMapInsertResult(it, inserted);
-}
-
 void func_00018ED4(s32 arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -1778,85 +1591,6 @@ extern "C" void func_000195AC(RbTree_00018DDC *tree, RbNode_00018DDC *x) {
 #endif
 
 #if FW_VERSION == 103
-struct VMapVal18C4C {
-    u8 f00;
-    s32 f04;
-    s32 f08;
-    s32 f0C;
-    s32 f10;
-    paf::SurfaceRCPtr<paf::Surface> surf14;
-    paf::SurfaceRCPtr<paf::Surface> surf18;
-    s32 f1C;
-    s32 f20;
-    s32 f24;
-    s32 f28;
-    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
-        f1C = -1;
-        f20 = 0;
-        f24 = 0;
-        f28 = 0;
-    }
-    inline ~VMapVal18C4C() {
-        surf14 = (paf::Surface *) 0;
-        surf18 = (paf::Surface *) 0;
-    }
-};
-struct VMapPair {
-    s32 key;
-    VMapVal18C4C val;
-};
-struct VMapIterDef {
-    VMapNode *node;
-    inline VMapIterDef() {}
-    inline VMapIterDef(VMapNode *n) : node(n) {}
-    inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
-};
-
-u8 *VMap::FindOrInsert(s32 *key) {
-    VMapIterDef it;
-    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
-    VMapIter end(0);
-    if (it.node == end.node) {
-        VMapPair kv;
-        kv.key = *key;
-        VMapInsertResult res = this->Insert(kv);
-        return (u8 *) res.it.node + 0x10;
-    }
-    return (u8 *) it.node + 0x10;
-}
-
-MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
-    MusicListIter r;
-    MusicListLink *n = (MusicListLink *)arg2.node;
-    void **next = n->prev;
-    *next = n->next;
-    ((MusicListLink *)n->next)->prev = next;
-    sce_paf_private_free2(n);
-    r.node = next;
-    arg1->size = arg1->size - 1;
-    return r;
-}
-
-extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
-    MusicListNode *n = (MusicListNode *) sce_paf_private_malloc2(12);
-    s32 *q = &n->value;   /* placement new of the value (checks for NULL) */
-    if (q != 0) {
-        *q = *arg1;
-    }
-    arg0->size++;
-    n->next = arg0->head->next;
-    n->prev = arg0->head;
-    arg0->head->next->prev = n;
-    arg0->head->next = n;
-}
-
-VMapInsertResult VMap::Insert(const VMapPair &kv) {
-    bool inserted;
-    VMapIter it = InsertNode(kv, &inserted);
-
-    return VMapInsertResult(it, inserted);
-}
-
 void func_000186D8(s32 arg0, s32 arg1) {
     s32 temp_v0;
 

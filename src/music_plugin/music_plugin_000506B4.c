@@ -182,16 +182,9 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
     }
     void *buf = 0;
     bool paused = false;
-#if FW_VERSION >= 150
-    bool first = true;
-#endif
     for (;;) {
         func_0002DC5C(&obj->lock);
-#if FW_VERSION < 150
         if (func_0004FED0((MusicMainObj *) obj->unk4) == 0) {
-#else
-        if (!first && func_0004FED0((MusicMainObj *) obj->unk4) == 0) {
-#endif
             break;
         }
         if (obj->sink->v20(&buf) == 0x42) {
@@ -201,9 +194,6 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
         }
         func_0002DC98(&obj->lock);
         err = obj->v1C(buf);
-#if FW_VERSION >= 150
-        first = false;
-#endif
         if (err == 0) {
             if (paused) {
                 if (obj->cb != 0) {

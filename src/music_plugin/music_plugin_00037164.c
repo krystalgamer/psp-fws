@@ -50,9 +50,7 @@ extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
     func_00038F5C((MusicRpcInfo *)(arg3), r);
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     s32 v = 0;
     *arg2 = 0;
@@ -70,9 +68,7 @@ extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     func_00038F5C((MusicRpcInfo *)(arg3), v);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct State37354 {
     s32 unk0;
     s32 unk4;
@@ -1429,7 +1425,7 @@ void func_00038C7C(MusicCmd *cmd) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
     s32 r = 0x5001;
     if (mode < 3) {
@@ -1473,24 +1469,6 @@ extern "C" s32 func_00038CD4(s32 arg0, s32 arg1, s32 arg2) {
         }
     } else {
         r = 0x5008;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
-    s32 r = 0x5001;
-    if (mode < 3) {
-        D_00063070.unk0 = count;
-        r = 0;
-        if (D_00063070.unk1C != 0) {
-            delete[] D_00063070.unk1C;
-            D_00063070.unk1C = 0;
-        }
-        D_00063070.unk1C = list;
-        D_00063070.unk50 = mode;
-        D_00063070.unk60 = arg3;
     }
     return r;
 }

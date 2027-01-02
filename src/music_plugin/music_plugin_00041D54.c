@@ -726,11 +726,7 @@ struct ObjC43138 : public BaseI43138 {
 };
 
 struct ObjD43138 : public BaseI43138, public Base4_43138 {
-#if FW_VERSION < 150
     u8 pad8[0x12A8];
-#else
-    u8 pad8[0x12B0];
-#endif
     ObjD43138(s32, s32, ObjB43138 *, s32);
 };
 
@@ -741,19 +737,10 @@ struct ObjE43138 : public BaseA43138 {
 
 extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
     /* the first argument is the thread priority */
-#if FW_VERSION == 100
-    ObjA43138 *a = new ObjA43138(0x1E);
-    ObjB43138 *b = new ObjB43138(0x28);
-#else
     ObjA43138 *a = new ObjA43138(0x19);
     ObjB43138 *b = new ObjB43138(0x14);
-#endif
     ObjC43138 *c = new ObjC43138(0x5A1, 6, a, b);
-#if FW_VERSION == 100
-    ObjD43138 *d = new ObjD43138(0x1200, 6, b, arg1);
-#else
     ObjD43138 *d = new ObjD43138(0x1200, 0x10, b, arg1);
-#endif
 
     if (a != NULL) {
         func_0005090C((MusicMainObj *) a, (s32)c);
@@ -763,11 +750,7 @@ extern "C" s32 func_00043138(s32 *arg0, s32 arg1) {
         func_000501D4((MusicMainObj *) b, (s32)(Base4_43138 *)d);
     }
 
-#if FW_VERSION == 100
-    ObjE43138 *e = new ObjE43138(0x14, a, c, b, d);
-#else
     ObjE43138 *e = new ObjE43138(0x1E, a, c, b, d);
-#endif
 
     if (e == NULL || a == NULL || b == NULL || d == NULL || c == NULL) {
         delete e;

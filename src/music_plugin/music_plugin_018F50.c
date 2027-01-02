@@ -114,7 +114,9 @@ extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 
 #if FW_VERSION == 150
 /* the header of the vtable D_0005CE78 */
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_000616A0);
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_00061038);
 #endif
 
@@ -937,9 +939,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE80);
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE88);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE98);
-#endif
 
-#if FW_VERSION < 201
 /* the disc drive */
 struct Obj19E44 {
     s32 w0, w4;
@@ -950,9 +950,7 @@ struct Obj19E44 {
 struct Obj1A128;
 extern "C" s32 func_0001A128(Class_0005CF20 *, const char *);
 extern "C" s32 func_00019F0C(u8 *, s32);
-#endif
 
-#if FW_VERSION < 201
 s32 Obj19E44::Scan() {
     Obj19E44 *self = this;
     static const char s_umd_audio[] = "/UMD_AUDIO";
@@ -974,9 +972,7 @@ s32 Obj19E44::Scan() {
     func_00019F0C((u8 *)self, (s32)s_20p01);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" char *func_0001B66C(void *, s32);
 struct DirBuf34 {
     Class_0005CFA0 path;
@@ -1294,19 +1290,21 @@ extern "C" s32 func_0001A66C(u8 *arg0, s32 *arg1) {
     func_0001A1FC((MusicMainObj *)(arg1), (MusicMainObj *)(arg0));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 u32 func_0001A708(void) {
     return 0x80004001;
 }
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct S1A714 { s32 *vt; u8 pad[0x7C]; s32 *tab; s32 GetAt(s32 idx); };
-#else
+#endif
+
+#if FW_VERSION < 150
 struct S1A714 { s32 *vt; u8 pad[0x78]; s32 *tab; s32 GetAt(s32 idx); };
 #endif
 
+#if FW_VERSION < 201
 s32 S1A714::GetAt(s32 idx) {
     S1A714 *self = this;
     s32 n = ((s32 (*)(S1A714 *))self->vt[0x44 / 4])(self);
@@ -1315,9 +1313,7 @@ s32 S1A714::GetAt(s32 idx) {
     if (self->tab) a = self->tab[idx];
     return ((s32 (*)(S1A714 *, s32))self->vt[0x24 / 4])(self, a);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001A798(void **arg0) {
     ((M2C_UNK (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn28)();
 }
@@ -1349,9 +1345,7 @@ struct Self1A80C {
 #endif
     s32 *order;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 enable_) {
     u8 enable = (u8) enable_;
     if (obj->order != 0) {
@@ -1398,9 +1392,7 @@ struct Obj1A970 {
     s32 *table;
     s32 GetIndex(s32 idx);
 };
-#endif
 
-#if FW_VERSION < 201
 s32 Obj1A970::GetIndex(s32 idx) {
     Obj1A970 *self = this;
     s32 count = self->GetCount();
@@ -1610,11 +1602,7 @@ struct Self1B4D8 {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
     u8 pad4[0x58];
-#else
-    u8 pad4[0x5C];
-#endif
     Arr1B4D8 items;
 };
 /* quick sort of items[first..last] by path */
@@ -1673,11 +1661,7 @@ struct Self1B61C {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
     u8 pad4[0x68];
-#else
-    u8 pad4[0x6C];
-#endif
     Arr1B61C items;
 };
 /* quick sort of items[first..last] by path */
@@ -1789,11 +1773,7 @@ struct Self1B4D8 {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
-    u8 pad4[0x58];
-#else
     u8 pad4[0x5C];
-#endif
     Arr1B4D8 items;
 };
 /* quick sort of items[first..last] by path */
@@ -1852,11 +1832,7 @@ struct Self1B61C {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
-    u8 pad4[0x68];
-#else
     u8 pad4[0x6C];
-#endif
     Arr1B61C items;
 };
 /* quick sort of items[first..last] by path */
@@ -1880,14 +1856,6 @@ extern "C" s32 func_0001B61C(Self1B61C *list, s32 first, s32 last) {
         func_0001B61C(list, mid + 1, last);
     }
     return 0;
-}
-
-extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
-    s32 r = sce_paf_private_strcasecmp(a, b);
-    if (r == 0) {
-        r = sce_paf_private_strcmp(a, b);
-    }
-    return r;
 }
 #endif
 
@@ -1925,11 +1893,7 @@ struct Self1B4D8 {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
-    u8 pad4[0x58];
-#else
     u8 pad4[0x5C];
-#endif
     Arr1B4D8 items;
 };
 /* quick sort of items[first..last] by path */
@@ -1988,11 +1952,7 @@ struct Self1B61C {
     virtual void v48();
     virtual void v4C();
     virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
-#if FW_VERSION < 150
-    u8 pad4[0x68];
-#else
     u8 pad4[0x6C];
-#endif
     Arr1B61C items;
 };
 /* quick sort of items[first..last] by path */
@@ -2017,7 +1977,9 @@ extern "C" s32 func_0001B518_v152(Self1B61C *list, s32 first, s32 last) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
     s32 r = sce_paf_private_strcasecmp(a, b);
     if (r == 0) {
@@ -2025,9 +1987,7 @@ extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001AD94(s32 *arg0, s32 arg1) {
     s32 *base = (s32 *) arg0[32];
     return base ? base[arg1] : arg1;
