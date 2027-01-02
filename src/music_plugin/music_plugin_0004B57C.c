@@ -442,10 +442,10 @@ Class_00060900::Class_00060900() {
 Class_00060900::~Class_00060900() {
 }
 
-Class_00060928::Class_00060928() : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(0), unk34(0) {
+Class_00060928::Class_00060928() : unk4(VBRI_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(0), unk34(0) {
 }
 
-Class_00060928::Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(arg1), unk34(arg2) {
+Class_00060928::Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBRI_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(arg1), unk34(arg2) {
 }
 
 Class_00060928::~Class_00060928() {
@@ -614,10 +614,10 @@ s32 func_0004C774(MusicMainObj *arg0) {
     return arg0->unk2C;
 }
 
-Class_00060938::Class_00060938() : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938() : unk4(XING_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(0), unk2C(0), unk30(-1), unk34(-1) {
 }
 
-Class_00060938::Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
+Class_00060938::Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(XING_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
 }
 
 Class_00060938::~Class_00060938() {

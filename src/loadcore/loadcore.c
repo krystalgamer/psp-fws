@@ -4270,7 +4270,7 @@ extern const char D_00006CD8[];
 extern const char D_00006D10[];
 
 #if FW_VERSION == 151
-void func_000028B4(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+void func_00003290(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
 #else
 void func_00003290(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
 #endif
@@ -4332,7 +4332,7 @@ void func_00003290(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION == 151 || FW_VERSION == 152
-void func_00002AE0(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+void func_000034C4(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
     Elf32_Shdr *shdr = NULL;
     u32 shoff;
     s32 i;
@@ -5046,7 +5046,152 @@ done_elf:
     return 0;
 }
 #else
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern char D_00006D58[];
+extern char D_00006D78[];
+
+static inline void loadelfAssert(s32 ok, const char *file, const char *func, s32 line) {
+    if (!ok) {
+        Kprintf(D_00006D58, file, func, line);
+        sceKernelAssert(ok, 0);
+    }
+}
+
+
+#if FW_VERSION < 152
+static inline u32 getSceHeaderSize(u8 *buf) {
+    if (((SceHeader *)buf)->magic == 0x4543537E)
+        return ((SceHeader *)buf)->size;
+    return 0;
+}
+#else
+static inline s32 getSceHeaderSize(u8 *buf) {
+    if (((SceHeader *)buf)->magic == 0x4543537E)
+        return ((SceHeader *)buf)->size;
+    return 0;
+}
+#endif
+
+s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 hasSce = 0;
+    s32 ret;
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr;
+    u32 maxAddr;
+#if FW_VERSION == 152
+    u32 fileEnd;
+#endif
+
+    if (execInfo == NULL) {
+        Kprintf("loadelf.c:%s:Illegal parameter\n", "sceKernelCheckExecFile");
+        loadelfAssert(0, D_00006D78, "sceKernelCheckExecFile", 0x53C + FW_VERSION - 150);
+        return 0x80020001;
+    }
+#if FW_VERSION < 152
+    if (getSceHeaderSize(buf) != 0) {
+#else
+    ret = getSceHeaderSize(buf);
+    if (ret < 0)
+        return ret;
+    if (ret > 0) {
+#endif
+        hasSce = 1;
+        buf += 0x40;
+    }
+    if ((execInfo->modeAttribute & 2) == 0) {
+        ret = func_0000305C(buf, execInfo);
+        if (ret != 0)
+            return ret;
+        if (execInfo->execSize != 0 && execInfo->isDecrypted == 0)
+            goto done_elf;
+        if ((execInfo->execAttribute & 1) != 0) {
+            buf = (u8 *)execInfo->topAddr;
+            execInfo->isCompressed = 1;
+            execInfo->fileBase = buf;
+        }
+    }
+    ehdr = (Elf32_Ehdr *)buf;
+    phdr = NULL;
+#if FW_VERSION == 150
+    if (ehdr->e_phoff != 0)
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+#endif
+    maxAddr = 0;
+#if FW_VERSION == 152
+    fileEnd = 0;
+#endif
+    execInfo->topAddr = -1;
+    execInfo->modCodeSize = 0;
+#if FW_VERSION != 150
+    if (ehdr->e_phoff != 0)
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+#endif
+#if FW_VERSION < 152
+    if (((union { u16 h; u32 w; } *)&ehdr->e_ident[4])->h == 0x101 && ehdr->e_machine == 8) {
+#else
+    if (((union { u16 h; u32 w; } *)&ehdr->e_ident[4])->h != 0x101 || ehdr->e_machine != 8) {
+        if ((execInfo->modeAttribute & 1) == 0) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+    } else {
+#endif
+        s32 phnum;
+        s32 i;
+
+        if (ehdr->e_type == 2)
+            execInfo->elfType = 3;
+#if FW_VERSION < 152
+        else if (ehdr->e_type == 0xFFA0 || (u16)(ehdr->e_type + 0x80) < 2)
+#else
+        else if (ehdr->e_type == 0xFFA0)
+#endif
+            execInfo->elfType = 1;
+        phnum = ehdr->e_phnum;
+        while (phnum > 0 && phdr->p_type != 1) {
+            phdr++;
+            phnum--;
+        }
+        if (phnum > 0 && phdr->p_type == 1) {
+#if FW_VERSION < 152
+            execInfo->isKernelMod = ((u32)~phdr->p_paddr) >> 31;
+#endif
+            if (phdr->p_paddr != phdr->p_vaddr) {
+                execInfo->moduleInfoOffset = __builtin_allegrex_ext(phdr->p_paddr, 0, 31);
+            } else {
+                execInfo->moduleInfoOffset = 0;
+#if FW_VERSION == 152
+                execInfo->elfType = -1;
+#endif
+            }
+        }
+        execInfo->topAddr = phdr->p_vaddr;
+        for (i = 0; i < phnum && phdr->p_type == 1; i++, phdr++) {
+            if (phdr->p_vaddr < execInfo->topAddr)
+                execInfo->topAddr = phdr->p_vaddr;
+            if (maxAddr < phdr->p_vaddr + phdr->p_memsz)
+                maxAddr = phdr->p_vaddr + phdr->p_memsz;
+#if FW_VERSION == 152
+            if (fileEnd < phdr->p_offset + phdr->p_filesz)
+                fileEnd = phdr->p_offset + phdr->p_filesz;
+#endif
+        }
+        execInfo->modCodeSize = maxAddr - execInfo->topAddr;
+#if FW_VERSION == 152
+        if (execInfo->elfType == 3 && execInfo->execSize == 0)
+            execInfo->execSize = fileEnd;
+#endif
+    }
+done_elf:
+    if ((execInfo->modeAttribute & 1) != 0 && execInfo->execSize == 0)
+        return 0;
+    if (hasSce == 1)
+        execInfo->execSize += 0x40;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckExecFile);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -5149,7 +5294,120 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 #else
+#if FW_VERSION >= 150 && FW_VERSION <= 151
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    s32 ret;
+    u32 cpuid;
+
+    if (getSceHeaderSize(buf) != 0)
+        buf += 0x40;
+    if (execInfo->isDecrypted == 0) {
+        ret = sceKernelCheckExecFile(buf, execInfo);
+        if (ret < 0)
+            return ret;
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+        break;
+    case 1:
+    case 2:
+        func_000034C4(buf, execInfo);
+        execInfo->moduleInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        execInfo->modInfoAttribute |= execInfo->moduleInfo->modAttribute;
+        __asm__ volatile("mfc0 %0, $22" : "=r"(cpuid));
+        if (cpuid == 0 && execInfo->isDecrypted == 0) {
+            if (execInfo->modInfoAttribute & 0x1000) {
+                Kprintf("Cannot load plain kernel module\n");
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            if (execInfo->modInfoAttribute & 0x800) {
+                Kprintf("Cannot load plain VSH module\n");
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            switch (execInfo->apiType) {
+            case 0x11:
+            case 0x20:
+            case 0x21:
+            case 0x30:
+            case 0x50:
+            case 0x120:
+            case 0x121:
+            case 0x130:
+            case 0x131:
+            case 0x140:
+            case 0x141:
+            case 0x142:
+            case 0x210:
+            case 0x220:
+                Kprintf("Cannot load plain USER module ");
+                Kprintf(" in API 0x%08x\n", execInfo->apiType);
+                return 0x80020148;
+            }
+        }
+        break;
+    case 3:
+        func_00003290(buf, execInfo);
+#if FW_VERSION == 150
+        break;
+#else
+        execInfo->moduleInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        execInfo->modInfoAttribute |= execInfo->moduleInfo->modAttribute;
+        if ((s32)execInfo->topAddr < 0) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1000) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x800) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x400) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        switch (execInfo->apiType) { /* the refused types share the default result; the list is inferred from the compare tree */
+        case 0x110:
+        case 0x122:
+            return 0;
+        case 0x120:
+            if (execInfo->isDecrypted == 0)
+                return 0x80020148;
+            break;
+        case 0x0:
+        case 0x10:
+        case 0x11:
+        case 0x20:
+        case 0x21:
+        case 0x30:
+        case 0x50:
+        case 0x100:
+        case 0x121:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x200:
+        case 0x210:
+        case 0x220:
+        default:
+            return 0x80020148;
+        }
+#endif
+    default:
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
+#endif
 #endif
 
 #if FW_VERSION == 151
@@ -5200,11 +5458,11 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
-        func_000035D0(buf, execInfo);
+        func_00003AA4(buf, execInfo);
         return 0;
     case 1:
     case 2:
-        func_000039E8(buf, execInfo);
+        func_00003138(buf, execInfo);
         return 0;
     case 0:
     case -1:
@@ -5218,7 +5476,11 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -5230,7 +5492,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003D4C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_000039E8);
+INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
 #endif
 
 #if FW_VERSION == 151
@@ -5598,14 +5860,16 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00007268);
 INCLUDE_RODATA("nonmatchings/loadcore", D_0000728C);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00006D58[];
 extern char D_00006D78[];
-#if FW_VERSION == 152
-extern char D_00007304[];
-#define LC_INTERNAL_ERROR D_00007304
-#else
 #define LC_INTERNAL_ERROR "loadelf.c:%s:internal error !\n"
+
+/* a bit field of a word: 1.50 uses the ext builtin, the 1.51 compiler finds ext itself */
+#if FW_VERSION == 150
+#define BITS(val, pos, size) __builtin_allegrex_ext(val, pos, size)
+#else
+#define BITS(val, pos, size) (((u32)(val) << (32 - (pos) - (size))) >> (32 - (size)))
 #endif
 
 s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
@@ -5619,7 +5883,7 @@ s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s3
             Kprintf(LC_INTERNAL_ERROR, "sceKernelApplyElfRelSection");
             {
                 const char *f = D_00006D78;
-                Kprintf(D_00006D58, f, "sceKernelApplyElfRelSection", FW_VERSION == 151 ? 0x894 : 0x8FA);
+                Kprintf(D_00006D58, f, "sceKernelApplyElfRelSection", FW_VERSION == 150 ? 0x848 : FW_VERSION == 151 ? 0x894 : 0x8FA);
             }
             sceKernelAssert(0, 0);
         }
@@ -5641,16 +5905,16 @@ s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s3
             break;
         case 4:
             val = *addr;
-            val = (val & 0x03FFFFFF) << 2;
+            val = BITS(val, 0, 26) << 2;
             val |= (u32)addr & 0xF0000000;
             val += textAddr;
-            *addr = (*addr & 0xFC000000) | ((val << 4) >> 6);
+            *addr = (*addr & 0xFC000000) | BITS(val, 2, 26);
             break;
         case 0xFA: {
             s32 off;
             val = rel[1].r_offset;
             val += textAddr;
-            val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+            val = BITS((val >> 15) + 1, 1, 16);
             do {
                 u32 insn = *addr;
                 off = ((s32)(insn << 16) >> 14);
@@ -5666,7 +5930,7 @@ s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s3
             val = insn << 16;
             val += *(s16 *)(rel[1].r_offset + dataAddr);
             val += textAddr;
-            *addr = (insn & 0xFFFF0000) | ((((val >> 15) + 1) >> 1) & 0xFFFF);
+            *addr = (insn & 0xFFFF0000) | BITS((val >> 15) + 1, 1, 16);
             break;
         }
         case 6: {
@@ -5684,11 +5948,11 @@ s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s3
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyElfRelSection);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/loadcore", D_00007304);
 #endif
 
@@ -5780,7 +6044,95 @@ s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel,
     return 0;
 }
 #else
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+#if FW_VERSION < 152
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
+#else
+s32 sceKernelApplyPspRelSection(u32 *segAddr, u32 *segData, u32 *segSize, s32 numSegs, SceElf32PspRel *rel, s32 count) {
+#endif
+    s32 i;
+    s32 j;
+    s32 step;
+    u32 val;
+    u32 insn;
+    u32 *addr;
+    u32 base;
+    u32 ofs;
+    s32 ofsBase;
+    u32 type;
+    u32 info;
+    s32 addrBase;
+    u32 hi;
+
+    for (i = 0; i < count; i += step, rel += step) {
+        step = 1;
+        info = rel->r_info;
+        type = rel->r_type;
+        ofsBase = BITS(info, 8, 8);
+        addrBase = info >> 16;
+#if FW_VERSION >= 152
+        if (ofsBase < 0 || ofsBase >= numSegs || addrBase < 0 || addrBase >= numSegs
+                || rel->r_offset >= segSize[ofsBase]) {
+            Kprintf(LC_INTERNAL_ERROR, "sceKernelApplyPspRelSection");
+            {
+                const char *f = D_00006D78;
+                Kprintf(D_00006D58, f, "sceKernelApplyPspRelSection", 0x984);
+            }
+            sceKernelAssert(0, 0);
+        }
+#endif
+        ofs = rel->r_offset;
+        addr = (u32 *)(ofs + segData[ofsBase]);
+        base = segAddr[addrBase];
+        switch (type) {
+        case 0:
+            break;
+        case 1:
+            insn = read_u32_unaligned(addr);
+            val = base + (s16)insn;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        case 2:
+            insn = read_u32_unaligned(addr);
+            write_u32_unaligned(addr, insn + base);
+            break;
+        case 4:
+            insn = read_u32_unaligned(addr);
+            val = BITS(insn, 0, 26) << 2;
+            val |= (ofs + segAddr[ofsBase]) & 0xF0000000;
+            val += base;
+            insn &= 0xFC000000;
+            write_u32_unaligned(addr, insn | BITS(val, 2, 26));
+            break;
+        case 5:
+            /* a run of HI16 relocations shares the LO16 that follows it */
+            hi = read_u32_unaligned(addr) << 16;
+            for (j = i + 1; j < count && rel[step].r_type == 5; j++) {
+                addr = (u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]);
+                read_u32_unaligned(addr);
+                step++;
+            }
+            hi += (s16)read_u32_unaligned((u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]));
+            hi += base;
+            hi = BITS((hi >> 15) + 1, 1, 16);
+            for (j = 0; j < step; j++) {
+                addr = (u32 *)(rel[j].r_offset + segData[rel[j].r_ofsBase]);
+                insn = read_u32_unaligned(addr);
+                write_u32_unaligned(addr, (insn & 0xFFFF0000) | hi);
+            }
+            break;
+        case 6:
+            insn = read_u32_unaligned(addr);
+            val = base + (s16)insn;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyPspRelSection);
+#endif
 #endif
 
 #if FW_VERSION >= 310
@@ -5835,7 +6187,7 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_000079C8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_0000440C);
+INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
 #endif
@@ -5883,7 +6235,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         return 0;
     case 1:
     case 2:
-        func_00003F4C(buf, execInfo);
+        func_00003E78(buf, execInfo);
         return 0;
     case 0:
     case -1:
@@ -5899,7 +6251,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_00003F4C);
+INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
 #endif
 
 #if FW_VERSION == 150
@@ -5907,7 +6259,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_00004210);
+INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
 #endif
 
 #if FW_VERSION == 150
@@ -5954,8 +6306,81 @@ SceModule *sceKernelCreateModule(void) {
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateModule);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline SceModule *findModuleByName(const char *name) {
+    SceModule *mod;
+    SceModule *found = NULL;
+    SceUID maxId = 0;
+    SceUID prev;
+
+    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
+    prev = maxId;
+    maxId = prev;
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
+            maxId = mod->modId;
+            found = mod;
+        }
+    }
+    return found;
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 152
+static inline void renameModuleBlock(SceModule *mod) {
+    if (mod->moduleBlockId > 0)
+        sceKernelRenameUID(mod->moduleBlockId, mod->modName);
+}
+
+s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    SceModule *dup;
+    s32 i;
+
+    if (mod == NULL) {
+        Kprintf("module.c:%s:invalid arg: 0x%p\n", "sceKernelAssignModule", mod);
+        return 0x80020001;
+    }
+    mod->next = NULL;
+    modInfo = execInfo->moduleInfo;
+    dup = findModuleByName(modInfo->modName);
+    if (dup != NULL) {
+        Kprintf("module.c:%s:Duplicated module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+        if (dup->attribute & 2) {
+            Kprintf("module.c:%s:Cann't load module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+            return 0x80020139;
+        }
+    }
+    mod->status = 0;
+    mod->attribute = execInfo->modInfoAttribute | (modInfo->modAttribute & ~0x1E00);
+    if (!(mod->attribute & 0x1000))
+        mod->status |= 0x100;
+    mod->version[0] = modInfo->modVersion[0];
+    mod->version[1] = modInfo->modVersion[1];
+    strncpy(mod->modName, modInfo->modName, 27);
+    mod->terminal = '\0';
+    mod->entryAddr = execInfo->entryAddr;
+    mod->textAddr = execInfo->topAddr;
+    mod->entTop = modInfo->entTop;
+    mod->textSize = execInfo->textSize;
+    mod->dataSize = execInfo->dataSize;
+    mod->bssSize = execInfo->bssSize;
+    mod->stubTop = modInfo->stubTop;
+    mod->gpValue = (u32)modInfo->gpValue;
+    mod->entSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    mod->stubSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+    mod->nSegments = execInfo->numSegments;
+    for (i = 0; i < 4; i++) {
+        mod->segmentAddr[i] = execInfo->segmentAddr[i];
+        mod->segmentSize[i] = execInfo->segmentSize[i];
+    }
+    renameModuleBlock(mod);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelAssignModule);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -6169,24 +6594,6 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-static inline SceModule *findModuleByName(const char *name) {
-    SceModule *mod;
-    SceModule *found = NULL;
-    SceUID maxId = 0;
-    SceUID prev;
-
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
-    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
-        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
-            maxId = mod->modId;
-            found = mod;
-        }
-    }
-    return found;
-}
-
 SceModule *sceKernelFindModuleByName(const char *name) {
     s32 intr;
     SceModule *mod;

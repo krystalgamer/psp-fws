@@ -420,7 +420,7 @@ public:
     int GetStyle(int, int, vec4&);
     void SetPos_ontimer(vec4 const&, paf::PhWidget*);
     void SetRot_ontimer(vec4 const&, paf::PhWidget*, int);
-#if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
+#if FW_VERSION <= 152
     vec4 GetRot(paf::PhWidget*, vec4 const&, int);
 #endif
     int ReorderChildren(const PhWidget *child, const PhWidget *before, int a);
@@ -747,6 +747,9 @@ public:
     PhNumSpin(PhWidget *parent, PhAppear *appear);
     static const char *WidgetType();
     int SetDigitMaxTbl(const int *);
+#if FW_VERSION >= 150
+    int SetVisibleDigit(int n);
+#endif
     int Create(int a, int b, bool c, int d, PhSText **texts, const int *values);
 #if FW_VERSION == 100 || (defined(PAF_INTERNAL) && FW_VERSION <= 152)
     bool ownDigitTexts;         /* 0x674: digitTexts were created here, not passed to Create() */
