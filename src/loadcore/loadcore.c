@@ -5591,7 +5591,86 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    void *overlapBuf = NULL;
+    SceUID overlapUid = 0x80020001;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    {
+        u32 topAddr = execInfo->topAddr;
+        execInfo->segmentAddr[0] = topAddr;
+        execInfo->segmentSize[0] = phdr->p_memsz;
+        execInfo->segmentAlign[0] = phdr->p_align;
+        nSeg = 1;
+        while (nSeg < nph && phdr[nSeg].p_type == 1) {
+            execInfo->segmentAddr[nSeg] = phdr[nSeg].p_vaddr + topAddr;
+            execInfo->segmentSize[nSeg] = phdr[nSeg].p_memsz;
+            execInfo->segmentAlign[nSeg] = phdr[nSeg].p_align;
+            nSeg++;
+        }
+        execInfo->numSegments = nSeg;
+    }
+    if (execInfo->isCompressed == 0) {
+        u32 lowAddr = 0xFFFFFFFF;
+        u32 highAddr = 0;
+        for (i = 0; i < ehdr->e_phnum; i++) {
+            if (phdr[i].p_type == 1) {
+                if (phdr[i].p_vaddr > 0x80000000) {
+                    Kprintf("Cannot load kernel mode ELF\n");
+                    return 0x80020001;
+                }
+                if (lowAddr == 0xFFFFFFFF) {
+                    lowAddr = phdr[i].p_vaddr;
+                }
+                highAddr = phdr[i].p_vaddr + phdr[i].p_memsz;
+            }
+        }
+        lowAddr &= ~0xFF;
+        highAddr = ((highAddr + 0xFF) >> 8) << 8;
+        execInfo->blockId = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadElfBlock", 2, highAddr - lowAddr, lowAddr);
+        if (execInfo->blockId < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", execInfo->blockId);
+            return execInfo->blockId;
+        }
+        sceKernelGetBlockHeadAddr(execInfo->blockId);
+    } else {
+        overlapUid = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadelfOverlap", 1, ehdr->e_phnum * sizeof(Elf32_Phdr) + sizeof(Elf32_Ehdr), 0);
+        if (overlapUid < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", overlapUid);
+            return overlapUid;
+        }
+        overlapBuf = sceKernelGetBlockHeadAddr(overlapUid);
+        copySegment(buf, overlapBuf, sizeof(Elf32_Ehdr));
+        copySegment(phdr, (u8 *)overlapBuf + sizeof(Elf32_Ehdr), ehdr->e_phnum * sizeof(Elf32_Phdr));
+        ehdr = (Elf32_Ehdr *)overlapBuf;
+        phdr = (Elf32_Phdr *)((u8 *)overlapBuf + sizeof(Elf32_Ehdr));
+    }
+    for (i = 0; i < ehdr->e_phnum; i++) {
+        if (phdr[i].p_type == 1) {
+            copySegment((unsigned long *)(buf + phdr[i].p_offset), (unsigned long *)phdr[i].p_vaddr, phdr[i].p_filesz);
+            if (phdr[i].p_memsz > phdr[i].p_filesz)
+                sceKernelMemset32((void *)(phdr[i].p_vaddr + phdr[i].p_filesz), 0, phdr[i].p_memsz - phdr[i].p_filesz);
+        }
+    }
+    if (overlapBuf != NULL) {
+        sceKernelFreePartitionMemory(overlapUid);
+    }
+    execInfo->moduleInfo = (SceModuleInfo *)(phdr->p_vaddr - (u32)(buf + phdr->p_offset) + (u32)(buf + execInfo->moduleInfoOffset));
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
 #endif
@@ -6523,7 +6602,83 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    void *overlapBuf = NULL;
+    SceUID overlapUid = 0x80020001;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    {
+        u32 topAddr = execInfo->topAddr;
+        execInfo->segmentAddr[0] = topAddr;
+        execInfo->segmentSize[0] = phdr->p_filesz;
+        nSeg = 1;
+        while (nSeg < nph && phdr[nSeg].p_type == 1) {
+            execInfo->segmentAddr[nSeg] = phdr[nSeg].p_vaddr + topAddr;
+            execInfo->segmentSize[nSeg] = phdr[nSeg].p_filesz;
+            nSeg++;
+        }
+        execInfo->numSegments = nSeg;
+    }
+    if (execInfo->isCompressed == 0) {
+        u32 lowAddr = 0xFFFFFFFF;
+        u32 highAddr = 0;
+        for (i = 0; i < ehdr->e_phnum; i++) {
+            if (phdr[i].p_type == 1) {
+                if (phdr[i].p_vaddr > 0x80000000) {
+                    Kprintf("Cannot load kernel mode ELF\n");
+                    return 0x80020001;
+                }
+                if (lowAddr == 0xFFFFFFFF) {
+                    lowAddr = phdr[i].p_vaddr;
+                }
+                highAddr = phdr[i].p_vaddr + phdr[i].p_memsz;
+            }
+        }
+        lowAddr &= ~0xFF;
+        highAddr = ((highAddr + 0xFF) >> 8) << 8;
+        execInfo->blockId = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadElfBlock", 2, highAddr - lowAddr, lowAddr);
+        if (execInfo->blockId < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", execInfo->blockId);
+            return execInfo->blockId;
+        }
+        sceKernelGetBlockHeadAddr(execInfo->blockId);
+    } else {
+        overlapUid = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadelfOverlap", 1, ehdr->e_phnum * sizeof(Elf32_Phdr) + sizeof(Elf32_Ehdr), 0);
+        if (overlapUid < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", overlapUid);
+            return overlapUid;
+        }
+        overlapBuf = sceKernelGetBlockHeadAddr(overlapUid);
+        copySegment(buf, overlapBuf, sizeof(Elf32_Ehdr));
+        copySegment(phdr, (u8 *)overlapBuf + sizeof(Elf32_Ehdr), ehdr->e_phnum * sizeof(Elf32_Phdr));
+        ehdr = (Elf32_Ehdr *)overlapBuf;
+        phdr = (Elf32_Phdr *)((u8 *)overlapBuf + sizeof(Elf32_Ehdr));
+    }
+    for (i = 0; i < ehdr->e_phnum; i++) {
+        if (phdr[i].p_type == 1) {
+            copySegment((unsigned long *)(buf + phdr[i].p_offset), (unsigned long *)phdr[i].p_vaddr, phdr[i].p_filesz);
+            if (phdr[i].p_memsz > phdr[i].p_filesz)
+                sceKernelMemset32((void *)(phdr[i].p_vaddr + phdr[i].p_filesz), 0, phdr[i].p_memsz - phdr[i].p_filesz);
+        }
+    }
+    if (overlapBuf != NULL) {
+        sceKernelFreePartitionMemory(overlapUid);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
