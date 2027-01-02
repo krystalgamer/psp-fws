@@ -2,8 +2,8 @@
 /* compiler[100]: 1.3.1 */
 /* compiler[150,151]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses -g */
-/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
-/* -g (1.00): cc1 marks the start of the block with its own local in func_000040CC with a label, which keeps the
+/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses -g */
+/* -g: cc1 marks the start of the block with its own local in func_000040CC with a label, which keeps the
    assembler from moving the store before it into the delay slot of the following jal; no other code changes */
 #include "common.h"
 #include "reboot_decls.h"
@@ -244,9 +244,7 @@ INCLUDE_ASM("nonmatchings/reboot_nand", func_00004090);
 
 INCLUDE_ASM("nonmatchings/reboot_nand", func_000040C4);
 
-INCLUDE_ASM("nonmatchings/reboot_nand", func_000040CC);
-
-s32 func_000041E4(s32 bps) {
+static inline s32 uart_set_baud(s32 bps) {
     volatile u32 *hw = (volatile u32 *)0xBE4C0000;
     u32 div = 96000000 / bps;
     s32 intr = func_00002C2C();
@@ -255,6 +253,42 @@ s32 func_000041E4(s32 bps) {
     hw[10] = (div + 32) & 0x3F;
     func_00002C58(intr);
     return 0;
+}
+
+s32 func_000040CC(void) {
+    volatile u32 *hw;
+    s32 intr;
+    s32 v; /* one local for both read-modify-writes: the only matching form found */
+
+    if (D_00014CFC <= 0) {
+        intr = func_00002C2C();
+        *(volatile u32 *)0xBC100050 |= 0x4000;
+        *(volatile u32 *)0xBC100058 |= 0x200;
+        *(volatile u32 *)0xBC100078 |= 0x80000;
+        __asm__ volatile("sync");
+        uart_set_baud(9600);
+        hw = (volatile u32 *)0xBE4C0000;
+        hw[11] = 0x60;
+        v = hw[12];
+        v |= 0x301;
+        hw[12] = v;
+        {
+            s32 intr2;
+
+            func_0000444C(4);
+            intr2 = func_00002C2C();
+            hw[17] = hw[17] | 0x7FF;
+            func_00002C58(intr2);
+        }
+        func_00002C58(intr);
+        v = D_00014CFC;
+        D_00014CFC = v + 1;
+    }
+    return 0;
+}
+
+s32 func_000041E4(s32 bps) {
+    return uart_set_baud(bps);
 }
 
 static inline s32 uart_putc(s8 c) {

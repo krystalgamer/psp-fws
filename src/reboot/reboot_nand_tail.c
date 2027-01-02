@@ -2,19 +2,25 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
+/* cflags[150,151]: -O2 -frename-registers -mext -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
 #include "common.h"
 #include "reboot_decls.h"
+
+static inline u32 read_u32_unaligned(void *p) {
+    u32 val;
+    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
+    return val;
+}
+
+static inline void write_u32_unaligned(void *p, u32 val) {
+    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
+}
 
 #if FW_VERSION == 100
 s32 func_00003AC8(s32 arg0) {
     D_00014EE4 = arg0;
     return 0;
 }
-
-INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014E18);
-
-INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014EA8);
 
 s32 func_00004B70(u32 *hdr, s32 arg1) {
     s32 ret = 0;
@@ -611,16 +617,6 @@ s32 func_00004984(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     return 0;
 }
 
-static inline u32 read_u32_unaligned(void *p) {
-    u32 val;
-    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
-    return val;
-}
-
-static inline void write_u32_unaligned(void *p, u32 val) {
-    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
-}
-
 s32 func_00004DA0(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
     s32 i;
     u32 endAddr = secAddr + secSize;
@@ -932,9 +928,157 @@ INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00015164);
 
 INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005518);
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_000059A8);
+/* a bit field of a word; the compiler makes ext of it */
+#define BITS(val, pos, size) (((u32)(val) << (32 - (pos) - (size))) >> (32 - (size)))
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00005BD4);
+extern const char D_000150A4[];
+extern const char D_000150C4[];
+
+s32 func_000059A8(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    u32 endAddr = secAddr + secSize;
+
+    for (i = 0; i < count; i++, rel++) {
+        u32 *addr;
+        u32 val;
+        if (rel->r_offset < secAddr || rel->r_offset >= endAddr) {
+            Kprintf("../loadcore/loadelf.c:%s:internal error !\n", "sceKernelApplyElfRelSection");
+            {
+                const char *f = D_000150C4;
+                Kprintf(D_000150A4, f, "sceKernelApplyElfRelSection", FW_VERSION == 150 ? 0x848 : 0x894);
+            }
+            sceKernelAssert(0, 0);
+        }
+        addr = (u32 *)(rel->r_offset + dataAddr);
+        switch (rel->r_type) {
+        case 0:
+            break;
+        case 1: {
+            u32 insn = *addr;
+            val = (s16)insn;
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        }
+        case 2:
+            val = read_u32_unaligned(addr);
+            val += textAddr;
+            write_u32_unaligned(addr, val);
+            break;
+        case 4:
+            val = *addr;
+            val = BITS(val, 0, 26) << 2;
+            val |= (u32)addr & 0xF0000000;
+            val += textAddr;
+            *addr = (*addr & 0xFC000000) | BITS(val, 2, 26);
+            break;
+        case 0xFA: {
+            s32 off;
+            val = rel[1].r_offset;
+            val += textAddr;
+            val = BITS((val >> 15) + 1, 1, 16);
+            do {
+                u32 insn = *addr;
+                off = ((s32)(insn << 16) >> 14);
+                *addr = (insn & 0xFFFF0000) | val;
+                addr = (u32 *)((u32)addr + off);
+            } while (off != 0);
+            rel++;
+            i++;
+            break;
+        }
+        case 5: {
+            u32 insn = *addr;
+            val = insn << 16;
+            val += *(s16 *)(rel[1].r_offset + dataAddr);
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | BITS((val >> 15) + 1, 1, 16);
+            break;
+        }
+        case 6: {
+            u32 insn = *addr;
+            val = (s16)insn;
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+
+s32 func_00005BD4(u32 *segAddr, u32 *segData, SceElf32PspRel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    s32 j;
+    s32 step;
+    u32 val;
+    u32 insn;
+    u32 *addr;
+    u32 base;
+    u32 ofs;
+    s32 ofsBase;
+    u32 type;
+    u32 info;
+    s32 addrBase;
+    u32 hi;
+
+    for (i = 0; i < count; i += step, rel += step) {
+        step = 1;
+        info = rel->r_info;
+        type = rel->r_type;
+        ofsBase = BITS(info, 8, 8);
+        addrBase = info >> 16;
+        ofs = rel->r_offset;
+        addr = (u32 *)(ofs + segData[ofsBase]);
+        base = segAddr[addrBase];
+        switch (type) {
+        case 0:
+            break;
+        case 1:
+            insn = read_u32_unaligned(addr);
+            val = base + (s16)insn;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        case 2:
+            insn = read_u32_unaligned(addr);
+            write_u32_unaligned(addr, insn + base);
+            break;
+        case 4:
+            insn = read_u32_unaligned(addr);
+            val = BITS(insn, 0, 26) << 2;
+            val |= (ofs + segAddr[ofsBase]) & 0xF0000000;
+            val += base;
+            insn &= 0xFC000000;
+            write_u32_unaligned(addr, insn | BITS(val, 2, 26));
+            break;
+        case 5:
+            /* a run of HI16 relocations shares the LO16 that follows it */
+            hi = read_u32_unaligned(addr) << 16;
+            for (j = i + 1; j < count && rel[step].r_type == 5; j++) {
+                addr = (u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]);
+                read_u32_unaligned(addr);
+                step++;
+            }
+            hi += (s16)read_u32_unaligned((u32 *)(rel[step].r_offset + segData[rel[step].r_ofsBase]));
+            hi += base;
+            hi = BITS((hi >> 15) + 1, 1, 16);
+            for (j = 0; j < step; j++) {
+                addr = (u32 *)(rel[j].r_offset + segData[rel[j].r_ofsBase]);
+                insn = read_u32_unaligned(addr);
+                write_u32_unaligned(addr, (insn & 0xFFFF0000) | hi);
+            }
+            break;
+        case 6:
+            insn = read_u32_unaligned(addr);
+            val = base + (s16)insn;
+            write_u32_unaligned(addr, (insn & 0xFFFF0000) | (val & 0xFFFF));
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150

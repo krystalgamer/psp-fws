@@ -1310,3 +1310,4 @@ func_00002990 = _ZN9View_2990C2EPK12ViewArg_2990;
 func_00002F4C = _ZN9View_2990C1EPK12ViewArg_2990;
 func_00066800 = _ZN9Obj_646A89DrawChunkEP10Line_64A90P10Item_646A8ijjjjj;
 func_000679B0 = _ZN10Line_679B06LayoutEjiPl;
+func_000999B8 = _ZN19PhAppearXmItem_Ctor8InitAnimEiP9AnimRangeRK4vec4;

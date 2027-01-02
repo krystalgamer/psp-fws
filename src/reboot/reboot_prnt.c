@@ -1,11 +1,10 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
+/* cflags[150,151]: -O2 -frename-registers -mext -mno-split-addresses */ /* compiler-generated ext (flags bit 3 in prnt) */
 #include "common.h"
 #include "reboot_decls.h"
 
-#if FW_VERSION == 100
 #define va_arg(v, l) __builtin_va_arg(v, l)
 #define UARG() ((flags & 1) ? va_arg(ap, unsigned long) : va_arg(ap, unsigned int))
 #define SARG() ((flags & 1) ? va_arg(ap, long) : va_arg(ap, int))
@@ -114,8 +113,8 @@ rflag:
             flags |= 0x01;
             goto rflag;
         case 'c':
-            numbuf[0] = (char)va_arg(ap, s32);
             str = numbuf;
+            numbuf[0] = (char)va_arg(ap, s32);
             len = 1;
             sign = 0;
             break;
@@ -271,9 +270,6 @@ done:
     return count;
 }
 #undef va_arg
-#else
-INCLUDE_ASM("nonmatchings/reboot_prnt", prnt);
-#endif
 
 #if FW_VERSION == 100
 void sprintf_putc(char **pp, s32 c) {
@@ -298,11 +294,7 @@ s32 vsprintf(char *buf, const char *fmt, __builtin_va_list ap) {
     return prnt(sprintf_putc, &p, fmt, ap);
 }
 
-#if FW_VERSION == 100
-INCLUDE_ASM("nonmatchings/reboot_prnt", sceKernelDcacheWBinvAll);
-
-INCLUDE_ASM("nonmatchings/reboot_prnt", sceKernelIcacheClearAll);
-#else
+#if FW_VERSION >= 150
 void sprintf_putc(char **pp, s32 c) {
     if (c < 256) {
         *(*pp)++ = c;
@@ -310,8 +302,8 @@ void sprintf_putc(char **pp, s32 c) {
         **pp = 0;
     }
 }
-
-INCLUDE_ASM("nonmatchings/reboot_prnt", func_00003A3C);
-
-INCLUDE_ASM("nonmatchings/reboot_prnt", func_00003A7C);
 #endif
+
+INCLUDE_ASM("nonmatchings/reboot_prnt", sceKernelDcacheWBinvAll);
+
+INCLUDE_ASM("nonmatchings/reboot_prnt", sceKernelIcacheClearAll);

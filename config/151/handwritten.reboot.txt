@@ -21,3 +21,5 @@ func_00004034  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned
 func_00004090  # cache-op/mfc0 handwritten
 func_000040C4  # `move ra,t9; eret` trampoline
 func_00004558  # cache-op/mfc0 handwritten
+sceKernelDcacheWBinvAll  # mfc0 config + cache 0x14 loop, t-regs, frameless; word-identical to the loadcore copy
+sceKernelIcacheClearAll  # mfc0 config + cache 0x04 loop, t-regs, frameless; word-identical to the loadcore copy
