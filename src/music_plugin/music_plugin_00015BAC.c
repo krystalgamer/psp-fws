@@ -338,8 +338,196 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
     }
     return r;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150
+#define NATIVE_15C1C 0xF0
+#if FW_VERSION == 150
+#define FIND_PICTURE_15C1C func_00019C14
+#define CLOSE_15C1C func_00019ECC
+#define DESTROY_15C1C func_00019AD0
+#else
+#define FIND_PICTURE_15C1C func_00019B18
+#define CLOSE_15C1C func_00019DD0
+#define DESTROY_15C1C func_000199D4
+#endif
+extern "C" s32 FIND_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path);
+extern "C" s32 CLOSE_15C1C(MusicMainObj *reader);
+extern "C" s32 DESTROY_15C1C(MusicMainObj *reader);
+/* finds picture PATH in the opened file, then closes the file */
+static inline s32 READ_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path) {
+    s32 r = FIND_PICTURE_15C1C(reader, path);
+    CLOSE_15C1C((MusicMainObj *) reader);
+    return r;
+}
+#else
+#define NATIVE_15C1C 0x90
+#define READ_PICTURE_15C1C(reader, path) func_0001934C((s32) reader, path)
+#endif
+extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item, s32 flag_, void *job, s32 maxDim) {
+    u8 flag = (u8)flag_;
+
+    paf::Image *img = NULL;
+    paf::ImageBuf buf = { NULL, 0 };
+    s32 err = -1;
+
+    Meta15C1C *meta = item->vt[3](item, 6, flag ? 15 : 8, 0);
+    if (meta != NULL) {
+        char pathBuf[0x105];
+        const char *path;
+        if (meta->encoding == NATIVE_15C1C) {
+            path = meta->path;
+        } else {
+            Conv15C1C conv;
+            func_00017F3C((s32)&conv, (s32)meta, pathBuf, 0x105);
+            path = pathBuf;
+        }
+
+        Mp3Reader15C1C *reader = NULL;
+        if (func_0001421C((s32)path, "MSS") != 0) {
+            const char *name = item->GetPath();
+            if (item->IsGroup() == true && item->vt2[10](item) > 0) {
+                Item15C1C *track = item->vt3[9](item, 0);
+                if (track != NULL) {
+                    name = track->GetPath();
+                }
+            }
+            reader = new Mp3Reader15C1C();
+            if (func_0001924C((s32)reader, (s32)name) == 0 && READ_PICTURE_15C1C(reader, path) == 0) {
+                void *data = (void *)func_00019648((MusicMainObj *)reader);
+                u32 sz = (u32)func_00019650((MusicMainObj *)reader);
+                img = paf::Image::Open(data, sz, NULL, (paf::ImageFormat)0);
+            } else {
+                img = NULL;
+            }
+        } else {
+            u32 offset = meta->offset;
+            u32 length = meta->length;
+            img = paf::Image::Open(path, flag ? obj->work2 : obj->work1, (paf::ImageFormat)0, offset, length);
+        }
+
+        if (img != NULL) {
+            s32 maxA = obj->maxAllowed;
+            paf::ImageSub2C *sub2c = &img->sub2c;
+            paf::ImageExtent ext;
+            paf::ImageExtent orig = sub2c->f0;
+            ext = orig;
+            if (maxA < orig.w || maxA < orig.h) {
+                err = -2;
+            } else {
+                s32 dim = maxDim;
+                if (dim == 0) {
+                    dim = obj->defMax;
+                }
+                if (!flag) {
+                    if (orig.w > dim || orig.h > dim) {
+                        if (orig.w > orig.h) {
+                            float fw = (float)orig.w;
+                            float r = (float)dim / fw;
+                            ext.w = dim;
+                            ext.h = (s32)((float)orig.h * r);
+                        } else {
+                            float fh = (float)orig.h;
+                            float r = (float)dim / fh;
+                            ext.h = dim;
+                            ext.w = (s32)((float)orig.w * r);
+                        }
+                        img->SetExtent(ext, (paf::OpResizeType)0);
+                    }
+                } else {
+                    s32 tw = obj->thumbW;
+                    s32 th = obj->thumbH;
+                    ext.h = th;
+                    ext.w = tw;
+                }
+
+                ImageMode mode = sub2c->mode;
+                if (mode < 4) {
+                    decodeImage15C1C(img, job, flag, buf);
+                } else if (mode < 6) {
+                    paf::Image *old = img;
+                    img = old->Convert32();
+                    if (job != NULL) {
+                        img->SetCancelFunc((bool (*)(void *)) CANCEL_15C1C, job);
+                    }
+                    /* the player must not read the same file meanwhile */
+                    if (func_000163DC((s32) obj, (MusicMainObj *) item) != 0) {
+                        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 1);
+                    }
+                    buf = img->ToBuffer(true);
+                    if (buf.data != NULL) {
+                        if (!flag) {
+                            scePaf_891B7F7F(img);
+                        }
+                    }
+                    if (func_000163DC((s32) obj, (MusicMainObj *) item) != 0) {
+                        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 0);
+                    }
+                    if (old != NULL) {
+                        delete old;
+                    }
+                } else if (mode < 8) {
+                    if (img != NULL) {
+                        delete img;
+                    }
+                    img = NULL;
+                    buf.data = NULL;
+                } else {
+                    decodeImage15C1C(img, job, flag, buf);
+                }
+
+                if (buf.data != NULL) {
+                    ImageMode m = img->sub2c.mode;
+                    err = paf::Surface::GetPageSize(ext.w, ext.h, m, (ImageOrder)2);
+                } else {
+#if FW_VERSION >= 150
+                    if (job != NULL && Job_isCanceled((s32)job) != 0) {
+#else
+                    if (Job_isCanceled((s32)job) != 0) {
+#endif
+                        err = 0;
+                    } else {
+                        err = -5;
+                    }
+                }
+            }
+        } else {
+            err = -3;
+        }
+
+#if FW_VERSION >= 150
+        if (reader != NULL) {
+            DESTROY_15C1C((MusicMainObj *) reader);
+            ::operator delete(reader);
+        }
+#else
+        /* the goto is the only form found that matches */
+        if (reader == NULL) {
+            goto noReader;
+        }
+        func_000195E0((MusicMainObj *) reader);
+        func_00019230((s32) reader);
+        ::operator delete(reader);
+    noReader:
+#endif
+        if (meta != NULL) {
+            meta->vt[1](meta);
+        }
+    }
+
+    V16_15C1C r;
+    r.a = (s32)img;
+    r.b = (s32)buf.data;
+    r.c = buf.size;
+    r.d = err;
+    return r;
+}
+#endif
+
+#if FW_VERSION == 103
+/* the first two words of the vtable */
+INCLUDE_RODATA("nonmatchings/music_plugin_00015BAC", D_0005FB68);
 #endif
 
 #if FW_VERSION < 150
@@ -457,169 +645,6 @@ extern "C" s32 func_00017768(s32, s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#define NATIVE_15C1C 0xF0
-#if FW_VERSION == 150
-#define FIND_PICTURE_15C1C func_00019C14
-#define CLOSE_15C1C func_00019ECC
-#define DESTROY_15C1C func_00019AD0
-#else
-#define FIND_PICTURE_15C1C func_00019B18
-#define CLOSE_15C1C func_00019DD0
-#define DESTROY_15C1C func_000199D4
-#endif
-extern "C" s32 FIND_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path);
-extern "C" s32 CLOSE_15C1C(MusicMainObj *reader);
-extern "C" s32 DESTROY_15C1C(MusicMainObj *reader);
-/* finds picture PATH in the opened file, then closes the file */
-static inline s32 READ_PICTURE_15C1C(Mp3Reader15C1C *reader, const char *path) {
-    s32 r = FIND_PICTURE_15C1C(reader, path);
-    CLOSE_15C1C((MusicMainObj *) reader);
-    return r;
-}
-extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item, s32 flag_, void *job, s32 maxDim) {
-    u8 flag = (u8)flag_;
-
-    paf::Image *img = NULL;
-    paf::ImageBuf buf = { NULL, 0 };
-    s32 err = -1;
-
-    Meta15C1C *meta = item->vt[3](item, 6, flag ? 15 : 8, 0);
-    if (meta != NULL) {
-        char pathBuf[0x105];
-        const char *path;
-        if (meta->encoding == NATIVE_15C1C) {
-            path = meta->path;
-        } else {
-            Conv15C1C conv;
-            func_00017F3C((s32)&conv, (s32)meta, pathBuf, 0x105);
-            path = pathBuf;
-        }
-
-        Mp3Reader15C1C *reader = NULL;
-        if (func_0001421C((s32)path, "MSS") != 0) {
-            const char *name = item->GetPath();
-            if (item->IsGroup() == true && item->vt2[10](item) > 0) {
-                Item15C1C *track = item->vt3[9](item, 0);
-                if (track != NULL) {
-                    name = track->GetPath();
-                }
-            }
-            reader = new Mp3Reader15C1C();
-            if (func_0001924C((s32)reader, (s32)name) == 0 && READ_PICTURE_15C1C(reader, path) == 0) {
-                void *data = (void *)func_00019648((MusicMainObj *)reader);
-                u32 sz = (u32)func_00019650((MusicMainObj *)reader);
-                img = paf::Image::Open(data, sz, NULL, (paf::ImageFormat)0);
-            } else {
-                img = NULL;
-            }
-        } else {
-            u32 offset = meta->offset;
-            u32 length = meta->length;
-            img = paf::Image::Open(path, flag ? obj->work2 : obj->work1, (paf::ImageFormat)0, offset, length);
-        }
-
-        if (img != NULL) {
-            s32 maxA = obj->maxAllowed;
-            paf::ImageSub2C *sub2c = &img->sub2c;
-            paf::ImageExtent ext;
-            paf::ImageExtent orig = sub2c->f0;
-            ext = orig;
-            if (maxA < orig.w || maxA < orig.h) {
-                err = -2;
-            } else {
-                s32 dim = maxDim;
-                if (dim == 0) {
-                    dim = obj->defMax;
-                }
-                if (!flag) {
-                    if (orig.w > dim || orig.h > dim) {
-                        if (orig.w > orig.h) {
-                            float fw = (float)orig.w;
-                            float r = (float)dim / fw;
-                            ext.w = dim;
-                            ext.h = (s32)((float)orig.h * r);
-                        } else {
-                            float fh = (float)orig.h;
-                            float r = (float)dim / fh;
-                            ext.h = dim;
-                            ext.w = (s32)((float)orig.w * r);
-                        }
-                        img->SetExtent(ext, (paf::OpResizeType)0);
-                    }
-                } else {
-                    s32 tw = obj->thumbW;
-                    s32 th = obj->thumbH;
-                    ext.h = th;
-                    ext.w = tw;
-                }
-
-                ImageMode mode = sub2c->mode;
-                if (mode < 4) {
-                    decodeImage15C1C(img, job, flag, buf);
-                } else if (mode < 6) {
-                    paf::Image *old = img;
-                    img = old->Convert32();
-                    if (job != NULL) {
-                        img->SetCancelFunc((bool (*)(void *)) CANCEL_15C1C, job);
-                    }
-                    /* the player must not read the same file meanwhile */
-                    if (func_000163DC((s32) obj, (MusicMainObj *) item) != 0) {
-                        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 1);
-                    }
-                    buf = img->ToBuffer(true);
-                    if (buf.data != NULL) {
-                        if (!flag) {
-                            scePaf_891B7F7F(img);
-                        }
-                    }
-                    if (func_000163DC((s32) obj, (MusicMainObj *) item) != 0) {
-                        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 0);
-                    }
-                    if (old != NULL) {
-                        delete old;
-                    }
-                } else if (mode < 8) {
-                    if (img != NULL) {
-                        delete img;
-                    }
-                    img = NULL;
-                    buf.data = NULL;
-                } else {
-                    decodeImage15C1C(img, job, flag, buf);
-                }
-
-                if (buf.data != NULL) {
-                    ImageMode m = img->sub2c.mode;
-                    err = paf::Surface::GetPageSize(ext.w, ext.h, m, (ImageOrder)2);
-                } else {
-                    if (job != NULL && Job_isCanceled((s32)job) != 0) {
-                        err = 0;
-                    } else {
-                        err = -5;
-                    }
-                }
-            }
-        } else {
-            err = -3;
-        }
-
-        if (reader != NULL) {
-            DESTROY_15C1C((MusicMainObj *) reader);
-            ::operator delete(reader);
-        }
-        if (meta != NULL) {
-            meta->vt[1](meta);
-        }
-    }
-
-    V16_15C1C r;
-    r.a = (s32)img;
-    r.b = (s32)buf.data;
-    r.c = buf.size;
-    r.d = err;
-    return r;
-}
-
 s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     V16_16088 info = info_;
     s32 r = func_00016CEC((s32) this, key);

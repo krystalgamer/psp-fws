@@ -3271,3 +3271,4 @@ D_00061DF0 = 0x00064AF4;
 D_00061DD8 = 0x00064AD8;
 D_00061DF4 = 0x00064AF8;
 D_0005D06C = 0x0005FD6C; // vtable header padding after the func_0001DBF0 jump table
+D_0005FB68 = 0x0005FB68; // size:0x8 vtable header after the strings of func_00015C1C

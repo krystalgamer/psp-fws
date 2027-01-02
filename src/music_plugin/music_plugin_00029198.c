@@ -2159,7 +2159,120 @@ extern "C" s32 func_00028BEC(MusicStreamState *, u8 *);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027BB4);
+extern "C" s32 func_00027BB4(MusicAuMsg *msg, s32 *out) {
+    s32 info[4];
+    u8 rights;
+    u8 slot = 0xFF;
+    u8 *hdr;
+    s32 err;
+    sce_paf_private_strncpy(D_00062BF4.path, msg->u.play.path, 0x100);
+    D_00062BF4.path[0xFF] = 0;
+    D_00062BF4.unk4 = msg->u.play.speed;
+    D_00062BF4.unk5 = 0;
+    D_00062BF4.dir = msg->u.play.dir;
+    if (func_0002924C(&D_00062BF4, &slot) == 0) {
+        D_00062BF4.flags |= 7;
+        hdr = D_00062BF4.unk110;
+        func_00023430(D_00062BF4.path, info);
+        s32 r = func_000276F4((u8) info[0], &rights, hdr);
+        err = r;
+        if (r == 0) {
+            if (rights != 0) {
+                func_00027554(1, D_00062BF4.path, D_00062BF4.unk114);
+            } else {
+                func_00027554(0, 0, 0);
+            }
+            if (msg->u.play.speed != D_00062BF4.unk4 || msg->u.play.dir != D_00062BF4.dir
+                || msg->u.play.first != -1 || msg->u.play.last != -1) {
+                if (slot != 0xFF) {
+                    func_00021E7C(0, slot);
+                    slot = 0xFF;
+                }
+                D_00062BF4.unk4 = msg->u.play.speed;
+                D_00062BF4.dir = msg->u.play.dir;
+                func_00029198((struct MusicOmaParser *) &D_00062BF4, hdr);
+                func_00029ED4((s32) &D_00062BF4);
+                s32 first = msg->u.play.first;
+                s32 last = msg->u.play.last;
+                s32 lp = D_00062BF4.unk12E;
+                if (first >= 0) {
+                    first = func_00024CBC(first, lp);
+                }
+                if (last >= 0) {
+                    if (lp != 0) {
+                        last += 0x16;
+                    } else {
+                        last += 0x2D;
+                    }
+                    last = func_00024CBC(last, lp);
+                }
+                D_00062BF4.unk8 = first;
+                D_00062BF4.unkC = last;
+                func_00028A78(&D_00062BF4, info[2]);
+                func_00022094(D_00062BF4.unk12C);
+            }
+            err = func_0002944C((struct MusicOmaParser *) &D_00062BF4);
+        }
+    } else {
+        err = func_00022598(D_00062BF4.path, &hdr);
+        if (err == 0) {
+            D_00062BF4.unk110 = hdr;
+            D_00062BF4.flags |= 2;
+            func_00023430(D_00062BF4.path, info);
+            err = func_000273D4(D_00062BF4.path, hdr, info[2]);
+            if (err == 0) {
+                func_00029198((struct MusicOmaParser *) &D_00062BF4, hdr);
+                s32 first = msg->u.play.first;
+                s32 last = msg->u.play.last;
+                s32 lp = func_00024D50(D_00062BF4.unk12C);
+                if (first >= 0) {
+                    first = func_00024CBC(first, lp);
+                }
+                if (last >= 0) {
+                    if (lp != 0) {
+                        last += 0x16;
+                    } else {
+                        last += 0x2D;
+                    }
+                    last = func_00024CBC(last, lp);
+                }
+                D_00062BF4.unk8 = first;
+                D_00062BF4.unkC = last;
+                func_00028A78(&D_00062BF4, info[2]);
+                func_00029ED4((s32) &D_00062BF4);
+                err = func_000276F4((u8) info[0], &rights, hdr);
+                if (err == 0) {
+                    if (rights == 0) {
+                        func_00027554(0, 0, 0);
+                    } else {
+                        func_00027554(1, D_00062BF4.path, D_00062BF4.unk114);
+                    }
+                    err = func_00024970(((s32 (*)(s32 *, u8 *)) func_000265A0)(&D_00062BF4.unk138, hdr + 0x320));
+                    if (err == 0) {
+                        D_00062BF4.flags |= 4;
+                        func_0002ED6C();
+                        func_00022094(D_00062BF4.unk12C);
+                        err = func_0002944C((struct MusicOmaParser *) &D_00062BF4);
+                    }
+                }
+            }
+        }
+    }
+    if (err == 0) {
+        u8 none = 0xFF;
+        if (slot != 0xFF) {
+            func_00021E7C(1, slot);
+            none = 0;
+        }
+        err = func_000294DC(&D_00062BF4, none);
+    }
+    if (err != 0) {
+        func_00029C78();
+        func_000288E4(err, &D_00062BF4);
+    }
+    *out = err;
+    return err != 0 ? 3 : 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
