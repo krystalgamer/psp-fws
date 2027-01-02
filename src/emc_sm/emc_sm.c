@@ -1,9 +1,5 @@
 /* compiler[282,300,301,302,303,310,311,330,340]: 1.9.2 */
-/* cflags[271,282,300,301,302,303,310,311,330,340]: -O2 -frename-registers -mext */
-/* cflags[201,250,260]: -O2 -frename-registers */
-/* cflags[152]: -O2 -frename-registers */
-/* cflags[150]: -O2 -frename-registers */
-/* cflags[100,102,103]: -O2 -frename-registers */
+/* cflags: -O2 -frename-registers -mext */
 #include "common.h"
 #include "emc_sm_decls.h"
 #include "nand_ecc.h"
@@ -183,7 +179,7 @@ INCLUDE_ASM("nonmatchings/emc_sm", nandIntrHandler);
 #if FW_VERSION >= 102
 s32 sceNandSetWriteProtect(s32 protect) {
     u32 v = NAND_STATUS;
-    s32 old = __builtin_allegrex_ext(v ^ 0x80, 7, 1);
+    s32 old = !(v & 0x80);
     if (protect) {
         NAND_STATUS = v & ~0x80;
     } else {

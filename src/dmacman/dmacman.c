@@ -1,12 +1,11 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -frename-registers -mext */
-/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* 1.50-1.52 form follows artart78/psp-fw-matching dmacman_150.c */
+/* 1.00-1.50: ext but no movz/movn, the 1.5.1 without conditional moves */
+/* compiler[150]: 1.5.1-nocmov */
 /* cflags[100,102,103]: -O2 -g */
-/* cflags[150]: -O2 -g -frename-registers */
-/* cflags[152]: -O2 -g -frename-registers -mext */
-/* cflags[201-352]: -O2 -frename-registers */
+/* cflags[150,152]: -O2 -g -frename-registers -mext */
+/* cflags: -O2 -frename-registers -mext */
+/* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
+/* 1.50-1.52 form follows artart78/psp-fw-matching dmacman_150.c */
 #include "common.h"
 #include "dmacman_decls.h"
 
@@ -859,7 +858,7 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
         ret = 0x800202C3;
         if (!(op->flag & 0x1000)) {
 #if FW_VERSION == 150
-            ret = (-(s32)__builtin_allegrex_ext(op->flag, 8, 1) & 0x7FFDFD3F) + 0x800202C1;
+            ret = (op->flag & 0x100) ? 0 : 0x800202C1;
 #else
             ret = (op->flag & 0x100) ? 0 : 0x800202C1;
 #endif
