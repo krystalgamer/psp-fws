@@ -920,8 +920,8 @@ void _sceKernelDmacClkEnable(u32 dmac)
     }
     sceKernelCpuResumeIntr(intr);
 }
+#endif
 
-#else
 #if FW_VERSION < 150
 s32 module_start(SceSize args, void *argp)
 {
@@ -991,60 +991,11 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 module_start(SceSize args, void *argp)
-{
-    s32 intr;
-    s32 i;
-
-    intr = sceKernelCpuSuspendIntr();
-    memset(g_dmaOps, 0, sizeof(g_dmaOps));
-    g_dmaOps[0].next = &g_dmaOps[1];
-    g_dmaFreeOp = &g_dmaOps[0];
-    for (i = 1; i < 128; i++) {
-        g_dmaOps[i].prev = &g_dmaOps[i - 1];
-        g_dmaOps[i].next = &g_dmaOps[i + 1];
-        g_dmaOps[i - 1].flag = SCE_DMAOP_FREE;
-    }
-    g_dmaQueueHead = NULL;
-    g_dmaOps[127].next = NULL;
-    g_dmaQueueTail = NULL;
-    g_dmaOps[127].flag = SCE_DMAOP_FREE;
-    sceKernelRegisterSuspendHandler(20, _sceDmacManSuspendHandler, NULL);
-    sceKernelRegisterResumeHandler(20, _sceDmacManResumeHandler, NULL);
-    if (sceKernelRegisterIntrHandler(22, 1, _sceKernelDmaInterrupt, 0, NULL) < 0)
-        goto fail22;
-    if (sceKernelRegisterIntrHandler(23, 1, _sceKernelDmaInterrupt, 1, NULL) < 0)
-        goto fail23;
-    if (sceKernelEnableIntr(22) < 0)
-        goto failEn22;
-    if (sceKernelEnableIntr(23) < 0)
-        goto failEn23;
-    sceKernelCpuResumeIntr(intr);
-    return 0;
-
-failEn23:
-    sceKernelReleaseIntrHandler(23);
-    sceKernelReleaseIntrHandler(22);
-    goto fail;
-failEn22:
-    sceKernelReleaseIntrHandler(22);
-    sceKernelReleaseIntrHandler(23);
-    goto fail;
-fail23:
-    sceKernelReleaseIntrHandler(22);
-    goto fail;
-fail22:
-    sceKernelReleaseIntrHandler(23);
-fail:
-    sceKernelCpuResumeIntr(intr);
-    return 0x800202BC;
-}
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", module_start);
-#else
+#endif
+
+#if FW_VERSION < 150
 s32 sceKernelDmaExit(void)
 {
     s32 intr;
@@ -1172,6 +1123,7 @@ s32 sceKernelDmaChReserve(s32 ch, s32 enable)
 }
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 sceKernelDmaSoftRequest(s32 dmac, s32 ch, s32 burst, s32 last)
 {
     SceDmacRegs *regs;
@@ -1191,6 +1143,7 @@ s32 sceKernelDmaSoftRequest(s32 dmac, s32 ch, s32 burst, s32 last)
     __asm__ volatile("sync");
     return 0;
 }
+#endif
 
 #if FW_VERSION < 150
 SceDmaOp *sceKernelDmaOpAlloc(void)
@@ -1220,9 +1173,7 @@ SceDmaOp *sceKernelDmaOpAlloc(void)
     sceKernelCpuResumeIntr(intr);
     return NULL;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 sceKernelDmaOpFree(SceDmaOp *op)
 {
     s32 ret;
@@ -1269,7 +1220,9 @@ free:
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpFree);
 #endif
 
@@ -1342,11 +1295,13 @@ s32 sceKernelDmaOpEnQueue(SceDmaOp *op)
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpEnQueue);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 150 || FW_VERSION == 201
 s32 sceKernelDmaOpDeQueue(SceDmaOp *op)
 {
     s32 intr;
@@ -1387,11 +1342,13 @@ dequeue:
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpDeQueue);
 #endif
 
-#if FW_VERSION < 250
+#if FW_VERSION < 150 || FW_VERSION == 201
 s32 sceKernelDmaOpAllCancel(void)
 {
     s32 intr;
@@ -1420,11 +1377,13 @@ s32 sceKernelDmaOpAllCancel(void)
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAllCancel);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *cookie)
 {
     if (op == NULL)
@@ -1447,7 +1406,7 @@ s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *coo
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetCallback);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaOpSetupMemcpy(SceDmaOp *op, u32 dst, u32 src, u32 size)
 {
     if (op == NULL)
@@ -1475,7 +1434,7 @@ s32 sceKernelDmaOpSetupMemcpy(SceDmaOp *op, u32 dst, u32 src, u32 size)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupMemcpy);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaOpSetupNormal(SceDmaOp *op, u32 config, u32 dst, u32 src, u32 control)
 {
     if (op == NULL)
@@ -1501,71 +1460,9 @@ s32 sceKernelDmaOpSetupNormal(SceDmaOp *op, u32 config, u32 dst, u32 src, u32 co
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupNormal);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSetupLink);
-#endif
 
-#if FW_VERSION == 150
-s32 sceKernelDmaOpSync(SceDmaOp *op, s32 mode, u32 timeout) {
-    s32 ret;
-    s32 err;
-    u32 to;
-
-    if (op == NULL) {
-        ret = 0x800202CF;
-        goto out;
-    }
-    if (op->flag & SCE_DMAOP_FREE) {
-        ret = 0x800202C3;
-        goto out;
-    }
-    if (!(op->flag & SCE_DMAOP_ASSIGNED)) {
-        ret = 0x800202C1;
-        goto out;
-    }
-    if (op->flag & SCE_DMAOP_QUIT) {
-        ret = 0x800202C6;
-        goto out;
-    }
-    switch (mode) {
-    case 0:
-        if (op->flag & SCE_DMAOP_DONE)
-            ret = 0;
-        else if (op->flag & SCE_DMAOP_ERROR)
-            ret = 0x800202C7;
-        else if (op->flag & SCE_DMAOP_QUEUED)
-            ret = 0x800202BE;
-        else if (op->flag & SCE_DMAOP_RUNNING)
-            ret = 0x800202C0;
-        else
-            ret = (op->ch < 0) ? 0x800202CC : 0x800202BF;
-        break;
-    case 1:
-        err = sceKernelWaitEventFlag(op->evid, 6, 0x11, NULL, NULL);
-        ret = (err == 0) ? 0 : 0x80020001;
-        break;
-    case 2:
-        to = timeout;
-        err = sceKernelWaitEventFlag(op->evid, 6, 0x10, NULL, &to);
-        if (err == 0) {
-            ret = 0;
-            break;
-        }
-        if (err == (s32)0x800201A8) {
-            _sceKernelDmaOpStop(op);
-            ret = 0x800202C2;
-            break;
-        }
-    default:
-        ret = 0x80020001;
-        break;
-    }
-out:
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpSync);
 #endif
 
@@ -1577,52 +1474,8 @@ INCLUDE_ASM("nonmatchings/dmacman", func_00000B28);
 INCLUDE_ASM("nonmatchings/dmacman", func_00000B2C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaOpStop);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dmacman", func_00000B10);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceKernelDmaOpQuit(SceDmaOp *op)
-{
-    s32 ret;
-    s32 intr;
-
-    ret = 0;
-    intr = sceKernelCpuSuspendIntr();
-    if (op == NULL)
-        ret = 0x800202CF;
-    else if (op->flag & SCE_DMAOP_FREE)
-        ret = 0x800202C3;
-    else if (!(op->flag & SCE_DMAOP_ASSIGNED))
-        ret = 0x800202C1;
-    else if (op->flag & SCE_DMAOP_DONE)
-        ret = 0x800202BF;
-    else if (op->flag & SCE_DMAOP_QUEUED)
-        ret = 0x800202BE;
-    else if (op->flag & SCE_DMAOP_ERROR)
-        ret = 0x800202C7;
-    else if (op->flag & SCE_DMAOP_QUIT)
-        ret = 0x800202C6;
-#if FW_VERSION >= 201
-    else if (!(op->flag & SCE_DMAOP_RUNNING))
-        ret = 0x80020001;
-    else
-        _sceKernelDmaOpStop(op);
-#else
-    else if (op->ch < 0 || op->ch >= 16 || !(op->flag & SCE_DMAOP_RUNNING))
-        ret = 0x80020001;
-    else {
-        _sceKernelDmaOpStop(op);
-        op->ch = -1;
-    }
-#endif
-    sceKernelCpuResumeIntrWithSync(intr);
-    return ret;
-}
 #endif
 
 #if FW_VERSION == 201
@@ -1647,19 +1500,10 @@ s32 sceKernelDmaOpQuit(SceDmaOp *op)
         ret = 0x800202C7;
     else if (op->flag & SCE_DMAOP_QUIT)
         ret = 0x800202C6;
-#if FW_VERSION >= 201
     else if (!(op->flag & SCE_DMAOP_RUNNING))
         ret = 0x80020001;
     else
         func_00000B2C(op);
-#else
-    else if (op->ch < 0 || op->ch >= 16 || !(op->flag & SCE_DMAOP_RUNNING))
-        ret = 0x80020001;
-    else {
-        func_00000B2C(op);
-        op->ch = -1;
-    }
-#endif
     sceKernelCpuResumeIntrWithSync(intr);
     return ret;
 }
@@ -1669,7 +1513,7 @@ s32 sceKernelDmaOpQuit(SceDmaOp *op)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpQuit);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpConcatenate);
 
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAssignMultiple);
@@ -1715,38 +1559,15 @@ INCLUDE_ASM("nonmatchings/dmacman", func_000010BC);
 INCLUDE_ASM("nonmatchings/dmacman", func_00001458);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaInterrupt);
-
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmaSchedule);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dmacman", func_00001418);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceKernelDmaChExclude(s32 ch, s32 enable)
-{
-    u32 bit = 1 << ch;
-
-    if (g_dmaCh.reserved & bit)
-        return 0x800202C8;
-    if (enable != 0) {
-        g_dmaCh.excluded |= bit;
-        _sceKernelDmacClkEnable((u32)ch >> 3);
-    } else {
-        g_dmaCh.excluded &= ~bit;
-    }
-    return 0;
-}
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaChExclude);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaChReserve(s32 ch, s32 enable)
 {
     u32 bit = 1 << ch;
@@ -1765,7 +1586,7 @@ s32 sceKernelDmaChReserve(s32 ch, s32 enable)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaChReserve);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 SceDmaOp *sceKernelDmaOpAlloc(void)
 {
     s32 intr;
@@ -1798,7 +1619,7 @@ SceDmaOp *sceKernelDmaOpAlloc(void)
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAlloc);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaOpAssign(SceDmaOp *op, s32 chMask0, s32 chMask1, u32 config)
 {
     if (op == NULL)
@@ -1822,15 +1643,13 @@ INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpAssign);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpLLIConcatenate);
-#endif
 
-#if FW_VERSION >= 150
 s32 sceKernelDmaOnDebugMode(void) {
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 201
 s32 sceKernelDmaOpFreeLink(SceDmaOp *op) {
     s32 var_v1;
 
@@ -1845,30 +1664,8 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION >= 250
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/dmacman", sceKernelDmaOpFreeLink);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 _sceDmacManSuspendHandler(s32 unk, void *param)
-{
-    s32 i;
-
-    for (i = 0; i < 16; i++) {
-        if (g_dmaCh.op[i] != NULL)
-            _sceKernelDmaOpStop(g_dmaCh.op[i]);
-    }
-    g_dmaCh.unk48 = 0;
-    sceKernelDmaOpAllCancel();
-#if FW_VERSION >= 201
-    for (i = 0; i < 2; i++)
-        sceKernelDisableIntr(22 + i);
-#else
-    sceKernelDisableIntr(22);
-    sceKernelDisableIntr(23);
-#endif
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 201
@@ -1882,13 +1679,8 @@ s32 _sceDmacManSuspendHandler(s32 unk, void *param)
     }
     g_dmaCh.unk48 = 0;
     sceKernelDmaOpAllCancel();
-#if FW_VERSION >= 201
     for (i = 0; i < 2; i++)
         sceKernelDisableIntr(22 + i);
-#else
-    sceKernelDisableIntr(22);
-    sceKernelDisableIntr(23);
-#endif
     return 0;
 }
 #endif
@@ -1905,52 +1697,6 @@ INCLUDE_ASM("nonmatchings/dmacman", func_00001B84);
 INCLUDE_ASM("nonmatchings/dmacman", func_00001BA4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 _sceDmacManResumeHandler(s32 unk, void *param)
-{
-    if (g_dmaCh.excluded & 0xFF00)
-        _sceKernelDmacClkEnable(1);
-    if (g_dmaCh.excluded & 0xFF)
-        _sceKernelDmacClkEnable(0);
-    sceKernelEnableIntr(22);
-    sceKernelEnableIntr(23);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-void _sceKernelDmacClkEnable(u32 dmac)
-{
-    s32 intr;
-    s32 i;
-    SceDmacRegs *regs;
-    u32 clk;
-
-    intr = sceKernelCpuSuspendIntr();
-    clk = *(volatile u32 *)0xBC100050;
-    if (!(clk & (0x20 << dmac))) {
-        *(volatile u32 *)0xBC100050 = clk | (0x20 << dmac);
-        regs = (SceDmacRegs *)((dmac == 0) ? DMAC0_BASE : DMAC1_BASE);
-        regs->config |= 1;
-        regs->sync = 0;
-        for (i = 0; i < 8; i++) {
-            regs->ch[i].srcAddr = 0;
-            regs->ch[i].dstAddr = 0;
-            regs->ch[i].lli = 0;
-            regs->ch[i].control = 0;
-            regs->ch[i].config = 0;
-        }
-        regs->intTCClear = 0xFF;
-        regs->intErrClr = 0xFF;
-    }
-    sceKernelCpuResumeIntr(intr);
-}
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/dmacman", _sceKernelDmacClkEnable);
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/dmacman", func_00001A78);
 
@@ -1961,15 +1707,11 @@ INCLUDE_ASM("nonmatchings/dmacman", func_00001B88);
 INCLUDE_ASM("nonmatchings/dmacman", func_00001BA8);
 #endif
 
-
 #if FW_VERSION < 150
 static inline SceDmaLLI *kuncached_lli(u32 addr) {
     return (SceDmaLLI *)__builtin_allegrex_ins(0xA0000000, addr, 0, 29);
 }
-#endif
 
-
-#if FW_VERSION < 150
 s32 sceKernelDmaOpSetCallback(SceDmaOp *op, SceDmaOpCallback callback, void *cookie)
 {
     if (op == NULL)
@@ -2116,9 +1858,7 @@ s32 sceKernelDmaOpSync(SceDmaOp *op, s32 mode, u32 timeout) {
 out:
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
 #define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
 
 void _sceKernelDmaOpStop(SceDmaOp *op)
@@ -2135,29 +1875,10 @@ void _sceKernelDmaOpStop(SceDmaOp *op)
     if (!(tc & (1 << ch)) && !(err & (1 << ch)))
         g_dmaCh.op[op->ch] = NULL;
 }
+#endif
 
+#if FW_VERSION < 102
 #undef DMAC_REGS
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-#define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void _sceKernelDmaOpStop(SceDmaOp *op)
-{
-    s32 ch = op->ch % 8;
-    s32 dmac = op->ch / 8;
-    SceDmacChRegs *chRegs = (SceDmacChRegs *)(((dmac == 0) ? 0xBC900100 : 0xBCA00100) + (ch << 5));
-    u32 tc, err;
-
-    chRegs->config &= ~1;
-    op->flag = SCE_DMAOP_QUIT;
-    tc = DMAC_REGS(dmac)->intTCStatus;
-    err = DMAC_REGS(dmac)->intErrorStatus;
-    if (!(tc & (1 << ch)) && !(err & (1 << ch)))
-        g_dmaCh.op[op->ch] = NULL;
-}
 #endif
 
 #if FW_VERSION < 150
@@ -2182,33 +1903,16 @@ s32 sceKernelDmaOpQuit(SceDmaOp *op)
         ret = 0x800202C7;
     else if (op->flag & SCE_DMAOP_QUIT)
         ret = 0x800202C6;
-#if FW_VERSION >= 201
-    else if (!(op->flag & SCE_DMAOP_RUNNING))
-        ret = 0x80020001;
-    else
-        _sceKernelDmaOpStop(op);
-#else
     else if (op->ch < 0 || op->ch >= 16 || !(op->flag & SCE_DMAOP_RUNNING))
         ret = 0x80020001;
     else {
         _sceKernelDmaOpStop(op);
         op->ch = -1;
     }
-#endif
     sceKernelCpuResumeIntrWithSync(intr);
     return ret;
 }
-#endif
 
-#if FW_VERSION == 100
-
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-
-#endif
-
-#if FW_VERSION < 150
 s32 sceKernelDmaOpConcatenate(SceDmaOp *op, SceDmaLLI *lliHead) {
     SceDmaLLI *tail;
     s32 intr;
@@ -2325,12 +2029,7 @@ s32 sceKernelDmaOpFreeLink(SceDmaOp *op)
         return 0x800202C1;
     return 0;
 }
-#endif
 
-
-
-
-#if FW_VERSION < 150
 #define DMAC_REGS(n) ((SceDmacRegs *)((n) == 0 ? DMAC0_BASE : DMAC1_BASE))
 
 s32 _sceKernelDmaInterrupt(s32 intrNo, s32 dmac) {
@@ -2501,7 +2200,7 @@ again:
                 cur->flag &= ~SCE_DMAOP_QUEUED;
                 if (g_dmaQueueTail == cur)
                     g_dmaQueueTail = cur->prev;
-                if (__builtin_expect(g_dmaQueueHead == cur, 0))
+                if (g_dmaQueueHead == cur)
                     g_dmaQueueHead = cur->next;
                 if (cur->prev != NULL) {
                     cur->prev->next = cur->next;
@@ -2518,6 +2217,4 @@ again:
     }
     return 0;
 }
-#endif
-
 #endif
