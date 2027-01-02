@@ -1133,10 +1133,8 @@ extern "C" void func_000160E0(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         func_0001698C();
 #if FW_VERSION == 100
         func_000022CC(1);
-#elif FW_VERSION == 103
-        func_0000250C();
 #else
-        func_000025F8();
+        func_0000250C();
 #endif
         break;
     case 7:

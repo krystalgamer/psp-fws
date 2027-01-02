@@ -1406,8 +1406,9 @@ public:
     void SetQuads(u32 count);
     s32 Draw(const paf::PhWidget *w, s32 idx, const vec4 &inCol);
 };
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* a picture made of two textures, drawn in strips of 128 pixels */
 class VidStripPrim : public paf::PhSPrim {
 public:
@@ -1428,6 +1429,7 @@ public:
 };
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* draws the video */
 class VidScreen : public paf::PhSAppear {
 public:
@@ -1541,9 +1543,7 @@ skip:
     sceGumPopMatrix();
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void VidQuadPrim::SetQuads(u32 count) {
     if (count > 4) return;
     f32 step = 1.0f / (f32) (count * 2);
@@ -1745,58 +1745,24 @@ int VidScreen::CreateSurfaces() {
 }
 #endif
 
-#if FW_VERSION == 103
-void VidScreen::SetSize(const vec4 &size) {
-    color = size;
-    bool full = (size.x == 480.0f && size.y == 272.0f);
-    bC42 = full;
-    paf::PhHandler *h = owner;
-    if (__builtin_expect(h != 0, 0)) {
-        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (bC42 != 0);
-        h->DoCallBack(0x80005, &ev);
-    }
-    LayoutPicture();
-}
-#endif
-
-#if FW_VERSION == 150
-void VidScreen::SetSize(const vec4 &size) {
-    color = size;
-    bool full = (size.x == 480.0f && size.y == 272.0f);
-    bC42 = full;
-    paf::PhHandler *h = owner;
-    if (__builtin_expect(h != 0, 0)) {
-        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (bC42 != 0);
-        h->DoCallBack(0x80005, &ev);
-    }
-    LayoutPicture();
-}
-#endif
-
 #if FW_VERSION == 152
 struct VidPrimObj;
-
-
-
-
-
-void VidScreen::SetSize(const vec4 &size) {
-    color = size;
-    bool full = (size.x == 480.0f && size.y == 272.0f);
-    bC42 = full;
-    paf::PhHandler *h = owner;
-    if (__builtin_expect(h != 0, 0)) {
-        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (bC42 != 0);
-        h->DoCallBack(0x80005, &ev);
-    }
-    LayoutPicture();
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+void VidScreen::SetSize(const vec4 &size) {
+    color = size;
+    bool full = (size.x == 480.0f && size.y == 272.0f);
+    bC42 = full;
+    paf::PhHandler *h = owner;
+    if (__builtin_expect(h != 0, 0)) {
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        ev.unkC = (bC42 != 0);
+        h->DoCallBack(0x80005, &ev);
+    }
+    LayoutPicture();
+}
+
 int VidScreen::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int idx) {
     if (idx == 0) {
         tex4B0 = tex.ptr;
@@ -1968,7 +1934,8 @@ extern const char D_00049500[];
 #else
 extern const char D_0004748C[];
 #define COPY_ERROR_MSG D_0004748C
-#define DRAW_LAST_FRAME(o) func_00030B7C((struct VideoDispState100 *) (o))
+void func_00032F64(VideoDispState100 *arg0);
+#define DRAW_LAST_FRAME(o) func_00032F64((struct VideoDispState100 *) (o))
 #endif
 }
 
@@ -2139,19 +2106,9 @@ struct Obj_3057C {
 
     void Method_30E7C();
 };
-
-struct Yuv_30A50;
-struct Frame_30D98;
-extern "C" {
-s32 func_00031E38(u8);
-void func_00030D98(u8 *, Frame_30D98 *);
-void func_00030A50(Yuv_30A50 *, u32 *, bool);
-void func_00031740(u8 *);
-}
-
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct Yuv_30A50;
 struct Frame_30D98;
 extern "C" {
@@ -2164,9 +2121,7 @@ void func_00031740(u8 *);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Yuv_30A50 {
     u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352];
     u32 w;
@@ -2179,9 +2134,7 @@ struct Yuv_30A50 {
     u32 dst[12];
     u32 size[2];
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
     if (swap) {
         o->d[0] = src[2];
@@ -2247,7 +2200,7 @@ typedef struct VideoDispState100 {
 #endif
 
 #if FW_VERSION == 103
-void func_00030B7C(VideoDispState100 *arg0) {
+void func_00032F64(VideoDispState100 *arg0) {
     arg0->dst[0] = arg0->src[0];
     arg0->dst[4] = arg0->src[1];
     arg0->dst[2] = arg0->src[4];
@@ -2309,7 +2262,6 @@ void VidScreen::DrawStrips(u8 field) {
         bC44 = true;
     }
 }
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2318,7 +2270,16 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_00049500);
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/video_plugin_100_2F654", D_0004748C);
+#endif
 
+#if FW_VERSION == 152
+extern "C" {
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
 struct Obj_3057C {
     u32 unk00;
     Widget_3057C *w;
@@ -2356,9 +2317,20 @@ struct Obj_3057C {
     void Method_30E7C();
 };
 
-
 struct Yuv_30A50;
+#endif
 
+#if FW_VERSION == 152
+struct Frame_30D98;
+
+extern "C" {
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct AvcInfo_30D98 {
     u8 flags;
     u8 pad1[0x17];
@@ -2368,7 +2340,6 @@ struct AvcInfo_30D98 {
     u8 pad21[3];
     u8 f24;
 };
-
 
 struct Frame_30D98 {
     u8 pad0[0x24];
@@ -2378,76 +2349,6 @@ struct Frame_30D98 {
 #endif
 
 #if FW_VERSION == 152
-extern "C" {
-s32 sceKernelGetThreadCurrentPriority(void);
-s32 sceKernelChangeThreadPriority(s32, s32);
-}
-
-struct Obj_3057C {
-    u32 unk00;
-    Widget_3057C *w;
-    u8 pad08[0x18];
-    f32 viewW;          /* +0x20 */
-    f32 viewH;          /* +0x24 */
-    u8 pad28[8];
-    paf::PhSPrim prim;  /* +0x30 */
-    u8 padF0[0x310];
-    u32 width;          /* +0x400 */
-    u32 height;         /* +0x404 */
-    s32 ar;             /* +0x408 */
-    s32 unk40C;         /* +0x40C */
-    bool unk410;        /* +0x410 */
-    bool unk411;        /* +0x411 */
-    bool unk412;        /* +0x412 */
-    bool unk413;        /* +0x413 */
-    u32 unk414;         /* +0x414 */
-    float fw;           /* +0x418 */
-    float fh;           /* +0x41C */
-    s32 unk420;         /* +0x420 */
-    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
-    bool unk428;        /* +0x428 */
-    u8 pad429[7];
-    vec4 stripPos[8];   /* +0x430 */
-    vec4 stripPos2[8];  /* +0x4B0, one line higher (second field) */
-    s32 stripCount;     /* +0x530 */
-    u32 unk534;         /* +0x534 */
-    s32 unk538;         /* +0x538 */
-    s32 unk53C;         /* +0x53C */
-    s32 unk540;         /* +0x540 */
-    u8 pad544[0x40];
-    u32 lumaRows;       /* +0x584 */
-    u32 chromaRows;     /* +0x588 */
-    void Method_30E7C();
-};
-
-
-struct Yuv_30A50;
-
-struct Frame_30D98;
-
-extern "C" {
-void func_00030D98(u8 *, Frame_30D98 *);
-void func_00030A50(Yuv_30A50 *, u32 *, bool);
-void func_00031740(u8 *);
-}
-
-struct AvcInfo_30D98 {
-    u8 flags;
-    u8 pad1[0x17];
-    u32 f18;
-    u32 f1c;
-    u8 type;
-    u8 pad21[3];
-    u8 f24;
-};
-
-
-struct Frame_30D98 {
-    u8 pad0[0x24];
-    AvcInfo_30D98 *a;
-    AvcInfo_30D98 *b;
-};
-
 extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
     AvcInfo_30D98 *a = f->a;
     if (a == 0 || !(a->flags & 2)) {
@@ -2498,22 +2399,6 @@ extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
 #endif
 
 #if FW_VERSION == 150
-struct AvcInfo_30D98 {
-    u8 flags;
-    u8 pad1[0x17];
-    u32 f18;
-    u32 f1c;
-    u8 type;
-    u8 pad21[3];
-    u8 f24;
-};
-
-struct Frame_30D98 {
-    u8 pad0[0x24];
-    AvcInfo_30D98 *a;
-    AvcInfo_30D98 *b;
-};
-
 extern "C" {
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelChangeThreadPriority(s32, s32);
@@ -2632,9 +2517,7 @@ void VidScreen::LayoutPicture() {
     }
     quads.SetQuads(iD60);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
 
 struct Obj31094 {
@@ -2752,9 +2635,7 @@ void Obj31094::Method_31094(s32 idx, bool odd) {
     }
     self->surf94->Unlock();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* helper names inferred */
 static inline void SetUV(vec4 &uv, paf::Surface *s, s32 x, s32 y, s32 w, s32 h) {
     f32 sx = 1.0f / (f32) s->width;
@@ -2814,15 +2695,11 @@ void VidScreen::DrawStrip(s32 idx, u8 field, bool odd) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 /* the string is first used by func_0003057C, which is still asm */
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 struct SnapObj31740 {
     u8 pad0[4];
     paf::PhWidget *widget4;
@@ -2854,9 +2731,7 @@ void func_00031804(s32 arg0) {
     paf::PhApplication::FinishDispList();
     paf::PhApplication::StartDispList();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* the subtitle picture drawn last */
 extern "C" s32 D_00075610, D_00075614, D_00075618;
 
@@ -3012,15 +2887,9 @@ extern "C" s32 func_00031E38(u8 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00031E38(u8 a0);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00031E38(u8 a0);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" s32 func_00031E38(u8 a0);
+
 s32 func_00031E38(u8 a0) {
     u32 i = a0;
     if (i >= 2) i = 0;

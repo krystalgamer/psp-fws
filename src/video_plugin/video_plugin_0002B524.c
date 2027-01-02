@@ -501,33 +501,6 @@ Class_00045238::Class_00045238(void *arg1) {
     func_0002C998(&this->evfId, arg1);
     func_0002CA10(this->evfId, 0U);
 }
-
-Class_00045238::~Class_00045238() {
-    func_0002C9E4(this->evfId);
-}
-
-s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 buf;
-    s32 r;
-    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
-    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
-    return r == 0;
-}
-
-extern "C" s32 func_0002E624(VideoStateObj *ev, s32 pattern, s32 mode, s32 timeout, s32 *out) {
-    s32 dummy;
-    s32 r;
-
-    if (out == 0) {
-        out = &dummy;
-    }
-    if (timeout == -1) {
-        r = func_0002CA68(ev->unk04, pattern, mode, out);
-    } else {
-        r = func_0002CAC4(ev->unk04, pattern, mode, timeout, out);
-    }
-    return r == 0;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -542,7 +515,9 @@ Class_00045238::Class_00045238(void *arg1) {
     func_0002CA10(this->evfId, 0U);
 
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
@@ -556,7 +531,7 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0002E704_v150(VideoStateObj *ev, s32 pattern, s32 mode, s32 timeout, s32 *out) {
     s32 dummy;
     s32 r;
@@ -571,9 +546,7 @@ extern "C" s32 func_0002E704_v150(VideoStateObj *ev, s32 pattern, s32 mode, s32 
     }
     return r == 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0002E758(VideoStateObj *arg0, u32 arg1) {
     return func_0002CA10(arg0->unk04, arg1) == 0;
 }
@@ -588,7 +561,7 @@ s32 func_0002DC44(VideoStateObj *arg0, u32 arg1) {
     return func_0002CA10(arg0->unk04, arg1) == 0;
 }
 
-s32 func_0002DC64(VideoStateObj *arg0, s32 arg1) {
+s32 func_0003F130(VideoStateObj *arg0, s32 arg1) {
     return func_0002CA3C(arg0->unk04, ~arg1) == 0;
 }
 #endif
@@ -1416,5 +1389,5 @@ extern "C" s32 func_0002F06C(s32 arg0) {
     return r;
 }
 
-s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
+s32 func_0002F0F8(void) { sceKernelDelayThread(1); return 0; }
 #endif

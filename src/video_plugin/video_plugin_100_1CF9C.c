@@ -15,9 +15,7 @@ void func_00027714(void *);
 void func_000352C8(void *);
 void func_00026C1C(void *);
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK) D_00043138) {
 }
 
@@ -25,9 +23,7 @@ Class_00043250::~Class_00043250() {
     if (m764 != 0) delete m764;
     if (m768 != 0) delete m768;
 }
-#endif
 
-#if FW_VERSION < 201
 extern char D_00043144[];
 extern char D_00043154[];
 extern char D_00043164[];
@@ -43,19 +39,23 @@ extern "C" void *func_000219E4(const char *);
 extern "C" void func_0003936C(void *);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern char D_000460DC[];
 #define BUSY_EVF_NAME D_000460DC
 #define HDL_SET_SOURCE func_0003B388
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00048100[];
 #define BUSY_EVF_NAME D_00048100
 #define HDL_SET_SOURCE func_0003F7D4
-#else
+#endif
+
+#if FW_VERSION == 100
 #define HDL_SET_SOURCE func_0003B37C
 #endif
 
+#if FW_VERSION < 201
 Class_00043250::Class_00043250(const char *path)
     : Class_00043FD0((M2C_UNK) &D_00043154, (M2C_UNK) &D_00043144),
       m76C(D_00043164)
@@ -160,9 +160,7 @@ Class_00043250::Class_00043250(const char *path)
     func_0002C3C8((VideoStateObj *)(&m764->th54), 0x12);
 done:;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001DB4C(s32 arg0) {
     D_00045B88 = arg0;
 }
@@ -706,8 +704,9 @@ struct ChapterV768 {
     virtual void v34();
     virtual u32 v38();
 };
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct ChapterV764 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -749,7 +748,9 @@ struct ChapterSelf1EDBC {
     s32 PrevChapter();
     s32 NextChapter();
 };
-#else
+#endif
+
+#if FW_VERSION == 100
 struct ChapterSub1EDBC {
     u8 pad0[0x60];
     volatile s32 f60;
@@ -786,10 +787,7 @@ struct ChapterSelf1EDBC {
     s32 PrevChapter();
     s32 NextChapter();
 };
-#endif
-#endif
 
-#if FW_VERSION == 100
 s32 ChapterSelf1EDBC::PrevChapter() {
     ChapterSelf1EDBC *self = this;
     s32 ret = 0x101;
@@ -1773,9 +1771,6 @@ s32 func_00020300(s32 arg0) {
 
 /* merged from video_plugin_00020308.c (20308..20A68) */
 
-
-
-
 // symbol: func_00020308
 
 s32 Class_00043250::Method_20308(Out20308 *out) {
@@ -1913,9 +1908,7 @@ extern "C" s32 func_000205D4(s32 a0, S34 *a1) {
 
 #if FW_VERSION < 201
 struct Blk34 { s32 w[13]; };
-#endif
 
-#if FW_VERSION < 201
 /* the demuxer interface; the names of the three calls are guessed */
 struct Demux206DC {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2284,18 +2277,17 @@ s32 func_0001E520(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 150
-struct Posfunc_00020938 { s32 w[10]; };
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-extern "C" s32 func_00020B48(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
+extern "C" s32 func_00020430(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
+extern "C" s32 func_0001E584(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
-    s32 ret = func_00020B48(obj, a1, a2, a3, a4, pos);
+    s32 ret = func_00020430(obj, a1, a2, a3, a4, pos);
     if (ret != 0) {
         func_0002E758((VideoStateObj *) obj->events, 1);
     }
@@ -2304,22 +2296,19 @@ extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 #endif
 
 #if FW_VERSION == 152
-struct Posfunc_00020938 { s32 w[10]; };
 
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
 
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+extern "C" s32 func_00020430(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-
-extern "C" s32 func_00020B48(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
-
-extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
+extern "C" s32 func_0001E584(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
-    s32 ret = func_00020B48(obj, a1, a2, a3, a4, pos);
+    s32 ret = func_00020430(obj, a1, a2, a3, a4, pos);
     if (ret != 0) {
         func_0002DC44((VideoStateObj *) obj->events, 1);
     }
@@ -2328,18 +2317,17 @@ extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 #endif
 
 #if FW_VERSION == 150
-struct Posfunc_00020A40 { s32 w[10]; };
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-extern "C" s32 func_00021068(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
+extern "C" s32 func_00020924(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
+extern "C" s32 func_0001E9DC(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
-    s32 ret = func_00021068(obj, a1, a2, a3, a4, pos);
+    s32 ret = func_00020924(obj, a1, a2, a3, a4, pos);
     if (ret != 0) {
         func_0002E758((VideoStateObj *) obj->events, 1);
     }
@@ -2348,21 +2336,19 @@ extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-
-struct Posfunc_00020A40 { s32 w[10]; };
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
 
 
-extern "C" s32 func_00021068(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+extern "C" s32 func_00020924(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
+extern "C" s32 func_0001E9DC(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
-    s32 ret = func_00021068(obj, a1, a2, a3, a4, pos);
+    s32 ret = func_00020924(obj, a1, a2, a3, a4, pos);
     if (ret != 0) {
         func_0002DC44((VideoStateObj *) obj->events, 1);
     }
@@ -2421,7 +2407,7 @@ struct Engine21018 {
 };
 
 extern "C" {
-s32 func_0002E6C4(s32 *, s32, s32, s32);
+s32 func_0003F0D0(s32 *, s32, s32, s32);
 s32 func_00039C2C(Class_00043250_Sub *);
 s32 func_00039D34(Class_00043250_Sub *);
 s32 func_00039E2C(Class_00043250_Sub *);
@@ -2438,17 +2424,16 @@ void func_0003A244(s32 *);
 #endif
 
 #if FW_VERSION == 103
-struct Posfunc_00020938 { s32 w[10]; };
 
-extern "C" s32 func_0002DC04(s32 *, s32, s32, s32);
+extern "C" s32 func_0003F0D0(s32 *, s32, s32, s32);
 
-extern "C" s32 func_00020430(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
+extern "C" s32 func_00020430(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-extern "C" s32 func_00020220(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
+extern "C" s32 func_0001E584(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002DC04(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
     s32 ret = func_00020430(obj, a1, a2, a3, a4, pos);
@@ -2458,15 +2443,14 @@ extern "C" s32 func_00020220(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
     return ret;
 }
 
-struct Posfunc_00020A40 { s32 w[10]; };
 
-extern "C" s32 func_00020924(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+extern "C" s32 func_00020924(PlayerEngineEvents *, s32, s32, s32, s32, S40);
 
-extern "C" s32 func_00020328(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
+extern "C" s32 func_0001E9DC(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, S40 pos) {
     if (a1 == 0) {
         return 1;
     }
-    if (func_0002DC04(obj->events, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(obj->events, 1, 0x11, 0) == 0) {
         return 8;
     }
     s32 ret = func_00020924(obj, a1, a2, a3, a4, pos);
@@ -2732,9 +2716,7 @@ s32 Engine21018::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, 
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 ChapterSelf1EDBC::PrevChapter() {
     ChapterSelf1EDBC *self = this;
     s32 ret = 0x101;
@@ -2821,98 +2803,7 @@ s32 ChapterSelf1EDBC::NextChapter() {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 ChapterSelf1EDBC::PrevChapter() {
-    ChapterSelf1EDBC *self = this;
-    s32 ret = 0x101;
-    ChapterSub1EDBC *sub = &self->f40;
-    if (sub->f60 != 3) {
-        u32 title, chap, curTime, chapTime;
-        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
-        if (ret == 0) {
-            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
-                if (ret == 0) {
-                    ret = self->f768->v30(chap, &chapTime);
-                    if (ret == 0) {
-                        if (curTime - chapTime <= 0x15F8F) {
-                            if (chap == 1) {
-                                ret = 0x101;
-                            } else {
-                                chap--;
-                            }
-                        }
-                        if (ret == 0) {
-                            ChapterDst1EDBC dst;
-                            ChapterInfo1EDBC src;
-                            ret = self->f764->v24(&src);
-                            if (ret == 0) {
-                                dst.f0 = src.f0;
-                                dst.f4 = src.f4;
-                                dst.f8 = src.f8;
-                                dst.fC = src.fC;
-                                dst.f18 = src.f10;
-                                dst.f1C = src.f14;
-                                dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
-                                dst.f14 = 2;
-                                dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
-                            }
-                            if (ret == 0) {
-                                ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return ret;
-}
-
-s32 ChapterSelf1EDBC::NextChapter() {
-    ChapterSelf1EDBC *self = this;
-    s32 ret = 0x102;
-    ChapterSub1EDBC *sub = &self->f40;
-    if (sub->f60 != 3) {
-        u32 title, chap;
-        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
-        if (ret == 0) {
-            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                if (chap >= self->f768->v38()) {
-                    ret = 0x102;
-                }
-                if (ret == 0) {
-                    chap++;
-                    ChapterDst1EDBC dst;
-                    ChapterInfo1EDBC src;
-                    ret = self->f764->v24(&src);
-                    if (ret == 0) {
-                        dst.f0 = src.f0;
-                        dst.f4 = src.f4;
-                        dst.f8 = src.f8;
-                        dst.fC = src.fC;
-                        dst.f18 = src.f10;
-                        dst.f1C = src.f14;
-                        dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
-                        dst.f14 = 2;
-                        dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
-                    }
-                    if (ret == 0) {
-                        ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
-                    }
-                }
-            }
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Engine21018::Method_1F088() {
     Engine21018 *o = this;
 #if FW_VERSION >= 150
@@ -2921,7 +2812,7 @@ s32 Engine21018::Method_1F088() {
         return 2;
     }
 #endif
-    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf, 1, 0x11, 0) == 0) {
         return 8;
     }
 #if FW_VERSION >= 150
@@ -2949,7 +2840,7 @@ s32 Engine21018::Method_1F088() {
 s32 Engine21018::Method_1F0FC(s32 which) {
     Engine21018 *o = this;
     Class_00043250_Evt ev;
-    if (func_0002E6C4(o->evf, 1, 1, 0) == 0) {
+    if (func_0003F0D0(o->evf, 1, 1, 0) == 0) {
         return 8;
     }
     switch (which) {
@@ -3010,7 +2901,7 @@ s32 Engine21018::Method_1F1F8(s32 which) {
         return 2;
     }
 #endif
-    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf, 1, 0x11, 0) == 0) {
         return 8;
     }
 #if FW_VERSION >= 150
@@ -3076,7 +2967,7 @@ s32 Engine21018::Method_1F2E8() {
         return 2;
     }
 #endif
-    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf, 1, 0x11, 0) == 0) {
         return 8;
     }
 #if FW_VERSION >= 150
@@ -3109,7 +3000,7 @@ s32 Engine21018::SetSpeed(s32 mode, s32 speed) {
     s32 curSpeed;
     s32 pos;
     u32 len;
-    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+    if (func_0003F0D0(o->evf, 1, 0x11, 0) == 0) {
         return 8;
     }
     o->dev->v8(&cur, &curSpeed);
@@ -3227,9 +3118,7 @@ s32 Engine21018::SetSpeed(s32 mode, s32 speed) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
     Class_00043250 *self = this;
     Tbl4 tbl = D_000431E0;
@@ -3377,12 +3266,6 @@ extern "C" s32 func_00022294(Obj1F890 *a, u32 *out) {
     }
     return ret;
 }
-
-extern "C" s32 func_0001FA40(void **a0, s32 a1) {
-    s32 v[4];
-    v[0] = D_0004320C[0]; v[1] = D_0004320C[1]; v[2] = D_0004320C[2]; v[3] = D_0004320C[3];
-    return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -3449,15 +3332,15 @@ extern "C" s32 func_0001F890(Obj1F890 *a, u32 *out) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001FA40(void **a0, s32 a1) {
     s32 v[4];
     v[0] = D_0004320C[0]; v[1] = D_0004320C[1]; v[2] = D_0004320C[2]; v[3] = D_0004320C[3];
     return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001FA94(VideoCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
@@ -3577,9 +3460,7 @@ void func_0001FC28(s32 arg0) {
 void func_0001FC48(s32 arg0) {
     func_00036A38(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8));
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
     if (out == NULL) {
         return 1;
@@ -3606,38 +3487,7 @@ s32 func_0001FD1C(s32 arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
-    if (out == NULL) {
-        return 1;
-    }
-    HdlInfo9 info;
-    if (this->m764->v9(&info) == 0) {
-        out->f8 = info.f8;
-        out->f0 = info.f0;
-        out->f18 = info.f10;
-        out->f4 = info.f4;
-        out->fC = info.fC;
-        out->f1C = info.f14;
-        out->f10 = info.f8 != 0 ? (s32) this->m200.IsAudible() : 0;
-        out->f14 = 2;
-        out->f20 = info.f10 != 0 ? (s32) this->m178.IsBusy() : 0;
-    }
-    return func_0003790C(this->sub40(), &out->f24);
-}
-
-s32 func_0001FD1C(s32 arg0, s32 arg1) {
-    s32 r = 1;
-    if (__builtin_expect(arg1 != 0, 1)) {
-        r = func_0003790C((void *)(arg0 + 0x44), (s32 *)arg1);
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
     s32 ret = 0;
     if (out != 0) {
@@ -3688,7 +3538,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000228E8(s32 a0, s32 *a1) {
     s32 r = 1;
-    if (func_0002E6C4((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
+    if (func_0003F0D0((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
         if (*a1 == 0) r = 6;
@@ -3700,7 +3550,7 @@ s32 func_000228E8(s32 a0, s32 *a1) {
 #if FW_VERSION == 103
 s32 func_000220EC(s32 a0, s32 *a1) {
     s32 r = 1;
-    if (func_0002DC04((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
+    if (func_0003F0D0((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
         if (*a1 == 0) r = 6;
@@ -4015,9 +3865,7 @@ extern "C" s32 func_000206DC(Obj206DC *obj, s32 *stream) {
 void func_00020758(s32 arg0, s32 arg1) {
     func_000365E0((Class_00044F70 *)(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8)), arg1);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* a queued command: 1 = the end of a stop, 2 = repeat */
 void Engine21018::OnCommand(s32 cmd) {
     Engine21018 *self = this;
@@ -4040,7 +3888,7 @@ void Engine21018::OnCommand(s32 cmd) {
                 if (r == 0) {
                     ((Class_00043250 *) self)->v46();
 #if FW_VERSION >= 150
-                    func_0002E6C4(self->evf, 1, 0x11, 0);
+                    func_0003F0D0(self->evf, 1, 0x11, 0);
 #endif
                     r = self->StartPlay(title, chapter, 0, 0, param);
                     ((Class_00043250 *) self)->v47();
@@ -4064,9 +3912,7 @@ void Engine21018::OnCommand(s32 cmd) {
     }
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
     switch (a2) {
     case 0:
@@ -4098,9 +3944,7 @@ void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
     }
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* remembers the position being played in *dst */
 s32 Engine21018::SavePosition(ClipEnd21018 *dst) {
     Engine21018 *self = this;
