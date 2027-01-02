@@ -735,11 +735,7 @@ extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
             r = func_00003D9C(i, &name, &title, &level, &entry);
             if (r == 0) {
                 if (sce_paf_private_strlen((s32) name) == 0) {
-#if FW_VERSION == 150
                     NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006798_v150, -1));
-#else
-                    NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006798_v152, -1));
-#endif
                     func_00003F24(&D_00006CEC, s.str);
                 } else {
                     func_00004C84(name, sce_paf_private_strlen((s32) name), ubuf, 0x100);
@@ -749,11 +745,7 @@ extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
                 if (D_00006FFC == 0 || level == 0 || D_00006FFC >= level) {
                     D_00006FBC[D_00006F38] = 1;
                     if (sce_paf_private_strlen((s32) title) == 0) {
-#if FW_VERSION == 150
                         NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006798_v150, -1));
-#else
-                        NcpWStrLocal s((const u16 *) scePaf_BB3CBD19((s32) D_0000E8CC.unk4, (M2C_UNK *) D_00006798_v152, -1));
-#endif
                         func_00003F24(&D_00006CFC, s.str);
                     } else {
                         func_00004C84(title, sce_paf_private_strlen((s32) title), ubuf, 0x100);
@@ -771,18 +763,10 @@ extern "C" void func_00000AFC(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
         if (D_00006F38 > 0) {
             func_0000052C(D_0000643C, D_00006454);
         } else {
-#if FW_VERSION == 150
             func_0000052C(D_0000643C, D_00006784_v150);
-#else
-            func_0000052C(D_0000643C, D_00006784_v152);
-#endif
         }
     } else {
-#if FW_VERSION == 150
         func_0000052C(D_0000643C, D_00006784_v150);
-#else
-        func_0000052C(D_0000643C, D_00006784_v152);
-#endif
     }
     return;
 err:
