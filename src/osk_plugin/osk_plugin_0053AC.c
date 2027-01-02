@@ -105,9 +105,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00005684(OskEdit *o, s32 mode) {
     s32 pos = o->unk460;
     if (o->unk468 > 0) {
@@ -161,14 +159,16 @@ void func_000057A8(OskRepeat *r)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 static inline float osk_fabs(float x) {
     if (x < 0.0f) {
         return -x;
     }
     return x;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00006A74(OskAnalog *o, float x, float y) {
     o->dir = 0;
     if (o->x == x && o->y == y) {
@@ -202,11 +202,7 @@ extern "C" s32 func_00005684(OskEdit *o, s32 mode) {
     o->unk464 = pos;
     o->unk470 = 0;
     o->unk468 = 0;
-#if FW_VERSION == 100
-    if ((u32)o->unk460 > o->text418->GetTextLength()) {
-#else
     if (o->unk460 > (s32)o->text418->GetTextLength()) {
-#endif
         o->unk460 = o->text418->GetTextLength();
     }
     o->unk464 = o->unk460;
@@ -235,11 +231,7 @@ extern "C" s32 func_00005684(OskEdit *o, s32 mode) {
     o->unk464 = pos;
     o->unk470 = 0;
     o->unk468 = 0;
-#if FW_VERSION == 100
-    if ((u32)o->unk460 > o->text418->GetTextLength()) {
-#else
     if (o->unk460 > (s32)o->text418->GetTextLength()) {
-#endif
         o->unk460 = o->text418->GetTextLength();
     }
     o->unk464 = o->unk460;
@@ -252,13 +244,6 @@ extern "C" s32 func_00005684(OskEdit *o, s32 mode) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-static inline float osk_fabs(float x) {
-    if (x < 0.0f) {
-        return -x;
-    }
-    return x;
-}
-
 extern "C" void func_000061FC(OskAnalog *o, float x, float y) {
     o->dir = 0;
     if (o->x == x && o->y == y) {
@@ -914,9 +899,7 @@ u32 func_00008210(OskEdit *o, s32 cur)
     }
     return cur;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* fill unk490[] (which of the seven character sets are selectable) from the allowed-input mask; 0 allows all of them
    that the OSK language has: kana and full-width digits only in Japanese (0), hangul only in Korean (8) */
 extern "C" void func_00007B28(OskEdit *edit) {
@@ -1042,26 +1025,33 @@ s32 func_000065EC(OskEdit *o) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION < 102
+#if FW_VERSION == 100
 #define OSK_MODES D_0000E408
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #define OSK_MODES D_0000F388_v102
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define OSK_MODES D_0001092C
 #endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern OskModeDef D_0000F388_v102[];
 extern const u16 D_0000D7B8[];      /* L"\u3000" */
 extern const char D_0000D7C0[];
 extern "C" s32 func_000099FC(OskEdit *o);
 extern "C" void func_00008E5C(OskEdit *o);
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const u16 D_0000E7F8[];      /* L"\u3000" */
 extern "C" s32 func_0000A54C(OskEdit *o);
 extern "C" void func_000099AC(OskEdit *o);
 #endif
 
+#if FW_VERSION < 201
 /* ends the composition: reports it, then puts the cursor behind the composed text */
 static inline void OskFinish(OskEdit *o) {
     if (o->onCommit != 0) {
@@ -1111,8 +1101,9 @@ static inline void OskInsert(OskEdit *o, s32 limit, u32 pos, VWStr *s) {
     func_0000B0EC(o, limit, pos, s);
     func_00008408(o, o->unk454);
 }
+#endif
 
-#if FW_VERSION < 102
+#if FW_VERSION == 100
 static inline void OskInsertNewline(OskEdit *o) {
     VWStr s(D_0001223C);
     func_0000B0EC(o, 1, o->unk460, &s);
@@ -1120,6 +1111,7 @@ static inline void OskInsertNewline(OskEdit *o) {
 }
 #endif
 
+#if FW_VERSION < 201
 /*
  * Both arms insert the ASCII space (identical arms: reproduces the original source). 1.02 has L"\u3000" in the first arm
  * and tests D_0000E408[].unk04. The compiler drops the 1.00 test completely, so its exact form is inferred.
@@ -1182,8 +1174,9 @@ static inline void OskSelectCandidate(OskSub *s, s32 n) {
     s->unk004 = n;
     func_000089A4(s);
 }
+#endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* shift: switches between the upper- and the lower-case keys */
 static inline void OskToggleCase(OskEdit *o) {
     o->unk43C = !o->unk43C;
@@ -1207,6 +1200,7 @@ static inline s32 OskInsertNewline(OskEdit *o) {
 }
 #endif
 
+#if FW_VERSION < 201
 /* a key press in the input field, by D_0000F144 state (unk454); returns whether the key was used */
 s32 func_0000664C(OskEdit *o, s32 key) {
     s32 ret = 0;
@@ -1490,15 +1484,15 @@ s32 func_000086C8(OskEdit *o, s32 z, float x, float y) {
 s32 func_00007B78(OskEdit *o, s32 z, float x, float y) {
     return 1;
 }
+
+extern "C" void func_0000969C(OskSub *o, s32 n, const char *p);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_0000969C(OskSub *o, s32 n, const char *p);
-#elif FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000A1EC(OskSub *o, s32 n, const char *p);
 #endif
 
+#if FW_VERSION < 201
 static inline void OskUpdateCandidates(OskSub *s) {
 #if FW_VERSION < 102
     s->UpdateCandidates();
@@ -2426,92 +2420,50 @@ void func_0000AD20(s32 arg0, void *arg1, s32 arg2, void *arg3) {
 void func_0000AD44(s32 arg0, void *arg1, s32 arg2, void *arg3) {
     sceCccUTF16toSJIS(arg1, arg2, arg3);
 }
+
+void func_00008408(OskEdit *o, s32 mode)
+{
+    o->text418->vfunc68(0x27, 1);
+    if (o->unk468 > 0) {
+        o->text418->ShowCaret(0);
+    } else {
+        o->text418->ShowCaret(1);
+        func_00008618((OskInputBox *)(o), o->unk460);
+    }
+    if (o->unk470 == 0) {
+        o->unk46C = o->unk460;
+    }
+    if (o->unk468 == 0) {
+        o->unk464 = o->unk460;
+    }
+    func_00008588((OskInputBox *)(o));
+    switch (mode) {
+    case 0:
+        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
+            o->unk470 = 0;
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
+            o->unk470 = 0;
+            o->unk46C = o->unk460;
+        }
+        if (o->unk468 > 0) {
+            o->text418->AddAttr((paf::PhTextAttrType) 0, o->unk464, o->unk468);
+        }
+        if (o->unk470 > 0) {
+            o->text418->AddAttr((paf::PhTextAttrType) 1, o->unk46C, o->unk470);
+        }
+        break;
+    }
+    func_00009C00(o->text418->GetTextLength(), o->unk460);
+}
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 152
-void func_00008408(OskEdit *o, s32 mode)
-{
-    o->text418->vfunc68(0x27, 1);
-    if (o->unk468 > 0) {
-        o->text418->ShowCaret(0);
-    } else {
-        o->text418->ShowCaret(1);
-        func_00008618((OskInputBox *)(o), o->unk460);
-    }
-    if (o->unk470 == 0) {
-        o->unk46C = o->unk460;
-    }
-    if (o->unk468 == 0) {
-        o->unk464 = o->unk460;
-    }
-    func_00008588((OskInputBox *)(o));
-    switch (mode) {
-    case 0:
-        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
-            o->unk470 = 0;
-        }
-        break;
-    case 1:
-    case 2:
-    case 3:
-        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
-            o->unk470 = 0;
-            o->unk46C = o->unk460;
-        }
-        if (o->unk468 > 0) {
-            o->text418->AddAttr((paf::PhTextAttrType) 0, o->unk464, o->unk468);
-        }
-        if (o->unk470 > 0) {
-            o->text418->AddAttr((paf::PhTextAttrType) 1, o->unk46C, o->unk470);
-        }
-        break;
-    }
-    func_00009C00(o->text418->GetTextLength(), o->unk460);
-}
-
 #undef OSK_MODE_DEF
-#endif
-
-#if FW_VERSION == 150
-void func_00008408(OskEdit *o, s32 mode)
-{
-    o->text418->vfunc68(0x27, 1);
-    if (o->unk468 > 0) {
-        o->text418->ShowCaret(0);
-    } else {
-        o->text418->ShowCaret(1);
-        func_00008618((OskInputBox *)(o), o->unk460);
-    }
-    if (o->unk470 == 0) {
-        o->unk46C = o->unk460;
-    }
-    if (o->unk468 == 0) {
-        o->unk464 = o->unk460;
-    }
-    func_00008588((OskInputBox *)(o));
-    switch (mode) {
-    case 0:
-        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
-            o->unk470 = 0;
-        }
-        break;
-    case 1:
-    case 2:
-    case 3:
-        if (o->unk47C == 0 || OSK_MODE_DEF[o->unk438].unk10 == 0) {
-            o->unk470 = 0;
-            o->unk46C = o->unk460;
-        }
-        if (o->unk468 > 0) {
-            o->text418->AddAttr((paf::PhTextAttrType) 0, o->unk464, o->unk468);
-        }
-        if (o->unk470 > 0) {
-            o->text418->AddAttr((paf::PhTextAttrType) 1, o->unk46C, o->unk470);
-        }
-        break;
-    }
-    func_00009C00(o->text418->GetTextLength(), o->unk460);
-}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
@@ -2619,9 +2571,7 @@ s32 func_0000B1C0(OskEdit *o, s32 max) {
     }
     return max;
 }
-#endif
 
-#if FW_VERSION < 201
 VWStr *func_000088B0(VWStr *s, u32 pos, u32 n) {
     u32 avail = s->len - pos;
     u32 cnt = n;
