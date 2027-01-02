@@ -6187,7 +6187,71 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_000079C8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_0000305C);
+/* the address range that the segments of a ~PSP file span */
+static inline void calcCodeSize(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo) {
+    u32 end;
+    s32 i;
+
+    if (execInfo->execAttribute & 2)
+        execInfo->elfType = 3;
+    else
+        execInfo->elfType = 1;
+    execInfo->topAddr = hdr->segAddress[0];
+    execInfo->modCodeSize = 0;
+    end = 0;
+    for (i = 0; i < hdr->nSegments; i++) {
+        if (hdr->segAddress[i] < execInfo->topAddr)
+            execInfo->topAddr = hdr->segAddress[i];
+        if (end < hdr->segAddress[i] + hdr->segSize[i])
+            end = hdr->segAddress[i] + hdr->segSize[i];
+    }
+    execInfo->modCodeSize = end - execInfo->topAddr;
+}
+
+s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
+{
+    u32 buf[4];
+
+    execInfo->isDecrypted = 0;
+    if (((u32)hdr & 0x3F) != 0) {
+        execInfo->elfType = -1;
+        return 0x80020148;
+    }
+    if (hdr->magic == 0x5053507E) {
+        execInfo->execSize = hdr->pspSize;
+        if (hdr->decryptMode == 0)
+            execInfo->modInfoAttribute = hdr->modAttribute & ~0x1E00;
+        else
+            execInfo->modInfoAttribute = hdr->modAttribute;
+        execInfo->decSize = hdr->elfSize;
+        execInfo->execSize = hdr->pspSize;
+        execInfo->execAttribute = hdr->compAttribute;
+        execInfo->entryAddr = hdr->entry;
+        if (hdr->modInfoOffset < 0) {
+            if (hdr->decryptMode != 0)
+                execInfo->isKernelMod = 1;
+            else
+                execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = BITS(hdr->modInfoOffset, 0, 31);
+        } else {
+            execInfo->isKernelMod = 0;
+            execInfo->moduleInfoOffset = hdr->modInfoOffset;
+        }
+        execInfo->bssSize = hdr->bssSize;
+        if (execInfo->modeAttribute & 1) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        if ((execInfo->execAttribute & 1) && execInfo->topAddr == 0) {
+            calcCodeSize(hdr, execInfo);
+            return 0;
+        }
+        return func_00004630(hdr, execInfo, buf);
+    } else {
+        execInfo->execSize = 0;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
 #endif

@@ -76,6 +76,9 @@ typedef struct {
     s16 segAlign[4]; /* 0x3C */
     u32 segAddress[4]; /* 0x44 */
     u32 segSize[4]; /* 0x54 */
+    u32 unk64[6];
+    u8 decryptMode; /* 0x7C (uOFW name) */
+    u8 unk7D[3];
 } PspHeader;
 
 /* loadcore exec file info (1.00 copy in loadelf.c). Offsets 0x8, 0x10, 0x20, 0x28, 0x34-0x3C, 0x48-0x58, 0x70-0x80 confirmed in the 1.00 asm;
