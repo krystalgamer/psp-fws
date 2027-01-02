@@ -90,3 +90,5 @@ sceSysregAudioClkSelect = 0x00002A80; // type:func
 sceSysregAudioClkoutClkSelect = 0x00002A88; // type:func
 sceSysregAudioIoEnable = 0x00002A90; // type:func
 sceSysregAudioClkoutIoEnable = 0x00002AA0; // type:func
+audioInputThread = 0x000020A4; // type:func rom:0x2124
+audioInputSetup = 0x000025C8; // type:func rom:0x2648
