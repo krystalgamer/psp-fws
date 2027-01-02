@@ -252,14 +252,6 @@ void Class_00011890_D0(Class_00011890 *p)
 
 /* this TU's vtables (D_x = vtable + 8) */
 __asm__(".section .rodata\n.space 8\n.previous");  /* _ZTV14Class_00011860: offset-to-top, RTTI */
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011880);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -413,8 +405,9 @@ void Class_00011890_D0(Class_00011890 *p)
     p->Class_00011890::~Class_00011890();
     operator delete(p);
 }
+#endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 100 || FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
@@ -465,13 +458,13 @@ s32 func_00001110(const char *path, u32 cluster)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000010C8(s32 arg0, u32 arg1) {
     return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000014BC(GameLoadJob *job, s32 jobId)
 {
     s32 type;
@@ -521,7 +514,7 @@ s32 func_000014BC(GameLoadJob *job, s32 jobId)
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 150
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011860);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011870);
@@ -531,7 +524,7 @@ INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011880);
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* the size of a directory's files in clusters of the memory stick, plus the space of its entries */
 s32 func_000010F0(const char *path, u32 cluster)
 {
@@ -568,7 +561,7 @@ s32 func_000010F0(const char *path, u32 cluster)
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 s32 func_00001278(GameLoadJob *job, s32 jobId)
 {
     s32 type;
@@ -674,6 +667,7 @@ s32 func_00001274(GameLoadJob *job, s32 jobId)
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 {
     if (canceled == 0) {
@@ -797,8 +791,9 @@ void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err)
     D_0001167C--;
     vsh::BusyIcon_Dec();
 }
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00001C4C(GameListEntry *e, s32 jobId)
 {
     u32 tex0Size;
@@ -914,7 +909,7 @@ s32 func_00001C4C(GameListEntry *e, s32 jobId)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00001CC8(GameListEntry *e, s32 jobId)
 {
     u32 tex0Size;
@@ -1041,42 +1036,49 @@ s32 func_00001CC8(GameListEntry *e, s32 jobId)
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011980);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011990);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119A0);
+#endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00010B38);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011DDC);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119C4);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119D0);
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011140);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011E08);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_000119F8);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A08);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A18);
+#endif
 
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00010B38);
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A28);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A30);
@@ -1084,8 +1086,9 @@ INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A30);
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A3C);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011A4C);
+#endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00001D9C(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 {
     s32 v;
@@ -1173,7 +1176,7 @@ void func_00001D9C(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 {
     s32 v;
@@ -1261,7 +1264,7 @@ void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s1;
 
@@ -1279,7 +1282,7 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     paf::View *temp_s1;
 
@@ -1297,6 +1300,7 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* starts the load jobs of the visible entries, the focused one first */
 #if FW_VERSION < 150
 void func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
@@ -1456,19 +1460,6 @@ void func_00002A60(paf::PhWidget *w, GameTimerCb cb, void *arg)
     D_000115B0.CancelJobs();
 }
 
-#if FW_VERSION >= 150
-void func_00002A98(s32 arg0, GpEvent *arg1) {
-    if (D_00012A80 == 0) {
-        if (arg1->code == 0x401) {
-            if (arg1->param == 0) {
-                func_00002A60((paf::PhWidget *) arg0, func_00002918, 0);
-            }
-        }
-    }
-}
-#endif
-
-#if FW_VERSION < 150
 void func_00002A98(s32 arg0, GpEvent *arg1) {
     if (D_00011DA0 == 0) {
         if (arg1->code == 0x401) {
@@ -1478,7 +1469,6 @@ void func_00002A98(s32 arg0, GpEvent *arg1) {
         }
     }
 }
-#endif
 
 void func_00002ADC(paf::PhWidget *w, bool start)
 {
@@ -1497,8 +1487,9 @@ void func_00002B1C(paf::PhWidget *w, GameTimerCb cb, void *arg)
 s32 func_00002B38(void) {
     return D_0001167C;
 }
+#endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 u8 func_00002D00(void) {
     return D_00012A98;
 }
@@ -1508,7 +1499,6 @@ u8 func_00002D00(void) {
 u8 func_00002D08_v150(void) {
     return D_00012A98;
 }
-#endif
 #endif
 
 #if FW_VERSION == 100

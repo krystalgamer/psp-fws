@@ -298,7 +298,7 @@ void func_000031CC(void) {
 extern "C" void func_00003438(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
-        ((paf::View *) D_00012984)->PlaySound(D_00011DDC);
+        ((paf::View *) D_00012094)->PlaySound(D_00011DDC);
         func_00002A60(w, func_00002880, 0);
         if (D_000115B0.unk08 > 0) {
             s32 f = D_00011674_v100->GetFocus();
@@ -449,7 +449,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00003698);
 extern "C" void func_000038FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (!((e->unk8 >> 8) & 0x80)) {
-        ((paf::View *) D_00012984)->PlaySound(D_00011DDC);
+        ((paf::View *) D_00012094)->PlaySound(D_00011DDC);
         func_00002A60(w, func_00002880, 0);
         if (D_000115B0.unk08 > 0) {
             s32 f = D_00011674_v100->GetFocus();
@@ -1052,7 +1052,7 @@ void func_000043D4(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000043D4(void) {
     func_00006768();
-    ((paf::View *) (D_00012984))->paf::View::PlaySound((char const*) (&D_00010C3C));
+    ((paf::View *) (D_00012094))->paf::View::PlaySound((char const*) (&D_00010C3C));
     vsh::ShowButtonNavigation_Back((bool) 0);
     func_000042D8();
 }
@@ -1271,7 +1271,7 @@ void func_00004A54(s32 result, paf::PhWidget *plane)
 #elif FW_VERSION == 103
         ((paf::View *) D_00012094)->PlaySound(D_00010C3C);
 #else
-        ((paf::View *) D_00012984)->PlaySound(D_00010C3C);
+        ((paf::View *) D_00012094)->PlaySound(D_00010C3C);
 #endif
         func_000042D8();
     }
@@ -2083,7 +2083,7 @@ extern "C" void func_00005C68(paf::PhWidget *w)
             func_000071AC(3);
         } else {
             w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E54, 0);
-            D_00012A80 = 0;
+            D_00011DA0 = 0;
             vsh::OptionMenu::Show();
             GameSetBackString8(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Enter(false);
@@ -2092,7 +2092,7 @@ extern "C" void func_00005C68(paf::PhWidget *w)
         }
     } else {
         w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E54, 0);
-        D_00012A80 = 0;
+        D_00011DA0 = 0;
         vsh::OptionMenu::Show();
         GameSetBackString8(vsh::GetString_Back((Locale) -1));
         vsh::ShowButtonNavigation_Enter(false);
@@ -2103,7 +2103,7 @@ extern "C" void func_00005C68(paf::PhWidget *w)
 
 extern "C" void func_00005E54(void *w, paf::PhEvent *ev)
 {
-    if (D_00012A80 != 0) {
+    if (D_00011DA0 != 0) {
         return;
     }
     if (((u16 *) ev)[2] == 0x401 && ev->unkC == 0) {
@@ -2285,7 +2285,7 @@ void func_000059D4(s32 mode)
         D_0001157C.callbacks->unk18(10);
         func_0000577C(root);
 #else
-        D_00012A80 = 1;
+        D_00011DA0 = 1;
         ((void (*)(s32)) ((void **) D_0001157C.callbacks)[7])(10);
         func_00005C68(root);
 #endif
@@ -2607,7 +2607,7 @@ extern const char D_AuthRco_6128[] = "flash0:/vsh/resource/auth_plugin.rco";
 
 extern "C" void func_00006128(paf::PhWidget *w)
 {
-    D_00012A80 = 0;
+    D_00011DA0 = 0;
     D_00012AC0 = 0;
     if (D_0001157C.unk10->unk5C(w) == 0) {
         return;
@@ -2651,7 +2651,7 @@ extern "C" void func_00006128(paf::PhWidget *w)
             paf::View::Load(param, (void (*)(paf::View *)) func_00005978);
         } else {
             w->SetCallBack(0x80004, 0, 0);
-            D_00012A80 = 1;
+            D_00011DA0 = 1;
             ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(10);
             func_00005C68(scene);
         }
