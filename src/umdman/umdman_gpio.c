@@ -134,7 +134,7 @@ s32 func_0000A024(void) {
         func_0000A364_v150();
         return 0;
     }
-    if (likely(func_0000B620(0) != 0)) {
+    if (func_0000B620(0) != 0) {
         sceAtaSetIntrStateFlag(2);
         func_0000DBC0(2, -1);
     } else {
@@ -157,7 +157,7 @@ s32 func_0000A024(void) {
         func_0000A344();
         return 0;
     }
-    if (likely(func_0000B620(0) != 0)) {
+    if (func_0000B620(0) != 0) {
         sceAtaSetIntrStateFlag(2);
         func_0000DBC0(2, -1);
     } else {
@@ -886,7 +886,7 @@ s32 module_reboot_before(void) {
     func_0000DBC0(8, -1);
     sceKernelCpuResumeIntr(intr);
     sceKernelWaitEventFlag(evf, 4, 0x21, &bits, NULL);
-    if (unlikely(func_00002714() != 0)) {
+    if (func_00002714() != 0) {
         if (func_00009CAC() == 1) {
             func_0000B954(0);
             func_00005E08();
@@ -919,7 +919,7 @@ s32 module_reboot_before(void) {
     func_0000DBC0(8, -1);
     sceKernelCpuResumeIntr(intr);
     sceKernelWaitEventFlag(evf, 4, 0x21, &bits, NULL);
-    if (unlikely(func_00002714() != 0)) {
+    if (func_00002714() != 0) {
         if (func_00009CAC() == 1) {
             func_0000B954(0);
             func_00005E08();
@@ -1270,7 +1270,7 @@ s32 func_0000BA94(void) {
 
 #if FW_VERSION < 152
 s32 func_0000BB74(s32 state) {
-    if (likely(state != 0)) {
+    if (state != 0) {
         func_0000DBC0(0x100, -1);
     } else if (func_0000B620(0) == 1) {
         func_0000BFF0(2);

@@ -4159,7 +4159,7 @@ out:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102 || FW_VERSION == 103
 s32 func_000090CC(SceUmdDrive *drive) {
     s32 ret;
 
@@ -4187,9 +4187,7 @@ s32 sceUmdManProbeRemainIcache(SceUmdDrive *drive) {
         ;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
     s32 ret = 0x80010016;
 
@@ -4412,9 +4410,7 @@ found: /* shared exit inside the first if: reproduces the original source */
     }
     return 0x8021101D;
 }
-#endif
 
-#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D380);
 
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D388);
@@ -4482,149 +4478,7 @@ INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D650);
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D658);
 
 INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010D68);
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D380);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D388);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D394);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D39C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3AC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3C0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3D0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3E0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3F0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D400);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D410);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D424);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D42C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D440);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D450);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D468);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D47C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D490);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010C90);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D598);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5A8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5B8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5C8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5DC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5EC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5FC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D60C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D61C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D62C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D640);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D648);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D650);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D658);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010D68);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D380);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D388);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D394);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D39C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3AC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3C0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3D0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3E0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D3F0);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D400);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D410);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D424);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D42C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D440);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D450);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D468);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D47C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D490);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010C90);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D598);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5A8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5B8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5C8);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5DC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5EC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D5FC);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D60C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D61C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D62C);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D640);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D648);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D650);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_0000D658);
-
-INCLUDE_RODATA("nonmatchings/umdman_004AA4", D_00010D68);
-#endif
-
-#if FW_VERSION < 150
 /* SPK DMA list for command 10 (data in up to three buffers; mode is the bit mask of those present) and 8 (MKI);
    unused entries point behind the last buffer */
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode) {
