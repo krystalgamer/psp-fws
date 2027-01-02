@@ -88,3 +88,6 @@ sceKernelApplyElfRelSection = 0x000059A8; // type:func
 sceKernelApplyPspRelSection = 0x00005BD4; // type:func
 loadrelelf_new = 0x00005518; // type:func
 loadrelelf = 0x00005EAC; // type:func
+g_bootFlags = 0x00017128;
+D_00019100 = 0x00019100;
+D_0001927C = 0x0001927C;

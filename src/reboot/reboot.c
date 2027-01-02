@@ -76,7 +76,7 @@ typedef struct RebootEntry {
     u32 nameOffset;
     u8 *buf;
     u32 size;
-    u8 *loadAddr;
+    void *loadAddr;
     u32 unk10;
     u32 unk14;
     u32 unk18[2];
@@ -91,13 +91,59 @@ typedef struct RebootParam {
     u32 unk14;          /* 0x14 */
     u32 unk18;
     u32 unk1C;
-    void *unk20;
+    unsigned long unk20;
     u32 unk24[2];
     u32 unk2C;          /* 0x2C */
     u32 unk30;
     u32 unk34;
     char *unk38;        /* 0x38 */
 } RebootParam;
+
+extern const char D_0001484C[];
+extern const char D_0001486C[];
+
+/* start parameter of sysmem */
+typedef struct {
+    u32 unk0;
+    void *unk4;
+    u32 memSize;        /* 0x08 */
+    u32 part0Addr;      /* 0x0C: memory partitions */
+    u32 part0Size;      /* 0x10 */
+    u32 part1Addr;      /* 0x14 */
+    u32 part1Size;      /* 0x18 */
+    u32 part2Addr;      /* 0x1C */
+    u32 part2Size;      /* 0x20 */
+    void *part3Addr;    /* 0x24 */
+    u32 part3Size;      /* 0x28 */
+    u32 unk2C;
+    u32 unk30;
+    u32 unk34;
+    u32 unk38;
+    u32 flags;          /* 0x3C */
+    u32 unk40;
+    u32 unk44;
+    unsigned long unk48;
+    void (*callback)(void *p, s32 c);       /* 0x4C */
+    u32 unk50;          /* size of the second module */
+    unsigned long nextParam; /* 0x54: parameter of the second module */
+} RbSysMemParam;
+
+typedef struct {
+    u32 unk0[0x10];
+    void *importsInfo; /* 0x40 */
+    u32 importsSize;   /* 0x44 */
+    void *stackTop;    /* 0x48 */
+    void *execInfo0;   /* 0x4C */
+    void *execInfo1;   /* 0x50 */
+    u32 unk54[4];
+    void *decryptFn;   /* 0x64 */
+} RbSysParam;
+
+extern u32 g_bootFlags; /* name inferred: set by "!d" in the boot configuration */
+s32 kactivate(RebootParam *bootParam, s32 idx, RbSysParam *sysParam);
+extern RbSysMemParam D_00019100;
+extern RbSysParam D_0001927C;
+extern u32 D_0001712C;
 
 typedef struct RebootArg {
     u32 unk0;
@@ -120,7 +166,7 @@ typedef struct RebootState {
 
 extern RebootState D_00018BDC;
 
-void func_000044D0(void);
+void func_000044D0(void *p, s32 c);
 s32 func_00000450(u32 *, char *, char *, char *);
 s32 bootprx(RebootParam *);
 char *strncpy(char *, const char *, u32);
@@ -350,7 +396,6 @@ typedef struct {
     s32 unk18;                   /* 0x18 */
 } SceRebootBoot100;
 
-extern u32 D_00014CD8;
 extern char D_00016BA8[];
 extern char D_00016D24[];
 extern SceRebootBtcnfEntry D_00016EA4;
@@ -382,7 +427,7 @@ s32 func_00000784(SceRebootBoot100 *param, SceRebootBtcnfEntry *info) {
             p++;
             if (*p == 'd') {
                 p++;
-                D_00014CD8 = func_00000684(&p);
+                g_bootFlags = func_00000684(&p);
             }
         } else if (*p != '#') {
             s32 pct;
@@ -609,7 +654,56 @@ void func_00000E4C(u32 entry, s32 argSize, void *argp, u32 sp) {
         : : "r"(entry), "r"(argSize), "r"(argp), "r"(sp) : "$2");
 }
 #else
-INCLUDE_ASM("nonmatchings/reboot", bootprx);
+/* fill in the start parameters of sysmem and of the reboot module and start both */
+s32 bootprx(RebootParam *param) {
+    RebootEntry *sysmem;
+    RebootEntry *next;
+    u32 flags;
+    s32 intr;
+
+    D_00019100.unk4 = param->memBase;
+    D_00019100.part0Size = 0x300000;
+    D_00019100.part1Size = 0x100000;
+    D_00019100.part2Size = 0x400000;
+    D_00019100.unk34 = 3;
+    D_00019100.unk30 = 0;
+    D_00019100.unk38 = 6;
+    flags = param->unk2C | g_bootFlags;
+    D_00019100.part0Addr = (u32)param->memBase;
+    D_00019100.part1Addr = 0x88300000;
+    D_00019100.part2Addr = 0x08400000;
+    D_00019100.flags = flags;
+    D_00019100.unk2C = 0;
+    D_00019100.part3Addr = (void *)0x08800000;
+    sysmem = &param->list[0];
+    if (flags & 0x400) {
+        param->memSize = 0x03800000;
+        D_00019100.part3Size = 0x03000000;
+    } else {
+        param->memSize = 0x02000000;
+        D_00019100.part3Size = 0x01800000;
+    }
+
+    next = &sysmem[1];
+    D_00019100.memSize = param->memSize;
+    D_00019100.unk40 = D_0001712C;
+    D_00019100.unk48 = param->unk20;
+    D_00019100.unk44 = param->unk1C;
+    D_00019100.unk50 = next->size;
+    D_00019100.callback = func_000044D0;
+    sysmem->loadAddr = param->memBase;
+    D_00019100.nextParam = (unsigned long)&D_0001927C;
+
+    intr = func_00002C2C();
+    kactivate(param, 0, (RbSysParam *)&D_00019100);
+    next->loadAddr = (u8 *)D_0001927C.unk0[10];
+    kactivate(param, 1, &D_0001927C);
+    func_00002C58(intr);
+
+    Kprintf(D_0001484C, D_0001486C, "bootprx", 0x2B8);
+    sceKernelAssert(0, 0);
+    return 0;
+}
 
 /* switch to the new stack and jump to the module entry; the new $sp is computed in $2 and lost, as the asm does
    not tell the compiler that it uses $2 */
@@ -738,51 +832,12 @@ INCLUDE_RODATA("nonmatchings/reboot", D_0001484C);
 
 INCLUDE_RODATA("nonmatchings/reboot", D_0001486C);
 
-/* start parameter of sysmem */
-typedef struct {
-    u32 unk0;
-    void *unk4;
-    u32 memSize;        /* 0x08 */
-    u32 part0Addr;      /* 0x0C: memory partitions */
-    u32 part0Size;      /* 0x10 */
-    u32 part1Addr;      /* 0x14 */
-    u32 part1Size;      /* 0x18 */
-    u32 part2Addr;      /* 0x1C */
-    u32 part2Size;      /* 0x20 */
-    void *part3Addr;    /* 0x24 */
-    u32 part3Size;      /* 0x28 */
-    u32 unk2C;
-    u32 unk30;
-    u32 unk34;
-    u32 unk38;
-    u32 flags;          /* 0x3C */
-    u32 unk40;
-    u32 unk44;
-    void *unk48;
-    u32 callback;       /* 0x4C */
-    u32 unk50;          /* size of the second module */
-    void *nextParam;    /* 0x54: parameter of the second module */
-} RbSysMemParam;
-
-typedef struct {
-    u32 unk0[0x10];
-    void *importsInfo; /* 0x40 */
-    u32 importsSize;   /* 0x44 */
-    void *stackTop;    /* 0x48 */
-    void *execInfo0;   /* 0x4C */
-    void *execInfo1;   /* 0x50 */
-    u32 unk54[4];
-    void *decryptFn;   /* 0x64 */
-} RbSysParam;
-
 typedef struct {
     SceLoadCoreExecFileInfo info;
     u8 pad[0xC0 - sizeof(SceLoadCoreExecFileInfo)];
 } RbExecFileInfo;
 
 extern RbExecFileInfo D_00019408[2];
-extern const char D_0001484C[];
-extern const char D_0001486C[];
 s32 sceKernelCheckExecFile(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo);
@@ -852,10 +907,6 @@ s32 kactivate(RebootParam *bootParam, s32 idx, RbSysParam *sysParam) {
 }
 
 #if FW_VERSION == 100
-extern RbSysMemParam D_00016CA8;
-extern RbSysParam D_00016E24;
-extern u32 D_00014CDC;
-
 /* fill in the start parameters of sysmem and of the reboot module and start both */
 s32 bootprx(RebootParam *param) {
     RebootEntry *sysmem;
@@ -863,43 +914,43 @@ s32 bootprx(RebootParam *param) {
     u32 flags;
     s32 intr;
 
-    D_00016CA8.unk4 = param->memBase;
-    D_00016CA8.part0Size = 0x300000;
-    D_00016CA8.part1Size = 0x100000;
-    D_00016CA8.part2Size = 0x400000;
-    D_00016CA8.unk34 = 3;
-    D_00016CA8.unk30 = 0;
-    D_00016CA8.unk38 = 6;
-    flags = param->unk2C | D_00014CD8;
-    D_00016CA8.part0Addr = (u32)param->memBase;
-    D_00016CA8.part1Addr = 0x88300000;
-    D_00016CA8.part2Addr = 0x08400000;
-    D_00016CA8.flags = flags;
-    D_00016CA8.unk2C = 0;
-    D_00016CA8.part3Addr = (void *)0x08800000;
+    D_00019100.unk4 = param->memBase;
+    D_00019100.part0Size = 0x300000;
+    D_00019100.part1Size = 0x100000;
+    D_00019100.part2Size = 0x400000;
+    D_00019100.unk34 = 3;
+    D_00019100.unk30 = 0;
+    D_00019100.unk38 = 6;
+    flags = param->unk2C | g_bootFlags;
+    D_00019100.part0Addr = (u32)param->memBase;
+    D_00019100.part1Addr = 0x88300000;
+    D_00019100.part2Addr = 0x08400000;
+    D_00019100.flags = flags;
+    D_00019100.unk2C = 0;
+    D_00019100.part3Addr = (void *)0x08800000;
     sysmem = &param->list[0];
     if (flags & 0x400) {
         param->memSize = 0x03800000;
-        D_00016CA8.part3Size = 0x03000000;
+        D_00019100.part3Size = 0x03000000;
     } else {
         param->memSize = 0x02000000;
-        D_00016CA8.part3Size = 0x01800000;
+        D_00019100.part3Size = 0x01800000;
     }
 
-    next = &sysmem[1];
     sysmem->loadAddr = param->memBase;
-    D_00016CA8.memSize = param->memSize;
-    D_00016CA8.unk40 = D_00014CDC;
-    D_00016CA8.unk44 = param->unk1C;
-    D_00016CA8.unk50 = next->size;
-    D_00016CA8.unk48 = param->unk20;
-    D_00016CA8.nextParam = &D_00016E24;
-    D_00016CA8.callback = (u32)func_000044D0;
+    next = &sysmem[1];
+    D_00019100.memSize = param->memSize;
+    D_00019100.unk40 = D_0001712C;
+    D_00019100.unk44 = param->unk1C;
+    D_00019100.unk48 = param->unk20;
+    D_00019100.unk50 = next->size;
+    D_00019100.nextParam = (unsigned long)&D_0001927C;
+    D_00019100.callback = func_000044D0;
 
     intr = func_00002C2C();
-    kactivate(param, 0, (RbSysParam *)&D_00016CA8);
-    next->loadAddr = (u8 *)D_00016E24.unk0[10];
-    kactivate(param, 1, &D_00016E24);
+    kactivate(param, 0, (RbSysParam *)&D_00019100);
+    next->loadAddr = (u8 *)D_0001927C.unk0[10];
+    kactivate(param, 1, &D_0001927C);
     func_00002C58(intr);
 
     Kprintf(D_0001484C, D_0001486C, "bootprx", 0x2B8);
