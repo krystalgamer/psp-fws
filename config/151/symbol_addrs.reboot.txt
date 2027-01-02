@@ -95,3 +95,5 @@ sceKernelMemset = 0x00001E20; // type:func
 sceKernelMemset32 = 0x00002050; // type:func
 sceKernelMemmove = 0x00002294; // type:func
 sceKernelFillBlock64 = 0x00002B44; // type:func
+__udivdi3 = 0x00013AD8; // type:func
+__umoddi3 = 0x0001404C; // type:func
