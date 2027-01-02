@@ -310,3 +310,5 @@ func_00055CD8_h = 0x00055CD8; // type:func
 func_00051C04 = 0x00055D54; // type:func
 func_0005268C = 0x0005268C; // type:func
 _Z13func_0003E844i = 0x00042458; // type:func
+func_00022898 = 0x00023F30; // type:func
+func_00022A64 = 0x000240FC; // type:func
