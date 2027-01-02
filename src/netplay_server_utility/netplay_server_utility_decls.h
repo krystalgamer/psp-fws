@@ -20,6 +20,7 @@ typedef struct NsuPageMgr {
     s32 unk14;
     s32 unk18;
     s32 unk1C;
+    s32 unk20[3];           /* the page stack */
 } NsuPageMgr;
 
 
@@ -248,6 +249,7 @@ struct Unk_func_000032C0_0 {
     paf::View *unk4;
     u8 pad8[0x14];
     s32 unk1C;
+    s32 unk20[3];
 };
 
 struct Unk_func_00003514_0 {
