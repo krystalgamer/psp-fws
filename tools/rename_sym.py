@@ -6,12 +6,15 @@
 VERS is a comma list of config versions (default: every version of MODULE).
 For each version, a `OLD = 0x...;` line in config/<v>/symbol_addrs.<mod>.txt is
 renamed; an auto name (D_/func_XXXXXXXX, address = suffix) that the version's
-asm uses gets a new `NEW = 0xXXXXXXXX;` line instead. OLD is renamed to NEW in
+asm uses gets a new `NEW = 0xXXXXXXXX;` line instead. A name pinned only in
+func_starts.<mod>.txt is renamed there (its address need not be the suffix). OLD is renamed to NEW in
 the module's source directories (c/h/json), so a shared source may use NEW for
 all versions once every version that resolves OLD has been renamed. Every
 version is re-split and rebuilt; on any mismatch everything is restored.
 INCLUDE_RODATA entries are renamed too (the re-split writes NEW.s), unless versions
 outside VERS still include the data under OLD.
+The decls header is regenerated from its json store only if it still agrees with the store; a header
+edited by hand is renamed as text.
 """
 import argparse
 import re
@@ -77,15 +80,20 @@ def main():
         for v in vers:
             p = ROOT / "config" / v / f"symbol_addrs.{mod}.txt"
             t = new.get(p, "")
-            has_old = re.search(rf"^\s*{old}\s*=", t, re.M) or (
+            fs = ROOT / "config" / v / f"func_starts.{mod}.txt"
+            pins = new.get(fs, fs.read_text() if fs.exists() else "")
+            pinned = re.search(rf"^\s*{old}\s*=", pins, re.M)
+            has_old = pinned or re.search(rf"^\s*{old}\s*=", t, re.M) or (
                 AUTO.match(old) and any(old in s.read_text() for s in (ROOT / "tmp/asm" / v / mod).rglob("*.s")))
             if not has_old:
                 print(f"{v}: {old} not found, skipped")
                 continue
-            if re.search(rf"^\s*{nw}\s*=", t, re.M):
+            if re.search(rf"^\s*{nw}\s*=", t, re.M) or pinned and re.search(rf"^\s*{nw}\s*=", pins, re.M):
                 sys.exit(f"{v}: {nw} already defined")
             if re.search(rf"^\s*{old}\s*=", t, re.M):
                 new[p] = re.sub(rf"^(\s*){old}(\s*=)", rf"\g<1>{nw}\g<2>", t, flags=re.M)
+            elif pinned:
+                pass  # the pin is renamed below; the address is the pin's, not the suffix of the auto name
             elif AUTO.match(old) and any(old in s.read_text() for s in (ROOT / "tmp/asm" / v / mod).rglob("*.s")):
                 addr = int(AUTO.match(old)[1], 16)
                 if re.search(rf"=\s*0x0*{addr:X};", t, re.M | re.I):
@@ -103,7 +111,6 @@ def main():
             else:
                 print(f"{v}: {old} not found, skipped")
                 continue
-            fs = ROOT / "config" / v / f"func_starts.{mod}.txt"
             if fs.exists():
                 ft = new.setdefault(fs, texts.setdefault(fs, fs.read_text()))
                 new[fs] = re.sub(rf"^(\s*){old}(\s*=)", rf"\g<1>{nw}\g<2>", ft, flags=re.M)
@@ -246,6 +253,19 @@ def main():
         if p.suffix == ".json" and p.name.endswith("_decls.json") and t != texts[p]:
             m = p.name[:-len("_decls.json")]
             structify.SRC[m] = p.parent
+            h = p.parent / f"{m}_decls.h"
+            cxx = any("/* lang: c++ */" in t2 for p2, t2 in texts.items() if p2.suffix == ".c" and p2.parent == p.parent)
+            if h in texts and "\n".join(structify.decls_body(m, json.loads(texts[p]), cxx)).strip() not in texts[h]:
+                print(f"{h.name}: does not agree with {p.name}, renamed as text, not regenerated")
+                seen, out = set(), []
+                for line in h.read_text().split("\n"):
+                    if any(re.search(rf"\b{n}\b", line) for n in src_renames.values()) and line.endswith(";"):
+                        if line in seen:  # OLD and NEW were both declared
+                            continue
+                        seen.add(line)
+                    out.append(line)
+                h.write_text("\n".join(out))
+                continue
             structify.write_decls(m, json.loads(t))
     r = subprocess.run(["tools/regress.sh"] + [f"{v}:{mod}" for v in allv], cwd=ROOT, capture_output=True, text=True)
     bad = [l for l in r.stdout.splitlines() if ": OK" not in l]
