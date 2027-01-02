@@ -4,290 +4,243 @@
 #include "common.h"
 #include "m2c_macros.h"
 
-typedef struct SceNetAdhocMatchingCtx {
-    struct SceNetAdhocMatchingCtx *next;
-    s32 id;
-    s32 running;
-    s32 mode;
-    s32 maxPeers;
-    u16 port;
-    u16 pad16;
-    u32 bufSize;
-    u32 unk1C;
-    u32 helloDelay;
-    u32 pingDelay;
-    s32 initCount;
-    u32 msgDelay;
-    void (*handler)(s32, s32, u8 *, s32, void *);
+/* Names of types, constants and _sce_pspnet_pmp_* functions: the PSVita ePSP 6.61 reimplementation
+ * (shoui520/psp2, used with permission), reworked; layouts checked in this module. g_* names are inferred. */
+/* Error codes */
+#define MATCHING_ERR_PDP_WOULDBLOCK      ((s32)0x80410709)
+#define MATCHING_ERR_INVALID_MODE        0x80410801
+#define MATCHING_ERR_INVALID_MAXNUM      0x80410803
+#define MATCHING_ERR_RXBUF_TOO_SHORT     0x80410804
+#define MATCHING_ERR_INVALID_OPTLEN      0x80410805
+#define MATCHING_ERR_INVALID_ARG         0x80410806
+#define MATCHING_ERR_INVALID_ID          0x80410807
+#define MATCHING_ERR_ID_NOT_AVAIL        0x80410808
+#define MATCHING_ERR_NO_SPACE            0x80410809
+#define MATCHING_ERR_IS_RUNNING          0x8041080A
+#define MATCHING_ERR_NOT_RUNNING         0x8041080B
+#define MATCHING_ERR_UNKNOWN_TARGET      0x8041080C
+#define MATCHING_ERR_TARGET_NOT_READY    0x8041080D
+#define MATCHING_ERR_EXCEED_MAXNUM       0x8041080E
+#define MATCHING_ERR_REQUEST_IN_PROGRESS 0x8041080F
+#define MATCHING_ERR_ALREADY_ESTABLISHED 0x80410810
+#define MATCHING_ERR_BUSY                0x80410811
+#define MATCHING_ERR_ALREADY_INITIALIZED 0x80410812
+#define MATCHING_ERR_NOT_INITIALIZED     0x80410813
+#define MATCHING_ERR_PORT_IN_USE         0x80410814
+
+/* MatchingCtx.mode */
+#define MATCHING_MODE_HOST   1
+#define MATCHING_MODE_CLIENT 2
+#define MATCHING_MODE_PTP    3
+
+/* MatchingPeer.state */
+#define PEER_STATE_IDLE        1
+#define PEER_STATE_JOIN_RECV   2
+#define PEER_STATE_ACCEPTED    3
+#define PEER_STATE_SELECT_SENT 4
+#define PEER_STATE_ESTABLISHED 5
+
+/* packet types */
+#define PKT_HELLO         1
+#define PKT_JOIN          2
+#define PKT_ACCEPT        3
+#define PKT_COMPLETE      4
+#define PKT_CANCEL        5
+#define PKT_KEEPALIVE     6
+#define PKT_KEEPALIVE_ACK 7
+#define PKT_BYE           8
+
+/* events passed to the handler */
+#define MATCHING_EV_HELLO       1
+#define MATCHING_EV_JOIN        2
+#define MATCHING_EV_LEFT        3
+#define MATCHING_EV_REJECT      4
+#define MATCHING_EV_CANCEL      5
+#define MATCHING_EV_ACCEPT      6
+#define MATCHING_EV_ESTABLISHED 7
+#define MATCHING_EV_TIMEOUT     8
+#define MATCHING_EV_ERROR       9
+#define MATCHING_EV_BYE         10
+
+/* MatchingMbxMsg.type */
+#define MBX_MSG_PACKET     1
+#define MBX_MSG_CTRL_RETRY 2
+#define MBX_MSG_KEEPALIVE  3
+#define MBX_MSG_HELLO      4
+
+typedef struct SceNetEtherAddr {
+    u8 data[6];
+} SceNetEtherAddr;
+
+typedef void (*SceNetAdhocMatchingHandler)(s32 id, s32 event, u8 *mac, s32 optLen, void *opt);
+
+struct MatchingPeer;
+
+/* message of the event mailbox; MBX_MSG_* */
+typedef struct MatchingMbxMsg {
+    void *next;                     /* 0x00 SceKernelMsgPacket */
+    u8 msgPriority;                 /* 0x04 */
+    u8 dummy[3];
+    s32 type;                       /* 0x08 */
+    struct MatchingPeer *peer;      /* 0x0C */
+    u32 flags;                      /* 0x10 1: queued */
+} MatchingMbxMsg;
+
+/* one peer; 0x5C bytes before 2.00 */
+typedef struct MatchingPeer {
+    struct MatchingPeer *next;      /* 0x00 */
+    s32 state;                      /* 0x04 PEER_STATE_* */
+    SceNetEtherAddr mac;            /* 0x08 */
+    u8 unkE[2];
+    u32 helloDelay;                 /* 0x10 from the peer's hello packet */
+    u32 pingDelay;                  /* 0x14 */
+    s32 rxLen;                      /* 0x18 received packet */
+    u8 *rxBuf;                      /* 0x1C */
 #if FW_VERSION >= 201
-    s32 unk34_v201;
+    s32 rxWireLen;                  /* 0x20 */
 #endif
-    s32 pdpId;
-    u32 evThid;
-    u32 mbxId;
-    s32 inputThid;
-    s32 helloLen;
-    u8 *helloBuf;
-    u8 pad4C[0x14];
-    s32 reqLen;
-    u8 *reqBuf;
-    s32 helloAlarmId;
-} SceNetAdhocMatchingCtx;
-
-typedef struct SceNetAdhocMatchingPeer {
-    struct SceNetAdhocMatchingPeer *next;
-    s32 state;
-    u8 mac[8];
-    u32 peerHelloDelay;
-    u32 peerPingDelay;
-    s32 rxLen;
-    u8 *rxBuf;
-    s32 optLen;
-    void *optBuf;
+    s32 optLen;                     /* 0x20 (2.01+: 0x24) */
+    void *optBuf;                   /* 0x24 */
+    MatchingMbxMsg rxMsg;           /* 0x28 */
+    MatchingMbxMsg ctrlAlarmMsg;    /* 0x3C */
+    s32 ctrlAlarmId;                /* 0x50 */
+    s32 pingRetry;                  /* 0x54 */
 #if FW_VERSION >= 201
-    u8 pad28[0x18];
-#else
-    u8 pad28[0x14];
+    s32 selectRetry;                /* 0x5C */
 #endif
-    u8 mbxHdr[8];
-    s32 msgType;
-    void *msgPeer;
-    s32 msgFlags;
-    s32 rexmtAlarmId;
-    s32 pingRetry;
+    s32 mbxId;                      /* 0x58 (2.01+: 0x60) ctx->mbxId */
+#if FW_VERSION >= 300
+    u8 unk64[0x24];
+    MatchingMbxMsg dataAlarmMsg;    /* 0x88 */
+    s32 dataAlarmId;                /* 0x9C */
+#endif
+} MatchingPeer;
+
+/* one matching object; 0x70 bytes before 2.00 */
+typedef struct MatchingCtx {
+    struct MatchingCtx *next;       /* 0x00 */
+    s32 id;                         /* 0x04 */
+    s32 running;                    /* 0x08 0: stopped, 1: stopping, 2: running */
+    s32 mode;                       /* 0x0C MATCHING_MODE_* */
+    s32 maxPeers;                   /* 0x10 */
+    u16 port;                       /* 0x14 */
+    s32 rxBufLen;                   /* 0x18 */
+    u8 *rxBuf;                      /* 0x1C */
+    u32 helloDelay;                 /* 0x20 */
+    u32 pingDelay;                  /* 0x24 */
+    s32 initCount;                  /* 0x28 */
+    u32 msgDelay;                   /* 0x2C */
+    SceNetAdhocMatchingHandler handler; /* 0x30 */
 #if FW_VERSION >= 201
-    s32 pad5C;
+    s32 minStack;                   /* 0x34 */
 #endif
-    u32 mbxId;
-#if FW_VERSION >= 201
-    u8 pad64[0x38];
-#else
-    u8 pad5C[0x40];
-#endif
-    s32 pingAlarmId;
-} SceNetAdhocMatchingPeer;
+    s32 pdpId;                      /* 0x34 (2.01+: 0x38) */
+    s32 eventThid;                  /* 0x38 */
+    s32 mbxId;                      /* 0x3C */
+    s32 inputThid;                  /* 0x40 */
+    s32 helloLen;                   /* 0x44 hello packet */
+    u8 *helloBuf;                   /* 0x48 */
+    MatchingMbxMsg helloMsg;        /* 0x4C */
+    s32 membersLen;                 /* 0x60 keep-alive request (member list) */
+    u8 *membersBuf;                 /* 0x64 */
+    s32 helloAlarmId;               /* 0x68 */
+    MatchingPeer *peers;            /* 0x6C */
+} MatchingCtx;
 
+/* entry of sceNetAdhocMatchingGetMembers' list */
+typedef struct MatchingMember {
+    struct MatchingMember *next;
+    u8 mac[6];
+} MatchingMember;
 
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define func_00002DEC memchr
-#endif
+typedef struct MatchingPktHeader {
+    u8 version;                     /* 1 */
+    u8 type;                        /* PKT_* */
+    u16 len;                        /* big endian */
+} MatchingPktHeader;
 
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define func_00002E98 memcmp
-#endif
+typedef struct SceKernelVplInfo {
+    u32 size;
+    char name[32];
+    u32 attr;
+    s32 poolSize;
+    s32 freeSize;
+    s32 numWaitThreads;
+} SceKernelVplInfo;
 
-#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define func_00002ED8 memcpy
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define func_00002E24 memmove
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
-#define func_00002F0C memset
-#endif
-
-struct Unk_func_0000113C_0 {
-    u8 pad0[0x3C];
-    u32 unk3C;
-    u32 unk40;
-};
-
-struct Unk_func_00002188_0 {
-    u8 pad0[0x38];
-    s32 unk38;
-};
-
-struct Unk_func_000023E8_0 {
-    u8 pad0[0x48];
-    s32 unk48;
-    void * unk4C;
-};
-
-struct Unk_func_00002420_0 {
-    u8 pad0[0x14];
-    u16 unk14;
-    u8 pad16[0x22];
-    s32 unk38;
-    u8 pad3C[0xC];
-    s32 unk48;
-    void * unk4C;
-};
-
-struct Unk_func_0000256C_0 {
-    u8 pad0[0x14];
-    u16 unk14;
-    u8 pad16[0x22];
-    s32 unk38;
-    u8 pad3C[0x28];
-    s32 unk64;
-    void * unk68;
-};
-
-struct Unk_func_00002648_0 {
-    u8 pad0[0x64];
-    s32 unk64;
-    void * unk68;
-};
-
-struct Unk_func_00002794_0 {
-    u8 pad0[0x38];
-    s32 unk38;
-    u8 pad3C[0x8];
-    u32 unk44;
-};
-
-struct Unk_func_000029F8_0 {
-    u8 pad0[0x2C];
-    u32 unk2C;
-};
-
-struct Unk_func_000029F8_1 {
-    u8 pad0[0x54];
-    s32 unk54;
-};
-
-struct Unk_func_00002AF4_0 {
-    u8 pad0[0x6C];
-    s32 unk6C;
-};
-
-struct Unk_func_00002B68_0 {
-    u8 pad0[0x54];
-    s32 unk54;
-};
-
-struct Unk_func_00002BB8_0 {
-    u8 pad0[0x6C];
-    s32 unk6C;
-};
-
-struct Unk_func_00002C08_0 {
-    u8 pad0[0x48];
-    s32 unk48;
-    void *unk4C;
-    s32 unk50;
-    s32 unk54;
-    u8 pad58[0x8];
-    u32 unk60;
-};
-
-struct Unk_func_00002C64_0 {
-    u8 pad0[0x48];
-    s32 unk48;
-    void *unk4C;
-    s32 unk50;
-    s32 unk54;
-    u8 pad58[0x8];
-    u32 unk60;
-};
-
-struct Unk_func_00002CC0_0 {
-    u8 pad0[0x40];
-    u32 unk40;
-    u8 pad44[0x14];
-    s32 unk58;
-    s32 unk5C;
-    s32 unk60;
-    u8 pad64[0x8];
-    s32 unk6C;
-};
-
-struct MatchingThreads {
-    u8 unk0[0x38];
-    s32 thid;   
-    s32 mbx;    
-};
-
-extern s32 D_000033F4;
-extern s32 D_000033F8;
-extern s32 D_00003404;
-extern M2C_UNK D_00003410;
-extern s32 D_00003454;
-extern s32 D_00003458;
-extern s32 D_00003A44;
-extern s32 D_00003A48;
-extern s32 D_00003DB0;
-extern s32 D_00003DB4;
-extern s32 D_00003DB8;
-extern s32 D_00003DC4;
-extern s32 D_00003DC8;
-extern s32 D_00004898;
-s32 func_000022A4(SceNetAdhocMatchingPeer *arg0);
-s32 func_00002374(void *arg0);
-extern M2C_UNK func_00002948;
-extern M2C_UNK func_000035DC;
-s32 pmp_rexmt_handler(void *arg0);
+extern MatchingCtx *g_ctx_list;
+extern s32 g_initialized;
+extern s32 g_last_ctx_id;
+extern s32 g_lock_sema;
+extern s32 g_lock_thid; /* owner of g_lock_sema */
+extern s32 g_pool_max_alloc;
+extern SceNetEtherAddr g_self_mac;
+extern s32 g_vpl_id;
 
 s32 _sce_pspnet_adhoc_matching_pool_maxalloc(void);
+void _sce_pspnet_pmp_clearmsg_hello(MatchingCtx *ctx);
+void _sce_pspnet_pmp_clearmsg_keepaliverequest(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_create_ctx(u16 port);
+s32 _sce_pspnet_pmp_createsocket(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_ctx_init(void);
+s32 _sce_pspnet_pmp_ctx_term(void);
+void _sce_pspnet_pmp_delete_ctx(MatchingCtx *ctx);
+void _sce_pspnet_pmp_deletesocket(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_event_start(MatchingCtx *ctx, s32 prio, s32 stack);
+void _sce_pspnet_pmp_event_term(MatchingCtx *ctx, s32 *lock);
+void _sce_pspnet_pmp_free(void *p);
+MatchingCtx *_sce_pspnet_pmp_get_ctx(s32 id);
+void _sce_pspnet_pmp_getmembers(MatchingCtx *ctx, u32 *buflen, MatchingMember *buf);
+MatchingPeer *_sce_pspnet_pmp_handle_create(MatchingCtx *ctx, SceNetEtherAddr *mac);
+void _sce_pspnet_pmp_handle_delete(MatchingCtx *ctx, MatchingPeer *peer);
+void _sce_pspnet_pmp_handle_getarray(MatchingCtx *ctx, s32 minState, SceNetEtherAddr *out, s32 *count);
+s32 _sce_pspnet_pmp_handle_getnum(MatchingCtx *ctx, s32 minState);
+MatchingPeer *_sce_pspnet_pmp_handle_lookup(MatchingCtx *ctx, const SceNetEtherAddr *mac);
+void _sce_pspnet_pmp_handle_term(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_input_start(MatchingCtx *ctx, s32 prio, s32 stack);
+void _sce_pspnet_pmp_input_term(MatchingCtx *ctx, s32 *lock);
+s32 _sce_pspnet_pmp_is_parent(MatchingPeer *peer);
 s32 _sce_pspnet_pmp_lock(void);
+s32 _sce_pspnet_pmp_lockinit(void);
 void _sce_pspnet_pmp_lockterm(void);
-s32 _sce_pspnet_pmp_malloc_init(u32 arg0);
+void *_sce_pspnet_pmp_malloc(u32 size);
+s32 _sce_pspnet_pmp_malloc_init(u32 size);
 void _sce_pspnet_pmp_malloc_term(void);
-void _sce_pspnet_pmp_stoptimer(SceNetAdhocMatchingPeer *arg0);
-void _sce_pspnet_pmp_unlock(s32 arg0);
-void func_00000D58(SceNetAdhocMatchingCtx *arg0, s32 * arg1);
-s32 func_00000DBC(SceSize args, void *argp);
-void func_0000113C(struct Unk_func_0000113C_0 *arg0, s32 *arg1);
-void func_0000181C(SceNetAdhocMatchingCtx *arg0);
-void func_00001A74(SceNetAdhocMatchingCtx *arg0);
-s32 func_00001AAC(SceNetAdhocMatchingCtx *arg0);
-s32 func_00001C24(SceNetAdhocMatchingCtx *arg0, s32 arg1);
-void func_00001D08(SceNetAdhocMatchingCtx *arg0);
-void func_00001E50(SceNetAdhocMatchingCtx *arg0, s32 * arg1);
-void func_000020AC(SceNetAdhocMatchingCtx *arg0, SceNetAdhocMatchingPeer *arg1);
-s32 func_0000213C(SceNetAdhocMatchingCtx *arg0);
-void func_00002188(struct Unk_func_00002188_0 *arg0);
-void func_000021A8(SceNetAdhocMatchingCtx *arg0, u32 arg1);
-void func_00002204(SceNetAdhocMatchingPeer *arg0);
-void func_0000226C(SceNetAdhocMatchingCtx *arg0);
-s32 func_00002300(SceNetAdhocMatchingPeer *arg0);
-void func_000023E8(struct Unk_func_000023E8_0 *arg0);
-s32 func_00002420(struct Unk_func_00002420_0 *arg0);
-s32 func_0000256C(struct Unk_func_0000256C_0 *arg0, s32 arg1);
-void func_0000260C(void);
-void func_00002648(struct Unk_func_00002648_0 *arg0);
-void func_000026A4(s32 arg0);
-s32 func_000026F0(void);
-s32 func_000026F8(void);
-s32 func_00002708(void);
-void func_00002794(struct Unk_func_00002794_0 *arg0, s32 *arg1);
-void func_000027D8(void);
-s32 func_000027FC(SceSize args, void *argp);
-void func_00002824(s32 arg0);
-s32 func_000028B4(void);
-void func_000029F8(struct Unk_func_000029F8_0 *arg0, struct Unk_func_000029F8_1 *arg1);
-void func_00002AF4(struct Unk_func_00002AF4_0 *arg0, u32 arg1);
-#if FW_VERSION >= 300
-void func_00002B68(SceNetAdhocMatchingPeer *arg0);
-#else
-void func_00002B68(struct Unk_func_00002B68_0 *arg0);
-#endif
-void func_00002BB8(struct Unk_func_00002BB8_0 *arg0);
-s32 func_00002C08(struct Unk_func_00002C08_0 *arg0);
-s32 func_00002C64(struct Unk_func_00002C64_0 *arg0);
-s32 func_00002CC0(struct Unk_func_00002CC0_0 *arg0);
-void *func_00002DEC(const void *s, int c, int n);
-void *func_00002E24(void *dst, const void *src, s32 n);
-int func_00002E98(const void *s1, const void *s2, int n);
-u8 *func_00002ED8(u8 *arg0, u8 *arg1, s32 arg2);
-void func_00002EE8(void);
-void *func_00002F0C(void *s, int c, int n);
-void func_00002F78(const void *src, void *dst, s32 n);
-s32 func_00002FC4(void);
-s32 func_00002FD4(void);
-void func_000030C8(void);
-void func_00003178(void *arg0);
-s32 func_000031A0(void);
-void func_00003308(SceNetAdhocMatchingCtx *arg0, SceNetAdhocMatchingPeer *arg1);
-void func_00003478(SceNetAdhocMatchingPeer *arg0);
-s32 func_000039B0(void);
-void func_00003A1C(s32 arg0);
+s32 _sce_pspnet_pmp_savemsg_keepaliverequest(MatchingCtx *ctx, void *data, s32 len);
+s32 _sce_pspnet_pmp_sendmsg(MatchingCtx *ctx, MatchingPeer *peer, s32 type, s32 len, void *data);
+s32 _sce_pspnet_pmp_sendmsg_bye(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_sendmsg_hello(MatchingCtx *ctx);
+s32 _sce_pspnet_pmp_sendmsg_keepaliverequest(MatchingCtx *ctx, MatchingPeer *peer);
+void _sce_pspnet_pmp_settimer_hello(MatchingCtx *ctx, u32 delay);
+void _sce_pspnet_pmp_settimer_keepalive(MatchingCtx *ctx, MatchingPeer *peer);
+void _sce_pspnet_pmp_settimer_rexmt(MatchingCtx *ctx, MatchingPeer *peer);
+s32 _sce_pspnet_pmp_setupmsg_hello(MatchingCtx *ctx, s32 len, void *data);
+s32 _sce_pspnet_pmp_setupmsg_keepaliverequest(MatchingCtx *ctx);
+void _sce_pspnet_pmp_state_change(MatchingCtx *ctx, MatchingPeer *peer, s32 state);
+void _sce_pspnet_pmp_stoptimer(MatchingPeer *peer);
+void _sce_pspnet_pmp_stoptimer_hello(MatchingCtx *ctx);
+void _sce_pspnet_pmp_unlock(s32 locked);
+int bcmp(const void *s1, const void *s2, int n);
+void bcopy(const void *src, void *dst, s32 n);
+void bzero(void *s, s32 n);
+s32 func_0000275C(void);
+void func_00002B68(MatchingPeer *peer);
+void func_00003308(MatchingCtx *ctx, MatchingPeer *peer);
+u32 func_000035DC(void *common);
+void *memchr(const void *s, int c, int n);
+int memcmp(const void *s1, const void *s2, int n);
+void *memcpy(void *dst, const void *src, s32 n);
+void *memmove(void *dst, const void *src, s32 n);
+void *memset(void *s, int c, int n);
 s32 module_start(void);
 s32 module_stop(void);
-s32 pmp_keepalive_handler(SceNetAdhocMatchingPeer *arg0);
-s32 sceKernelCancelAlarm(u32);
+s32 pmp_event_thread(u32 arglen, void *argp);
+void pmp_eventmsg_recvmsg(MatchingCtx *ctx, MatchingPeer *peer);
+u32 pmp_hello_handler(void *common);
+s32 pmp_input_thread(u32 arglen, void *argp);
+u32 pmp_keepalive_handler(void *common);
+u32 pmp_rexmt_handler(void *common);
+s32 sceKernelCancelAlarm(s32 id);
 #if FW_VERSION >= 151
 void sceKernelCpuResumeIntr(s32);
 #else
@@ -295,32 +248,27 @@ s32 sceKernelCpuResumeIntr(s32);
 #endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
-s32 sceKernelDeleteMbx(u32);
+s32 sceKernelDeleteMbx(s32 id);
 s32 sceKernelDeleteSema(s32);
-s32 sceKernelDeleteThread(u32);
-s32 sceKernelDeleteVpl(u32);
-s32 sceKernelFreeVpl(u32, void *);
+s32 sceKernelDeleteThread(s32 id);
+s32 sceKernelDeleteVpl(s32 id);
+s32 sceKernelFreeVpl(s32 id, void *data);
 s32 sceKernelGetThreadId(void);
-s32 sceKernelSendMbx(u32, void *);
-s32 sceKernelSetAlarm(u32, s32, void *);
+s32 sceKernelReceiveMbx(s32 id, void **msg, void *timeout);
+s32 sceKernelReferVplStatus(s32 id, SceKernelVplInfo *info);
+s32 sceKernelSendMbx(s32 id, void *msg);
+s32 sceKernelSetAlarm(u32 clock, u32 (*handler)(void *), void *common);
 s32 sceKernelSignalSema(s32, s32);
+s32 sceKernelTryAllocateVpl(s32 id, u32 size, void *data);
 s32 sceKernelWaitSema(s32, s32, void *);
-s32 sceKernelWaitThreadEnd(u32, void *);
+s32 sceKernelWaitThreadEnd(s32 id, void *timeout);
 void sceNetAdhocMatchingGetPoolMaxAlloc(void);
-s32 sceNetAdhocPdpCreate(void *, u32, u32, s32);
+s32 sceNetAdhocPdpCreate(void *mac, u32 port, u32 bufSize, s32 flag);
 s32 sceNetAdhocPdpDelete(s32, s32);
+s32 sceNetAdhocPdpRecv(s32 id, void *mac, u16 *port, void *buf, s32 *len, u32 timeout, s32 flag);
 s32 sceNetAdhocPdpSend(s32, void *, u32, void *, s32, u32, s32);
 s32 sceNetAdhocSetSocketAlert(s32, s32);
-s32 sceNetFreeThreadinfo(u32);
+s32 sceNetFreeThreadinfo(s32 id);
 M2C_UNK sceNetMemset(void *, M2C_UNK, M2C_UNK);
-
-#if FW_VERSION < 150
-extern s32 D_0000340C;
-s32 func_00002858(u16 port);
-s32 func_00003104(u32 size);
-void func_00003388();
-s32 sceNetAdhocPdpRecv(s32 id, u8 *mac, u16 *port, void *buf, s32 *len, u32 timeout, s32 flag);
-s32 sceKernelReceiveMbx(s32 id, void **msg, void *timeout);
-#endif
 
 #endif
