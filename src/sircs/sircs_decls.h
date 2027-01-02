@@ -17,6 +17,12 @@ struct D_00002770_s {
 typedef int SceMode;
 typedef s64 SceOff;
 typedef s32 SceSSize;
+/* one SIRCS command (sceSircsSend) */
+typedef struct {
+    u8 type; /* number of bits: 12, 15 or 20 */
+    u8 cmd;  /* 7 bits */
+    u16 dev; /* device and extended bits */
+} SceSircsData;
 typedef struct SceIoStat SceIoStat;
 typedef struct SceIoDirent SceIoDirent;
 typedef struct SceIoIob SceIoIob;

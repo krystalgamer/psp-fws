@@ -262,8 +262,12 @@ struct ifnet {
     struct ifqueue if_snd;              /* 0xCC */
     struct sockaddr_dl *if_sadl;        /* 0xE0 */
     u8 *if_broadcastaddr;               /* 0xE4 */
-    u8 unkE8[0x100 - 0xE8];
+    u8 unkE8[0xEC - 0xE8];
     /* SCE ifhandle extension */
+    u8 if_sce_enaddr[6];                /* 0xEC own Ethernet address */
+    s32 (*if_sce_up)();                 /* 0xF4 */
+    s32 (*if_sce_down)();               /* 0xF8 */
+    s32 (*if_sce_ioctl)();              /* 0xFC */
     s32 if_sce_sema100;                 /* 0x100 ioctl completion (sceNetIfhandle sema) */
     s32 if_sce_sema104;                 /* 0x104 ioctl lock (sceNetIfhandle sema) */
     s32 if_sce_unk108;                  /* 0x108 pending completions */

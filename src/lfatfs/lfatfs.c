@@ -7265,9 +7265,9 @@ s32 ufat_umount(SceIoIob *iob) {
         return 0x80010018;
     }
     sceIoClose(unit->fd);
-    for (buf = D_0000D618; buf != NULL; buf = *(UFatBuf **)buf) {
-        if (*(UFatUnit **)((u8 *)buf + 8) == unit) {
-            *(s32 *)((u8 *)buf + 0x10) = -1;
+    for (buf = D_0000D618; buf != NULL; buf = buf->next) {
+        if (buf->unit == unit) {
+            buf->sector = -1;
         }
     }
     unit->flags &= ~1;
@@ -7506,11 +7506,11 @@ s32 func_00005BE4(UFatUnit *unit, s32 clus, s32 ofs, void *buf, s32 size) {
             if (n > 0) {
                 UFatBuf *b;
                 s32 bytes;
-                for (b = D_0000D618; b != NULL; b = *(UFatBuf **)b) {
-                    if (*(UFatUnit **)((u8 *)b + 8) == unit) {
-                        s32 bsec = *(s32 *)((u8 *)b + 0x10);
+                for (b = D_0000D618; b != NULL; b = b->next) {
+                    if (b->unit == unit) {
+                        s32 bsec = b->sector;
                         if (bsec >= sec && bsec < sec + n) {
-                            *(s32 *)((u8 *)b + 0x10) = -1;
+                            b->sector = -1;
                         }
                     }
                 }
@@ -11302,17 +11302,17 @@ s32 LFlashUmount(LFlashDev *dev) {
             seg->lpTable = NULL;
         }
     }
-    if (*(void **)((u8 *)dev + 0x1C4) != NULL) {
-        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1C4));
-        *(void **)((u8 *)dev + 0x1C4) = NULL;
+    if (dev->pageSpareBuf != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, dev->pageSpareBuf);
+        dev->pageSpareBuf = NULL;
     }
-    if (*(void **)((u8 *)dev + 0x1C0) != NULL) {
-        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1C0));
-        *(void **)((u8 *)dev + 0x1C0) = NULL;
+    if (dev->pageBuf != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, dev->pageBuf);
+        dev->pageBuf = NULL;
     }
-    if (*(void **)((u8 *)dev + 0x1BC) != NULL) {
-        sceKernelFreeHeapMemory(D_0000D984, *(void **)((u8 *)dev + 0x1BC));
-        *(void **)((u8 *)dev + 0x1BC) = NULL;
+    if (dev->spareBuf != NULL) {
+        sceKernelFreeHeapMemory(D_0000D984, dev->spareBuf);
+        dev->spareBuf = NULL;
     }
     if (dev->blockBuf != NULL) {
         sceKernelFreeHeapMemory(D_0000D984, dev->blockBuf);
@@ -12269,7 +12269,7 @@ s32 df_read(SceIoIob *iob, u8 *buf, u32 len) {
         return ret;
     }
     if (len & (dev->pageSize - 1)) {
-        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, *(u32 *)((u8 *)dev + 0x1A0) - 1);
+        Kprintf("lflash.c:%s:nbyte:%d, (dev->nBlockSize - 1):0x%x\n", "df_read", len, dev->blockSize - 1);
         return 0x80010016;
     }
     nPages = len / dev->pageSize;

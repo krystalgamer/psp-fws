@@ -600,7 +600,7 @@ void func_00002588(Tdbg *tdbg) {
     hdr->type = 0x39;
     hdr->deci2p.len = sizeof(DbgpHdr);
     hdr = &tdbg->dbgp->request->hdr;
-    switch (*(u32 *)(hdr + 1)) {
+    switch ((u32)((TdbgThread *)(hdr + 1))->id) {
     case 1:
         mask = 1;
         break;

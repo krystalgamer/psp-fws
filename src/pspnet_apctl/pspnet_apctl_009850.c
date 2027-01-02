@@ -7,51 +7,40 @@
 #include "pspnet_apctl_decls.h"
 
 #if FW_VERSION >= 282
-M2C_UNK *func_00009850(struct Unk_func_00009850_0 *arg0) {
-    M2C_UNK *temp_a1;
+SceNetApctlEapolPkt *func_00009850(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolPkt *pkt;
 
-    temp_a1 = arg0->unk2374;
-    if (arg0->unk2378 == temp_a1) {
-        arg0->unk2378 = 0;
+    pkt = ctx->pktHead;
+    if (ctx->pktTail == pkt) {
+        ctx->pktTail = NULL;
     }
-    if (temp_a1 != NULL) {
-        arg0->unk2374 = (M2C_UNK *) *temp_a1;
+    if (pkt != NULL) {
+        ctx->pktHead = pkt->next;
     }
-    arg0->unk2390 = 0;
-    return temp_a1;
+    ctx->idleLoops = 0;
+    return pkt;
 }
 
-s32 func_00009880(s32 arg0) {
-    func_000098A4(arg0);
-    return 0xF4240;
+s32 func_00009880(SceNetApctlEapolCtx *ctx) {
+    func_000098A4(ctx);
+    return 1000000;
 }
 
-s32 func_000098A4(SceNetApctlEapolCtx *obj) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-
-    temp_v0 = obj->timers.timer0;
-    if (temp_v0 != 0) {
-        obj->timers.timer0 = (s32) (temp_v0 - 1);
+s32 func_000098A4(SceNetApctlEapolCtx *ctx) {
+    if (ctx->common.authWhile != 0) {
+        ctx->common.authWhile--;
     }
-    temp_v0_2 = obj->timers.timer1;
-    if (temp_v0_2 != 0) {
-        obj->timers.timer1 = (s32) (temp_v0_2 - 1);
+    if (ctx->common.heldWhile != 0) {
+        ctx->common.heldWhile--;
     }
-    temp_v0_3 = obj->timers.timer2;
-    if (temp_v0_3 != 0) {
-        obj->timers.timer2 = (s32) (temp_v0_3 - 1);
+    if (ctx->common.quietWhile != 0) {
+        ctx->common.quietWhile--;
     }
-    temp_v0_4 = obj->timers.timer3;
-    if (temp_v0_4 != 0) {
-        obj->timers.timer3 = (s32) (temp_v0_4 - 1);
+    if (ctx->common.startWhen != 0) {
+        ctx->common.startWhen--;
     }
-    temp_v0_5 = obj->resp.timer4;
-    if (temp_v0_5 != 0) {
-        obj->resp.timer4 = (s32) (temp_v0_5 - 1);
+    if (ctx->peer.idleWhile != 0) {
+        ctx->peer.idleWhile--;
     }
     return 0;
 }
@@ -64,37 +53,35 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_000099FC);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00009A48);
 
-s32 func_00009BEC(struct Unk_func_00009BEC_0 *arg0) {
-    sceNetMemset((u8 *)arg0 + 0x24F4, 0, 0x2C);
-    arg0->unk2508 = 5;
-    arg0->unk250C = 5;
-    arg0->unk2510 = 3;
+s32 func_00009BEC(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->pae, 0, sizeof(ctx->pae));
+    ctx->pae.heldPeriod = 5;
+    ctx->pae.startPeriod = 5;
+    ctx->pae.maxStart = 3;
     return 0;
 }
 
-s32 func_00009C34(struct Unk_func_00009C34_0 *arg0) {
-    arg0->unk2518 = 0;
+s32 func_00009C34(SceNetApctlEapolCtx *ctx) {
+    ctx->pae.initDone = 0;
     return 0;
 }
 
-s32 func_00009C40(struct Unk_func_00009C40_0 *arg0) {
-    return arg0->unk2518 == 1;
+s32 func_00009C40(SceNetApctlEapolCtx *ctx) {
+    return ctx->pae.initDone == 1;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00009C50);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00009CB4);
 
-s32 func_00009CE0(struct Unk_func_00009CE0_0 *arg0) {
-    struct Unk_func_00009CE0_temp_a4 *temp_a4;
-    struct Unk_func_00009CE0_temp_a6 *temp_a6;
+s32 func_00009CE0(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolPae *pae = &ctx->pae;
+    SceNetApctlEapolCommon *common = &ctx->common;
 
-    temp_a4 = (u8 *)arg0 + 0x24F4;
-    temp_a6 = (u8 *)arg0 + 0x24A0;
-    temp_a6->unkC = (s32) temp_a4->unk18;
-    temp_a4->unkC = (s32) (temp_a4->unkC + 1);
-    temp_a6->unk14 = 0;
-    func_00009098(arg0->unk18, (u8 *)arg0 + 0x1C, (u8 *)arg0 + 0x10, (u8 *)arg0 + 0x2398, 1, 1, 1, 0);
+    common->startWhen = pae->startPeriod;
+    pae->startCount++;
+    common->eapolEap = 0;
+    func_00009098(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 1 /* EAPOL-Start */, 0);
     return 0;
 }
 
@@ -102,26 +89,26 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00009D3C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_00009D68);
 
-s32 func_00009D80(struct Unk_func_00009D80_0 *arg0) {
-    arg0->unk24DC = 1;
+s32 func_00009D80(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 1;
     return 0;
 }
 
-s32 func_00009D90(struct Unk_func_00009D90_0 *arg0) {
-    arg0->unk24F4 = 1;
+s32 func_00009D90(SceNetApctlEapolCtx *ctx) {
+    ctx->pae.eapRestart = 1;
     return 0;
 }
 
-s32 func_00009DA0(struct Unk_func_00009DA0_0 *arg0) {
-    arg0->unk24DC = 1;
-    arg0->unk24FC = 1;
+s32 func_00009DA0(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 1;
+    ctx->pae.sPortMode = 1;
     return 0;
 }
 
-s32 func_00009DB4(struct Unk_func_00009DB4_0 *arg0) {
-    arg0->unk24DC = 0;
-    arg0->unk24FC = 0;
-    func_00009098(arg0->unk18, (u8 *)arg0 + 0x1C, (u8 *)arg0 + 0x10, (u8 *)arg0 + 0x2398, 1, 1, 2, 0);
+s32 func_00009DB4(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppPortStatus = 0;
+    ctx->pae.sPortMode = 0;
+    func_00009098(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 2 /* EAPOL-Logoff */, 0);
     return 0;
 }
 
@@ -147,30 +134,29 @@ s32 func_0000A1F8(void) {
     return 0;
 }
 
-s32 func_0000A200(struct Unk_func_0000A200_0 *arg0) {
-    sceNetMemset((u8 *)arg0 + 0x2520, 0, 0xBD8);
-    arg0->unk30EC = 5;
+s32 func_0000A200(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->backend, 0, sizeof(ctx->backend));
+    ctx->backend.authPeriod = 5;
     return 0;
 }
 
-s32 func_0000A23C(struct Unk_func_0000A23C_0 *arg0) {
-    arg0->unk30F4 = 0;
+s32 func_0000A23C(SceNetApctlEapolCtx *ctx) {
+    ctx->backend.initDone = 0;
     return 0;
 }
 
-s32 func_0000A248(struct Unk_func_0000A248_0 *arg0) {
-    return arg0->unk30F4 == 1;
+s32 func_0000A248(SceNetApctlEapolCtx *ctx) {
+    return ctx->backend.initDone == 1;
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A258);
 
-s32 func_0000A354(struct Unk_func_0000A354_0 *arg0) {
-    struct Unk_func_0000A354_temp_s1 *temp_s1;
+s32 func_0000A354(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolBackend *backend = &ctx->backend;
 
-    temp_s1 = (u8 *)arg0 + 0x2520;
-    sceNetMemcpy((u8 *)arg0 + 0x2E, (u8 *)arg0 + 0x2B0C, temp_s1->unkBC8);
-    func_00009098(arg0->unk18, (s32) ((u8 *)arg0 + 0x1C), (s32) ((u8 *)arg0 + 0x10), (s32) ((u8 *)arg0 + 0x2398), 1, 1, 0, (s32) (u16) temp_s1->unkBC8);
-    temp_s1->unk8 = 0;
+    sceNetMemcpy(ctx->txFrame + 0x12 /* Ethernet and EAPOL headers */, ctx->backend.respData, backend->respLen);
+    func_00009098(ctx->bpf, ctx->txFrame, ctx->mac, ctx->dstMac, 1, 1, 0 /* EAP-Packet */, (u16)backend->respLen);
+    backend->eapResp = 0;
     return 0;
 }
 
@@ -388,22 +374,21 @@ u32 func_00007830(const char *s) {
 #endif
 
 #if FW_VERSION >= 282
-s32 func_0000A448(struct Unk_func_0000A448_0 *arg0) {
-    arg0->unk24E8 = 1;
+s32 func_0000A448(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppTimeout = 1;
     return 0;
 }
 
-s32 func_0000A458(s32 arg0) {
-    struct Unk_func_0000A458_temp_v1 *temp_v1;
+s32 func_0000A458(SceNetApctlEapolCtx *ctx) {
+    SceNetApctlEapolCommon *common = &ctx->common;
 
-    temp_v1 = arg0 + 0x24A0;
-    temp_v1->unk14 = 0;
-    temp_v1->unk40 = 0;
+    common->eapolEap = 0;
+    common->suppStart = 0;
     return 0;
 }
 
-s32 func_0000A46C(struct Unk_func_0000A46C_0 *arg0) {
-    arg0->unk24D4 = 0;
+s32 func_0000A46C(SceNetApctlEapolCtx *ctx) {
+    ctx->common.suppAbort = 0;
     return 0;
 }
 
@@ -421,10 +406,10 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A650);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A74C);
 
-s32 func_0000A808(struct Unk_func_0000A808_0 *arg0) {
-    sceNetMemset((u8 *)arg0 + 0x30F8, 0, 0x64C);
-    arg0->unk3108 = 0xA;
-    func_0000B6A4((s32) arg0);
+s32 func_0000A808(SceNetApctlEapolCtx *ctx) {
+    sceNetMemset(&ctx->peer, 0, sizeof(ctx->peer));
+    ctx->peer.clientTimeout = 10;
+    func_0000B6A4(ctx);
     return 0;
 }
 
@@ -457,9 +442,9 @@ s32 func_0000A9AC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000A9CC);
 
-s32 func_0000AB74(struct Unk_func_0000AB74_0 *arg0) {
-    arg0->unk2520 = 1;
-    arg0->unk2524 = 0;
+s32 func_0000AB74(SceNetApctlEapolCtx *ctx) {
+    ctx->backend.eapNoResp = 1;
+    ctx->backend.eapReq = 0;
     return 0;
 }
 
@@ -469,13 +454,13 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000AC1C);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000AC70);
 
-s32 func_0000ACBC(struct Unk_func_0000ACBC_0 *arg0) {
-    arg0->unk24B8 = 1;
+s32 func_0000ACBC(SceNetApctlEapolCtx *ctx) {
+    ctx->common.eapSuccess = 1;
     return 0;
 }
 
-s32 func_0000ACCC(struct Unk_func_0000ACCC_0 *arg0) {
-    arg0->unk24B0 = 1;
+s32 func_0000ACCC(SceNetApctlEapolCtx *ctx) {
+    ctx->common.eapFail = 1;
     return 0;
 }
 
@@ -634,8 +619,8 @@ INCLUDE_RODATA("nonmatchings/pspnet_apctl_009850", D_00010ECC);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000BD70);
 
-void func_0000BE2C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    func_00009098(arg0, arg1, arg2, arg3, 0, 1, arg4 & 0xFF, arg5 & 0xFFFF);
+void func_0000BE2C(s32 bpf, u8 *frame, u8 *src, u8 *dst, s32 type, s32 len) {
+    func_00009098(bpf, frame, src, dst, 0, 1, type & 0xFF, len & 0xFFFF);
 }
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000BE5C);
@@ -743,13 +728,11 @@ s32 func_0000E4D8(void) {
     return 0;
 }
 
-s32 func_0000E4E0(struct Unk_func_0000E4E0_0 *arg0) {
-    if (arg0->unk44 != 0) {
-
-    } else {
-        func_0000D184((s32) arg0);
+s32 func_0000E4E0(SceNetApctlWpaCtx *ctx) {
+    if (ctx->authMode == 0) {
+        func_0000D184(ctx);
     }
-    arg0->unk0 = 2;
+    ctx->state = 2;
     return 0;
 }
 
@@ -784,8 +767,8 @@ INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E568);
 
 INCLUDE_ASM("nonmatchings/pspnet_apctl_009850", func_0000E728);
 
-s32 func_0000E8E8(struct Unk_func_0000E8E8_0 *arg0) {
-    sceKernelSetEventFlag(arg0->unk10, 4U);
+s32 func_0000E8E8(SceNetApctlWpaCtx *ctx) {
+    sceKernelSetEventFlag(ctx->evf, 4);
     return 0;
 }
 #endif

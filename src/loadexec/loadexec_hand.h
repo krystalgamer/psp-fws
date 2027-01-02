@@ -51,6 +51,8 @@ typedef struct {
     SceLoadExecMod100 *modules;  /* 0x10 */
     u32 unk14;                   /* 0x14 */
     s32 unk18;                   /* 0x18 */
+    u32 unk1C[7];
+    char *cnfName;               /* 0x38: the second string of pspcnf_tbl.txt's line, or the caller's unk1C (inferred name) */
 } SceLoadExecBoot100;
 
 typedef struct {
