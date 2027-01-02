@@ -160,7 +160,148 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00000174);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/modulemgr", exe_thread);
+s32 exe_thread(SceSize argSize, void *argp) {
+    SceLoadCoreExecFileInfo execInfo;
+    SceModuleMgrParam *param = argp;
+    SceModule *mod;
+    s32 ret = 0;
+    SceUID modId;
+    const char *fn = "exe_thread";
+    s32 cond = (argSize == sizeof(SceModuleMgrParam));
+
+    if (!cond) {
+        Kprintf("Assertion failed at %s:%s:%04d\n", "modulemgr.c", fn, 0x757);
+        sceKernelAssert(cond, 0);
+    }
+
+    mod = param->pMod;
+    sceKernelMemset(&execInfo, 0, sizeof(execInfo));
+
+    switch (param->modeStart) {
+    case CMD_LOAD_MODULE:
+        if (mod == NULL) {
+            mod = sceKernelCreateModule();
+            param->pMod = mod;
+            if (mod == NULL) {
+                break;
+            }
+        }
+        param->pExecInfo = &execInfo;
+        ret = func_000031D8(param);
+        sceKernelChangeThreadPriority(0, 0x20);
+        if (ret < 0) {
+            *param->pResult = ret;
+            if (mod != NULL) {
+                sceKernelDeleteModule(mod);
+            }
+            break;
+        }
+        modId = mod->modId;
+        *param->pResult = modId;
+        if (param->modeFinish == CMD_LOAD_MODULE) {
+            break;
+        }
+    case CMD_RELOCATE_MODULE:
+        if (mod == NULL) {
+            mod = sceKernelCreateModule();
+            param->pMod = mod;
+            if (mod == NULL) {
+                break;
+            }
+            mod->status = ((mod->status >> 4) << 4) | 2;
+            sceKernelRegisterModule(mod);
+        }
+        if (param->pExecInfo == NULL) {
+            sceKernelMemset(&execInfo, 0, sizeof(execInfo));
+            param->pExecInfo = &execInfo;
+        }
+        ret = func_00003774(param);
+        if (ret < 0) {
+            *param->pResult = ret;
+            if (mod != NULL) {
+                sceKernelReleaseModule(mod);
+                sceKernelDeleteModule(mod);
+            }
+            break;
+        }
+        {
+            SceUID relocatedId = mod->modId;
+            *param->pResult = relocatedId;
+        }
+        if (param->modeFinish == CMD_RELOCATE_MODULE) {
+            break;
+        }
+    case CMD_START_MODULE:
+        mod = sceKernelGetModuleFromUID(param->modId);
+        if (mod == NULL && (mod = sceKernelFindModuleByUID(param->modId)) == NULL) {
+            Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_UNKNOWN_MODULE\n", "exe_thread");
+            *param->pResult = 0x8002012E;
+        } else {
+            ret = func_00003A9C(param, mod, param->argSize, param->argp, param->pStatus);
+            switch (ret) {
+            case 0:
+                modId = mod->modId;
+                *param->pResult = modId;
+                break;
+            case 1:
+                *param->pResult = 0;
+                break;
+            default:
+                *param->pResult = ret;
+                break;
+            }
+        }
+        if (ret < 0 || param->modeFinish == CMD_START_MODULE) {
+            break;
+        }
+    case CMD_STOP_MODULE:
+        if (mod == NULL) {
+            mod = sceKernelGetModuleFromUID(param->modId);
+        }
+        if (mod == NULL) {
+            Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_UNKNOWN_MODULE: 0x%08x\n", "exe_thread", param->modId);
+            ret = 0x8002012E;
+            *param->pResult = ret;
+        } else {
+            ret = func_00003C18(param, mod, param->modeStart, param->callerModId, param->argSize, param->argp, param->pStatus);
+            switch (ret) {
+            case 1:
+                modId = mod->modId;
+                *param->pResult = modId;
+                break;
+            case 0:
+                *param->pResult = 0;
+                break;
+            default:
+                *param->pResult = ret;
+                break;
+            }
+        }
+        if (param->modeFinish == CMD_STOP_MODULE) {
+            break;
+        }
+    case CMD_UNLOAD_MODULE:
+        mod = sceKernelGetModuleFromUID(param->modId);
+        if (mod == NULL) {
+            *param->pResult = 0x8002012E;
+            break;
+        }
+        ret = func_00000000(mod);
+        if (ret < 0) {
+            *param->pResult = ret;
+        } else {
+            modId = mod->modId;
+                *param->pResult = modId;
+        }
+        break;
+    }
+
+    if (param->eventId != 0) {
+        sceKernelChangeThreadPriority(0, 1);
+        sceKernelSetEventFlag(param->eventId, 1);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -1062,12 +1203,6 @@ SceUID sceKernelLoadModuleDeci(const char *path, s32 flags, SceKernelLMOption *o
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleDeci);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00004D48);
-#endif
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/modulemgr", func_000000D4);
 #endif
@@ -1510,7 +1645,7 @@ INCLUDE_ASM("nonmatchings/modulemgr", func_00003FE0);
 #endif
 
 #if FW_VERSION < 201 || (FW_VERSION >= 282 && FW_VERSION < 350)
-#if FW_VERSION < 150 || FW_VERSION >= 152
+#if FW_VERSION < 150 || FW_VERSION > 152
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00006D34);
 #endif
 #endif
@@ -2287,7 +2422,7 @@ s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION < 201
+#if FW_VERSION < 152
 INCLUDE_RODATA("nonmatchings/modulemgr", D_00005018);
 #endif
 #endif
@@ -3534,7 +3669,7 @@ s32 module_bootstart(SceSize argSize, void *argp) {
     modMgrCB.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
     if (modMgrCB.semaId < 0) {
         Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
-        Kprintf(D_00006D34, D_00004D48, "ModuleMgrInit", 0x12F);
+        Kprintf("Assertion failed at %s:%s:%04d\n", "modulemgr.c", "ModuleMgrInit", 0x12F);
         sceKernelAssert(0, 0);
     }
     evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
@@ -7199,7 +7334,7 @@ s32 func_00003210(SceModuleMgrParam *modParams) {
     ret = sceKernelWaitSema(modMgrCB.semaId, 1, NULL);
     if (ret < 0) {
         Kprintf("modulemgr.c:%s:wresult=0x%08x for 0x%x\n", "start_exe_thread", ret, modMgrCB.semaId);
-        Kprintf(D_00006D34, D_00004D48, "start_exe_thread", 0x8D4);
+        Kprintf("Assertion failed at %s:%s:%04d\n", "modulemgr.c", "start_exe_thread", 0x8D4);
         sceKernelAssert(0, 0);
         return ret;
     }
@@ -7319,7 +7454,7 @@ s32 func_000041C0(SceModuleMgrParam *param) {
         const char *fn = "allocate_module_block";
         s32 cond = (exec->topAddr == 0);
         if (!cond) {
-            Kprintf(D_00006D34, D_00004D48, fn, 0x210);
+            Kprintf("Assertion failed at %s:%s:%04d\n", "modulemgr.c", fn, 0x210);
             sceKernelAssert(cond, 0);
         }
         if (exec->modInfoAttribute & 0x1000) {

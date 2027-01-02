@@ -281,7 +281,6 @@ void func_000004B0(SceModLoadCtx *arg0, SceModParam *arg1);
 
 extern char D_00004C90[];
 extern char D_00004CF0[];
-extern char D_00004D48[];
 extern char D_00005018[];
 extern char D_0000504C[];
 extern char D_0000505C[];
