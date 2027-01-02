@@ -84,7 +84,7 @@ extern "C" void func_00006CF8(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
     }
 }
 
-extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, s32 cb);
+extern "C" void func_0000C374(SuResultMgr *mgr, s32 result, SuDialogCb cb);
 extern "C" void func_0000283C(SuPageCtx *ctx, s32 err);
 extern "C" void func_00000B18(SuPageCtx *ctx, s32 err);
 extern "C" s32 D_00023150;
@@ -98,10 +98,10 @@ extern "C" s32 func_00006DD8(void *root, SuPageCtx *ctx, s32 code) {
             break;
         case 2:
         case 4: {
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00010104(1, 0);
-            Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
-            SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+            SuListPage *page = ctx->pageMgr;
+            SuListItem *item = func_00012CB4(page, ListFocus(ctx->list));
             if (item == 0) {
                 return 0;
             }
@@ -132,7 +132,7 @@ extern "C" s32 func_00006DD8(void *root, SuPageCtx *ctx, s32 code) {
         case 16:
         case 17:
         case 19:
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00006504(ctx);
             return 1;
         case 5:
@@ -170,7 +170,7 @@ extern "C" s32 func_00006DD8(void *root, SuPageCtx *ctx, s32 code) {
         case 19:
             break;
         case 8:
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00006504(ctx);
             func_0000283C(ctx, 0x80101003);
             func_00000B18(ctx, 0x80101017);
@@ -262,10 +262,10 @@ extern "C" s32 func_000063BC(void *root, SuPageCtx *ctx, s32 code) {
             break;
         case 2:
         case 4: {
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00010104(1, 0);
-            Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
-            SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+            SuListPage *page = ctx->pageMgr;
+            SuListItem *item = func_00012CB4(page, ListFocus(ctx->list));
             if (item == 0) {
                 return 0;
             }
@@ -296,7 +296,7 @@ extern "C" s32 func_000063BC(void *root, SuPageCtx *ctx, s32 code) {
         case 16:
         case 17:
         case 19:
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00006504(ctx);
             return 1;
         }
@@ -306,7 +306,7 @@ extern "C" s32 func_000063BC(void *root, SuPageCtx *ctx, s32 code) {
         if (state == 5) {
         } else if (state < 6) {
         } else if (state == 8) {
-            func_0000D850((s32) ctx->unk2C);
+            func_0000D850(ctx->unk2C);
             func_00006504(ctx);
             func_0000283C(ctx, 0x80101003);
             func_00000B18(ctx, 0x80101017);

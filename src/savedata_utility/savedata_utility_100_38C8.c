@@ -12,15 +12,6 @@
 #if FW_VERSION < 250
 extern "C" s32 func_000008C0(void *arg0) __attribute__((pure));
 
-struct Su0EA4 {
-    u8 pad0[0x14];
-    void *unk14;
-    void *unk18;
-    u8 pad1C[0x35];
-    u8 unk51;
-    u8 pad52[6];
-    s32 unk58;
-};
 #endif
 
 #if FW_VERSION == 102
@@ -104,7 +95,7 @@ extern "C" void func_00003CCC(SuPageCtx *o) {
     }
     func_0000C860(o->unk2C);
     o->list->SetKeyMask(0);
-    if (func_00008F10((SuStateObj *) o->table) == 0) {
+    if (func_00008F10(o->table) == 0) {
         func_000142C4(1, 0);
         SuResultMgr *m = o->unk14;
         o->unk58 = 7;
@@ -220,7 +211,7 @@ extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00025348 *l = (Class_00025348 *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_00016C7C(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -255,22 +246,6 @@ extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
 #if FW_VERSION < 250
 extern const float D_0001F5D4;
 extern const float D_0001F5D8;
-struct Sd39A8 {
-    u8 pad[0x14];
-    void *unk14;
-    u8 pad18[8];
-    u8 *unk20;
-    u8 pad24[4];
-    void *unk28;
-    Class_0001F6D0 *unk2C;
-    u8 pad30[8];
-    paf::PhXmList *unk38;
-#if FW_VERSION >= 102
-    s32 unk102_3C;
-#endif
-    u8 pad3C[0x1C];
-    s32 unk58;
-};
 #endif
 
 #if FW_VERSION == 102
@@ -286,7 +261,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0002044C);
 #endif
 
 #if FW_VERSION < 150
-void func_000039A8(struct Sd39A8 *o) {
+void func_000039A8(SuPageCtx *o) {
 #if FW_VERSION >= 102
     func_0000233C(0);
     if (o == 0) {
@@ -294,7 +269,7 @@ void func_000039A8(struct Sd39A8 *o) {
     }
 #endif
     func_0000C860(o->unk2C);
-    if (func_00008F10((SuStateObj *)(o->unk28)) == 0) {
+    if (func_00008F10(o->table) == 0) {
         func_000142C4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -303,18 +278,18 @@ void func_000039A8(struct Sd39A8 *o) {
     }
     float f = D_0001F5D4;
     float g = D_0001F5D8;
-    o->unk38->ShowFade(f, 1, 0);
-    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
-    o->unk38->FocusIn(0.0f);
-    o->unk38->SetFocus((paf::PhEvent *) 0, false);
-    o->unk38->BlinkStart(0.0f);
-    SuListPage *w5 = (SuListPage *)o->unk20;
-    o->unk2C->enabled = 1;
+    o->list->ShowFade(f, 1, 0);
+    o->list->SetOtherItemAlpha(g, f, 0.0f);
+    o->list->FocusIn(0.0f);
+    o->list->SetFocus((paf::PhEvent *) 0, false);
+    o->list->BlinkStart(0.0f);
+    SuListPage *w5 = o->pageMgr;
+    ((Class_0001F6D0 *) o->unk2C)->enabled = 1;
     w5->unk54 = -1;
     func_00008210(w5);
     o->unk58 = 4;
 #if FW_VERSION >= 102
-    ((SuPageCtx *)o)->unk102_60 = 0;
+    o->unk102_60 = 0;
 #endif
 }
 #endif
@@ -371,7 +346,7 @@ extern "C" void func_0000421C(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00025348 *l = (Class_00025348 *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_00016C7C(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -437,10 +412,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00024784);
 #if FW_VERSION < 250
 extern const char D_0001F5DC[];
 
-struct Sub2C_3B24 {
-    u8 pad[0x10];
-    bool unk10;
-};
 
 extern "C" void func_0000A720(paf::PhWidget *, paf::PhTimer *, s32, struct SuA720 *o);
 extern "C" void func_00003DF0(SuPageCtx *);
@@ -481,22 +452,6 @@ void SuPageCtx::ShowList(u32 mode) {
 #if FW_VERSION < 250
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001F5EC;
-struct ScopedVWStr {
-    Str_000015CC s;
-    s32 pad[6];
-};
-struct ViewHost {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -532,11 +487,11 @@ run:
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
 #if FW_VERSION == 100
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
+            func_0000C784(arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
 #elif FW_VERSION == 150 || FW_VERSION == 152
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_000043C4, 5, 1, (s32)arg0);
+            func_0000C784(arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_000043C4, 5, 1, (s32)arg0);
 #else
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 5, 1, (s32)arg0);
+            func_0000C784(arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 5, 1, (s32)arg0);
 #endif
         }
         return;
@@ -580,7 +535,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
     if (obj == 0) return;
     idx = obj->list->itemCount != 0 ? obj->list->curIndex : -1;
     if (idx < 0) return;
-    r = (SuListItem *)func_00016C7C(((Class_00025348 *)obj->pageMgr), idx);
+    r = func_00016C7C(obj->pageMgr, idx);
     if (r == 0) return;
     x = r->entry;
     if (x == 0) return;
@@ -591,7 +546,7 @@ extern "C" void func_00003DF0(SuPageCtx *obj) {
 #if FW_VERSION >= 102
             func_0000A290(pg);
 #endif
-            func_00004E20(pg, (Obj4E20 *)obj);
+            func_00004E20(pg, (SuPageCtx *)obj);
         } else {
             pg->KillTimerCB(0xCA);
             float t = D_0001F650;
@@ -654,7 +609,7 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000C860((void *) arg1->unk2C);
+    func_0000C860(arg1->unk2C);
     if (a0 == 0) {
         func_0000233C(1);
         func_00002DA8((s32) arg1);
@@ -664,7 +619,7 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
 #else
     s32 x = (s32)arg1->unk2C;
 
-    func_0000C860((void *) x);
+    func_0000C860((SuAskDialog *) x);
     if (a0 != 0) {
 #endif
         SuHost *o = arg1->host;
@@ -727,7 +682,7 @@ extern "C" void func_00004530(s32 a, s32 b, s32 c, SuPageCtx *o) {
 void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o) {
     func_0000D154((s32) a, o, 0);
     func_0000233C(0);
-    func_000039A8((struct Sd39A8 *) o);
+    func_000039A8((SuPageCtx *) o);
 }
 #endif
 
@@ -745,7 +700,7 @@ s32 func_00003FF8(SuPageCtx *arg0) {
     }
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00025348 *l = (Class_00025348 *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
@@ -761,7 +716,7 @@ s32 func_00003FF8(SuPageCtx *arg0) {
 #else
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00025348 *l = (Class_00025348 *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     SuListItem *r;
 
     if (q->itemCount != 0) {
@@ -812,7 +767,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 cleanup:
     return;
 show_dlg:
-    func_0000C784((SuUtilDlg103 *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
+    func_0000C784(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #endif
@@ -857,7 +812,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (root == NULL) {
         return;
     }
-    func_0000C784((SuUtilDlg103 *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 5, def, (s32)arg1);
+    func_0000C784(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 5, def, (s32)arg1);
 }
 #endif
 
@@ -893,7 +848,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (root == NULL) {
         return;
     }
-    func_0000C784((SuUtilDlg103 *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 5, def, (s32)arg1);
+    func_0000C784(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000041B8, 5, def, (s32)arg1);
 }
 #endif
 

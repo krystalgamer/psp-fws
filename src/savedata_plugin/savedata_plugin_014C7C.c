@@ -38,10 +38,6 @@ s32 func_00014D28(s32 arg0) {
     return __builtin_allegrex_max(func_00014038(0, 0, arg0, 0, 0), -1);
 }
 
-struct DbgVtbl14D5C {
-    void *f0, *f4, *f8;
-    s32 (*log)(const char *, ...);
-};
 
 extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outBuf, s32 outSize) {
 
@@ -99,10 +95,6 @@ extern "C" s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outB
     return j;
 }
 
-struct DbgVtbl15EAC {
-    void *f0, *f4, *f8;
-    s32 (*log)(const char *, ...);
-};
 
 extern "C" s32 func_00015EAC(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {

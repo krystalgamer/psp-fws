@@ -219,10 +219,10 @@ extern "C" s32 func_00008C80(SuPageCtx *ctx, s32 job) {
                 return -1;
             }
             s32 idx = (ctx->list)->GetFocus();
-            if (func_00012AB0((Class_000227B8Ex *) ctx->pageMgr, idx) < 0) {
+            if (func_00012AB0(ctx->pageMgr, idx) < 0) {
                 return 0x80102103;
             }
-            func_0000A988((SuEntryTable *) ctx->table, idx);
+            func_0000A988(ctx->table, idx);
             return 0;
         }
         paf::Sleep(500);
@@ -266,7 +266,7 @@ extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
         return;
     }
     vsh::BusyIcon_Dec();
-    func_0000D850((s32) ctx->unk2C);
+    func_0000D850(ctx->unk2C);
     InputDevice_PspPad_Unlock();
     func_0000E554(ctx->jobMgr, (void *) job, 3);
     if (ctx->unk51 != 0) {

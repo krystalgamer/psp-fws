@@ -167,18 +167,6 @@ void func_00013A3C(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
     }
 }
 
-struct C11840_1C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual u8 *v9();
-};
 struct C11840 {
     virtual void v0();
     virtual void v1();
@@ -197,7 +185,7 @@ struct C11840 {
     s32 f34;
     s32 f38;
     void *cb[4];
-    void *f4C;
+    paf::SurfacePool *pool4C;
     u8 f50;
 };
 extern const char D_00021330[];
@@ -247,12 +235,7 @@ extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     func_00011A84((SuStateObj *)(obj->cb));
     if (func_00011AD4(5, 0x800) < 0) return 0;
     if (obj->v3() == 0) return 0;
-    u8 *p = ((C11840_1C *)obj->f1C)->v9();
-#if FW_VERSION >= 103
-    obj->f4C = *(void **)(p + 0x1B8);
-#else
-    obj->f4C = *(void **)(p + 0x1B4);
-#endif
+    obj->pool4C = ((SuHost *)obj->f1C)->GetView24()->unk1B4;
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     obj->f50 = (u8)level;

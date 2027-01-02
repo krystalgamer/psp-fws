@@ -87,150 +87,87 @@ void func_0000B554(SuList *l) {
     l->head->prev = l->head;
 }
 
-void func_0000B590(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
+void func_0000B590(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
 
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
+    if (node != end) {
         do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(end);
 }
 
-void func_0000B5E8(VList *arg0) {
-    VListNode *temp_v0;
-    VListNode *var_v1;
-    VListNode *temp_s0;
-    VListNode *var_v0;
+void func_0000B5E8(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
 
-    var_v1 = arg0->head;
-    var_v0 = var_v1->next;
-    if (var_v0 != var_v1) {
+    if (node != end) {
         do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = arg0->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
     }
-    var_v1->next = var_v1;
-    arg0->count = 0;
-    temp_v0 = arg0->head;
-    temp_v0->prev = temp_v0;
+    end->next = end;
+    list->count = 0;
+    list->head->prev = list->head;
 }
 
-void func_0000B644(Vec12 *arg0, const void * e) {
-    if (arg0->capacity < arg0->count + 1) {
-        func_0000B914((s32) arg0, arg0->capacity + 10);
+void func_0000B644(SuJobQueues *v, const SuJobList *e) {
+    if (v->capacity < v->count + 1) {
+        func_0000B914(v, v->capacity + 10);
     }
-    Elem12 *p = &arg0->data[arg0->count];
+    SuJobList *p = &v->data[v->count];
     if (p != 0) {
-        func_0000BA24((List20 *)p, (const List20 *)e);
+        func_0000BA24(p, e);
     }
-    arg0->count++;
+    v->count++;
 }
 
-s32 func_0000B6CC(SuStateObj *obj) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_v0;
-
-    func_0000B590((obj->unk00 + (obj->unk04 * 0xC)) - 0xC);
-    temp_v1 = obj->unk04 - 1;
-    temp_v0 = obj->unk08;
-    var_v0 = temp_v1 < (temp_v0 - 0x14);
-    obj->unk04 = temp_v1;
-    if (var_v0 == 0) {
-
-    } else {
-        var_v0 = func_0000B914((s32) obj, temp_v0 - 0xA);
+void func_0000B6CC(SuJobQueues *v) {
+    func_0000B590(&v->data[v->count - 1]);
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_0000B914(v, v->capacity - 10);
     }
-    return var_v0;
 }
 #endif
 
 #if FW_VERSION == 100
-void ***func_0000B740(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
+SuJobNode **func_0000B740(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
+    SuJobNode *node = *pos;
+    SuJobNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    l->count--;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 150
-void func_0000B7A8(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
-
-    } else {
-        func_0000BB14((s32) arg0, temp_v1 - 0xA);
+void func_0000B7A8(SuCbVec *v) {
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_0000BB14(v, v->capacity - 10);
     }
 }
 #endif
 
-#if FW_VERSION < 201
-struct Val20 {
-    s32 a, b, c, d, e;
-};
-struct Node20 {
-    Node20 *prev;
-    Node20 *next;
-    Val20 val;
-};
-struct List20Iter {
-    Node20 *p;
-    List20Iter() : p(0) {}
-    List20Iter(Node20 *q) : p(q) {}
-    List20Iter(const List20Iter &o) : p(o.p) {}
-    List20Iter operator++(int) {
-        List20Iter tmp(*this);
-        p = p->next;
-        return tmp;
-    }
-    Val20 &operator*() const { return p->val; }
-    bool operator!=(const List20Iter &o) const { return p != o.p; }
-};
-struct List20 {
-    Node20 *head;
-    unsigned long size;
-    List20Iter begin() const { return List20Iter(head->next); }
-    List20Iter end() const { return List20Iter(head); }
-    static inline Node20 *createNode(const Val20 &v) {
-        Node20 *n = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
-        Val20 *p = &n->val;
-        if (p != 0) {
-            *p = v;
-        }
-        return n;
-    }
-};
-#endif
-
 #if FW_VERSION < 150
-void func_0000B7EC(List20 *l, const Val20 *v) {
-    Node20 *n = List20::createNode(*v);
-    l->size++;
+void func_0000B7EC(SuJobList *l, const SuJobEntry *e) {
+    SuJobNode *n = SuJobList::createNode(*e);
+    l->count++;
     n->prev = l->head->prev;
     n->next = l->head;
     l->head->prev->next = n;
@@ -239,66 +176,64 @@ void func_0000B7EC(List20 *l, const Val20 *v) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void ***func_0000C3E4(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
+SuJobNode **func_0000C3E4(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
+    SuJobNode *node = *pos;
+    SuJobNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    l->count--;
+    return ret;
 }
 #endif
 
 #if FW_VERSION < 150
-void func_0000B888(Vec12 *arg0, const SuCb12 * e) {
-    if (arg0->capacity < arg0->count + 1) {
-        func_0000BB14((s32) arg0, arg0->capacity + 10);
+void func_0000B888(SuCbVec *v, const SuCb12 *e) {
+    if (v->capacity < v->count + 1) {
+        func_0000BB14(v, v->capacity + 10);
     }
-    SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
+    SuCb12 *p = &v->data[v->count];
     if (p != 0) {
         *p = *e;
     }
-    arg0->count++;
+    v->count++;
 }
 
-s32 func_0000B914(Vec12 *a, s32 n) {
-    if (a->data == 0) {
-        a->data = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
-        a->capacity = n;
+void func_0000B914(SuJobQueues *v, s32 n) {
+    if (v->data == 0) {
+        v->data = (SuJobList *) sce_paf_private_malloc2(n * sizeof(SuJobList));
+        v->capacity = n;
         return;
     }
-    Elem12 *nd = (Elem12 *) sce_paf_private_malloc2(n * sizeof(Elem12));
-    for (s32 i = 0; i < a->count; i++) {
-        Elem12 *src = &a->data[i];
-        Elem12 *p = &nd[i];
+    SuJobList *data = (SuJobList *) sce_paf_private_malloc2(n * sizeof(SuJobList));
+    for (s32 i = 0; i < v->count; i++) {
+        SuJobList *src = &v->data[i];
+        SuJobList *p = &data[i];
         if (p != 0) {
-            func_0000BA24((List20 *)p, (const List20 *)src);
+            func_0000BA24(p, src);
         }
     }
-    for (s32 i = 0; i < a->count; i++) {
-        func_0000B590((void **) &a->data[i]);
+    for (s32 i = 0; i < v->count; i++) {
+        func_0000B590(&v->data[i]);
     }
     {
-        Elem12 *old = a->data;
+        SuJobList *old = v->data;
         sce_paf_private_free2(old);
     }
-    a->data = nd;
-    a->capacity = n;
+    v->data = data;
+    v->capacity = n;
 }
 
-void func_0000BA24(List20 *dst, const List20 *src) {
-    dst->size = src->size;
-    Node20 *h = (Node20 *) sce_paf_private_malloc2(sizeof(Node20));
+void func_0000BA24(SuJobList *dst, const SuJobList *src) {
+    dst->count = src->count;
+    SuJobNode *h = (SuJobNode *) sce_paf_private_malloc2(sizeof(SuJobNode));
     dst->head = h;
-    Node20 *cur = h;
-    List20Iter it;
+    SuJobNode *cur = h;
+    SuJobIter it;
     for (it = src->begin(); it != src->end(); it++) {
-        Node20 *n = List20::createNode(*it);
+        SuJobNode *n = SuJobList::createNode(*it);
         cur->next = n;
         n->prev = cur;
         cur = n;
@@ -308,44 +243,30 @@ void func_0000BA24(List20 *dst, const List20 *src) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Elem12Ptr {
-    void *a;
-    void *b;
-    void *c;
-    ~Elem12Ptr() {}
-};
-struct Vec12Ptr {
-    Elem12Ptr *data;
-    s32 count;
-    s32 capacity;
-};
-#endif
-
 #if FW_VERSION < 150
-void func_0000BB14(struct Vec12Ptr *a, s32 n) {
-    if (a->data == 0) {
-        a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
-        a->capacity = n;
+void func_0000BB14(SuCbVec *v, s32 n) {
+    if (v->data == 0) {
+        v->data = (SuCb12 *) sce_paf_private_malloc2(n * sizeof(SuCb12));
+        v->capacity = n;
         return;
     }
-    Elem12Ptr *nd = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
-    for (s32 i = 0; i < a->count; i++) {
-        Elem12Ptr *src = &a->data[i];
-        Elem12Ptr *p = &nd[i];
+    SuCb12 *data = (SuCb12 *) sce_paf_private_malloc2(n * sizeof(SuCb12));
+    for (s32 i = 0; i < v->count; i++) {
+        SuCb12 *src = &v->data[i];
+        SuCb12 *p = &data[i];
         if (p != 0) {
             *p = *src;
         }
     }
-    for (s32 i = 0; i < a->count; i++) {
-        a->data[i].~Elem12Ptr();
+    for (s32 i = 0; i < v->count; i++) {
+        v->data[i].~SuCb12();
     }
     {
-        Elem12Ptr *old = a->data;
+        SuCb12 *old = v->data;
         sce_paf_private_free2(old);
     }
-    a->data = nd;
-    a->capacity = n;
+    v->data = data;
+    v->capacity = n;
 }
 
 void func_0000BBF8(void) {

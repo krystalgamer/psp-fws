@@ -16,7 +16,7 @@ extern "C" {
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_000062DC(paf::PhWidget *w, s32 a1, u8 *ctx) {
+extern "C" void func_000062DC(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
     }
@@ -26,10 +26,10 @@ extern "C" void func_000062DC(paf::PhWidget *w, s32 a1, u8 *ctx) {
     w->KillTimerCB(0xCA);
     w->SetInterval(0xCA, 16.0f, func_0000DB9C, ctx);
     vsh::BusyIcon_Inc();
-    void *obj = *(void **)(ctx + 0x18);
+    SuJobMgr *jobMgr = ctx->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *)func_00006614, ctx, -1, -1, (M2C_UNK *)func_00006688);
-    func_0000E500(obj, job);
-    func_0000E554(*(struct SuJobMgr **)(ctx + 0x18), (void *) job, 2);
-    (*(paf::PhXmList **)(ctx + 0x38))->BlinkEnd(10.0f);
+    func_0000E500(jobMgr, job);
+    func_0000E554(ctx->jobMgr, (void *) job, 2);
+    ctx->list->BlinkEnd(10.0f);
 }
 #endif

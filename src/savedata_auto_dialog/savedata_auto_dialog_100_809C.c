@@ -18,7 +18,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((SuStateObj *)(arg1->unk2C));
+    func_0000CC40(arg1->unk2C);
         page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
@@ -58,7 +58,7 @@ extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((SuStateObj *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
         page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
         return;
@@ -89,19 +89,14 @@ extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION < 201
-struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; Class_0001F790 *unk2C; u8 pad30[8]; paf::PhXmList *unk38;
-#if FW_VERSION >= 102
-    s32 unk102_3C;
-#endif
-    u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;
 #endif
 
 #if FW_VERSION == 100
-void func_0000817C(struct Sd817C *o) {
-    func_0000CC40((SuStateObj *)(o->unk2C));
-    if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
+void func_0000817C(SuPageCtx *o) {
+    func_0000CC40(o->unk2C);
+    if (func_000092F0(o->table) == 0) {
         func_0000CAE4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -110,13 +105,13 @@ void func_0000817C(struct Sd817C *o) {
     }
     float f = D_0001FD54;
     float g = D_0001FD58;
-    o->unk38->ShowFade(f, 1, 0);
-    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
-    o->unk38->FocusIn(0.0f);
-    o->unk38->SetFocus((paf::PhEvent *) 0, false);
-    o->unk38->BlinkStart(0.0f);
-    SuListPage *w5 = o->unk20;
-    o->unk2C->enabled = 1;
+    o->list->ShowFade(f, 1, 0);
+    o->list->SetOtherItemAlpha(g, f, 0.0f);
+    o->list->FocusIn(0.0f);
+    o->list->SetFocus((paf::PhEvent *) 0, false);
+    o->list->BlinkStart(0.0f);
+    SuListPage *w5 = o->pageMgr;
+    ((Class_0001F790 *) o->unk2C)->enabled = 1;
     w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
@@ -124,13 +119,13 @@ void func_0000817C(struct Sd817C *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_0000817C(struct Sd817C *o) {
+extern "C" void func_0000817C(SuPageCtx *o) {
     func_00002AD0(0);
     if (o == 0) {
         return;
     }
-    func_0000CC40((SuStateObj *) o->unk2C);
-    if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
+    func_0000CC40(o->unk2C);
+    if (func_000092F0(o->table) == 0) {
         func_0000CAE4(1, 0);
         void *h = o->unk14;
         o->unk58 = 7;
@@ -139,24 +134,24 @@ extern "C" void func_0000817C(struct Sd817C *o) {
     }
     float f = 200.0f;
     float g = 1.0f;
-    o->unk38->ShowFade(f, 1, 0);
-    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
-    o->unk38->FocusIn(0.0f);
-    o->unk38->SetFocus((paf::PhEvent *) 0, false);
-    o->unk38->BlinkStart(0.0f);
-    SuListPage *w5 = (SuListPage *)o->unk20;
-    o->unk2C->enabled = 1;
+    o->list->ShowFade(f, 1, 0);
+    o->list->SetOtherItemAlpha(g, f, 0.0f);
+    o->list->FocusIn(0.0f);
+    o->list->SetFocus((paf::PhEvent *) 0, false);
+    o->list->BlinkStart(0.0f);
+    SuListPage *w5 = o->pageMgr;
+    ((Class_0001F790 *) o->unk2C)->enabled = 1;
     w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
-    ((SuPageCtx *)o)->unk102_60 = 0;
+    o->unk102_60 = 0;
 }
 
 extern "C" void func_00008D84(SuPageCtx *arg0) {
     if (arg0 == 0) {
         return;
     }
-    func_0000CC40((SuStateObj *) arg0->unk2C);
+    func_0000CC40(arg0->unk2C);
     func_0000CAE4(3, 1);
     paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot((const char *) &D_0001FC30);
     if (page == 0) {
@@ -230,7 +225,7 @@ extern "C" void func_00008F30(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
     if (ctx == 0) {
         return;
     }
-    Class_00020098Ex *l = (Class_00020098Ex *) ctx->pageMgr;
+    SuListPage *l = ctx->pageMgr;
     SuListItem *item = func_0000FC80(l, ctx->list->itemCount != 0 ? ctx->list->curIndex : -1);
     if (item == 0) {
         return;
@@ -271,7 +266,7 @@ void func_00008274(SuPageCtx *arg0) {
     SuHost *temp_a0;
 
     if (arg0 != NULL) {
-        func_0000CC40((SuStateObj *)(arg0->unk2C));
+        func_0000CC40(arg0->unk2C);
         func_0000CAE4(3, 1);
         temp_a0 = arg0->host;
         temp_v0 = ((s32) temp_a0->GetView24()->paf::View::PageRoot((char const*) (&D_0001FC30)));
@@ -356,18 +351,6 @@ void Obj82F8::Method_82F8(s32 mode) {
 #if FW_VERSION < 201
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3);
 extern M2C_UNK D_0001FD6C;
-struct ViewHost {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual paf::View *GetView();
-};
 #endif
 
 #if FW_VERSION == 100
@@ -395,7 +378,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
+            func_0000CB64(arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
         }
         return;
     }
@@ -432,7 +415,7 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
+            func_0000CB64(arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
         }
         return;
     }
@@ -473,7 +456,7 @@ void SuPageCtx::UpdateSelection() {
     if (this == 0) return;
     idx = this->list->itemCount != 0 ? this->list->curIndex : -1;
     if (idx < 0) return;
-    r = (SuListItem *)func_0000FC80((Class_00020098Ex *)this->pageMgr, idx);
+    r = func_0000FC80(this->pageMgr, idx);
     if (r == 0) return;
     x = r->entry;
     if (x == 0) return;
@@ -515,7 +498,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD4);
 void func_000086F8(s32 a0, SuPageCtx *arg1) {
     s32 x = (s32)arg1->unk2C;
 
-    func_0000CC40((SuStateObj *)((void *) x));
+    func_0000CC40((SuAskDialog *) x);
     if (a0 != 0) {
         SuHost *o = arg1->host;
         s32 page = (s32) o->GetView24()->PageRoot(D_0001FD5C);
@@ -540,7 +523,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((void *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (a0 == 0) {
         func_00002AD0(1);
         func_0000757C((s32) arg1);
@@ -569,7 +552,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000CC40((void *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (a0 == 0) {
         func_00002AD0(1);
         func_0000757C((s32) arg1);
@@ -592,7 +575,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
 extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o) {
     func_0000D534(a, o, 0);
     func_00002AD0(0);
-    func_0000817C((struct Sd817C *) o);
+    func_0000817C((SuPageCtx *) o);
 }
 #endif
 
@@ -604,7 +587,7 @@ void func_000087B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 func_000087CC(SuPageCtx *arg0) {
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     SuListItem *r;
 
     if (q->itemCount != 0) {
@@ -622,7 +605,7 @@ extern "C" s32 func_000087CC(SuPageCtx *arg0) {
     }
     s32 idx = -1;
     paf::PhXmList *q = arg0->list;
-    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    SuListPage *l = arg0->pageMgr;
     if (q->itemCount != 0) {
         idx = q->curIndex;
     }
@@ -642,12 +625,6 @@ extern "C" s32 func_000087CC(SuPageCtx *arg0) {
 extern const u16 D_0001FD84[];
 extern M2C_UNK D_0001FD88;
 extern M2C_UNK D_0001FDA4;
-struct Sd8814 {
-    u8 pad0[0x18];
-    void *unk18;
-    u8 pad1C[0x35];
-    u8 unk51;
-};
 #endif
 
 #if FW_VERSION == 100
@@ -685,7 +662,7 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 cleanup:
     return;
 show_dlg:
-    func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
+    func_0000CB64(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 2, 0, (s32)arg1);
     goto cleanup;
 }
 #endif
@@ -722,14 +699,14 @@ extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     if (root == NULL) {
         return;
     }
-    func_0000CB64((SuStateObj *)arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 5, def, (s32)arg1);
+    func_0000CB64(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_0000898C, 5, def, (s32)arg1);
 }
 #endif
 
 #if FW_VERSION == 100
 void func_0000898C(s32 arg0, SuPageCtx *arg1) {
     func_0000CAE4(3, 0);
-    func_0000CC40((SuStateObj *)(arg1->unk2C));
+    func_0000CC40(arg1->unk2C);
     if (arg0 == 0) {
         func_0000757C((s32) arg1);
     } else {
@@ -741,7 +718,7 @@ void func_0000898C(s32 arg0, SuPageCtx *arg1) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000898C(s32 arg0, SuPageCtx *arg1) {
     func_0000CAE4(3, 0);
-    func_0000CC40((SuStateObj *) arg1->unk2C);
+    func_0000CC40(arg1->unk2C);
     if (arg0 != 0) {
         goto canceled;
     }
@@ -1026,14 +1003,6 @@ extern "C" bool func_00009C2C(void) {
 #endif
 
 #if FW_VERSION < 201
-struct Evt_8FC8 {
-    u32 f0;
-    u16 f4;
-    u16 f6;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-};
 struct Sub_8FC8 {
     u8 pad0[0x14];
     void *f14;
@@ -1174,23 +1143,18 @@ void Class_0001FDF8::Init() {
     unk14 = 0;
 }
 
-void func_00009220(SuEntryTable *arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    temp_v0 = (s32)arg0->entries;
-    if (temp_v0 != 0) {
-        operator delete[]((void *) (temp_v0));
-        arg0->entries = 0;
+void func_00009220(SuEntryTable *t) {
+    if (t->entries != 0) {
+        delete[] t->entries;
+        t->entries = 0;
     }
-    var_v0 = (s32)arg0->unk14;
-    if (var_v0 != 0) {
-        ::operator delete[]((void *)var_v0);
-        arg0->unk14 = 0;
+    if (t->used != 0) {
+        delete[] t->used;
+        t->used = 0;
     }
-    arg0->loaded = 0;
+    t->loaded = false;
 #if FW_VERSION >= 102
-    arg0->ready = 0;
+    t->ready = false;
 #endif
 }
 #endif
@@ -1234,27 +1198,25 @@ extern "C" s32 func_0000927C(SuEntryTable *arg0, s32 (*isCanceled)(s32), s32 job
 #endif
 
 #if FW_VERSION < 150
-s32 func_000092F0(SuStateObj *arg0) {
-    return arg0->unk08;
+s32 func_000092F0(SuEntryTable *t) {
+    return t->count;
 }
 
-s32 func_000092F8(SuStateObj *arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 var_v1;
+u8 *func_000092F8(SuEntryTable *t, s32 idx) {
+    u8 *mtime = 0;
 
-    var_v1 = 0;
-    if ((arg1 >= 0) && (arg0->unk08 >= arg1)) {
-        temp_a0 = arg0->unk0C;
-        if (temp_a0 != 0) {
-            var_v1 = temp_a0 + (arg1 * 0x34) + 0x20;
+    if (idx >= 0 && t->count >= idx) {
+        SuEntry34 *entries = t->entries;
+        if (entries != 0) {
+            mtime = entries[idx].mtime;
         }
     }
-    return var_v1;
+    return mtime;
 }
 
 void func_00009338(SuEntryTable *obj, s32 idx)
 {
-    u8 *e;
+    SuEntry34 *e;
 
     if (idx < 0) {
         goto clr;
@@ -1265,12 +1227,12 @@ void func_00009338(SuEntryTable *obj, s32 idx)
     if (obj->entries == 0) {
         goto clr;
     }
-    e = obj->entries + idx * 0x34;
-    if (func_00011E08((const char *) e, e + 0x20) >= 0) {
+    e = &obj->entries[idx];
+    if (func_00011E08(e->name, e->mtime) >= 0) {
         return;
     }
 clr:
-    sce_paf_private_memset(obj->entries + idx * 0x34 + 0x20, 0, 0x10);
+    sce_paf_private_memset(obj->entries[idx].mtime, 0, 0x10);
 }
 
 s32 func_000093CC(s32 arg0, s32 arg1) {
@@ -1281,23 +1243,23 @@ s32 func_000093CC(s32 arg0, s32 arg1) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
-s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
+s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
     SuEntry34 *buf;
-    if (this->buf != 0) {
-        delete[] this->buf;
-        this->buf = 0;
+    if (this->entries != 0) {
+        delete[] this->entries;
+        this->entries = 0;
     }
     n = max > this->count ? this->count : max;
     buf = new SuEntry34[n];
-    this->buf = buf;
+    this->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014EB0(buf, n, first, isCanceled, job);
         if (ret >= 0) {
             this->count = n;
-            this->items = this->buf;
+            this->items = this->entries;
             this->Method_8FEC(n);
             this->ready = 1;
             ret = this->count;
@@ -1310,23 +1272,23 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
 #if FW_VERSION == 102
 extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
 
-s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
+s32 SuEntryTable::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
     SuEntry34 *buf;
-    if (this->buf != 0) {
-        delete[] this->buf;
-        this->buf = 0;
+    if (this->entries != 0) {
+        delete[] this->entries;
+        this->entries = 0;
     }
     n = max > this->count ? this->count : max;
     buf = new SuEntry34[n];
-    this->buf = buf;
+    this->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014EB0(buf, n, first, isCanceled, job);
         if (ret >= 0) {
             this->count = n;
-            this->items = this->buf;
+            this->items = this->entries;
             this->Method_8FEC(n);
             this->ready = 1;
             ret = this->count;
@@ -1337,26 +1299,26 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
 #endif
 
 #if FW_VERSION == 100
-s32 SuTable10::Load(s32 x, s32 n0)
+s32 SuEntryTable::Load(s32 x, s32 n0)
 {
-    SuTable10 *self = this;
+    SuEntryTable *self = this;
     s32 n;
     s32 ret;
     SuEntry34 *buf;
 
-    if (self->buf != 0) {
-        delete[] self->buf;
-        self->buf = 0;
+    if (self->entries != 0) {
+        delete[] self->entries;
+        self->entries = 0;
     }
     n = n0 > self->count ? self->count : n0;
     buf = new SuEntry34[n];
-    self->buf = buf;
+    self->entries = buf;
     ret = -100;
     if (buf != 0) {
         ret = func_00014398((u8 *) buf, n, x);
         if (ret >= 0) {
             self->count = n;
-            self->items = self->buf;
+            self->items = self->entries;
             func_000093CC((s32) self, n);
             self->ready = 1;
             ret = self->count;
@@ -1375,11 +1337,11 @@ s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_000094AC(SuTable10 *arg0, s32 idx, s32 n) {
+extern "C" s32 func_000094AC(SuEntryTable *arg0, s32 idx, s32 n) {
     if (n == -1) {
         n = arg0->count;
     }
-    func_0000BC4C((u8 *)arg0->items + idx * 0x34, n, 0x34, func_0000950C);
+    func_0000BC4C(&arg0->items[idx], n, 0x34, func_0000950C);
     return arg0->count;
 }
 #endif
@@ -1456,61 +1418,42 @@ s32 SuEntryTable::LoadSingleEntry(s32 a, s32 b, s32 c) {
     if (entries != 0) {
         delete[] entries;
     }
-    entries = new u8[0x34];
+    entries = new SuEntry34[1];
     if (entries == 0) {
         return -100;
     }
     sce_paf_private_memcpy(entries, buf, 0x20);
-    sce_paf_private_memset(entries + 0x20, 0, 0x10);
+    sce_paf_private_memset(entries->mtime, 0, 0x10);
     count = 1;
-    curEntry = entries;
+    items = entries;
     if (func_00009D6C((s32) buf) == 0) {
         return 0x80102101;
     }
-    func_00011E08((const char *) buf, entries + 0x20);
+    func_00011E08((const char *) buf, entries->mtime);
     ready = 1;
     return 0;
 }
 
-s32 func_0000974C(SuStateObj *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
+const char *func_0000974C(SuEntryTable *t, s32 idx) {
+    SuEntry34 *entries = t->entries;
+    const char *name = 0;
 
-    temp_v1 = arg0->unk0C;
-    var_a2 = 0;
-    if ((temp_v1 != 0) && (arg0->unk08 >= arg1)) {
-        var_a2 = ((SuEntry34 *)temp_v1)[arg1].unk30;
+    if (entries != 0 && t->count >= idx) {
+        name = entries[idx].origName;
     }
-    return var_a2;
+    return name;
 }
 #endif
 
-#if FW_VERSION < 201
-struct DirEnt_9784 {
-    char name[0x20];
-    u8 info[0x10];
-    const char *origName;
-};
-struct Obj_9784 {
-    u8 pad0[5];
-    bool b5;
-    u8 pad6[2];
-    s32 f8;
-    DirEnt_9784 *fC;
-    DirEnt_9784 *f10;
-    bool *f14;
-};
-#endif
-
 #if FW_VERSION == 100
-s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
+s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9784 *dirBuf = new DirEnt_9784[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
     s32 r = func_00014398((u8 *)dirBuf, 0x800, 0);
     if (r < 0) {
@@ -1518,16 +1461,16 @@ s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
         return -1;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9784[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
-    obj->f14 = new bool[count];
-    if (obj->f14 == 0) {
+    obj->used = new bool[count];
+    if (obj->used == 0) {
         delete[] dirBuf;
-        if (obj->fC != 0) delete[] obj->fC;
-        obj->fC = 0;
+        if (obj->entries != 0) delete[] obj->entries;
+        obj->entries = 0;
         return -0x64;
     }
     for (i = 0; i < count; i++) {
@@ -1546,20 +1489,20 @@ s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
             }
         }
         if (j == nDir) {
-            obj->f14[i] = false;
-            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
-            obj->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+            obj->used[i] = false;
+            sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
+            obj->entries[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
         } else {
-            obj->f14[i] = true;
-            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_9784));
-            obj->fC[i].origName = names[i];
+            obj->used[i] = true;
+            sce_paf_private_memcpy(&obj->entries[i], &dirBuf[j], sizeof(SuEntry34));
+            obj->entries[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->f8 = count;
-    obj->f10 = obj->fC;
-    obj->b5 = true;
+    obj->count = count;
+    obj->items = obj->entries;
+    obj->ready = true;
     return count;
 }
 #endif
@@ -1573,16 +1516,16 @@ extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCancele
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+extern "C" s32 func_00009784(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 i;
     for (i = 0; i < 0x400; i++) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9784 *dirBuf = new DirEnt_9784[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
-    s32 r = func_00014EB0((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    s32 r = func_00014EB0(dirBuf, 0x800, 0, isCanceled, job);
     if (r < 0) {
         if (r == 0x80010002) {
             r = 0;
@@ -1592,20 +1535,20 @@ extern "C" s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)
         }
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9784[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         if (dirBuf != 0) delete[] dirBuf;
         return -0x64;
     }
-    obj->f14 = new bool[count];
-    if (obj->f14 == 0) {
+    obj->used = new bool[count];
+    if (obj->used == 0) {
         if (dirBuf != 0) delete[] dirBuf;
-        if (obj->fC != 0) delete[] obj->fC;
-        obj->fC = 0;
+        if (obj->entries != 0) delete[] obj->entries;
+        obj->entries = 0;
         return -0x64;
     }
 #if FW_VERSION >= 150
-    obj->unk150_0C = 0;
+    obj->missing = 0;
 #endif
     for (i = 0; i < count; i++) {
         char full[0x20];
@@ -1627,56 +1570,40 @@ extern "C" s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)
             }
         }
         if (j == nDir) {
-            obj->f14[i] = false;
+            obj->used[i] = false;
 #if FW_VERSION >= 150
-            obj->unk150_0C++;    /* names without a directory */
+            obj->missing++;    /* names without a directory */
 #endif
-            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
-            obj->fC[i].origName = names[i];
-            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+            sce_paf_private_memset(obj->entries[i].mtime, 0, 0x10);
+            obj->entries[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->entries[i], full, 0x20);
         } else {
-            obj->f14[i] = true;
-            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_9784));
-            obj->fC[i].origName = names[i];
+            obj->used[i] = true;
+            sce_paf_private_memcpy(&obj->entries[i], &dirBuf[j], sizeof(SuEntry34));
+            obj->entries[i].origName = names[i];
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->f8 = count;
-    obj->f10 = obj->fC;
-    obj->b5 = true;
+    obj->count = count;
+    obj->items = obj->entries;
+    obj->ready = true;
     return count;
 }
 #endif
 
 #if FW_VERSION < 150
-s32 func_00009A4C(void *arg0, s32 arg1) {
-    u8 *p;
+s32 func_00009A4C(SuEntryTable *t, s32 idx) {
+    bool *used = t->used;
 
-    p = (u8 *)((SuEntryTable *)arg0)->unk14;
-    if (p == NULL) {
+    if (used == NULL) {
         return 0;
     }
-    return p[arg1];
+    return used[idx];
 }
 #endif
 
-#if FW_VERSION < 201
-struct DirEnt_9A68 {
-    char name[0x30];
-    const char *origName;
-};
-struct Obj_9A68 {
-    u8 pad0[5];
-    bool b5;
-    u8 pad6[2];
-    s32 f8;
-    DirEnt_9A68 *fC;
-    DirEnt_9A68 *f10;
-};
-#endif
-
 #if FW_VERSION == 100
-s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
+s32 func_00009A68(SuEntryTable *obj, const char *dir, const char (*names)[0x14]) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -1684,7 +1611,7 @@ s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9A68 *dirBuf = new DirEnt_9A68[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
     s32 r = func_00014398((u8 *)dirBuf, 0x800, 0);
     if (r < 0) {
@@ -1692,8 +1619,8 @@ s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
         return r;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9A68[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1710,23 +1637,23 @@ s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9A68));
-                    obj->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->entries[matched], &dirBuf[j], sizeof(SuEntry34));
+                    obj->entries[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->b5 = true;
-    obj->f10 = obj->fC;
-    obj->f8 = matched;
+    obj->ready = true;
+    obj->items = obj->entries;
+    obj->count = matched;
     return matched;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+extern "C" s32 func_00009A68(SuEntryTable *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 matched;
     s32 i;
@@ -1734,16 +1661,16 @@ extern "C" s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)
         if (names[i][0] == 0) break;
         count++;
     }
-    DirEnt_9A68 *dirBuf = new DirEnt_9A68[0x800];
+    SuEntry34 *dirBuf = new SuEntry34[0x800];
     if (dirBuf == 0) return -0x64;
-    s32 r = func_00014EB0((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    s32 r = func_00014EB0(dirBuf, 0x800, 0, isCanceled, job);
     if (r < 0) {
         delete[] dirBuf;
         return r;
     }
     s32 nDir = r;
-    obj->fC = new DirEnt_9A68[count];
-    if (obj->fC == 0) {
+    obj->entries = new SuEntry34[count];
+    if (obj->entries == 0) {
         delete[] dirBuf;
         return -0x64;
     }
@@ -1760,23 +1687,23 @@ extern "C" s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)
                 s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
                 s32 len2 = sce_paf_private_strlen((s32)full);
                 if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
-                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9A68));
-                    obj->fC[matched].origName = names[i];
+                    sce_paf_private_memcpy(&obj->entries[matched], &dirBuf[j], sizeof(SuEntry34));
+                    obj->entries[matched].origName = names[i];
                     matched++;
                 }
             }
         }
     }
     if (dirBuf != 0) delete[] dirBuf;
-    obj->b5 = true;
-    obj->f10 = obj->fC;
-    obj->f8 = matched;
+    obj->ready = true;
+    obj->items = obj->entries;
+    obj->count = matched;
     return matched;
 }
 #endif
 
 #if FW_VERSION < 150
-SuEntry34 *func_00009C9C(SuTable10 *t, s32 i) {
+SuEntry34 *func_00009C9C(SuEntryTable *t, s32 i) {
     if (t->count < i) {
         return &D_0001FDE8;
     }
@@ -1788,11 +1715,11 @@ s32 func_00009CCC(SuEntryTable *obj, s32 i) {
     s32 x = obj->count;
     s32 n;
 
-    if (obj->curEntry == 0) {
+    if (obj->items == 0) {
         return -1;
     }
-    n = sce_paf_private_strlen((const char *)(obj->curEntry + i * 0x34));
-    sce_paf_private_memcpy(buf, obj->curEntry + i * 0x34, n);
+    n = sce_paf_private_strlen((const char *)(obj->items[i].name));
+    sce_paf_private_memcpy(buf, obj->items[i].name, n);
     buf[n] = 0;
     func_00009EF0((s32)obj->entries, x, buf);
     obj->count = obj->count - 1;
@@ -1907,12 +1834,12 @@ Class_0001FE30::~Class_0001FE30() {
 #endif
 
 #if FW_VERSION < 150
-void func_0000A2DC(SuStateObj *arg0, s32 arg1) {
-    arg0->unk10 = 0;
-    arg0->unk04 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk00 = arg1;
+void func_0000A2DC(SuDialogTimer *t, paf::PhWidget *w) {
+    t->cbArg = 0;
+    t->timerId = 0;
+    t->result = 0;
+    t->cb = 0;
+    t->widget = w;
 }
 
 void func_0000A2F4(SuStateObj *arg0, paf::PhWidget * w, s32 a2, s32 a3) {
@@ -1938,19 +1865,19 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE18);
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_0000A434(u8 *w, paf::PhTimer *t, int id, struct Ctx_A434 *ctx);
+extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuPageCtx *ctx);
 #endif
 
 #if FW_VERSION < 150
-void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
-    SuElem20 e;
-    void *p;
-    func_0000A2DC((SuStateObj *)(&e), (s32) w);
-    p = (char *) o + 0x24;
-    e.unk4 = ((SuStateObj *)p)->unk04 + 0x12C;
-    e.unk10 = c;
-    func_0000A764(p, &e);
-    w->SetInterval(e.unk4, 16.0f, func_0000A434, ((SuPageCtx *)o)->list);
+void func_0000A358(SuListPage *page, paf::PhWidget *w, s32 cbArg) {
+    SuDialogTimer e;
+    SuDialogTimerVec *arr;
+    func_0000A2DC(&e, w);
+    arr = &page->timers;
+    e.timerId = arr->count + 0x12C;
+    e.cbArg = cbArg;
+    func_0000A764(arr, &e);
+    w->SetInterval(e.timerId, 16.0f, func_0000A434, page->ctx);
 }
 #endif
 
@@ -1968,9 +1895,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE24);
 
 #if FW_VERSION < 150
 void func_0000A3D4(SuResultMgr *mgr, paf::PhWidget *w) {
-    Vec20 *v = &mgr->timers;
-    w->KillTimerCB(v->back().unk4);
-    func_0000A808((SuStateObj *)(v));
+    SuDialogTimerVec *v = &mgr->timers;
+    w->KillTimerCB(v->back().timerId);
+    func_0000A808(v);
     mgr->unk20 = 0;
 }
 #endif
@@ -1981,58 +1908,24 @@ struct StrTmp_A434 {
     u8 pad8[8];
     StrTmp_A434(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
-struct Ent_A434 {
-    void *widget;
-    u32 f04;
-    void *f08;
-    u32 f0C, f10;
-};
-struct Vec20_A434 {
-    Ent_A434 *data;
-    s32 count;
-    Ent_A434 &operator[](s32 i) { return data[i]; }
-    Ent_A434 &back() { return (*this)[count - 1]; }
-};
-struct St_A434 {
-    virtual void v00(s32, void *, void *);
-    virtual void v04(void *, s32 *);
-    u8 pad4[0x1D];
-    bool flag21;
-    u8 pad22[2];
-    Vec20_A434 arr;
-};
-struct V1C_A434 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual s32 v24();
-};
-struct Ctx_A434 {
-    u8 pad0[0x14];
-    St_A434 *st;
-    u32 f18;
-    V1C_A434 *f1C;
-    u8 pad20[0xC];
-    void *f2C;
-};
 #endif
 
 #if FW_VERSION < 150
-extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) {
-    St_A434 *st = ctx->st;
-    Ent_A434 &e = st->arr.back();
+extern "C" void func_0000A434(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
+    SuResultMgr *mgr = ctx->unk14;
+    SuDialogTimer &e = mgr->timers.back();
     if (w != e.widget) return;
-    if (st->flag21) return;
+    if (mgr->unk21) return;
     StrTmp_A434 str;
-    if (ctx != 0 && e.f08 != 0) {
-        V1C_A434 *v1c = ctx->f1C;
+    if (ctx != 0 && e.result != 0) {
+        SuHost *host = ctx->host;
         s32 val = 2;
-        st->flag21 = true;
-        s32 id = v1c->v24();
-        st->v00(id, e.f08, &str);
-        st->v04(e.f08, &val);
+        mgr->unk21 = true;
+        s32 id = (s32)host->GetView24();
+        mgr->GetText(id, e.result, &str);
+        mgr->GetButtons(e.result, &val);
         func_0000CAE4(2, 1);
-        func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
+        func_0000CB64(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
 
@@ -2044,29 +1937,29 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
 #endif
 }
 
-void func_0000A570(SuResultMgr *mgr, s32 result, s32 cb) {
-    Elem20 *e;
+void func_0000A570(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
+    SuDialogTimer *e;
 
     mgr->unk21 = 0;
     e = &mgr->timers.back();
-    e->unk8 = result;
-    e->unkC = cb;
+    e->result = result;
+    e->cb = cb;
 }
 
 void func_0000A59C(SuResultMgr *mgr, s32 result) {
     if (mgr->unk18 != 0) {
         func_0000A84C(&mgr->results, &result);
-        ((void (*)(void *))((SuVt *)mgr->vptr)->fn10)(mgr);
+        mgr->ShowNext();
     }
 }
 
 void func_0000A5F0(s32 a, SuPageCtx *ctx) {
-    Elem20 *e = &ctx->unk14->timers.back();
-    if (e->unkC != 0) {
+    SuDialogTimer *e = &ctx->unk14->timers.back();
+    if (e->cb != 0) {
         func_0000CAE4(2, 0);
-        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+        e->cb(e->cbArg, e->result);
     }
-    e->unk8 = 0;
+    e->result = 0;
     ctx->unk14->unk21 = 0;
 }
 #endif
@@ -2091,7 +1984,7 @@ Arr_0000A6C0::Arr_0000A6C0(const VAlloc_0000A6C0 &) : data(NULL), count(0), capa
 }
 
 Arr_0000A6C0::~Arr_0000A6C0() {
-    Elem20 *d = data;
+    SuDialogTimer *d = data;
 
     if (d != NULL) {
         s32 i;
@@ -2103,11 +1996,11 @@ Arr_0000A6C0::~Arr_0000A6C0() {
 }
 
 void Arr_0000A6C0::Clear() {
-    Elem20 *p = this->data;
+    SuDialogTimer *p = this->data;
 
     if (p != NULL) {
         for (s32 i = 0; i < this->count; i++) {
-            p[i].~Elem20();
+            p[i].~SuDialogTimer();
         }
         sce_paf_private_free2(p);
         this->data = NULL;
@@ -2116,34 +2009,21 @@ void Arr_0000A6C0::Clear() {
     }
 }
 
-void func_0000A764(SuVec *obj, const void *e)
-{
-    SuElem20 *slot;
-    s32 n = obj->count;
-
-    if (obj->capacity < n + 1) {
-        func_0000A8C8((s32) obj, obj->capacity + 10);
-        n = obj->count;
+void func_0000A764(SuDialogTimerVec *v, const SuDialogTimer *e) {
+    if (v->capacity < v->count + 1) {
+        func_0000A8C8(v, v->capacity + 10);
     }
-    slot = (SuElem20 *)obj->data + n;
-    if (slot != 0) {
-        *slot = *(const SuElem20 *) e;
-        n = obj->count;
+    SuDialogTimer *p = &v->data[v->count];
+    if (p != 0) {
+        *p = *e;
     }
-    obj->count = n + 1;
+    v->count++;
 }
 
-void func_0000A808(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
-
-    } else {
-        func_0000A8C8((s32) arg0, temp_v1 - 0xA);
+void func_0000A808(SuDialogTimerVec *v) {
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_0000A8C8(v, v->capacity - 10);
     }
 }
 
@@ -2159,29 +2039,21 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Vec20Full {
-    Elem20 *data;
-    s32 count;
-    s32 cap;
-};
-#endif
-
 #if FW_VERSION < 150
-void func_0000A8C8(struct Vec20Full *obj, s32 n) {
+void func_0000A8C8(SuDialogTimerVec *obj, s32 n) {
     if (obj->data == NULL) {
-        obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-        obj->cap = n;
+        obj->data = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+        obj->capacity = n;
         return;
     }
-    Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-    Elem20 *old;
+    SuDialogTimer *p = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+    SuDialogTimer *old;
     s32 i = 0;
     if (i < obj->count) {
         old = obj->data;
         do {
-            Elem20 *dst = &p[i];
-            const Elem20 &src = old[i];
+            SuDialogTimer *dst = &p[i];
+            const SuDialogTimer &src = old[i];
             if (dst != NULL) {
                 *dst = src;
             }
@@ -2191,11 +2063,11 @@ void func_0000A8C8(struct Vec20Full *obj, s32 n) {
         old = obj->data;
     }
     for (s32 j = 0; j < obj->count; j++) {
-        old[j].~Elem20();
+        old[j].~SuDialogTimer();
     }
     sce_paf_private_free2(old);
     obj->data = p;
-    obj->cap = n;
+    obj->capacity = n;
 }
 #endif
 
@@ -2250,12 +2122,12 @@ void func_0000ACC8(SuJobEntry *entry) {
     entry->cbArg1 = 0;
 }
 
-void func_0000ACE0(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk04 = arg2;
-    arg0->unk10 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk00 = arg1;
+void func_0000ACE0(SuJobEntry *e, void *job, s32 state) {
+    e->state = state;
+    e->cbArg1 = 0;
+    e->cb = 0;
+    e->cbArg0 = 0;
+    e->job = job;
 }
 
 void func_0000ACF8(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -2283,17 +2155,17 @@ s32 func_0000BA3C(SuStateObj *arg0) {
 
 #if FW_VERSION < 150
 void func_0000AD20(SuJobMgr *mgr, s32 x) {
-    SuList l;
+    SuJobList l;
     SuList l2;
-    ((void (*)(SuList *, SuList *)) func_0000B554)(&l, &l2);
-    func_0000B5E8((VList *)((Unk_func_00012C0C_0 *) &l));
+    ((void (*)(SuJobList *, SuList *)) func_0000B554)(&l, &l2);
+    func_0000B5E8(&l);
     mgr->jobId = 0;
-    func_0000B644((Vec12 *)&mgr->queues, &l);
-    func_0000B590((void **) &l);
+    func_0000B644(&mgr->queues, &l);
+    func_0000B590(&l);
 }
 
-void func_0000AD70(s32 arg0) {
-    func_0000B6CC((SuStateObj *)(arg0 + 8));
+void func_0000AD70(SuJobMgr *mgr) {
+    func_0000B6CC(&mgr->queues);
 }
 #endif
 
@@ -2363,7 +2235,7 @@ extern "C" void func_0000AF2C(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B7A8((SuStateObj *)(v));
+                func_0000B7A8(v);
                 p->jobId = 0;
             }
         }
@@ -2388,7 +2260,7 @@ extern "C" void func_0000AF2C(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B7A8((SuStateObj *)(v));
+                func_0000B7A8(v);
                 p->jobId = 0;
             }
         }
@@ -2408,17 +2280,17 @@ s32 func_0000AFB8(SuJobMgr *mgr) {
 }
 
 void func_0000AFC4(SuJobMgr *mgr, s32 job) {
-    Elem20 t;
-    func_0000ACE0((SuStateObj *)(&t), job, 1);
-    func_0000B7EC((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+    SuJobEntry t;
+    func_0000ACE0(&t, (void *) job, 1);
+    func_0000B7EC(&mgr->queues.back(), &t);
 }
 
-void func_0000B014(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg) {
-    Elem20 t;
-    func_0000ACE0((SuStateObj *)(&t), job, 1);
-    t.unk8 = cb;
-    t.unkC = cbArg;
-    func_0000B7EC((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+void func_0000B014(SuJobMgr *mgr, s32 job, void (*cb)(s32, s32), s32 cbArg) {
+    SuJobEntry t;
+    func_0000ACE0(&t, (void *) job, 1);
+    t.cb = cb;
+    t.cbArg0 = cbArg;
+    func_0000B7EC(&mgr->queues.back(), &t);
 }
 #endif
 
@@ -2476,7 +2348,7 @@ void func_0000B1A4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b) 
         e.fn = fn;
         e.a = a;
         e.b = b;
-        func_0000B888((Vec12 *)(v), &e);
+        func_0000B888(v, &e);
     } else if (last == n) {
         SuCb12 *p = &v->data[n];
         p->fn = fn;

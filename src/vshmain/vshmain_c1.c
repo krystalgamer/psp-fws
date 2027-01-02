@@ -1557,7 +1557,7 @@ void func_00006300(s32 arg0, VshMainObj *arg1) {
 void func_00006378(s32 kind, s32 arg) {
     switch (kind) {
     case 2:
-        *(s32 *) ((u8 *) D_0001A9C0 + 0xA0) = 0;
+        D_0001A9C0->unkA0 = 0;
         break;
     case 5:
         if (arg == 1) {
@@ -1566,7 +1566,7 @@ void func_00006378(s32 kind, s32 arg) {
         break;
     case 7:
         if (arg == 0) {
-            *(s32 *) ((u8 *) D_0003089C->unk5C + 0xA0) = 0;
+            D_0003089C->unk5C->unkA0 = 0;
         }
     case 13:
         if (arg == 0) {
@@ -2871,7 +2871,7 @@ void func_0000726C(s32 arg) {
     D_0003089C->unk38 = arg;
     paf::View *view = (paf::View *) paf::View::Find(D_0002A178);
     if (view != 0) {
-        view->PageActivate((void *) *(s32 *) ((u8 *) view + 0x1C8));
+        view->PageActivate(view->unk1C8);
         return;
     }
     paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
@@ -5689,13 +5689,15 @@ struct PhXmList840C : public PhXmList {
     void ArrowMove(const vec4 &, f32, f32);
     void SetArrowAlpha(f32, f32, f32);
 };
+/* (returns a reference, like ColAt) */
+static inline PhXmList840C *&ColPtr(PhXmList840C **c, s32 i) { return c[i]; }
 struct PhXmBar840C {
     u8 pad0[0x338];
     s32 curList;
     u8 pad33C[0x360 - 0x33C];
     PhXmList840C **lists;
     inline PhXmList840C *CurList() {
-        return *(PhXmList840C **)((char *)lists + (curList << 2));
+        return ColPtr(lists, curList);
     }
 };
 }

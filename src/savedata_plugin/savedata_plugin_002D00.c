@@ -492,45 +492,13 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021F54);
 #endif
 
 #if FW_VERSION < 201
-struct Sub1C_36F8 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual paf::View *v24();
-};
-struct Sub58_36F8 {
-    u8 pad0[0x1C];
-    s32 f1C;
-};
-struct Sub20_36F8 {
-    u8 pad0[0x58];
-    Sub58_36F8 *f58;
-};
-struct Sub38_36F8 {
-    u8 pad0[0x330];
-    s32 f330;
-    u8 pad334[8];
-    s32 f33C;
-};
-struct Ctx36F8 {
-    u8 pad0[0x18];
-    void *f18;
-    Sub1C_36F8 *f1C;
-    Sub20_36F8 *f20;
-    u8 pad24[0x0C];
-    SuKeyTable *f30;
-    u8 pad34[4];
-    Sub38_36F8 *f38;
-    u8 pad3C[0x15];
-    u8 f51;
-};
 struct Icon36F8 {
     u8 pad0[8];
     s32 f08;
 };
 struct Obj36F8 {
     s32 f00;
-    Ctx36F8 *f04;
+    SuPageCtx *f04;
     u8 pad08[8];
     s32 f10;
     s32 f14;
@@ -553,16 +521,16 @@ static inline void set_icon_b_36F8(s32 gui, const paf::MiconRCPtr<Mp_00005BC4> &
 
 #if FW_VERSION == 100
 extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3) {
-    func_0000E554((struct SuJobMgr *)arg1->f04->f18, (void *) arg2, 3);
-    if (arg1->f04->f51 != 0) {
+    func_0000E554(arg1->f04->jobMgr, (void *) arg2, 3);
+    if (arg1->f04->unk51 != 0) {
         arg1->f14 = -1;
         func_0000C9A4((SuStateObj *)(arg1), 0x10);
         return;
     }
     if (arg0 != 0) {
         if (arg1->f14 == -1) {
-            set_icon_a_36F8(arg1->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(arg1->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            set_icon_a_36F8(arg1->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(arg1->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
             func_0000F280((Class_00022578 *)arg1);
             func_0000C9A4((SuStateObj *)(arg1), 0x10);
         } else {
@@ -579,11 +547,11 @@ extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3
     } else {
         func_0000C9A4((SuStateObj *)(arg1), 0x10);
     }
-    Sub38_36F8 *s38 = arg1->f04->f38;
-    s32 idx = s38->f330 != 0 ? s38->f33C : -1;
+    paf::PhXmList *s38 = arg1->f04->list;
+    s32 idx = s38->itemCount != 0 ? s38->curIndex : -1;
     if (arg1->f10 == idx) {
-        paf::View *v = arg1->f04->f1C->v24();
-        paf::PhWidget *root = (paf::PhWidget *)v->PageRoot((const char *)func_0000FB1C(arg1->f04->f30, 0));
+        paf::View *v = arg1->f04->host->GetView24();
+        paf::PhWidget *root = (paf::PhWidget *)v->PageRoot((const char *)func_0000FB1C(arg1->f04->keyTable, 0));
         if (root != NULL) {
             root->KillTimerCB(0xD3);
             root->KillTimerCB(0xC8);
@@ -637,19 +605,19 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     if (o == 0) {
         return;
     }
-    if (unlikely(o->f04->f51 != 0)) {
-        func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
+    if (unlikely(o->f04->unk51 != 0)) {
+        func_0000E554(o->f04->jobMgr, (void *) job, 3);
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);
         func_0000C9A4((SuStateObj *) o, 0x10);
         return;
     }
-    func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
+    func_0000E554(o->f04->jobMgr, (void *) job, 3);
     if (cancelled != 0) {
         if (o->f14 == -1) {
-            set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            set_icon_a_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
             func_0000F280((Class_00022578 *) o);
             func_00005ADC(&o->f24, 0);
             func_00005B38(&o->f28, 0);
@@ -663,11 +631,11 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
         func_0000C9A4((SuStateObj *) o, 1);
         return;
     }
-    Sub38_36F8 *list = o->f04->f38;
-    s32 focus = list->f330 != 0 ? list->f33C : -1;
+    paf::PhXmList *list = o->f04->list;
+    s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     if (o->f10 == focus && o->f1C != 0) {
-        paf::View *v = o->f04->f1C->v24();
-        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->f30, 0));
+        paf::View *v = o->f04->host->GetView24();
+        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->keyTable, 0));
         if (root != NULL) {
             root->KillTimerCB(0xD3);
             root->KillTimerCB(0xC8);
@@ -733,8 +701,8 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     if (o == 0) {
         return;
     }
-    func_0000E554((struct SuJobMgr *) o->f04->f18, (void *) job, 3);
-    if (unlikely(o->f04->f51 != 0)) {
+    func_0000E554(o->f04->jobMgr, (void *) job, 3);
+    if (unlikely(o->f04->unk51 != 0)) {
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);
@@ -743,8 +711,8 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     }
     if (cancelled != 0) {
         if (o->f14 == -1) {
-            set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            set_icon_a_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
             func_0000F280((Class_00022578 *) o);
             func_00005ADC(&o->f24, 0);
             func_00005B38(&o->f28, 0);
@@ -766,11 +734,11 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     if (o->f1C == 0) {
         return;
     }
-    Sub38_36F8 *list = o->f04->f38;
-    s32 focus = list->f330 != 0 ? list->f33C : -1;
+    paf::PhXmList *list = o->f04->list;
+    s32 focus = list->itemCount != 0 ? list->curIndex : -1;
     if (o->f10 == focus) {
-        paf::View *v = o->f04->f1C->v24();
-        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->f30, 0));
+        paf::View *v = o->f04->host->GetView24();
+        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->keyTable, 0));
         if (root != NULL) {
             root->KillTimerCB(0xD3);
             root->KillTimerCB(0xC8);
@@ -876,8 +844,8 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
         loader->curIndex = next;
         loader->nextIndex = -1;
     }
-    Class_000227B8Ex *page = (Class_000227B8Ex *) loader->owner->pageMgr;
-    SuListItem *item = (SuListItem *) func_00012CB4(page, loader->owner->list->GetFocus());
+    SuListPage *page = loader->owner->pageMgr;
+    SuListItem *item = func_00012CB4(page, loader->owner->list->GetFocus());
     if (item == 0) {
         return 0;
     }

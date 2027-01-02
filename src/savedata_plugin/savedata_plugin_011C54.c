@@ -285,7 +285,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0001209C);
 #if FW_VERSION < 201
 extern "C" void func_0000FCFC(s32, SdPreviewLoader *, s32, s32);
 
-s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
+s32 SdPreviewLoader::LoadEntries2(SuEntryTable * t) {
     VStr *name;
     void *w;
 

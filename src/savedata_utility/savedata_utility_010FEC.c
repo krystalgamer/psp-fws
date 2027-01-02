@@ -102,14 +102,14 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025100);
 
 #if FW_VERSION < 250
 void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
-    SuElem20 e;
-    Vec20 *arr;
+    SuDialogTimer e;
+    SuDialogTimerVec *arr;
     func_00009EFC((SuStateObj *)(&e), (s32) w);
     arr = &timers;
-    e.unk4 = arr->count + 0x12C;
-    e.unk10 = a3;
-    func_00012000((SuVec *) arr, &e);
-    w->SetInterval(e.unk4, 16.0f, func_00011CB0, ctx);
+    e.timerId = arr->count + 0x12C;
+    e.cbArg = a3;
+    func_00012000(arr, &e);
+    w->SetInterval(e.timerId, 16.0f, func_00011CB0, ctx);
 }
 #endif
 
@@ -163,9 +163,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);
 
 #if FW_VERSION < 250
 void func_00009FF4(SuResultMgr *mgr, paf::PhWidget *w) {
-    Vec20 *v = &mgr->timers;
-    w->KillTimerCB(v->back().unk4);
-    func_0000A428((SuStateObj *)(v));
+    SuDialogTimerVec *v = &mgr->timers;
+    w->KillTimerCB(v->back().timerId);
+    func_0000A428(v);
     mgr->unk20 = 0;
 }
 #endif
@@ -184,56 +184,22 @@ struct StrTmp_11CB0 {
     u8 pad8[8];
     StrTmp_11CB0(const VAlloc & = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
 };
-struct Ent_11CB0 {
-    void *widget;
-    u32 f04;
-    void *f08;
-    u32 f0C, f10;
-};
-struct Vec20_11CB0 {
-    Ent_11CB0 *data;
-    s32 count;
-    Ent_11CB0 &operator[](s32 i) { return data[i]; }
-    Ent_11CB0 &back() { return (*this)[count - 1]; }
-};
-struct St_11CB0 {
-    virtual void v00(s32, void *, void *);
-    virtual void v04(void *, s32 *);
-    u8 pad4[0x1D];
-    bool flag21;
-    u8 pad22[2];
-    Vec20_11CB0 arr;
-};
-struct V1C_11CB0 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20();
-    virtual s32 v24();
-};
-struct Ctx_11CB0 {
-    u8 pad0[0x14];
-    St_11CB0 *st;
-    u32 f18;
-    V1C_11CB0 *f1C;
-    u8 pad20[0xC];
-    void *f2C;
-};
 
-void func_00011CB0(u8 *w, paf::PhTimer *, int, struct Ctx_11CB0 *ctx) {
-    St_11CB0 *st = ctx->st;
-    Ent_11CB0 &e = st->arr.back();
+void func_00011CB0(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
+    SuResultMgr *mgr = ctx->unk14;
+    SuDialogTimer &e = mgr->timers.back();
     if (w != e.widget) return;
-    if (st->flag21) return;
+    if (mgr->unk21) return;
     StrTmp_11CB0 str;
-    if (ctx != 0 && e.f08 != 0) {
-        V1C_11CB0 *v1c = ctx->f1C;
+    if (ctx != 0 && e.result != 0) {
+        SuHost *host = ctx->host;
         s32 val = 2;
-        st->flag21 = true;
-        s32 id = v1c->v24();
-        st->v00(id, e.f08, &str);
-        st->v04(e.f08, &val);
+        mgr->unk21 = true;
+        s32 id = (s32)host->GetView24();
+        mgr->GetText(id, e.result, &str);
+        mgr->GetButtons(e.result, &val);
         func_000142C4(2, 1);
-        func_0000C784((SuUtilDlg103 *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
+        func_0000C784(ctx->unk2C, (s32)w->unk1D0, (s32)&str, 2, (s32)func_00011EDC, val, 0, (s32)ctx);
     }
 }
 #else
@@ -256,14 +222,14 @@ void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* set the result of the newest entry, after telling the manager about it (its virtual +8 gets the result as well: that
    keeps it in the first register) */
-void func_0000BE0C(SuResultMgr *mgr, s32 result, s32 cb) {
+void func_0000BE0C(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
     s32 last = mgr->timers.count - 1;
     if (likely(mgr->timers.count != 0)) {
-        ((void (*)(SuResultMgr *, s32)) ((SuVt *) mgr->vptr)->fn08)(mgr, result);
-        Elem20 *e = mgr->timers.data;
+        mgr->vslot08(result);
+        SuDialogTimer *e = mgr->timers.data;
         e += last;
-        e->unk8 = result;
-        e->unkC = cb;
+        e->result = result;
+        e->cb = cb;
         mgr->unk21 = 0;
     }
 }
@@ -283,13 +249,13 @@ void func_0000BE88(void) {
 #endif
 
 #if FW_VERSION < 150
-void func_0000A190(SuResultMgr *mgr, s32 result, s32 cb) {
-    Elem20 *e;
+void func_0000A190(SuResultMgr *mgr, s32 result, SuDialogCb cb) {
+    SuDialogTimer *e;
 
     mgr->unk21 = 0;
     e = &mgr->timers.back();
-    e->unk8 = result;
-    e->unkC = cb;
+    e->result = result;
+    e->cb = cb;
 }
 #endif
 
@@ -301,11 +267,7 @@ void func_0000A1BC(SuResultMgr *mgr, s32 result) {
     if (mgr->unk18 != 0) {
 #endif
         func_0000A46C(&mgr->results, &result);
-#if FW_VERSION >= 150
-        ((void (*)(void *))((SuVt *)mgr->vptr)->fn14)(mgr);
-#else
-        ((void (*)(void *))((SuVt *)mgr->vptr)->fn10)(mgr);
-#endif
+        mgr->ShowNext();
     }
 }
 #endif
@@ -322,12 +284,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011E5C);
 
 #if FW_VERSION < 250
 void func_00011EDC(s32 a, SuPageCtx *ctx) {
-    Elem20 *e = &ctx->unk14->timers.back();
-    if (e->unkC != 0) {
+    SuDialogTimer *e = &ctx->unk14->timers.back();
+    if (e->cb != 0) {
         func_000142C4(2, 0);
-        ((void (*)(s32, s32)) e->unkC)(e->unk10, e->unk8);
+        e->cb(e->cbArg, e->result);
     }
-    e->unk8 = 0;
+    e->result = 0;
     ctx->unk14->unk21 = 0;
 }
 #else
@@ -398,35 +360,22 @@ void SuMem_00011F6C::Clear() {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011FAC);
 #endif
 
-void func_00012000(SuVec *obj, const void *e)
-{
-    SuElem20 *slot;
-    s32 n = obj->count;
-
-    if (obj->capacity < n + 1) {
-        func_000120E8((s32) obj, obj->capacity + 10);
-        n = obj->count;
+void func_00012000(SuDialogTimerVec *v, const SuDialogTimer *e) {
+    if (v->capacity < v->count + 1) {
+        func_000120E8(v, v->capacity + 10);
     }
-    slot = (SuElem20 *)obj->data + n;
-    if (slot != 0) {
-        *slot = *(const SuElem20 *) e;
-        n = obj->count;
+    SuDialogTimer *p = &v->data[v->count];
+    if (p != 0) {
+        *p = *e;
     }
-    obj->count = n + 1;
+    v->count++;
 }
 
 #if FW_VERSION < 282
-void func_0000A428(SuStateObj *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk08;
-    temp_v0 = arg0->unk04 - 1;
-    arg0->unk04 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
-
-    } else {
-        func_000120E8((s32) arg0, temp_v1 - 0xA);
+void func_0000A428(SuDialogTimerVec *v) {
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_000120E8(v, v->capacity - 10);
     }
 }
 #endif
@@ -449,42 +398,29 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A46C);
 #endif
 
 #if FW_VERSION >= 282
-void func_000120A4(struct Unk_func_000120A4_0 *arg0) {
-    s32 temp_v0;
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk8;
-    temp_v0 = arg0->unk4 - 1;
-    arg0->unk4 = temp_v0;
-    if (temp_v0 >= (temp_v1 - 0x14)) {
-
-    } else {
-        func_000120E8((s32) arg0, temp_v1 - 0xA);
+void func_000120A4(SuDialogTimerVec *v) {
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_000120E8(v, v->capacity - 10);
     }
 }
 #endif
 
 #if FW_VERSION < 250
-struct Vec20Full {
-    Elem20 *data;
-    s32 count;
-    s32 cap;
-};
-
-void func_000120E8(struct Vec20Full *obj, s32 n) {
+void func_000120E8(SuDialogTimerVec *obj, s32 n) {
     if (obj->data == NULL) {
-        obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-        obj->cap = n;
+        obj->data = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+        obj->capacity = n;
         return;
     }
-    Elem20 *p = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
-    Elem20 *old;
+    SuDialogTimer *p = (SuDialogTimer *)sce_paf_private_malloc2(n * sizeof(SuDialogTimer));
+    SuDialogTimer *old;
     s32 i = 0;
     if (i < obj->count) {
         old = obj->data;
         do {
-            Elem20 *dst = &p[i];
-            const Elem20 &src = old[i];
+            SuDialogTimer *dst = &p[i];
+            const SuDialogTimer &src = old[i];
             if (dst != NULL) {
                 *dst = src;
             }
@@ -494,11 +430,11 @@ void func_000120E8(struct Vec20Full *obj, s32 n) {
         old = obj->data;
     }
     for (s32 j = 0; j < obj->count; j++) {
-        old[j].~Elem20();
+        old[j].~SuDialogTimer();
     }
     sce_paf_private_free2(old);
     obj->data = p;
-    obj->cap = n;
+    obj->capacity = n;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000120E8);
@@ -583,12 +519,12 @@ void func_0000A8E8(SuJobEntry *entry) {
 #endif
 
 #if FW_VERSION < 260
-void func_00012434(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    arg0->unk04 = arg2;
-    arg0->unk10 = 0;
-    arg0->unk08 = 0;
-    arg0->unk0C = 0;
-    arg0->unk00 = arg1;
+void func_00012434(SuJobEntry *e, void *job, s32 state) {
+    e->state = state;
+    e->cbArg1 = 0;
+    e->cb = 0;
+    e->cbArg0 = 0;
+    e->job = job;
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012434);
@@ -625,18 +561,18 @@ s32 func_0000C620(SuStateObj *arg0) {
 #endif
 
 void func_0001244C(SuJobMgr *mgr, s32 x) {
-    SuList l;
+    SuJobList l;
     SuList l2;
-    ((void (*)(SuList *, SuList *)) func_00012B78)(&l, &l2);
-    func_00012C0C((VList *) &l);
+    ((void (*)(SuJobList *, SuList *)) func_00012B78)(&l, &l2);
+    func_00012C0C(&l);
     mgr->jobId = 0;
-    func_00012C68((Vec12 *)&mgr->queues, &l);
-    func_00012BB4((void **) &l);
+    func_00012C68(&mgr->queues, &l);
+    func_00012BB4(&l);
 }
 
 #if FW_VERSION < 282
-void func_0000A990(s32 arg0) {
-    func_00012CF0((SuStateObj *)(arg0 + 8));
+void func_0000A990(SuJobMgr *mgr) {
+    func_00012CF0(&mgr->queues);
 }
 #endif
 
@@ -711,9 +647,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012AC8);
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C6A0);
 #endif
 
-#if FW_VERSION < 250
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* unk102_54 bit 0: hide requested, bit 1: created (names inferred) */
 static inline bool Visible(SuPageCtx *c) { return (c->unk102_54 & 1) == 0; }
@@ -729,7 +662,7 @@ extern "C" void func_0000C6A0(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B3C8((SuStateObj *) v);
+                func_0000B3C8(v);
             }
         }
         SuPageCtx *ctx = p->owner;
@@ -754,7 +687,7 @@ void func_0000AB4C(s32 a, SuJobMgr *p, s32 b, s32 flag) {
                 if (e->fn) {
                     e->fn(e->a, e->b);
                 }
-                func_0000B3C8((SuStateObj *)(v));
+                func_0000B3C8(v);
                 p->jobId = 0;
             }
         }
@@ -779,8 +712,8 @@ s32 func_0000ABD8(SuJobMgr *mgr) {
 #endif
 
 #if FW_VERSION >= 282
-void func_0001249C(s32 arg0) {
-    func_00012CF0((SuStateObj *)(arg0 + 8));
+void func_0001249C(SuJobMgr *mgr) {
+    func_00012CF0(&mgr->queues);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000124B8);
@@ -790,21 +723,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0001250C);
 
 #if FW_VERSION < 250
 void func_000126C0(SuJobMgr *mgr, s32 job) {
-    Elem20 t;
-    func_00012434((SuStateObj *)(&t), job, 1);
-    func_00012E6C((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+    SuJobEntry t;
+    func_00012434(&t, (void *) job, 1);
+    func_00012E6C(&mgr->queues.back(), &t);
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000126C0);
 #endif
 
 #if FW_VERSION < 250
-void func_0000AC34(SuJobMgr *mgr, s32 job, s32 cb, s32 cbArg) {
-    Elem20 t;
-    func_00012434((SuStateObj *)(&t), job, 1);
-    t.unk8 = cb;
-    t.unkC = cbArg;
-    func_00012E6C((List20 *)&mgr->queues.back(), (const Val20 *)&t);
+void func_0000AC34(SuJobMgr *mgr, s32 job, void (*cb)(s32, s32), s32 cbArg) {
+    SuJobEntry t;
+    func_00012434(&t, (void *) job, 1);
+    t.cb = cb;
+    t.cbArg0 = cbArg;
+    func_00012E6C(&mgr->queues.back(), &t);
 }
 #endif
 
@@ -872,7 +805,7 @@ void func_0000ADC4(SuJobMgr *mgr, void (*fn)(void *, void *), void *a, void *b) 
         e.fn = fn;
         e.a = a;
         e.b = b;
-        func_00012F78((Vec12 *)(v), &e);
+        func_00012F78(v, &e);
     } else if (last == n) {
         SuCb12 *p = &v->data[n];
         p->fn = fn;
@@ -976,86 +909,68 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012B78);
 #endif
 
 #if (FW_VERSION >= 250 && FW_VERSION < 282) || FW_VERSION >= 350
-void func_00012BB4(void **arg0) {
-    VListNode *temp_s0;
-    VListNode *var_a0;
-    VListNode *var_v0;
+void func_00012BB4(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
 
-    var_a0 = (VListNode *)*arg0;
-    var_v0 = var_a0->next;
-    if (var_v0 != var_a0) {
+    if (node != end) {
         do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_a0 = (VListNode *)*arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(end);
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void func_00012BB4(void **arg0) {
-    void *temp_s0;
-    struct Unk_func_00012BB4_var_a0 *var_a0;
-    struct Unk_func_00012BB4_var_v0 *var_v0;
+void func_00012BB4(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
 
-    var_a0 = *arg0;
-    var_v0 = var_a0->unk4;
-    if (var_v0 != var_a0) {
+    if (node != end) {
         do {
-            temp_s0 = var_v0->unk4;
-            sce_paf_private_free2(var_v0);
-            var_a0 = *arg0;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_a0);
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
     }
-    sce_paf_private_free2(var_a0);
+    sce_paf_private_free2(end);
 }
 #endif
 
 #if FW_VERSION >= 250
-void func_00012C0C(VList *list) {
-    VListNode *temp_v0;
-    VListNode *var_v1;
-    VListNode *temp_s0;
-    VListNode *var_v0;
+void func_00012C0C(SuJobList *list) {
+    SuJobNode *end = list->head;
+    SuJobNode *node = end->next;
+    SuJobNode *next;
 
-    var_v1 = list->head;
-    var_v0 = var_v1->next;
-    if (var_v0 != var_v1) {
+    if (node != end) {
         do {
-            temp_s0 = var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = list->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
+            next = node->next;
+            sce_paf_private_free2(node);
+            end = list->head;
+            node = next;
+        } while (next != end);
     }
-    var_v1->next = var_v1;
+    end->next = end;
     list->count = 0;
-    temp_v0 = list->head;
-    temp_v0->prev = temp_v0;
+    list->head->prev = list->head;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012C68);
 
-s32 func_00012CF0(SuStateObj *obj) {
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_v0;
-
-    func_00012BB4((obj->unk00 + (obj->unk04 * 0xC)) - 0xC);
-    temp_v1 = obj->unk04 - 1;
-    temp_v0 = obj->unk08;
-    var_v0 = temp_v1 < (temp_v0 - 0x14);
-    obj->unk04 = temp_v1;
-    if (var_v0 == 0) {
-
-    } else {
-        var_v0 = func_0001300C((s32) obj, temp_v0 - 0xA);
+void func_00012CF0(SuJobQueues *v) {
+    func_00012BB4(&v->data[v->count - 1]);
+    v->count--;
+    if (v->count < v->capacity - 20) {
+        func_0001300C(v, v->capacity - 10);
     }
-    return var_v0;
 }
 #endif
 
@@ -1076,50 +991,44 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012E6C);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void ***func_0000CFF0(void ***arg0, SuVec *arg1, void **arg2) {
-    void **temp_s0;
+SuJobNode **func_0000CFF0(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
+    SuJobNode *node = *pos;
+    SuJobNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->count = arg1->count - 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    l->count--;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 350
-void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2) {
-    void **temp_s0;
+SuJobNode **func_00012F10(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
+    SuJobNode *node = *pos;
+    SuJobNode *next = node->next;
 
-    VListNode *vn = (VListNode *)*arg2;
-    VListNode *vp = vn->next;
-    vp->prev = vn->prev;
-    vn->prev->next = vp;
-    temp_s0 = (void **)vp;
-    sce_paf_private_free2(vn);
-    *arg0 = temp_s0;
-    arg1->unk4 -= 1;
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    l->count--;
+    return ret;
 }
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 350
-void ***func_00012F10(void ***arg0, struct Unk_func_00012F10_1 *arg1, void **arg2) {
-    void **temp_s0;
-    struct Unk_func_00012F10_temp_v1 *temp_v1;
+SuJobNode **func_00012F10(SuJobNode **ret, SuJobList *l, SuJobNode **pos) {
+    SuJobNode *node = *pos;
+    SuJobNode *next = node->next;
 
-    temp_v1 = *arg2;
-    temp_s0 = temp_v1->unk4;
-    *temp_s0 = temp_v1->unk0;
-    ((SuUtilLinkNode *)temp_v1->unk0)->unk4 = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    arg1->unk4 = (s32) (arg1->unk4 - 1);
-    return arg0;
+    next->prev = node->prev;
+    node->prev->next = next;
+    sce_paf_private_free2(node);
+    *ret = next;
+    l->count--;
+    return ret;
 }
 #endif
 
@@ -1391,24 +1300,24 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_000142C4);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    func_0000C824((SuStateObj *)obj);
-    obj->unk08 = arg3;
-    obj->unk0C = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+void func_0000C784(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000C824(dlg);
+    dlg->kind = arg3;
+    dlg->dialog = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C824);
 
-void func_0000C860(void *arg0) {
-    ((SuUtilDlg103 *)arg0)->unk0C = 0;
+void func_0000C860(SuAskDialog *dlg) {
+    dlg->dialog = NULL;
 }
 #endif
 
 #if FW_VERSION == 250
-void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SuUtilFlags *)arg0)->unk1C = 1;
-    func_0000C784((SuUtilDlg103 *) arg0, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
+void func_0000E42C(SuAskDialog *dlg, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    dlg->unk150_18 = (void (*)(s32, SuPageCtx *)) arg4;
+    dlg->unk150_1C = true;
+    func_0000C784(dlg, arg1, arg2, arg3, (s32) &func_0000E458, arg5, arg6, arg7);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025160);

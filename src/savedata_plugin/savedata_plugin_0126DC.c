@@ -43,9 +43,11 @@ void func_000103B8(SpJob3C_271 *arg0, s32 arg1) {
     arg0->unk3C = arg1;
 }
 
-s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
-{
-    Class_000212C0 *p = new Class_000212C0(o->owner, c);
+/* the page's list with the module's own list class */
+static inline VList &PageList(SuListPage *page) { return *(VList *)&page->list; }
+
+s32 func_0001276C(SuListPage *page, s32 pos, s32 b, s32 c) {
+    Class_000212C0 *p = new Class_000212C0(page->ctx, c);
 
     if (p == 0) {
         return 0;
@@ -54,13 +56,13 @@ s32 func_0001276C(Class_000227B8Ex *o, s32 pos, s32 b, s32 c)
     func_0000F298(p, pos, 1);
     func_0000FB5C((SuStateObj *)(p), b);
     s32 idx = -1;
-    if (o->owner->list->itemCount != 0) {
-        idx = o->owner->list->curIndex;
+    if (page->ctx->list->itemCount != 0) {
+        idx = page->ctx->list->curIndex;
     }
     if (pos < idx) {
-        func_000130FC(&o->list, &p);
+        func_000130FC(&PageList(page), &p);
     } else {
-        func_0001317C(&o->list, &p);
+        func_0001317C(&PageList(page), &p);
     }
     return 1;
 }
@@ -147,23 +149,23 @@ void func_00012A7C(s32 arg0, s32 arg1) {
     }
 }
 
-s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
-    s32 ret = func_00010814(o, idx);
+s32 func_00012AB0(SuListPage *page, s32 idx) {
+    s32 ret = func_00010814(page, idx);
     if (ret < 0) {
         return ret;
     }
-    VList::iterator it = o->list.begin();
-    for (; it != o->list.end(); it++) {
+    VList::iterator it = PageList(page).begin();
+    for (; it != PageList(page).end(); it++) {
         Class_00022578 *item = (Class_00022578 *) *it;
         if (item->unk10 == idx) {
             if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
-            it = o->list.erase(it);
+            it = PageList(page).erase(it);
             break;
         }
     }
-    for (it = o->list.begin(); it != o->list.end(); it++) {
+    for (it = PageList(page).begin(); it != PageList(page).end(); it++) {
         Class_00022578 *item = (Class_00022578 *) *it;
         ret = item->unk10;
         if (ret > idx) {
@@ -175,13 +177,12 @@ s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
 #endif
 
 #if FW_VERSION == 100
-s32 func_00010814(Class_000227B8Ex *o, s32 idx)
-{
-    VList *l = &o->list;
-    VList::iterator it = l->begin();
+s32 func_00010814(SuListPage *page, s32 idx) {
+    VList *list = &PageList(page);
+    VList::iterator it = list->begin();
     s32 n = idx - (*it)->unk10;
-    if (n > l->count) {
-        n = l->count;
+    if (n > list->count) {
+        n = list->count;
     }
     it.advance(n);
     UnkPolyObj *v = (*it)->unk1C;
@@ -192,7 +193,7 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
     if (v != 0) {
         delete v;
     }
-    l->erase(it);
+    list->erase(it);
     return 0;
 }
 #endif
@@ -207,12 +208,12 @@ extern "C" s32 func_00010924(SuStateObj *obj);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 /* drop the idx-th page of the list once it is idle */
-s32 func_00010814(Class_000227B8Ex *o, s32 idx) {
-    VList *l = &o->list;
-    VList::iterator it = l->begin();
+s32 func_00010814(SuListPage *page, s32 idx) {
+    VList *list = &PageList(page);
+    VList::iterator it = list->begin();
     s32 n = idx - (*it)->unk10;
-    if (n > l->count) {
-        n = l->count;
+    if (n > list->count) {
+        n = list->count;
     }
     it.advance(n);
 #if FW_VERSION < 150
@@ -224,23 +225,23 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx) {
         return r;
     }
     delete *it;
-    l->erase(it);
+    list->erase(it);
     return 0;
 }
 #endif
 
 #if FW_VERSION < 201
-SuListItem *func_00012CB4(Class_000227B8Ex *o, s32 idx)
+SuListItem *func_00012CB4(SuListPage *page, s32 idx)
 {
     SuListItem *r = 0;
 
-    if (o->list.count != 0) {
-        VList::iterator it = o->list.begin();
+    if (PageList(page).count != 0) {
+        VList::iterator it = PageList(page).begin();
         s32 n = idx - (*it)->unk10;
 #if FW_VERSION >= 150
-        if (n < o->list.count) {
+        if (n < PageList(page).count) {
 #else
-        if (!(o->list.count < n)) {
+        if (!(PageList(page).count < n)) {
 #endif
             it.advance(n);
             r = (SuListItem *)*it;

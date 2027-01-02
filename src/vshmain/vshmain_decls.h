@@ -199,7 +199,7 @@ typedef struct VshMainObj {
     s32 unk1C;
     s32 unk20;
     s32 unk24;
-    u8 pad28[0x4];
+    s32 unk28;
     s32 unk2C;
     u8 unk30;
     u8 pad31[0x1B];
