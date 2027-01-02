@@ -806,7 +806,7 @@ class Class_00020438 : public Class_00025348 {
 public:
     virtual ~Class_00020438();
     u8 pad48[0x8];
-    s32 unk50;
+    struct SuJobSlot *unk50;
     s32 unk54;
     s32 unk58;
     s32 unk5C;
@@ -1068,7 +1068,7 @@ typedef struct SuUtil38_M32 {
     u8 pad0[0x38 + LAYOUT_271_M32];
     s32 unk38;
     s32 unk3C;
-    struct SuStateObj *unk40;
+    struct SuJobSlot *unk40;
 } SuUtil38_M32;
 
 typedef struct SuUtilEntry150 {
@@ -1178,7 +1178,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 numEntries;         /* 0x14 */
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
-    u8 unk20[0x14];
+    SfTable ownTable;       /* 0x20: the table of a file made here */
     SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
@@ -3134,16 +3134,16 @@ void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const c
 #else
 void func_0000B86C(s32 arg0);
 #endif
-void func_0000B978(SuStateObj *arg0, s32 arg1);
+void func_0000B978(struct SuJobSlot *slot, s32 arg1);
 #if FW_VERSION < 201
-s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
+s32 func_0000B9D8(struct SuJobSlot *slot, s32 arg1);
 #endif
 s32 func_0000BA00(SuStateObj *arg0);
-s32 func_0000BA10(SuStateObj *arg0);
+s32 func_0000BA10(struct SuJobSlot *slot);
 s32 func_00004C88(paf::PhWidget *w, SuPageCtx *o);
 s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1);
-s32 func_0000BA4C(SuStateObj *arg0);
-void func_0000BA5C(SuStateObj *arg0);
+s32 func_0000BA4C(struct SuJobSlot *slot);
+void func_0000BA5C(struct SuJobSlot *slot);
 void func_0000BAD8(Class_00025160 *arg0);
 #if FW_VERSION == 100
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c);
@@ -3231,7 +3231,7 @@ void func_0000D268(VList *l, Class_00025160 *const *v);
 void func_0000D414(void *arg0);
 M2C_UNK func_0000D570(M2C_UNK);
 s32 func_0000D57C(void);
-s32 func_0000D580(SuStateObj *arg0, s32 arg1);
+s32 func_0000D580(struct SuJobSlot *slot, s32 arg1);
 s32 func_0000D588(struct Unk_func_0000D588_0 *arg0);
 void func_0000D5FC(void *arg0);
 void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx);
@@ -3423,7 +3423,7 @@ s32 func_00013450(SuRdr *p);
 void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1);
 #endif
 #if FW_VERSION < 201
-void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2);
+void func_00013458(struct SuJobSlot *slot, s32 arg1, s32 arg2);
 #endif
 s32 func_00013480(void);
 s32 func_0001354C(struct Unk_func_0001354C_0 *arg0);

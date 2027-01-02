@@ -148,14 +148,23 @@ typedef struct SuStateObj {
 #endif
 } SuStateObj;
 
-typedef struct SuListItem {
-    u8 pad0[0xC];
+#ifdef __cplusplus
+/* base of the background loaders: the job and the list position it works on (names inferred) */
+struct SuJobSlot {
+    void *vptr;
+    struct SuPageCtx *owner;
+    s32 state;
     s32 jobId;
-    s32 id;
-    s32 unk14;
+    s32 curIndex;
+    s32 nextIndex;
+};
+
+/* one save of the page's list */
+struct SuListItem : public SuJobSlot {
     s32 unk18;
     SdSaveEntry *entry;
-} SuListItem;
+};
+#endif
 
 typedef struct SuVec {
     void *data;
@@ -164,32 +173,28 @@ typedef struct SuVec {
 } SuVec;
 
 #ifdef __cplusplus
-struct SuPageCtx;
-#endif
-typedef struct SdPreviewLoader {
-    void *unk00;
-#ifdef __cplusplus
-    struct SuPageCtx *owner;
-#else
-    void *owner;
-#endif
-    s32 state;
-    s32 jobId;
-    s32 curIndex;
-    s32 nextIndex;
+struct SdPreviewLoader : public SuJobSlot {
     s32 unk18;
     void *item;
     void *tex;
     s32 unk24;
     void (*cb28)(void *, void *);
-#ifdef __cplusplus
     void Start(struct SuPageCtx *p, void *q, s32 idx);
     s32 CalcDirSize(s32 b, s32 x, s32 c);
     s32 ClearSlot(s32 unused);
     s32 LoadEntries(struct SuEntryTable *t);
     s32 LoadEntries2(struct SuEntryTable *t);
+};
+
+/* the panel with the details of a save (names inferred) */
+struct SuInfoPanel : public SuJobSlot {
+    s32 unk18;
+    void *gui;
+    void *tex;
+    void *movie;                /* the icon movie (0x24) and the sound (0x28) */
+    void *sound;
+};
 #endif
-} SdPreviewLoader;
 
 #ifdef __cplusplus
 class VStr;
@@ -669,8 +674,8 @@ struct SuListPage {
     u8 pad3C[0x14];
     SdPreviewLoader *unk50;
     s32 unk54;
-    SuStateObj *unk58;
-    SuStateObj *unk5C;
+    SuInfoPanel *unk58;
+    SuInfoPanel *unk5C;
     u8 pad60[8];
     s32 unk68;                  /* clusters a new entry needs (inferred) */
     SdPreviewLoader *unk6C;

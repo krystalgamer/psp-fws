@@ -969,7 +969,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 numEntries;         /* 0x14 */
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
-    u8 unk20[0x14];
+    SfTable ownTable;       /* 0x20: the table of a file made here */
     SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
@@ -2583,8 +2583,8 @@ void func_00002C00(s32 arg0, paf::PhEvent *arg1);
 #endif
 void func_00002D74(s32);
 void func_00002F7C(s32 arg0, s32 arg1);
-s32 func_00003214(SuStateObj *arg0);
-void func_00003234(SuStateObj *arg0, s32 arg1);
+s32 func_00003214(struct SuInfoPanel *panel);
+void func_00003234(struct SuInfoPanel *panel, s32 arg1);
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2);
 void func_00003AA0(s32 arg0, s32 arg1);
 void func_00003B18(s32 arg0, s32 arg1);
@@ -2612,7 +2612,7 @@ void func_00003F18(M2C_UNK **arg0);
 void func_00003F40(M2C_UNK **arg0);
 void func_00004048(struct Unk_func_00004048_0 *arg0);
 void func_000040AC(struct Unk_func_000040AC_0 *arg0);
-void func_000040D0(SuStateObj *);
+void func_000040D0(struct SuInfoPanel *panel);
 void func_000041D4(struct Unk_func_000041D4_0 * arg0, paf::PhWidget *arg1);
 void func_00004598(SuStateObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000045E8(s32, s32, s32);
@@ -2895,13 +2895,13 @@ void func_0000C898(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const c
 void func_0000C898(s32 arg0);
 #endif
 void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1);
-void func_0000C9A4(SuStateObj *arg0, s32 arg1);
-s32 func_0000CA04(SuStateObj *arg0, s32 arg1);
+void func_0000C9A4(struct SuJobSlot *slot, s32 arg1);
+s32 func_0000CA04(struct SuJobSlot *slot, s32 arg1);
 s32 func_0000CA2C(SuStateObj *arg0);
 s32 func_0000CA34(s32);
-s32 func_0000CA3C(SuStateObj *arg0);
+s32 func_0000CA3C(struct SuJobSlot *slot);
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1);
-s32 func_0000CA78(SuStateObj *arg0);
+s32 func_0000CA78(struct SuJobSlot *slot);
 s32 func_0000CAA4(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 SuJobNode **func_0000CB0C(SuJobNode **ret, SuJobList *l, SuJobNode **pos);
 s32 func_0000CB18(SuStateObj *arg0);
@@ -3002,14 +3002,14 @@ void func_0000F1EC(struct Unk_func_000040AC_0 *arg0, s32 arg1);
 void func_0000F238(M2C_UNK **arg0);
 void func_0000F248(M2C_UNK **arg0);
 void func_0000F258(M2C_UNK **arg0);
-void func_0000F280(Class_00022578 *arg0);
+void func_0000F280(Class_00022578 *slot);
 void func_0000F290(struct Unk_func_0000F290_0 *arg0, s32 arg1);
-void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2);
+void func_0000F298(struct SuJobSlot *slot, s32 arg1, s32 arg2);
 s32 func_0000F364(struct Unk_func_0000F364_0 *arg0, s32 arg1);
 s32 func_0000F38C(struct Unk_func_0000F38C_0 *arg0);
 s32 func_0000F398(struct Unk_func_0000F398_0 *arg0);
 s32 func_0000F3A8(struct Unk_func_0000F3A8_0 *arg0, s32 arg1);
-void func_0000F3D4(SuStateObj *arg0);
+void func_0000F3D4(struct SuJobSlot *slot);
 M2C_UNK func_0000F44C(s32, M2C_UNK);
 void func_0000F480(SdSaveParam *arg0);
 void func_0000F484(s32 **arg0);

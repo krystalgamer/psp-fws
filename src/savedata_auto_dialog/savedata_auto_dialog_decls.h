@@ -1030,7 +1030,7 @@ typedef struct __attribute__((packed)) SfFile {
     u32 numEntries;         /* 0x14 */
     u32 usedIndex;          /* 0x18 */
     u32 usedNames;          /* 0x1C */
-    u8 unk20[0x14];
+    SfTable ownTable;       /* 0x20: the table of a file made here */
     SfEntry *entries;       /* 0x34 */
     u32 names;              /* 0x38: char[count][0x20] */
 } SfFile;
@@ -2184,19 +2184,19 @@ void func_0000BCB4(void *arg0, s32 arg1);
 void func_0000BD00(M2C_UNK **arg0);
 void func_0000BD10(M2C_UNK **arg0);
 void func_0000BD20(s32 **arg0);
-void func_0000BD48(SuStateObj *arg0);
-void func_0000BD58(SuStateObj *arg0, s32 arg1);
+void func_0000BD48(struct SuJobSlot *slot);
+void func_0000BD58(struct SuJobSlot *slot, s32 arg1);
 #if FW_VERSION <= 152
-void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2);
+void func_0000BD60(struct SuJobSlot *slot, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION < 201
-s32 func_0000BDB8(SuStateObj *arg0, s32 arg1);
+s32 func_0000BDB8(struct SuJobSlot *slot, s32 arg1);
 #endif
 s32 func_0000BDE0(SuFlagEntry *arg0);
-s32 func_0000BDF0(SuStateObj *arg0);
+s32 func_0000BDF0(struct SuJobSlot *slot);
 s32 func_0000BE00(SuFlagEntry *arg0, s32 arg1);
-s32 func_0000BE2C(SuStateObj *arg0);
-void func_0000BE3C(SuStateObj *arg0);
+s32 func_0000BE2C(struct SuJobSlot *slot);
+void func_0000BE3C(struct SuJobSlot *slot);
 void func_0000BE84(s32 **arg0, s32 arg1);
 void func_0000BEBC(s32 **arg0, s32 arg1);
 s32 func_0000BEF4(s32);

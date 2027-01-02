@@ -452,8 +452,8 @@ extern "C" void func_0000CF50(paf::PhWidget * w, paf::PhTimer * t, int a, SuPage
         idx = o->list->curIndex;
     }
     r = func_0000FC80(l, idx);
-    if (r != 0 && func_0000BDF0((SuStateObj *)(r)) != 0
-        && func_0000BDF0((SuStateObj *)(o->pageMgr->unk50)) != 0) {
+    if (r != 0 && func_0000BDF0((SuJobSlot *) (r)) != 0
+        && func_0000BDF0(o->pageMgr->unk50) != 0) {
         func_0000CFE4(w, (SuPageCtx *)o);
         w->KillTimerCB(0xCA);
     }
@@ -515,7 +515,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->curIndex);
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -544,7 +544,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
         WStrCFE4 dateStr;
         const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->host->GetView24(), (M2C_UNK *)"msgshare_info_none", -1);
         if (info->state != 2) {
-            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_000092F8(o->table, item->curIndex);
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
                 dateTxt = dateStr.s.buf;
@@ -604,7 +604,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
@@ -637,7 +637,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SuPageCtx *o) {
 #if FW_VERSION == 102
             const paf::DateTime *entry = (const paf::DateTime *)info->date14;
 #else
-            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->id);
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->table, item->curIndex);
 #endif
             if (entry != NULL) {
                 func_0000D694(entry, scePaf_BB3CBD19((s32)o->host->GetView24(), D_0001AD3C, -1), &dateStr.s);
@@ -800,8 +800,8 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, SuPageCtx *ctx) {
         s32 cur = ctx->pageMgr->unk50->curIndex;
         if (cur != ctx->list->GetFocus()) goto kill;
     }
-    if (func_0000BDF0((SuStateObj *)(ctx->pageMgr->unk50)) == 0) return;
-    if (func_0000BDF0((SuStateObj *)(e)) == 0) return;
+    if (func_0000BDF0(ctx->pageMgr->unk50) == 0) return;
+    if (func_0000BDF0(e) == 0) return;
     if (d->state != 1) goto kill;
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) goto kill;
     {
@@ -852,7 +852,7 @@ extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str;
-    s32 info = func_000092F8(ctx->table, e->id);
+    s32 info = func_000092F8(ctx->table, e->curIndex);
     s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
     func_0000D694((const paf::DateTime *)info, lbl, (VWStr *)&str);
     if (size != 0) {
@@ -860,7 +860,7 @@ extern "C" void func_0000D86C(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 
 void func_0000DA54(paf::View *arg0, paf::PhWidget *arg1, s32 arg2) {
@@ -978,7 +978,7 @@ extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 #endif
 
@@ -996,7 +996,7 @@ extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
     if (ctx->unk50 != 0 && d->unkA30 != 0 && ctx->unk50 < d->unkA30) return;
     s32 v = (s32)ctx->host->GetView24();
     WStr_D86C str(D_00020E64);
-    const paf::DateTime *info = (const paf::DateTime *) func_000092F8(ctx->table, e->id);
+    const paf::DateTime *info = (const paf::DateTime *) func_000092F8(ctx->table, e->curIndex);
     if (info != 0) {
         s32 lbl = scePaf_BB3CBD19(v, D_0001AD3C, -1);
         func_0000D694(info, lbl, (VWStr *)&str);
@@ -1006,7 +1006,7 @@ extern "C" void func_0000E428(s32, SuPageCtx *ctx, s32 size) {
         vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
         str += (D_0001FEDC + WStr_D86C(buf));
     }
-    ctx->list->vfuncB0(&str, (e->id << 16) | 5);
+    ctx->list->vfuncB0(&str, (e->curIndex << 16) | 5);
 }
 #endif
 
@@ -1560,7 +1560,7 @@ s32 SdPreviewLoader::LoadEntries2(SuEntryTable * t) {
     func_0000E7E0((SdSaveEntry *) this->item);
     name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_00009C9C(t, this->curIndex));
-    func_0000BD58((SuStateObj *)(this), 2);
+    func_0000BD58(this, 2);
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) this, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4(w, this->jobId);
@@ -1588,7 +1588,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000BD58((SuStateObj *)(obj), 4);
+    func_0000BD58((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -1615,11 +1615,11 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000BD58((SuStateObj *)(loader), 8);
+        func_0000BD58(loader, 8);
     } else if (a3 == -2) {
         goto bad;
     } else {
-        func_0000BD58((SuStateObj *)(loader), 0x10);
+        func_0000BD58(loader, 0x10);
     }
     if (loader->cb28 == 0) return;
     cb = loader->cb28;
@@ -1632,7 +1632,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     cb(loader->owner, loader);
     return;
 bad:
-    func_0000BD58((SuStateObj *) loader, 0x10);
+    func_0000BD58(loader, 0x10);
 }
 #endif
 
@@ -1645,7 +1645,7 @@ extern "C" s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -2;
     }
-    func_0000BD58((SuStateObj *)(obj), 4);
+    func_0000BD58((SuJobSlot *) (obj), 4);
     if (obj->unk1C == 0) {
         return -1;
     }
@@ -1677,9 +1677,9 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
-        func_0000BD58((SuStateObj *)(loader), 8);
+        func_0000BD58(loader, 8);
     } else if (a3 != -2) {
-        func_0000BD58((SuStateObj *)(loader), 0x10);
+        func_0000BD58(loader, 0x10);
     } else {
         goto bad;
     }
@@ -1694,7 +1694,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     cb(loader->owner, loader);
     return;
 bad:
-    func_0000BD58((SuStateObj *) loader, 0x10);
+    func_0000BD58(loader, 0x10);
 }
 #endif
 
@@ -1715,7 +1715,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     p = (SuPageCtx *)(o->owner);
     q = (u8 *) (void *)o->item + 4;
     ((VStr *) q)->Assign((const char *) func_00009C9C(p->table, o->curIndex));
-    func_0000BD58((SuStateObj *)(o), 2);
+    func_0000BD58(o, 2);
     p = (SuPageCtx *)(o->owner);
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
@@ -1809,8 +1809,8 @@ s32 func_0000F774(Class_00020098Ex *o, s32 pos, s32 b, s32 c)
     if (p == 0) {
         return 0;
     }
-    func_0000BD48((SuStateObj *)(p));
-    func_0000BD60((SuStateObj *)(p), pos, 1);
+    func_0000BD48((SuJobSlot *) (p));
+    func_0000BD60((SuJobSlot *) (p), pos, 1);
     func_0000EF10((SuStateObj *)(p), b);
     s32 idx = -1;
     if (o->owner->list->itemCount != 0) {
@@ -1877,7 +1877,7 @@ s32 Obj_F868::Seek(s32 pos) {
         list_splice1_F868(&self->list, self->list.begin(), self->list, list_dec_F868(it));
         it = self->list.begin();
     }
-    func_0000BD60((SuStateObj *)(*it), pos, 1);
+    func_0000BD60((SuJobSlot *) (*it), pos, 1);
     self->f08 = pos;
     return 1;
 }
@@ -1885,7 +1885,7 @@ s32 Obj_F868::Seek(s32 pos) {
 void func_0000F9C0(Class_00020098Ex *o)
 {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        func_0000BE3C((SuStateObj *)(*it));
+        func_0000BE3C((SuJobSlot *) (*it));
     }
 }
 
@@ -1916,8 +1916,8 @@ s32 func_0000FAB0(SuListPage *page, s32 idx) {
     }
     VList::iterator it = PageList(page).begin();
     for (; it != PageList(page).end(); it++) {
-        SuStateObj *item = (SuStateObj *) *it;
-        if (item->unk10 == idx) {
+        SuJobSlot *item = (SuJobSlot *) *it;
+        if (item->curIndex == idx) {
             if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
@@ -1926,8 +1926,8 @@ s32 func_0000FAB0(SuListPage *page, s32 idx) {
         }
     }
     for (it = PageList(page).begin(); it != PageList(page).end(); it++) {
-        SuStateObj *item = (SuStateObj *) *it;
-        ret = item->unk10;
+        SuJobSlot *item = (SuJobSlot *) *it;
+        ret = item->curIndex;
         if (ret > idx) {
             func_0000BD60(item, ret - 1, 0);
         }
@@ -2178,7 +2178,7 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 #if FW_VERSION == 103
 extern "C" s32 func_00010D5C(Class_00020098Ex *o) {
     for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
-        if (func_0000BDF0((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+        if (func_0000BDF0((SuJobSlot *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
             return 0;
         }
     }

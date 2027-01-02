@@ -3016,7 +3016,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F1A0);
 
 void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
     arg0->unk0 = &D_00022578;
-    func_0000F280((Class_00022578*) arg0);
+    func_0000F280((Class_00022578 *) arg0);
     arg0->unk4 = arg1;
     arg0->unk10 = -1;
     arg0->unk14 = -1;
@@ -3027,15 +3027,15 @@ void func_0000C900(struct Unk_func_000040AC_0 *arg0, s32 arg1) {
 Class_00022578::~Class_00022578() {
 }
 
-void func_0000F280(Class_00022578 *arg0) {
-    arg0->unk8 = 1;
-    arg0->unkC = 0;
+void func_0000F280(Class_00022578 *slot) {
+    slot->unk8 = 1;
+    slot->unkC = 0;
 }
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0000C9A4(SuJobSlot *slot, s32 arg1) {
+    slot->state = arg1;
 }
 #endif
 
@@ -3052,11 +3052,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000F298);
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D5C8);
 
-s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
+s32 func_0000CA04(SuJobSlot *slot, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((arg0->unk08 & 0xD8) == 0) || (arg1 != arg0->unk10)) {
+    if (((slot->state & 0xD8) == 0) || (arg1 != slot->curIndex)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -3076,8 +3076,8 @@ s32 func_0000CA2C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-s32 func_0000CA3C(SuStateObj *arg0) {
-    return (arg0->unk08 & 0xD8) != 0;
+s32 func_0000CA3C(SuJobSlot *slot) {
+    return (slot->state & 0xD8) != 0;
 }
 
 s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
@@ -3092,8 +3092,8 @@ s32 func_0000CA4C(SuFlagEntry *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 201
-s32 func_0000CA78(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x19) == 0;
+s32 func_0000CA78(SuJobSlot *slot) {
+    return (slot->state & 0x19) == 0;
 }
 #endif
 

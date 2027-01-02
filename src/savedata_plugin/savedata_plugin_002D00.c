@@ -77,7 +77,7 @@ void func_00004048(struct Unk_func_00004048_0 *arg0) {
     func_00005B38(&arg0->pad20[8], 0);
     arg0->unk2C = 0;
     arg0->unk30 = 0;
-    func_000040D0((SuStateObj *)arg0);
+    func_000040D0((SuInfoPanel *)arg0);
 }
 
 extern "C" {
@@ -88,27 +88,27 @@ s32 sceVshCommonGui_72C75A14(s32 gui, paf::MiconRCPtr<Mp_00005BC4> *p);
 #endif
 
 #if FW_VERSION < 103
-void func_000040D0(SuStateObj *obj) {
-    if (obj->unk1C != 0) {
+void func_000040D0(SuInfoPanel *panel) {
+    if (panel->gui != 0) {
         goto L_reset;
     }
 L_cont:
-    func_00005A64(&((Class_00021DA8 *) obj)->tex, 0);
-    func_00005ADC(&((Class_00021DA8 *) obj)->unk24, 0);
-    func_00005B38(&((Class_00021DA8 *) obj)->unk28, 0);
+    func_00005A64(&panel->tex, 0);
+    func_00005ADC(&panel->movie, 0);
+    func_00005B38(&panel->sound, 0);
     return;
 L_reset:
     {
         paf::SurfaceRCPtr<paf::Surface> t(0);
-        sceVshCommonGui_566AA22F(obj->unk1C, &t, 0);
+        sceVshCommonGui_566AA22F((s32) panel->gui, &t, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005B94> m(0);
-        sceVshCommonGui_C4D809CB(obj->unk1C, &m, 0);
+        sceVshCommonGui_C4D809CB((s32) panel->gui, &m, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005BC4> m(0);
-        sceVshCommonGui_72C75A14(obj->unk1C, &m);
+        sceVshCommonGui_72C75A14((s32) panel->gui, &m);
     }
     goto L_cont;
 }
@@ -116,59 +116,59 @@ L_reset:
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* take the pictures, the movie and the sound out of the panel */
-void func_000040D0(SuStateObj *obj) {
-    if (obj->unk1C == 0) {
+void func_000040D0(SuInfoPanel *panel) {
+    if (panel->gui == 0) {
         return;
     }
     {
         paf::SurfaceRCPtr<paf::Surface> t(0);
-        sceVshCommonGui_566AA22F(obj->unk1C, &t, 0);
+        sceVshCommonGui_566AA22F((s32) panel->gui, &t, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005B94> m(0);
-        sceVshCommonGui_C4D809CB(obj->unk1C, &m, 0);
+        sceVshCommonGui_C4D809CB((s32) panel->gui, &m, 0);
     }
     {
         paf::MiconRCPtr<Mp_00005BC4> m(0);
-        sceVshCommonGui_72C75A14(obj->unk1C, &m);
+        sceVshCommonGui_72C75A14((s32) panel->gui, &m);
     }
 }
 #endif
 
 #if FW_VERSION < 103
-s32 func_00003214(SuStateObj *arg0) {
+s32 func_00003214(SuInfoPanel *panel) {
     s32 var_v1;
 
     var_v1 = 0;
-    if (arg0->unk24 != 0) {
-        var_v1 = ((SpPageFlags *)((SuListItem *)(arg0))->entry)->unk2C == 0;
+    if (panel->movie != 0) {
+        var_v1 = ((SpPageFlags *)panel->gui)->unk2C == 0;
     }
     return var_v1;
 }
 #endif
 
 #if FW_VERSION < 150
-void func_00003234(SuStateObj *arg0, s32 arg1) {
+void func_00003234(SuInfoPanel *panel, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = ((s32) operator new((unsigned int) (0x60)));
     sceVshCommonGui_35D57A35(temp_v0, arg1, 0, 0);
-    arg0->unk1C = temp_v0;
+    panel->gui = (void *) temp_v0;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00003234(SuStateObj *arg0, s32 arg1) {
+void func_00003234(SuInfoPanel *panel, s32 arg1) {
     s32 gui = (s32) operator new((unsigned int) 0x70);
     sceVshCommonGui_DE027583(gui, arg1, 0, 0, (s32) ((paf::PhWidget *) arg1)->FindChild("savedata_list", 0));
-    arg0->unk1C = gui;
+    panel->gui = (void *) gui;
 }
 #endif
 
 #if FW_VERSION < 201
 void func_0000328C(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     ((SuStateObj *)arg0)->unk18 = arg1;
-    func_0000F298(arg0, arg2, 1);
+    func_0000F298((SuJobSlot *) arg0, arg2, 1);
 }
 
 extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32);
@@ -176,13 +176,13 @@ extern "C" void func_000036F8(s32, struct Obj36F8 *arg1, s32, s32);
 
 extern "C" void func_000032B0(Class_00022560 *obj, SuPageCtx *x, void * y, s32 z) {
     void *p;
-    func_0000F298(obj, z, 1);
+    func_0000F298((SuJobSlot *) obj, z, 1);
     if (x != 0) {
         if (y != 0) {
-            if (func_0000CA78((SuStateObj *)(obj)) == 0) {
+            if (func_0000CA78((SuJobSlot *) (obj)) == 0) {
                 obj->unk18 = (s32) y;
                 obj->owner = x;
-                func_0000C9A4((SuStateObj *)(obj), 2);
+                func_0000C9A4((SuJobSlot *) (obj), 2);
                 p = x->jobMgr;
                 obj->unkC = Job_Start(0, (M2C_UNK *) func_00004DE4, obj, -1, -1, (M2C_UNK *) func_000036F8);
                 func_0000E500(p, obj->unkC);
@@ -244,7 +244,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         return 0;
     }
     iconSize = 0;
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
@@ -318,7 +318,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         return 0;
     }
     iconSize = 0;
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
@@ -412,7 +412,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
         return 0;
     }
     iconSize = 0;
-    func_0000C9A4((SuStateObj *)(obj), 4);
+    func_0000C9A4((SuJobSlot *) (obj), 4);
     if (Job_isCanceled(job) != 0) {
         return -1;
     }
@@ -524,28 +524,28 @@ extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3
     func_0000E554(arg1->f04->jobMgr, (void *) arg2, 3);
     if (arg1->f04->unk51 != 0) {
         arg1->f14 = -1;
-        func_0000C9A4((SuStateObj *)(arg1), 0x10);
+        func_0000C9A4((SuJobSlot *) (arg1), 0x10);
         return;
     }
     if (arg0 != 0) {
         if (arg1->f14 == -1) {
-            set_icon_a_36F8(arg1->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(arg1->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
-            func_0000F280((Class_00022578 *)arg1);
-            func_0000C9A4((SuStateObj *)(arg1), 0x10);
+            set_icon_a_36F8(arg1->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(arg1->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005BC4>(0));
+            func_0000F280((Class_00022578 *) arg1);
+            func_0000C9A4((SuJobSlot *) (arg1), 0x10);
         } else {
-            func_0000C9A4((SuStateObj *)(arg1), 1);
+            func_0000C9A4((SuJobSlot *) (arg1), 1);
         }
         return;
     }
     if (arg1->f14 != -1) {
-        func_0000C9A4((SuStateObj *)(arg1), 1);
+        func_0000C9A4((SuJobSlot *) (arg1), 1);
         return;
     }
     if (arg3 == 0) {
-        func_0000C9A4((SuStateObj *)(arg1), 8);
+        func_0000C9A4((SuJobSlot *) (arg1), 8);
     } else {
-        func_0000C9A4((SuStateObj *)(arg1), 0x10);
+        func_0000C9A4((SuJobSlot *) (arg1), 0x10);
     }
     paf::PhXmList *s38 = arg1->f04->list;
     s32 idx = s38->itemCount != 0 ? s38->curIndex : -1;
@@ -610,25 +610,25 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);
-        func_0000C9A4((SuStateObj *) o, 0x10);
+        func_0000C9A4((SuJobSlot *) o, 0x10);
         return;
     }
     func_0000E554(o->f04->jobMgr, (void *) job, 3);
     if (cancelled != 0) {
         if (o->f14 == -1) {
-            set_icon_a_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            set_icon_a_36F8(o->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005BC4>(0));
             func_0000F280((Class_00022578 *) o);
             func_00005ADC(&o->f24, 0);
             func_00005B38(&o->f28, 0);
-            func_0000C9A4((SuStateObj *) o, 0x10);
+            func_0000C9A4((SuJobSlot *) o, 0x10);
         } else {
-            func_0000C9A4((SuStateObj *) o, 1);
+            func_0000C9A4((SuJobSlot *) o, 1);
         }
         return;
     }
     if (o->f14 != -1) {
-        func_0000C9A4((SuStateObj *) o, 1);
+        func_0000C9A4((SuJobSlot *) o, 1);
         return;
     }
     paf::PhXmList *list = o->f04->list;
@@ -690,9 +690,9 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     func_00005ADC(&o->f24, 0);
     func_00005B38(&o->f28, 0);
     if (result == 0) {
-        func_0000C9A4((SuStateObj *) o, 8);
+        func_0000C9A4((SuJobSlot *) o, 8);
     } else {
-        func_0000C9A4((SuStateObj *) o, 0x10);
+        func_0000C9A4((SuJobSlot *) o, 0x10);
     }
 }
 #else
@@ -706,30 +706,30 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
         o->f14 = -1;
         func_00005ADC(&o->f24, 0);
         func_00005B38(&o->f28, 0);
-        func_0000C9A4((SuStateObj *) o, 0x10);
+        func_0000C9A4((SuJobSlot *) o, 0x10);
         return;
     }
     if (cancelled != 0) {
         if (o->f14 == -1) {
-            set_icon_a_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
-            set_icon_b_36F8(o->f04->pageMgr->unk58->unk1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            set_icon_a_36F8(o->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->pageMgr->unk58->gui, paf::MiconRCPtr<Mp_00005BC4>(0));
             func_0000F280((Class_00022578 *) o);
             func_00005ADC(&o->f24, 0);
             func_00005B38(&o->f28, 0);
-            func_0000C9A4((SuStateObj *) o, 0x10);
+            func_0000C9A4((SuJobSlot *) o, 0x10);
         } else {
-            func_0000C9A4((SuStateObj *) o, 1);
+            func_0000C9A4((SuJobSlot *) o, 1);
         }
         return;
     }
     if (o->f14 != -1) {
-        func_0000C9A4((SuStateObj *) o, 1);
+        func_0000C9A4((SuJobSlot *) o, 1);
         return;
     }
     if (result == 0) {
-        func_0000C9A4((SuStateObj *) o, 8);
+        func_0000C9A4((SuJobSlot *) o, 8);
     } else {
-        func_0000C9A4((SuStateObj *) o, 0x10);
+        func_0000C9A4((SuJobSlot *) o, 0x10);
     }
     if (o->f1C == 0) {
         return;
@@ -815,7 +815,7 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
         loader->nextIndex = -1;
     }
     loader->unk18 = (s32) func_0000A958(loader->owner->table, loader->curIndex);
-    func_0000C9A4((SuStateObj *)(loader), 2);
+    func_0000C9A4(loader, 2);
     p = loader->owner->jobMgr;
     loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
     func_0000E500(p, loader->jobId);
@@ -849,12 +849,12 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
     if (item == 0) {
         return 0;
     }
-    if (func_0000CA3C((SuStateObj *) item) == 0) {
+    if (func_0000CA3C(item) == 0) {
         return 1;
     }
     SdSaveEntry *entry = item->entry;
     if (Refused(loader->owner->unk50, entry) || entry->state == 2) {
-        func_0000C9A4((SuStateObj *) loader, 0x10);
+        func_0000C9A4(loader, 0x10);
         paf::PhWidget *root = (paf::PhWidget *) loader->owner->host->GetView24()->PageRoot(D_00021F54);
         if (root != 0) {
             func_00004158(root, loader->owner);
@@ -862,7 +862,7 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
         return 0;
     }
     loader->unk18 = (s32) func_0000A958(loader->owner->table, loader->curIndex);
-    func_0000C9A4((SuStateObj *) loader, 2);
+    func_0000C9A4(loader, 2);
     void *jobMgr = loader->owner->jobMgr;
     loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
     func_0000E500(jobMgr, loader->jobId);

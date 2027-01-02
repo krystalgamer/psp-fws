@@ -316,24 +316,24 @@ void Class_00025160::Reset() {
     jobId = 0;
 }
 
-void func_0000B978(SuStateObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0000B978(SuJobSlot *slot, s32 arg1) {
+    slot->state = arg1;
 }
 #endif
 
 #if FW_VERSION < 150
-void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk08 & 0x19) {
-        arg0->unk10 = arg1;
-        arg0->unk14 = -1;
+void func_00013458(SuJobSlot *slot, s32 arg1, s32 arg2) {
+    if (slot->state & 0x19) {
+        slot->curIndex = arg1;
+        slot->nextIndex = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            ((Class_00025160 *) (arg0))->Class_00025160::Reset();
+            ((Class_00025160 *) (slot))->Class_00025160::Reset();
         }
     } else {
-        arg0->unk14 = arg1;
-        func_0000BA5C((SuStateObj *)(arg0));
+        slot->nextIndex = arg1;
+        func_0000BA5C(slot);
     }
 }
 #endif
@@ -343,28 +343,28 @@ INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00013458);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
-    if (arg0->unk08 & 0x19) {
-        arg0->unk10 = arg1;
-        arg0->unk14 = -1;
+void func_00013458(SuJobSlot *slot, s32 arg1, s32 arg2) {
+    if (slot->state & 0x19) {
+        slot->curIndex = arg1;
+        slot->nextIndex = -1;
         if ((arg2 & 0xFF) != 1) {
 
         } else {
-            ((Class_00025160 *) (arg0))->Class_00025160::Reset();
+            ((Class_00025160 *) (slot))->Class_00025160::Reset();
         }
     } else {
-        arg0->unk14 = arg1;
+        slot->nextIndex = arg1;
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 
-s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
+s32 func_0000D580(SuJobSlot *slot, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (((arg0->unk08 & 0x18) == 0) || (arg1 != arg0->unk10)) {
+    if (((slot->state & 0x18) == 0) || (arg1 != slot->curIndex)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -372,11 +372,11 @@ s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 150
-s32 func_0000B9D8(SuStateObj *arg0, s32 arg1) {
+s32 func_0000B9D8(SuJobSlot *slot, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 1;
-    if (!(arg0->unk08 & 0x18) || (arg1 != arg0->unk10)) {
+    if (!(slot->state & 0x18) || (arg1 != slot->curIndex)) {
         var_v1 = 0;
     }
     return var_v1;
@@ -388,8 +388,8 @@ s32 func_0000BA00(SuStateObj *arg0) {
     return (((SuFlagEntry *)arg0)->flags >> 4) & 1;
 }
 
-s32 func_0000BA10(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x18) != 0;
+s32 func_0000BA10(SuJobSlot *slot) {
+    return (slot->state & 0x18) != 0;
 }
 
 s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
@@ -399,18 +399,18 @@ s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
     return 0;
 }
 
-s32 func_0000BA4C(SuStateObj *arg0) {
-    return (arg0->unk08 & 0x19) == 0;
+s32 func_0000BA4C(SuJobSlot *slot) {
+    return (slot->state & 0x19) == 0;
 }
 
-void func_0000BA5C(SuStateObj *arg0) {
+void func_0000BA5C(SuJobSlot *slot) {
     s32 temp_v0;
 
-    temp_v0 = arg0->unk0C;
+    temp_v0 = slot->jobId;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        arg0->unk08 = 1;
-        arg0->unk0C = 0;
+        slot->state = 1;
+        slot->jobId = 0;
     }
 }
 

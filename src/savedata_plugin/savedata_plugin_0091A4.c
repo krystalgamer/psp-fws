@@ -31,10 +31,10 @@ extern "C" void func_000091A4(s32, SuPageCtx *o) {
     o->host->vslot1C();
     SuHost *h = o->host;
     func_00011224((SuOptionMenu *) h, (s32) h->GetView24(), (s32) &D_000223B4, (s32) &D_000223C8);
-    void *ci = o->pageMgr->unk58->unk1C;
+    void *ci = o->pageMgr->unk58->gui;
     if (ci == 0) goto L_no_ci;
     sceVshCommonGui_01B60A5C(ci, 200.0f, 0.0f);
-    sceVshCommonGui_4016357A((vsh::ContentInfo *)o->pageMgr->unk58->unk1C, 0.0f, 0.0f);
+    sceVshCommonGui_4016357A((vsh::ContentInfo *)o->pageMgr->unk58->gui, 0.0f, 0.0f);
 L_no_ci:
     if (func_00009FAC(o->table) == 0) goto L_done;
     l = o->list;

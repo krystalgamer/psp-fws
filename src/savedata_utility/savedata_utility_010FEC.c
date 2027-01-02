@@ -1104,8 +1104,8 @@ void Class_00025160::Reset() {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-void func_0000B978(SuStateObj *arg0, s32 arg1) {
-    arg0->unk08 = arg1;
+void func_0000B978(SuJobSlot *slot, s32 arg1) {
+    slot->state = arg1;
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013458);
@@ -1134,8 +1134,8 @@ s32 func_0000BA00(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
-s32 func_0000BA10(SuStateObj *arg0) {
-    return (arg0->unk08 & 0xD8) != 0;
+s32 func_0000BA10(SuJobSlot *slot) {
+    return (slot->state & 0xD8) != 0;
 }
 
 s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
@@ -1145,13 +1145,13 @@ s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1) {
     return 0;
 }
 
-void func_0000BA5C(SuStateObj *arg0) {
+void func_0000BA5C(SuJobSlot *slot) {
     s32 temp_v0;
 
-    temp_v0 = arg0->unk0C;
+    temp_v0 = slot->jobId;
     if (temp_v0 != 0) {
         Job_Cancel(0, temp_v0);
-        arg0->unk0C = 0;
+        slot->jobId = 0;
     }
 }
 #endif
